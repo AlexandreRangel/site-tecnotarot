@@ -67,10 +67,10 @@
   "sound": {
     "eyebrow": "GENERATIVE SOUNDTRACK",
     "title": "Generative ambient music & spatial audio",
-    "subtitle": "Every deck in Tecno Tarot carries its own original generative soundtrack — composed with CC0 acoustic and electronic textures, evolving in real time so it never loops mechanically. Spatial audio plays warmly even on phone and laptop speakers without headphones.",
+    "subtitle": "Original composition by Alexandre Rangel — generative ambient music that never repeats, shaped in real time by each deck and the mood of the moment. Spatial sound fills the room warmly even on phone and laptop speakers without headphones.",
     "bauhausLiveBadge": "LIVE IN YOUR BROWSER — WEB AUDIO ENGINE",
     "bauhausLiveTitle": "Bauhaus Deck — \"One bell, then silence\"",
-    "bauhausLiveDesc": "Real-time generative ambient engine inspired by the Bauhaus Deck's 12-tone row in A. Uses genuine CC0 bell, crotale, vibraphone, glass, and drone samples from the app.",
+    "bauhausLiveDesc": "Live generative ambient music composed by Alexandre Rangel for the Bauhaus Deck — an ever-shifting atmosphere that never repeats itself, responding to the deck and the mood of the moment.",
     "playLive": "Start generative music",
     "stopLive": "Pause generative music",
     "liveStatusIdle": "Ready — click to generate live Bauhaus soundscape",

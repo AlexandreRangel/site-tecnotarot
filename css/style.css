@@ -2767,3 +2767,69 @@ html[dir="rtl"] .parallax-card {
     width: calc(100% - 1.25rem);
   }
 }
+
+/* ==========================================================================
+   Compact deck / music-preview cards on phones and foldables (<= 980px)
+   Horizontal card: full tarot image on the side, text + play button beside it.
+   ========================================================================== */
+@media (max-width: 980px) {
+  .decks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+  .decks-grid .deck-card:not(.tier-upcoming) {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .decks-grid .deck-card:not(.tier-upcoming) .deck-thumb-wrap {
+    flex: 0 0 36%;
+    align-self: flex-start;
+  }
+  .decks-grid .deck-card:not(.tier-upcoming) .deck-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 0.3rem;
+    padding: 0.6rem 0.7rem 0.65rem;
+  }
+  .decks-grid .deck-title-row {
+    gap: 0.2rem 0.45rem;
+  }
+  .decks-grid .deck-title-row h4 {
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+  .decks-grid .badge {
+    padding: 0.12rem 0.5rem;
+    font-size: 0.66rem;
+  }
+  .decks-grid .deck-tagline {
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+  .decks-grid .deck-release-note {
+    font-size: 0.74rem;
+    line-height: 1.3;
+  }
+  .decks-grid .deck-audio-btn {
+    margin-top: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.76rem;
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .decks-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+  .decks-grid .deck-card:not(.tier-upcoming) .deck-thumb-wrap {
+    flex-basis: 34%;
+    max-width: 150px;
+  }
+  .decks-grid .deck-card:not(.tier-upcoming) .deck-body {
+    padding: 0.65rem 0.8rem 0.7rem;
+    gap: 0.3rem;
+  }
+}
