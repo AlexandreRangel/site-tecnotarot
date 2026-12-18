@@ -363,6 +363,7 @@
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">今日之牌</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">你已抽取今天的网页卡牌。明天再来吧——或下载免费离线App，不限次数抽牌，体验多种牌阵与完整解读。</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">想要完整的解读吗？</h3>
-                    <p data-i18n="daily.teaserCtaBody">网页牌桌仅展示这张牌的开篇省思。下载免费的 Tecno Tarot App，阅读完整释义、保存你的日记，随心抽取任意张牌。</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">下载完整版应用,即可解锁专属牌组、生成式氛围音乐、抽牌历史记录等更多内容。</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">看看免费App里有什么</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">下载完整版应用</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>不限次数的每日抽牌</h3><p>每天随心抽取任意张牌，涵盖你拥有的所有牌组，没有每日上限。</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>多种塔罗牌阵</h3><p>单张牌、三张牌阵、主题牌阵，以及个人解读日记。</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>真实手机陀螺仪3D</h3><p>借助原生硬件运动传感器，倾斜手机时，每一层手绘图层都随之流畅移动。</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>完整牌组与全面解读</h3><p>以30种语言阅读全部78张牌的多层次完整释义。</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100%离线，保护隐私</h3><p>在飞机上、远离网络时亦可使用。零广告、零追踪、零订阅。</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>完整的生成式声景</h3><p>每副牌组都播放自己不断演化的生成式氛围音乐，并以空间化方式在扬声器中呈现。</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>每日抽牌不限次数</h3><p>每天想抽多少张就抽多少张,你拥有的每一副牌都可使用,没有每日次数上限。</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>多种塔罗牌阵</h3><p>单张牌、三张牌阵、主题牌阵,并完整记录你抽过的每一张牌。</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>真实手机陀螺仪 3D</h3><p>调用手机原生硬件运动传感器,倾斜手机时,每一层手绘图层都会流畅地随之移动。</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>完整牌组与全面解读</h3><p>支持 30 种语言,可阅读全部 78 张牌的多层次完整解读。</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% 离线,隐私无忧</h3><p>飞行途中或无网络环境下同样可用。无广告、无追踪、无订阅。</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>完整的生成式音景</h3><p>每副牌都有自己不断演变的生成式氛围音乐,并以空间音频方式呈现。</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">即将登陆iOS、Android、Mac与Windows。</div>
         </div>
@@ -560,6 +555,7 @@
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

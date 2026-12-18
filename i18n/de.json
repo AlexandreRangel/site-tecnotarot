@@ -58,8 +58,8 @@
     "drawnBadge": "Karte des Tages",
     "limitNotice": "Du hast deine Web-Tageskarte bereits gezogen. Komm morgen wieder – oder hol dir die kostenlose Offline-App für unbegrenzte Ziehungen, verschiedene Legesysteme und vollständige Deutungen.",
     "teaserCtaTitle": "Möchtest du die ganze Deutung?",
-    "teaserCtaBody": "Dieser Web-Tisch zeigt den einleitenden Gedanken zu deiner Karte. Lade die kostenlose Tecno Tarot App herunter, um die vollständige Deutung zu lesen, dein Tagebuch zu speichern und so viele Karten zu ziehen, wie du möchtest.",
-    "teaserCtaButton": "Das bietet die kostenlose App",
+    "teaserCtaBody": "Lade die komplette App herunter und erhalte Zugang zu exklusiven Decks, generativer Ambient-Musik, dem Verlauf deiner Ziehungen und mehr.",
+    "teaserCtaButton": "Komplette App herunterladen",
     "majorArcana": "Große Arkana",
     "minorArcana": "Kleine Arkana",
     "tiltHint": "Zeiger bewegen oder Gerät neigen, um die 3D-Ebenen zu erkunden"
@@ -99,19 +99,19 @@
     "subtitle": "Die Website bietet eine Bauhaus-Karte pro Tag als Fenster in das Projekt. Die kostenlose App bringt den vollständigen kontemplativen Tisch in deine Tasche und auf deinen Desktop.",
     "items": [
       {
-        "title": "Unbegrenzt Karten ziehen",
-        "body": "Ziehe täglich so viele Karten, wie du möchtest – aus allen Decks, die du besitzt, ohne Tageslimit."
+        "title": "Unbegrenzt viele Tageskarten",
+        "body": "Ziehe jeden Tag so viele Karten, wie du möchtest – aus allen Decks, die du besitzt, ohne tägliches Limit."
       },
       {
-        "title": "Verschiedene Legesysteme",
-        "body": "Einzelkarte, Drei-Karten-Legung, thematische Legesysteme und ein persönliches Tarot-Tagebuch."
+        "title": "Mehrere Legesysteme",
+        "body": "Einzelkarte, Drei-Karten-Legungen, thematische Layouts und ein Verlauf aller gezogenen Karten."
       },
       {
-        "title": "Echtes 3D per Gyroskop",
-        "body": "Die nativen Bewegungssensoren deines Smartphones verschieben jede gemalte Ebene mühelos, während du es neigst."
+        "title": "3D mit echtem Gyroskop",
+        "body": "Die Bewegungssensoren deines Geräts verschieben jede gemalte Ebene mühelos, sobald du dein Smartphone neigst."
       },
       {
-        "title": "Vollständige Decks & Deutungen",
+        "title": "Komplette Decks & vollständige Deutungen",
         "body": "Lies die vollständige, mehrstufige Deutung aller 78 Karten in 30 Sprachen."
       },
       {
@@ -119,7 +119,7 @@
         "body": "Funktioniert im Flugzeug und abseits jedes Netzes. Keine Werbung, kein Tracking, keine Abos."
       },
       {
-        "title": "Vollständige generative Klangwelten",
+        "title": "Generative Klanglandschaften",
         "body": "Jedes Deck spielt seine eigene, sich stetig wandelnde generative Ambient-Musik mit räumlicher Lautsprecherwiedergabe."
       }
     ],

@@ -58,8 +58,8 @@
     "drawnBadge": "Carte du jour",
     "limitNotice": "Vous avez tiré votre carte web du jour. Revenez demain — ou téléchargez l'application gratuite hors ligne pour des tirages illimités, plusieurs types de tirages et des lectures complètes.",
     "teaserCtaTitle": "Envie de la lecture complète ?",
-    "teaserCtaBody": "Cette table web présente la réflexion d'ouverture de votre carte. Téléchargez l'application gratuite Tecno Tarot pour lire l'interprétation complète, tenir votre journal et tirer autant de cartes que vous le souhaitez.",
-    "teaserCtaButton": "Découvrir l'application gratuite",
+    "teaserCtaBody": "Téléchargez l'application complète pour accéder à des decks exclusifs, à la musique d'ambiance générative, à l'historique des tirages et bien plus encore.",
+    "teaserCtaButton": "Télécharger l'application complète",
     "majorArcana": "Arcanes majeurs",
     "minorArcana": "Arcanes mineurs",
     "tiltHint": "Bougez le pointeur ou inclinez pour explorer les couches 3D"
@@ -100,27 +100,27 @@
     "items": [
       {
         "title": "Tirages quotidiens illimités",
-        "body": "Tirez autant de cartes que vous le souhaitez chaque jour, avec tous les jeux que vous possédez, sans limite quotidienne."
+        "body": "Tirez autant de cartes que vous le souhaitez chaque jour, dans tous vos decks, sans aucune limite quotidienne."
       },
       {
-        "title": "Plusieurs types de tirages",
-        "body": "Tirage à une carte, tirage en trois cartes, dispositions thématiques et journal de lecture personnel."
+        "title": "Plusieurs tirages de tarot",
+        "body": "Carte seule, tirages à trois cartes, dispositions thématiques et un historique de chaque carte tirée."
       },
       {
-        "title": "Vraie 3D par gyroscope",
-        "body": "Les capteurs de mouvement natifs de l'appareil déplacent avec fluidité chaque couche peinte lorsque vous inclinez votre téléphone."
+        "title": "Gyroscope 3D réel du téléphone",
+        "body": "Les capteurs de mouvement natifs déplacent chaque couche peinte tout en douceur lorsque vous inclinez votre téléphone."
       },
       {
-        "title": "Jeux complets & lectures intégrales",
-        "body": "Lisez l'interprétation complète, à plusieurs niveaux, des 78 cartes dans 30 langues."
+        "title": "Decks complets et lectures intégrales",
+        "body": "Lisez l'interprétation complète à plusieurs niveaux des 78 cartes, en 30 langues."
       },
       {
-        "title": "100 % hors ligne & privé",
-        "body": "Fonctionne en avion comme loin de tout réseau. Zéro pub, zéro pistage, zéro abonnement."
+        "title": "100 % hors ligne et privé",
+        "body": "Fonctionne en avion et hors réseau. Zéro publicité, zéro suivi, zéro abonnement."
       },
       {
         "title": "Paysages sonores génératifs complets",
-        "body": "Chaque jeu diffuse sa propre musique ambient générative en constante évolution, avec un rendu spatial sur haut-parleurs."
+        "body": "Chaque deck diffuse sa propre musique d'ambiance générative en constante évolution, avec un rendu spatial sur les haut-parleurs."
       }
     ],
     "comingSoonBanner": "Bientôt disponible sur iOS, Android, Mac et Windows."

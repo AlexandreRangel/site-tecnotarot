@@ -363,6 +363,7 @@
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">ไพ่ประจำวันนี้</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">คุณเปิดไพ่ประจำวันบนเว็บแล้ว กลับมาใหม่พรุ่งนี้ — หรือดาวน์โหลดแอปฟรีแบบออฟไลน์ เพื่อเปิดไพ่ได้ไม่จำกัด เลือกรูปแบบการวางไพ่ได้หลากหลาย และอ่านคำตีความฉบับเต็ม</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">อยากอ่านคำตีความฉบับสมบูรณ์?</h3>
-                    <p data-i18n="daily.teaserCtaBody">โต๊ะไพ่บนเว็บนี้แสดงเพียงบทใคร่ครวญเบื้องต้นของไพ่คุณ ดาวน์โหลดแอป Tecno Tarot ฟรี เพื่ออ่านคำตีความฉบับเต็ม จดบันทึกลงสมุดส่วนตัว และเปิดไพ่ได้มากเท่าที่ต้องการ</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">ดาวน์โหลดแอปฉบับสมบูรณ์ เพื่อเข้าถึงเด็คพิเศษ ดนตรีแอมเบียนต์เจเนอเรทีฟ ประวัติการจั่วไพ่ และอื่นๆ อีกมากมาย</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">ดูสิ่งที่มีในแอปฟรี</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">ดาวน์โหลดแอปฉบับสมบูรณ์</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>เปิดไพ่ได้ไม่จำกัดทุกวัน</h3><p>เปิดไพ่ได้มากเท่าที่ต้องการในแต่ละวัน จากทุกสำรับที่คุณมี โดยไม่มีขีดจำกัดรายวัน</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>รูปแบบการวางไพ่หลากหลาย</h3><p>ไพ่ใบเดียว การวางไพ่สามใบ รูปแบบตามหัวข้อ และสมุดบันทึกการอ่านไพ่ส่วนตัว</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>3D จากไจโรสโคปจริงของโทรศัพท์</h3><p>เซ็นเซอร์ตรวจจับการเคลื่อนไหวของเครื่องขยับทุกเลเยอร์ที่วาดไว้อย่างลื่นไหลเมื่อคุณเอียงโทรศัพท์</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>สำรับครบและคำตีความฉบับเต็ม</h3><p>อ่านคำตีความหลายระดับฉบับสมบูรณ์ของไพ่ทั้ง 78 ใบ ใน 30 ภาษา</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>ออฟไลน์และเป็นส่วนตัว 100%</h3><p>ใช้งานได้บนเครื่องบินและในที่ไร้สัญญาณ ไม่มีโฆษณา ไม่มีการติดตาม ไม่มีค่าสมาชิก</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>ภูมิทัศน์เสียงเจเนอเรทีฟเต็มรูปแบบ</h3><p>แต่ละสำรับบรรเลงดนตรีแอมเบียนต์เจเนอเรทีฟที่เปลี่ยนแปลงอยู่เสมอของตัวเอง พร้อมการเรนเดอร์เสียงรอบทิศทางผ่านลำโพง</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>จั่วไพ่ได้ไม่จำกัดทุกวัน</h3><p>จั่วไพ่ได้เท่าที่ต้องการในแต่ละวัน จากทุกเด็คที่คุณมี โดยไม่มีขีดจำกัดรายวัน</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>เปิดไพ่ทาโรต์หลายรูปแบบ</h3><p>ไพ่ใบเดียว การเปิดไพ่สามใบ รูปแบบตามธีม และประวัติไพ่ทุกใบที่คุณจั่ว</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>3D จากไจโรสโคปจริงของโทรศัพท์</h3><p>เซนเซอร์ตรวจจับการเคลื่อนไหวของตัวเครื่องขยับภาพวาดทุกเลเยอร์อย่างลื่นไหล เมื่อคุณเอียงโทรศัพท์</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>เด็คครบชุดและคำอ่านฉบับเต็ม</h3><p>อ่านคำอธิบายความหมายหลายระดับของไพ่ครบทั้ง 78 ใบ ใน 30 ภาษา</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>ออฟไลน์ 100% และเป็นส่วนตัว</h3><p>ใช้งานได้บนเครื่องบินและในที่ไร้สัญญาณ ไม่มีโฆษณา ไม่ติดตามข้อมูล ไม่มีค่าสมาชิก</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>เสียงบรรยากาศเจเนอเรทีฟแบบเต็มรูปแบบ</h3><p>แต่ละเด็คมีดนตรีแอมเบียนต์เจเนอเรทีฟที่ค่อยๆ เปลี่ยนไปเป็นของตัวเอง พร้อมเสียงเชิงพื้นที่ผ่านลำโพง</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">พบกันเร็วๆ นี้บน iOS, Android, Mac และ Windows</div>
         </div>
@@ -560,6 +555,7 @@
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

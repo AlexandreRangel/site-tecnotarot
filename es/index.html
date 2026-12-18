@@ -363,6 +363,7 @@ CARTAS 3D EN PARALAJE Y MÚSICA AMBIENTAL GENERATIVA</span>
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@ CARTAS 3D EN PARALAJE Y MÚSICA AMBIENTAL GENERATIVA</span>
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">Carta de hoy</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Ya sacaste tu carta web de hoy. Vuelve mañana, o descarga la app gratis y sin conexión para tiradas ilimitadas, múltiples disposiciones y lecturas completas.</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">¿Quieres la lectura completa?</h3>
-                    <p data-i18n="daily.teaserCtaBody">Esta mesa web muestra la reflexión inicial de tu carta. Descarga gratis la app Tecno Tarot para leer la interpretación completa, guardar tu diario y sacar todas las cartas que quieras.</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">Descarga la app completa para acceder a mazos exclusivos, música ambiental generativa, historial de tiradas y mucho más.</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">Descubre la app gratuita</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">Descargar la app completa</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@ CARTAS 3D EN PARALAJE Y MÚSICA AMBIENTAL GENERATIVA</span>
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Tiradas diarias ilimitadas</h3><p>Saca todas las cartas que quieras cada día, en todas tus barajas, sin límite diario.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Múltiples tiradas de tarot</h3><p>Carta individual, tiradas de tres cartas, disposiciones temáticas y un diario personal de lecturas.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>3D con el giroscopio real del teléfono</h3><p>Los sensores de movimiento nativos desplazan con fluidez cada capa pintada mientras inclinas el teléfono.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Barajas completas y lecturas íntegras</h3><p>Lee la interpretación completa en varios niveles de las 78 cartas, en 30 idiomas.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100 % sin conexión y privada</h3><p>Funciona en el avión y lejos de toda red. Cero anuncios, cero rastreo, cero suscripciones.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Paisajes sonoros generativos completos</h3><p>Cada baraja suena con su propia música ambiental generativa en evolución, con renderizado espacial para altavoces.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Tiradas diarias ilimitadas</h3><p>Saca tantas cartas como quieras cada día, en todos los mazos que tengas, sin límite diario.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Varias tiradas de tarot</h3><p>Una sola carta, tiradas de tres cartas, disposiciones temáticas y un historial de cada carta que sacas.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>3D con el giroscopio real del móvil</h3><p>Los sensores de movimiento del dispositivo desplazan cada capa pintada con fluidez al inclinar el teléfono.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Mazos completos y lecturas íntegras</h3><p>Lee la interpretación completa y de varios niveles de las 78 cartas en 30 idiomas.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100 % sin conexión y privado</h3><p>Funciona en pleno vuelo y sin cobertura. Cero anuncios, cero rastreo, cero suscripciones.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Paisajes sonoros generativos completos</h3><p>Cada mazo reproduce su propia música ambiental generativa, en evolución, con sonido espacial.</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">Muy pronto en iOS, Android, Mac y Windows.</div>
         </div>
@@ -560,6 +555,7 @@ CARTAS 3D EN PARALAJE Y MÚSICA AMBIENTAL GENERATIVA</span>
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

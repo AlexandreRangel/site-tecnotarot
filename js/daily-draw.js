@@ -1,7 +1,16 @@
 // Full 78-Card Bauhaus Daily Draw (Strictly 1 Card Per Local Day)
+// Replicates the complete Reading Ficha from tarot-app (ReadingFichaView.swift)
 window.TecnoDailyDraw = (() => {
   const STORAGE_KEY = "tecnotarot_daily_v1";
+  const NO_TRACK_LOCALES = new Set(["ar", "he", "hi", "ja", "ko", "th", "zh-Hans", "zh-Hant"]);
+  const ROMAN_MAJORS = [
+    "0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X",
+    "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI",
+  ];
+
   let drawnCardId = null;
+  let fichaUiCache = null;
+  let fichaUiPromise = null;
 
   function todayKey() {
     const d = new Date();
@@ -37,6 +46,49 @@ window.TecnoDailyDraw = (() => {
     return String(n).padStart(2, "0");
   }
 
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[m]));
+  }
+
+  async function loadFichaUi() {
+    if (fichaUiCache) return fichaUiCache;
+    if (!fichaUiPromise) {
+      fichaUiPromise = fetch("/data/ficha-ui.json")
+        .then((r) => (r.ok ? r.json() : {}))
+        .then((data) => {
+          fichaUiCache = data || {};
+          return fichaUiCache;
+        })
+        .catch(() => ({}));
+    }
+    return fichaUiPromise;
+  }
+
+  function preloadImages(urls) {
+    return Promise.all(
+      urls.map(
+        (src) =>
+          new Promise((resolve) => {
+            const img = new Image();
+            img.decoding = "async";
+            img.src = src;
+            if (typeof img.decode === "function") {
+              img.decode().then(resolve, resolve);
+            } else {
+              img.onload = resolve;
+              img.onerror = resolve;
+            }
+          })
+      )
+    );
+  }
+
   function announceDrawn() {
     const live = document.getElementById("daily-live");
     const nameEl = document.getElementById("daily-card-name");
@@ -45,7 +97,141 @@ window.TecnoDailyDraw = (() => {
     live.textContent = `${badge}: ${nameEl.textContent}`.trim();
   }
 
-  function renderDrawnCard(cardId, animate = false) {
+  function buildFacts(card, ui) {
+    const f = ui.facts || {};
+    const out = [];
+    const isMajor = card.arcana === "maior" || card.id < 22;
+    out.push({
+      id: "arcana",
+      label: f.arcana || "Arcana",
+      value: isMajor ? f.major || "Major" : f.minor || "Minor",
+    });
+
+    if (isMajor) {
+      const n = typeof card.numero === "number" ? card.numero : card.id;
+      out.push({
+        id: "number",
+        label: f.number || "Number",
+        value: ROMAN_MAJORS[n] ?? String(n),
+      });
+    } else if (typeof card.numero === "number" && card.numero >= 1 && card.numero <= 10) {
+      out.push({
+        id: "number",
+        label: f.number || "Number",
+        value: String(card.numero),
+      });
+    }
+
+    if (card.astro) {
+      out.push({
+        id: "astro",
+        label: f.astro || "Astrology",
+        value: card.astro,
+      });
+    }
+
+    if (card.element && ui.elements && ui.elements[card.element]) {
+      out.push({
+        id: "element",
+        label: f.element || "Element",
+        value: ui.elements[card.element],
+      });
+    }
+    return out;
+  }
+
+  function renderFicha(card, ui, locale) {
+    const root = document.getElementById("daily-ficha");
+    if (!root) return;
+
+    const noTrack = NO_TRACK_LOCALES.has(locale);
+    root.classList.toggle("ficha-no-track", noTrack);
+
+    const folder = pad2(card.id);
+    const thumbSrc = `/assets/bauhaus/thumbs/${folder}.webp`;
+    const kicker = ui.kicker || "Single card";
+    const keywords = Array.isArray(card.keywords) ? card.keywords : [];
+    const keywordsStr = keywords.join("\u00A0· ");
+    const keywordsAria = `${ui.facts?.keywords || "Keywords"}: ${keywords.join(", ")}`;
+    const facts = buildFacts(card, ui);
+
+    const factsHtml = facts.length
+      ? `<div class="ficha-facts" data-count="${facts.length}">${facts
+          .map(
+            (fact) => `
+          <div class="ficha-fact">
+            <span class="ficha-fact-label">${escapeHtml(fact.label)}</span>
+            <span class="ficha-fact-value">${escapeHtml(fact.value)}</span>
+          </div>`
+          )
+          .join("")}</div>`
+      : "";
+
+    const headings = ui.headings || {};
+    const sections = Array.isArray(card.sections) && card.sections.length
+      ? card.sections
+      : card.teaser
+      ? [{ kind: "about", paragraphs: [card.teaser] }]
+      : [];
+
+    const sectionsHtml = sections
+      .map((sec) => {
+        const title = headings[sec.kind] || sec.kind;
+        let bodyHtml = "";
+        if (sec.kind === "lightShadow" && sec.light && sec.shadow) {
+          bodyHtml = `
+            <div class="ficha-body ficha-body-flush">
+              <p><strong class="ficha-lead-in">${escapeHtml(ui.lightLeadIn || "Light: ")}</strong>${escapeHtml(sec.light)}</p>
+              <p><strong class="ficha-lead-in">${escapeHtml(ui.shadowLeadIn || "Shadow: ")}</strong>${escapeHtml(sec.shadow)}</p>
+            </div>`;
+        } else if (sec.kind === "advice") {
+          bodyHtml = `
+            <div class="ficha-advice">
+              <div class="ficha-body ficha-body-flush">
+                ${(sec.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+              </div>
+            </div>`;
+        } else {
+          const flush = sec.kind === "question" || sec.kind === "lightShadow";
+          bodyHtml = `
+            <div class="ficha-body${flush ? " ficha-body-flush" : ""}">
+              ${(sec.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+            </div>`;
+        }
+
+        return `
+          <section class="ficha-section" data-kind="${escapeHtml(sec.kind)}">
+            <div class="ficha-sec-head">
+              <h4 class="ficha-sec-title">${escapeHtml(title)}</h4>
+              <span class="ficha-sec-rule" aria-hidden="true"></span>
+            </div>
+            ${bodyHtml}
+          </section>`;
+      })
+      .join("");
+
+    root.innerHTML = `
+      <header class="ficha-plate">
+        <div class="ficha-plate-top">
+          <div class="ficha-thumb-wrap" aria-hidden="true">
+            <img class="ficha-thumb" src="${thumbSrc}" alt="" width="240" height="411" decoding="async">
+          </div>
+          <div class="ficha-plate-meta">
+            <p class="ficha-kicker">${escapeHtml(kicker)}</p>
+            <h3 class="ficha-card-name" id="daily-card-name" tabindex="-1">${escapeHtml(card.name)}</h3>
+            ${card.subtitle ? `<p class="ficha-subtitle">${escapeHtml(card.subtitle)}</p>` : ""}
+            ${keywords.length ? `<p class="ficha-keywords" aria-label="${escapeHtml(keywordsAria)}">${escapeHtml(keywordsStr)}</p>` : ""}
+          </div>
+        </div>
+        ${factsHtml}
+      </header>
+      <div class="ficha-sections">
+        ${sectionsHtml}
+      </div>
+    `;
+  }
+
+  async function renderDrawnCard(cardId, animate = false) {
     drawnCardId = cardId;
     const backWrap = document.getElementById("daily-back-wrap");
     const revealWrap = document.getElementById("daily-reveal-wrap");
@@ -53,12 +239,24 @@ window.TecnoDailyDraw = (() => {
     const drawnPanel = document.getElementById("daily-panel-drawn");
     if (!backWrap || !revealWrap || !idlePanel || !drawnPanel) return;
 
+    const folder = pad2(cardId);
+    const layerUrls = [
+      `/assets/bauhaus/${folder}/l0.webp`,
+      `/assets/bauhaus/${folder}/l1.webp`,
+      `/assets/bauhaus/${folder}/l2.webp`,
+      `/assets/bauhaus/${folder}/l3.webp`,
+      `/assets/bauhaus/frame.webp`,
+      `/assets/bauhaus/thumbs/${folder}.webp`,
+    ];
+
+    // Preload and decode all card layers + ficha UI before revealing (prevents Fold black/white flash)
+    await Promise.all([preloadImages(layerUrls), loadFichaUi()]);
+
     backWrap.classList.add("hidden");
     revealWrap.classList.remove("hidden");
     idlePanel.classList.add("hidden");
     drawnPanel.classList.remove("hidden");
 
-    const folder = pad2(cardId);
     const cardEl = document.getElementById("daily-parallax-card");
     if (cardEl) {
       const tilt = cardEl.querySelector(".parallax-tilt");
@@ -75,48 +273,45 @@ window.TecnoDailyDraw = (() => {
             <text class="card-title" id="daily-card-ribbon" x="100.2" y="3085.6"></text>
           </svg>
         `;
+        if (animate) {
+          tilt.classList.remove("card-reveal-anim");
+          void tilt.offsetWidth;
+          tilt.classList.add("card-reveal-anim");
+        }
       }
-      if (animate) {
-        cardEl.classList.remove("card-reveal-anim");
-        void cardEl.offsetWidth;
-        cardEl.classList.add("card-reveal-anim");
-      }
-      cardEl._parallaxAttached = false;
       if (window.TecnoParallax) window.TecnoParallax.attach(cardEl);
     }
 
-    updateCardText();
+    await updateCardText();
   }
 
-  function updateCardText() {
+  async function updateCardText() {
     if (drawnCardId === null) return;
+    const allUi = await loadFichaUi();
+    const locale = window.TecnoI18n ? window.TecnoI18n.getLang() : "en";
+    const ui = allUi[locale] || allUi.en || {};
     const cards = window.TecnoI18n ? window.TecnoI18n.getCards() : [];
-    const card = cards.find((c) => c.id === drawnCardId);
-    const nameEl = document.getElementById("daily-card-name");
-    const ribbonEl = document.getElementById("daily-card-ribbon");
-    const arcanaEl = document.getElementById("daily-card-arcana");
-    const teaserEl = document.getElementById("daily-card-teaser");
+    const card = cards.find((c) => c.id === drawnCardId) || {
+      id: drawnCardId,
+      name: `Card #${drawnCardId}`,
+      arcana: drawnCardId < 22 ? "maior" : "menor",
+      numero: drawnCardId,
+      sections: [],
+    };
 
-    const name = card ? card.name : `Card #${drawnCardId}`;
-    if (nameEl) nameEl.textContent = name;
-    if (ribbonEl) ribbonEl.textContent = name;
+    const ribbonEl = document.getElementById("daily-card-ribbon");
+    if (ribbonEl) ribbonEl.textContent = card.name;
     const numEl = document.getElementById("daily-card-num");
     if (numEl) numEl.textContent = window.TecnoCardTitles ? window.TecnoCardTitles.numberFor(drawnCardId) : "";
     if (window.TecnoCardTitles) window.TecnoCardTitles.fitAll();
-    if (arcanaEl && window.TecnoI18n) {
-      const isMajor = card ? card.arcana === "maior" : drawnCardId < 22;
-      arcanaEl.textContent = isMajor ? window.TecnoI18n.t("daily.majorArcana") : window.TecnoI18n.t("daily.minorArcana");
-    }
-    if (teaserEl) {
-      teaserEl.textContent = card && card.teaser ? card.teaser : "";
-    }
+
+    renderFicha(card, ui, locale);
   }
 
   function focusDrawnCard() {
     const nameEl = document.getElementById("daily-card-name");
     if (!nameEl) return;
     if (!nameEl.hasAttribute("tabindex")) nameEl.setAttribute("tabindex", "-1");
-    // Wait a frame so the revealed panel is laid out before moving focus
     requestAnimationFrame(() => {
       nameEl.focus({ preventScroll: true });
       nameEl.scrollIntoView({ block: "nearest", behavior: "auto" });
@@ -124,10 +319,10 @@ window.TecnoDailyDraw = (() => {
     });
   }
 
-  function triggerDraw() {
+  async function triggerDraw() {
     const existing = readSaved();
     if (existing !== null) {
-      renderDrawnCard(existing, false);
+      await renderDrawnCard(existing, false);
       focusDrawnCard();
       return;
     }
@@ -135,11 +330,27 @@ window.TecnoDailyDraw = (() => {
     crypto.getRandomValues(rand);
     const picked = rand[0] % 78;
     saveDraw(picked);
-    renderDrawnCard(picked, true);
+    await renderDrawnCard(picked, true);
     focusDrawnCard();
     if (typeof gtag === "function") {
       gtag("event", "daily_card_draw", { card_id: picked });
     }
+  }
+
+  function bindDownloadCta() {
+    const cta = document.getElementById("daily-download-cta");
+    if (!cta) return;
+    cta.addEventListener("click", (e) => {
+      const target = document.getElementById("download");
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      const firstLink = target.querySelector("a, button") || target;
+      if (!firstLink.hasAttribute("tabindex") && firstLink === target) {
+        target.setAttribute("tabindex", "-1");
+      }
+      setTimeout(() => firstLink.focus({ preventScroll: true }), 450);
+    });
   }
 
   function init() {
@@ -147,6 +358,7 @@ window.TecnoDailyDraw = (() => {
     const drawBtn = document.getElementById("daily-draw-btn");
     if (backBtn) backBtn.addEventListener("click", triggerDraw);
     if (drawBtn) drawBtn.addEventListener("click", triggerDraw);
+    bindDownloadCta();
 
     const saved = readSaved();
     if (saved !== null) {

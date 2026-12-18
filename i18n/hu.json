@@ -58,8 +58,8 @@
     "drawnBadge": "A mai lap",
     "limitNotice": "Ma már kihúztad a napi webes lapodat. Gyere vissza holnap – vagy töltsd le az ingyenes offline appot korlátlan húzásokért, többféle kirakásért és teljes értelmezésekért.",
     "teaserCtaTitle": "Szeretnéd a teljes értelmezést?",
-    "teaserCtaBody": "Ez a webes asztal a lapod nyitó gondolatát mutatja. Töltsd le az ingyenes Tecno Tarot appot: olvasd el a teljes értelmezést, mentsd el a naplódat, és húzz annyi lapot, amennyit csak szeretnél.",
-    "teaserCtaButton": "Nézd meg, mit kínál az ingyenes app",
+    "teaserCtaBody": "Töltsd le a teljes alkalmazást, hogy hozzáférj az exkluzív paklikhoz, a generatív ambient zenéhez, a húzási előzményekhez és még sok máshoz.",
+    "teaserCtaButton": "Töltsd le a teljes alkalmazást",
     "majorArcana": "Nagy Arkánum",
     "minorArcana": "Kis Arkánum",
     "tiltHint": "Mozgasd a mutatót vagy döntsd meg a készüléket a 3D rétegek felfedezéséhez"
@@ -99,28 +99,28 @@
     "subtitle": "A weboldal naponta egy Bauhaus lapot kínál betekintésként a projektbe. Az ingyenes app a teljes, elmélyülésre hívó asztalt a zsebedbe és a számítógépedre hozza.",
     "items": [
       {
-        "title": "Korlátlan napi húzás",
-        "body": "Húzz naponta annyi lapot, amennyit csak szeretnél, bármelyik saját paklidból, napi korlát nélkül."
+        "title": "Korlátlan napi húzások",
+        "body": "Húzz annyi lapot naponta, amennyit csak szeretnél, bármelyik paklidból, napi korlát nélkül."
       },
       {
-        "title": "Többféle tarot kirakás",
-        "body": "Egylapos húzás, háromlapos kirakások, tematikus elrendezések és személyes tarot napló."
+        "title": "Többféle tarotkirakás",
+        "body": "Egylapos és háromlapos kirakások, tematikus elrendezések, valamint előzmények minden húzott lapról."
       },
       {
-        "title": "Valódi 3D a telefon giroszkópjával",
-        "body": "A készülék natív mozgásérzékelői könnyedén elmozdítják a festett rétegeket, ahogy megdöntöd a telefonod."
+        "title": "Valódi telefonos giroszkópos 3D",
+        "body": "A beépített mozgásérzékelők minden festett réteget finoman elmozdítanak, ahogy döntöd a telefont."
       },
       {
         "title": "Teljes paklik és teljes értelmezések",
-        "body": "Olvasd el mind a 78 lap teljes, többszintű értelmezését 30 nyelven."
+        "body": "Olvasd el mind a 78 lap többszintű, teljes értelmezését 30 nyelven."
       },
       {
         "title": "100% offline és privát",
-        "body": "Repülőn és hálózaton kívül is működik. Nulla reklám, nulla követés, nulla előfizetés."
+        "body": "Repülőn és térerő nélkül is működik. Nulla hirdetés, nulla nyomkövetés, nulla előfizetés."
       },
       {
-        "title": "Teljes generatív hangterek",
-        "body": "Minden pakli saját, folyamatosan alakuló generatív ambient zenét szólaltat meg, térhatású hangszórós lejátszással."
+        "title": "Teljes generatív hangtájak",
+        "body": "Minden paklihoz saját, folyamatosan alakuló generatív ambient zene szól, térhatású hangszórós megjelenítéssel."
       }
     ],
     "comingSoonBanner": "Hamarosan iOS-re, Androidra, Macre és Windowsra."

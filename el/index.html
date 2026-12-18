@@ -363,6 +363,7 @@
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">Η σημερινή κάρτα</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Τράβηξες ήδη τη σημερινή σου κάρτα στο web. Έλα ξανά αύριο — ή κατέβασε τη δωρεάν εφαρμογή χωρίς σύνδεση για απεριόριστα τραβήγματα, πολλαπλές διατάξεις και πλήρεις αναγνώσεις.</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">Θέλεις την πλήρη ανάγνωση;</h3>
-                    <p data-i18n="daily.teaserCtaBody">Αυτό το τραπέζι στο web δείχνει τον εισαγωγικό στοχασμό της κάρτας σου. Κατέβασε τη δωρεάν εφαρμογή Tecno Tarot για να διαβάσεις την πλήρη ερμηνεία, να κρατάς το ημερολόγιό σου και να τραβάς όσες κάρτες θέλεις.</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">Κατεβάστε την πλήρη εφαρμογή για πρόσβαση σε αποκλειστικά deck, γενετική ambient μουσική, ιστορικό κληρώσεων και πολλά ακόμη.</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">Δες τι περιέχει η δωρεάν εφαρμογή</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">Κατεβάστε την πλήρη εφαρμογή</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Απεριόριστα τραβήγματα κάθε μέρα</h3><p>Τράβηξε όσες κάρτες θέλεις κάθε μέρα, σε όλες τις τράπουλες που έχεις, χωρίς ημερήσιο όριο.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Πολλαπλές διατάξεις ταρώ</h3><p>Μία κάρτα, διατάξεις τριών καρτών, θεματικά σχήματα και προσωπικό ημερολόγιο αναγνώσεων.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Πραγματικό 3D με το γυροσκόπιο του κινητού</h3><p>Οι εγγενείς αισθητήρες κίνησης της συσκευής μετακινούν αβίαστα κάθε ζωγραφισμένο στρώμα καθώς γέρνεις το κινητό σου.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Πλήρεις τράπουλες &amp; ολοκληρωμένες αναγνώσεις</h3><p>Διάβασε την πλήρη, πολυεπίπεδη ερμηνεία και των 78 καρτών σε 30 γλώσσες.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% χωρίς σύνδεση &amp; ιδιωτικό</h3><p>Λειτουργεί σε πτήσεις και μακριά από κάθε δίκτυο. Μηδέν διαφημίσεις, μηδέν παρακολούθηση, μηδέν συνδρομές.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Πλήρη γενετικά ηχοτοπία</h3><p>Κάθε τράπουλα παίζει τη δική της εξελισσόμενη γενετική ambient μουσική, με χωρική απόδοση στα ηχεία.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Απεριόριστες ημερήσιες κληρώσεις</h3><p>Τραβήξτε όσες κάρτες θέλετε κάθε μέρα, από κάθε deck που διαθέτετε, χωρίς ημερήσιο όριο.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Πολλαπλές διατάξεις ταρώ</h3><p>Μία κάρτα, διατάξεις τριών καρτών, θεματικές διατάξεις και ιστορικό κάθε κάρτας που τραβάτε.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Πραγματικό γυροσκόπιο κινητού για 3D</h3><p>Οι εγγενείς αισθητήρες κίνησης μετατοπίζουν κάθε ζωγραφισμένο στρώμα αβίαστα καθώς γέρνετε το κινητό.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Πλήρη deck &amp; ολοκληρωμένες αναγνώσεις</h3><p>Διαβάστε την πλήρη ερμηνεία πολλαπλών επιπέδων και για τις 78 κάρτες, σε 30 γλώσσες.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% χωρίς σύνδεση &amp; ιδιωτικό</h3><p>Λειτουργεί σε αεροπλάνα και μακριά από δίκτυο. Μηδέν διαφημίσεις, μηδέν παρακολούθηση, μηδέν συνδρομές.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Πλήρη γενετικά ηχητικά τοπία</h3><p>Κάθε deck παίζει τη δική του εξελισσόμενη γενετική ambient μουσική με χωρική απόδοση στα ηχεία.</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">Σύντομα διαθέσιμο σε iOS, Android, Mac και Windows.</div>
         </div>
@@ -560,6 +555,7 @@
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

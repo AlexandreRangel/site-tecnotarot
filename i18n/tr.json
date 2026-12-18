@@ -58,8 +58,8 @@
     "drawnBadge": "Bugünün kartı",
     "limitNotice": "Bugünkü web kartınızı çektiniz. Yarın tekrar gelin — ya da sınırsız kart çekimi, farklı açılımlar ve eksiksiz yorumlar için ücretsiz çevrimdışı uygulamayı edinin.",
     "teaserCtaTitle": "Yorumun tamamını mı istiyorsunuz?",
-    "teaserCtaBody": "Bu web masası, kartınıza dair giriş niteliğinde bir tefekkür sunar. Yorumun tamamını okumak, günlüğünüzü kaydetmek ve dilediğiniz kadar kart çekmek için ücretsiz Tecno Tarot uygulamasını indirin.",
-    "teaserCtaButton": "Ücretsiz uygulamada neler var?",
+    "teaserCtaBody": "Özel desteler, üretken ambient müzik, çekim geçmişi ve daha fazlasına erişmek için uygulamanın tam sürümünü indirin.",
+    "teaserCtaButton": "Tam uygulamayı indirin",
     "majorArcana": "Büyük Arkana",
     "minorArcana": "Küçük Arkana",
     "tiltHint": "3D katmanları keşfetmek için imleci hareket ettirin ya da cihazı eğin"
@@ -100,27 +100,27 @@
     "items": [
       {
         "title": "Sınırsız günlük kart çekimi",
-        "body": "Sahip olduğunuz tüm destelerde, günlük sınır olmadan her gün dilediğiniz kadar kart çekin."
+        "body": "Sahip olduğunuz tüm desteler arasında her gün istediğiniz kadar kart çekin; günlük sınır yok."
       },
       {
-        "title": "Birden çok tarot açılımı",
-        "body": "Tek kart, üç kartlık açılımlar, tematik düzenler ve kişisel okuma günlüğü."
+        "title": "Birden fazla tarot açılımı",
+        "body": "Tek kart, üç kartlık açılımlar, temalı dizilimler ve çektiğiniz her kartın geçmişi."
       },
       {
-        "title": "Gerçek telefon jiroskopuyla 3D",
-        "body": "Yerel donanım hareket sensörleri, telefonunuzu eğdikçe her boyalı katmanı zahmetsizce kaydırır."
+        "title": "Gerçek jiroskopla 3D",
+        "body": "Telefonunuzu eğdikçe cihazın donanım hareket sensörleri, boyalı her katmanı zahmetsizce kaydırır."
       },
       {
         "title": "Eksiksiz desteler ve tam yorumlar",
-        "body": "78 kartın tamamı için çok katmanlı yorumu 30 dilde eksiksiz okuyun."
+        "body": "78 kartın tamamı için çok katmanlı yorumun tamamını 30 dilde okuyun."
       },
       {
-        "title": "%100 çevrimdışı ve gizli",
-        "body": "Uçakta ve şebeke dışında çalışır. Sıfır reklam, sıfır takip, sıfır abonelik."
+        "title": "%100 çevrimdışı ve gizlilik odaklı",
+        "body": "Uçakta ve internetin olmadığı yerlerde de çalışır. Sıfır reklam, sıfır takip, sıfır abonelik."
       },
       {
         "title": "Eksiksiz üretken ses manzaraları",
-        "body": "Her deste, uzamsal hoparlör işlemeyle kendi evrilen üretken ambient müziğini çalar."
+        "body": "Her deste, mekânsal hoparlör işlemesiyle kendi gelişen üretken ambient müziğini çalar."
       }
     ],
     "comingSoonBanner": "Çok yakında iOS, Android, Mac ve Windows'ta."

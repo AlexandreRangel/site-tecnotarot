@@ -58,8 +58,8 @@
     "drawnBadge": "Dzisiejsza karta",
     "limitNotice": "Twoja karta dnia w przeglądarce została już wyciągnięta. Wróć jutro — albo pobierz darmową aplikację offline, by wyciągać karty bez ograniczeń, korzystać z wielu rozkładów i czytać pełne interpretacje.",
     "teaserCtaTitle": "Chcesz pełnego odczytu?",
-    "teaserCtaBody": "Ten stół w przeglądarce pokazuje wstępną refleksję Twojej karty. Pobierz darmową aplikację Tecno Tarot, aby przeczytać pełną interpretację, prowadzić dziennik i wyciągać tyle kart, ile zechcesz.",
-    "teaserCtaButton": "Zobacz, co oferuje darmowa aplikacja",
+    "teaserCtaBody": "Pobierz pełną aplikację, aby uzyskać dostęp do ekskluzywnych talii, generatywnej muzyki ambient, historii losowań i nie tylko.",
+    "teaserCtaButton": "Pobierz pełną aplikację",
     "majorArcana": "Arkana Wielkie",
     "minorArcana": "Arkana Małe",
     "tiltHint": "Porusz kursorem lub przechyl urządzenie, by odkryć warstwy 3D"
@@ -99,28 +99,28 @@
     "subtitle": "Strona oferuje jedną kartę Bauhaus dziennie jako okno na projekt. Darmowa aplikacja przenosi pełny, kontemplacyjny stół do Twojej kieszeni i na komputer.",
     "items": [
       {
-        "title": "Karty bez dziennego limitu",
-        "body": "Wyciągaj każdego dnia tyle kart, ile chcesz, ze wszystkich posiadanych talii."
+        "title": "Nieograniczone codzienne losowania",
+        "body": "Losuj tyle kart dziennie, ile chcesz, z każdej posiadanej talii, bez dziennego limitu."
       },
       {
-        "title": "Wiele rozkładów tarota",
-        "body": "Pojedyncza karta, rozkłady trzech kart, układy tematyczne i osobisty dziennik odczytów."
+        "title": "Różne układy tarota",
+        "body": "Pojedyncza karta, układy trzech kart, układy tematyczne oraz historia każdej wylosowanej karty."
       },
       {
-        "title": "Prawdziwe 3D z żyroskopu telefonu",
+        "title": "Prawdziwy żyroskop telefonu w 3D",
         "body": "Natywne czujniki ruchu płynnie przesuwają każdą malowaną warstwę, gdy przechylasz telefon."
       },
       {
-        "title": "Kompletne talie i pełne odczyty",
+        "title": "Kompletne talie i pełne interpretacje",
         "body": "Czytaj pełną, wielopoziomową interpretację wszystkich 78 kart w 30 językach."
       },
       {
-        "title": "100% offline i prywatnie",
+        "title": "W 100% offline i prywatnie",
         "body": "Działa w samolocie i z dala od sieci. Zero reklam, zero śledzenia, zero subskrypcji."
       },
       {
         "title": "Pełne generatywne pejzaże dźwiękowe",
-        "body": "Każda talia gra własną, ewoluującą generatywną muzykę ambient z przestrzennym brzmieniem na głośnikach."
+        "body": "Każda talia gra własną, stale zmieniającą się generatywną muzykę ambient z przestrzennym renderowaniem dźwięku."
       }
     ],
     "comingSoonBanner": "Już wkrótce na iOS, Androida, Maca i Windows."

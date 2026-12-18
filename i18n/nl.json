@@ -58,8 +58,8 @@
     "drawnBadge": "Kaart van vandaag",
     "limitNotice": "Je hebt je dagkaart op het web getrokken. Kom morgen terug — of download de gratis offline app voor onbeperkt kaarten trekken, meerdere leggingen en volledige duidingen.",
     "teaserCtaTitle": "Wil je de volledige duiding?",
-    "teaserCtaBody": "Deze webtafel toont de inleidende reflectie van je kaart. Download de gratis Tecno Tarot-app om de volledige interpretatie te lezen, je dagboek te bewaren en zoveel kaarten te trekken als je wilt.",
-    "teaserCtaButton": "Bekijk wat de gratis app biedt",
+    "teaserCtaBody": "Download de volledige app voor toegang tot exclusieve decks, generatieve ambientmuziek, trekgeschiedenis en meer.",
+    "teaserCtaButton": "Download de volledige app",
     "majorArcana": "Grote Arcana",
     "minorArcana": "Kleine Arcana",
     "tiltHint": "Beweeg de aanwijzer of kantel om de 3D-lagen te verkennen"
@@ -99,28 +99,28 @@
     "subtitle": "De website biedt één Bauhaus-kaart per dag als venster op het project. De gratis app brengt de volledige contemplatieve tafel naar je broekzak en je computer.",
     "items": [
       {
-        "title": "Onbeperkt kaarten trekken",
-        "body": "Trek elke dag zoveel kaarten als je wilt, uit al je decks, zonder daglimiet."
+        "title": "Onbeperkt dagelijks kaarten trekken",
+        "body": "Trek elke dag zoveel kaarten als je wilt, uit elk deck dat je bezit, zonder dagelijkse limiet."
       },
       {
-        "title": "Meerdere tarotleggingen",
-        "body": "Eén kaart, leggingen met drie kaarten, thematische leggingen en een persoonlijk tarotdagboek."
+        "title": "Meerdere tarotlegpatronen",
+        "body": "Eén kaart, legpatronen met drie kaarten, thematische legpatronen en een geschiedenis van elke kaart die je trekt."
       },
       {
-        "title": "Echte 3D via je gyroscoop",
-        "body": "De bewegingssensoren van je telefoon verschuiven moeiteloos elke geschilderde laag terwijl je kantelt."
+        "title": "Echte 3D met de gyroscoop van je telefoon",
+        "body": "Ingebouwde bewegingssensoren laten elke geschilderde laag moeiteloos meebewegen wanneer je je telefoon kantelt."
       },
       {
-        "title": "Complete decks & volledige duidingen",
-        "body": "Lees de volledige, gelaagde interpretatie van alle 78 kaarten in 30 talen."
+        "title": "Volledige decks & uitgebreide kaartduidingen",
+        "body": "Lees de complete duiding op meerdere niveaus voor alle 78 kaarten, in 30 talen."
       },
       {
         "title": "100% offline & privé",
-        "body": "Werkt in het vliegtuig en ver van elk netwerk. Geen advertenties, geen tracking, geen abonnementen."
+        "body": "Werkt in het vliegtuig en ver van de bewoonde wereld. Geen advertenties, geen tracking, geen abonnementen."
       },
       {
-        "title": "Volledige generatieve klanklandschappen",
-        "body": "Elk deck speelt zijn eigen, steeds evoluerende generatieve ambient muziek, ruimtelijk weergegeven via je speakers."
+        "title": "Volledige generatieve soundscapes",
+        "body": "Elk deck heeft zijn eigen, steeds evoluerende generatieve ambientmuziek, met ruimtelijke weergave via je speakers."
       }
     ],
     "comingSoonBanner": "Binnenkort op iOS, Android, Mac en Windows."

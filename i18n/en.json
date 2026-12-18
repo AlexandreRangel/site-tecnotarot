@@ -58,8 +58,8 @@
     "drawnBadge": "Today's card",
     "limitNotice": "You have drawn your daily web card. Come back tomorrow — or get the free offline app for unlimited draws, multiple spreads, and full readings.",
     "teaserCtaTitle": "Want the complete reading?",
-    "teaserCtaBody": "This web table shows the opening reflection of your card. Download the free Tecno Tarot app to read the full interpretation, save your journal, and draw as many cards as you wish.",
-    "teaserCtaButton": "See what's in the free app",
+    "teaserCtaBody": "Download the complete app to gain access to exclusive decks, generative ambient music, draw history, and more.",
+    "teaserCtaButton": "Download the complete app",
     "majorArcana": "Major Arcana",
     "minorArcana": "Minor Arcana",
     "tiltHint": "Move pointer or tilt to explore 3D layers"
@@ -104,7 +104,7 @@
       },
       {
         "title": "Multiple tarot spreads",
-        "body": "Single card, three-card spreads, thematic layouts, and a personal reading journal."
+        "body": "Single card, three-card spreads, thematic layouts, and a history of every card you draw."
       },
       {
         "title": "Real phone gyroscope 3D",

@@ -58,8 +58,8 @@
     "drawnBadge": "Dagens kort",
     "limitNotice": "Du har trukket dagens webkort. Kom tilbage i morgen — eller hent den gratis offline-app for ubegrænsede træk, flere lægninger og komplette læsninger.",
     "teaserCtaTitle": "Vil du have hele læsningen?",
-    "teaserCtaBody": "Dette webbord viser den indledende refleksion over dit kort. Hent den gratis Tecno Tarot-app for at læse hele fortolkningen, gemme din journal og trække så mange kort, du ønsker.",
-    "teaserCtaButton": "Se, hvad den gratis app indeholder",
+    "teaserCtaBody": "Download den komplette app for at få adgang til eksklusive decks, generativ ambientmusik, trækhistorik og meget mere.",
+    "teaserCtaButton": "Download den komplette app",
     "majorArcana": "Store Arkana",
     "minorArcana": "Små Arkana",
     "tiltHint": "Bevæg markøren eller vip for at udforske 3D-lagene"
@@ -100,27 +100,27 @@
     "items": [
       {
         "title": "Ubegrænsede daglige træk",
-        "body": "Træk så mange kort, du vil, hver dag, på tværs af alle dine kortspil, uden daglig grænse."
+        "body": "Træk lige så mange kort, du vil, hver dag, på tværs af alle dine decks – uden daglig grænse."
       },
       {
         "title": "Flere tarotlægninger",
-        "body": "Enkeltkort, lægninger med tre kort, tematiske opstillinger og en personlig læsningsjournal."
+        "body": "Enkeltkort, trekortslægninger, tematiske lægninger og en historik over hvert kort, du trækker."
       },
       {
         "title": "Ægte 3D med telefonens gyroskop",
-        "body": "Telefonens indbyggede bevægelsessensorer forskyder ubesværet hvert malet lag, når du vipper den."
+        "body": "Telefonens indbyggede bevægelsessensorer får hvert malede lag til at glide ubesværet, når du vipper telefonen."
       },
       {
-        "title": "Komplette kortspil & fulde læsninger",
-        "body": "Læs den komplette fortolkning i flere niveauer for alle 78 kort på 30 sprog."
+        "title": "Komplette decks og fulde læsninger",
+        "body": "Læs den komplette fortolkning på flere niveauer for alle 78 kort på 30 sprog."
       },
       {
-        "title": "100 % offline & privat",
-        "body": "Fungerer i flyet og langt fra nettet. Ingen reklamer, ingen sporing, ingen abonnementer."
+        "title": "100 % offline og privat",
+        "body": "Virker i fly og langt fra nettet. Ingen reklamer, ingen sporing, ingen abonnementer."
       },
       {
-        "title": "Fulde generative lydbilleder",
-        "body": "Hvert kortspil spiller sin egen foranderlige, generative ambient musik med rumlig gengivelse i højttalerne."
+        "title": "Fulde generative lydlandskaber",
+        "body": "Hvert deck spiller sin egen udviklende, generative ambientmusik med rumlig højttalergengivelse."
       }
     ],
     "comingSoonBanner": "Kommer snart til iOS, Android, Mac og Windows."

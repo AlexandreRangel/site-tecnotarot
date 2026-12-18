@@ -1,0 +1,872 @@
+{
+  "en": {
+    "kicker": "Single card",
+    "headings": {
+      "about": "About the card",
+      "lightShadow": "Light and shadow",
+      "advice": "Advice",
+      "question": "To reflect on",
+      "symbols": "Symbols",
+      "tradition": "In the tradition",
+      "closing": "To take with you"
+    },
+    "lightLeadIn": "Light: ",
+    "shadowLeadIn": "Shadow: ",
+    "facts": {
+      "arcana": "Arcana",
+      "major": "Major",
+      "minor": "Minor",
+      "number": "Number",
+      "astro": "Astrology",
+      "element": "Element",
+      "keywords": "Keywords"
+    },
+    "elements": {
+      "fogo": "Fire",
+      "agua": "Water",
+      "terra": "Earth",
+      "ar": "Air"
+    }
+  },
+  "pt-BR": {
+    "kicker": "Carta única",
+    "headings": {
+      "about": "Sobre a carta",
+      "lightShadow": "Luz e sombra",
+      "advice": "Conselho",
+      "question": "Para refletir",
+      "symbols": "Símbolos",
+      "tradition": "Na tradição",
+      "closing": "Para levar"
+    },
+    "lightLeadIn": "Luz: ",
+    "shadowLeadIn": "Sombra: ",
+    "facts": {
+      "arcana": "Arcano",
+      "major": "Maior",
+      "minor": "Menor",
+      "number": "Número",
+      "astro": "Astro",
+      "element": "Elemento",
+      "keywords": "Palavras-chave"
+    },
+    "elements": {
+      "fogo": "Fogo",
+      "agua": "Água",
+      "terra": "Terra",
+      "ar": "Ar"
+    }
+  },
+  "es": {
+    "kicker": "Carta única",
+    "headings": {
+      "about": "Sobre la carta",
+      "lightShadow": "Luz y sombra",
+      "advice": "Consejo",
+      "question": "Para reflexionar",
+      "symbols": "Símbolos",
+      "tradition": "En la tradición",
+      "closing": "Para llevar"
+    },
+    "lightLeadIn": "Luz: ",
+    "shadowLeadIn": "Sombra: ",
+    "facts": {
+      "arcana": "Arcano",
+      "major": "Mayor",
+      "minor": "Menor",
+      "number": "Número",
+      "astro": "Astro",
+      "element": "Elemento",
+      "keywords": "Palabras clave"
+    },
+    "elements": {
+      "fogo": "Fuego",
+      "agua": "Agua",
+      "terra": "Tierra",
+      "ar": "Aire"
+    }
+  },
+  "fr": {
+    "kicker": "Carte seule",
+    "headings": {
+      "about": "À propos de la carte",
+      "lightShadow": "Lumière et ombre",
+      "advice": "Conseil",
+      "question": "Pour réfléchir",
+      "symbols": "Symboles",
+      "tradition": "Dans la tradition",
+      "closing": "À retenir"
+    },
+    "lightLeadIn": "Lumière : ",
+    "shadowLeadIn": "Ombre : ",
+    "facts": {
+      "arcana": "Arcane",
+      "major": "Majeur",
+      "minor": "Mineur",
+      "number": "Numéro",
+      "astro": "Astre",
+      "element": "Élément",
+      "keywords": "Mots-clés"
+    },
+    "elements": {
+      "fogo": "Feu",
+      "agua": "Eau",
+      "terra": "Terre",
+      "ar": "Air"
+    }
+  },
+  "de": {
+    "kicker": "Einzelkarte",
+    "headings": {
+      "about": "Über die Karte",
+      "lightShadow": "Licht und Schatten",
+      "advice": "Rat",
+      "question": "Zum Nachdenken",
+      "symbols": "Symbole",
+      "tradition": "In der Tradition",
+      "closing": "Zum Mitnehmen"
+    },
+    "lightLeadIn": "Licht: ",
+    "shadowLeadIn": "Schatten: ",
+    "facts": {
+      "arcana": "Arkanum",
+      "major": "Große",
+      "minor": "Kleine",
+      "number": "Zahl",
+      "astro": "Astrologie",
+      "element": "Element",
+      "keywords": "Schlüsselwörter"
+    },
+    "elements": {
+      "fogo": "Feuer",
+      "agua": "Wasser",
+      "terra": "Erde",
+      "ar": "Luft"
+    }
+  },
+  "it": {
+    "kicker": "Singola carta",
+    "headings": {
+      "about": "Informazioni sulla carta",
+      "lightShadow": "Luce e ombra",
+      "advice": "Consiglio",
+      "question": "Per riflettere",
+      "symbols": "Simboli",
+      "tradition": "Nella tradizione",
+      "closing": "Da portare con te"
+    },
+    "lightLeadIn": "Luce: ",
+    "shadowLeadIn": "Ombra: ",
+    "facts": {
+      "arcana": "Arcano",
+      "major": "Maggiore",
+      "minor": "Minore",
+      "number": "Numero",
+      "astro": "Astro",
+      "element": "Elemento",
+      "keywords": "Parole chiave"
+    },
+    "elements": {
+      "fogo": "Fuoco",
+      "agua": "Acqua",
+      "terra": "Terra",
+      "ar": "Aria"
+    }
+  },
+  "nl": {
+    "kicker": "Enkele kaart",
+    "headings": {
+      "about": "Over de kaart",
+      "lightShadow": "Licht en schaduw",
+      "advice": "Advies",
+      "question": "Ter overdenking",
+      "symbols": "Symbolen",
+      "tradition": "In de traditie",
+      "closing": "Om mee te nemen"
+    },
+    "lightLeadIn": "Licht: ",
+    "shadowLeadIn": "Schaduw: ",
+    "facts": {
+      "arcana": "Arcana",
+      "major": "Grote",
+      "minor": "Kleine",
+      "number": "Nummer",
+      "astro": "Astrologie",
+      "element": "Element",
+      "keywords": "Trefwoorden"
+    },
+    "elements": {
+      "fogo": "Vuur",
+      "agua": "Water",
+      "terra": "Aarde",
+      "ar": "Lucht"
+    }
+  },
+  "ru": {
+    "kicker": "Одна карта",
+    "headings": {
+      "about": "О карте",
+      "lightShadow": "Свет и тень",
+      "advice": "Совет",
+      "question": "Для размышления",
+      "symbols": "Символы",
+      "tradition": "В традиции",
+      "closing": "Возьмите с собой"
+    },
+    "lightLeadIn": "Свет: ",
+    "shadowLeadIn": "Тень: ",
+    "facts": {
+      "arcana": "Аркан",
+      "major": "Старший",
+      "minor": "Младший",
+      "number": "Номер",
+      "astro": "Астрология",
+      "element": "Стихия",
+      "keywords": "Ключевые слова"
+    },
+    "elements": {
+      "fogo": "Огонь",
+      "agua": "Вода",
+      "terra": "Земля",
+      "ar": "Воздух"
+    }
+  },
+  "ja": {
+    "kicker": "1枚のカード",
+    "headings": {
+      "about": "このカードについて",
+      "lightShadow": "光と影",
+      "advice": "アドバイス",
+      "question": "考えてみましょう",
+      "symbols": "象徴",
+      "tradition": "伝統において",
+      "closing": "心に留めて"
+    },
+    "lightLeadIn": "光：",
+    "shadowLeadIn": "影：",
+    "facts": {
+      "arcana": "アルカナ",
+      "major": "大",
+      "minor": "小",
+      "number": "番号",
+      "astro": "占星術",
+      "element": "エレメント",
+      "keywords": "キーワード"
+    },
+    "elements": {
+      "fogo": "火",
+      "agua": "水",
+      "terra": "地",
+      "ar": "風"
+    }
+  },
+  "ko": {
+    "kicker": "한 장의 카드",
+    "headings": {
+      "about": "이 카드에 대하여",
+      "lightShadow": "빛과 그림자",
+      "advice": "조언",
+      "question": "생각해 볼 점",
+      "symbols": "상징",
+      "tradition": "전통에서",
+      "closing": "마음에 담아갈 것"
+    },
+    "lightLeadIn": "빛: ",
+    "shadowLeadIn": "그림자: ",
+    "facts": {
+      "arcana": "아르카나",
+      "major": "메이저",
+      "minor": "마이너",
+      "number": "번호",
+      "astro": "점성술",
+      "element": "원소",
+      "keywords": "키워드"
+    },
+    "elements": {
+      "fogo": "불",
+      "agua": "물",
+      "terra": "흙",
+      "ar": "공기"
+    }
+  },
+  "zh-Hans": {
+    "kicker": "单张牌",
+    "headings": {
+      "about": "关于这张牌",
+      "lightShadow": "光与影",
+      "advice": "建议",
+      "question": "值得思索",
+      "symbols": "象征",
+      "tradition": "在传统中",
+      "closing": "随身带走"
+    },
+    "lightLeadIn": "光：",
+    "shadowLeadIn": "影：",
+    "facts": {
+      "arcana": "阿卡纳",
+      "major": "大",
+      "minor": "小",
+      "number": "数字",
+      "astro": "占星",
+      "element": "元素",
+      "keywords": "关键词"
+    },
+    "elements": {
+      "fogo": "火",
+      "agua": "水",
+      "terra": "土",
+      "ar": "风"
+    }
+  },
+  "zh-Hant": {
+    "kicker": "單張牌",
+    "headings": {
+      "about": "關於這張牌",
+      "lightShadow": "光與影",
+      "advice": "建議",
+      "question": "值得思索",
+      "symbols": "象徵",
+      "tradition": "在傳統中",
+      "closing": "帶著走"
+    },
+    "lightLeadIn": "光：",
+    "shadowLeadIn": "影：",
+    "facts": {
+      "arcana": "阿爾克那",
+      "major": "大",
+      "minor": "小",
+      "number": "編號",
+      "astro": "占星",
+      "element": "元素",
+      "keywords": "關鍵字"
+    },
+    "elements": {
+      "fogo": "火",
+      "agua": "水",
+      "terra": "土",
+      "ar": "風"
+    }
+  },
+  "ar": {
+    "kicker": "ورقة واحدة",
+    "headings": {
+      "about": "عن الورقة",
+      "lightShadow": "النور والظل",
+      "advice": "النصيحة",
+      "question": "للتأمل",
+      "symbols": "الرموز",
+      "tradition": "في التقليد",
+      "closing": "لتأخذ معك"
+    },
+    "lightLeadIn": "النور: ",
+    "shadowLeadIn": "الظل: ",
+    "facts": {
+      "arcana": "أركانا",
+      "major": "الكبرى",
+      "minor": "الصغرى",
+      "number": "الرقم",
+      "astro": "الفلك",
+      "element": "العنصر",
+      "keywords": "كلمات مفتاحية"
+    },
+    "elements": {
+      "fogo": "النار",
+      "agua": "الماء",
+      "terra": "الأرض",
+      "ar": "الهواء"
+    }
+  },
+  "tr": {
+    "kicker": "Tek kart",
+    "headings": {
+      "about": "Kart hakkında",
+      "lightShadow": "Işık ve gölge",
+      "advice": "Öğüt",
+      "question": "Düşünmek için",
+      "symbols": "Semboller",
+      "tradition": "Gelenekte",
+      "closing": "Yanına al"
+    },
+    "lightLeadIn": "Işık: ",
+    "shadowLeadIn": "Gölge: ",
+    "facts": {
+      "arcana": "Arkana",
+      "major": "Büyük",
+      "minor": "Küçük",
+      "number": "Sayı",
+      "astro": "Astroloji",
+      "element": "Unsur",
+      "keywords": "Anahtar sözcükler"
+    },
+    "elements": {
+      "fogo": "Ateş",
+      "agua": "Su",
+      "terra": "Toprak",
+      "ar": "Hava"
+    }
+  },
+  "pl": {
+    "kicker": "Pojedyncza karta",
+    "headings": {
+      "about": "O karcie",
+      "lightShadow": "Światło i cień",
+      "advice": "Rada",
+      "question": "Do przemyślenia",
+      "symbols": "Symbole",
+      "tradition": "W tradycji",
+      "closing": "Do zabrania"
+    },
+    "lightLeadIn": "Światło: ",
+    "shadowLeadIn": "Cień: ",
+    "facts": {
+      "arcana": "Arkan",
+      "major": "Wielki",
+      "minor": "Mały",
+      "number": "Numer",
+      "astro": "Ciało niebieskie",
+      "element": "Żywioł",
+      "keywords": "Słowa kluczowe"
+    },
+    "elements": {
+      "fogo": "Ogień",
+      "agua": "Woda",
+      "terra": "Ziemia",
+      "ar": "Powietrze"
+    }
+  },
+  "cs": {
+    "kicker": "Jedna karta",
+    "headings": {
+      "about": "O kartě",
+      "lightShadow": "Světlo a stín",
+      "advice": "Rada",
+      "question": "K zamyšlení",
+      "symbols": "Symboly",
+      "tradition": "V tradici",
+      "closing": "Co si odnést"
+    },
+    "lightLeadIn": "Světlo: ",
+    "shadowLeadIn": "Stín: ",
+    "facts": {
+      "arcana": "Arkána",
+      "major": "Velká",
+      "minor": "Malá",
+      "number": "Číslo",
+      "astro": "Astrologie",
+      "element": "Živel",
+      "keywords": "Klíčová slova"
+    },
+    "elements": {
+      "fogo": "Oheň",
+      "agua": "Voda",
+      "terra": "Země",
+      "ar": "Vzduch"
+    }
+  },
+  "da": {
+    "kicker": "Enkelt kort",
+    "headings": {
+      "about": "Om kortet",
+      "lightShadow": "Lys og skygge",
+      "advice": "Råd",
+      "question": "Til eftertanke",
+      "symbols": "Symboler",
+      "tradition": "I traditionen",
+      "closing": "At tage med"
+    },
+    "lightLeadIn": "Lys: ",
+    "shadowLeadIn": "Skygge: ",
+    "facts": {
+      "arcana": "Arcana",
+      "major": "Store",
+      "minor": "Lille",
+      "number": "Nummer",
+      "astro": "Astrologi",
+      "element": "Element",
+      "keywords": "Nøgleord"
+    },
+    "elements": {
+      "fogo": "Ild",
+      "agua": "Vand",
+      "terra": "Jord",
+      "ar": "Luft"
+    }
+  },
+  "el": {
+    "kicker": "Μία κάρτα",
+    "headings": {
+      "about": "Σχετικά με την κάρτα",
+      "lightShadow": "Φως και σκιά",
+      "advice": "Συμβουλή",
+      "question": "Για στοχασμό",
+      "symbols": "Σύμβολα",
+      "tradition": "Στην παράδοση",
+      "closing": "Να πάρεις μαζί σου"
+    },
+    "lightLeadIn": "Φως: ",
+    "shadowLeadIn": "Σκιά: ",
+    "facts": {
+      "arcana": "Αρκάνα",
+      "major": "Μεγάλη",
+      "minor": "Μικρή",
+      "number": "Αριθμός",
+      "astro": "Αστρολογία",
+      "element": "Στοιχείο",
+      "keywords": "Λέξεις-κλειδιά"
+    },
+    "elements": {
+      "fogo": "Φωτιά",
+      "agua": "Νερό",
+      "terra": "Γη",
+      "ar": "Αέρας"
+    }
+  },
+  "fi": {
+    "kicker": "Yksittäinen kortti",
+    "headings": {
+      "about": "Tietoja kortista",
+      "lightShadow": "Valo ja varjo",
+      "advice": "Neuvo",
+      "question": "Pohdittavaksi",
+      "symbols": "Symbolit",
+      "tradition": "Perinteessä",
+      "closing": "Mukaan otettavaksi"
+    },
+    "lightLeadIn": "Valo: ",
+    "shadowLeadIn": "Varjo: ",
+    "facts": {
+      "arcana": "Arkana",
+      "major": "Suuri",
+      "minor": "Pieni",
+      "number": "Numero",
+      "astro": "Astrologia",
+      "element": "Elementti",
+      "keywords": "Avainsanat"
+    },
+    "elements": {
+      "fogo": "Tuli",
+      "agua": "Vesi",
+      "terra": "Maa",
+      "ar": "Ilma"
+    }
+  },
+  "he": {
+    "kicker": "כרטה בודדת",
+    "headings": {
+      "about": "על הקלף",
+      "lightShadow": "אור וצל",
+      "advice": "עצה",
+      "question": "למחשבה",
+      "symbols": "סמלים",
+      "tradition": "במסורת",
+      "closing": "לקחת איתך"
+    },
+    "lightLeadIn": "אור: ",
+    "shadowLeadIn": "צל: ",
+    "facts": {
+      "arcana": "ארקאנה",
+      "major": "גדולה",
+      "minor": "קטנה",
+      "number": "מספר",
+      "astro": "אסטרולוגיה",
+      "element": "יסוד",
+      "keywords": "מילות מפתח"
+    },
+    "elements": {
+      "fogo": "אש",
+      "agua": "מים",
+      "terra": "אדמה",
+      "ar": "אוויר"
+    }
+  },
+  "hi": {
+    "kicker": "एकल कार्ड",
+    "headings": {
+      "about": "कार्ड के बारे में",
+      "lightShadow": "प्रकाश और छाया",
+      "advice": "सलाह",
+      "question": "चिंतन के लिए",
+      "symbols": "प्रतीक",
+      "tradition": "परंपरा में",
+      "closing": "साथ ले जाने के लिए"
+    },
+    "lightLeadIn": "प्रकाश: ",
+    "shadowLeadIn": "छाया: ",
+    "facts": {
+      "arcana": "आर्केना",
+      "major": "प्रमुख",
+      "minor": "लघु",
+      "number": "संख्या",
+      "astro": "ज्योतिष",
+      "element": "तत्व",
+      "keywords": "मुख्य शब्द"
+    },
+    "elements": {
+      "fogo": "अग्नि",
+      "agua": "जल",
+      "terra": "पृथ्वी",
+      "ar": "वायु"
+    }
+  },
+  "hu": {
+    "kicker": "Egyetlen kártya",
+    "headings": {
+      "about": "A kártyáról",
+      "lightShadow": "Fény és árnyék",
+      "advice": "Tanács",
+      "question": "Elmélkedésre",
+      "symbols": "Szimbólumok",
+      "tradition": "A hagyományban",
+      "closing": "Magaddal vinni"
+    },
+    "lightLeadIn": "Fény: ",
+    "shadowLeadIn": "Árnyék: ",
+    "facts": {
+      "arcana": "Arkána",
+      "major": "Nagy",
+      "minor": "Kis",
+      "number": "Szám",
+      "astro": "Asztrológia",
+      "element": "Elem",
+      "keywords": "Kulcsszavak"
+    },
+    "elements": {
+      "fogo": "Tűz",
+      "agua": "Víz",
+      "terra": "Föld",
+      "ar": "Levegő"
+    }
+  },
+  "id": {
+    "kicker": "Satu Kartu",
+    "headings": {
+      "about": "Tentang kartu",
+      "lightShadow": "Cahaya dan bayangan",
+      "advice": "Nasihat",
+      "question": "Untuk direnungkan",
+      "symbols": "Simbol",
+      "tradition": "Dalam tradisi",
+      "closing": "Untuk dibawa"
+    },
+    "lightLeadIn": "Cahaya: ",
+    "shadowLeadIn": "Bayangan: ",
+    "facts": {
+      "arcana": "Arkana",
+      "major": "Mayor",
+      "minor": "Minor",
+      "number": "Nomor",
+      "astro": "Astrologi",
+      "element": "Elemen",
+      "keywords": "Kata kunci"
+    },
+    "elements": {
+      "fogo": "Api",
+      "agua": "Air",
+      "terra": "Tanah",
+      "ar": "Udara"
+    }
+  },
+  "ms": {
+    "kicker": "Kad Tunggal",
+    "headings": {
+      "about": "Perihal kad",
+      "lightShadow": "Cahaya dan bayang",
+      "advice": "Nasihat",
+      "question": "Untuk direnung",
+      "symbols": "Simbol",
+      "tradition": "Dalam tradisi",
+      "closing": "Untuk dibawa"
+    },
+    "lightLeadIn": "Cahaya: ",
+    "shadowLeadIn": "Bayang: ",
+    "facts": {
+      "arcana": "Arkana",
+      "major": "Mayor",
+      "minor": "Minor",
+      "number": "Nombor",
+      "astro": "Astrologi",
+      "element": "Unsur",
+      "keywords": "Kata kunci"
+    },
+    "elements": {
+      "fogo": "Api",
+      "agua": "Air",
+      "terra": "Tanah",
+      "ar": "Udara"
+    }
+  },
+  "nb": {
+    "kicker": "Enkelt kort",
+    "headings": {
+      "about": "Om kortet",
+      "lightShadow": "Lys og skygge",
+      "advice": "Råd",
+      "question": "Til ettertanke",
+      "symbols": "Symboler",
+      "tradition": "I tradisjonen",
+      "closing": "Å ta med"
+    },
+    "lightLeadIn": "Lys: ",
+    "shadowLeadIn": "Skygge: ",
+    "facts": {
+      "arcana": "Arkana",
+      "major": "Stor",
+      "minor": "Liten",
+      "number": "Nummer",
+      "astro": "Astrologi",
+      "element": "Element",
+      "keywords": "Nøkkelord"
+    },
+    "elements": {
+      "fogo": "Ild",
+      "agua": "Vann",
+      "terra": "Jord",
+      "ar": "Luft"
+    }
+  },
+  "ro": {
+    "kicker": "O singură carte",
+    "headings": {
+      "about": "Despre carte",
+      "lightShadow": "Lumină și umbră",
+      "advice": "Sfat",
+      "question": "Pentru a reflecta",
+      "symbols": "Simboluri",
+      "tradition": "În tradiție",
+      "closing": "De luat cu tine"
+    },
+    "lightLeadIn": "Lumină: ",
+    "shadowLeadIn": "Umbră: ",
+    "facts": {
+      "arcana": "Arcan",
+      "major": "Major",
+      "minor": "Minor",
+      "number": "Număr",
+      "astro": "Astrologie",
+      "element": "Element",
+      "keywords": "Cuvinte-cheie"
+    },
+    "elements": {
+      "fogo": "Foc",
+      "agua": "Apă",
+      "terra": "Pământ",
+      "ar": "Aer"
+    }
+  },
+  "sv": {
+    "kicker": "Ett enda kort",
+    "headings": {
+      "about": "Om kortet",
+      "lightShadow": "Ljus och skugga",
+      "advice": "Råd",
+      "question": "Att fundera på",
+      "symbols": "Symboler",
+      "tradition": "I traditionen",
+      "closing": "Att ta med"
+    },
+    "lightLeadIn": "Ljus: ",
+    "shadowLeadIn": "Skugga: ",
+    "facts": {
+      "arcana": "Arkana",
+      "major": "Större",
+      "minor": "Mindre",
+      "number": "Nummer",
+      "astro": "Astrologi",
+      "element": "Element",
+      "keywords": "Nyckelord"
+    },
+    "elements": {
+      "fogo": "Eld",
+      "agua": "Vatten",
+      "terra": "Jord",
+      "ar": "Luft"
+    }
+  },
+  "th": {
+    "kicker": "ไพ่ใบเดียว",
+    "headings": {
+      "about": "เกี่ยวกับไพ่",
+      "lightShadow": "แสงและเงา",
+      "advice": "คำแนะนำ",
+      "question": "เพื่อไตร่ตรอง",
+      "symbols": "สัญลักษณ์",
+      "tradition": "ในประเพณี",
+      "closing": "เพื่อนำไป"
+    },
+    "lightLeadIn": "แสง: ",
+    "shadowLeadIn": "เงา: ",
+    "facts": {
+      "arcana": "อาร์คานา",
+      "major": "ใหญ่",
+      "minor": "เล็ก",
+      "number": "หมายเลข",
+      "astro": "โหราศาสตร์",
+      "element": "ธาตุ",
+      "keywords": "คำสำคัญ"
+    },
+    "elements": {
+      "fogo": "ไฟ",
+      "agua": "น้ำ",
+      "terra": "ดิน",
+      "ar": "ลม"
+    }
+  },
+  "uk": {
+    "kicker": "Одна карта",
+    "headings": {
+      "about": "Про карту",
+      "lightShadow": "Світло і тінь",
+      "advice": "Порада",
+      "question": "Для роздумів",
+      "symbols": "Символи",
+      "tradition": "У традиції",
+      "closing": "Щоб узяти з собою"
+    },
+    "lightLeadIn": "Світло: ",
+    "shadowLeadIn": "Тінь: ",
+    "facts": {
+      "arcana": "Аркан",
+      "major": "Старший",
+      "minor": "Молодший",
+      "number": "Номер",
+      "astro": "Астрологія",
+      "element": "Стихія",
+      "keywords": "Ключові слова"
+    },
+    "elements": {
+      "fogo": "Вогонь",
+      "agua": "Вода",
+      "terra": "Земля",
+      "ar": "Повітря"
+    }
+  },
+  "vi": {
+    "kicker": "Một lá bài",
+    "headings": {
+      "about": "Về lá bài",
+      "lightShadow": "Ánh sáng và bóng tối",
+      "advice": "Lời khuyên",
+      "question": "Để suy ngẫm",
+      "symbols": "Biểu tượng",
+      "tradition": "Trong truyền thống",
+      "closing": "Để mang theo"
+    },
+    "lightLeadIn": "Ánh sáng: ",
+    "shadowLeadIn": "Bóng tối: ",
+    "facts": {
+      "arcana": "Bộ ẩn",
+      "major": "Chính",
+      "minor": "Phụ",
+      "number": "Số",
+      "astro": "Chiêm tinh",
+      "element": "Nguyên tố",
+      "keywords": "Từ khóa"
+    },
+    "elements": {
+      "fogo": "Lửa",
+      "agua": "Nước",
+      "terra": "Đất",
+      "ar": "Không khí"
+    }
+  }
+}

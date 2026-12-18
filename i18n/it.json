@@ -58,8 +58,8 @@
     "drawnBadge": "La carta di oggi",
     "limitNotice": "Hai già pescato la tua carta web di oggi. Torna domani — oppure scarica l'app gratuita offline per estrazioni illimitate, più stese e letture complete.",
     "teaserCtaTitle": "Vuoi la lettura completa?",
-    "teaserCtaBody": "Questo tavolo web mostra la riflessione introduttiva della tua carta. Scarica l'app gratuita Tecno Tarot per leggere l'interpretazione completa, salvare il tuo diario e pescare tutte le carte che desideri.",
-    "teaserCtaButton": "Scopri cosa offre l'app gratuita",
+    "teaserCtaBody": "Scarica l'app completa per accedere a mazzi esclusivi, musica ambient generativa, storico delle estrazioni e altro ancora.",
+    "teaserCtaButton": "Scarica l'app completa",
     "majorArcana": "Arcani Maggiori",
     "minorArcana": "Arcani Minori",
     "tiltHint": "Muovi il puntatore o inclina per esplorare i livelli 3D"
@@ -100,27 +100,27 @@
     "items": [
       {
         "title": "Estrazioni giornaliere illimitate",
-        "body": "Pesca tutte le carte che vuoi ogni giorno, da ogni mazzo che possiedi, senza limiti giornalieri."
+        "body": "Estrai tutte le carte che vuoi ogni giorno, in ogni mazzo che possiedi, senza alcun limite giornaliero."
       },
       {
-        "title": "Diverse stese dei tarocchi",
-        "body": "Carta singola, stese a tre carte, disposizioni tematiche e un diario personale delle letture."
+        "title": "Più stese di tarocchi",
+        "body": "Carta singola, stese da tre carte, schemi tematici e uno storico di ogni carta estratta."
       },
       {
         "title": "3D con il vero giroscopio del telefono",
-        "body": "I sensori di movimento nativi spostano con fluidità ogni livello dipinto mentre inclini il telefono."
+        "body": "I sensori di movimento nativi spostano ogni livello dipinto con fluidità mentre inclini il telefono."
       },
       {
         "title": "Mazzi completi e letture integrali",
-        "body": "Leggi l'interpretazione completa su più livelli di tutte le 78 carte, in 30 lingue."
+        "body": "Leggi l'interpretazione completa a più livelli di tutte le 78 carte, in 30 lingue."
       },
       {
-        "title": "100% offline e privata",
+        "title": "100% offline e privato",
         "body": "Funziona in aereo e lontano dalla rete. Zero pubblicità, zero tracciamento, zero abbonamenti."
       },
       {
         "title": "Paesaggi sonori generativi completi",
-        "body": "Ogni mazzo suona la propria musica ambient generativa in evoluzione, con resa spaziale dagli altoparlanti."
+        "body": "Ogni mazzo riproduce la propria musica ambient generativa in evoluzione, con audio spaziale reso dagli altoparlanti."
       }
     ],
     "comingSoonBanner": "In arrivo su iOS, Android, Mac e Windows."

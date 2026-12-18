@@ -363,6 +363,7 @@ KAD 3D PARALAKS DAN MUZIK AMBIEN GENERATIF</span>
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@ KAD 3D PARALAKS DAN MUZIK AMBIEN GENERATIF</span>
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">Kad hari ini</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Anda telah menarik kad web harian anda. Kembalilah esok — atau dapatkan aplikasi percuma luar talian untuk tarikan tanpa had, pelbagai susunan kad dan bacaan penuh.</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">Mahukan bacaan yang lengkap?</h3>
-                    <p data-i18n="daily.teaserCtaBody">Meja web ini memaparkan renungan pembuka bagi kad anda. Muat turun aplikasi Tecno Tarot percuma untuk membaca tafsiran penuh, menyimpan jurnal anda dan menarik seberapa banyak kad yang anda mahu.</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">Muat turun aplikasi lengkap untuk mendapat akses kepada dek eksklusif, muzik ambien generatif, sejarah cabutan dan banyak lagi.</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">Lihat isi aplikasi percuma</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">Muat turun aplikasi lengkap</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@ KAD 3D PARALAKS DAN MUZIK AMBIEN GENERATIF</span>
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Tarikan harian tanpa had</h3><p>Tarik seberapa banyak kad yang anda mahu setiap hari, merentas setiap dek yang anda miliki, tanpa had harian.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Pelbagai susunan kad tarot</h3><p>Kad tunggal, susunan tiga kad, susun atur bertema dan jurnal bacaan peribadi.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>3D dengan giroskop telefon sebenar</h3><p>Penderia gerakan perkakasan asli menganjakkan setiap lapisan yang dilukis dengan lancar apabila anda mencondongkan telefon.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Dek lengkap &amp; bacaan penuh</h3><p>Baca tafsiran berbilang peringkat yang lengkap bagi kesemua 78 kad dalam 30 bahasa.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% luar talian &amp; peribadi</h3><p>Berfungsi di dalam pesawat dan di luar liputan. Tiada iklan, tiada penjejakan, tiada langganan.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Landskap bunyi generatif penuh</h3><p>Setiap dek memainkan muzik ambien generatifnya sendiri yang sentiasa berkembang, dengan pemaparan ruang melalui pembesar suara.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Cabutan harian tanpa had</h3><p>Cabut seberapa banyak kad yang anda mahu setiap hari, merentasi setiap dek yang anda miliki, tanpa had harian.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Pelbagai susunan tarot</h3><p>Satu kad, susunan tiga kad, susunan bertema, serta sejarah setiap kad yang anda cabut.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>3D giroskop telefon sebenar</h3><p>Penderia gerakan perkakasan asli menggerakkan setiap lapisan lukisan dengan lancar apabila anda mencondongkan telefon.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Dek lengkap &amp; bacaan penuh</h3><p>Baca tafsiran berbilang peringkat yang lengkap untuk kesemua 78 kad dalam 30 bahasa.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% luar talian &amp; peribadi</h3><p>Berfungsi di dalam kapal terbang dan di kawasan terpencil. Tiada iklan, tiada penjejakan, tiada langganan.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Landskap bunyi generatif sepenuhnya</h3><p>Setiap dek memainkan muzik ambien generatif yang sentiasa berkembang, dengan pemaparan bunyi ruang melalui pembesar suara.</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">Akan datang ke iOS, Android, Mac dan Windows.</div>
         </div>
@@ -560,6 +555,7 @@ KAD 3D PARALAKS DAN MUZIK AMBIEN GENERATIF</span>
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

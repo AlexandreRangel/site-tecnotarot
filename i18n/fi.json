@@ -58,8 +58,8 @@
     "drawnBadge": "Päivän kortti",
     "limitNotice": "Olet jo nostanut päivän verkkokorttisi. Palaa huomenna – tai lataa ilmainen offline-sovellus, niin saat rajattomasti nostoja, useita levityksiä ja täydet tulkinnat.",
     "teaserCtaTitle": "Haluatko koko tulkinnan?",
-    "teaserCtaBody": "Tämä verkkopöytä näyttää korttisi alkupohdinnan. Lataa ilmainen Tecno Tarot -sovellus, niin voit lukea koko tulkinnan, tallentaa päiväkirjasi ja nostaa niin monta korttia kuin haluat.",
-    "teaserCtaButton": "Katso, mitä ilmainen sovellus sisältää",
+    "teaserCtaBody": "Lataa koko sovellus ja avaa käyttöösi eksklusiiviset pakat, generatiivinen ambient-musiikki, vetohistoria ja paljon muuta.",
+    "teaserCtaButton": "Lataa koko sovellus",
     "majorArcana": "Suuret arkaanat",
     "minorArcana": "Pienet arkaanat",
     "tiltHint": "Liikuta osoitinta tai kallista laitetta ja tutki 3D-kerroksia"
@@ -99,28 +99,28 @@
     "subtitle": "Verkkosivusto tarjoaa yhden Bauhaus-kortin päivässä ikkunana projektiin. Ilmainen sovellus tuo koko mietiskelevän pöydän taskuusi ja työpöydällesi.",
     "items": [
       {
-        "title": "Rajattomasti nostoja joka päivä",
-        "body": "Nosta niin monta korttia kuin haluat joka päivä kaikista omistamistasi pakoista – ilman päivittäistä rajaa."
+        "title": "Rajattomat päivittäiset vedot",
+        "body": "Vedä päivittäin niin monta korttia kuin haluat kaikista omistamistasi pakoista ilman päivärajaa."
       },
       {
-        "title": "Useita tarot-levityksiä",
-        "body": "Yhden kortin nosto, kolmen kortin levitykset, teemalliset asettelut ja henkilökohtainen tulkintapäiväkirja."
+        "title": "Useita tarotlevityksiä",
+        "body": "Yksi kortti, kolmen kortin levitykset, teemalevitykset ja historia jokaisesta vetämästäsi kortista."
       },
       {
-        "title": "Aito 3D puhelimen gyroskoopilla",
-        "body": "Laitteen omat liikeanturit siirtävät jokaista maalattua kerrosta vaivattomasti, kun kallistat puhelinta."
+        "title": "Puhelimen oma gyroskooppi 3D:nä",
+        "body": "Laitteen omat liikeanturit siirtävät jokaista maalattua kerrosta sulavasti, kun kallistat puhelinta."
       },
       {
-        "title": "Täydet pakat ja kokonaiset tulkinnat",
-        "body": "Lue kaikkien 78 kortin monitasoinen tulkinta kokonaisuudessaan 30 kielellä."
+        "title": "Täydelliset pakat ja täydet tulkinnat",
+        "body": "Lue monitasoinen tulkinta kaikille 78 kortille 30 kielellä."
       },
       {
         "title": "100 % offline ja yksityinen",
-        "body": "Toimii lentokoneessa ja verkon ulottumattomissa. Ei mainoksia, ei seurantaa, ei tilauksia."
+        "body": "Toimii lentokoneessa ja verkon ulkopuolella. Ei mainoksia, ei seurantaa, ei tilausmaksuja."
       },
       {
         "title": "Täydet generatiiviset äänimaisemat",
-        "body": "Jokainen pakka soittaa omaa, jatkuvasti kehittyvää generatiivista ambient-musiikkiaan tilallisella kaiutintoistolla."
+        "body": "Jokainen pakka soittaa omaa kehittyvää generatiivista ambient-musiikkiaan tilaäänentoistolla."
       }
     ],
     "comingSoonBanner": "Tulossa pian iOS:lle, Androidille, Macille ja Windowsille."

@@ -58,8 +58,8 @@
     "drawnBadge": "Dagens kort",
     "limitNotice": "Du har dragit dagens kort på webben. Kom tillbaka i morgon – eller hämta den gratis offlineappen för obegränsade dragningar, flera läggningar och fullständiga tolkningar.",
     "teaserCtaTitle": "Vill du ha hela tolkningen?",
-    "teaserCtaBody": "Det här webbordet visar den inledande reflektionen kring ditt kort. Ladda ner den kostnadsfria appen Tecno Tarot för att läsa hela tolkningen, spara din dagbok och dra så många kort du vill.",
-    "teaserCtaButton": "Se vad som ingår i den gratis appen",
+    "teaserCtaBody": "Ladda ner hela appen för att få tillgång till exklusiva kortlekar, generativ ambientmusik, draghistorik och mycket mer.",
+    "teaserCtaButton": "Ladda ner hela appen",
     "majorArcana": "Stora arkanan",
     "minorArcana": "Lilla arkanan",
     "tiltHint": "Rör pekaren eller luta för att utforska 3D-lagren"
@@ -99,28 +99,28 @@
     "subtitle": "Webbplatsen ger dig ett Bauhaus-kort per dag som ett fönster in i projektet. Den kostnadsfria appen ger dig hela det kontemplativa bordet i fickan och på datorn.",
     "items": [
       {
-        "title": "Obegränsade dagliga dragningar",
-        "body": "Dra så många kort du vill varje dag, ur alla kortlekar du äger, utan dagsgräns."
+        "title": "Obegränsade dagliga drag",
+        "body": "Dra så många kort du vill varje dag, ur alla dina kortlekar, utan någon daglig gräns."
       },
       {
-        "title": "Flera tarotläggningar",
-        "body": "Ett kort, läggningar med tre kort, tematiska upplägg och en personlig dagbok för dina läsningar."
+        "title": "Flera tarotlägg",
+        "body": "Ett enda kort, trekortslägg, tematiska lägg och en historik över varje kort du drar."
       },
       {
         "title": "Äkta 3D med telefonens gyroskop",
-        "body": "Telefonens inbyggda rörelsesensorer förskjuter varje målat lager mjukt när du lutar den."
+        "body": "Telefonens egna rörelsesensorer förskjuter varje målat lager mjukt när du lutar telefonen."
       },
       {
-        "title": "Kompletta kortlekar och hela tolkningar",
-        "body": "Läs hela tolkningen i flera nivåer för alla 78 kort på 30 språk."
+        "title": "Kompletta kortlekar & fullständiga tolkningar",
+        "body": "Läs den kompletta tolkningen på flera nivåer för alla 78 kort på 30 språk."
       },
       {
-        "title": "100 % offline och privat",
-        "body": "Fungerar på flyget och långt från nätet. Ingen reklam, ingen spårning, inga prenumerationer."
+        "title": "100 % offline & privat",
+        "body": "Fungerar på flygplan och utanför nätet. Inga annonser, ingen spårning, inga prenumerationer."
       },
       {
-        "title": "Hela generativa ljudlandskap",
-        "body": "Varje kortlek spelar sin egen föränderliga generativa ambienta musik med rumsligt ljud i högtalarna."
+        "title": "Fullständiga generativa ljudlandskap",
+        "body": "Varje kortlek spelar sin egen föränderliga generativa ambientmusik med rumsligt ljud i högtalarna."
       }
     ],
     "comingSoonBanner": "Lanseras snart för iOS, Android, Mac och Windows."

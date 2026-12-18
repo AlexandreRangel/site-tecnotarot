@@ -363,6 +363,7 @@
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">A mai lap</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Ma már kihúztad a napi webes lapodat. Gyere vissza holnap – vagy töltsd le az ingyenes offline appot korlátlan húzásokért, többféle kirakásért és teljes értelmezésekért.</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">Szeretnéd a teljes értelmezést?</h3>
-                    <p data-i18n="daily.teaserCtaBody">Ez a webes asztal a lapod nyitó gondolatát mutatja. Töltsd le az ingyenes Tecno Tarot appot: olvasd el a teljes értelmezést, mentsd el a naplódat, és húzz annyi lapot, amennyit csak szeretnél.</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">Töltsd le a teljes alkalmazást, hogy hozzáférj az exkluzív paklikhoz, a generatív ambient zenéhez, a húzási előzményekhez és még sok máshoz.</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">Nézd meg, mit kínál az ingyenes app</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">Töltsd le a teljes alkalmazást</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Korlátlan napi húzás</h3><p>Húzz naponta annyi lapot, amennyit csak szeretnél, bármelyik saját paklidból, napi korlát nélkül.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Többféle tarot kirakás</h3><p>Egylapos húzás, háromlapos kirakások, tematikus elrendezések és személyes tarot napló.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Valódi 3D a telefon giroszkópjával</h3><p>A készülék natív mozgásérzékelői könnyedén elmozdítják a festett rétegeket, ahogy megdöntöd a telefonod.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Teljes paklik és teljes értelmezések</h3><p>Olvasd el mind a 78 lap teljes, többszintű értelmezését 30 nyelven.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% offline és privát</h3><p>Repülőn és hálózaton kívül is működik. Nulla reklám, nulla követés, nulla előfizetés.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Teljes generatív hangterek</h3><p>Minden pakli saját, folyamatosan alakuló generatív ambient zenét szólaltat meg, térhatású hangszórós lejátszással.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Korlátlan napi húzások</h3><p>Húzz annyi lapot naponta, amennyit csak szeretnél, bármelyik paklidból, napi korlát nélkül.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Többféle tarotkirakás</h3><p>Egylapos és háromlapos kirakások, tematikus elrendezések, valamint előzmények minden húzott lapról.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Valódi telefonos giroszkópos 3D</h3><p>A beépített mozgásérzékelők minden festett réteget finoman elmozdítanak, ahogy döntöd a telefont.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Teljes paklik és teljes értelmezések</h3><p>Olvasd el mind a 78 lap többszintű, teljes értelmezését 30 nyelven.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% offline és privát</h3><p>Repülőn és térerő nélkül is működik. Nulla hirdetés, nulla nyomkövetés, nulla előfizetés.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Teljes generatív hangtájak</h3><p>Minden paklihoz saját, folyamatosan alakuló generatív ambient zene szól, térhatású hangszórós megjelenítéssel.</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">Hamarosan iOS-re, Androidra, Macre és Windowsra.</div>
         </div>
@@ -560,6 +555,7 @@
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

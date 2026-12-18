@@ -58,8 +58,8 @@
     "drawnBadge": "Cartea de azi",
     "limitNotice": "Ți-ai tras cartea zilei pe web. Revino mâine — sau descarcă aplicația gratuită offline pentru extrageri nelimitate, mai multe aranjamente și interpretări complete.",
     "teaserCtaTitle": "Vrei interpretarea completă?",
-    "teaserCtaBody": "Această masă web îți arată reflecția de deschidere a cărții tale. Descarcă aplicația gratuită Tecno Tarot pentru a citi interpretarea completă, a-ți păstra jurnalul și a trage câte cărți dorești.",
-    "teaserCtaButton": "Vezi ce oferă aplicația gratuită",
+    "teaserCtaBody": "Descarcă aplicația completă pentru a avea acces la deck-uri exclusive, muzică ambientală generativă, istoricul tragerilor și multe altele.",
+    "teaserCtaButton": "Descarcă aplicația completă",
     "majorArcana": "Arcane Majore",
     "minorArcana": "Arcane Minore",
     "tiltHint": "Mișcă cursorul sau înclină pentru a explora straturile 3D"
@@ -99,16 +99,16 @@
     "subtitle": "Site-ul oferă o carte Bauhaus pe zi, ca o fereastră spre proiect. Aplicația gratuită aduce întreaga masă contemplativă în buzunarul tău și pe desktop.",
     "items": [
       {
-        "title": "Extrageri zilnice nelimitate",
-        "body": "Trage câte cărți vrei în fiecare zi, din toate deck-urile pe care le deții, fără nicio limită zilnică."
+        "title": "Trageri zilnice nelimitate",
+        "body": "Trage câte cărți dorești în fiecare zi, din toate deck-urile pe care le deții, fără nicio limită zilnică."
       },
       {
-        "title": "Multiple aranjamente de tarot",
-        "body": "O singură carte, aranjamente cu trei cărți, așezări tematice și un jurnal personal de lecturi."
+        "title": "Mai multe etalări de tarot",
+        "body": "O singură carte, etalări de trei cărți, aranjamente tematice și un istoric al fiecărei cărți trase."
       },
       {
         "title": "3D cu giroscopul real al telefonului",
-        "body": "Senzorii nativi de mișcare deplasează fluid fiecare strat pictat pe măsură ce înclini telefonul."
+        "body": "Senzorii de mișcare nativi ai dispozitivului deplasează fiecare strat pictat cu fluiditate, pe măsură ce îți înclini telefonul."
       },
       {
         "title": "Deck-uri complete și interpretări integrale",
@@ -116,11 +116,11 @@
       },
       {
         "title": "100% offline și privat",
-        "body": "Funcționează în avion și departe de orice rețea. Zero reclame, zero urmărire, zero abonamente."
+        "body": "Funcționează în avion și departe de rețea. Zero reclame, zero urmărire, zero abonamente."
       },
       {
         "title": "Peisaje sonore generative complete",
-        "body": "Fiecare deck are propria muzică ambientală generativă, în continuă evoluție, cu redare spațială pe difuzoare."
+        "body": "Fiecare deck redă propria muzică ambientală generativă, în continuă evoluție, cu randare spațială a sunetului."
       }
     ],
     "comingSoonBanner": "În curând pe iOS, Android, Mac și Windows."

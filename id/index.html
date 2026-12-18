@@ -363,6 +363,7 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">Kartu hari ini</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Anda sudah menarik kartu web hari ini. Kembalilah besok — atau unduh aplikasi offline gratis untuk tarikan tanpa batas, beragam spread, dan bacaan lengkap.</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">Ingin bacaan lengkapnya?</h3>
-                    <p data-i18n="daily.teaserCtaBody">Meja web ini menampilkan refleksi pembuka dari kartu Anda. Unduh aplikasi Tecno Tarot gratis untuk membaca interpretasi lengkap, menyimpan jurnal, dan menarik kartu sebanyak yang Anda inginkan.</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">Unduh aplikasi lengkap untuk mengakses deck eksklusif, musik ambient generatif, riwayat tarikan kartu, dan lainnya.</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">Lihat isi aplikasi gratisnya</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">Unduh aplikasi lengkap</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Tarikan harian tanpa batas</h3><p>Tarik kartu sebanyak yang Anda mau setiap hari, dari semua dek yang Anda miliki, tanpa batas harian.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Beragam spread tarot</h3><p>Satu kartu, spread tiga kartu, tata letak tematik, dan jurnal bacaan pribadi.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Tarikan kartu harian tanpa batas</h3><p>Tarik kartu sebanyak yang Anda mau setiap hari, dari semua deck yang Anda miliki, tanpa batas harian.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Beragam susunan kartu tarot</h3><p>Satu kartu, susunan tiga kartu, tata letak bertema, dan riwayat setiap kartu yang pernah Anda tarik.</p></article>
             <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>3D dengan giroskop ponsel sungguhan</h3><p>Sensor gerak bawaan perangkat menggeser setiap lapisan lukisan dengan mulus saat Anda memiringkan ponsel.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Dek lengkap &amp; bacaan utuh</h3><p>Baca interpretasi berlapis yang lengkap untuk ke-78 kartu dalam 30 bahasa.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% offline &amp; privat</h3><p>Berfungsi di pesawat dan di luar jangkauan sinyal. Nol iklan, nol pelacakan, nol langganan.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Lanskap suara generatif lengkap</h3><p>Setiap dek memainkan musik ambient generatifnya sendiri yang terus berkembang, dengan rendering spasial untuk speaker.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Deck lengkap &amp; tafsir menyeluruh</h3><p>Baca tafsir berlapis yang lengkap untuk seluruh 78 kartu dalam 30 bahasa.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% offline &amp; privat</h3><p>Berjalan di pesawat maupun di tempat tanpa jaringan. Tanpa iklan, tanpa pelacakan, tanpa langganan.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Lanskap suara generatif penuh</h3><p>Setiap deck memainkan musik ambient generatifnya sendiri yang terus berkembang, dengan pemutaran suara spasial.</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">Segera hadir di iOS, Android, Mac, dan Windows.</div>
         </div>
@@ -560,6 +555,7 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

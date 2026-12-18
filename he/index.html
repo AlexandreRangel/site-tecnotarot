@@ -363,6 +363,7 @@
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">הקלף של היום</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">כבר שלפתם את הקלף היומי שלכם באתר. חזרו מחר — או הורידו את האפליקציה החינמית שעובדת בלי אינטרנט, ותוכלו לשלוף כמה קלפים שתרצו, לבחור בין כמה פריסות ולקרוא את הפירוש המלא.</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">רוצים את הקריאה המלאה?</h3>
-                    <p data-i18n="daily.teaserCtaBody">באתר מוצגות רק שורות הפתיחה של ההתבוננות בקלף. הורידו את אפליקציית Tecno Tarot החינמית כדי לקרוא את הפירוש המלא, לשמור יומן קריאות ולשלוף כמה קלפים שתרצו.</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">הורידו את האפליקציה המלאה כדי לקבל גישה לחפיסות בלעדיות, מוזיקת אמביינט גנרטיבית, היסטוריית משיכות ועוד.</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">מה יש באפליקציה החינמית</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">הורידו את האפליקציה המלאה</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>שליפות יומיות בלי הגבלה</h3><p>שלפו כמה קלפים שתרצו בכל יום, מכל החפיסות שברשותכם, בלי מגבלה יומית.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>כמה פריסות טארוט</h3><p>קלף בודד, פריסה של שלושה קלפים, פריסות לפי נושא ויומן קריאות אישי.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>תלת-ממד עם הג׳ירוסקופ של הטלפון</h3><p>חיישני התנועה של הטלפון מזיזים כל שכבה מצוירת בתנועה רכה כשמטים אותו.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>חפיסות מלאות ופירושים מלאים</h3><p>פירוש מלא, בכמה רבדים, לכל 78 הקלפים, ב-30 שפות.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>בלי אינטרנט, בפרטיות מלאה</h3><p>עובדת גם בטיסה וגם הרחק מכל רשת. אפס פרסומות, אפס מעקב, אפס מנויים.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>נופי צלילים גנרטיביים מלאים</h3><p>לכל חפיסה מוזיקת אמביינט גנרטיבית משלה, שמשתנה כל הזמן ונשמעת מרחבית גם ברמקולים.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>משיכות יומיות ללא הגבלה</h3><p>אפשר למשוך כמה קלפים שרוצים בכל יום, מכל חפיסה שברשותכם, בלי מכסה יומית.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>פריסות טארוט מגוונות</h3><p>קלף יחיד, פריסות של שלושה קלפים, פריסות נושאיות והיסטוריה של כל קלף שמשכתם.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>תלת־ממד עם גירוסקופ אמיתי בטלפון</h3><p>חיישני התנועה של המכשיר מזיזים בעדינות כל שכבה מצוירת בזמן שאתם מטים את הטלפון.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>חפיסות שלמות וקריאות מלאות</h3><p>קראו את הפרשנות המלאה בכמה רבדים לכל 78 הקלפים, ב־30 שפות.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% אופליין ופרטי</h3><p>עובד גם במטוס ומחוץ לרשת. בלי פרסומות, בלי מעקב ובלי מנויים.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>נופי קול גנרטיביים מלאים</h3><p>כל חפיסה מנגנת מוזיקת אמביינט גנרטיבית משלה, המתפתחת בהדרגה, עם הצגה מרחבית ברמקולים.</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">בקרוב ב-iOS, ב-Android, ב-Mac וב-Windows.</div>
         </div>
@@ -560,6 +555,7 @@
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

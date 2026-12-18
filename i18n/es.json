@@ -58,8 +58,8 @@
     "drawnBadge": "Carta de hoy",
     "limitNotice": "Ya sacaste tu carta web de hoy. Vuelve mañana, o descarga la app gratis y sin conexión para tiradas ilimitadas, múltiples disposiciones y lecturas completas.",
     "teaserCtaTitle": "¿Quieres la lectura completa?",
-    "teaserCtaBody": "Esta mesa web muestra la reflexión inicial de tu carta. Descarga gratis la app Tecno Tarot para leer la interpretación completa, guardar tu diario y sacar todas las cartas que quieras.",
-    "teaserCtaButton": "Descubre la app gratuita",
+    "teaserCtaBody": "Descarga la app completa para acceder a mazos exclusivos, música ambiental generativa, historial de tiradas y mucho más.",
+    "teaserCtaButton": "Descargar la app completa",
     "majorArcana": "Arcanos mayores",
     "minorArcana": "Arcanos menores",
     "tiltHint": "Mueve el puntero o inclina para explorar las capas 3D"
@@ -100,27 +100,27 @@
     "items": [
       {
         "title": "Tiradas diarias ilimitadas",
-        "body": "Saca todas las cartas que quieras cada día, en todas tus barajas, sin límite diario."
+        "body": "Saca tantas cartas como quieras cada día, en todos los mazos que tengas, sin límite diario."
       },
       {
-        "title": "Múltiples tiradas de tarot",
-        "body": "Carta individual, tiradas de tres cartas, disposiciones temáticas y un diario personal de lecturas."
+        "title": "Varias tiradas de tarot",
+        "body": "Una sola carta, tiradas de tres cartas, disposiciones temáticas y un historial de cada carta que sacas."
       },
       {
-        "title": "3D con el giroscopio real del teléfono",
-        "body": "Los sensores de movimiento nativos desplazan con fluidez cada capa pintada mientras inclinas el teléfono."
+        "title": "3D con el giroscopio real del móvil",
+        "body": "Los sensores de movimiento del dispositivo desplazan cada capa pintada con fluidez al inclinar el teléfono."
       },
       {
-        "title": "Barajas completas y lecturas íntegras",
-        "body": "Lee la interpretación completa en varios niveles de las 78 cartas, en 30 idiomas."
+        "title": "Mazos completos y lecturas íntegras",
+        "body": "Lee la interpretación completa y de varios niveles de las 78 cartas en 30 idiomas."
       },
       {
-        "title": "100 % sin conexión y privada",
-        "body": "Funciona en el avión y lejos de toda red. Cero anuncios, cero rastreo, cero suscripciones."
+        "title": "100 % sin conexión y privado",
+        "body": "Funciona en pleno vuelo y sin cobertura. Cero anuncios, cero rastreo, cero suscripciones."
       },
       {
         "title": "Paisajes sonoros generativos completos",
-        "body": "Cada baraja suena con su propia música ambiental generativa en evolución, con renderizado espacial para altavoces."
+        "body": "Cada mazo reproduce su propia música ambiental generativa, en evolución, con sonido espacial."
       }
     ],
     "comingSoonBanner": "Muy pronto en iOS, Android, Mac y Windows."

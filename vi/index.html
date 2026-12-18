@@ -363,6 +363,7 @@ LÁ BÀI 3D PARALLAX VÀ NHẠC AMBIENT TẠO SINH</span>
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@ LÁ BÀI 3D PARALLAX VÀ NHẠC AMBIENT TẠO SINH</span>
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">Lá bài hôm nay</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Bạn đã rút lá bài web của hôm nay. Hãy quay lại vào ngày mai — hoặc tải ứng dụng offline miễn phí để rút bài không giới hạn, với nhiều kiểu trải bài và phần luận giải đầy đủ.</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">Muốn đọc trọn vẹn lá bài?</h3>
-                    <p data-i18n="daily.teaserCtaBody">Bàn bài trên web chỉ hiển thị phần suy ngẫm mở đầu của lá bài. Tải ứng dụng Tecno Tarot miễn phí để đọc toàn bộ luận giải, lưu nhật ký và rút bao nhiêu lá tùy thích.</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">Tải ứng dụng đầy đủ để mở khóa các bộ bài đặc biệt, nhạc ambient sinh tạo, lịch sử rút bài và nhiều hơn nữa.</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">Xem ứng dụng miễn phí có gì</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">Tải ứng dụng đầy đủ</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@ LÁ BÀI 3D PARALLAX VÀ NHẠC AMBIENT TẠO SINH</span>
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Rút bài không giới hạn mỗi ngày</h3><p>Rút bao nhiêu lá tùy thích mỗi ngày, với mọi bộ bài bạn sở hữu, không giới hạn số lượt.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Nhiều kiểu trải bài tarot</h3><p>Rút một lá, trải ba lá, các bố cục theo chủ đề và nhật ký luận bài cá nhân.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>3D thực với con quay hồi chuyển</h3><p>Cảm biến chuyển động gốc của thiết bị dịch chuyển nhẹ nhàng từng lớp tranh khi bạn nghiêng điện thoại.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Trọn bộ bài &amp; luận giải đầy đủ</h3><p>Đọc phần luận giải nhiều tầng nghĩa cho cả 78 lá bài trong 30 ngôn ngữ.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% offline &amp; riêng tư</h3><p>Dùng được trên máy bay và nơi không có mạng. Không quảng cáo, không theo dõi, không thuê bao.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Không gian âm thanh tạo sinh trọn vẹn</h3><p>Mỗi bộ bài phát nhạc ambient tạo sinh riêng, luôn biến chuyển, với âm thanh không gian tối ưu cho loa.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Rút bài hằng ngày không giới hạn</h3><p>Rút bao nhiêu lá bài tùy thích mỗi ngày, với mọi bộ bài bạn sở hữu, không bị giới hạn số lần.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Nhiều cách trải bài tarot</h3><p>Rút một lá, trải ba lá, các kiểu trải theo chủ đề và lịch sử mọi lá bài bạn đã rút.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Hiệu ứng 3D theo con quay hồi chuyển</h3><p>Cảm biến chuyển động của điện thoại làm từng lớp tranh vẽ dịch chuyển mượt mà khi bạn nghiêng máy.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Bộ bài đầy đủ &amp; lời giải bài chi tiết</h3><p>Đọc phần diễn giải nhiều tầng ý nghĩa cho cả 78 lá bài, qua 30 ngôn ngữ.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% ngoại tuyến &amp; riêng tư</h3><p>Dùng được trên máy bay và nơi không có mạng. Không quảng cáo, không theo dõi, không đăng ký trả phí.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Không gian âm thanh sinh tạo trọn vẹn</h3><p>Mỗi bộ bài phát nhạc ambient sinh tạo riêng, luôn biến đổi, với âm thanh không gian qua loa.</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">Sắp ra mắt trên iOS, Android, Mac và Windows.</div>
         </div>
@@ -560,6 +555,7 @@ LÁ BÀI 3D PARALLAX VÀ NHẠC AMBIENT TẠO SINH</span>
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

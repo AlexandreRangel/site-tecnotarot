@@ -363,6 +363,7 @@
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">今日のカード</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">今日のウェブ版カードはすでに引かれました。また明日どうぞ。無料のオフラインアプリなら、何枚でも引けて、さまざまなスプレッドと完全なリーディングを楽しめます。</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">リーディングの全文を読みたいですか？</h3>
-                    <p data-i18n="daily.teaserCtaBody">このウェブ版のテーブルでは、カードの導入部分の言葉をご覧いただけます。無料の Tecno Tarot アプリをダウンロードすれば、解釈の全文を読み、ジャーナルを保存し、好きなだけカードを引くことができます。</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">完全版アプリをダウンロードすると、限定デッキ、ジェネレーティブ・アンビエント音楽、引いたカードの履歴などをご利用いただけます。</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">無料アプリの内容を見る</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">完全版アプリをダウンロード</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>1日に何枚でも引ける</h3><p>お持ちのすべてのデッキで、毎日好きなだけカードを引けます。1日の上限はありません。</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>さまざまなタロットスプレッド</h3><p>ワンオラクル、3枚引き、テーマ別のスプレッド、そして個人のリーディング・ジャーナル。</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>スマートフォンのジャイロによる本物の3D</h3><p>端末のモーションセンサーが、スマートフォンを傾けるたびに、描かれたすべてのレイヤーをなめらかに動かします。</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>完全なデッキと、リーディングの全文</h3><p>全78枚のカードについて、多層的な解釈の全文を30言語で読むことができます。</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100％オフライン＆プライベート</h3><p>機内でも、電波の届かない場所でも使えます。広告ゼロ、トラッキングゼロ、サブスクゼロ。</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>ジェネラティブ・サウンドスケープのすべて</h3><p>デッキごとに、変化し続けるジェネラティブ・アンビエント音楽が、スピーカーで空間的に響きます。</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>1日の回数制限なし</h3><p>お持ちのすべてのデッキで、1日に何枚でもカードを引けます。回数の上限はありません。</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>多彩なタロットスプレッド</h3><p>1枚引き、3枚引き、テーマ別のレイアウトに加え、引いたカードの履歴も残せます。</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>スマホのジャイロで動く本格3D</h3><p>端末のモーションセンサーが、スマホを傾けるたびに描かれたすべてのレイヤーをなめらかに動かします。</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>全デッキ・全カードの解説を収録</h3><p>78枚すべてのカードについて、多層的な解釈を30言語で読めます。</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100%オフライン、プライバシーも安心</h3><p>機内でも圏外でも使えます。広告なし、トラッキングなし、サブスクリプションなし。</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>生成されるサウンドスケープ</h3><p>デッキごとに、空間オーディオで広がる、移ろいゆくジェネレーティブ・アンビエントが流れます。</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">iOS・Android・Mac・Windows で近日公開。</div>
         </div>
@@ -560,6 +555,7 @@
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

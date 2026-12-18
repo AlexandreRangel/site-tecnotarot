@@ -58,8 +58,8 @@
     "drawnBadge": "Kad hari ini",
     "limitNotice": "Anda telah menarik kad web harian anda. Kembalilah esok — atau dapatkan aplikasi percuma luar talian untuk tarikan tanpa had, pelbagai susunan kad dan bacaan penuh.",
     "teaserCtaTitle": "Mahukan bacaan yang lengkap?",
-    "teaserCtaBody": "Meja web ini memaparkan renungan pembuka bagi kad anda. Muat turun aplikasi Tecno Tarot percuma untuk membaca tafsiran penuh, menyimpan jurnal anda dan menarik seberapa banyak kad yang anda mahu.",
-    "teaserCtaButton": "Lihat isi aplikasi percuma",
+    "teaserCtaBody": "Muat turun aplikasi lengkap untuk mendapat akses kepada dek eksklusif, muzik ambien generatif, sejarah cabutan dan banyak lagi.",
+    "teaserCtaButton": "Muat turun aplikasi lengkap",
     "majorArcana": "Arkana Major",
     "minorArcana": "Arkana Minor",
     "tiltHint": "Gerakkan penuding atau condongkan untuk meneroka lapisan 3D"
@@ -99,28 +99,28 @@
     "subtitle": "Laman web ini menawarkan satu kad Bauhaus sehari sebagai tetingkap ke dalam projek ini. Aplikasi percuma membawa meja renungan yang lengkap ke dalam poket dan komputer anda.",
     "items": [
       {
-        "title": "Tarikan harian tanpa had",
-        "body": "Tarik seberapa banyak kad yang anda mahu setiap hari, merentas setiap dek yang anda miliki, tanpa had harian."
+        "title": "Cabutan harian tanpa had",
+        "body": "Cabut seberapa banyak kad yang anda mahu setiap hari, merentasi setiap dek yang anda miliki, tanpa had harian."
       },
       {
-        "title": "Pelbagai susunan kad tarot",
-        "body": "Kad tunggal, susunan tiga kad, susun atur bertema dan jurnal bacaan peribadi."
+        "title": "Pelbagai susunan tarot",
+        "body": "Satu kad, susunan tiga kad, susunan bertema, serta sejarah setiap kad yang anda cabut."
       },
       {
-        "title": "3D dengan giroskop telefon sebenar",
-        "body": "Penderia gerakan perkakasan asli menganjakkan setiap lapisan yang dilukis dengan lancar apabila anda mencondongkan telefon."
+        "title": "3D giroskop telefon sebenar",
+        "body": "Penderia gerakan perkakasan asli menggerakkan setiap lapisan lukisan dengan lancar apabila anda mencondongkan telefon."
       },
       {
         "title": "Dek lengkap & bacaan penuh",
-        "body": "Baca tafsiran berbilang peringkat yang lengkap bagi kesemua 78 kad dalam 30 bahasa."
+        "body": "Baca tafsiran berbilang peringkat yang lengkap untuk kesemua 78 kad dalam 30 bahasa."
       },
       {
         "title": "100% luar talian & peribadi",
-        "body": "Berfungsi di dalam pesawat dan di luar liputan. Tiada iklan, tiada penjejakan, tiada langganan."
+        "body": "Berfungsi di dalam kapal terbang dan di kawasan terpencil. Tiada iklan, tiada penjejakan, tiada langganan."
       },
       {
-        "title": "Landskap bunyi generatif penuh",
-        "body": "Setiap dek memainkan muzik ambien generatifnya sendiri yang sentiasa berkembang, dengan pemaparan ruang melalui pembesar suara."
+        "title": "Landskap bunyi generatif sepenuhnya",
+        "body": "Setiap dek memainkan muzik ambien generatif yang sentiasa berkembang, dengan pemaparan bunyi ruang melalui pembesar suara."
       }
     ],
     "comingSoonBanner": "Akan datang ke iOS, Android, Mac dan Windows."

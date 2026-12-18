@@ -363,6 +363,7 @@ CARTES 3D EN PARALLAXE ET MUSIQUE AMBIENT GÉNÉRATIVE</span>
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@ CARTES 3D EN PARALLAXE ET MUSIQUE AMBIENT GÉNÉRATIVE</span>
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">Carte du jour</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Vous avez tiré votre carte web du jour. Revenez demain — ou téléchargez l'application gratuite hors ligne pour des tirages illimités, plusieurs types de tirages et des lectures complètes.</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">Envie de la lecture complète ?</h3>
-                    <p data-i18n="daily.teaserCtaBody">Cette table web présente la réflexion d'ouverture de votre carte. Téléchargez l'application gratuite Tecno Tarot pour lire l'interprétation complète, tenir votre journal et tirer autant de cartes que vous le souhaitez.</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">Téléchargez l'application complète pour accéder à des decks exclusifs, à la musique d'ambiance générative, à l'historique des tirages et bien plus encore.</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">Découvrir l'application gratuite</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">Télécharger l'application complète</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@ CARTES 3D EN PARALLAXE ET MUSIQUE AMBIENT GÉNÉRATIVE</span>
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Tirages quotidiens illimités</h3><p>Tirez autant de cartes que vous le souhaitez chaque jour, avec tous les jeux que vous possédez, sans limite quotidienne.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Plusieurs types de tirages</h3><p>Tirage à une carte, tirage en trois cartes, dispositions thématiques et journal de lecture personnel.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Vraie 3D par gyroscope</h3><p>Les capteurs de mouvement natifs de l'appareil déplacent avec fluidité chaque couche peinte lorsque vous inclinez votre téléphone.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Jeux complets &amp; lectures intégrales</h3><p>Lisez l'interprétation complète, à plusieurs niveaux, des 78 cartes dans 30 langues.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100 % hors ligne &amp; privé</h3><p>Fonctionne en avion comme loin de tout réseau. Zéro pub, zéro pistage, zéro abonnement.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Paysages sonores génératifs complets</h3><p>Chaque jeu diffuse sa propre musique ambient générative en constante évolution, avec un rendu spatial sur haut-parleurs.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Tirages quotidiens illimités</h3><p>Tirez autant de cartes que vous le souhaitez chaque jour, dans tous vos decks, sans aucune limite quotidienne.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Plusieurs tirages de tarot</h3><p>Carte seule, tirages à trois cartes, dispositions thématiques et un historique de chaque carte tirée.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Gyroscope 3D réel du téléphone</h3><p>Les capteurs de mouvement natifs déplacent chaque couche peinte tout en douceur lorsque vous inclinez votre téléphone.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Decks complets et lectures intégrales</h3><p>Lisez l'interprétation complète à plusieurs niveaux des 78 cartes, en 30 langues.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100 % hors ligne et privé</h3><p>Fonctionne en avion et hors réseau. Zéro publicité, zéro suivi, zéro abonnement.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Paysages sonores génératifs complets</h3><p>Chaque deck diffuse sa propre musique d'ambiance générative en constante évolution, avec un rendu spatial sur les haut-parleurs.</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">Bientôt disponible sur iOS, Android, Mac et Windows.</div>
         </div>
@@ -560,6 +555,7 @@ CARTES 3D EN PARALLAXE ET MUSIQUE AMBIENT GÉNÉRATIVE</span>
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

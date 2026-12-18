@@ -363,6 +363,7 @@ KARTY 3D Z PARALAKSĄ I GENERATYWNA MUZYKA AMBIENT</span>
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@ KARTY 3D Z PARALAKSĄ I GENERATYWNA MUZYKA AMBIENT</span>
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">Dzisiejsza karta</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Twoja karta dnia w przeglądarce została już wyciągnięta. Wróć jutro — albo pobierz darmową aplikację offline, by wyciągać karty bez ograniczeń, korzystać z wielu rozkładów i czytać pełne interpretacje.</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">Chcesz pełnego odczytu?</h3>
-                    <p data-i18n="daily.teaserCtaBody">Ten stół w przeglądarce pokazuje wstępną refleksję Twojej karty. Pobierz darmową aplikację Tecno Tarot, aby przeczytać pełną interpretację, prowadzić dziennik i wyciągać tyle kart, ile zechcesz.</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">Pobierz pełną aplikację, aby uzyskać dostęp do ekskluzywnych talii, generatywnej muzyki ambient, historii losowań i nie tylko.</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">Zobacz, co oferuje darmowa aplikacja</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">Pobierz pełną aplikację</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@ KARTY 3D Z PARALAKSĄ I GENERATYWNA MUZYKA AMBIENT</span>
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Karty bez dziennego limitu</h3><p>Wyciągaj każdego dnia tyle kart, ile chcesz, ze wszystkich posiadanych talii.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Wiele rozkładów tarota</h3><p>Pojedyncza karta, rozkłady trzech kart, układy tematyczne i osobisty dziennik odczytów.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Prawdziwe 3D z żyroskopu telefonu</h3><p>Natywne czujniki ruchu płynnie przesuwają każdą malowaną warstwę, gdy przechylasz telefon.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Kompletne talie i pełne odczyty</h3><p>Czytaj pełną, wielopoziomową interpretację wszystkich 78 kart w 30 językach.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% offline i prywatnie</h3><p>Działa w samolocie i z dala od sieci. Zero reklam, zero śledzenia, zero subskrypcji.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Pełne generatywne pejzaże dźwiękowe</h3><p>Każda talia gra własną, ewoluującą generatywną muzykę ambient z przestrzennym brzmieniem na głośnikach.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Nieograniczone codzienne losowania</h3><p>Losuj tyle kart dziennie, ile chcesz, z każdej posiadanej talii, bez dziennego limitu.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Różne układy tarota</h3><p>Pojedyncza karta, układy trzech kart, układy tematyczne oraz historia każdej wylosowanej karty.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Prawdziwy żyroskop telefonu w 3D</h3><p>Natywne czujniki ruchu płynnie przesuwają każdą malowaną warstwę, gdy przechylasz telefon.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Kompletne talie i pełne interpretacje</h3><p>Czytaj pełną, wielopoziomową interpretację wszystkich 78 kart w 30 językach.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>W 100% offline i prywatnie</h3><p>Działa w samolocie i z dala od sieci. Zero reklam, zero śledzenia, zero subskrypcji.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Pełne generatywne pejzaże dźwiękowe</h3><p>Każda talia gra własną, stale zmieniającą się generatywną muzykę ambient z przestrzennym renderowaniem dźwięku.</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">Już wkrótce na iOS, Androida, Maca i Windows.</div>
         </div>
@@ -560,6 +555,7 @@ KARTY 3D Z PARALAKSĄ I GENERATYWNA MUZYKA AMBIENT</span>
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

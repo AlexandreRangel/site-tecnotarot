@@ -363,6 +363,7 @@
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">Kaart van vandaag</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Je hebt je dagkaart op het web getrokken. Kom morgen terug — of download de gratis offline app voor onbeperkt kaarten trekken, meerdere leggingen en volledige duidingen.</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">Wil je de volledige duiding?</h3>
-                    <p data-i18n="daily.teaserCtaBody">Deze webtafel toont de inleidende reflectie van je kaart. Download de gratis Tecno Tarot-app om de volledige interpretatie te lezen, je dagboek te bewaren en zoveel kaarten te trekken als je wilt.</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">Download de volledige app voor toegang tot exclusieve decks, generatieve ambientmuziek, trekgeschiedenis en meer.</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">Bekijk wat de gratis app biedt</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">Download de volledige app</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Onbeperkt kaarten trekken</h3><p>Trek elke dag zoveel kaarten als je wilt, uit al je decks, zonder daglimiet.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Meerdere tarotleggingen</h3><p>Eén kaart, leggingen met drie kaarten, thematische leggingen en een persoonlijk tarotdagboek.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Echte 3D via je gyroscoop</h3><p>De bewegingssensoren van je telefoon verschuiven moeiteloos elke geschilderde laag terwijl je kantelt.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Complete decks &amp; volledige duidingen</h3><p>Lees de volledige, gelaagde interpretatie van alle 78 kaarten in 30 talen.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% offline &amp; privé</h3><p>Werkt in het vliegtuig en ver van elk netwerk. Geen advertenties, geen tracking, geen abonnementen.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Volledige generatieve klanklandschappen</h3><p>Elk deck speelt zijn eigen, steeds evoluerende generatieve ambient muziek, ruimtelijk weergegeven via je speakers.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Onbeperkt dagelijks kaarten trekken</h3><p>Trek elke dag zoveel kaarten als je wilt, uit elk deck dat je bezit, zonder dagelijkse limiet.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Meerdere tarotlegpatronen</h3><p>Eén kaart, legpatronen met drie kaarten, thematische legpatronen en een geschiedenis van elke kaart die je trekt.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Echte 3D met de gyroscoop van je telefoon</h3><p>Ingebouwde bewegingssensoren laten elke geschilderde laag moeiteloos meebewegen wanneer je je telefoon kantelt.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Volledige decks &amp; uitgebreide kaartduidingen</h3><p>Lees de complete duiding op meerdere niveaus voor alle 78 kaarten, in 30 talen.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% offline &amp; privé</h3><p>Werkt in het vliegtuig en ver van de bewoonde wereld. Geen advertenties, geen tracking, geen abonnementen.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Volledige generatieve soundscapes</h3><p>Elk deck heeft zijn eigen, steeds evoluerende generatieve ambientmuziek, met ruimtelijke weergave via je speakers.</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">Binnenkort op iOS, Android, Mac en Windows.</div>
         </div>
@@ -560,6 +555,7 @@
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

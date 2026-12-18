@@ -58,8 +58,8 @@
     "drawnBadge": "Carta de hoje",
     "limitNotice": "Você já tirou sua carta diária no site. Volte amanhã — ou baixe o aplicativo gratuito offline para tiragens ilimitadas, vários jogos e leituras completas.",
     "teaserCtaTitle": "Quer a leitura completa?",
-    "teaserCtaBody": "Esta mesa web exibe a abertura da sua carta. Baixe o aplicativo gratuito Tecno Tarot para ler a interpretação completa, salvar seu diário e tirar quantas cartas quiser.",
-    "teaserCtaButton": "Ver vantagens do app gratuito",
+    "teaserCtaBody": "Baixe o aplicativo completo para ter acesso a decks exclusivos, música ambiente generativa, histórico de tiragens e muito mais.",
+    "teaserCtaButton": "Baixar o aplicativo completo",
     "majorArcana": "Arcano Maior",
     "minorArcana": "Arcano Menor",
     "tiltHint": "Mova o cursor ou incline o aparelho para explorar as camadas 3D"
@@ -104,7 +104,7 @@
       },
       {
         "title": "Diferentes tipos de jogo",
-        "body": "Carta do dia, tiragens de três cartas, jogos temáticos e diário pessoal de leituras."
+        "body": "Carta do dia, tiragens de três cartas, jogos temáticos e histórico de todas as cartas tiradas."
       },
       {
         "title": "Giroscópio 3D real no celular",

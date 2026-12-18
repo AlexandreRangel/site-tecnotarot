@@ -363,6 +363,7 @@
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">आज का कार्ड</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">आपने आज का वेब कार्ड निकाल लिया है। कल फिर आइए — या असीमित कार्ड, कई स्प्रेड और संपूर्ण रीडिंग के लिए फ्री ऑफलाइन ऐप पाइए।</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">संपूर्ण रीडिंग चाहिए?</h3>
-                    <p data-i18n="daily.teaserCtaBody">यह वेब मेज़ आपके कार्ड का आरंभिक चिंतन दिखाती है। पूरी व्याख्या पढ़ने, अपनी डायरी सहेजने और जितने चाहें उतने कार्ड निकालने के लिए फ्री Tecno Tarot ऐप डाउनलोड करें।</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">विशेष डेक, जनरेटिव एम्बिएंट संगीत, ड्रॉ इतिहास और बहुत कुछ पाने के लिए संपूर्ण ऐप डाउनलोड करें।</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">जानें फ्री ऐप में क्या है</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">संपूर्ण ऐप डाउनलोड करें</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>रोज़ असीमित कार्ड</h3><p>अपने हर डेक से, हर दिन, जितने चाहें उतने कार्ड निकालें — कोई दैनिक सीमा नहीं।</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>कई टैरो स्प्रेड</h3><p>एक कार्ड, तीन-कार्ड स्प्रेड, विषयगत लेआउट और निजी रीडिंग डायरी।</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>फ़ोन जायरोस्कोप से असली 3D</h3><p>फ़ोन झुकाते ही नेटिव मोशन सेंसर हर चित्रित परत को सहजता से खिसकाते हैं।</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>संपूर्ण डेक और पूरी रीडिंग</h3><p>सभी 78 कार्डों की बहु-स्तरीय संपूर्ण व्याख्या, 30 भाषाओं में पढ़ें।</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% ऑफलाइन और निजी</h3><p>हवाई जहाज़ में और नेटवर्क से दूर भी चलता है। शून्य विज्ञापन, शून्य ट्रैकिंग, शून्य सब्सक्रिप्शन।</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>संपूर्ण जनरेटिव ध्वनि-परिदृश्य</h3><p>हर डेक स्पीकर के लिए स्पेशियल रेंडरिंग के साथ अपना निरंतर विकसित होता जनरेटिव एम्बिएंट संगीत बजाता है।</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>हर दिन असीमित कार्ड ड्रॉ</h3><p>हर दिन जितने चाहें उतने कार्ड निकालें, अपने सभी डेक में, बिना किसी दैनिक सीमा के।</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>कई तरह के टैरो स्प्रेड</h3><p>एक कार्ड, तीन कार्ड के स्प्रेड, विषय-आधारित लेआउट, और आपके निकाले हर कार्ड का इतिहास।</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>फ़ोन के जायरोस्कोप से असली 3D</h3><p>फ़ोन को झुकाते ही हार्डवेयर मोशन सेंसर हर चित्रित परत को सहजता से हिलाते हैं।</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>पूरे डेक और संपूर्ण व्याख्या</h3><p>30 भाषाओं में सभी 78 कार्डों की बहु-स्तरीय व्याख्या पूरी तरह पढ़ें।</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% ऑफ़लाइन और निजी</h3><p>हवाई जहाज़ में और नेटवर्क के बिना भी चलता है। न विज्ञापन, न ट्रैकिंग, न सब्सक्रिप्शन।</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>संपूर्ण जनरेटिव साउंडस्केप</h3><p>हर डेक अपना निरंतर बदलता जनरेटिव एम्बिएंट संगीत बजाता है, स्थानिक स्पीकर रेंडरिंग के साथ।</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">जल्द ही iOS, Android, Mac और Windows पर।</div>
         </div>
@@ -560,6 +555,7 @@
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

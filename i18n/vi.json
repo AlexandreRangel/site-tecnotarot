@@ -58,8 +58,8 @@
     "drawnBadge": "Lá bài hôm nay",
     "limitNotice": "Bạn đã rút lá bài web của hôm nay. Hãy quay lại vào ngày mai — hoặc tải ứng dụng offline miễn phí để rút bài không giới hạn, với nhiều kiểu trải bài và phần luận giải đầy đủ.",
     "teaserCtaTitle": "Muốn đọc trọn vẹn lá bài?",
-    "teaserCtaBody": "Bàn bài trên web chỉ hiển thị phần suy ngẫm mở đầu của lá bài. Tải ứng dụng Tecno Tarot miễn phí để đọc toàn bộ luận giải, lưu nhật ký và rút bao nhiêu lá tùy thích.",
-    "teaserCtaButton": "Xem ứng dụng miễn phí có gì",
+    "teaserCtaBody": "Tải ứng dụng đầy đủ để mở khóa các bộ bài đặc biệt, nhạc ambient sinh tạo, lịch sử rút bài và nhiều hơn nữa.",
+    "teaserCtaButton": "Tải ứng dụng đầy đủ",
     "majorArcana": "Ẩn Chính",
     "minorArcana": "Ẩn Phụ",
     "tiltHint": "Di chuyển con trỏ hoặc nghiêng máy để khám phá các lớp 3D"
@@ -99,28 +99,28 @@
     "subtitle": "Trang web mở ra một lá bài Bauhaus mỗi ngày như một ô cửa nhìn vào dự án. Ứng dụng miễn phí mang trọn bàn bài chiêm nghiệm vào túi áo và máy tính của bạn.",
     "items": [
       {
-        "title": "Rút bài không giới hạn mỗi ngày",
-        "body": "Rút bao nhiêu lá tùy thích mỗi ngày, với mọi bộ bài bạn sở hữu, không giới hạn số lượt."
+        "title": "Rút bài hằng ngày không giới hạn",
+        "body": "Rút bao nhiêu lá bài tùy thích mỗi ngày, với mọi bộ bài bạn sở hữu, không bị giới hạn số lần."
       },
       {
-        "title": "Nhiều kiểu trải bài tarot",
-        "body": "Rút một lá, trải ba lá, các bố cục theo chủ đề và nhật ký luận bài cá nhân."
+        "title": "Nhiều cách trải bài tarot",
+        "body": "Rút một lá, trải ba lá, các kiểu trải theo chủ đề và lịch sử mọi lá bài bạn đã rút."
       },
       {
-        "title": "3D thực với con quay hồi chuyển",
-        "body": "Cảm biến chuyển động gốc của thiết bị dịch chuyển nhẹ nhàng từng lớp tranh khi bạn nghiêng điện thoại."
+        "title": "Hiệu ứng 3D theo con quay hồi chuyển",
+        "body": "Cảm biến chuyển động của điện thoại làm từng lớp tranh vẽ dịch chuyển mượt mà khi bạn nghiêng máy."
       },
       {
-        "title": "Trọn bộ bài & luận giải đầy đủ",
-        "body": "Đọc phần luận giải nhiều tầng nghĩa cho cả 78 lá bài trong 30 ngôn ngữ."
+        "title": "Bộ bài đầy đủ & lời giải bài chi tiết",
+        "body": "Đọc phần diễn giải nhiều tầng ý nghĩa cho cả 78 lá bài, qua 30 ngôn ngữ."
       },
       {
-        "title": "100% offline & riêng tư",
-        "body": "Dùng được trên máy bay và nơi không có mạng. Không quảng cáo, không theo dõi, không thuê bao."
+        "title": "100% ngoại tuyến & riêng tư",
+        "body": "Dùng được trên máy bay và nơi không có mạng. Không quảng cáo, không theo dõi, không đăng ký trả phí."
       },
       {
-        "title": "Không gian âm thanh tạo sinh trọn vẹn",
-        "body": "Mỗi bộ bài phát nhạc ambient tạo sinh riêng, luôn biến chuyển, với âm thanh không gian tối ưu cho loa."
+        "title": "Không gian âm thanh sinh tạo trọn vẹn",
+        "body": "Mỗi bộ bài phát nhạc ambient sinh tạo riêng, luôn biến đổi, với âm thanh không gian qua loa."
       }
     ],
     "comingSoonBanner": "Sắp ra mắt trên iOS, Android, Mac và Windows."

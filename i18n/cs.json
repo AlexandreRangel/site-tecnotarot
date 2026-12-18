@@ -58,8 +58,8 @@
     "drawnBadge": "Dnešní karta",
     "limitNotice": "Dnešní webovou kartu už máte. Vraťte se zítra — nebo si stáhněte offline aplikaci zdarma a vytahujte karty bez omezení, s více výklady a kompletními interpretacemi.",
     "teaserCtaTitle": "Chcete celý výklad?",
-    "teaserCtaBody": "Tento webový stůl ukazuje úvodní zamyšlení nad vaší kartou. Stáhněte si aplikaci Tecno Tarot zdarma, přečtěte si celou interpretaci, ukládejte si deník a vytahujte tolik karet, kolik chcete.",
-    "teaserCtaButton": "Co nabízí aplikace zdarma",
+    "teaserCtaBody": "Stáhněte si kompletní aplikaci a získejte přístup k dalším balíčkům, generativní ambientní hudbě, historii tahů a dalším funkcím.",
+    "teaserCtaButton": "Stáhnout kompletní aplikaci",
     "majorArcana": "Velká arkána",
     "minorArcana": "Malá arkána",
     "tiltHint": "Pohněte kurzorem nebo nakloňte zařízení a prozkoumejte 3D vrstvy"
@@ -99,28 +99,28 @@
     "subtitle": "Web nabízí jednu kartu Bauhaus denně jako okno do projektu. Aplikace zdarma přináší celý kontemplativní stůl do vaší kapsy i na počítač.",
     "items": [
       {
-        "title": "Neomezené denní tahy",
-        "body": "Vytahujte si každý den tolik karet, kolik chcete, ze všech svých sad, bez denního limitu."
+        "title": "Neomezené denní tahy karet",
+        "body": "Táhněte si každý den tolik karet, kolik chcete, napříč všemi svými balíčky, bez denního limitu."
       },
       {
-        "title": "Více tarotových výkladů",
-        "body": "Jedna karta, výklad tří karet, tematická rozložení a osobní deník výkladů."
+        "title": "Více tarotových rozkladů",
+        "body": "Jedna karta, rozklad o třech kartách, tematická rozložení a historie každé karty, kterou jste si vytáhli."
       },
       {
-        "title": "Skutečné 3D díky gyroskopu telefonu",
-        "body": "Nativní pohybové senzory plynule posouvají každou malovanou vrstvu, když nakláníte telefon."
+        "title": "Skutečné 3D s gyroskopem telefonu",
+        "body": "Nativní pohybové senzory plynule posouvají každou malovanou vrstvu, jakmile telefon nakloníte."
       },
       {
-        "title": "Kompletní sady a celé výklady",
-        "body": "Čtěte kompletní víceúrovňovou interpretaci všech 78 karet ve 30 jazycích."
+        "title": "Kompletní balíčky a celé výklady",
+        "body": "Čtěte úplný víceúrovňový výklad všech 78 karet ve 30 jazycích."
       },
       {
-        "title": "100% offline a soukromě",
-        "body": "Funguje v letadle i mimo síť. Žádné reklamy, žádné sledování, žádná předplatná."
+        "title": "100% offline a soukromé",
+        "body": "Funguje v letadle i mimo civilizaci. Žádné reklamy, žádné sledování, žádné předplatné."
       },
       {
-        "title": "Kompletní generativní zvukové krajiny",
-        "body": "Každá sada hraje vlastní proměnlivou generativní ambientní hudbu s prostorovým podáním přes reproduktory."
+        "title": "Plnohodnotné generativní zvukové krajiny",
+        "body": "Každý balíček hraje vlastní, neustále se vyvíjející generativní ambientní hudbu s prostorovým zvukem."
       }
     ],
     "comingSoonBanner": "Již brzy pro iOS, Android, Mac a Windows."

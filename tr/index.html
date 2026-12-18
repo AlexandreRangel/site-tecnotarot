@@ -363,6 +363,7 @@
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">Bugünün kartı</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Bugünkü web kartınızı çektiniz. Yarın tekrar gelin — ya da sınırsız kart çekimi, farklı açılımlar ve eksiksiz yorumlar için ücretsiz çevrimdışı uygulamayı edinin.</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">Yorumun tamamını mı istiyorsunuz?</h3>
-                    <p data-i18n="daily.teaserCtaBody">Bu web masası, kartınıza dair giriş niteliğinde bir tefekkür sunar. Yorumun tamamını okumak, günlüğünüzü kaydetmek ve dilediğiniz kadar kart çekmek için ücretsiz Tecno Tarot uygulamasını indirin.</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">Özel desteler, üretken ambient müzik, çekim geçmişi ve daha fazlasına erişmek için uygulamanın tam sürümünü indirin.</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">Ücretsiz uygulamada neler var?</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">Tam uygulamayı indirin</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Sınırsız günlük kart çekimi</h3><p>Sahip olduğunuz tüm destelerde, günlük sınır olmadan her gün dilediğiniz kadar kart çekin.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Birden çok tarot açılımı</h3><p>Tek kart, üç kartlık açılımlar, tematik düzenler ve kişisel okuma günlüğü.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Gerçek telefon jiroskopuyla 3D</h3><p>Yerel donanım hareket sensörleri, telefonunuzu eğdikçe her boyalı katmanı zahmetsizce kaydırır.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Eksiksiz desteler ve tam yorumlar</h3><p>78 kartın tamamı için çok katmanlı yorumu 30 dilde eksiksiz okuyun.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>%100 çevrimdışı ve gizli</h3><p>Uçakta ve şebeke dışında çalışır. Sıfır reklam, sıfır takip, sıfır abonelik.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Eksiksiz üretken ses manzaraları</h3><p>Her deste, uzamsal hoparlör işlemeyle kendi evrilen üretken ambient müziğini çalar.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Sınırsız günlük kart çekimi</h3><p>Sahip olduğunuz tüm desteler arasında her gün istediğiniz kadar kart çekin; günlük sınır yok.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Birden fazla tarot açılımı</h3><p>Tek kart, üç kartlık açılımlar, temalı dizilimler ve çektiğiniz her kartın geçmişi.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Gerçek jiroskopla 3D</h3><p>Telefonunuzu eğdikçe cihazın donanım hareket sensörleri, boyalı her katmanı zahmetsizce kaydırır.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Eksiksiz desteler ve tam yorumlar</h3><p>78 kartın tamamı için çok katmanlı yorumun tamamını 30 dilde okuyun.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>%100 çevrimdışı ve gizlilik odaklı</h3><p>Uçakta ve internetin olmadığı yerlerde de çalışır. Sıfır reklam, sıfır takip, sıfır abonelik.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Eksiksiz üretken ses manzaraları</h3><p>Her deste, mekânsal hoparlör işlemesiyle kendi gelişen üretken ambient müziğini çalar.</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">Çok yakında iOS, Android, Mac ve Windows'ta.</div>
         </div>
@@ -560,6 +555,7 @@
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

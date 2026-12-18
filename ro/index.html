@@ -363,6 +363,7 @@ CĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ</span>
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@ CĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ</span>
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">Cartea de azi</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Ți-ai tras cartea zilei pe web. Revino mâine — sau descarcă aplicația gratuită offline pentru extrageri nelimitate, mai multe aranjamente și interpretări complete.</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">Vrei interpretarea completă?</h3>
-                    <p data-i18n="daily.teaserCtaBody">Această masă web îți arată reflecția de deschidere a cărții tale. Descarcă aplicația gratuită Tecno Tarot pentru a citi interpretarea completă, a-ți păstra jurnalul și a trage câte cărți dorești.</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">Descarcă aplicația completă pentru a avea acces la deck-uri exclusive, muzică ambientală generativă, istoricul tragerilor și multe altele.</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">Vezi ce oferă aplicația gratuită</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">Descarcă aplicația completă</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@ CĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ</span>
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Extrageri zilnice nelimitate</h3><p>Trage câte cărți vrei în fiecare zi, din toate deck-urile pe care le deții, fără nicio limită zilnică.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Multiple aranjamente de tarot</h3><p>O singură carte, aranjamente cu trei cărți, așezări tematice și un jurnal personal de lecturi.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>3D cu giroscopul real al telefonului</h3><p>Senzorii nativi de mișcare deplasează fluid fiecare strat pictat pe măsură ce înclini telefonul.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Trageri zilnice nelimitate</h3><p>Trage câte cărți dorești în fiecare zi, din toate deck-urile pe care le deții, fără nicio limită zilnică.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Mai multe etalări de tarot</h3><p>O singură carte, etalări de trei cărți, aranjamente tematice și un istoric al fiecărei cărți trase.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>3D cu giroscopul real al telefonului</h3><p>Senzorii de mișcare nativi ai dispozitivului deplasează fiecare strat pictat cu fluiditate, pe măsură ce îți înclini telefonul.</p></article>
             <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Deck-uri complete și interpretări integrale</h3><p>Citește interpretarea completă, pe mai multe niveluri, pentru toate cele 78 de cărți, în 30 de limbi.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% offline și privat</h3><p>Funcționează în avion și departe de orice rețea. Zero reclame, zero urmărire, zero abonamente.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Peisaje sonore generative complete</h3><p>Fiecare deck are propria muzică ambientală generativă, în continuă evoluție, cu redare spațială pe difuzoare.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% offline și privat</h3><p>Funcționează în avion și departe de rețea. Zero reclame, zero urmărire, zero abonamente.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Peisaje sonore generative complete</h3><p>Fiecare deck redă propria muzică ambientală generativă, în continuă evoluție, cu randare spațială a sunetului.</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">În curând pe iOS, Android, Mac și Windows.</div>
         </div>
@@ -560,6 +555,7 @@ CĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ</span>
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>

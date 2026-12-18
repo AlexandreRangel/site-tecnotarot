@@ -58,8 +58,8 @@
     "drawnBadge": "Kartu hari ini",
     "limitNotice": "Anda sudah menarik kartu web hari ini. Kembalilah besok — atau unduh aplikasi offline gratis untuk tarikan tanpa batas, beragam spread, dan bacaan lengkap.",
     "teaserCtaTitle": "Ingin bacaan lengkapnya?",
-    "teaserCtaBody": "Meja web ini menampilkan refleksi pembuka dari kartu Anda. Unduh aplikasi Tecno Tarot gratis untuk membaca interpretasi lengkap, menyimpan jurnal, dan menarik kartu sebanyak yang Anda inginkan.",
-    "teaserCtaButton": "Lihat isi aplikasi gratisnya",
+    "teaserCtaBody": "Unduh aplikasi lengkap untuk mengakses deck eksklusif, musik ambient generatif, riwayat tarikan kartu, dan lainnya.",
+    "teaserCtaButton": "Unduh aplikasi lengkap",
     "majorArcana": "Arkana Mayor",
     "minorArcana": "Arkana Minor",
     "tiltHint": "Gerakkan penunjuk atau miringkan untuk menjelajahi lapisan 3D"
@@ -99,28 +99,28 @@
     "subtitle": "Situs web ini menghadirkan satu kartu Bauhaus per hari sebagai jendela menuju proyek ini. Aplikasi gratisnya membawa meja kontemplatif yang utuh ke saku dan desktop Anda.",
     "items": [
       {
-        "title": "Tarikan harian tanpa batas",
-        "body": "Tarik kartu sebanyak yang Anda mau setiap hari, dari semua dek yang Anda miliki, tanpa batas harian."
+        "title": "Tarikan kartu harian tanpa batas",
+        "body": "Tarik kartu sebanyak yang Anda mau setiap hari, dari semua deck yang Anda miliki, tanpa batas harian."
       },
       {
-        "title": "Beragam spread tarot",
-        "body": "Satu kartu, spread tiga kartu, tata letak tematik, dan jurnal bacaan pribadi."
+        "title": "Beragam susunan kartu tarot",
+        "body": "Satu kartu, susunan tiga kartu, tata letak bertema, dan riwayat setiap kartu yang pernah Anda tarik."
       },
       {
         "title": "3D dengan giroskop ponsel sungguhan",
         "body": "Sensor gerak bawaan perangkat menggeser setiap lapisan lukisan dengan mulus saat Anda memiringkan ponsel."
       },
       {
-        "title": "Dek lengkap & bacaan utuh",
-        "body": "Baca interpretasi berlapis yang lengkap untuk ke-78 kartu dalam 30 bahasa."
+        "title": "Deck lengkap & tafsir menyeluruh",
+        "body": "Baca tafsir berlapis yang lengkap untuk seluruh 78 kartu dalam 30 bahasa."
       },
       {
         "title": "100% offline & privat",
-        "body": "Berfungsi di pesawat dan di luar jangkauan sinyal. Nol iklan, nol pelacakan, nol langganan."
+        "body": "Berjalan di pesawat maupun di tempat tanpa jaringan. Tanpa iklan, tanpa pelacakan, tanpa langganan."
       },
       {
-        "title": "Lanskap suara generatif lengkap",
-        "body": "Setiap dek memainkan musik ambient generatifnya sendiri yang terus berkembang, dengan rendering spasial untuk speaker."
+        "title": "Lanskap suara generatif penuh",
+        "body": "Setiap deck memainkan musik ambient generatifnya sendiri yang terus berkembang, dengan pemutaran suara spasial."
       }
     ],
     "comingSoonBanner": "Segera hadir di iOS, Android, Mac, dan Windows."

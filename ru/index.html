@@ -363,6 +363,7 @@
           </div>
 
           <div class="table-surface">
+            <canvas id="daily-starfield" class="daily-starfield-canvas" aria-hidden="true"></canvas>
             <div class="daily-layout">
               <!-- Card slot -->
               <div class="daily-card-slot">
@@ -389,20 +390,14 @@
                 </div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <div class="daily-card-heading">
-                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">Карта дня</span>
-                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
-                  </div>
-                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
-                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+                  <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Вы уже вытянули сегодняшнюю карту в веб-версии. Возвращайтесь завтра — или установите бесплатное офлайн-приложение: карты без ограничений, разные расклады и полные толкования.</div>
 
-                  <div class="daily-cta-box">
-                    <h3 data-i18n="daily.teaserCtaTitle">Хотите полное толкование?</h3>
-                    <p data-i18n="daily.teaserCtaBody">Здесь показано лишь вступительное размышление о вашей карте. Скачайте бесплатное приложение Tecno Tarot, чтобы прочитать полное толкование, вести дневник и вытягивать столько карт, сколько захочется.</p>
+                  <div class="daily-cta-box daily-cta-discreet">
+                    <p data-i18n="daily.teaserCtaBody">Скачайте полное приложение, чтобы получить доступ к эксклюзивным колодам, генеративной эмбиент-музыке, истории вытягиваний и многому другому.</p>
                     <div>
-                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">Что есть в бесплатном приложении</a>
+                      <a class="btn btn-primary" id="daily-download-cta" href="#download" data-i18n="daily.teaserCtaButton">Скачать полное приложение</a>
                     </div>
                   </div>
                 </div>
@@ -468,12 +463,12 @@
           </div>
 
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Карты без ограничений</h3><p>Вытягивайте сколько угодно карт каждый день из всех ваших колод — без дневного лимита.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Разные расклады таро</h3><p>Одна карта, расклады на три карты, тематические схемы и личный дневник толкований.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Настоящее 3D от гироскопа</h3><p>Аппаратные датчики движения плавно смещают каждый живописный слой, когда вы наклоняете телефон.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Полные колоды и толкования</h3><p>Полные многоуровневые толкования всех 78 карт на 30 языках.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% офлайн и приватно</h3><p>Работает в самолёте и вдали от сети. Ноль рекламы, ноль слежки, ноль подписок.</p></article>
-            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Полные генеративные звуковые ландшафты</h3><p>Каждая колода звучит своей развивающейся генеративной эмбиент-музыкой с пространственным звучанием через динамики.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Неограниченные ежедневные вытягивания карт</h3><p>Вытягивайте сколько угодно карт в день из любой колоды, которая у вас есть, — без суточного лимита.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Разные расклады Таро</h3><p>Одна карта, расклады на три карты, тематические схемы и история всех вытянутых вами карт.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Настоящий 3D на гироскопе телефона</h3><p>Встроенные датчики движения плавно смещают каждый нарисованный слой, когда вы наклоняете телефон.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Полные колоды и подробные толкования</h3><p>Читайте многоуровневое толкование всех 78 карт на 30 языках.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% офлайн и приватно</h3><p>Работает в самолёте и вдали от сети. Без рекламы, без отслеживания, без подписок.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Полноценные генеративные звуковые ландшафты</h3><p>Каждая колода звучит собственной развивающейся генеративной эмбиент-музыкой с пространственным звучанием.</p></article>
           </div>
           <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">Скоро на iOS, Android, Mac и Windows.</div>
         </div>
@@ -560,6 +555,7 @@
   </div>
 
   <script src="/js/starfield.js" defer></script>
+  <script src="/js/daily-starfield.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>
