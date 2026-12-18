@@ -17,7 +17,9 @@
     "decks": "Kortstokker",
     "app": "Hvorfor appen",
     "author": "Kunstneren",
-    "langLabel": "Språk"
+    "langLabel": "Språk",
+    "menu_label": "Meny",
+    "skip_to_content": "Hopp til innholdet"
   },
   "hero": {
     "eyebrow": "EN KUNSTNERS TAROT\n3D-PARALLAKSEKORT OG GENERATIV AMBIENTMUSIKK",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Utforsk 3D-kortstokkene",
     "badgeFree": "Gratis offline-app",
     "badgeNoAds": "Ingen reklame",
-    "badgeNoSub": "Uten abonnement"
+    "badgeNoSub": "Uten abonnement",
+    "dlPanelTitle": "Last ned appen · Kommer 1. januar 2027",
+    "logoPlay": "Spill av den animerte partikkellogoen",
+    "logoPause": "Sett den animerte partikkellogoen på pause"
   },
   "showcase": {
     "eyebrow": "SANNTIDSMOTOREN FRA APPEN",

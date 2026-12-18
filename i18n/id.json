@@ -17,7 +17,9 @@
     "decks": "Dek",
     "app": "Mengapa Aplikasinya",
     "author": "Sang Seniman",
-    "langLabel": "Bahasa"
+    "langLabel": "Bahasa",
+    "menu_label": "Menu",
+    "skip_to_content": "Langsung ke konten"
   },
   "hero": {
     "eyebrow": "TAROT KARYA SENIMAN\nKARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Jelajahi dek 3D",
     "badgeFree": "Aplikasi offline gratis",
     "badgeNoAds": "Tanpa iklan",
-    "badgeNoSub": "Tanpa langganan"
+    "badgeNoSub": "Tanpa langganan",
+    "dlPanelTitle": "Unduh aplikasinya · Hadir 1 Januari 2027",
+    "logoPlay": "Putar logo partikel animasi",
+    "logoPause": "Jeda logo partikel animasi"
   },
   "showcase": {
     "eyebrow": "MESIN LIVE DARI APLIKASI",

@@ -34,7 +34,7 @@ window.TecnoDecks = (() => {
           <p class="deck-tagline">${esc(tagline)}</p>
           ${deck.generativeLive ? `<span class="deck-release-note">✦ ${esc(t("decks.liveEngineTag"))}</span>` : ""}
           ${deck.audioPreview ? `
-            <button type="button" class="deck-audio-btn" data-audio="${esc(deck.audioPreview && !deck.audioPreview.startsWith("/") && !/^https?:/.test(deck.audioPreview) ? "/" + deck.audioPreview : deck.audioPreview)}" aria-pressed="false">
+            <button type="button" class="deck-audio-btn" data-audio="${esc(deck.audioPreview && !deck.audioPreview.startsWith("/") && !/^https?:/.test(deck.audioPreview) ? "/" + deck.audioPreview : deck.audioPreview)}" aria-pressed="false" data-deck-name="${esc(name)}" aria-label="${esc(t("decks.previewPlay"))} — ${esc(name)}">
               ▶ ${esc(t("decks.previewPlay"))}
             </button>
           ` : ""}

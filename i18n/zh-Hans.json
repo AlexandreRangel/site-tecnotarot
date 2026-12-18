@@ -17,7 +17,9 @@
     "decks": "牌组",
     "app": "为何下载App",
     "author": "艺术家",
-    "langLabel": "语言"
+    "langLabel": "语言",
+    "menu_label": "菜单",
+    "skip_to_content": "跳至正文"
   },
   "hero": {
     "eyebrow": "艺术家的塔罗\n3D视差卡牌与生成式氛围音乐",
@@ -28,7 +30,10 @@
     "ctaShowcase": "探索3D牌组",
     "badgeFree": "免费离线App",
     "badgeNoAds": "无广告",
-    "badgeNoSub": "无订阅"
+    "badgeNoSub": "无订阅",
+    "dlPanelTitle": "下载应用 · 2027年1月1日上线",
+    "logoPlay": "播放动态粒子标志",
+    "logoPause": "暂停动态粒子标志"
   },
   "showcase": {
     "eyebrow": "来自App的实时引擎",

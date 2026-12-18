@@ -17,7 +17,9 @@
     "decks": "Kortlekar",
     "app": "Varför appen",
     "author": "Konstnären",
-    "langLabel": "Språk"
+    "langLabel": "Språk",
+    "menu_label": "Meny",
+    "skip_to_content": "Hoppa till innehållet"
   },
   "hero": {
     "eyebrow": "EN KONSTNÄRS TAROT\n3D-PARALLAXKORT OCH GENERATIV AMBIENT MUSIK",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Utforska kortlekar i 3D",
     "badgeFree": "Gratis offlineapp",
     "badgeNoAds": "Ingen reklam",
-    "badgeNoSub": "Ingen prenumeration"
+    "badgeNoSub": "Ingen prenumeration",
+    "dlPanelTitle": "Ladda ner appen · Kommer den 1 januari 2027",
+    "logoPlay": "Spela upp den animerade partikellogotypen",
+    "logoPause": "Pausa den animerade partikellogotypen"
   },
   "showcase": {
     "eyebrow": "APPENS MOTOR, LIVE",

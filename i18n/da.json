@@ -17,7 +17,9 @@
     "decks": "Kortspil",
     "app": "Hvorfor appen",
     "author": "Kunstneren",
-    "langLabel": "Sprog"
+    "langLabel": "Sprog",
+    "menu_label": "Menu",
+    "skip_to_content": "Gå til indhold"
   },
   "hero": {
     "eyebrow": "EN KUNSTNERS TAROT\n3D-PARALLAKSEKORT OG GENERATIV AMBIENT MUSIK",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Udforsk 3D-kortspil",
     "badgeFree": "Gratis offline-app",
     "badgeNoAds": "Ingen reklamer",
-    "badgeNoSub": "Intet abonnement"
+    "badgeNoSub": "Intet abonnement",
+    "dlPanelTitle": "Download appen · Kommer 1. januar 2027",
+    "logoPlay": "Afspil det animerede partikellogo",
+    "logoPause": "Sæt det animerede partikellogo på pause"
   },
   "showcase": {
     "eyebrow": "LIVEMOTOR FRA APPEN",

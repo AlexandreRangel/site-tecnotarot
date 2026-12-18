@@ -17,7 +17,9 @@
     "decks": "Baralhos",
     "app": "O Aplicativo",
     "author": "O Artista",
-    "langLabel": "Idioma"
+    "langLabel": "Idioma",
+    "menu_label": "Menu",
+    "skip_to_content": "Pular para o conteúdo"
   },
   "hero": {
     "eyebrow": "UM TARÔ DE ARTISTA\nCARTAS 3D COM PARALAXE E MÚSICA AMBIENTE GENERATIVA",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Explorar baralhos 3D",
     "badgeFree": "App gratuito e offline",
     "badgeNoAds": "Sem anúncios",
-    "badgeNoSub": "Sem assinatura"
+    "badgeNoSub": "Sem assinatura",
+    "dlPanelTitle": "Baixar o aplicativo · Em breve: 1º de janeiro de 2027",
+    "logoPlay": "Reproduzir o logo animado em partículas",
+    "logoPause": "Pausar o logo animado em partículas"
   },
   "showcase": {
     "eyebrow": "MOTOR REAL DO APLICATIVO",

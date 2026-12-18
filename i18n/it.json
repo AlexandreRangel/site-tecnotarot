@@ -17,7 +17,9 @@
     "decks": "Mazzi",
     "app": "Perché l'app",
     "author": "L'artista",
-    "langLabel": "Lingua"
+    "langLabel": "Lingua",
+    "menu_label": "Menu",
+    "skip_to_content": "Vai al contenuto"
   },
   "hero": {
     "eyebrow": "TAROCCHI D'ARTISTA\nCARTE 3D IN PARALLASSE E MUSICA AMBIENT GENERATIVA",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Esplora i mazzi 3D",
     "badgeFree": "App gratuita offline",
     "badgeNoAds": "Senza pubblicità",
-    "badgeNoSub": "Senza abbonamento"
+    "badgeNoSub": "Senza abbonamento",
+    "dlPanelTitle": "Scarica l'app · In arrivo il 1° gennaio 2027",
+    "logoPlay": "Avvia il logo animato di particelle",
+    "logoPause": "Metti in pausa il logo animato di particelle"
   },
   "showcase": {
     "eyebrow": "MOTORE DAL VIVO DELL'APP",

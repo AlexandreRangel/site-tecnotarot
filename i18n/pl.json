@@ -17,7 +17,9 @@
     "decks": "Talie",
     "app": "Dlaczego aplikacja",
     "author": "Artysta",
-    "langLabel": "Język"
+    "langLabel": "Język",
+    "menu_label": "Menu",
+    "skip_to_content": "Przejdź do treści"
   },
   "hero": {
     "eyebrow": "TAROT ARTYSTY\nKARTY 3D Z PARALAKSĄ I GENERATYWNA MUZYKA AMBIENT",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Odkryj talie 3D",
     "badgeFree": "Darmowa aplikacja offline",
     "badgeNoAds": "Bez reklam",
-    "badgeNoSub": "Bez subskrypcji"
+    "badgeNoSub": "Bez subskrypcji",
+    "dlPanelTitle": "Pobierz aplikację · Premiera 1 stycznia 2027",
+    "logoPlay": "Odtwórz animowane logo z cząsteczek",
+    "logoPause": "Wstrzymaj animowane logo z cząsteczek"
   },
   "showcase": {
     "eyebrow": "SILNIK APLIKACJI NA ŻYWO",

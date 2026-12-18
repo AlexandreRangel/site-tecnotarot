@@ -37,6 +37,14 @@ window.TecnoDailyDraw = (() => {
     return String(n).padStart(2, "0");
   }
 
+  function announceDrawn() {
+    const live = document.getElementById("daily-live");
+    const nameEl = document.getElementById("daily-card-name");
+    if (!live || !nameEl) return;
+    const badge = window.TecnoI18n ? window.TecnoI18n.t("daily.drawnBadge") : "Today's card";
+    live.textContent = `${badge}: ${nameEl.textContent}`.trim();
+  }
+
   function renderDrawnCard(cardId, animate = false) {
     drawnCardId = cardId;
     const backWrap = document.getElementById("daily-back-wrap");
@@ -104,10 +112,23 @@ window.TecnoDailyDraw = (() => {
     }
   }
 
+  function focusDrawnCard() {
+    const nameEl = document.getElementById("daily-card-name");
+    if (!nameEl) return;
+    if (!nameEl.hasAttribute("tabindex")) nameEl.setAttribute("tabindex", "-1");
+    // Wait a frame so the revealed panel is laid out before moving focus
+    requestAnimationFrame(() => {
+      nameEl.focus({ preventScroll: true });
+      nameEl.scrollIntoView({ block: "nearest", behavior: "auto" });
+      announceDrawn();
+    });
+  }
+
   function triggerDraw() {
     const existing = readSaved();
     if (existing !== null) {
       renderDrawnCard(existing, false);
+      focusDrawnCard();
       return;
     }
     const rand = new Uint32Array(1);
@@ -115,6 +136,7 @@ window.TecnoDailyDraw = (() => {
     const picked = rand[0] % 78;
     saveDraw(picked);
     renderDrawnCard(picked, true);
+    focusDrawnCard();
     if (typeof gtag === "function") {
       gtag("event", "daily_card_draw", { card_id: picked });
     }

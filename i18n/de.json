@@ -17,7 +17,9 @@
     "decks": "Decks",
     "app": "Warum die App",
     "author": "Der Künstler",
-    "langLabel": "Sprache"
+    "langLabel": "Sprache",
+    "menu_label": "Menü",
+    "skip_to_content": "Zum Inhalt springen"
   },
   "hero": {
     "eyebrow": "EIN KÜNSTLER-TAROT\n3D-PARALLAX-KARTEN UND GENERATIVE AMBIENT-MUSIK",
@@ -28,7 +30,10 @@
     "ctaShowcase": "3D-Decks entdecken",
     "badgeFree": "Kostenlose Offline-App",
     "badgeNoAds": "Ohne Werbung",
-    "badgeNoSub": "Ohne Abo"
+    "badgeNoSub": "Ohne Abo",
+    "dlPanelTitle": "App herunterladen · Erscheint am 1. Januar 2027",
+    "logoPlay": "Animiertes Partikel-Logo abspielen",
+    "logoPause": "Animiertes Partikel-Logo pausieren"
   },
   "showcase": {
     "eyebrow": "LIVE-ENGINE AUS DER APP",

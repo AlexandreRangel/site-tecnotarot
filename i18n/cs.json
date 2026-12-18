@@ -17,7 +17,9 @@
     "decks": "Sady karet",
     "app": "Proč aplikace",
     "author": "Umělec",
-    "langLabel": "Jazyk"
+    "langLabel": "Jazyk",
+    "menu_label": "Menu",
+    "skip_to_content": "Přeskočit na obsah"
   },
   "hero": {
     "eyebrow": "TAROT UMĚLCE\n3D KARTY S PARALAXOU A GENERATIVNÍ AMBIENTNÍ HUDBA",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Prozkoumat 3D sady karet",
     "badgeFree": "Offline aplikace zdarma",
     "badgeNoAds": "Bez reklam",
-    "badgeNoSub": "Bez předplatného"
+    "badgeNoSub": "Bez předplatného",
+    "dlPanelTitle": "Stáhněte si aplikaci · Již brzy, od 1. ledna 2027",
+    "logoPlay": "Spustit animované částicové logo",
+    "logoPause": "Pozastavit animované částicové logo"
   },
   "showcase": {
     "eyebrow": "ŽIVÝ ENGINE PŘÍMO Z APLIKACE",

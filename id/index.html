@@ -147,7 +147,7 @@
     </defs>
   </svg>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="nav.skip_to_content">Langsung ke konten</a>
   <canvas id="starfield" aria-hidden="true"></canvas>
 
   <div class="site-shell">
@@ -159,7 +159,7 @@
           <span>Tecno Tarot</span>
         </a>
 
-        <nav aria-label="Primary">
+        <nav aria-label="Primary" class="nav-desktop">
           <ul class="nav-links">
             <li><a href="#showcase" data-i18n="nav.showcase">3D Paralaks</a></li>
             <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Kartu Harian</a></li>
@@ -170,10 +170,29 @@
           </ul>
         </nav>
 
+        <!-- Compact mobile navigation (visible below 760px) -->
+        <div class="mobile-nav" id="mobile-nav">
+          <button type="button" class="mobile-nav-btn" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-nav-menu" aria-haspopup="true" data-i18n-aria="nav.menu_label" aria-label="Menu">
+            <svg class="mobile-nav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="mobile-nav-text" data-i18n="nav.menu_label">Menu</span>
+          </button>
+          <nav class="mobile-nav-menu" id="mobile-nav-menu" aria-labelledby="mobile-nav-btn" hidden>
+            <ul>
+              <li><a href="#showcase" data-i18n="nav.showcase">3D Paralaks</a></li>
+              <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Kartu Harian</a></li>
+              <li><a href="#sound" data-i18n="nav.sound">Musik Ambient Generatif</a></li>
+              <li><a href="#decks" data-i18n="nav.decks">Dek</a></li>
+              <li><a href="#app" data-i18n="nav.app">Mengapa Aplikasinya</a></li>
+              <li><a href="#author" data-i18n="nav.author">Sang Seniman</a></li>
+            </ul>
+          </nav>
+        </div>
+
         <div class="lang-picker" id="lang-picker">
-          <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="nav.langLabel" aria-label="Bahasa">
+          <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu" data-i18n-aria="nav.langLabel" aria-label="Bahasa">
             <span class="lang-btn-flag" aria-hidden="true">🇮🇩</span>
             <span class="lang-btn-name">Bahasa Indonesia</span>
+            <span class="lang-btn-code" aria-hidden="true">EN</span>
             <span class="caret" aria-hidden="true">▾</span>
           </button>
           <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Select language"></div>
@@ -192,21 +211,21 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
             <p class="hero-lead" data-i18n="hero.lead">Tecno Tarot: tarot karya seniman untuk ponsel dan desktop oleh Alexandre Rangel, pelopor seni komputasional. Aplikasi offline gratis, tanpa iklan, tanpa langganan. Kartu mendapat kedalaman 3D saat Anda menggerakkan ponsel. Setiap dek memiliki musik ambient generatifnya sendiri. Segera hadir di iOS, Android, Mac, dan Windows (1 Januari 2027)!</p>
             <!-- Download panel: 4 platforms always visible. At launch, set each href to its store URL (or data/stores.json). -->
             <div class="dl-panel" id="download">
-              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.ctaDownload">Unduh aplikasinya</span></p>
+              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle">Unduh aplikasinya · Hadir 1 Januari 2027</span></p>
               <div class="dl-grid" role="group" aria-labelledby="dl-panel-title">
-                <a class="dl-platform" href="#app" data-platform="ios">
+                <a class="dl-platform" href="#app" data-platform="ios" aria-describedby="app-coming-note">
                   <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="1.8" width="11" height="20.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 4.4h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="19.6" r=".75" fill="currentColor"/></svg></span>
                   <span class="dl-tx"><span class="dl-name">iOS</span><span class="dl-store">App Store</span></span>
                 </a>
-                <a class="dl-platform" href="#app" data-platform="android">
+                <a class="dl-platform" href="#app" data-platform="android" aria-describedby="app-coming-note">
                   <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7.6 6.2 6.1 3.7M16.4 6.2l1.5-2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M5.2 12.2a6.8 6.8 0 0 1 13.6 0v1H5.2z" fill="currentColor"/><rect x="5.2" y="13.8" width="13.6" height="6.2" rx="1.2" fill="currentColor"/><path d="M2.9 12.6v5.2M21.1 12.6v5.2M9 20v2.2M15 20v2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9.4" cy="9.6" r=".8" fill="#120e30"/><circle cx="14.6" cy="9.6" r=".8" fill="#120e30"/></svg></span>
                   <span class="dl-tx"><span class="dl-name">Android</span><span class="dl-store">Google Play</span></span>
                 </a>
-                <a class="dl-platform" href="#app" data-platform="macos">
+                <a class="dl-platform" href="#app" data-platform="macos" aria-describedby="app-coming-note">
                   <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="4" width="16" height="11.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M1.8 18.2h20.4c-.5 1.3-1.6 1.9-3.2 1.9H5c-1.6 0-2.7-.6-3.2-1.9z" fill="currentColor"/></svg></span>
                   <span class="dl-tx"><span class="dl-name">macOS</span><span class="dl-store">Mac App Store</span></span>
                 </a>
-                <a class="dl-platform" href="#app" data-platform="windows">
+                <a class="dl-platform" href="#app" data-platform="windows" aria-describedby="app-coming-note">
                   <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 5.4 11 4.2v7.3H3zM12.3 4l8.7-1.3v8.8h-8.7zM3 12.5h8v7.3L3 18.6zM12.3 12.5H21v8.8l-8.7-1.3z" fill="currentColor"/></svg></span>
                   <span class="dl-tx"><span class="dl-name">Windows</span><span class="dl-store">Microsoft Store</span></span>
                 </a>
@@ -228,6 +247,10 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
               <div class="logo-stage-inner">
                 <video
                   id="hero-logo-video"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="true"
+                  data-i18n-aria="hero.logoPause"
                   src="/assets/video/logo-particles.mp4"
                   poster="/assets/video/logo-poster.webp"
                   width="720"
@@ -236,7 +259,7 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
                   muted
                   playsinline
                   preload="metadata"
-                  aria-label="Tecno Tarot animated particle logo"
+                  aria-label="Jeda logo partikel animasi"
                 ></video>
               </div>
             </div>
@@ -261,7 +284,7 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
           <div class="showcase-grid">
             <!-- 1. Bauhaus Showcase Card (00 The Fool) -->
             <div class="showcase-item">
-              <div class="parallax-card" aria-label="Bauhaus Deck 3D parallax card">
+              <div class="parallax-card" role="img" aria-label="Bauhaus Deck 3D parallax card">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.068" data-overscan="1.18" src="/assets/showcase/bauhaus/l0.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="0.015" data-overscan="1.18" src="/assets/showcase/bauhaus/l1.webp" alt="" decoding="async">
@@ -283,7 +306,7 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
 
             <!-- 2. Nature Goddesses Showcase Card (03 The Empress) -->
             <div class="showcase-item">
-              <div class="parallax-card" aria-label="Nature Goddesses 3D parallax card">
+              <div class="parallax-card" role="img" aria-label="Nature Goddesses 3D parallax card">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.045" data-overscan="1.14" src="/assets/showcase/gaia/bg.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="-0.018" data-overscan="1.14" src="/assets/showcase/gaia/mid.webp" alt="" decoding="async">
@@ -306,7 +329,7 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
 
             <!-- 3. Alien Showcase Card (17 The Star) -->
             <div class="showcase-item">
-              <div class="parallax-card" aria-label="Alien Deck 3D parallax card">
+              <div class="parallax-card" role="img" aria-label="Alien Deck 3D parallax card">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.042" data-overscan="1.14" src="/assets/showcase/alien/bg.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="0.0" data-overscan="1.14" src="/assets/showcase/alien/mid.webp" alt="" decoding="async">
@@ -351,7 +374,7 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
                 </div>
 
                 <div id="daily-reveal-wrap" class="hidden">
-                  <div class="parallax-card" id="daily-parallax-card" aria-label="Your drawn Bauhaus 3D parallax card">
+                  <div class="parallax-card" id="daily-parallax-card" role="img" aria-label="Your drawn Bauhaus 3D parallax card">
                     <div class="parallax-tilt"></div>
                   </div>
                   <p class="hint-text" style="text-align:center;margin:0.75rem 0 0;" data-i18n="daily.tiltHint">Gerakkan penunjuk atau miringkan untuk menjelajahi lapisan 3D</p>
@@ -360,18 +383,17 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
 
               <!-- Idle / Drawn reading panel -->
               <div class="daily-panel">
+                <p class="visually-hidden" id="daily-live" role="status" aria-live="polite" aria-atomic="true"></p>
                 <div id="daily-panel-idle">
-                  <h3 data-i18n="daily.backPrompt">Ketuk dek untuk membuka kartu Bauhaus hari ini</h3>
-                  <p class="section-subtitle" style="margin-bottom:1.4rem;" data-i18n="daily.subtitle">Rasakan Dek Bauhaus lengkap 78 kartu langsung di atas meja, dengan lapisan 3D paralaks dan judul yang berganti seketika dalam 30 bahasa. Di web, Anda dapat menarik satu kartu per hari.</p>
                   <button type="button" class="btn btn-primary" id="daily-draw-btn" data-i18n="daily.drawButton">Tarik kartu harian saya</button>
                 </div>
 
-                <div id="daily-panel-drawn" class="hidden" aria-live="polite">
+                <div id="daily-panel-drawn" class="hidden">
                   <div class="daily-card-heading">
                     <span class="badge badge-gold" data-i18n="daily.drawnBadge">Kartu hari ini</span>
                     <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
                   </div>
-                  <h3 class="daily-card-name" id="daily-card-name"></h3>
+                  <h3 class="daily-card-name" id="daily-card-name" tabindex="-1"></h3>
                   <p class="daily-teaser-text" id="daily-card-teaser"></p>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Anda sudah menarik kartu web hari ini. Kembalilah besok — atau unduh aplikasi offline gratis untuk tarikan tanpa batas, beragam spread, dan bacaan lengkap.</div>
@@ -412,7 +434,7 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
                   <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
                 </label>
               </div>
-              <div class="audio-status" id="gen-status" data-i18n="sound.liveStatusIdle">Siap — klik untuk menghasilkan lanskap suara Bauhaus secara langsung</div>
+              <div class="audio-status" id="gen-status" role="status" aria-live="polite" data-i18n="sound.liveStatusIdle">Siap — klik untuk menghasilkan lanskap suara Bauhaus secara langsung</div>
               <p class="spatial-note" data-i18n="sound.spatialNote">Medan stereo spasial — terdengar jernih di speaker, tanpa perlu headphone.</p>
             </div>
 
@@ -441,7 +463,7 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
         <div class="container">
           <div class="section-header centered">
             <span class="eyebrow" data-i18n="advantages.eyebrow">APLIKASI OFFLINE GRATIS</span>
-            <h2 data-i18n="advantages.title">Mengapa mengunduh aplikasi Tecno Tarot?</h2>
+            <h2 id="app-heading" tabindex="-1" data-i18n="advantages.title">Mengapa mengunduh aplikasi Tecno Tarot?</h2>
             <p class="section-subtitle" data-i18n="advantages.subtitle">Situs web ini menghadirkan satu kartu Bauhaus per hari sebagai jendela menuju proyek ini. Aplikasi gratisnya membawa meja kontemplatif yang utuh ke saku dan desktop Anda.</p>
           </div>
 
@@ -453,7 +475,7 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
             <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% offline &amp; privat</h3><p>Berfungsi di pesawat dan di luar jangkauan sinyal. Nol iklan, nol pelacakan, nol langganan.</p></article>
             <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Lanskap suara generatif lengkap</h3><p>Setiap dek memainkan musik ambient generatifnya sendiri yang terus berkembang, dengan rendering spasial untuk speaker.</p></article>
           </div>
-          <div class="coming-banner" data-i18n="advantages.comingSoonBanner">Segera hadir di iOS, Android, Mac, dan Windows.</div>
+          <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">Segera hadir di iOS, Android, Mac, dan Windows.</div>
         </div>
       </section>
 
@@ -504,7 +526,7 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
           <span data-i18n="footer.rights">© Quase-Cinema Lab LTDA</span>
           <button type="button" class="world-globe-btn" id="world-globe-btn" aria-haspopup="dialog" aria-controls="world-modal"
                   data-i18n-aria="world.openLabel" aria-label="Tecno Tarot di seluruh dunia · 30 bahasa"
-                  data-i18n-title="Tecno Tarot di seluruh dunia · 30 bahasa" title="Tecno Tarot around the world · 30 languages">
+                  data-i18n-title="Tecno Tarot around the world · 30 languages" title="Tecno Tarot around the world · 30 languages">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="9.2"/>
               <ellipse cx="12" cy="12" rx="4.1" ry="9.2"/>

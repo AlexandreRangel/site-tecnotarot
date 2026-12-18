@@ -17,7 +17,9 @@
     "decks": "牌組",
     "app": "為何下載 App",
     "author": "藝術家",
-    "langLabel": "語言"
+    "langLabel": "語言",
+    "menu_label": "選單",
+    "skip_to_content": "跳至主要內容"
   },
   "hero": {
     "eyebrow": "藝術家的塔羅\n3D 視差牌卡與生成式環境音樂",
@@ -28,7 +30,10 @@
     "ctaShowcase": "探索 3D 牌組",
     "badgeFree": "免費離線 App",
     "badgeNoAds": "無廣告",
-    "badgeNoSub": "免訂閱"
+    "badgeNoSub": "免訂閱",
+    "dlPanelTitle": "下載應用程式 · 2027 年 1 月 1 日推出",
+    "logoPlay": "播放動態粒子標誌",
+    "logoPause": "暫停動態粒子標誌"
   },
   "showcase": {
     "eyebrow": "App 即時引擎",

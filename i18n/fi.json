@@ -17,7 +17,9 @@
     "decks": "Pakat",
     "app": "Miksi sovellus",
     "author": "Taiteilija",
-    "langLabel": "Kieli"
+    "langLabel": "Kieli",
+    "menu_label": "Valikko",
+    "skip_to_content": "Siirry sisältöön"
   },
   "hero": {
     "eyebrow": "TAITEILIJAN TAROT\n3D-PARALLAKSIKORTIT JA GENERATIIVINEN AMBIENT-MUSIIKKI",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Tutustu 3D-pakkoihin",
     "badgeFree": "Ilmainen offline-sovellus",
     "badgeNoAds": "Ei mainoksia",
-    "badgeNoSub": "Ei tilausta"
+    "badgeNoSub": "Ei tilausta",
+    "dlPanelTitle": "Lataa sovellus · Tulossa 1. tammikuuta 2027",
+    "logoPlay": "Toista animoitu hiukkaslogo",
+    "logoPause": "Keskeytä animoitu hiukkaslogo"
   },
   "showcase": {
     "eyebrow": "SOVELLUKSEN MOOTTORI LIVENÄ",

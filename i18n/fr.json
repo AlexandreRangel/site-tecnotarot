@@ -17,7 +17,9 @@
     "decks": "Jeux",
     "app": "Pourquoi l'application",
     "author": "L'artiste",
-    "langLabel": "Langue"
+    "langLabel": "Langue",
+    "menu_label": "Menu",
+    "skip_to_content": "Aller au contenu"
   },
   "hero": {
     "eyebrow": "UN TAROT D'ARTISTE\nCARTES 3D EN PARALLAXE ET MUSIQUE AMBIENT GÉNÉRATIVE",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Explorer les jeux en 3D",
     "badgeFree": "Application gratuite hors ligne",
     "badgeNoAds": "Sans publicité",
-    "badgeNoSub": "Sans abonnement"
+    "badgeNoSub": "Sans abonnement",
+    "dlPanelTitle": "Téléchargez l'application · Disponible le 1er janvier 2027",
+    "logoPlay": "Lancer l'animation du logo en particules",
+    "logoPause": "Mettre en pause l'animation du logo en particules"
   },
   "showcase": {
     "eyebrow": "MOTEUR EN DIRECT ISSU DE L'APPLICATION",

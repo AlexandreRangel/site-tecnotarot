@@ -17,7 +17,9 @@
     "decks": "덱",
     "app": "앱이 필요한 이유",
     "author": "아티스트",
-    "langLabel": "언어"
+    "langLabel": "언어",
+    "menu_label": "메뉴",
+    "skip_to_content": "본문으로 건너뛰기"
   },
   "hero": {
     "eyebrow": "아티스트의 타로\n3D 패럴랙스 카드와 제너러티브 앰비언트 음악",
@@ -28,7 +30,10 @@
     "ctaShowcase": "3D 덱 둘러보기",
     "badgeFree": "무료 오프라인 앱",
     "badgeNoAds": "광고 없음",
-    "badgeNoSub": "구독 없음"
+    "badgeNoSub": "구독 없음",
+    "dlPanelTitle": "앱 다운로드 · 2027년 1월 1일 출시 예정",
+    "logoPlay": "움직이는 파티클 로고 재생",
+    "logoPause": "움직이는 파티클 로고 일시정지"
   },
   "showcase": {
     "eyebrow": "앱의 실시간 엔진",

@@ -17,7 +17,9 @@
     "decks": "Deck-uri",
     "app": "De ce aplicația",
     "author": "Artistul",
-    "langLabel": "Limbă"
+    "langLabel": "Limbă",
+    "menu_label": "Meniu",
+    "skip_to_content": "Sari la conținut"
   },
   "hero": {
     "eyebrow": "UN TAROT DE ARTIST\nCĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Explorează deck-urile 3D",
     "badgeFree": "Aplicație gratuită offline",
     "badgeNoAds": "Fără reclame",
-    "badgeNoSub": "Fără abonament"
+    "badgeNoSub": "Fără abonament",
+    "dlPanelTitle": "Descarcă aplicația · Disponibilă de la 1 ianuarie 2027",
+    "logoPlay": "Pornește logoul animat din particule",
+    "logoPause": "Oprește logoul animat din particule"
   },
   "showcase": {
     "eyebrow": "MOTORUL LIVE AL APLICAȚIEI",

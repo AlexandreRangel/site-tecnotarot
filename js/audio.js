@@ -207,6 +207,8 @@ window.TecnoAudio = (() => {
       activePreviewBtn.setAttribute("aria-pressed", "false");
       const label = window.TecnoI18n ? window.TecnoI18n.t("decks.previewPlay") : "Listen to preview";
       activePreviewBtn.textContent = `▶ ${label}`;
+      const dn = activePreviewBtn.getAttribute("data-deck-name");
+      if (dn) activePreviewBtn.setAttribute("aria-label", `${label} — ${dn}`);
       activePreviewBtn = null;
     }
   }
@@ -231,6 +233,8 @@ window.TecnoAudio = (() => {
     btnEl.setAttribute("aria-pressed", "true");
     const label = window.TecnoI18n ? window.TecnoI18n.t("decks.previewPause") : "Pause preview";
     btnEl.textContent = `❚❚ ${label}`;
+    const deckName = btnEl.getAttribute("data-deck-name");
+    if (deckName) btnEl.setAttribute("aria-label", `${label} — ${deckName}`);
   }
 
   function muteHeroVideo() {

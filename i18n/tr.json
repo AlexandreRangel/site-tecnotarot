@@ -17,7 +17,9 @@
     "decks": "Desteler",
     "app": "Neden Uygulama",
     "author": "Sanatçı",
-    "langLabel": "Dil"
+    "langLabel": "Dil",
+    "menu_label": "Menü",
+    "skip_to_content": "İçeriğe geç"
   },
   "hero": {
     "eyebrow": "BİR SANATÇI TAROTU\n3D PARALAKS KARTLAR VE ÜRETKEN AMBİENT MÜZİK",
@@ -28,7 +30,10 @@
     "ctaShowcase": "3D desteleri keşfet",
     "badgeFree": "Ücretsiz çevrimdışı uygulama",
     "badgeNoAds": "Reklamsız",
-    "badgeNoSub": "Aboneliksiz"
+    "badgeNoSub": "Aboneliksiz",
+    "dlPanelTitle": "Uygulamayı indir · 1 Ocak 2027'de geliyor",
+    "logoPlay": "Animasyonlu parçacık logosunu başlat",
+    "logoPause": "Animasyonlu parçacık logosunu duraklat"
   },
   "showcase": {
     "eyebrow": "UYGULAMANIN CANLI MOTORU",

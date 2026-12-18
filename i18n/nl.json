@@ -17,7 +17,9 @@
     "decks": "Decks",
     "app": "Waarom de app",
     "author": "De kunstenaar",
-    "langLabel": "Taal"
+    "langLabel": "Taal",
+    "menu_label": "Menu",
+    "skip_to_content": "Ga naar de inhoud"
   },
   "hero": {
     "eyebrow": "EEN KUNSTENAARSTAROT\n3D-PARALLAXKAARTEN EN GENERATIEVE AMBIENT MUZIEK",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Ontdek de 3D-decks",
     "badgeFree": "Gratis offline app",
     "badgeNoAds": "Geen advertenties",
-    "badgeNoSub": "Geen abonnement"
+    "badgeNoSub": "Geen abonnement",
+    "dlPanelTitle": "Download de app · Beschikbaar vanaf 1 januari 2027",
+    "logoPlay": "Speel het geanimeerde deeltjeslogo af",
+    "logoPause": "Pauzeer het geanimeerde deeltjeslogo"
   },
   "showcase": {
     "eyebrow": "LIVE ENGINE UIT DE APP",

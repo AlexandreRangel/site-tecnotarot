@@ -17,7 +17,9 @@
     "decks": "Paklik",
     "app": "Miért az app?",
     "author": "A művész",
-    "langLabel": "Nyelv"
+    "langLabel": "Nyelv",
+    "menu_label": "Menü",
+    "skip_to_content": "Ugrás a tartalomhoz"
   },
   "hero": {
     "eyebrow": "EGY MŰVÉSZ TAROTJA\n3D PARALLAX LAPOK ÉS GENERATÍV AMBIENT ZENE",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Fedezd fel a 3D paklikat",
     "badgeFree": "Ingyenes offline app",
     "badgeNoAds": "Reklámok nélkül",
-    "badgeNoSub": "Előfizetés nélkül"
+    "badgeNoSub": "Előfizetés nélkül",
+    "dlPanelTitle": "Töltsd le az appot · Érkezik 2027. január 1-jén",
+    "logoPlay": "Az animált részecskelogó lejátszása",
+    "logoPause": "Az animált részecskelogó szüneteltetése"
   },
   "showcase": {
     "eyebrow": "ÉLŐ MOTOR AZ ALKALMAZÁSBÓL",

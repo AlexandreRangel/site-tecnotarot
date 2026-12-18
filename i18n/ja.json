@@ -17,7 +17,9 @@
     "decks": "デッキ",
     "app": "アプリの魅力",
     "author": "アーティスト",
-    "langLabel": "言語"
+    "langLabel": "言語",
+    "menu_label": "メニュー",
+    "skip_to_content": "コンテンツへスキップ"
   },
   "hero": {
     "eyebrow": "アーティストが描くタロット\n3Dパララックスのカードとジェネラティブ・アンビエント音楽",
@@ -28,7 +30,10 @@
     "ctaShowcase": "3Dデッキを見る",
     "badgeFree": "無料オフラインアプリ",
     "badgeNoAds": "広告なし",
-    "badgeNoSub": "サブスクなし"
+    "badgeNoSub": "サブスクなし",
+    "dlPanelTitle": "アプリをダウンロード · 2027年1月1日公開予定",
+    "logoPlay": "アニメーションするパーティクルロゴを再生",
+    "logoPause": "アニメーションするパーティクルロゴを一時停止"
   },
   "showcase": {
     "eyebrow": "アプリのエンジンをそのままライブで",

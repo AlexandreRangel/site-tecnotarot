@@ -109,7 +109,7 @@ window.TecnoI18n = (() => {
     if (!menu || !btn || !picker) return;
 
     menu.innerHTML = languages.map((l) => `
-      <button type="button" class="lang-option" role="option" data-lang="${l.code}" aria-selected="${l.code === currentLang}">
+      <button type="button" class="lang-option" role="option" tabindex="-1" data-lang="${l.code}" aria-selected="${l.code === currentLang}">
         <span class="lang-option-left">
           <span class="lang-flag" aria-hidden="true">${l.flag}</span>
           <span>${escapeHtml(l.nativeName)}</span>
@@ -122,13 +122,14 @@ window.TecnoI18n = (() => {
     if (active) {
       btn.querySelector(".lang-btn-flag").textContent = active.flag;
       btn.querySelector(".lang-btn-name").textContent = active.nativeName;
+      const codeEl = btn.querySelector(".lang-btn-code");
+      if (codeEl) codeEl.textContent = active.code.split("-")[0].toUpperCase();
     }
 
     menu.querySelectorAll(".lang-option").forEach((opt) => {
       opt.addEventListener("click", () => {
         const next = opt.getAttribute("data-lang");
-        picker.classList.remove("open");
-        btn.setAttribute("aria-expanded", "false");
+        closeLangMenu(false);
         if (!next || next === currentLang) return;
         localStorage.setItem(STORAGE_KEY, next);
         if (typeof gtag === "function") {
@@ -178,6 +179,119 @@ window.TecnoI18n = (() => {
     }));
   }
 
+  // Accessible listbox behaviour for the 30-language selector
+  function langOptions() {
+    return Array.from(document.querySelectorAll("#lang-menu .lang-option"));
+  }
+  function isLangOpen() {
+    const picker = document.getElementById("lang-picker");
+    return !!picker && picker.classList.contains("open");
+  }
+  function focusLangOption(idx) {
+    const opts = langOptions();
+    if (!opts.length) return;
+    const i = Math.max(0, Math.min(opts.length - 1, idx));
+    opts.forEach((o, k) => o.setAttribute("tabindex", k === i ? "0" : "-1"));
+    opts[i].focus({ preventScroll: true });
+    opts[i].scrollIntoView({ block: "nearest" });
+  }
+  function openLangMenu(focusSelected = true) {
+    const picker = document.getElementById("lang-picker");
+    const btn = document.getElementById("lang-btn");
+    if (!picker || !btn) return;
+    picker.classList.add("open");
+    btn.setAttribute("aria-expanded", "true");
+    if (focusSelected) {
+      const opts = langOptions();
+      let i = opts.findIndex((o) => o.getAttribute("aria-selected") === "true");
+      if (i < 0) i = 0;
+      focusLangOption(i);
+    }
+  }
+  function closeLangMenu(returnFocus = true) {
+    const picker = document.getElementById("lang-picker");
+    const btn = document.getElementById("lang-btn");
+    if (!picker || !btn) return;
+    const wasOpen = picker.classList.contains("open");
+    picker.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    langOptions().forEach((o) => o.setAttribute("tabindex", "-1"));
+    if (wasOpen && returnFocus) btn.focus({ preventScroll: true });
+  }
+  let typeaheadBuf = "";
+  let typeaheadTimer = null;
+  function setupLangKeyboard(picker, btn) {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (isLangOpen()) closeLangMenu(true);
+      else openLangMenu(true);
+    });
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        openLangMenu(true);
+        if (e.key === "ArrowUp") focusLangOption(langOptions().length - 1);
+      }
+    });
+    picker.addEventListener("keydown", (e) => {
+      if (!isLangOpen()) return;
+      const opts = langOptions();
+      const cur = opts.indexOf(document.activeElement);
+      switch (e.key) {
+        case "ArrowDown":
+          e.preventDefault();
+          focusLangOption(cur < 0 ? 0 : (cur + 1) % opts.length);
+          break;
+        case "ArrowUp":
+          e.preventDefault();
+          focusLangOption(cur < 0 ? opts.length - 1 : (cur - 1 + opts.length) % opts.length);
+          break;
+        case "Home":
+          e.preventDefault();
+          focusLangOption(0);
+          break;
+        case "End":
+          e.preventDefault();
+          focusLangOption(opts.length - 1);
+          break;
+        case "Escape":
+          e.preventDefault();
+          e.stopPropagation();
+          closeLangMenu(true);
+          break;
+        case "Tab":
+          closeLangMenu(false);
+          break;
+        default:
+          if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && e.key !== " ") {
+            typeaheadBuf += e.key.toLowerCase();
+            clearTimeout(typeaheadTimer);
+            typeaheadTimer = setTimeout(() => { typeaheadBuf = ""; }, 700);
+            const q = typeaheadBuf;
+            const match = opts.findIndex((o) => {
+              const code = (o.getAttribute("data-lang") || "").toLowerCase();
+              const nameEl = o.querySelector(".lang-option-left span:last-child");
+              const name = (nameEl ? nameEl.textContent : o.textContent).trim().toLowerCase();
+              return name.startsWith(q) || code.startsWith(q);
+            });
+            if (match >= 0) {
+              e.preventDefault();
+              focusLangOption(match);
+            }
+          }
+      }
+    });
+    picker.addEventListener("focusout", (e) => {
+      if (isLangOpen() && e.relatedTarget && !picker.contains(e.relatedTarget)) closeLangMenu(false);
+    });
+    document.addEventListener("click", (e) => {
+      if (!picker.contains(e.target)) closeLangMenu(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isLangOpen()) closeLangMenu(true);
+    });
+  }
+
   async function init() {
     languages = await fetchJson("/i18n/languages.json");
     enDict = await fetchJson("/i18n/en.json");
@@ -186,23 +300,7 @@ window.TecnoI18n = (() => {
     const picker = document.getElementById("lang-picker");
     const btn = document.getElementById("lang-btn");
     if (picker && btn) {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const open = picker.classList.toggle("open");
-        btn.setAttribute("aria-expanded", String(open));
-      });
-      document.addEventListener("click", (e) => {
-        if (!picker.contains(e.target)) {
-          picker.classList.remove("open");
-          btn.setAttribute("aria-expanded", "false");
-        }
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          picker.classList.remove("open");
-          btn.setAttribute("aria-expanded", "false");
-        }
-      });
+      setupLangKeyboard(picker, btn);
     }
 
     await setLanguage(detectInitialLang());

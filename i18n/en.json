@@ -17,7 +17,9 @@
     "decks": "Decks",
     "app": "Why the App",
     "author": "The Artist",
-    "langLabel": "Language"
+    "langLabel": "Language",
+    "menu_label": "Menu",
+    "skip_to_content": "Skip to content"
   },
   "hero": {
     "eyebrow": "AN ARTIST'S TAROT\n3D PARALLAX CARDS AND GENERATIVE AMBIENT MUSIC",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Explore 3D decks",
     "badgeFree": "Free offline app",
     "badgeNoAds": "No ads",
-    "badgeNoSub": "No subscription"
+    "badgeNoSub": "No subscription",
+    "dlPanelTitle": "Download the app · Coming January 1st, 2027",
+    "logoPlay": "Play the animated particle logo",
+    "logoPause": "Pause the animated particle logo"
   },
   "showcase": {
     "eyebrow": "LIVE ENGINE FROM THE APP",

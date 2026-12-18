@@ -17,7 +17,9 @@
     "decks": "Bộ Bài",
     "app": "Vì Sao Nên Dùng App",
     "author": "Nghệ Sĩ",
-    "langLabel": "Ngôn ngữ"
+    "langLabel": "Ngôn ngữ",
+    "menu_label": "Menu",
+    "skip_to_content": "Chuyển đến nội dung"
   },
   "hero": {
     "eyebrow": "TAROT CỦA NGHỆ SĨ\nLÁ BÀI 3D PARALLAX VÀ NHẠC AMBIENT TẠO SINH",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Khám phá các bộ bài 3D",
     "badgeFree": "Ứng dụng offline miễn phí",
     "badgeNoAds": "Không quảng cáo",
-    "badgeNoSub": "Không thuê bao"
+    "badgeNoSub": "Không thuê bao",
+    "dlPanelTitle": "Tải ứng dụng · Ra mắt ngày 1 tháng 1 năm 2027",
+    "logoPlay": "Phát logo hạt chuyển động",
+    "logoPause": "Tạm dừng logo hạt chuyển động"
   },
   "showcase": {
     "eyebrow": "ENGINE TRỰC TIẾP TỪ ỨNG DỤNG",

@@ -17,7 +17,9 @@
     "decks": "Barajas",
     "app": "Por qué la app",
     "author": "Artista",
-    "langLabel": "Idioma"
+    "langLabel": "Idioma",
+    "menu_label": "Menú",
+    "skip_to_content": "Saltar al contenido"
   },
   "hero": {
     "eyebrow": "UN TAROT DE ARTISTA\nCARTAS 3D EN PARALAJE Y MÚSICA AMBIENTAL GENERATIVA",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Explora las barajas 3D",
     "badgeFree": "App gratis sin conexión",
     "badgeNoAds": "Sin anuncios",
-    "badgeNoSub": "Sin suscripción"
+    "badgeNoSub": "Sin suscripción",
+    "dlPanelTitle": "Descarga la app · Disponible el 1 de enero de 2027",
+    "logoPlay": "Reproducir el logotipo animado de partículas",
+    "logoPause": "Pausar el logotipo animado de partículas"
   },
   "showcase": {
     "eyebrow": "MOTOR EN VIVO DE LA APP",

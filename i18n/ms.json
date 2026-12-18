@@ -17,7 +17,9 @@
     "decks": "Dek",
     "app": "Mengapa Aplikasi",
     "author": "Seniman",
-    "langLabel": "Bahasa"
+    "langLabel": "Bahasa",
+    "menu_label": "Menu",
+    "skip_to_content": "Langkau ke kandungan"
   },
   "hero": {
     "eyebrow": "TAROT CIPTAAN SENIMAN\nKAD 3D PARALAKS DAN MUZIK AMBIEN GENERATIF",
@@ -28,7 +30,10 @@
     "ctaShowcase": "Terokai dek 3D",
     "badgeFree": "Aplikasi percuma luar talian",
     "badgeNoAds": "Tanpa iklan",
-    "badgeNoSub": "Tanpa langganan"
+    "badgeNoSub": "Tanpa langganan",
+    "dlPanelTitle": "Muat turun aplikasi · Hadir pada 1 Januari 2027",
+    "logoPlay": "Mainkan logo zarah beranimasi",
+    "logoPause": "Jeda logo zarah beranimasi"
   },
   "showcase": {
     "eyebrow": "ENJIN LANGSUNG DARIPADA APLIKASI",
