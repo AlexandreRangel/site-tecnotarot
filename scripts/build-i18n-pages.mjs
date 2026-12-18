@@ -185,6 +185,7 @@ function renderForLang(lang) {
         {
           "@type": "SoftwareApplication",
           name: "Tecno Tarot",
+          "alternateName": ["Techno Tarot", "TecnoTarot"],
           applicationCategory: "LifestyleApplication",
           operatingSystem: "iOS, Android, macOS, Windows",
           url: pageUrl,
@@ -239,8 +240,8 @@ function renderForLang(lang) {
     (tag, _full, key) => {
       const val = t(key);
       if (typeof val !== "string") return tag;
-      if (/\btitle="[^"]*"/.test(tag)) {
-        return tag.replace(/\btitle="[^"]*"/, `title="${escapeAttr(val)}"`);
+      if (/(^|\s)title="[^"]*"/.test(tag)) {
+        return tag.replace(/(^|\s)title="[^"]*"/, `$1title="${escapeAttr(val)}"`);
       }
       return tag.replace(/>$/, ` title="${escapeAttr(val)}">`);
     }
@@ -267,7 +268,7 @@ function renderForLang(lang) {
       )
       .join("\n");
     html = html.replace(
-      /<div class="adv-grid" id="adv-grid">[\s\S]*?<\/div>/,
+      /<div class="adv-grid" id="adv-grid">[\s\S]*?<\/div>(?=\s*<div class="coming-banner")/,
       `<div class="adv-grid" id="adv-grid">\n${advHtml}\n          </div>`
     );
   }
