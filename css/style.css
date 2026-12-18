@@ -1855,3 +1855,11 @@ body.world-modal-open {
   stroke-opacity: 0.78;
   stroke-width: 4.45px;
 }
+
+/* Mobile: keep the hero eyebrow to exactly two lines (line 2 scales down to fit) */
+@media (max-width: 560px) {
+  .hero-eyebrow {
+    font-size: min(0.76rem, 2.4vw);
+    letter-spacing: 0.14em;
+  }
+}
