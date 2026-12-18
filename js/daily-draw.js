@@ -56,11 +56,11 @@ window.TecnoDailyDraw = (() => {
       const tilt = cardEl.querySelector(".parallax-tilt");
       if (tilt) {
         tilt.innerHTML = `
-          <img class="parallax-layer" data-depth="-0.068" data-overscan="1.18" src="assets/bauhaus/${folder}/l0.webp" alt="" decoding="async">
-          <img class="parallax-layer" data-depth="0.015" data-overscan="1.18" src="assets/bauhaus/${folder}/l1.webp" alt="" decoding="async">
-          <img class="parallax-layer" data-depth="0.048" data-overscan="1.18" src="assets/bauhaus/${folder}/l2.webp" alt="" decoding="async">
-          <img class="parallax-layer" data-depth="0.072" data-overscan="1.18" src="assets/bauhaus/${folder}/l3.webp" alt="" decoding="async">
-          <img class="parallax-frame" src="assets/bauhaus/frame.webp" alt="" decoding="async">
+          <img class="parallax-layer" data-depth="-0.068" data-overscan="1.18" src="/assets/bauhaus/${folder}/l0.webp" alt="" decoding="async">
+          <img class="parallax-layer" data-depth="0.015" data-overscan="1.18" src="/assets/bauhaus/${folder}/l1.webp" alt="" decoding="async">
+          <img class="parallax-layer" data-depth="0.048" data-overscan="1.18" src="/assets/bauhaus/${folder}/l2.webp" alt="" decoding="async">
+          <img class="parallax-layer" data-depth="0.072" data-overscan="1.18" src="/assets/bauhaus/${folder}/l3.webp" alt="" decoding="async">
+          <img class="parallax-frame" src="/assets/bauhaus/frame.webp" alt="" decoding="async">
           <div class="parallax-sheen" aria-hidden="true"></div>
           <svg class="card-chrome chrome-bauhaus" viewBox="0 0 1856 3181" aria-hidden="true" focusable="false">
             <text class="card-num" id="daily-card-num" x="1753.9" y="262.4"></text>

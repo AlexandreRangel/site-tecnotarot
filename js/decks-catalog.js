@@ -24,7 +24,7 @@ window.TecnoDecks = (() => {
     return `
       <article class="deck-card tier-${tier}">
         <div class="deck-thumb-wrap">
-          <img src="${esc(deck.thumb)}" alt="${esc(name)}" loading="lazy" decoding="async">
+          <img src="${esc(deck.thumb && !deck.thumb.startsWith("/") && !/^https?:/.test(deck.thumb) ? "/" + deck.thumb : deck.thumb)}" alt="${esc(name)}" loading="lazy" decoding="async">
         </div>
         <div class="deck-body">
           <div class="deck-title-row">
@@ -34,7 +34,7 @@ window.TecnoDecks = (() => {
           <p class="deck-tagline">${esc(tagline)}</p>
           ${deck.generativeLive ? `<span class="deck-release-note">✦ ${esc(t("decks.liveEngineTag"))}</span>` : ""}
           ${deck.audioPreview ? `
-            <button type="button" class="deck-audio-btn" data-audio="${esc(deck.audioPreview)}" aria-pressed="false">
+            <button type="button" class="deck-audio-btn" data-audio="${esc(deck.audioPreview && !deck.audioPreview.startsWith("/") && !/^https?:/.test(deck.audioPreview) ? "/" + deck.audioPreview : deck.audioPreview)}" aria-pressed="false">
               ▶ ${esc(t("decks.previewPlay"))}
             </button>
           ` : ""}
@@ -94,7 +94,7 @@ window.TecnoDecks = (() => {
 
   async function init() {
     try {
-      const res = await fetch("data/decks.json");
+      const res = await fetch("/data/decks.json");
       if (res.ok) catalog = await res.json();
     } catch {
       return;

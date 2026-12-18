@@ -1,10 +1,157 @@
 {
-  "_meta": {
-    "locale": "da",
-    "nativeName": "Dansk",
-    "dir": "ltr",
-    "status": "pending",
-    "source": "en.json",
-    "note": "Run node scripts/translate-site.mjs on Mac after approving i18n/en.json"
+  "seo": {
+    "title": "Tecno Tarot — Gratis 3D tarot-app, dagens kort & ambient musik",
+    "description": "Gratis offline tarot-app med 3D-parallaksekort, dagens tarotkort og generativ ambient musik. En kunstners tarot — uden reklamer og uden abonnement.",
+    "keywords": "tarot app, gratis tarot app, tarot offline, dagens tarotkort, 3D tarot, tarotlægning app, Bauhaus tarot, meditativ tarot, generativ ambient musik, Tecno Tarot, Alexandre Rangel",
+    "ogTitle": "Tecno Tarot — Gratis 3D-parallakse tarot-app & generativ musik",
+    "ogDescription": "En kunstners tarot til iOS, Android, Mac og Windows. Gratis offline-app uden reklamer og abonnement — 3D-parallaksekort og generativ ambient musik."
+  },
+  "meta": {
+    "title": "Tecno Tarot — En kunstners tarot med 3D-parallakse & generativ musik",
+    "description": "Tecno Tarot: en kunstners tarot til telefon og computer af computerkunstpioneren Alexandre Rangel. Gratis offline-app uden reklamer og abonnement. 3D-parallaksekort og generativ ambient musik."
+  },
+  "nav": {
+    "showcase": "3D-parallakse",
+    "dailyDraw": "Dagens kort",
+    "sound": "Generativ ambient musik",
+    "decks": "Kortspil",
+    "app": "Hvorfor appen",
+    "author": "Kunstneren",
+    "langLabel": "Sprog"
+  },
+  "hero": {
+    "eyebrow": "EN KUNSTNERS TAROT\n3D-PARALLAKSEKORT OG GENERATIV AMBIENT MUSIK",
+    "title": "Tecno Tarot",
+    "lead": "Tecno Tarot: en kunstners tarot til telefon og computer af computerkunstpioneren Alexandre Rangel. Gratis offline-app uden reklamer og abonnement. Kortene får 3D-dybde, når du bevæger telefonen. Hvert kortspil har sin egen generative ambient musik. Kommer snart til iOS, Android, Mac og Windows (01.01.2027)!",
+    "ctaDownload": "Hent appen",
+    "ctaDraw": "Træk et kort nu",
+    "ctaShowcase": "Udforsk 3D-kortspil",
+    "badgeFree": "Gratis offline-app",
+    "badgeNoAds": "Ingen reklamer",
+    "badgeNoSub": "Intet abonnement"
+  },
+  "showcase": {
+    "eyebrow": "LIVEMOTOR FRA APPEN",
+    "title": "3D-kort og generativ musik",
+    "subtitle": "Bevæg markøren eller vip telefonen for at forskyde de malede dybdeplaner i hver ramme. Hvert kort er komponeret i separate visuelle lag med dynamiske, lokaliserede titler på 30 sprog.",
+    "gyroEnable": "Aktivér telefonens gyroskop",
+    "gyroActive": "Gyroskop aktivt — vip din telefon",
+    "gyroHint": "Hold markøren over eller træk i et kort for at mærke dets dybdeplaner",
+    "cardBauhausTag": "Inkluderet kortspil",
+    "cardBauhausDesc": "Geometrisk komposition i flere planer fra Bauhaus-kortspillet",
+    "cardGaiaTag": "Inkluderet kortspil",
+    "cardGaiaDesc": "Lysende botanisk dybde fra Naturgudinder",
+    "cardAlienTag": "Valgfrit kortspil",
+    "cardAlienDesc": "Exobotaniske lag fra Alien-kortspillet"
+  },
+  "daily": {
+    "eyebrow": "WEBSMAGSPRØVE  •  HELE BAUHAUS-KORTSPILLET MED 78 KORT",
+    "title": "Træk dagens kort",
+    "subtitle": "Oplev hele Bauhaus-kortspillet med 78 kort direkte på bordet, med 3D-parallakselag og titler, der opdateres live på alle 30 sprog. På nettet kan du trække ét kort om dagen.",
+    "backPrompt": "Tryk på kortspillet for at afsløre dagens Bauhaus-kort",
+    "drawButton": "Træk mit kort for i dag",
+    "drawnBadge": "Dagens kort",
+    "limitNotice": "Du har trukket dagens webkort. Kom tilbage i morgen — eller hent den gratis offline-app for ubegrænsede træk, flere lægninger og komplette læsninger.",
+    "teaserCtaTitle": "Vil du have hele læsningen?",
+    "teaserCtaBody": "Dette webbord viser den indledende refleksion over dit kort. Hent den gratis Tecno Tarot-app for at læse hele fortolkningen, gemme din journal og trække så mange kort, du ønsker.",
+    "teaserCtaButton": "Se, hvad den gratis app indeholder",
+    "majorArcana": "Store Arkana",
+    "minorArcana": "Små Arkana",
+    "tiltHint": "Bevæg markøren eller vip for at udforske 3D-lagene"
+  },
+  "sound": {
+    "eyebrow": "GENERATIVT SOUNDTRACK",
+    "title": "Generativ ambient musik & rumlig lyd",
+    "subtitle": "Hvert kortspil i Tecno Tarot har sit eget originale generative soundtrack — komponeret med akustiske og elektroniske CC0-teksturer, der udvikler sig i realtid, så det aldrig gentager sig mekanisk. Den rumlige lyd klinger varmt selv gennem telefon- og laptophøjttalere uden hovedtelefoner.",
+    "bauhausLiveBadge": "LIVE I DIN BROWSER — WEB AUDIO-MOTOR",
+    "bauhausLiveTitle": "Bauhaus-kortspillet — »Én klokke, så stilhed«",
+    "bauhausLiveDesc": "Generativ ambient-motor i realtid, inspireret af Bauhaus-kortspillets tolvtonerække i A. Bruger ægte CC0-samples af klokke, crotales, vibrafon, glas og drone fra appen.",
+    "playLive": "Start generativ musik",
+    "stopLive": "Sæt generativ musik på pause",
+    "liveStatusIdle": "Klar — klik for at skabe et levende Bauhaus-lydbillede",
+    "liveStatusPlaying": "Genereres live i Web Audio…",
+    "spatialNote": "Rumligt stereofelt — lyder klart gennem højttalere, ingen hovedtelefoner nødvendige."
+  },
+  "decks": {
+    "eyebrow": "SAMLING DER VOKSER",
+    "title": "Fire inkluderede kortspil — og nye verdener at samle",
+    "subtitle": "Appen er gratis og leveres med fire komplette kortspil á 78 kort. Støt uafhængig computerkunst ved at samle valgfrie kortspil skabt af kunstneren direkte i appen — engangskøb, intet abonnement.",
+    "tierIncluded": "Gratis inkluderet i appen",
+    "tierIncludedSub": "Klar offline i samme øjeblik, du installerer Tecno Tarot.",
+    "tierReleased": "Valgfrie kortspil til køb",
+    "tierReleasedSub": "Originale verdener på 78 kort med egen 3D-parallakse og generative soundtracks.",
+    "tierUpcoming": "Næste udgivelse",
+    "tierUpcomingSub": "Nye håndlavede kortspil udkommer løbende.",
+    "cardsCount": "78 kort",
+    "previewPlay": "Lyt til smagsprøve",
+    "previewPause": "Sæt smagsprøve på pause",
+    "liveEngineTag": "Live Web Audio ovenfor",
+    "appleUniversal": "På Apple-enheder gælder køb af valgfrie kortspil universelt på tværs af iPhone, iPad og Mac."
+  },
+  "advantages": {
+    "eyebrow": "GRATIS OFFLINE-APP",
+    "title": "Hvorfor hente Tecno Tarot-appen?",
+    "subtitle": "Hjemmesiden tilbyder ét Bauhaus-kort om dagen som et vindue ind i projektet. Den gratis app bringer hele det kontemplative bord i lommen og på computeren.",
+    "items": [
+      {
+        "title": "Ubegrænsede daglige træk",
+        "body": "Træk så mange kort, du vil, hver dag, på tværs af alle dine kortspil, uden daglig grænse."
+      },
+      {
+        "title": "Flere tarotlægninger",
+        "body": "Enkeltkort, lægninger med tre kort, tematiske opstillinger og en personlig læsningsjournal."
+      },
+      {
+        "title": "Ægte 3D med telefonens gyroskop",
+        "body": "Telefonens indbyggede bevægelsessensorer forskyder ubesværet hvert malet lag, når du vipper den."
+      },
+      {
+        "title": "Komplette kortspil & fulde læsninger",
+        "body": "Læs den komplette fortolkning i flere niveauer for alle 78 kort på 30 sprog."
+      },
+      {
+        "title": "100 % offline & privat",
+        "body": "Fungerer i flyet og langt fra nettet. Ingen reklamer, ingen sporing, ingen abonnementer."
+      },
+      {
+        "title": "Fulde generative lydbilleder",
+        "body": "Hvert kortspil spiller sin egen foranderlige, generative ambient musik med rumlig gengivelse i højttalerne."
+      }
+    ],
+    "comingSoonBanner": "Kommer snart til iOS, Android, Mac og Windows."
+  },
+  "author": {
+    "eyebrow": "OPHAV",
+    "title": "Skabt af Alexandre Rangel",
+    "bio1": "Tecno Tarot er udtænkt, illustreret, komponeret og programmeret af multimediekunstner, computerkunstpioner, udvikler af kreativ software og softwareopfinder Alexandre Rangel. Både den visuelle komposition og det generative lyddesign er skabt af kunstneren, der udelukkende bruger AI som et kreativt studieværktøj i en håndværksmæssig arbejdsproces.",
+    "bio2": "Udviklet i Brasília af Quase-Cinema Lab — et uafhængigt studie dedikeret til poetiske grænseflader, audiovisuelle instrumenter og interaktiv software.",
+    "linkArtist": "alexandrerangel.art.br",
+    "linkStudio": "quasecinema.org",
+    "followTitle": "Følg Tecno Tarot"
+  },
+  "footer": {
+    "support": "Support & presse",
+    "privacy": "Privatlivspolitik",
+    "rights": "© Quase-Cinema Lab LTDA",
+    "note": "Tecno Tarot — Gratis offline-app til iOS, Android, Mac og Windows. Kommer snart."
+  },
+  "world": {
+    "openLabel": "Tecno Tarot verden over · 30 sprog",
+    "close": "Luk",
+    "title": "Tecno Tarot verden over",
+    "launchNote": "Netop lanceret — samlede besøg pr. land og på tværs af vores 30 sprog vises her, efterhånden som læserne finder vej.",
+    "hint": "Vælg et sprog for at fremhæve de lande, hvor det tales.",
+    "langsLabel": "Sprog",
+    "privacyNote": "Kun samlede tal for lande og sprog vises — ingen persondata, ingen IP-adresser.",
+    "totalVisits": "besøg",
+    "countriesReached": "deltagende lande",
+    "languagesCount": "sprog",
+    "countriesLabel": "lande",
+    "visitsLabel": "besøg",
+    "updated": "Opdateret",
+    "totalVisitsOne": "besøg",
+    "countriesReachedOne": "deltagende land",
+    "countriesLabelOne": "land",
+    "visitsLabelOne": "besøg"
   }
 }

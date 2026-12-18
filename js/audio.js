@@ -69,7 +69,7 @@ window.TecnoAudio = (() => {
     loadingPromise = Promise.all(
       allFiles.map(async (fn) => {
         if (buffers.has(fn)) return;
-        const res = await fetch(`assets/audio/bauhaus-gen/${fn}`);
+        const res = await fetch(`/assets/audio/bauhaus-gen/${fn}`);
         if (!res.ok) return;
         const ab = await res.arrayBuffer();
         const decoded = await ctx.decodeAudioData(ab);
@@ -221,7 +221,7 @@ window.TecnoAudio = (() => {
     stopPreview();
 
     activePreviewBtn = btnEl;
-    previewAudio.src = src;
+    previewAudio.src = src && !src.startsWith("/") && !/^https?:/.test(src) ? "/" + src : src;
     previewAudio.play().catch(() => {});
     if (typeof gtag === "function") {
       const deck = (String(src).split("/").pop() || "").replace(/\.[a-z0-9]+$/i, "") || "unknown";

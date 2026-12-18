@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tecno Tarot — App de Tarô Grátis Offline 3D e Carta do Dia</title>
+  <meta name="description" content="Aplicativo de tarô gratuito e offline com cartas 3D em paralaxe, carta do dia e música ambiente generativa. Um tarô de artista — sem anúncios e sem assinatura.">
+  <meta name="keywords" content="app de tarô, aplicativo de tarô grátis, tarô offline, carta do dia tarô, leitura de tarô, tarô 3D, tarô Bauhaus, música ambiente generativa, tarô de artista, Tecno Tarot, Alexandre Rangel">
+  <meta name="theme-color" content="#120E30">
+  <link rel="canonical" href="https://tecnotarot.com/pt-br/">
+  <link rel="alternate" hreflang="en" href="https://tecnotarot.com/">
+  <link rel="alternate" hreflang="pt-BR" href="https://tecnotarot.com/pt-br/">
+  <link rel="alternate" hreflang="es" href="https://tecnotarot.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://tecnotarot.com/fr/">
+  <link rel="alternate" hreflang="de" href="https://tecnotarot.com/de/">
+  <link rel="alternate" hreflang="it" href="https://tecnotarot.com/it/">
+  <link rel="alternate" hreflang="nl" href="https://tecnotarot.com/nl/">
+  <link rel="alternate" hreflang="ru" href="https://tecnotarot.com/ru/">
+  <link rel="alternate" hreflang="ja" href="https://tecnotarot.com/ja/">
+  <link rel="alternate" hreflang="ko" href="https://tecnotarot.com/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tecnotarot.com/zh-hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://tecnotarot.com/zh-hant/">
+  <link rel="alternate" hreflang="ar" href="https://tecnotarot.com/ar/">
+  <link rel="alternate" hreflang="tr" href="https://tecnotarot.com/tr/">
+  <link rel="alternate" hreflang="pl" href="https://tecnotarot.com/pl/">
+  <link rel="alternate" hreflang="cs" href="https://tecnotarot.com/cs/">
+  <link rel="alternate" hreflang="da" href="https://tecnotarot.com/da/">
+  <link rel="alternate" hreflang="el" href="https://tecnotarot.com/el/">
+  <link rel="alternate" hreflang="fi" href="https://tecnotarot.com/fi/">
+  <link rel="alternate" hreflang="he" href="https://tecnotarot.com/he/">
+  <link rel="alternate" hreflang="hi" href="https://tecnotarot.com/hi/">
+  <link rel="alternate" hreflang="hu" href="https://tecnotarot.com/hu/">
+  <link rel="alternate" hreflang="id" href="https://tecnotarot.com/id/">
+  <link rel="alternate" hreflang="ms" href="https://tecnotarot.com/ms/">
+  <link rel="alternate" hreflang="nb" href="https://tecnotarot.com/nb/">
+  <link rel="alternate" hreflang="ro" href="https://tecnotarot.com/ro/">
+  <link rel="alternate" hreflang="sv" href="https://tecnotarot.com/sv/">
+  <link rel="alternate" hreflang="th" href="https://tecnotarot.com/th/">
+  <link rel="alternate" hreflang="uk" href="https://tecnotarot.com/uk/">
+  <link rel="alternate" hreflang="vi" href="https://tecnotarot.com/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://tecnotarot.com/">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tecno Tarot">
+  <meta property="og:url" content="https://tecnotarot.com/pt-br/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Tecno Tarot — App de Tarô 3D Offline e Música Generativa">
+  <meta property="og:description" content="Um tarô de artista para iOS, Android, Mac e Windows. App gratuito offline, sem anúncios e sem assinatura — cartas 3D em paralaxe e música ambiente generativa.">
+  <meta property="og:image" content="https://tecnotarot.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tecno Tarot — Bauhaus, Nature Goddesses, and Alien 3D parallax tarot cards">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@tecnotarot">
+  <meta name="twitter:title" content="Tecno Tarot — App de Tarô 3D Offline e Música Generativa">
+  <meta name="twitter:description" content="Um tarô de artista para iOS, Android, Mac e Windows. App gratuito offline, sem anúncios e sem assinatura — cartas 3D em paralaxe e música ambiente generativa.">
+  <meta name="twitter:image" content="https://tecnotarot.com/assets/og-image.jpg">
+
+  <!-- Fonts matching AppTheme (Cinzel + Ubuntu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="preload" href="/assets/fonts/league-spartan-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- Valid Google Search Console Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Tecno Tarot",
+        "url": "https://tecnotarot.com/pt-br/",
+        "inLanguage": "pt-BR",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Quase-Cinema Lab",
+          "url": "https://quasecinema.org/"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Tecno Tarot",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "iOS, Android, macOS, Windows",
+        "url": "https://tecnotarot.com/pt-br/",
+        "inLanguage": "pt-BR",
+        "image": "https://tecnotarot.com/assets/og-image.jpg",
+        "description": "Aplicativo de tarô gratuito e offline com cartas 3D em paralaxe, carta do dia e música ambiente generativa. Um tarô de artista — sem anúncios e sem assinatura.",
+        "author": {
+          "@type": "Person",
+          "name": "Alexandre Rangel",
+          "url": "https://alexandrerangel.art.br/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Quase-Cinema Lab",
+          "url": "https://quasecinema.org/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Analytics 4 (privacy-minded: Google Signals and ad personalization disabled) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B2BLQ3V337"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B2BLQ3V337', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+  </script>
+</head>
+<body>
+  <!-- Card title effects matching the app's per-deck title styles -->
+  <svg class="card-chrome-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <filter id="ct-shadow-gaia" x="-20%" y="-60%" width="140%" height="240%">
+        <feDropShadow dx="0" dy="3.75" stdDeviation="2.35" flood-color="#08090a" flood-opacity="0.7"></feDropShadow>
+      </filter>
+      <filter id="ct-halo-alien" x="-30%" y="-80%" width="160%" height="280%">
+        <feDropShadow dx="0" dy="0" stdDeviation="25" flood-color="#08080e" flood-opacity="0.62"></feDropShadow>
+        <feDropShadow dx="0" dy="0" stdDeviation="12" flood-color="#08080e" flood-opacity="0.45"></feDropShadow>
+      </filter>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <div class="site-shell">
+    <!-- Sticky Navigation + 30-Language Dropdown -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand-mark" href="#top" aria-label="Tecno Tarot home">
+          <img src="/assets/favicon.png" alt="" width="34" height="34">
+          <span>Tecno Tarot</span>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#showcase" data-i18n="nav.showcase">Parallax 3D</a></li>
+            <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Carta do Dia</a></li>
+            <li><a href="#sound" data-i18n="nav.sound">Música Ambiente Generativa</a></li>
+            <li><a href="#decks" data-i18n="nav.decks">Baralhos</a></li>
+            <li><a href="#app" data-i18n="nav.app">O Aplicativo</a></li>
+            <li><a href="#author" data-i18n="nav.author">O Artista</a></li>
+          </ul>
+        </nav>
+
+        <div class="lang-picker" id="lang-picker">
+          <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="nav.langLabel" aria-label="Idioma">
+            <span class="lang-btn-flag" aria-hidden="true">🇧🇷</span>
+            <span class="lang-btn-name">Português (Brasil)</span>
+            <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Select language"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HERO: Asymmetric 2-Column with 1:1 Square Particle Logo Centerpiece -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">UM TARÔ DE ARTISTA
+CARTAS 3D COM PARALAXE E MÚSICA AMBIENTE GENERATIVA</span>
+            <h1 data-i18n="hero.title">Tecno Tarot</h1>
+            <p class="hero-lead" data-i18n="hero.lead">Tecno Tarot: um tarô de artista para celular e desktop pelo pioneiro da arte computacional Alexandre Rangel. App gratuito offline, sem anúncios e sem assinatura. As cartas ganham profundidade 3D ao mover o celular. Cada baralho tem sua própria música ambiente generativa. Em breve para iOS, Android, Mac e Windows (1º de janeiro de 2027)!</p>
+            <!-- Download panel: 4 platforms always visible. At launch, set each href to its store URL (or data/stores.json). -->
+            <div class="dl-panel" id="download">
+              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.ctaDownload">Baixar o aplicativo</span></p>
+              <div class="dl-grid" role="group" aria-labelledby="dl-panel-title">
+                <a class="dl-platform" href="#app" data-platform="ios">
+                  <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="1.8" width="11" height="20.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 4.4h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="19.6" r=".75" fill="currentColor"/></svg></span>
+                  <span class="dl-tx"><span class="dl-name">iOS</span><span class="dl-store">App Store</span></span>
+                </a>
+                <a class="dl-platform" href="#app" data-platform="android">
+                  <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7.6 6.2 6.1 3.7M16.4 6.2l1.5-2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M5.2 12.2a6.8 6.8 0 0 1 13.6 0v1H5.2z" fill="currentColor"/><rect x="5.2" y="13.8" width="13.6" height="6.2" rx="1.2" fill="currentColor"/><path d="M2.9 12.6v5.2M21.1 12.6v5.2M9 20v2.2M15 20v2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9.4" cy="9.6" r=".8" fill="#120e30"/><circle cx="14.6" cy="9.6" r=".8" fill="#120e30"/></svg></span>
+                  <span class="dl-tx"><span class="dl-name">Android</span><span class="dl-store">Google Play</span></span>
+                </a>
+                <a class="dl-platform" href="#app" data-platform="macos">
+                  <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="4" width="16" height="11.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M1.8 18.2h20.4c-.5 1.3-1.6 1.9-3.2 1.9H5c-1.6 0-2.7-.6-3.2-1.9z" fill="currentColor"/></svg></span>
+                  <span class="dl-tx"><span class="dl-name">macOS</span><span class="dl-store">Mac App Store</span></span>
+                </a>
+                <a class="dl-platform" href="#app" data-platform="windows">
+                  <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 5.4 11 4.2v7.3H3zM12.3 4l8.7-1.3v8.8h-8.7zM3 12.5h8v7.3L3 18.6zM12.3 12.5H21v8.8l-8.7-1.3z" fill="currentColor"/></svg></span>
+                  <span class="dl-tx"><span class="dl-name">Windows</span><span class="dl-store">Microsoft Store</span></span>
+                </a>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-secondary btn-hero btn-hero-draw" href="#daily-draw" data-i18n="hero.ctaDraw">Tirar uma carta agora</a>
+              <a class="btn btn-secondary btn-hero btn-hero-decks" href="#decks" data-i18n="hero.ctaShowcase">Explorar baralhos 3D</a>
+            </div>
+            <ul class="hero-trust" aria-label="App highlights">
+              <li data-i18n="hero.badgeFree">App gratuito e offline</li>
+              <li data-i18n="hero.badgeNoAds">Sem anúncios</li>
+              <li data-i18n="hero.badgeNoSub">Sem assinatura</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="logo-stage">
+              <div class="logo-stage-inner">
+                <video
+                  id="hero-logo-video"
+                  src="/assets/video/logo-particles.mp4"
+                  poster="/assets/video/logo-poster.webp"
+                  width="720"
+                  height="720"
+                  autoplay
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label="Tecno Tarot animated particle logo"
+                ></video>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHOWCASE: 3 Real Multi-Layer 3D Parallax Cards (Bauhaus, Nature Goddesses, Alien) -->
+      <section class="section" id="showcase">
+        <div class="container">
+          <div class="section-header centered">
+            <span class="eyebrow" data-i18n="showcase.eyebrow">MOTOR REAL DO APLICATIVO</span>
+            <h2 data-i18n="showcase.title">Cartas em 3D e música generativa</h2>
+            <p class="section-subtitle" data-i18n="showcase.subtitle">Mova o cursor ou incline o celular para deslocar os planos pintados dentro de cada moldura. Cada carta é composta em camadas visuais independentes, com títulos dinâmicos em 30 idiomas.</p>
+          </div>
+
+          <div class="showcase-toolbar">
+            <button type="button" class="btn btn-secondary" id="gyro-btn" data-i18n="showcase.gyroEnable">Ativar giroscópio do celular</button>
+            <span class="hint-text" data-i18n="showcase.gyroHint">Passe o cursor ou arraste qualquer carta para sentir a profundidade</span>
+          </div>
+
+          <div class="showcase-grid">
+            <!-- 1. Bauhaus Showcase Card (00 The Fool) -->
+            <div class="showcase-item">
+              <div class="parallax-card" aria-label="Bauhaus Deck 3D parallax card">
+                <div class="parallax-tilt">
+                  <img class="parallax-layer" data-depth="-0.068" data-overscan="1.18" src="/assets/showcase/bauhaus/l0.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.015" data-overscan="1.18" src="/assets/showcase/bauhaus/l1.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.048" data-overscan="1.18" src="/assets/showcase/bauhaus/l2.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.072" data-overscan="1.18" src="/assets/showcase/bauhaus/l3.webp" alt="" decoding="async">
+                  <img class="parallax-frame" src="/assets/showcase/bauhaus/frame.webp" alt="" decoding="async">
+                  <div class="parallax-sheen" aria-hidden="true"></div>
+                  <svg class="card-chrome chrome-bauhaus" viewBox="0 0 1856 3181" aria-hidden="true" focusable="false">
+                    <text class="card-num" data-card-num-id="0" x="1753.9" y="262.4"></text>
+                    <text class="card-title" data-card-title-id="0" x="100.2" y="3085.6">O Louco</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="showcase-meta">
+                <span class="badge badge-gold" data-i18n="showcase.cardBauhausTag">Baralho incluso</span>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Composição geométrica em camadas do Baralho Bauhaus</p>
+              </div>
+            </div>
+
+            <!-- 2. Nature Goddesses Showcase Card (03 The Empress) -->
+            <div class="showcase-item">
+              <div class="parallax-card" aria-label="Nature Goddesses 3D parallax card">
+                <div class="parallax-tilt">
+                  <img class="parallax-layer" data-depth="-0.045" data-overscan="1.14" src="/assets/showcase/gaia/bg.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="-0.018" data-overscan="1.14" src="/assets/showcase/gaia/mid.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.016" data-overscan="1.14" src="/assets/showcase/gaia/figure.webp" alt="" decoding="async">
+                  <img class="parallax-layer blend-screen" data-depth="0.032" data-overscan="1.14" src="/assets/showcase/gaia/energy.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.052" data-overscan="1.14" src="/assets/showcase/gaia/fg.webp" alt="" decoding="async">
+                  <img class="parallax-frame" src="/assets/showcase/gaia/frame.webp" alt="" decoding="async">
+                  <div class="parallax-sheen" aria-hidden="true"></div>
+                  <svg class="card-chrome chrome-gaia" viewBox="0 0 1856 3181" aria-hidden="true" focusable="false">
+                    <text class="card-num" data-card-num-id="3" x="928" y="155.8" filter="url(#ct-shadow-gaia)"></text>
+                    <text class="card-title" data-card-title-id="3" x="928" y="3107" filter="url(#ct-shadow-gaia)">A Imperatriz</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="showcase-meta">
+                <span class="badge badge-gold" data-i18n="showcase.cardGaiaTag">Baralho incluso</span>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Profundidade botânica luminosa de Deusas de Gaia</p>
+              </div>
+            </div>
+
+            <!-- 3. Alien Showcase Card (17 The Star) -->
+            <div class="showcase-item">
+              <div class="parallax-card" aria-label="Alien Deck 3D parallax card">
+                <div class="parallax-tilt">
+                  <img class="parallax-layer" data-depth="-0.042" data-overscan="1.14" src="/assets/showcase/alien/bg.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.0" data-overscan="1.14" src="/assets/showcase/alien/mid.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.022" data-overscan="1.14" src="/assets/showcase/alien/figure.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.045" data-overscan="1.14" src="/assets/showcase/alien/fg.webp" alt="" decoding="async">
+                  <img class="parallax-frame" src="/assets/showcase/alien/frame.webp" alt="" decoding="async">
+                  <div class="parallax-sheen" aria-hidden="true"></div>
+                  <svg class="card-chrome chrome-alien" viewBox="0 0 1856 3181" aria-hidden="true" focusable="false">
+                    <line class="card-rule" x1="761" x2="1095" y1="2848.6" y2="2848.6"></line>
+                    <text class="card-num" data-card-num-id="17" x="928" y="2875.6"></text>
+                    <text class="card-title" data-card-title-id="17" x="928" y="3037.9" filter="url(#ct-halo-alien)">A Estrela</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="showcase-meta">
+                <span class="badge badge-paid" data-i18n="showcase.cardAlienTag">Baralho opcional</span>
+                <p class="showcase-desc" data-i18n="showcase.cardAlienDesc">Camadas exobotânicas do Baralho Alien</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DAILY DRAW: Full 78-Card Bauhaus Web Teaser (1 Card/Day Limit) -->
+      <section class="section" id="daily-draw">
+        <div class="container">
+          <div class="section-header centered">
+            <span class="eyebrow" data-i18n="daily.eyebrow">TEASER WEB  •  BARALHO BAUHAUS COMPLETO (78 CARTAS)</span>
+            <h2 data-i18n="daily.title">Tire sua carta do dia</h2>
+            <p class="section-subtitle" data-i18n="daily.subtitle">Experimente na mesa o Baralho Bauhaus completo com 78 cartas, parallax 3D em camadas e títulos que mudam ao vivo nos 30 idiomas. No site, é possível tirar uma carta por dia.</p>
+          </div>
+
+          <div class="table-surface">
+            <div class="daily-layout">
+              <!-- Card slot -->
+              <div class="daily-card-slot">
+                <div id="daily-back-wrap">
+                  <button type="button" class="deck-back-btn" id="daily-deck-btn" aria-label="Draw your daily Bauhaus tarot card">
+                    <img src="/assets/bauhaus/back.webp" alt="Bauhaus Deck card back" loading="lazy" decoding="async">
+                    <span class="deck-back-overlay" data-i18n="daily.backPrompt">Toque no baralho para revelar sua carta Bauhaus de hoje</span>
+                  </button>
+                </div>
+
+                <div id="daily-reveal-wrap" class="hidden">
+                  <div class="parallax-card" id="daily-parallax-card" aria-label="Your drawn Bauhaus 3D parallax card">
+                    <div class="parallax-tilt"></div>
+                  </div>
+                  <p class="hint-text" style="text-align:center;margin:0.75rem 0 0;" data-i18n="daily.tiltHint">Mova o cursor ou incline o aparelho para explorar as camadas 3D</p>
+                </div>
+              </div>
+
+              <!-- Idle / Drawn reading panel -->
+              <div class="daily-panel">
+                <div id="daily-panel-idle">
+                  <h3 data-i18n="daily.backPrompt">Toque no baralho para revelar sua carta Bauhaus de hoje</h3>
+                  <p class="section-subtitle" style="margin-bottom:1.4rem;" data-i18n="daily.subtitle">Experimente na mesa o Baralho Bauhaus completo com 78 cartas, parallax 3D em camadas e títulos que mudam ao vivo nos 30 idiomas. No site, é possível tirar uma carta por dia.</p>
+                  <button type="button" class="btn btn-primary" id="daily-draw-btn" data-i18n="daily.drawButton">Tirar minha carta do dia</button>
+                </div>
+
+                <div id="daily-panel-drawn" class="hidden" aria-live="polite">
+                  <div class="daily-card-heading">
+                    <span class="badge badge-gold" data-i18n="daily.drawnBadge">Carta de hoje</span>
+                    <span class="badge badge-paid" id="daily-card-arcana">Major Arcana</span>
+                  </div>
+                  <h3 class="daily-card-name" id="daily-card-name"></h3>
+                  <p class="daily-teaser-text" id="daily-card-teaser"></p>
+
+                  <div class="daily-limit-box" data-i18n="daily.limitNotice">Você já tirou sua carta diária no site. Volte amanhã — ou baixe o aplicativo gratuito offline para tiragens ilimitadas, vários jogos e leituras completas.</div>
+
+                  <div class="daily-cta-box">
+                    <h3 data-i18n="daily.teaserCtaTitle">Quer a leitura completa?</h3>
+                    <p data-i18n="daily.teaserCtaBody">Esta mesa web exibe a abertura da sua carta. Baixe o aplicativo gratuito Tecno Tarot para ler a interpretação completa, salvar seu diário e tirar quantas cartas quiser.</p>
+                    <div>
+                      <a class="btn btn-primary" href="#app" data-i18n="daily.teaserCtaButton">Ver vantagens do app gratuito</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GENERATIVE AMBIENT MUSIC: Bauhaus Live Web Audio Engine -->
+      <section class="section" id="sound">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow" data-i18n="sound.eyebrow">TRILHA SONORA GENERATIVA</span>
+            <h2 data-i18n="sound.title">Música ambiente generativa e áudio espacial</h2>
+            <p class="section-subtitle" data-i18n="sound.subtitle">Cada baralho do Tecno Tarot possui sua própria trilha generativa original — composta com texturas acústicas e eletrônicas em domínio CC0, evoluindo em tempo real sem repetições mecânicas. O áudio espacial soa envolvente mesmo nos alto-falantes do celular ou computador, sem precisar de fones.</p>
+          </div>
+
+          <div class="sound-card">
+            <div>
+              <span class="badge badge-gold" data-i18n="sound.bauhausLiveBadge">AO VIVO NO NAVEGADOR — MOTOR WEB AUDIO</span>
+              <h3 style="margin-top:0.85rem;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Baralho Bauhaus — &quot;Um sino, então um silêncio&quot;</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Motor generativo em tempo real inspirado na série dodecafônica em Lá do Baralho Bauhaus. Usa samples CC0 reais de sino, crotale, vibrafone, vidro e drone extraídos do aplicativo.</p>
+
+              <div class="audio-controls-row">
+                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Iniciar música generativa</span></button>
+                <label class="volume-wrap">
+                  <span aria-hidden="true">🔊</span>
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
+                </label>
+              </div>
+              <div class="audio-status" id="gen-status" data-i18n="sound.liveStatusIdle">Pronto — clique para gerar a paisagem sonora Bauhaus ao vivo</div>
+              <p class="spatial-note" data-i18n="sound.spatialNote">Campo estéreo espacial — toca com clareza nos alto-falantes, sem precisar de fone.</p>
+            </div>
+
+            <div class="visualizer-wrap">
+              <canvas id="audio-viz" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAMIFIED DECKS CATALOG (100% Data-Driven from data/decks.json) -->
+      <section class="section" id="decks">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow" data-i18n="decks.eyebrow">COLEÇÃO EXPANSÍVEL</span>
+            <h2 data-i18n="decks.title">Quatro baralhos inclusos — e novos mundos para colecionar</h2>
+            <p class="section-subtitle" data-i18n="decks.subtitle">O aplicativo é gratuito e já vem com quatro baralhos completos de 78 cartas. Apoie a arte computacional independente colecionando baralhos autorais opcionais no app — compra avulsa, sem assinatura.</p>
+          </div>
+
+          <div id="decks-catalog-root" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- WHY THE FREE APP -->
+      <section class="section" id="app">
+        <div class="container">
+          <div class="section-header centered">
+            <span class="eyebrow" data-i18n="advantages.eyebrow">APLICATIVO GRATUITO OFFLINE</span>
+            <h2 data-i18n="advantages.title">Por que baixar o app Tecno Tarot?</h2>
+            <p class="section-subtitle" data-i18n="advantages.subtitle">O site oferece uma carta Bauhaus por dia como uma janela para o projeto. O aplicativo gratuito leva a mesa contemplativa completa para o seu bolso e desktop.</p>
+          </div>
+
+          <div class="adv-grid" id="adv-grid">
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">∞</div><h3>Tiragens ilimitadas por dia</h3><p>Tire quantas cartas quiser todos os dias, em qualquer baralho da sua coleção, sem limite diário.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">✦</div><h3>Diferentes tipos de jogo</h3><p>Carta do dia, tiragens de três cartas, jogos temáticos e diário pessoal de leituras.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">◎</div><h3>Giroscópio 3D real no celular</h3><p>Sensores nativos movem cada camada ilustrada com suavidade conforme você inclina o aparelho.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">❖</div><h3>Baralhos e leituras completas</h3><p>Acesse a interpretação completa em múltiplos níveis para todas as 78 cartas em 30 idiomas.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">☾</div><h3>100% offline e privado</h3><p>Funciona em modo avião e sem internet. Sem anúncios, sem rastreamento e sem assinatura.</p></article>
+            <article class="adv-card"><div class="adv-icon" aria-hidden="true">♫</div><h3>Trilhas generativas completas</h3><p>Cada baralho toca sua própria música ambiente generativa em constante evolução com áudio espacial.</p></article>
+          </div>
+          <div class="coming-banner" data-i18n="advantages.comingSoonBanner">Em breve para iOS, Android, Mac e Windows.</div>
+        </div>
+      </section>
+
+      <!-- AUTHOR & COMMUNITY -->
+      <section class="section" id="author">
+        <div class="container">
+          <div class="author-card">
+            <div>
+              <span class="eyebrow" data-i18n="author.eyebrow">AUTORIA</span>
+              <h2 data-i18n="author.title">Criado por Alexandre Rangel</h2>
+              <p class="section-subtitle" style="margin-bottom:1rem;" data-i18n="author.bio1">Tecno Tarot é concebido, ilustrado, composto e programado pelo artista multimídia, pioneiro da arte computacional, desenvolvedor de software criativo e inventor de software Alexandre Rangel. Tanto a composição visual quanto o desenho sonoro generativo são autorais, utilizando IA apenas como ferramenta de ateliê dentro de um processo artesanal.</p>
+              <p class="section-subtitle" data-i18n="author.bio2">Desenvolvido em Brasília pelo Quase-Cinema Lab — estúdio independente dedicado a interfaces poéticas, instrumentos audiovisuais e software interativo.</p>
+              <div class="author-links">
+                <a class="btn btn-secondary" href="https://alexandrerangel.art.br/" target="_blank" rel="noopener noreferrer">Alexandre Rangel · alexandrerangel.art.br ↗</a>
+                <a class="btn btn-secondary" href="https://quasecinema.org/" target="_blank" rel="noopener noreferrer">Quase-Cinema Lab · quasecinema.org ↗</a>
+              </div>
+            </div>
+
+            <div>
+              <h3 data-i18n="author.followTitle">Siga o Tecno Tarot</h3>
+              <div class="social-grid">
+                <a class="social-link" href="https://instagram.com/tecnotarot" target="_blank" rel="noopener noreferrer">Instagram · @tecnotarot ↗</a>
+                <a class="social-link" href="https://tiktok.com/@tecnotarot" target="_blank" rel="noopener noreferrer">TikTok · @tecnotarot ↗</a>
+                <a class="social-link" href="https://x.com/tecnotarot" target="_blank" rel="noopener noreferrer">X · @tecnotarot ↗</a>
+                <a class="social-link" href="https://youtube.com/@tecnotarot-app" target="_blank" rel="noopener noreferrer">YouTube · @tecnotarot-app ↗</a>
+                <a class="social-link" href="https://www.producthunt.com/@tecnotarot" target="_blank" rel="noopener noreferrer">Product Hunt · @tecnotarot ↗</a>
+                <a class="social-link" href="https://instagram.com/quasecinema" target="_blank" rel="noopener noreferrer">Instagram · @quasecinema ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="footer-links">
+            <a href="/support/" data-i18n="footer.support">Suporte e Imprensa</a>
+            <a href="/privacy/" data-i18n="footer.privacy">Política de Privacidade</a>
+            <a href="https://alexandrerangel.art.br/" target="_blank" rel="noopener noreferrer">alexandrerangel.art.br</a>
+            <a href="https://quasecinema.org/" target="_blank" rel="noopener noreferrer">quasecinema.org</a>
+          </div>
+          <p class="footer-meta" style="margin:0.65rem 0 0;" data-i18n="footer.note">Tecno Tarot — Aplicativo gratuito offline para iOS, Android, Mac e Windows. Em breve.</p>
+        </div>
+        <div class="footer-meta footer-rights">
+          <span data-i18n="footer.rights">© Quase-Cinema Lab LTDA</span>
+          <button type="button" class="world-globe-btn" id="world-globe-btn" aria-haspopup="dialog" aria-controls="world-modal"
+                  data-i18n-aria="world.openLabel" aria-label="Tecno Tarot pelo mundo · 30 idiomas"
+                  data-i18n-title="Tecno Tarot pelo mundo · 30 idiomas" title="Tecno Tarot around the world · 30 languages">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9.2"/>
+              <ellipse cx="12" cy="12" rx="4.1" ry="9.2"/>
+              <path d="M3.1 9.2h17.8M3.1 14.8h17.8"/>
+              <path d="M12 2.8v18.4" opacity="0.55"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- World map modal: aggregated visits by country across the 30 languages -->
+  <div class="world-modal" id="world-modal" hidden>
+    <div class="world-modal-backdrop" data-world-close></div>
+    <div class="world-modal-panel" role="dialog" aria-modal="true" aria-labelledby="world-modal-title" tabindex="-1">
+      <button type="button" class="world-modal-close" data-world-close data-i18n-aria="world.close" aria-label="Fechar">&times;</button>
+      <div class="world-modal-head">
+        <h2 id="world-modal-title" data-i18n="world.title">Tecno Tarot pelo mundo</h2>
+      </div>
+      <div class="world-stats-row" id="world-stats-row"></div>
+      <p class="world-launch-note" id="world-launch-note" data-i18n="world.launchNote">Recém-lançado — as visitas agregadas por país e pelos nossos 30 idiomas vão aparecer aqui conforme os leitores chegarem.</p>
+      <div class="world-map-wrap" id="world-map-wrap">
+        <div class="world-tooltip" id="world-tooltip" hidden role="status"></div>
+      </div>
+      <p class="world-detail" id="world-detail" aria-live="polite" data-i18n="world.hint">Escolha um idioma para destacar os países onde ele é falado.</p>
+      <div class="world-langs" id="world-langs" role="group" data-i18n-aria="world.langsLabel" aria-label="Idiomas"></div>
+      <p class="world-privacy-note" data-i18n="world.privacyNote">Mostramos apenas totais agregados por país e idioma — nenhum dado pessoal, nenhum endereço IP.</p>
+    </div>
+  </div>
+
+  <script src="/js/starfield.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/card-titles.js" defer></script>
+  <script src="/js/parallax.js" defer></script>
+  <script src="/js/daily-draw.js" defer></script>
+  <script src="/js/audio.js" defer></script>
+  <script src="/js/decks-catalog.js" defer></script>
+  <script src="/js/world-map.js" defer></script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

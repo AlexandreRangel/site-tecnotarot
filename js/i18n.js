@@ -1,4 +1,4 @@
-// 30-Language i18n Engine + Lazy Card Data Loader
+// 30-Language i18n Engine + Static-URL Router + Lazy Card Data Loader
 window.TecnoI18n = (() => {
   const STORAGE_KEY = "tecnotarot_lang_v1";
   let languages = [];
@@ -28,8 +28,7 @@ window.TecnoI18n = (() => {
   async function loadDict(code) {
     if (dictCache.has(code)) return dictCache.get(code);
     try {
-      const data = await fetchJson(`i18n/${code}.json`);
-      // Pending skeleton files only contain _meta; fallback gracefully to enDict
+      const data = await fetchJson(`/i18n/${code}.json`);
       const usable = data && data.hero ? data : enDict;
       dictCache.set(code, usable);
       return usable;
@@ -41,13 +40,21 @@ window.TecnoI18n = (() => {
   async function loadCards(code) {
     if (cardsCache.has(code)) return cardsCache.get(code);
     try {
-      const data = await fetchJson(`data/cards/${code}.json`);
+      const data = await fetchJson(`/data/cards/${code}.json`);
       cardsCache.set(code, data);
       return data;
     } catch {
       if (code !== "en") return loadCards("en");
       return [];
     }
+  }
+
+  function langUrl(code) {
+    return code === "en" ? "/" : `/${code.toLowerCase()}/`;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
 
   function applyDomTranslations() {
@@ -66,7 +73,6 @@ window.TecnoI18n = (() => {
       const val = t(key);
       if (typeof val === "string") el.setAttribute("aria-label", val);
     });
-    // Render advantages list
     const advGrid = document.getElementById("adv-grid");
     const items = t("advantages.items");
     const icons = ["∞", "✦", "◎", "❖", "☾", "♫"];
@@ -79,15 +85,11 @@ window.TecnoI18n = (() => {
         </article>
       `).join("");
     }
-    const metaTitle = t("meta.title");
-    if (typeof metaTitle === "string") document.title = metaTitle;
+    const seoTitle = getNested(currentDict, "seo.title") || t("meta.title");
+    if (typeof seoTitle === "string") document.title = seoTitle;
     const metaDesc = document.querySelector('meta[name="description"]');
-    const descVal = t("meta.description");
+    const descVal = getNested(currentDict, "seo.description") || t("meta.description");
     if (metaDesc && typeof descVal === "string") metaDesc.setAttribute("content", descVal);
-  }
-
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
 
   function updateShowcaseTitles(cards) {
@@ -127,35 +129,39 @@ window.TecnoI18n = (() => {
         const next = opt.getAttribute("data-lang");
         picker.classList.remove("open");
         btn.setAttribute("aria-expanded", "false");
-        if (next && next !== currentLang && typeof gtag === "function") {
+        if (!next || next === currentLang) return;
+        localStorage.setItem(STORAGE_KEY, next);
+        if (typeof gtag === "function") {
           gtag("event", "language_change", { language: next });
         }
-        setLanguage(next);
+        const target = langUrl(next) + (window.location.hash || "");
+        window.location.assign(target);
       });
     });
   }
 
   function detectInitialLang() {
+    // 1. Static URL path first (/pt-br/, /ja/, /ar/, etc.) — never auto-redirect bots from /
+    const segMatch = window.location.pathname.match(/^\/([^\/]+)(?:\/|$)/);
+    if (segMatch) {
+      const seg = segMatch[1].toLowerCase();
+      const found = languages.find((l) => l.code.toLowerCase() === seg);
+      if (found) return found.code;
+    }
+    // 2. Explicit ?lang= query param fallback
     const params = new URLSearchParams(window.location.search);
     const q = params.get("lang");
-    if (q && languages.some((l) => l.code.toLowerCase() === q.toLowerCase())) {
-      return languages.find((l) => l.code.toLowerCase() === q.toLowerCase()).code;
+    if (q) {
+      const found = languages.find((l) => l.code.toLowerCase() === q.toLowerCase());
+      if (found) return found.code;
     }
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && languages.some((l) => l.code === saved)) return saved;
+    // 3. Default root / is always English (SEO-safe: no automatic IP/localStorage redirects)
     return "en";
   }
 
   async function setLanguage(code) {
     const meta = languages.find((l) => l.code === code) || languages[0];
     currentLang = meta.code;
-    localStorage.setItem(STORAGE_KEY, currentLang);
-
-    // Sync URL ?lang= cleanly without reload (omit for default 'en')
-    const url = new URL(window.location.href);
-    if (currentLang === "en") url.searchParams.delete("lang");
-    else url.searchParams.set("lang", currentLang);
-    window.history.replaceState({}, "", url.toString());
 
     document.documentElement.lang = currentLang;
     document.documentElement.dir = meta.dir || "ltr";
@@ -173,8 +179,8 @@ window.TecnoI18n = (() => {
   }
 
   async function init() {
-    languages = await fetchJson("i18n/languages.json");
-    enDict = await fetchJson("i18n/en.json");
+    languages = await fetchJson("/i18n/languages.json");
+    enDict = await fetchJson("/i18n/en.json");
     dictCache.set("en", enDict);
 
     const picker = document.getElementById("lang-picker");
@@ -206,6 +212,7 @@ window.TecnoI18n = (() => {
     init,
     t,
     setLanguage,
+    langUrl,
     getLang: () => currentLang,
     getCards: () => cardsCache.get(currentLang) || cardsCache.get("en") || [],
     loadCards,

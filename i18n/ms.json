@@ -1,10 +1,157 @@
 {
-  "_meta": {
-    "locale": "ms",
-    "nativeName": "Bahasa Melayu",
-    "dir": "ltr",
-    "status": "pending",
-    "source": "en.json",
-    "note": "Run node scripts/translate-site.mjs on Mac after approving i18n/en.json"
+  "seo": {
+    "title": "Tecno Tarot — Aplikasi Tarot 3D Percuma & Bacaan Kad Harian",
+    "description": "Aplikasi tarot percuma luar talian dengan kad 3D paralaks, bacaan kad tarot harian dan muzik ambien generatif. Tarot seniman — tanpa iklan, tanpa langganan.",
+    "keywords": "aplikasi tarot, aplikasi tarot percuma, tarot luar talian, aplikasi tarot offline, kad tarot harian, bacaan tarot harian, tarot 3D, dek tarot Bauhaus, tarot meditasi, muzik ambien generatif, Tecno Tarot, Alexandre Rangel",
+    "ogTitle": "Tecno Tarot — Aplikasi Tarot 3D Paralaks Percuma & Muzik Generatif",
+    "ogDescription": "Tarot ciptaan seniman untuk iOS, Android, Mac dan Windows. Aplikasi percuma luar talian, tanpa iklan, tanpa langganan — kad 3D paralaks dan muzik ambien generatif."
+  },
+  "meta": {
+    "title": "Tecno Tarot — Tarot Ciptaan Seniman dengan 3D Paralaks & Muzik Generatif",
+    "description": "Tecno Tarot: tarot ciptaan seniman untuk telefon dan komputer oleh perintis seni komputasi Alexandre Rangel. Aplikasi percuma luar talian, tanpa iklan, tanpa langganan. Kad 3D paralaks dan muzik ambien generatif."
+  },
+  "nav": {
+    "showcase": "3D Paralaks",
+    "dailyDraw": "Kad Harian",
+    "sound": "Muzik Ambien Generatif",
+    "decks": "Dek",
+    "app": "Mengapa Aplikasi",
+    "author": "Seniman",
+    "langLabel": "Bahasa"
+  },
+  "hero": {
+    "eyebrow": "TAROT CIPTAAN SENIMAN\nKAD 3D PARALAKS DAN MUZIK AMBIEN GENERATIF",
+    "title": "Tecno Tarot",
+    "lead": "Tecno Tarot: tarot ciptaan seniman untuk telefon dan komputer oleh perintis seni komputasi Alexandre Rangel. Aplikasi percuma luar talian, tanpa iklan, tanpa langganan. Kad memperoleh kedalaman 3D apabila anda menggerakkan telefon. Setiap dek mempunyai muzik ambien generatifnya sendiri. Akan datang ke iOS, Android, Mac dan Windows (1 Januari 2027)!",
+    "ctaDownload": "Muat turun aplikasi",
+    "ctaDraw": "Tarik satu kad sekarang",
+    "ctaShowcase": "Terokai dek 3D",
+    "badgeFree": "Aplikasi percuma luar talian",
+    "badgeNoAds": "Tanpa iklan",
+    "badgeNoSub": "Tanpa langganan"
+  },
+  "showcase": {
+    "eyebrow": "ENJIN LANGSUNG DARIPADA APLIKASI",
+    "title": "Kad 3D dan muzik generatif",
+    "subtitle": "Gerakkan kursor atau condongkan telefon anda untuk menganjakkan satah kedalaman yang dilukis di dalam setiap bingkai. Setiap kad digubah dalam lapisan visual berasingan dengan tajuk dinamik yang disetempatkan dalam 30 bahasa.",
+    "gyroEnable": "Aktifkan giroskop telefon",
+    "gyroActive": "Giroskop aktif — condongkan telefon anda",
+    "gyroHint": "Halakan kursor atau seret mana-mana kad untuk merasai satah kedalamannya",
+    "cardBauhausTag": "Dek Disertakan",
+    "cardBauhausDesc": "Gubahan geometri berbilang satah daripada Dek Bauhaus",
+    "cardGaiaTag": "Dek Disertakan",
+    "cardGaiaDesc": "Kedalaman botani bercahaya daripada Dewi-Dewi Alam",
+    "cardAlienTag": "Dek Pilihan",
+    "cardAlienDesc": "Lapisan ekso-botani daripada Dek Alien"
+  },
+  "daily": {
+    "eyebrow": "PRATONTON WEB  •  DEK BAUHAUS LENGKAP 78 KAD",
+    "title": "Tarik kad anda untuk hari ini",
+    "subtitle": "Alami Dek Bauhaus lengkap 78 kad terus di atas meja, dengan lapisan 3D paralaks dan tajuk yang dikemas kini secara langsung dalam kesemua 30 bahasa. Di web, anda boleh menarik satu kad sehari.",
+    "backPrompt": "Ketik dek untuk mendedahkan kad Bauhaus hari ini",
+    "drawButton": "Tarik kad harian saya",
+    "drawnBadge": "Kad hari ini",
+    "limitNotice": "Anda telah menarik kad web harian anda. Kembalilah esok — atau dapatkan aplikasi percuma luar talian untuk tarikan tanpa had, pelbagai susunan kad dan bacaan penuh.",
+    "teaserCtaTitle": "Mahukan bacaan yang lengkap?",
+    "teaserCtaBody": "Meja web ini memaparkan renungan pembuka bagi kad anda. Muat turun aplikasi Tecno Tarot percuma untuk membaca tafsiran penuh, menyimpan jurnal anda dan menarik seberapa banyak kad yang anda mahu.",
+    "teaserCtaButton": "Lihat isi aplikasi percuma",
+    "majorArcana": "Arkana Major",
+    "minorArcana": "Arkana Minor",
+    "tiltHint": "Gerakkan penuding atau condongkan untuk meneroka lapisan 3D"
+  },
+  "sound": {
+    "eyebrow": "RUNUT BUNYI GENERATIF",
+    "title": "Muzik ambien generatif & audio ruang",
+    "subtitle": "Setiap dek dalam Tecno Tarot membawa runut bunyi generatif asalnya sendiri — digubah dengan tekstur akustik dan elektronik CC0, berkembang secara masa nyata supaya tidak sekali-kali berulang secara mekanikal. Audio ruang kedengaran hangat walaupun melalui pembesar suara telefon dan komputer riba, tanpa fon kepala.",
+    "bauhausLiveBadge": "LANGSUNG DALAM PELAYAR ANDA — ENJIN WEB AUDIO",
+    "bauhausLiveTitle": "Dek Bauhaus — \"Satu loceng, kemudian sunyi\"",
+    "bauhausLiveDesc": "Enjin ambien generatif masa nyata yang diilhamkan oleh baris 12 nada dalam A daripada Dek Bauhaus. Menggunakan sampel asli CC0 loceng, krotal, vibrafon, kaca dan drone daripada aplikasi.",
+    "playLive": "Mulakan muzik generatif",
+    "stopLive": "Jeda muzik generatif",
+    "liveStatusIdle": "Sedia — klik untuk menjana landskap bunyi Bauhaus secara langsung",
+    "liveStatusPlaying": "Menjana secara langsung dalam Web Audio…",
+    "spatialNote": "Medan stereo ruang — kedengaran jelas melalui pembesar suara, tanpa memerlukan fon kepala."
+  },
+  "decks": {
+    "eyebrow": "KOLEKSI BOLEH DIPERLUAS",
+    "title": "Empat dek disertakan — dan dunia baharu untuk dikumpul",
+    "subtitle": "Aplikasi ini percuma dan disertakan dengan empat dek lengkap 78 kad. Sokong seni komputasi bebas dengan mengumpul dek pilihan hasil tangan seniman di dalam aplikasi — pembelian sekali sahaja, tanpa langganan.",
+    "tierIncluded": "Disertakan secara percuma dengan aplikasi",
+    "tierIncludedSub": "Sedia digunakan luar talian sebaik sahaja anda memasang Tecno Tarot.",
+    "tierReleased": "Dek pilihan untuk dibeli",
+    "tierReleasedSub": "Dunia 78 kad yang asli dengan 3D paralaks dan runut bunyi generatif tersendiri.",
+    "tierUpcoming": "Keluaran seterusnya",
+    "tierUpcomingSub": "Dek baharu hasil kerja tangan akan tiba secara berperingkat.",
+    "cardsCount": "78 kad",
+    "previewPlay": "Dengar pratonton",
+    "previewPause": "Jeda pratonton",
+    "liveEngineTag": "Web Audio langsung di atas",
+    "appleUniversal": "Pada peranti Apple, dek pilihan disertakan dengan pembelian universal merentas iPhone, iPad dan Mac."
+  },
+  "advantages": {
+    "eyebrow": "APLIKASI PERCUMA LUAR TALIAN",
+    "title": "Mengapa memuat turun aplikasi Tecno Tarot?",
+    "subtitle": "Laman web ini menawarkan satu kad Bauhaus sehari sebagai tetingkap ke dalam projek ini. Aplikasi percuma membawa meja renungan yang lengkap ke dalam poket dan komputer anda.",
+    "items": [
+      {
+        "title": "Tarikan harian tanpa had",
+        "body": "Tarik seberapa banyak kad yang anda mahu setiap hari, merentas setiap dek yang anda miliki, tanpa had harian."
+      },
+      {
+        "title": "Pelbagai susunan kad tarot",
+        "body": "Kad tunggal, susunan tiga kad, susun atur bertema dan jurnal bacaan peribadi."
+      },
+      {
+        "title": "3D dengan giroskop telefon sebenar",
+        "body": "Penderia gerakan perkakasan asli menganjakkan setiap lapisan yang dilukis dengan lancar apabila anda mencondongkan telefon."
+      },
+      {
+        "title": "Dek lengkap & bacaan penuh",
+        "body": "Baca tafsiran berbilang peringkat yang lengkap bagi kesemua 78 kad dalam 30 bahasa."
+      },
+      {
+        "title": "100% luar talian & peribadi",
+        "body": "Berfungsi di dalam pesawat dan di luar liputan. Tiada iklan, tiada penjejakan, tiada langganan."
+      },
+      {
+        "title": "Landskap bunyi generatif penuh",
+        "body": "Setiap dek memainkan muzik ambien generatifnya sendiri yang sentiasa berkembang, dengan pemaparan ruang melalui pembesar suara."
+      }
+    ],
+    "comingSoonBanner": "Akan datang ke iOS, Android, Mac dan Windows."
+  },
+  "author": {
+    "eyebrow": "PENCIPTA",
+    "title": "Dicipta oleh Alexandre Rangel",
+    "bio1": "Tecno Tarot dicetuskan, diilustrasikan, digubah dan diprogramkan oleh seniman multimedia, perintis seni komputasi, pembangun perisian kreatif dan pencipta perisian Alexandre Rangel. Kedua-dua gubahan visual dan reka bentuk bunyi generatif dihasilkan sendiri oleh seniman, dengan AI digunakan semata-mata sebagai alat studio kreatif dalam satu proses kerja artisan.",
+    "bio2": "Dibangunkan di Brasília oleh Quase-Cinema Lab — sebuah studio bebas yang menumpukan pada antara muka puitis, instrumen audiovisual dan perisian interaktif.",
+    "linkArtist": "alexandrerangel.art.br",
+    "linkStudio": "quasecinema.org",
+    "followTitle": "Ikuti Tecno Tarot"
+  },
+  "footer": {
+    "support": "Sokongan & Media",
+    "privacy": "Dasar Privasi",
+    "rights": "© Quase-Cinema Lab LTDA",
+    "note": "Tecno Tarot — Aplikasi percuma luar talian untuk iOS, Android, Mac dan Windows. Akan datang."
+  },
+  "world": {
+    "openLabel": "Tecno Tarot di seluruh dunia · 30 bahasa",
+    "close": "Tutup",
+    "title": "Tecno Tarot di seluruh dunia",
+    "launchNote": "Baru dilancarkan — jumlah lawatan terkumpul mengikut negara dan merentas 30 bahasa kami akan dipaparkan di sini apabila pembaca mula tiba.",
+    "hint": "Pilih satu bahasa untuk menyerlahkan negara-negara yang menuturkannya.",
+    "langsLabel": "Bahasa",
+    "privacyNote": "Hanya jumlah terkumpul mengikut negara dan bahasa dipaparkan — tiada data peribadi, tiada alamat IP.",
+    "totalVisits": "lawatan",
+    "countriesReached": "negara menyertai",
+    "languagesCount": "bahasa",
+    "countriesLabel": "negara",
+    "visitsLabel": "lawatan",
+    "updated": "Dikemas kini",
+    "totalVisitsOne": "lawatan",
+    "countriesReachedOne": "negara menyertai",
+    "countriesLabelOne": "negara",
+    "visitsLabelOne": "lawatan"
   }
 }

@@ -1,10 +1,157 @@
 {
-  "_meta": {
-    "locale": "fr",
-    "nativeName": "Français",
-    "dir": "ltr",
-    "status": "pending",
-    "source": "en.json",
-    "note": "Run node scripts/translate-site.mjs on Mac after approving i18n/en.json"
+  "seo": {
+    "title": "Tecno Tarot — Application tarot gratuite 3D & tirage du jour",
+    "description": "Application de tarot gratuite et hors ligne : cartes 3D en parallaxe, tirage de la carte du jour et musique ambient générative. Sans pub, sans abonnement.",
+    "keywords": "application tarot gratuite, tirage tarot gratuit, carte du jour tarot, tirage du jour, tarot hors ligne, tarot 3D, jeu de tarot, tarot Bauhaus, tarot méditatif, musique ambient générative, Tecno Tarot, Alexandre Rangel",
+    "ogTitle": "Tecno Tarot — Tarot 3D en parallaxe gratuit & musique générative",
+    "ogDescription": "Un tarot d'artiste pour iOS, Android, Mac et Windows. Application gratuite hors ligne, sans pub ni abonnement — cartes 3D en parallaxe et musique ambient générative."
+  },
+  "meta": {
+    "title": "Tecno Tarot — Un tarot d'artiste en 3D parallaxe & musique générative",
+    "description": "Tecno Tarot : un tarot d'artiste pour mobile et ordinateur, signé Alexandre Rangel, pionnier de l'art computationnel. Application gratuite hors ligne, sans pub ni abonnement. Cartes 3D en parallaxe et musique ambient générative."
+  },
+  "nav": {
+    "showcase": "Parallaxe 3D",
+    "dailyDraw": "Carte du jour",
+    "sound": "Musique ambient générative",
+    "decks": "Jeux",
+    "app": "Pourquoi l'application",
+    "author": "L'artiste",
+    "langLabel": "Langue"
+  },
+  "hero": {
+    "eyebrow": "UN TAROT D'ARTISTE\nCARTES 3D EN PARALLAXE ET MUSIQUE AMBIENT GÉNÉRATIVE",
+    "title": "Tecno Tarot",
+    "lead": "Tecno Tarot : un tarot d'artiste pour mobile et ordinateur, signé Alexandre Rangel, pionnier de l'art computationnel. Application gratuite hors ligne, sans pub ni abonnement. Les cartes gagnent en profondeur 3D lorsque vous bougez votre téléphone. Chaque jeu possède sa propre musique ambient générative. Bientôt disponible sur iOS, Android, Mac et Windows (le jour de l'An 2027) !",
+    "ctaDownload": "Télécharger l'application",
+    "ctaDraw": "Tirer une carte maintenant",
+    "ctaShowcase": "Explorer les jeux en 3D",
+    "badgeFree": "Application gratuite hors ligne",
+    "badgeNoAds": "Sans publicité",
+    "badgeNoSub": "Sans abonnement"
+  },
+  "showcase": {
+    "eyebrow": "MOTEUR EN DIRECT ISSU DE L'APPLICATION",
+    "title": "Cartes 3D et musique générative",
+    "subtitle": "Déplacez votre curseur ou inclinez votre téléphone pour faire glisser les plans de profondeur peints à l'intérieur de chaque cadre. Chaque carte est composée de couches visuelles distinctes, avec des titres localisés dynamiquement en 30 langues.",
+    "gyroEnable": "Activer le gyroscope du téléphone",
+    "gyroActive": "Gyroscope actif — inclinez votre téléphone",
+    "gyroHint": "Survolez ou faites glisser une carte pour en ressentir les plans de profondeur",
+    "cardBauhausTag": "Jeu inclus",
+    "cardBauhausDesc": "Composition géométrique multiplan du jeu Bauhaus",
+    "cardGaiaTag": "Jeu inclus",
+    "cardGaiaDesc": "Profondeur botanique et lumineuse du jeu Déesses de la Nature",
+    "cardAlienTag": "Jeu optionnel",
+    "cardAlienDesc": "Strates exobotaniques du jeu Alien"
+  },
+  "daily": {
+    "eyebrow": "APERÇU WEB  •  JEU BAUHAUS COMPLET DE 78 CARTES",
+    "title": "Tirez votre carte du jour",
+    "subtitle": "Découvrez sur la table le jeu Bauhaus complet de 78 cartes, avec ses couches 3D en parallaxe et des titres qui s'actualisent en direct dans les 30 langues. Sur le web, vous pouvez tirer une carte par jour.",
+    "backPrompt": "Touchez le jeu pour révéler la carte Bauhaus du jour",
+    "drawButton": "Tirer ma carte du jour",
+    "drawnBadge": "Carte du jour",
+    "limitNotice": "Vous avez tiré votre carte web du jour. Revenez demain — ou téléchargez l'application gratuite hors ligne pour des tirages illimités, plusieurs types de tirages et des lectures complètes.",
+    "teaserCtaTitle": "Envie de la lecture complète ?",
+    "teaserCtaBody": "Cette table web présente la réflexion d'ouverture de votre carte. Téléchargez l'application gratuite Tecno Tarot pour lire l'interprétation complète, tenir votre journal et tirer autant de cartes que vous le souhaitez.",
+    "teaserCtaButton": "Découvrir l'application gratuite",
+    "majorArcana": "Arcanes majeurs",
+    "minorArcana": "Arcanes mineurs",
+    "tiltHint": "Bougez le pointeur ou inclinez pour explorer les couches 3D"
+  },
+  "sound": {
+    "eyebrow": "BANDE-SON GÉNÉRATIVE",
+    "title": "Musique ambient générative & audio spatial",
+    "subtitle": "Chaque jeu de Tecno Tarot porte sa propre bande-son générative originale — composée à partir de textures acoustiques et électroniques CC0, elle évolue en temps réel et ne tourne jamais en boucle mécanique. L'audio spatial sonne avec chaleur même sur les haut-parleurs d'un téléphone ou d'un ordinateur portable, sans casque.",
+    "bauhausLiveBadge": "EN DIRECT DANS VOTRE NAVIGATEUR — MOTEUR WEB AUDIO",
+    "bauhausLiveTitle": "Jeu Bauhaus — « Une cloche, puis le silence »",
+    "bauhausLiveDesc": "Moteur ambient génératif en temps réel, inspiré de la série dodécaphonique en la du jeu Bauhaus. Il utilise d'authentiques échantillons CC0 de cloche, crotales, vibraphone, verre et bourdon issus de l'application.",
+    "playLive": "Lancer la musique générative",
+    "stopLive": "Mettre en pause la musique générative",
+    "liveStatusIdle": "Prêt — cliquez pour générer en direct le paysage sonore Bauhaus",
+    "liveStatusPlaying": "Génération en direct via Web Audio…",
+    "spatialNote": "Champ stéréo spatial — un son clair sur haut-parleurs, sans casque."
+  },
+  "decks": {
+    "eyebrow": "COLLECTION ÉVOLUTIVE",
+    "title": "Quatre jeux inclus — et de nouveaux mondes à collectionner",
+    "subtitle": "L'application est gratuite et comprend quatre jeux complets de 78 cartes. Soutenez l'art computationnel indépendant en collectionnant, dans l'application, des jeux optionnels façonnés par l'artiste — paiement en une fois, sans abonnement.",
+    "tierIncluded": "Inclus gratuitement avec l'application",
+    "tierIncludedSub": "Disponibles hors ligne dès l'installation de Tecno Tarot.",
+    "tierReleased": "Jeux optionnels à l'achat",
+    "tierReleasedSub": "Des mondes originaux de 78 cartes, avec leur propre parallaxe 3D et leurs bandes-son génératives.",
+    "tierUpcoming": "Prochaine sortie",
+    "tierUpcomingSub": "De nouveaux jeux façonnés à la main arrivent progressivement.",
+    "cardsCount": "78 cartes",
+    "previewPlay": "Écouter l'extrait",
+    "previewPause": "Mettre l'extrait en pause",
+    "liveEngineTag": "Web Audio en direct ci-dessus",
+    "appleUniversal": "Sur les appareils Apple, les jeux optionnels bénéficient de l'achat universel sur iPhone, iPad et Mac."
+  },
+  "advantages": {
+    "eyebrow": "APPLICATION GRATUITE HORS LIGNE",
+    "title": "Pourquoi télécharger l'application Tecno Tarot ?",
+    "subtitle": "Le site propose une carte Bauhaus par jour, comme une fenêtre ouverte sur le projet. L'application gratuite met toute la table contemplative dans votre poche et sur votre ordinateur.",
+    "items": [
+      {
+        "title": "Tirages quotidiens illimités",
+        "body": "Tirez autant de cartes que vous le souhaitez chaque jour, avec tous les jeux que vous possédez, sans limite quotidienne."
+      },
+      {
+        "title": "Plusieurs types de tirages",
+        "body": "Tirage à une carte, tirage en trois cartes, dispositions thématiques et journal de lecture personnel."
+      },
+      {
+        "title": "Vraie 3D par gyroscope",
+        "body": "Les capteurs de mouvement natifs de l'appareil déplacent avec fluidité chaque couche peinte lorsque vous inclinez votre téléphone."
+      },
+      {
+        "title": "Jeux complets & lectures intégrales",
+        "body": "Lisez l'interprétation complète, à plusieurs niveaux, des 78 cartes dans 30 langues."
+      },
+      {
+        "title": "100 % hors ligne & privé",
+        "body": "Fonctionne en avion comme loin de tout réseau. Zéro pub, zéro pistage, zéro abonnement."
+      },
+      {
+        "title": "Paysages sonores génératifs complets",
+        "body": "Chaque jeu diffuse sa propre musique ambient générative en constante évolution, avec un rendu spatial sur haut-parleurs."
+      }
+    ],
+    "comingSoonBanner": "Bientôt disponible sur iOS, Android, Mac et Windows."
+  },
+  "author": {
+    "eyebrow": "CRÉATION",
+    "title": "Créé par Alexandre Rangel",
+    "bio1": "Tecno Tarot est conçu, illustré, composé et programmé par Alexandre Rangel, artiste multimédia, pionnier de l'art computationnel, développeur de logiciels créatifs et inventeur de logiciels. La composition visuelle comme le design sonore génératif sont signés par l'artiste, qui utilise l'IA strictement comme un outil d'atelier au sein d'un processus artisanal.",
+    "bio2": "Développé à Brasília par Quase-Cinema Lab — un studio indépendant consacré aux interfaces poétiques, aux instruments audiovisuels et aux logiciels interactifs.",
+    "linkArtist": "alexandrerangel.art.br",
+    "linkStudio": "quasecinema.org",
+    "followTitle": "Suivre Tecno Tarot"
+  },
+  "footer": {
+    "support": "Assistance & presse",
+    "privacy": "Politique de confidentialité",
+    "rights": "© Quase-Cinema Lab LTDA",
+    "note": "Tecno Tarot — Application gratuite hors ligne pour iOS, Android, Mac et Windows. Bientôt disponible."
+  },
+  "world": {
+    "openLabel": "Tecno Tarot dans le monde · 30 langues",
+    "close": "Fermer",
+    "title": "Tecno Tarot dans le monde",
+    "launchNote": "Tout juste lancé — les visites agrégées par pays et dans nos 30 langues apparaîtront ici au fil de l'arrivée des lecteurs.",
+    "hint": "Choisissez une langue pour mettre en évidence les pays où elle est parlée.",
+    "langsLabel": "Langues",
+    "privacyNote": "Seuls les totaux agrégés par pays et par langue sont affichés — aucune donnée personnelle, aucune adresse IP.",
+    "totalVisits": "visites",
+    "countriesReached": "pays participants",
+    "languagesCount": "langues",
+    "countriesLabel": "pays",
+    "visitsLabel": "visites",
+    "updated": "Mis à jour",
+    "totalVisitsOne": "visite",
+    "countriesReachedOne": "pays participant",
+    "countriesLabelOne": "pays",
+    "visitsLabelOne": "visite"
   }
 }

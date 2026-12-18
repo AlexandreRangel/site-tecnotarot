@@ -1,10 +1,157 @@
 {
-  "_meta": {
-    "locale": "vi",
-    "nativeName": "Tiếng Việt",
-    "dir": "ltr",
-    "status": "pending",
-    "source": "en.json",
-    "note": "Run node scripts/translate-site.mjs on Mac after approving i18n/en.json"
+  "seo": {
+    "title": "Tecno Tarot — App Tarot 3D Miễn Phí, Lá Bài Mỗi Ngày & Nhạc Thiền",
+    "description": "App tarot miễn phí, dùng offline: lá bài 3D parallax, rút bài tarot mỗi ngày và nhạc ambient tạo sinh. Tarot của nghệ sĩ — không quảng cáo, không thuê bao.",
+    "keywords": "ứng dụng tarot, app tarot miễn phí, tarot offline, rút bài tarot hằng ngày, lá bài tarot mỗi ngày, tarot 3D, xem tarot, trải bài tarot, tarot thiền định, nhạc ambient thư giãn, Tecno Tarot, Alexandre Rangel",
+    "ogTitle": "Tecno Tarot — App Tarot 3D Parallax Miễn Phí & Nhạc Tạo Sinh",
+    "ogDescription": "Tarot của nghệ sĩ cho iOS, Android, Mac và Windows. App miễn phí, dùng offline, không quảng cáo, không thuê bao — lá bài 3D parallax và nhạc ambient tạo sinh."
+  },
+  "meta": {
+    "title": "Tecno Tarot — Tarot của Nghệ Sĩ với 3D Parallax & Nhạc Tạo Sinh",
+    "description": "Tecno Tarot: bộ tarot của nghệ sĩ dành cho điện thoại và máy tính, do nhà tiên phong nghệ thuật điện toán Alexandre Rangel sáng tạo. Ứng dụng miễn phí, dùng offline, không quảng cáo, không thuê bao. Lá bài 3D parallax và nhạc ambient tạo sinh."
+  },
+  "nav": {
+    "showcase": "3D Parallax",
+    "dailyDraw": "Lá Bài Mỗi Ngày",
+    "sound": "Nhạc Ambient Tạo Sinh",
+    "decks": "Bộ Bài",
+    "app": "Vì Sao Nên Dùng App",
+    "author": "Nghệ Sĩ",
+    "langLabel": "Ngôn ngữ"
+  },
+  "hero": {
+    "eyebrow": "TAROT CỦA NGHỆ SĨ\nLÁ BÀI 3D PARALLAX VÀ NHẠC AMBIENT TẠO SINH",
+    "title": "Tecno Tarot",
+    "lead": "Tecno Tarot: bộ tarot của nghệ sĩ dành cho điện thoại và máy tính, do nhà tiên phong nghệ thuật điện toán Alexandre Rangel sáng tạo. Ứng dụng miễn phí, dùng offline, không quảng cáo, không thuê bao. Lá bài hiện chiều sâu 3D khi bạn nghiêng điện thoại. Mỗi bộ bài có nhạc ambient tạo sinh riêng. Sắp ra mắt trên iOS, Android, Mac và Windows (ngày 1 tháng 1 năm 2027)!",
+    "ctaDownload": "Tải ứng dụng",
+    "ctaDraw": "Rút một lá bài ngay",
+    "ctaShowcase": "Khám phá các bộ bài 3D",
+    "badgeFree": "Ứng dụng offline miễn phí",
+    "badgeNoAds": "Không quảng cáo",
+    "badgeNoSub": "Không thuê bao"
+  },
+  "showcase": {
+    "eyebrow": "ENGINE TRỰC TIẾP TỪ ỨNG DỤNG",
+    "title": "Lá bài 3D và nhạc tạo sinh",
+    "subtitle": "Di chuyển con trỏ hoặc nghiêng điện thoại để dịch chuyển các lớp chiều sâu được vẽ bên trong từng khung hình. Mỗi lá bài được dựng từ nhiều lớp hình ảnh riêng biệt, với tiêu đề bản địa hóa linh hoạt trong 30 ngôn ngữ.",
+    "gyroEnable": "Bật con quay hồi chuyển của điện thoại",
+    "gyroActive": "Con quay hồi chuyển đang bật — hãy nghiêng điện thoại",
+    "gyroHint": "Rê chuột hoặc kéo một lá bài bất kỳ để cảm nhận các lớp chiều sâu",
+    "cardBauhausTag": "Bộ bài có sẵn",
+    "cardBauhausDesc": "Bố cục hình học nhiều lớp từ Bộ bài Bauhaus",
+    "cardGaiaTag": "Bộ bài có sẵn",
+    "cardGaiaDesc": "Chiều sâu thực vật rực sáng từ bộ Nữ Thần Thiên Nhiên",
+    "cardAlienTag": "Bộ bài tùy chọn",
+    "cardAlienDesc": "Những lớp thực vật ngoài hành tinh từ Bộ bài Alien"
+  },
+  "daily": {
+    "eyebrow": "BẢN TRẢI NGHIỆM WEB  •  TRỌN BỘ BÀI BAUHAUS 78 LÁ",
+    "title": "Rút lá bài của bạn hôm nay",
+    "subtitle": "Trải nghiệm trọn Bộ bài Bauhaus 78 lá ngay trên bàn, với các lớp 3D parallax và tiêu đề cập nhật trực tiếp trong cả 30 ngôn ngữ. Trên web, bạn có thể rút một lá bài mỗi ngày.",
+    "backPrompt": "Chạm vào bộ bài để lật lá Bauhaus của hôm nay",
+    "drawButton": "Rút lá bài hôm nay",
+    "drawnBadge": "Lá bài hôm nay",
+    "limitNotice": "Bạn đã rút lá bài web của hôm nay. Hãy quay lại vào ngày mai — hoặc tải ứng dụng offline miễn phí để rút bài không giới hạn, với nhiều kiểu trải bài và phần luận giải đầy đủ.",
+    "teaserCtaTitle": "Muốn đọc trọn vẹn lá bài?",
+    "teaserCtaBody": "Bàn bài trên web chỉ hiển thị phần suy ngẫm mở đầu của lá bài. Tải ứng dụng Tecno Tarot miễn phí để đọc toàn bộ luận giải, lưu nhật ký và rút bao nhiêu lá tùy thích.",
+    "teaserCtaButton": "Xem ứng dụng miễn phí có gì",
+    "majorArcana": "Ẩn Chính",
+    "minorArcana": "Ẩn Phụ",
+    "tiltHint": "Di chuyển con trỏ hoặc nghiêng máy để khám phá các lớp 3D"
+  },
+  "sound": {
+    "eyebrow": "NHẠC NỀN TẠO SINH",
+    "title": "Nhạc ambient tạo sinh & âm thanh không gian",
+    "subtitle": "Mỗi bộ bài trong Tecno Tarot mang một bản nhạc nền tạo sinh nguyên bản riêng — được soạn từ các chất liệu âm thanh acoustic và điện tử CC0, biến chuyển theo thời gian thực nên không bao giờ lặp lại một cách máy móc. Âm thanh không gian vẫn ấm áp ngay cả trên loa điện thoại và laptop, không cần tai nghe.",
+    "bauhausLiveBadge": "PHÁT TRỰC TIẾP TRÊN TRÌNH DUYỆT — ENGINE WEB AUDIO",
+    "bauhausLiveTitle": "Bộ bài Bauhaus — \"Một tiếng chuông, rồi lặng im\"",
+    "bauhausLiveDesc": "Engine ambient tạo sinh theo thời gian thực, lấy cảm hứng từ chuỗi 12 âm trên nốt La của Bộ bài Bauhaus. Sử dụng chính các mẫu âm CC0 của ứng dụng: chuông, crotale, vibraphone, thủy tinh và âm drone.",
+    "playLive": "Bắt đầu nhạc tạo sinh",
+    "stopLive": "Tạm dừng nhạc tạo sinh",
+    "liveStatusIdle": "Sẵn sàng — nhấn để tạo không gian âm thanh Bauhaus trực tiếp",
+    "liveStatusPlaying": "Đang tạo trực tiếp bằng Web Audio…",
+    "spatialNote": "Trường âm stereo không gian — nghe rõ trên loa, không cần tai nghe."
+  },
+  "decks": {
+    "eyebrow": "BỘ SƯU TẬP MỞ RỘNG",
+    "title": "Bốn bộ bài có sẵn — và những thế giới mới để sưu tầm",
+    "subtitle": "Ứng dụng miễn phí và đi kèm bốn bộ bài hoàn chỉnh 78 lá. Hãy ủng hộ nghệ thuật điện toán độc lập bằng cách sưu tầm các bộ bài tùy chọn do nghệ sĩ chế tác ngay trong ứng dụng — mua một lần, không thuê bao.",
+    "tierIncluded": "Có sẵn miễn phí trong ứng dụng",
+    "tierIncludedSub": "Dùng offline ngay khi bạn cài đặt Tecno Tarot.",
+    "tierReleased": "Bộ bài tùy chọn để mua",
+    "tierReleasedSub": "Những thế giới 78 lá nguyên bản với 3D parallax và nhạc nền tạo sinh riêng.",
+    "tierUpcoming": "Sắp phát hành",
+    "tierUpcomingSub": "Các bộ bài thủ công mới sẽ lần lượt ra mắt.",
+    "cardsCount": "78 lá",
+    "previewPlay": "Nghe thử",
+    "previewPause": "Tạm dừng nghe thử",
+    "liveEngineTag": "Web Audio trực tiếp ở trên",
+    "appleUniversal": "Trên thiết bị Apple, các bộ bài tùy chọn được mua một lần dùng chung cho iPhone, iPad và Mac."
+  },
+  "advantages": {
+    "eyebrow": "ỨNG DỤNG OFFLINE MIỄN PHÍ",
+    "title": "Vì sao nên tải ứng dụng Tecno Tarot?",
+    "subtitle": "Trang web mở ra một lá bài Bauhaus mỗi ngày như một ô cửa nhìn vào dự án. Ứng dụng miễn phí mang trọn bàn bài chiêm nghiệm vào túi áo và máy tính của bạn.",
+    "items": [
+      {
+        "title": "Rút bài không giới hạn mỗi ngày",
+        "body": "Rút bao nhiêu lá tùy thích mỗi ngày, với mọi bộ bài bạn sở hữu, không giới hạn số lượt."
+      },
+      {
+        "title": "Nhiều kiểu trải bài tarot",
+        "body": "Rút một lá, trải ba lá, các bố cục theo chủ đề và nhật ký luận bài cá nhân."
+      },
+      {
+        "title": "3D thực với con quay hồi chuyển",
+        "body": "Cảm biến chuyển động gốc của thiết bị dịch chuyển nhẹ nhàng từng lớp tranh khi bạn nghiêng điện thoại."
+      },
+      {
+        "title": "Trọn bộ bài & luận giải đầy đủ",
+        "body": "Đọc phần luận giải nhiều tầng nghĩa cho cả 78 lá bài trong 30 ngôn ngữ."
+      },
+      {
+        "title": "100% offline & riêng tư",
+        "body": "Dùng được trên máy bay và nơi không có mạng. Không quảng cáo, không theo dõi, không thuê bao."
+      },
+      {
+        "title": "Không gian âm thanh tạo sinh trọn vẹn",
+        "body": "Mỗi bộ bài phát nhạc ambient tạo sinh riêng, luôn biến chuyển, với âm thanh không gian tối ưu cho loa."
+      }
+    ],
+    "comingSoonBanner": "Sắp ra mắt trên iOS, Android, Mac và Windows."
+  },
+  "author": {
+    "eyebrow": "NGƯỜI SÁNG TẠO",
+    "title": "Sáng tạo bởi Alexandre Rangel",
+    "bio1": "Tecno Tarot được hình thành, minh họa, soạn nhạc và lập trình bởi Alexandre Rangel — nghệ sĩ đa phương tiện, nhà tiên phong nghệ thuật điện toán, nhà phát triển phần mềm sáng tạo và nhà phát minh phần mềm. Cả bố cục hình ảnh lẫn thiết kế âm thanh tạo sinh đều do chính nghệ sĩ thực hiện, chỉ dùng AI như một công cụ trong xưởng sáng tác, bên trong một quy trình thủ công.",
+    "bio2": "Được phát triển tại Brasília bởi Quase-Cinema Lab — một studio độc lập chuyên về giao diện thi ca, nhạc cụ nghe nhìn và phần mềm tương tác.",
+    "linkArtist": "alexandrerangel.art.br",
+    "linkStudio": "quasecinema.org",
+    "followTitle": "Theo dõi Tecno Tarot"
+  },
+  "footer": {
+    "support": "Hỗ trợ & Báo chí",
+    "privacy": "Chính sách quyền riêng tư",
+    "rights": "© Quase-Cinema Lab LTDA",
+    "note": "Tecno Tarot — Ứng dụng offline miễn phí cho iOS, Android, Mac và Windows. Sắp ra mắt."
+  },
+  "world": {
+    "openLabel": "Tecno Tarot khắp thế giới · 30 ngôn ngữ",
+    "close": "Đóng",
+    "title": "Tecno Tarot khắp thế giới",
+    "launchNote": "Vừa ra mắt — số lượt truy cập tổng hợp theo quốc gia và theo 30 ngôn ngữ sẽ hiện ở đây khi người đọc ghé thăm.",
+    "hint": "Chọn một ngôn ngữ để làm nổi bật các quốc gia sử dụng ngôn ngữ đó.",
+    "langsLabel": "Ngôn ngữ",
+    "privacyNote": "Chỉ hiển thị số liệu tổng hợp theo quốc gia và ngôn ngữ — không có dữ liệu cá nhân, không có địa chỉ IP.",
+    "totalVisits": "lượt truy cập",
+    "countriesReached": "quốc gia tham gia",
+    "languagesCount": "ngôn ngữ",
+    "countriesLabel": "quốc gia",
+    "visitsLabel": "lượt truy cập",
+    "updated": "Cập nhật",
+    "totalVisitsOne": "lượt truy cập",
+    "countriesReachedOne": "quốc gia tham gia",
+    "countriesLabelOne": "quốc gia",
+    "visitsLabelOne": "lượt truy cập"
   }
 }

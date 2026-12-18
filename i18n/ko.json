@@ -1,10 +1,157 @@
 {
-  "_meta": {
-    "locale": "ko",
-    "nativeName": "한국어",
-    "dir": "ltr",
-    "status": "pending",
-    "source": "en.json",
-    "note": "Run node scripts/translate-site.mjs on Mac after approving i18n/en.json"
+  "seo": {
+    "title": "Tecno Tarot — 무료 3D 타로 앱 · 오늘의 타로 카드 · 앰비언트 음악",
+    "description": "광고도 구독도 없는 무료 오프라인 타로 앱. 3D 패럴랙스 카드로 오늘의 타로 카드를 뽑고, 제너러티브 앰비언트 음악과 함께 차분히 나를 돌아보세요. 아티스트가 만든 명상 타로.",
+    "keywords": "타로 앱, 무료 타로 앱, 오프라인 타로, 오늘의 타로, 타로카드 앱, 타로 리딩 앱, 3D 타로, 명상 타로, Bauhaus 타로, 제너러티브 앰비언트 음악, Tecno Tarot, Alexandre Rangel",
+    "ogTitle": "Tecno Tarot — 무료 3D 패럴랙스 타로 앱 & 제너러티브 음악",
+    "ogDescription": "iOS, Android, Mac, Windows를 위한 아티스트의 타로. 광고도 구독도 없는 무료 오프라인 앱 — 3D 패럴랙스 카드와 제너러티브 앰비언트 음악."
+  },
+  "meta": {
+    "title": "Tecno Tarot — 3D 패럴랙스와 제너러티브 음악을 담은 아티스트의 타로",
+    "description": "Tecno Tarot: 컴퓨테이셔널 아트의 선구자 Alexandre Rangel이 만든 스마트폰·데스크톱용 아티스트의 타로. 무료 오프라인 앱, 광고 없음, 구독 없음. 3D 패럴랙스 카드와 제너러티브 앰비언트 음악."
+  },
+  "nav": {
+    "showcase": "3D 패럴랙스",
+    "dailyDraw": "오늘의 카드",
+    "sound": "제너러티브 앰비언트 음악",
+    "decks": "덱",
+    "app": "앱이 필요한 이유",
+    "author": "아티스트",
+    "langLabel": "언어"
+  },
+  "hero": {
+    "eyebrow": "아티스트의 타로\n3D 패럴랙스 카드와 제너러티브 앰비언트 음악",
+    "title": "Tecno Tarot",
+    "lead": "Tecno Tarot: 컴퓨테이셔널 아트의 선구자 Alexandre Rangel이 만든, 스마트폰과 데스크톱을 위한 아티스트의 타로. 무료 오프라인 앱, 광고 없음, 구독 없음. 휴대폰을 움직이면 카드에 3D 깊이가 살아납니다. 덱마다 저마다의 제너러티브 앰비언트 음악이 흐릅니다. iOS, Android, Mac, Windows 출시 예정 (2027년 1월 1일)!",
+    "ctaDownload": "앱 다운로드",
+    "ctaDraw": "지금 카드 한 장 뽑기",
+    "ctaShowcase": "3D 덱 둘러보기",
+    "badgeFree": "무료 오프라인 앱",
+    "badgeNoAds": "광고 없음",
+    "badgeNoSub": "구독 없음"
+  },
+  "showcase": {
+    "eyebrow": "앱의 실시간 엔진",
+    "title": "3D 카드와 제너러티브 음악",
+    "subtitle": "커서를 움직이거나 휴대폰을 기울여 각 프레임 안에 그려진 깊이의 층을 움직여 보세요. 모든 카드는 분리된 시각 레이어로 구성되며, 30개 언어로 실시간 현지화되는 제목을 담고 있습니다.",
+    "gyroEnable": "휴대폰 자이로스코프 켜기",
+    "gyroActive": "자이로스코프 작동 중 — 휴대폰을 기울여 보세요",
+    "gyroHint": "카드에 마우스를 올리거나 드래그해 깊이의 층을 느껴 보세요",
+    "cardBauhausTag": "기본 포함 덱",
+    "cardBauhausDesc": "Bauhaus 덱의 다층 기하학적 구성",
+    "cardGaiaTag": "기본 포함 덱",
+    "cardGaiaDesc": "자연의 여신들 덱이 펼치는 빛나는 식물의 깊이",
+    "cardAlienTag": "선택 구매 덱",
+    "cardAlienDesc": "에일리언 덱의 외계 식물 레이어"
+  },
+  "daily": {
+    "eyebrow": "웹 미리보기  •  78장 BAUHAUS 덱 전체",
+    "title": "오늘의 카드를 뽑아 보세요",
+    "subtitle": "78장으로 이루어진 Bauhaus 덱 전체를 테이블 위에서 그대로 경험해 보세요. 3D 패럴랙스 레이어와 30개 언어로 실시간 전환되는 제목이 함께합니다. 웹에서는 하루에 한 장의 카드를 뽑을 수 있습니다.",
+    "backPrompt": "덱을 탭해 오늘의 Bauhaus 카드를 펼쳐 보세요",
+    "drawButton": "오늘의 카드 뽑기",
+    "drawnBadge": "오늘의 카드",
+    "limitNotice": "오늘의 웹 카드를 이미 뽑았습니다. 내일 다시 찾아오세요 — 또는 무료 오프라인 앱에서 무제한 카드 뽑기, 다양한 스프레드, 완전한 리딩을 경험해 보세요.",
+    "teaserCtaTitle": "전체 리딩이 궁금하신가요?",
+    "teaserCtaBody": "이 웹 테이블에서는 카드의 도입부 성찰만 보여 드립니다. 무료 Tecno Tarot 앱을 내려받아 전체 해석을 읽고, 리딩 저널을 저장하고, 원하는 만큼 카드를 뽑아 보세요.",
+    "teaserCtaButton": "무료 앱 살펴보기",
+    "majorArcana": "메이저 아르카나",
+    "minorArcana": "마이너 아르카나",
+    "tiltHint": "포인터를 움직이거나 기기를 기울여 3D 레이어를 탐색하세요"
+  },
+  "sound": {
+    "eyebrow": "제너러티브 사운드트랙",
+    "title": "제너러티브 앰비언트 음악과 공간 음향",
+    "subtitle": "Tecno Tarot의 모든 덱에는 저마다의 오리지널 제너러티브 사운드트랙이 있습니다. CC0 어쿠스틱·전자 텍스처로 작곡되어 실시간으로 변화하기에 기계적으로 반복되지 않습니다. 공간 음향은 헤드폰 없이 휴대폰과 노트북 스피커에서도 따뜻하게 울립니다.",
+    "bauhausLiveBadge": "브라우저에서 실시간 재생 — WEB AUDIO 엔진",
+    "bauhausLiveTitle": "Bauhaus 덱 — \"종소리 하나, 그리고 침묵\"",
+    "bauhausLiveDesc": "Bauhaus 덱의 A음 기반 12음렬에서 영감을 받은 실시간 제너러티브 앰비언트 엔진. 앱에 수록된 실제 CC0 종, 크로탈, 비브라폰, 유리, 드론 샘플을 사용합니다.",
+    "playLive": "제너러티브 음악 시작",
+    "stopLive": "제너러티브 음악 일시정지",
+    "liveStatusIdle": "준비 완료 — 클릭하면 Bauhaus 사운드스케이프가 실시간으로 생성됩니다",
+    "liveStatusPlaying": "Web Audio로 실시간 생성 중…",
+    "spatialNote": "공간 스테레오 필드 — 헤드폰 없이도 스피커로 선명하게 들립니다."
+  },
+  "decks": {
+    "eyebrow": "확장 가능한 컬렉션",
+    "title": "기본 포함 덱 네 가지 — 그리고 새롭게 모아갈 세계들",
+    "subtitle": "앱은 무료이며 78장으로 완성된 덱 네 개가 기본 포함됩니다. 앱 안에서 아티스트가 빚어낸 선택 구매 덱을 모으며 독립 컴퓨테이셔널 아트를 응원해 주세요 — 한 번 구매로 끝, 구독 없음.",
+    "tierIncluded": "앱에 무료로 포함",
+    "tierIncludedSub": "Tecno Tarot을 설치하는 순간 오프라인으로 바로 사용할 수 있습니다.",
+    "tierReleased": "구매 가능한 선택 덱",
+    "tierReleasedSub": "전용 3D 패럴랙스와 제너러티브 사운드트랙을 갖춘 78장의 오리지널 세계.",
+    "tierUpcoming": "다음 출시",
+    "tierUpcomingSub": "손으로 빚은 새로운 덱이 차례로 찾아옵니다.",
+    "cardsCount": "78장",
+    "previewPlay": "미리 듣기",
+    "previewPause": "미리 듣기 일시정지",
+    "liveEngineTag": "위에서 Web Audio 실시간 재생",
+    "appleUniversal": "Apple 기기에서는 선택 덱을 한 번 구매하면 iPhone, iPad, Mac에서 모두 사용할 수 있습니다(유니버설 구매)."
+  },
+  "advantages": {
+    "eyebrow": "무료 오프라인 앱",
+    "title": "왜 Tecno Tarot 앱을 내려받아야 할까요?",
+    "subtitle": "웹사이트는 프로젝트로 들어서는 창으로서 하루 한 장의 Bauhaus 카드를 제공합니다. 무료 앱은 온전한 명상의 테이블을 주머니와 데스크톱으로 옮겨 옵니다.",
+    "items": [
+      {
+        "title": "하루 무제한 카드 뽑기",
+        "body": "보유한 모든 덱에서 하루에 원하는 만큼 카드를 뽑을 수 있습니다. 일일 제한이 없습니다."
+      },
+      {
+        "title": "다양한 타로 스프레드",
+        "body": "원 카드, 쓰리 카드 스프레드, 테마별 배열, 그리고 개인 리딩 저널."
+      },
+      {
+        "title": "실제 휴대폰 자이로스코프 3D",
+        "body": "기기에 내장된 모션 센서가 휴대폰을 기울이는 대로 그려진 모든 레이어를 자연스럽게 움직입니다."
+      },
+      {
+        "title": "완전한 덱과 전체 리딩",
+        "body": "78장 모든 카드의 다층적 해석 전체를 30개 언어로 읽어 보세요."
+      },
+      {
+        "title": "100% 오프라인 & 프라이버시",
+        "body": "비행기 안에서도, 네트워크가 닿지 않는 곳에서도 작동합니다. 광고 제로, 추적 제로, 구독 제로."
+      },
+      {
+        "title": "온전한 제너러티브 사운드스케이프",
+        "body": "덱마다 끊임없이 변화하는 제너러티브 앰비언트 음악이 공간 스피커 렌더링으로 흐릅니다."
+      }
+    ],
+    "comingSoonBanner": "iOS, Android, Mac, Windows 출시 예정."
+  },
+  "author": {
+    "eyebrow": "창작자",
+    "title": "Alexandre Rangel의 작품",
+    "bio1": "Tecno Tarot은 멀티미디어 아티스트이자 컴퓨테이셔널 아트의 선구자, 크리에이티브 소프트웨어 개발자, 소프트웨어 발명가인 Alexandre Rangel이 구상부터 일러스트, 작곡, 프로그래밍까지 모두 직접 맡았습니다. 시각적 구성과 제너러티브 사운드 디자인 모두 아티스트가 직접 창작했으며, AI는 장인적 작업 과정 안에서 오직 창작 스튜디오의 도구로만 사용됩니다.",
+    "bio2": "브라질리아의 Quase-Cinema Lab에서 개발했습니다 — 시적인 인터페이스, 시청각 악기, 인터랙티브 소프트웨어에 전념하는 독립 스튜디오입니다.",
+    "linkArtist": "alexandrerangel.art.br",
+    "linkStudio": "quasecinema.org",
+    "followTitle": "Tecno Tarot 팔로우하기"
+  },
+  "footer": {
+    "support": "지원 및 보도",
+    "privacy": "개인정보처리방침",
+    "rights": "© Quase-Cinema Lab LTDA",
+    "note": "Tecno Tarot — iOS, Android, Mac, Windows용 무료 오프라인 앱. 출시 예정."
+  },
+  "world": {
+    "openLabel": "세계 속의 Tecno Tarot · 30개 언어",
+    "close": "닫기",
+    "title": "세계 속의 Tecno Tarot",
+    "launchNote": "막 공개되었습니다 — 방문자가 찾아오는 대로 국가별, 그리고 30개 언어별 집계 방문 수가 이곳에 표시됩니다.",
+    "hint": "언어를 선택하면 해당 언어를 사용하는 국가가 강조 표시됩니다.",
+    "langsLabel": "언어",
+    "privacyNote": "국가 및 언어별 집계 합계만 표시됩니다 — 개인 데이터도, IP 주소도 없습니다.",
+    "totalVisits": "방문",
+    "countriesReached": "참여 국가",
+    "languagesCount": "언어",
+    "countriesLabel": "국가",
+    "visitsLabel": "방문",
+    "updated": "업데이트",
+    "totalVisitsOne": "방문",
+    "countriesReachedOne": "참여 국가",
+    "countriesLabelOne": "국가",
+    "visitsLabelOne": "방문"
   }
 }

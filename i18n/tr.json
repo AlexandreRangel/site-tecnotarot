@@ -1,10 +1,157 @@
 {
-  "_meta": {
-    "locale": "tr",
-    "nativeName": "Türkçe",
-    "dir": "ltr",
-    "status": "pending",
-    "source": "en.json",
-    "note": "Run node scripts/translate-site.mjs on Mac after approving i18n/en.json"
+  "seo": {
+    "title": "Tecno Tarot — Ücretsiz 3D Tarot Uygulaması ve Günlük Tarot Kartı",
+    "description": "Ücretsiz ve çevrimdışı tarot uygulaması: 3D paralaks kartlar, günlük tarot kartı ve üretken ambient müzik. Bir sanatçı tarotu — reklamsız, abonelik yok.",
+    "keywords": "tarot uygulaması, ücretsiz tarot uygulaması, internetsiz tarot, günlük tarot kartı, 3D tarot, tarot okuma uygulaması, tarot kartı çek, Bauhaus tarot, meditatif tarot, ambient müzik, Tecno Tarot, Alexandre Rangel",
+    "ogTitle": "Tecno Tarot — Ücretsiz 3D Paralaks Tarot Uygulaması ve Üretken Müzik",
+    "ogDescription": "iOS, Android, Mac ve Windows için bir sanatçı tarotu. Ücretsiz, çevrimdışı, reklamsız ve aboneliksiz — 3D paralaks kartlar ve üretken ambient müzik."
+  },
+  "meta": {
+    "title": "Tecno Tarot — 3D Paralaks ve Üretken Müzikle Bir Sanatçı Tarotu",
+    "description": "Tecno Tarot: hesaplamalı sanatın öncülerinden Alexandre Rangel'den telefon ve masaüstü için bir sanatçı tarotu. Ücretsiz çevrimdışı uygulama, reklam yok, abonelik yok. 3D paralaks kartlar ve üretken ambient müzik."
+  },
+  "nav": {
+    "showcase": "3D Paralaks",
+    "dailyDraw": "Günün Kartı",
+    "sound": "Üretken Ambient Müzik",
+    "decks": "Desteler",
+    "app": "Neden Uygulama",
+    "author": "Sanatçı",
+    "langLabel": "Dil"
+  },
+  "hero": {
+    "eyebrow": "BİR SANATÇI TAROTU\n3D PARALAKS KARTLAR VE ÜRETKEN AMBİENT MÜZİK",
+    "title": "Tecno Tarot",
+    "lead": "Tecno Tarot: hesaplamalı sanatın öncülerinden Alexandre Rangel'den telefon ve masaüstü için bir sanatçı tarotu. Ücretsiz çevrimdışı uygulama, reklam yok, abonelik yok. Telefonunuzu hareket ettirdikçe kartlar 3D derinlik kazanır. Her destenin kendine ait üretken ambient müziği var. Çok yakında iOS, Android, Mac ve Windows'ta (1 Ocak 2027)!",
+    "ctaDownload": "Uygulamayı indir",
+    "ctaDraw": "Şimdi bir kart çek",
+    "ctaShowcase": "3D desteleri keşfet",
+    "badgeFree": "Ücretsiz çevrimdışı uygulama",
+    "badgeNoAds": "Reklamsız",
+    "badgeNoSub": "Aboneliksiz"
+  },
+  "showcase": {
+    "eyebrow": "UYGULAMANIN CANLI MOTORU",
+    "title": "3D kartlar ve üretken müzik",
+    "subtitle": "Her çerçevenin içindeki boyalı derinlik katmanlarını kaydırmak için imlecinizi hareket ettirin ya da telefonunuzu eğin. Her kart, 30 dilde dinamik olarak yerelleştirilen başlıklarla ayrı görsel katmanlar hâlinde kurgulanmıştır.",
+    "gyroEnable": "Telefon jiroskopunu etkinleştir",
+    "gyroActive": "Jiroskop etkin — telefonunuzu eğin",
+    "gyroHint": "Derinlik katmanlarını hissetmek için herhangi bir kartın üzerine gelin ya da sürükleyin",
+    "cardBauhausTag": "Uygulamayla Gelen Deste",
+    "cardBauhausDesc": "Bauhaus Destesi'nden çok katmanlı geometrik kompozisyon",
+    "cardGaiaTag": "Uygulamayla Gelen Deste",
+    "cardGaiaDesc": "Doğa Tanrıçaları'ndan ışıltılı botanik derinlik",
+    "cardAlienTag": "İsteğe Bağlı Deste",
+    "cardAlienDesc": "Uzaylı Destesi'nden ekzobotanik katmanlar"
+  },
+  "daily": {
+    "eyebrow": "WEB ÖNİZLEMESİ  •  78 KARTLIK TAM BAUHAUS DESTESİ",
+    "title": "Günün kartını çek",
+    "subtitle": "78 kartlık Bauhaus Destesi'nin tamamını, 3D paralaks katmanları ve 30 dilin hepsinde anında güncellenen başlıklarıyla doğrudan masada deneyimleyin. Web'de günde bir kart çekebilirsiniz.",
+    "backPrompt": "Bugünün Bauhaus kartını görmek için desteye dokunun",
+    "drawButton": "Günlük kartımı çek",
+    "drawnBadge": "Bugünün kartı",
+    "limitNotice": "Bugünkü web kartınızı çektiniz. Yarın tekrar gelin — ya da sınırsız kart çekimi, farklı açılımlar ve eksiksiz yorumlar için ücretsiz çevrimdışı uygulamayı edinin.",
+    "teaserCtaTitle": "Yorumun tamamını mı istiyorsunuz?",
+    "teaserCtaBody": "Bu web masası, kartınıza dair giriş niteliğinde bir tefekkür sunar. Yorumun tamamını okumak, günlüğünüzü kaydetmek ve dilediğiniz kadar kart çekmek için ücretsiz Tecno Tarot uygulamasını indirin.",
+    "teaserCtaButton": "Ücretsiz uygulamada neler var?",
+    "majorArcana": "Büyük Arkana",
+    "minorArcana": "Küçük Arkana",
+    "tiltHint": "3D katmanları keşfetmek için imleci hareket ettirin ya da cihazı eğin"
+  },
+  "sound": {
+    "eyebrow": "ÜRETKEN MÜZİK",
+    "title": "Üretken ambient müzik ve uzamsal ses",
+    "subtitle": "Tecno Tarot'taki her deste kendine ait, orijinal bir üretken müzik taşır — CC0 akustik ve elektronik dokularla bestelenir, gerçek zamanlı olarak evrilir ve asla mekanik bir döngüye girmez. Uzamsal ses, kulaklık olmadan telefon ve dizüstü bilgisayar hoparlörlerinde bile sıcak bir şekilde duyulur.",
+    "bauhausLiveBadge": "TARAYICINIZDA CANLI — WEB AUDIO MOTORU",
+    "bauhausLiveTitle": "Bauhaus Destesi — \"Bir çan, sonra sessizlik\"",
+    "bauhausLiveDesc": "Bauhaus Destesi'nin La merkezli 12 ton dizisinden ilham alan gerçek zamanlı üretken ambient motoru. Uygulamadaki gerçek CC0 çan, krotal, vibrafon, cam ve drone örneklerini kullanır.",
+    "playLive": "Üretken müziği başlat",
+    "stopLive": "Üretken müziği duraklat",
+    "liveStatusIdle": "Hazır — canlı Bauhaus ses manzarası üretmek için tıklayın",
+    "liveStatusPlaying": "Web Audio'da canlı üretiliyor…",
+    "spatialNote": "Uzamsal stereo alan — hoparlörlerde net duyulur, kulaklık gerekmez."
+  },
+  "decks": {
+    "eyebrow": "GENİŞLETİLEBİLİR KOLEKSİYON",
+    "title": "Dört deste uygulamayla birlikte — ve biriktirilecek yeni dünyalar",
+    "subtitle": "Uygulama ücretsizdir ve 78 kartlık dört eksiksiz desteyle gelir. Sanatçının elinden çıkan isteğe bağlı desteleri uygulama içinden edinerek bağımsız hesaplamalı sanata destek olun — bir kerelik satın alma, abonelik yok.",
+    "tierIncluded": "Uygulamayla birlikte ücretsiz",
+    "tierIncludedSub": "Tecno Tarot'u yüklediğiniz anda çevrimdışı kullanıma hazır.",
+    "tierReleased": "Satın alınabilir isteğe bağlı desteler",
+    "tierReleasedSub": "Her biri kendi 3D paralaksı ve üretken müziğiyle 78 kartlık orijinal dünyalar.",
+    "tierUpcoming": "Sıradaki yayın",
+    "tierUpcomingSub": "El işçiliğiyle hazırlanan yeni desteler adım adım geliyor.",
+    "cardsCount": "78 kart",
+    "previewPlay": "Önizlemeyi dinle",
+    "previewPause": "Önizlemeyi duraklat",
+    "liveEngineTag": "Yukarıda canlı Web Audio",
+    "appleUniversal": "Apple cihazlarında isteğe bağlı desteler, iPhone, iPad ve Mac'te geçerli evrensel satın alma içerir."
+  },
+  "advantages": {
+    "eyebrow": "ÜCRETSİZ ÇEVRİMDIŞI UYGULAMA",
+    "title": "Neden Tecno Tarot uygulamasını indirmelisiniz?",
+    "subtitle": "Web sitesi, projeye açılan bir pencere olarak günde bir Bauhaus kartı sunar. Ücretsiz uygulama ise tefekkür masasının tamamını cebinize ve masaüstünüze taşır.",
+    "items": [
+      {
+        "title": "Sınırsız günlük kart çekimi",
+        "body": "Sahip olduğunuz tüm destelerde, günlük sınır olmadan her gün dilediğiniz kadar kart çekin."
+      },
+      {
+        "title": "Birden çok tarot açılımı",
+        "body": "Tek kart, üç kartlık açılımlar, tematik düzenler ve kişisel okuma günlüğü."
+      },
+      {
+        "title": "Gerçek telefon jiroskopuyla 3D",
+        "body": "Yerel donanım hareket sensörleri, telefonunuzu eğdikçe her boyalı katmanı zahmetsizce kaydırır."
+      },
+      {
+        "title": "Eksiksiz desteler ve tam yorumlar",
+        "body": "78 kartın tamamı için çok katmanlı yorumu 30 dilde eksiksiz okuyun."
+      },
+      {
+        "title": "%100 çevrimdışı ve gizli",
+        "body": "Uçakta ve şebeke dışında çalışır. Sıfır reklam, sıfır takip, sıfır abonelik."
+      },
+      {
+        "title": "Eksiksiz üretken ses manzaraları",
+        "body": "Her deste, uzamsal hoparlör işlemeyle kendi evrilen üretken ambient müziğini çalar."
+      }
+    ],
+    "comingSoonBanner": "Çok yakında iOS, Android, Mac ve Windows'ta."
+  },
+  "author": {
+    "eyebrow": "SANATÇI",
+    "title": "Yaratıcısı: Alexandre Rangel",
+    "bio1": "Tecno Tarot; multimedya sanatçısı, hesaplamalı sanatın öncülerinden, yaratıcı yazılım geliştiricisi ve yazılım mucidi Alexandre Rangel tarafından tasarlanmış, resimlenmiş, bestelenmiş ve programlanmıştır. Görsel kompozisyon da üretken ses tasarımı da sanatçının kendi elinden çıkar; yapay zekâ, zanaatkâr bir üretim sürecinde yalnızca yaratıcı bir stüdyo aracı olarak kullanılır.",
+    "bio2": "Brasília'da, şiirsel arayüzlere, görsel-işitsel enstrümanlara ve etkileşimli yazılımlara adanmış bağımsız bir stüdyo olan Quase-Cinema Lab tarafından geliştirildi.",
+    "linkArtist": "alexandrerangel.art.br",
+    "linkStudio": "quasecinema.org",
+    "followTitle": "Tecno Tarot'u takip edin"
+  },
+  "footer": {
+    "support": "Destek ve Basın",
+    "privacy": "Gizlilik Politikası",
+    "rights": "© Quase-Cinema Lab LTDA",
+    "note": "Tecno Tarot — iOS, Android, Mac ve Windows için ücretsiz çevrimdışı uygulama. Çok yakında."
+  },
+  "world": {
+    "openLabel": "Dünyada Tecno Tarot · 30 dil",
+    "close": "Kapat",
+    "title": "Dünyada Tecno Tarot",
+    "launchNote": "Yeni yayında — ziyaretçiler geldikçe ülkelere ve 30 dilimize göre toplu ziyaret verileri burada görünecek.",
+    "hint": "Konuşulduğu ülkeleri vurgulamak için bir dil seçin.",
+    "langsLabel": "Diller",
+    "privacyNote": "Yalnızca ülke ve dil bazında toplu sayılar gösterilir — kişisel veri yok, IP adresi yok.",
+    "totalVisits": "ziyaret",
+    "countriesReached": "katılan ülke",
+    "languagesCount": "dil",
+    "countriesLabel": "ülke",
+    "visitsLabel": "ziyaret",
+    "updated": "Güncellendi",
+    "totalVisitsOne": "ziyaret",
+    "countriesReachedOne": "katılan ülke",
+    "countriesLabelOne": "ülke",
+    "visitsLabelOne": "ziyaret"
   }
 }

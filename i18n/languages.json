@@ -18,195 +18,195 @@
     "nativeName": "Español",
     "flag": "🇪🇸",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "fr",
     "nativeName": "Français",
     "flag": "🇫🇷",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "de",
     "nativeName": "Deutsch",
     "flag": "🇩🇪",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "it",
     "nativeName": "Italiano",
     "flag": "🇮🇹",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "nl",
     "nativeName": "Nederlands",
     "flag": "🇳🇱",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "ru",
     "nativeName": "Русский",
     "flag": "🇷🇺",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "ja",
     "nativeName": "日本語",
     "flag": "🇯🇵",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "ko",
     "nativeName": "한국어",
     "flag": "🇰🇷",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "zh-Hans",
     "nativeName": "简体中文",
     "flag": "🇨🇳",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "zh-Hant",
     "nativeName": "繁體中文",
     "flag": "🇹🇼",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "ar",
     "nativeName": "العربية",
     "flag": "🇸🇦",
     "dir": "rtl",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "tr",
     "nativeName": "Türkçe",
     "flag": "🇹🇷",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "pl",
     "nativeName": "Polski",
     "flag": "🇵🇱",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "cs",
     "nativeName": "Čeština",
     "flag": "🇨🇿",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "da",
     "nativeName": "Dansk",
     "flag": "🇩🇰",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "el",
     "nativeName": "Ελληνικά",
     "flag": "🇬🇷",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "fi",
     "nativeName": "Suomi",
     "flag": "🇫🇮",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "he",
     "nativeName": "עברית",
     "flag": "🇮🇱",
     "dir": "rtl",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "hi",
     "nativeName": "हिन्दी",
     "flag": "🇮🇳",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "hu",
     "nativeName": "Magyar",
     "flag": "🇭🇺",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "id",
     "nativeName": "Bahasa Indonesia",
     "flag": "🇮🇩",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "ms",
     "nativeName": "Bahasa Melayu",
     "flag": "🇲🇾",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "nb",
     "nativeName": "Norsk bokmål",
     "flag": "🇳🇴",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "ro",
     "nativeName": "Română",
     "flag": "🇷🇴",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "sv",
     "nativeName": "Svenska",
     "flag": "🇸🇪",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "th",
     "nativeName": "ไทย",
     "flag": "🇹🇭",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "uk",
     "nativeName": "Українська",
     "flag": "🇺🇦",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   },
   {
     "code": "vi",
     "nativeName": "Tiếng Việt",
     "flag": "🇻🇳",
     "dir": "ltr",
-    "status": "pending"
+    "status": "complete"
   }
 ]

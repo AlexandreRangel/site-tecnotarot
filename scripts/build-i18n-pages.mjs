@@ -1,0 +1,338 @@
+#!/usr/bin/env node
+/**
+ * Build 30 Google Search Console-Proof Static Localized Homepages + sitemap.xml
+ * -----------------------------------------------------------------------------
+ * Zero external dependencies. Idempotent: re-run any time after editing index.html
+ * or updating any i18n/<lang>.json file.
+ *
+ * Usage:
+ *   node scripts/build-i18n-pages.mjs
+ */
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const ROOT = resolve(__dirname, "..");
+const SITE_ORIGIN = "https://tecnotarot.com";
+
+const OG_LOCALES = {
+  en: "en_US",
+  "pt-BR": "pt_BR",
+  es: "es_ES",
+  fr: "fr_FR",
+  de: "de_DE",
+  it: "it_IT",
+  nl: "nl_NL",
+  ru: "ru_RU",
+  ja: "ja_JP",
+  ko: "ko_KR",
+  "zh-Hans": "zh_CN",
+  "zh-Hant": "zh_TW",
+  ar: "ar_SA",
+  tr: "tr_TR",
+  pl: "pl_PL",
+  cs: "cs_CZ",
+  da: "da_DK",
+  el: "el_GR",
+  fi: "fi_FI",
+  he: "he_IL",
+  hi: "hi_IN",
+  hu: "hu_HU",
+  id: "id_ID",
+  ms: "ms_MY",
+  nb: "nb_NO",
+  ro: "ro_RO",
+  sv: "sv_SE",
+  th: "th_TH",
+  uk: "uk_UA",
+  vi: "vi_VN"
+};
+
+const languages = JSON.parse(readFileSync(resolve(ROOT, "i18n/languages.json"), "utf8"));
+const enDict = JSON.parse(readFileSync(resolve(ROOT, "i18n/en.json"), "utf8"));
+const baseHtmlRaw = readFileSync(resolve(ROOT, "index.html"), "utf8");
+
+function getNested(obj, path) {
+  return path.split(".").reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), obj);
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function escapeAttr(s) {
+  return escapeHtml(s).replace(/'/g, "&#39;");
+}
+
+function langSlug(code) {
+  return code === "en" ? "" : code.toLowerCase();
+}
+
+function langPageUrl(code) {
+  return code === "en" ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}/${langSlug(code)}/`;
+}
+
+// Normalize asset/script/style/page links in template HTML to root-relative paths
+// so both / and /<slug>/ resolve every resource cleanly without 404s.
+function normalizeTemplatePaths(html) {
+  let out = html;
+  out = out.replace(/href="(assets\/|css\/|support\/|privacy\/)/g, 'href="/$1');
+  out = out.replace(/src="(assets\/|js\/)/g, 'src="/$1');
+  out = out.replace(/poster="(assets\/)/g, 'poster="/$1');
+  return out;
+}
+
+// Build identical reciprocal hreflang block (30 languages + x-default)
+const hreflangLines = [
+  ...languages.map((l) => `  <link rel="alternate" hreflang="${l.code}" href="${langPageUrl(l.code)}">`),
+  `  <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}/">`
+].join("\n");
+
+const templateHtml = normalizeTemplatePaths(baseHtmlRaw);
+
+function loadDict(code) {
+  const fp = resolve(ROOT, `i18n/${code}.json`);
+  if (!existsSync(fp)) return enDict;
+  try {
+    const parsed = JSON.parse(readFileSync(fp, "utf8"));
+    return parsed && parsed.hero ? parsed : enDict;
+  } catch {
+    return enDict;
+  }
+}
+
+function loadCards(code) {
+  const fp = resolve(ROOT, `data/cards/${code}.json`);
+  if (!existsSync(fp)) return [];
+  try {
+    return JSON.parse(readFileSync(fp, "utf8"));
+  } catch {
+    return [];
+  }
+}
+
+function renderForLang(lang) {
+  const dict = loadDict(lang.code);
+  const t = (key) => {
+    const v = getNested(dict, key);
+    if (v !== undefined) return v;
+    const fb = getNested(enDict, key);
+    return fb !== undefined ? fb : key;
+  };
+
+  const pageUrl = langPageUrl(lang.code);
+  const seoTitle = getNested(dict, "seo.title") || t("meta.title");
+  const seoDesc = getNested(dict, "seo.description") || t("meta.description");
+  const seoKeywords = getNested(dict, "seo.keywords") || getNested(enDict, "seo.keywords") || "";
+  const ogTitle = getNested(dict, "seo.ogTitle") || seoTitle;
+  const ogDesc = getNested(dict, "seo.ogDescription") || seoDesc;
+  const ogLocale = OG_LOCALES[lang.code] || "en_US";
+
+  let html = templateHtml;
+
+  // 1. <html lang="..." dir="...">
+  html = html.replace(/<html\s+lang="[^"]*"\s+dir="[^"]*">/, `<html lang="${lang.code}" dir="${lang.dir || "ltr"}">`);
+
+  // 2. <title>, description, keywords
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(seoTitle)}</title>`);
+  html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeAttr(seoDesc)}">`);
+  html = html.replace(/<meta name="keywords" content="[^"]*">/, `<meta name="keywords" content="${escapeAttr(seoKeywords)}">`);
+
+  // 3. Remove any previous alternate hreflang lines, then set self-referencing canonical + full hreflang block
+  html = html.replace(/\n\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g, "");
+  html = html.replace(
+    /<link rel="canonical" href="[^"]*">/,
+    `<link rel="canonical" href="${pageUrl}">\n${hreflangLines}`
+  );
+
+  // 4. OpenGraph & Twitter Card
+  html = html.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${pageUrl}">`);
+  if (/<meta property="og:locale" content="[^"]*">/.test(html)) {
+    html = html.replace(/<meta property="og:locale" content="[^"]*">/, `<meta property="og:locale" content="${ogLocale}">`);
+  } else {
+    html = html.replace(
+      /<meta property="og:url" content="[^"]*">/,
+      `<meta property="og:url" content="${pageUrl}">\n  <meta property="og:locale" content="${ogLocale}">`
+    );
+  }
+  html = html.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${escapeAttr(ogTitle)}">`);
+  html = html.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escapeAttr(ogDesc)}">`);
+  html = html.replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${escapeAttr(ogTitle)}">`);
+  html = html.replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${escapeAttr(ogDesc)}">`);
+
+  // 5. JSON-LD structured data (url, inLanguage, description)
+  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => {
+    const ld = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          name: "Tecno Tarot",
+          url: pageUrl,
+          inLanguage: lang.code,
+          publisher: {
+            "@type": "Organization",
+            name: "Quase-Cinema Lab",
+            url: "https://quasecinema.org/"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          name: "Tecno Tarot",
+          applicationCategory: "LifestyleApplication",
+          operatingSystem: "iOS, Android, macOS, Windows",
+          url: pageUrl,
+          inLanguage: lang.code,
+          image: `${SITE_ORIGIN}/assets/og-image.jpg`,
+          description: seoDesc,
+          author: {
+            "@type": "Person",
+            name: "Alexandre Rangel",
+            url: "https://alexandrerangel.art.br/"
+          },
+          publisher: {
+            "@type": "Organization",
+            name: "Quase-Cinema Lab",
+            url: "https://quasecinema.org/"
+          },
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD"
+          }
+        }
+      ]
+    };
+    return `<script type="application/ld+json">\n  ${JSON.stringify(ld, null, 2).replace(/\n/g, "\n  ")}\n  </script>`;
+  });
+
+  // 6. Pre-render [data-i18n="..."] text content (leaf elements without nested element tags)
+  html = html.replace(
+    /(<[a-zA-Z0-9-]+\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/[a-zA-Z0-9-]+>)/g,
+    (match, openTag, key, _inner, closeTag) => {
+      const val = t(key);
+      if (typeof val !== "string") return match;
+      return `${openTag}${escapeHtml(val)}${closeTag}`;
+    }
+  );
+
+  // 7. Pre-render [data-i18n-aria="..."] and [data-i18n-title="..."]
+  html = html.replace(
+    /(<[a-zA-Z0-9-]+\b[^>]*\bdata-i18n-aria="([^"]+)"[^>]*>)/g,
+    (tag, _full, key) => {
+      const val = t(key);
+      if (typeof val !== "string") return tag;
+      if (/\baria-label="[^"]*"/.test(tag)) {
+        return tag.replace(/\baria-label="[^"]*"/, `aria-label="${escapeAttr(val)}"`);
+      }
+      return tag.replace(/>$/, ` aria-label="${escapeAttr(val)}">`);
+    }
+  );
+  html = html.replace(
+    /(<[a-zA-Z0-9-]+\b[^>]*\bdata-i18n-title="([^"]+)"[^>]*>)/g,
+    (tag, _full, key) => {
+      const val = t(key);
+      if (typeof val !== "string") return tag;
+      if (/\btitle="[^"]*"/.test(tag)) {
+        return tag.replace(/\btitle="[^"]*"/, `title="${escapeAttr(val)}"`);
+      }
+      return tag.replace(/>$/, ` title="${escapeAttr(val)}">`);
+    }
+  );
+
+  // 8. Pre-render active language button flag & nativeName
+  html = html.replace(
+    /<span class="lang-btn-flag" aria-hidden="true">[^<]*<\/span>/,
+    `<span class="lang-btn-flag" aria-hidden="true">${lang.flag}</span>`
+  );
+  html = html.replace(
+    /<span class="lang-btn-name">[^<]*<\/span>/,
+    `<span class="lang-btn-name">${escapeHtml(lang.nativeName)}</span>`
+  );
+
+  // 9. Pre-render #adv-grid (advantages.items) so crawlers index all 6 advantage cards
+  const advItems = t("advantages.items");
+  const icons = ["∞", "✦", "◎", "❖", "☾", "♫"];
+  if (Array.isArray(advItems)) {
+    const advHtml = advItems
+      .map(
+        (item, i) =>
+          `            <article class="adv-card"><div class="adv-icon" aria-hidden="true">${icons[i % icons.length]}</div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p></article>`
+      )
+      .join("\n");
+    html = html.replace(
+      /<div class="adv-grid" id="adv-grid">[\s\S]*?<\/div>/,
+      `<div class="adv-grid" id="adv-grid">\n${advHtml}\n          </div>`
+    );
+  }
+
+  // 10. Pre-render the 3 showcase card titles from data/cards/<lang>.json
+  const cards = loadCards(lang.code);
+  if (Array.isArray(cards) && cards.length > 0) {
+    const byId = new Map(cards.map((c) => [c.id, c]));
+    html = html.replace(
+      /(<text\b[^>]*\bdata-card-title-id="(\d+)"[^>]*>)([^<]*)(<\/text>)/g,
+      (match, openTag, idStr, _inner, closeTag) => {
+        const card = byId.get(Number(idStr));
+        if (!card || !card.name) return match;
+        return `${openTag}${escapeHtml(card.name)}${closeTag}`;
+      }
+    );
+  }
+
+  return html;
+}
+
+// Write all 30 static localized homepages
+for (const lang of languages) {
+  const rendered = renderForLang(lang);
+  if (lang.code === "en") {
+    writeFileSync(resolve(ROOT, "index.html"), rendered, "utf8");
+  } else {
+    const slug = langSlug(lang.code);
+    const dir = resolve(ROOT, slug);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(resolve(dir, "index.html"), rendered, "utf8");
+  }
+}
+
+// Generate Google Search Console-proof sitemap.xml (30 localized homepages + support + privacy = 32 URLs)
+const today = new Date().toISOString().slice(0, 10);
+const xhtmlLinks = [
+  ...languages.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${langPageUrl(l.code)}"/>`),
+  `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}/"/>`
+].join("\n");
+
+const homeEntries = languages
+  .map(
+    (l) => `  <url>
+    <loc>${langPageUrl(l.code)}</loc>
+    <lastmod>${today}</lastmod>
+${xhtmlLinks}
+  </url>`
+  )
+  .join("\n");
+
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${homeEntries}
+  <url>
+    <loc>${SITE_ORIGIN}/support/</loc>
+    <lastmod>${today}</lastmod>
+  </url>
+  <url>
+    <loc>${SITE_ORIGIN}/privacy/</loc>
+    <lastmod>${today}</lastmod>
+  </url>
+</urlset>
+`;
+
+writeFileSync(resolve(ROOT, "sitemap.xml"), sitemapXml, "utf8");
+console.log(`Built ${languages.length} static localized homepages + sitemap.xml (32 URLs).`);

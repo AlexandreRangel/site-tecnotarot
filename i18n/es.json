@@ -1,10 +1,157 @@
 {
-  "_meta": {
-    "locale": "es",
-    "nativeName": "Español",
-    "dir": "ltr",
-    "status": "pending",
-    "source": "en.json",
-    "note": "Run node scripts/translate-site.mjs on Mac after approving i18n/en.json"
+  "seo": {
+    "title": "Tecno Tarot — App de Tarot Gratis 3D, Carta del Día y Música",
+    "description": "App de tarot gratis y sin internet con cartas 3D en paralaje, tu carta del día y música ambiental generativa. Un tarot de artista, sin anuncios ni suscripción.",
+    "keywords": "app de tarot, app de tarot gratis, tarot gratis sin internet, carta del día tarot, tarot 3D, tirada de tarot, tarot Bauhaus, tarot meditativo, música ambiental generativa, tarot de artista, Tecno Tarot, Alexandre Rangel",
+    "ogTitle": "Tecno Tarot — App de Tarot 3D Gratis con Paralaje y Música Generativa",
+    "ogDescription": "Un tarot de artista para iOS, Android, Mac y Windows. App gratis y sin conexión, sin anuncios ni suscripción: cartas 3D en paralaje y música ambiental generativa."
+  },
+  "meta": {
+    "title": "Tecno Tarot — Un tarot de artista con paralaje 3D y música generativa",
+    "description": "Tecno Tarot: un tarot de artista para móvil y ordenador, de Alexandre Rangel, voz pionera del arte computacional. App gratis y sin conexión, sin anuncios ni suscripción. Cartas 3D en paralaje y música ambiental generativa."
+  },
+  "nav": {
+    "showcase": "Paralaje 3D",
+    "dailyDraw": "Carta del día",
+    "sound": "Música ambiental generativa",
+    "decks": "Barajas",
+    "app": "Por qué la app",
+    "author": "Artista",
+    "langLabel": "Idioma"
+  },
+  "hero": {
+    "eyebrow": "UN TAROT DE ARTISTA\nCARTAS 3D EN PARALAJE Y MÚSICA AMBIENTAL GENERATIVA",
+    "title": "Tecno Tarot",
+    "lead": "Tecno Tarot: un tarot de artista para móvil y ordenador, de Alexandre Rangel, voz pionera del arte computacional. App gratis y sin conexión, sin anuncios ni suscripción. Las cartas ganan profundidad 3D al mover el teléfono. Cada baraja tiene su propia música ambiental generativa. ¡Muy pronto en iOS, Android, Mac y Windows (1 de enero de 2027)!",
+    "ctaDownload": "Descarga la app",
+    "ctaDraw": "Saca una carta ahora",
+    "ctaShowcase": "Explora las barajas 3D",
+    "badgeFree": "App gratis sin conexión",
+    "badgeNoAds": "Sin anuncios",
+    "badgeNoSub": "Sin suscripción"
+  },
+  "showcase": {
+    "eyebrow": "MOTOR EN VIVO DE LA APP",
+    "title": "Cartas 3D y música generativa",
+    "subtitle": "Mueve el cursor o inclina el teléfono para desplazar los planos de profundidad pintados dentro de cada marco. Cada carta se compone en capas visuales independientes, con títulos dinámicos localizados en 30 idiomas.",
+    "gyroEnable": "Activar el giroscopio del teléfono",
+    "gyroActive": "Giroscopio activo: inclina el teléfono",
+    "gyroHint": "Pasa el cursor o arrastra cualquier carta para sentir sus planos de profundidad",
+    "cardBauhausTag": "Baraja incluida",
+    "cardBauhausDesc": "Composición geométrica en múltiples planos de la Baraja Bauhaus",
+    "cardGaiaTag": "Baraja incluida",
+    "cardGaiaDesc": "Profundidad botánica luminosa de Diosas de la Naturaleza",
+    "cardAlienTag": "Baraja opcional",
+    "cardAlienDesc": "Capas exobotánicas de la Baraja Alien"
+  },
+  "daily": {
+    "eyebrow": "ADELANTO WEB  •  BARAJA BAUHAUS COMPLETA DE 78 CARTAS",
+    "title": "Saca tu carta del día",
+    "subtitle": "Explora la Baraja Bauhaus completa de 78 cartas sobre la mesa, con capas 3D en paralaje y títulos que cambian en vivo en los 30 idiomas. En la web puedes sacar una carta al día.",
+    "backPrompt": "Toca la baraja para revelar tu carta Bauhaus de hoy",
+    "drawButton": "Sacar mi carta del día",
+    "drawnBadge": "Carta de hoy",
+    "limitNotice": "Ya sacaste tu carta web de hoy. Vuelve mañana, o descarga la app gratis y sin conexión para tiradas ilimitadas, múltiples disposiciones y lecturas completas.",
+    "teaserCtaTitle": "¿Quieres la lectura completa?",
+    "teaserCtaBody": "Esta mesa web muestra la reflexión inicial de tu carta. Descarga gratis la app Tecno Tarot para leer la interpretación completa, guardar tu diario y sacar todas las cartas que quieras.",
+    "teaserCtaButton": "Descubre la app gratuita",
+    "majorArcana": "Arcanos mayores",
+    "minorArcana": "Arcanos menores",
+    "tiltHint": "Mueve el puntero o inclina para explorar las capas 3D"
+  },
+  "sound": {
+    "eyebrow": "BANDA SONORA GENERATIVA",
+    "title": "Música ambiental generativa y audio espacial",
+    "subtitle": "Cada baraja de Tecno Tarot tiene su propia banda sonora generativa original, compuesta con texturas acústicas y electrónicas CC0 que evolucionan en tiempo real, sin repetirse nunca de forma mecánica. El audio espacial suena cálido incluso en los altavoces del teléfono o del portátil, sin auriculares.",
+    "bauhausLiveBadge": "EN VIVO EN TU NAVEGADOR — MOTOR WEB AUDIO",
+    "bauhausLiveTitle": "Baraja Bauhaus — \"Una campana, luego silencio\"",
+    "bauhausLiveDesc": "Motor ambiental generativo en tiempo real inspirado en la serie dodecafónica en La de la Baraja Bauhaus. Usa muestras CC0 auténticas de la app: campana, crótalos, vibráfono, cristal y drones.",
+    "playLive": "Iniciar música generativa",
+    "stopLive": "Pausar música generativa",
+    "liveStatusIdle": "Listo: haz clic para generar en vivo el paisaje sonoro Bauhaus",
+    "liveStatusPlaying": "Generando en vivo con Web Audio…",
+    "spatialNote": "Campo estéreo espacial: suena con claridad en altavoces, sin necesidad de auriculares."
+  },
+  "decks": {
+    "eyebrow": "COLECCIÓN AMPLIABLE",
+    "title": "Cuatro barajas incluidas y nuevos mundos por coleccionar",
+    "subtitle": "La app es gratuita e incluye cuatro barajas completas de 78 cartas. Apoya el arte computacional independiente coleccionando barajas opcionales creadas por el artista dentro de la app: compra de una sola vez, sin suscripción.",
+    "tierIncluded": "Incluidas gratis con la app",
+    "tierIncludedSub": "Disponibles sin conexión desde el momento en que instalas Tecno Tarot.",
+    "tierReleased": "Barajas opcionales de compra",
+    "tierReleasedSub": "Mundos originales de 78 cartas con paralaje 3D y bandas sonoras generativas propias.",
+    "tierUpcoming": "Próximo lanzamiento",
+    "tierUpcomingSub": "Nuevas barajas artesanales llegan de forma progresiva.",
+    "cardsCount": "78 cartas",
+    "previewPlay": "Escuchar adelanto",
+    "previewPause": "Pausar adelanto",
+    "liveEngineTag": "Web Audio en vivo arriba",
+    "appleUniversal": "En dispositivos Apple, las barajas opcionales incluyen compra universal para iPhone, iPad y Mac."
+  },
+  "advantages": {
+    "eyebrow": "APP GRATIS SIN CONEXIÓN",
+    "title": "¿Por qué descargar la app Tecno Tarot?",
+    "subtitle": "La web ofrece una carta Bauhaus al día como ventana al proyecto. La app gratuita lleva la mesa contemplativa completa a tu bolsillo y a tu escritorio.",
+    "items": [
+      {
+        "title": "Tiradas diarias ilimitadas",
+        "body": "Saca todas las cartas que quieras cada día, en todas tus barajas, sin límite diario."
+      },
+      {
+        "title": "Múltiples tiradas de tarot",
+        "body": "Carta individual, tiradas de tres cartas, disposiciones temáticas y un diario personal de lecturas."
+      },
+      {
+        "title": "3D con el giroscopio real del teléfono",
+        "body": "Los sensores de movimiento nativos desplazan con fluidez cada capa pintada mientras inclinas el teléfono."
+      },
+      {
+        "title": "Barajas completas y lecturas íntegras",
+        "body": "Lee la interpretación completa en varios niveles de las 78 cartas, en 30 idiomas."
+      },
+      {
+        "title": "100 % sin conexión y privada",
+        "body": "Funciona en el avión y lejos de toda red. Cero anuncios, cero rastreo, cero suscripciones."
+      },
+      {
+        "title": "Paisajes sonoros generativos completos",
+        "body": "Cada baraja suena con su propia música ambiental generativa en evolución, con renderizado espacial para altavoces."
+      }
+    ],
+    "comingSoonBanner": "Muy pronto en iOS, Android, Mac y Windows."
+  },
+  "author": {
+    "eyebrow": "CREACIÓN",
+    "title": "Creado por Alexandre Rangel",
+    "bio1": "Tecno Tarot ha sido concebido, ilustrado, compuesto y programado por Alexandre Rangel: artista multimedia, voz pionera del arte computacional, con trayectoria en el desarrollo de software creativo y la invención de software. Tanto la composición visual como el diseño sonoro generativo son obra de Alexandre Rangel, con la IA empleada estrictamente como herramienta de estudio dentro de un proceso artesanal.",
+    "bio2": "Desarrollado en Brasília por Quase-Cinema Lab, un estudio independiente dedicado a interfaces poéticas, instrumentos audiovisuales y software interactivo.",
+    "linkArtist": "alexandrerangel.art.br",
+    "linkStudio": "quasecinema.org",
+    "followTitle": "Sigue a Tecno Tarot"
+  },
+  "footer": {
+    "support": "Soporte y prensa",
+    "privacy": "Política de privacidad",
+    "rights": "© Quase-Cinema Lab LTDA",
+    "note": "Tecno Tarot — App gratis y sin conexión para iOS, Android, Mac y Windows. Muy pronto."
+  },
+  "world": {
+    "openLabel": "Tecno Tarot en el mundo · 30 idiomas",
+    "close": "Cerrar",
+    "title": "Tecno Tarot en el mundo",
+    "launchNote": "Recién lanzado: aquí aparecerán las visitas agregadas por país y en nuestros 30 idiomas a medida que lleguen los lectores.",
+    "hint": "Elige un idioma para destacar los países donde se habla.",
+    "langsLabel": "Idiomas",
+    "privacyNote": "Solo se muestran totales agregados por país e idioma: sin datos personales ni direcciones IP.",
+    "totalVisits": "visitas",
+    "countriesReached": "países participantes",
+    "languagesCount": "idiomas",
+    "countriesLabel": "países",
+    "visitsLabel": "visitas",
+    "updated": "Actualizado",
+    "totalVisitsOne": "visita",
+    "countriesReachedOne": "país participante",
+    "countriesLabelOne": "país",
+    "visitsLabelOne": "visita"
   }
 }

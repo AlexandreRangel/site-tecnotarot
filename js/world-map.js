@@ -114,11 +114,11 @@ window.TecnoWorldMap = (() => {
   async function loadData() {
     const jobs = [];
     if (!languages.length) {
-      jobs.push(fetch("i18n/languages.json").then((r) => (r.ok ? r.json() : [])).then((d) => { languages = Array.isArray(d) ? d : []; }).catch(() => {}));
+      jobs.push(fetch("/i18n/languages.json").then((r) => (r.ok ? r.json() : [])).then((d) => { languages = Array.isArray(d) ? d : []; }).catch(() => {}));
     }
-    jobs.push(fetch("data/world-stats.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((d) => { stats = d; }).catch(() => { stats = null; }));
+    jobs.push(fetch("/data/world-stats.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((d) => { stats = d; }).catch(() => { stats = null; }));
     if (!svgLoaded) {
-      jobs.push(fetch("assets/world-map.svg").then((r) => (r.ok ? r.text() : "")).then((txt) => {
+      jobs.push(fetch("/assets/world-map.svg").then((r) => (r.ok ? r.text() : "")).then((txt) => {
         if (!txt) return;
         const doc = new DOMParser().parseFromString(txt, "image/svg+xml");
         const svg = doc.documentElement;

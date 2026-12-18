@@ -1,10 +1,157 @@
 {
-  "_meta": {
-    "locale": "zh-Hans",
-    "nativeName": "简体中文",
-    "dir": "ltr",
-    "status": "pending",
-    "source": "en.json",
-    "note": "Run node scripts/translate-site.mjs on Mac after approving i18n/en.json"
+  "seo": {
+    "title": "Tecno Tarot — 免费3D塔罗牌App · 每日一牌与冥想氛围音乐",
+    "description": "免费离线塔罗牌App：3D视差卡牌、每日一牌在线抽牌、生成式冥想氛围音乐，静心观照内在。艺术家原创塔罗，无广告、无订阅，支持iOS、Android、Mac与Windows。",
+    "keywords": "塔罗牌app, 免费塔罗牌, 离线塔罗牌, 每日一牌, 每日塔罗, 3D塔罗牌, 在线抽塔罗牌, 冥想塔罗, Bauhaus塔罗牌, 生成式氛围音乐, Tecno Tarot, Alexandre Rangel",
+    "ogTitle": "Tecno Tarot — 免费3D视差塔罗牌App与生成式音乐",
+    "ogDescription": "一副艺术家原创的塔罗牌，适用于iOS、Android、Mac与Windows。免费离线、无广告、无订阅：3D视差卡牌，伴随生成式氛围音乐。"
+  },
+  "meta": {
+    "title": "Tecno Tarot — 艺术家的塔罗：3D视差卡牌与生成式音乐",
+    "description": "Tecno Tarot：计算艺术先驱 Alexandre Rangel 为手机与电脑创作的艺术家塔罗。免费离线App，无广告、无订阅。3D视差卡牌，伴随生成式氛围音乐。"
+  },
+  "nav": {
+    "showcase": "3D视差",
+    "dailyDraw": "每日一牌",
+    "sound": "生成式氛围音乐",
+    "decks": "牌组",
+    "app": "为何下载App",
+    "author": "艺术家",
+    "langLabel": "语言"
+  },
+  "hero": {
+    "eyebrow": "艺术家的塔罗\n3D视差卡牌与生成式氛围音乐",
+    "title": "Tecno Tarot",
+    "lead": "Tecno Tarot：计算艺术先驱 Alexandre Rangel 为手机与电脑创作的艺术家塔罗。免费离线App，无广告、无订阅。随着手机的移动，卡牌呈现出3D纵深。每副牌组都有自己的生成式氛围音乐。即将登陆iOS、Android、Mac与Windows（2027年1月1日）！",
+    "ctaDownload": "下载App",
+    "ctaDraw": "立即抽一张牌",
+    "ctaShowcase": "探索3D牌组",
+    "badgeFree": "免费离线App",
+    "badgeNoAds": "无广告",
+    "badgeNoSub": "无订阅"
+  },
+  "showcase": {
+    "eyebrow": "来自App的实时引擎",
+    "title": "3D卡牌与生成式音乐",
+    "subtitle": "移动光标或倾斜手机，画框中手绘的纵深层次便随之流转。每张卡牌由独立的视觉图层构成，牌名以30种语言动态本地化呈现。",
+    "gyroEnable": "启用手机陀螺仪",
+    "gyroActive": "陀螺仪已启用——请倾斜手机",
+    "gyroHint": "悬停或拖动任意卡牌，感受其纵深层次",
+    "cardBauhausTag": "内置牌组",
+    "cardBauhausDesc": "Bauhaus 牌组中的多层几何构图",
+    "cardGaiaTag": "内置牌组",
+    "cardGaiaDesc": "自然女神牌组中光影流动的植物纵深",
+    "cardAlienTag": "可选牌组",
+    "cardAlienDesc": "异星牌组中的异域植物图层"
+  },
+  "daily": {
+    "eyebrow": "网页体验  •  完整78张 Bauhaus 牌组",
+    "title": "抽取你的今日之牌",
+    "subtitle": "在牌桌上体验完整的78张 Bauhaus 牌组，配有3D视差图层，牌名以全部30种语言实时切换。在网页上，每天可抽一张牌。",
+    "backPrompt": "轻触牌组，揭开今日的 Bauhaus 之牌",
+    "drawButton": "抽取我的每日一牌",
+    "drawnBadge": "今日之牌",
+    "limitNotice": "你已抽取今天的网页卡牌。明天再来吧——或下载免费离线App，不限次数抽牌，体验多种牌阵与完整解读。",
+    "teaserCtaTitle": "想要完整的解读吗？",
+    "teaserCtaBody": "网页牌桌仅展示这张牌的开篇省思。下载免费的 Tecno Tarot App，阅读完整释义、保存你的日记，随心抽取任意张牌。",
+    "teaserCtaButton": "看看免费App里有什么",
+    "majorArcana": "大阿卡纳",
+    "minorArcana": "小阿卡纳",
+    "tiltHint": "移动指针或倾斜设备，探索3D图层"
+  },
+  "sound": {
+    "eyebrow": "生成式配乐",
+    "title": "生成式氛围音乐与空间音频",
+    "subtitle": "Tecno Tarot 的每副牌组都配有自己的原创生成式配乐——以CC0原声与电子音色织就，实时演化，从不机械循环。空间音频即使通过手机或笔记本扬声器播放，无需耳机，也温润动听。",
+    "bauhausLiveBadge": "在浏览器中实时生成——WEB AUDIO 引擎",
+    "bauhausLiveTitle": "Bauhaus 牌组——“一声钟鸣，而后寂静”",
+    "bauhausLiveDesc": "实时生成式氛围音乐引擎，灵感源自 Bauhaus 牌组以A为基音的十二音列。采用App中真实的CC0钟声、古钹、颤音琴、玻璃与持续音采样。",
+    "playLive": "开始生成音乐",
+    "stopLive": "暂停生成音乐",
+    "liveStatusIdle": "准备就绪——点击即可实时生成 Bauhaus 声景",
+    "liveStatusPlaying": "正在通过 Web Audio 实时生成…",
+    "spatialNote": "空间立体声场——扬声器即可清晰播放，无需耳机。"
+  },
+  "decks": {
+    "eyebrow": "可扩展的收藏",
+    "title": "四副内置牌组——更有新的世界等你收藏",
+    "subtitle": "App完全免费，内含四副完整的78张牌组。你可以在App内收藏艺术家精心创作的可选牌组，以此支持独立计算艺术——一次性购买，无需订阅。",
+    "tierIncluded": "随App免费附赠",
+    "tierIncludedSub": "安装 Tecno Tarot 后即可离线使用。",
+    "tierReleased": "可购买的可选牌组",
+    "tierReleasedSub": "原创的78张牌世界，配有独立的3D视差与生成式配乐。",
+    "tierUpcoming": "即将推出",
+    "tierUpcomingSub": "更多手工打造的牌组将陆续上线。",
+    "cardsCount": "78张牌",
+    "previewPlay": "试听",
+    "previewPause": "暂停试听",
+    "liveEngineTag": "上方为实时 Web Audio",
+    "appleUniversal": "在 Apple 设备上，可选牌组支持在 iPhone、iPad 与 Mac 间通用购买。"
+  },
+  "advantages": {
+    "eyebrow": "免费离线App",
+    "title": "为什么要下载 Tecno Tarot App？",
+    "subtitle": "网站每天提供一张 Bauhaus 卡牌，作为通往这一项目的窗口。免费App则将完整的静观牌桌带到你的口袋与桌面。",
+    "items": [
+      {
+        "title": "不限次数的每日抽牌",
+        "body": "每天随心抽取任意张牌，涵盖你拥有的所有牌组，没有每日上限。"
+      },
+      {
+        "title": "多种塔罗牌阵",
+        "body": "单张牌、三张牌阵、主题牌阵，以及个人解读日记。"
+      },
+      {
+        "title": "真实手机陀螺仪3D",
+        "body": "借助原生硬件运动传感器，倾斜手机时，每一层手绘图层都随之流畅移动。"
+      },
+      {
+        "title": "完整牌组与全面解读",
+        "body": "以30种语言阅读全部78张牌的多层次完整释义。"
+      },
+      {
+        "title": "100%离线，保护隐私",
+        "body": "在飞机上、远离网络时亦可使用。零广告、零追踪、零订阅。"
+      },
+      {
+        "title": "完整的生成式声景",
+        "body": "每副牌组都播放自己不断演化的生成式氛围音乐，并以空间化方式在扬声器中呈现。"
+      }
+    ],
+    "comingSoonBanner": "即将登陆iOS、Android、Mac与Windows。"
+  },
+  "author": {
+    "eyebrow": "创作者",
+    "title": "由 Alexandre Rangel 创作",
+    "bio1": "Tecno Tarot 的构思、绘画、作曲与编程，均由多媒体艺术家、计算艺术先驱、创意软件开发者与软件发明者 Alexandre Rangel 亲手完成。视觉构图与生成式声音设计皆出自艺术家本人之手，AI 仅作为手工创作流程中的工作室工具。",
+    "bio2": "由位于巴西利亚的 Quase-Cinema Lab 开发——一家专注于诗意界面、视听乐器与交互软件的独立工作室。",
+    "linkArtist": "alexandrerangel.art.br",
+    "linkStudio": "quasecinema.org",
+    "followTitle": "关注 Tecno Tarot"
+  },
+  "footer": {
+    "support": "支持与媒体",
+    "privacy": "隐私政策",
+    "rights": "© Quase-Cinema Lab LTDA",
+    "note": "Tecno Tarot——适用于iOS、Android、Mac与Windows的免费离线App。即将推出。"
+  },
+  "world": {
+    "openLabel": "Tecno Tarot 在世界各地 · 30种语言",
+    "close": "关闭",
+    "title": "Tecno Tarot 在世界各地",
+    "launchNote": "刚刚上线——随着读者的到来，按国家及30种语言汇总的访问数据将在此显示。",
+    "hint": "选择一种语言，高亮显示使用该语言的国家。",
+    "langsLabel": "语言",
+    "privacyNote": "仅显示按国家和语言汇总的总数——不含个人数据，不含IP地址。",
+    "totalVisits": "次访问",
+    "countriesReached": "个参与国家",
+    "languagesCount": "种语言",
+    "countriesLabel": "个国家",
+    "visitsLabel": "次访问",
+    "updated": "更新于",
+    "totalVisitsOne": "次访问",
+    "countriesReachedOne": "个参与国家",
+    "countriesLabelOne": "个国家",
+    "visitsLabelOne": "次访问"
   }
 }

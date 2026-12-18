@@ -1,6 +1,13 @@
 {
+  "seo": {
+    "title": "Tecno Tarot — App de Tarô Grátis Offline 3D e Carta do Dia",
+    "description": "Aplicativo de tarô gratuito e offline com cartas 3D em paralaxe, carta do dia e música ambiente generativa. Um tarô de artista — sem anúncios e sem assinatura.",
+    "keywords": "app de tarô, aplicativo de tarô grátis, tarô offline, carta do dia tarô, leitura de tarô, tarô 3D, tarô Bauhaus, música ambiente generativa, tarô de artista, Tecno Tarot, Alexandre Rangel",
+    "ogTitle": "Tecno Tarot — App de Tarô 3D Offline e Música Generativa",
+    "ogDescription": "Um tarô de artista para iOS, Android, Mac e Windows. App gratuito offline, sem anúncios e sem assinatura — cartas 3D em paralaxe e música ambiente generativa."
+  },
   "meta": {
-    "title": "Tecno Tarot — Um tarô autoral com parallax 3D e música generativa",
+    "title": "Tecno Tarot — Um tarô de artista com paralaxe 3D e música generativa",
     "description": "Tecno Tarot: um tarô de artista para celular e desktop pelo pioneiro da arte computacional Alexandre Rangel. App gratuito offline, sem anúncios e sem assinatura. Cartas em parallax 3D e música generativa."
   },
   "nav": {
@@ -9,22 +16,19 @@
     "sound": "Música Ambiente Generativa",
     "decks": "Baralhos",
     "app": "O Aplicativo",
-    "author": "Autoria",
+    "author": "O Artista",
     "langLabel": "Idioma"
   },
   "hero": {
     "eyebrow": "UM TARÔ DE ARTISTA\nCARTAS 3D COM PARALAXE E MÚSICA AMBIENTE GENERATIVA",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: um tarô de artista para celular e desktop criado pelo pioneiro da arte computacional Alexandre Rangel. Aplicativo gratuito offline, sem anúncios e sem assinatura. As cartas ganham profundidade 3D conforme você move o celular. Cada baralho tem sua própria música ambiente generativa. Em breve para iOS, Android, Mac e Windows.",
+    "lead": "Tecno Tarot: um tarô de artista para celular e desktop pelo pioneiro da arte computacional Alexandre Rangel. App gratuito offline, sem anúncios e sem assinatura. As cartas ganham profundidade 3D ao mover o celular. Cada baralho tem sua própria música ambiente generativa. Em breve para iOS, Android, Mac e Windows (1º de janeiro de 2027)!",
     "ctaDownload": "Baixar o aplicativo",
-    "ctaDraw": "Tirar cartas agora",
+    "ctaDraw": "Tirar uma carta agora",
     "ctaShowcase": "Explorar baralhos 3D",
-    "badgeFree": "App gratuito offline",
-    "badgeNoAds": "Sem anúncios, sem assinatura",
-    "badgePlatforms": "Em breve",
-    "videoSoundOn": "Som ativo",
-    "videoSoundOff": "Ativar som do logo",
-    "videoReplay": "Rever"
+    "badgeFree": "App gratuito e offline",
+    "badgeNoAds": "Sem anúncios",
+    "badgeNoSub": "Sem assinatura"
   },
   "showcase": {
     "eyebrow": "MOTOR REAL DO APLICATIVO",
@@ -56,9 +60,9 @@
     "tiltHint": "Mova o cursor ou incline o aparelho para explorar as camadas 3D"
   },
   "sound": {
-    "eyebrow": "TRILHA SONORA GENERATIVA AUTORAL",
+    "eyebrow": "TRILHA SONORA GENERATIVA",
     "title": "Música ambiente generativa e áudio espacial",
-    "subtitle": "Cada baralho do Tecno Tarot possui sua própria trilha generativa autoral — composta com texturas acústicas e eletrônicas em domínio CC0, evoluindo em tempo real sem repetições mecânicas. O áudio espacial soa envolvente mesmo nos alto-falantes do celular ou computador, sem precisar de fones.",
+    "subtitle": "Cada baralho do Tecno Tarot possui sua própria trilha generativa original — composta com texturas acústicas e eletrônicas em domínio CC0, evoluindo em tempo real sem repetições mecânicas. O áudio espacial soa envolvente mesmo nos alto-falantes do celular ou computador, sem precisar de fones.",
     "bauhausLiveBadge": "AO VIVO NO NAVEGADOR — MOTOR WEB AUDIO",
     "bauhausLiveTitle": "Baralho Bauhaus — \"Um sino, então um silêncio\"",
     "bauhausLiveDesc": "Motor generativo em tempo real inspirado na série dodecafônica em Lá do Baralho Bauhaus. Usa samples CC0 reais de sino, crotale, vibrafone, vidro e drone extraídos do aplicativo.",
