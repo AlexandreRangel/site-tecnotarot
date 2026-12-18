@@ -2833,3 +2833,140 @@ html[dir="rtl"] .parallax-card {
     gap: 0.3rem;
   }
 }
+
+/* ==========================================================================
+   MYS-15: wider Daily Card reading table, larger Super Trunfo plate type,
+   compact nav up to 960px (no header overflow in any of the 30 languages)
+   ========================================================================== */
+
+/* --- Dark metadata plate: larger type on every element, bigger thumbnail --- */
+.ficha-plate {
+  font-size: clamp(1.1rem, 0.98rem + 0.42vw, 1.26rem);
+  padding: 0.85em 0.8em;
+  gap: 0.7em;
+}
+.ficha-plate-top {
+  gap: 0.95em;
+}
+.ficha-thumb-wrap {
+  width: clamp(92px, 6.1em, 128px);
+}
+.ficha-plate-meta {
+  gap: 0.26em;
+  justify-content: center;
+}
+.ficha-kicker {
+  font-size: 0.72em;
+}
+.ficha-card-name {
+  font-size: 1.62em;
+  line-height: 1.16;
+}
+.ficha-subtitle {
+  font-size: 1em;
+}
+.ficha-keywords {
+  font-size: 0.94em;
+}
+.ficha-fact {
+  padding: 0.5em 0.55em;
+  gap: 3px;
+}
+.ficha-fact-label {
+  font-size: 0.66em;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+.ficha-fact-value {
+  font-size: 1em;
+}
+
+/* --- Compact menu for tablets too: desktop nav needs ~936px in the longest languages --- */
+@media (min-width: 761px) and (max-width: 960px) {
+  .nav-desktop,
+  .nav-links {
+    display: none;
+  }
+  .mobile-nav {
+    display: block;
+  }
+  .topbar-inner {
+    gap: 0.75rem;
+  }
+}
+
+/* --- Wider reading table --- */
+@media (min-width: 961px) {
+  #daily-draw > .container {
+    width: min(1280px, calc(100% - 2rem));
+  }
+  #daily-draw .table-surface {
+    padding-inline: clamp(1.5rem, 2.6vw, 2.4rem);
+  }
+  .daily-layout {
+    grid-template-columns: minmax(420px, 450px) minmax(0, 1fr);
+  }
+  #daily-parallax-card,
+  #daily-deck-btn {
+    max-width: 440px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  #daily-draw > .container {
+    width: calc(100% - 1.25rem);
+  }
+  #daily-draw .table-surface {
+    padding-inline: clamp(0.75rem, 1.8vw, 1.1rem);
+  }
+  #daily-parallax-card,
+  #daily-deck-btn {
+    width: min(68vw, 490px);
+    max-width: 490px;
+  }
+}
+
+@media (max-width: 640px) {
+  #daily-draw > .container {
+    width: calc(100% - 16px);
+  }
+  #daily-draw .table-surface {
+    padding-inline: 6px;
+  }
+  #daily-draw .ficha-paper {
+    padding-inline: 10px;
+  }
+  #daily-parallax-card,
+  #daily-deck-btn {
+    width: 100%;
+    max-width: 380px;
+  }
+}
+
+/* Desktop two-column layout with a narrow reading panel (e.g. 961–1100px): 2x2 facts instead of an orphan 4th cell */
+.ficha-plate {
+  container-type: inline-size;
+}
+@container (max-width: 470px) {
+  .ficha-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ficha-fact:nth-child(odd) {
+    border-inline-start: none;
+    padding-inline-start: 0.15em;
+  }
+  .ficha-fact:nth-child(n + 3) {
+    border-top: 1px solid var(--ficha-hairline);
+  }
+}
+
+@media (max-width: 359px) {
+  .ficha-plate {
+    font-size: 1.04rem;
+  }
+  .ficha-thumb-wrap {
+    width: 84px;
+  }
+}
