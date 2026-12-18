@@ -1,0 +1,158 @@
+{
+  "_comment": "Editable catalog driving the gamified Decks section. Move decks between included, released, and upcoming, or update releaseDateText / statusLabel without touching HTML or JS.",
+  "tiers": {
+    "included": [
+      {
+        "id": "bauhaus",
+        "name": {
+          "en": "Bauhaus Deck",
+          "pt-BR": "Baralho Bauhaus"
+        },
+        "tagline": {
+          "en": "Geometric modernism in layered parallax, paired with a minimalist 12-tone generative soundtrack.",
+          "pt-BR": "Modernismo geométrico em parallax em camadas, com trilha generativa minimalista dodecafônica."
+        },
+        "thumb": "assets/decks/bauhaus.webp",
+        "audioPreview": "assets/audio/previews/bauhaus.m4a",
+        "generativeLive": true,
+        "cards": 78
+      },
+      {
+        "id": "gaia",
+        "name": {
+          "en": "Nature Goddesses",
+          "pt-BR": "Deusas de Gaia"
+        },
+        "tagline": {
+          "en": "Organic luminosity and mythic botanical depth across multi-plane 3D artwork.",
+          "pt-BR": "Luminosidade orgânica e profundidade botânica mítica em arte 3D em múltiplos planos."
+        },
+        "thumb": "assets/decks/gaia.webp",
+        "audioPreview": "assets/audio/previews/gaia.m4a",
+        "cards": 78
+      },
+      {
+        "id": "japanese",
+        "name": {
+          "en": "Japanese Deck",
+          "pt-BR": "Baralho Japonês"
+        },
+        "tagline": {
+          "en": "Woodblock poise, indigo ink, and contemplative ambient resonances.",
+          "pt-BR": "Traço de xilogravura, nanquim índigo e ressonâncias ambientais contemplativas."
+        },
+        "thumb": "assets/decks/japanese.webp",
+        "audioPreview": "assets/audio/previews/japanese.m4a",
+        "cards": 78
+      },
+      {
+        "id": "classic",
+        "name": {
+          "en": "Classic 1909 Deck",
+          "pt-BR": "Baralho Clássico 1909"
+        },
+        "tagline": {
+          "en": "Restored historical 1909 public-domain plates with crisp typography and quiet chamber sound.",
+          "pt-BR": "Pranchas históricas de 1909 em domínio público restauradas com tipografia nítida e câmara serena."
+        },
+        "thumb": "assets/decks/classic.webp",
+        "audioPreview": "assets/audio/previews/classic.m4a",
+        "cards": 78
+      }
+    ],
+    "released": [
+      {
+        "id": "alien",
+        "name": {
+          "en": "Alien Deck",
+          "pt-BR": "Baralho Alien"
+        },
+        "tagline": {
+          "en": "Bioluminescent exo-botany and deep-space 3D parallax silhouettes.",
+          "pt-BR": "Exobotânica bioluminescente e silhuetas espaciais em parallax 3D."
+        },
+        "thumb": "assets/decks/alien.webp",
+        "audioPreview": "assets/audio/previews/alien.m4a",
+        "releaseDateText": {
+          "en": "Optional in-app deck",
+          "pt-BR": "Baralho opcional no app"
+        },
+        "cards": 78
+      },
+      {
+        "id": "sacred-geometry",
+        "name": {
+          "en": "Sacred Geometry",
+          "pt-BR": "Geometria Sagrada"
+        },
+        "tagline": {
+          "en": "Luminous polyhedra, golden ratios, and crystalline harmonic intervals.",
+          "pt-BR": "Poliedros luminosos, proporções áureas e intervalos harmônicos cristalinos."
+        },
+        "thumb": "assets/decks/sacred-geometry.webp",
+        "audioPreview": "assets/audio/previews/sacred-geometry.m4a",
+        "releaseDateText": {
+          "en": "Optional in-app deck",
+          "pt-BR": "Baralho opcional no app"
+        },
+        "cards": 78
+      },
+      {
+        "id": "rorschach",
+        "name": {
+          "en": "Rorschach Deck",
+          "pt-BR": "Baralho Rorschach"
+        },
+        "tagline": {
+          "en": "Symmetrical inkblots and tactile paper grain shifting in depth.",
+          "pt-BR": "Manchas simétricas de tinta e grão de papel tátil movendo-se em profundidade."
+        },
+        "thumb": "assets/decks/rorschach.webp",
+        "audioPreview": "assets/audio/previews/rorschach.m4a",
+        "releaseDateText": {
+          "en": "Optional in-app deck",
+          "pt-BR": "Baralho opcional no app"
+        },
+        "cards": 78
+      },
+      {
+        "id": "druid",
+        "name": {
+          "en": "Druid Deck",
+          "pt-BR": "Baralho Druida"
+        },
+        "tagline": {
+          "en": "Moss, stone circles, and nocturnal woodland acoustics.",
+          "pt-BR": "Musgo, círculos de pedra e acústica noturna de bosque."
+        },
+        "thumb": "assets/decks/druid.webp",
+        "audioPreview": "assets/audio/previews/druid.m4a",
+        "releaseDateText": {
+          "en": "Optional in-app deck",
+          "pt-BR": "Baralho opcional no app"
+        },
+        "cards": 78
+      }
+    ],
+    "upcoming": [
+      {
+        "id": "greek",
+        "name": {
+          "en": "Greek Deck",
+          "pt-BR": "Baralho Grego"
+        },
+        "tagline": {
+          "en": "Sculpted marble light, Aegean myth, and modal lyre textures.",
+          "pt-BR": "Luz de mármore esculpido, mito egeu e texturas modais de lira."
+        },
+        "thumb": "assets/decks/greek.webp",
+        "audioPreview": "assets/audio/previews/greek.m4a",
+        "releaseDateText": {
+          "en": "Next release — date coming soon",
+          "pt-BR": "Próximo lançamento — data em breve"
+        },
+        "cards": 78
+      }
+    ]
+  }
+}

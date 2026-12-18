@@ -1,0 +1,129 @@
+// Full 78-Card Bauhaus Daily Draw (Strictly 1 Card Per Local Day)
+window.TecnoDailyDraw = (() => {
+  const STORAGE_KEY = "tecnotarot_daily_v1";
+  let drawnCardId = null;
+
+  function todayKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function readSaved() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (obj && obj.date === todayKey() && Number.isInteger(obj.cardId) && obj.cardId >= 0 && obj.cardId < 78) {
+        return obj.cardId;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return null;
+  }
+
+  function saveDraw(cardId) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ date: todayKey(), cardId }));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function renderDrawnCard(cardId, animate = false) {
+    drawnCardId = cardId;
+    const backWrap = document.getElementById("daily-back-wrap");
+    const revealWrap = document.getElementById("daily-reveal-wrap");
+    const idlePanel = document.getElementById("daily-panel-idle");
+    const drawnPanel = document.getElementById("daily-panel-drawn");
+    if (!backWrap || !revealWrap || !idlePanel || !drawnPanel) return;
+
+    backWrap.classList.add("hidden");
+    revealWrap.classList.remove("hidden");
+    idlePanel.classList.add("hidden");
+    drawnPanel.classList.remove("hidden");
+
+    const folder = pad2(cardId);
+    const cardEl = document.getElementById("daily-parallax-card");
+    if (cardEl) {
+      const tilt = cardEl.querySelector(".parallax-tilt");
+      if (tilt) {
+        tilt.innerHTML = `
+          <img class="parallax-layer" data-depth="-0.068" data-overscan="1.18" src="assets/bauhaus/${folder}/l0.webp" alt="" decoding="async">
+          <img class="parallax-layer" data-depth="0.015" data-overscan="1.18" src="assets/bauhaus/${folder}/l1.webp" alt="" decoding="async">
+          <img class="parallax-layer" data-depth="0.048" data-overscan="1.18" src="assets/bauhaus/${folder}/l2.webp" alt="" decoding="async">
+          <img class="parallax-layer" data-depth="0.072" data-overscan="1.18" src="assets/bauhaus/${folder}/l3.webp" alt="" decoding="async">
+          <img class="parallax-frame" src="assets/bauhaus/frame.webp" alt="" decoding="async">
+          <div class="parallax-sheen" aria-hidden="true"></div>
+          <div class="card-title-ribbon" id="daily-card-ribbon"></div>
+        `;
+      }
+      if (animate) {
+        cardEl.classList.remove("card-reveal-anim");
+        void cardEl.offsetWidth;
+        cardEl.classList.add("card-reveal-anim");
+      }
+      cardEl._parallaxAttached = false;
+      if (window.TecnoParallax) window.TecnoParallax.attach(cardEl);
+    }
+
+    updateCardText();
+  }
+
+  function updateCardText() {
+    if (drawnCardId === null) return;
+    const cards = window.TecnoI18n ? window.TecnoI18n.getCards() : [];
+    const card = cards.find((c) => c.id === drawnCardId);
+    const nameEl = document.getElementById("daily-card-name");
+    const ribbonEl = document.getElementById("daily-card-ribbon");
+    const arcanaEl = document.getElementById("daily-card-arcana");
+    const teaserEl = document.getElementById("daily-card-teaser");
+
+    const name = card ? card.name : `Card #${drawnCardId}`;
+    if (nameEl) nameEl.textContent = name;
+    if (ribbonEl) ribbonEl.textContent = name;
+    if (arcanaEl && window.TecnoI18n) {
+      const isMajor = card ? card.arcana === "maior" : drawnCardId < 22;
+      arcanaEl.textContent = isMajor ? window.TecnoI18n.t("daily.majorArcana") : window.TecnoI18n.t("daily.minorArcana");
+    }
+    if (teaserEl) {
+      teaserEl.textContent = card && card.teaser ? card.teaser : "";
+    }
+  }
+
+  function triggerDraw() {
+    const existing = readSaved();
+    if (existing !== null) {
+      renderDrawnCard(existing, false);
+      return;
+    }
+    const rand = new Uint32Array(1);
+    crypto.getRandomValues(rand);
+    const picked = rand[0] % 78;
+    saveDraw(picked);
+    renderDrawnCard(picked, true);
+  }
+
+  function init() {
+    const backBtn = document.getElementById("daily-deck-btn");
+    const drawBtn = document.getElementById("daily-draw-btn");
+    if (backBtn) backBtn.addEventListener("click", triggerDraw);
+    if (drawBtn) drawBtn.addEventListener("click", triggerDraw);
+
+    const saved = readSaved();
+    if (saved !== null) {
+      renderDrawnCard(saved, false);
+    }
+
+    window.addEventListener("tecnotarot:langchange", updateCardText);
+  }
+
+  return { init, triggerDraw, getDrawnId: () => drawnCardId };
+})();

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Tecno Tarot</title>
+  <meta name="description" content="Privacy Policy for the Tecno Tarot offline app and website. Zero ads, zero tracking, zero personal data collection.">
+  <meta name="theme-color" content="#120E30">
+  <link rel="canonical" href="https://tecnotarot.com/privacy/">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand-mark" href="../">
+          <img src="../assets/favicon.png" alt="" width="34" height="34">
+          <span>Tecno Tarot</span>
+        </a>
+        <div style="display:flex;gap:0.6rem;align-items:center;">
+          <button type="button" class="btn btn-ghost" id="toggle-en">EN</button>
+          <button type="button" class="btn btn-ghost" id="toggle-pt">PT-BR</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container legal-main">
+      <article class="legal-card" id="content-en">
+        <span class="eyebrow">PRIVACY POLICY</span>
+        <h1>Privacy Policy</h1>
+        <p><strong>Effective date:</strong> December 2026</p>
+        <p>Tecno Tarot is designed from the ground up as a private, 100% offline artist's tarot application for iOS, Android, Mac, and Windows.</p>
+
+        <h2>Zero Data Collection</h2>
+        <ul>
+          <li>We do not collect, store, sell, or share personal data, reading journals, or usage analytics.</li>
+          <li>The app contains no third-party advertising SDKs, no trackers, and requires no user account.</li>
+          <li>Your readings, preferences, and journal notes stay exclusively on your device.</li>
+        </ul>
+
+        <h2>Optional Store Purchases</h2>
+        <p>Optional authorial decks are processed exclusively by Apple App Store, Google Play, or Microsoft Store. Quase-Cinema Lab never receives your payment details.</p>
+
+        <h2>Website Local Storage</h2>
+        <p>The tecnotarot.com website stores only two non-personal values in your browser's localStorage: your selected language and the date/card index of your daily Bauhaus web teaser draw.</p>
+
+        <h2>Contact</h2>
+        <p>Questions about privacy? Contact <a href="mailto:contato@quasecinema.org">contato@quasecinema.org</a>.</p>
+
+        <p style="margin-top:2rem;"><a class="btn btn-secondary" href="../">← Back to Tecno Tarot</a></p>
+      </article>
+
+      <article class="legal-card hidden" id="content-pt" lang="pt-BR">
+        <span class="eyebrow">POLÍTICA DE PRIVACIDADE</span>
+        <h1>Política de Privacidade</h1>
+        <p><strong>Vigência:</strong> Dezembro de 2026</p>
+        <p>O Tecno Tarot foi concebido como um aplicativo de tarô autoral privado e 100% offline para iOS, Android, Mac e Windows.</p>
+
+        <h2>Zero Coleta de Dados</h2>
+        <ul>
+          <li>Não coletamos, armazenamos, vendemos nem compartilhamos dados pessoais, diários de tiragens ou telemetria de uso.</li>
+          <li>O aplicativo não contém anúncios, não usa SDKs de rastreamento de terceiros e não exige criação de conta.</li>
+          <li>Suas tiragens, preferências e anotações permanecem exclusivamente no seu dispositivo.</li>
+        </ul>
+
+        <h2>Compras Opcionais nas Lojas</h2>
+        <p>Baralhos autorais opcionais são processados exclusivamente pela Apple App Store, Google Play ou Microsoft Store. O Quase-Cinema Lab nunca tem acesso aos seus dados de pagamento.</p>
+
+        <h2>Armazenamento Local no Site</h2>
+        <p>O site tecnotarot.com grava apenas dois itens locais e não pessoais no navegador (localStorage): o idioma escolhido e a data/identificador da sua carta diária do teaser web.</p>
+
+        <h2>Contato</h2>
+        <p>Dúvidas sobre privacidade? Escreva para <a href="mailto:contato@quasecinema.org">contato@quasecinema.org</a>.</p>
+
+        <p style="margin-top:2rem;"><a class="btn btn-secondary" href="../">← Voltar ao Tecno Tarot</a></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-links">
+          <a href="../">Home</a>
+          <a href="../support/">Support &amp; Press</a>
+        </div>
+        <div class="footer-meta">© Quase-Cinema Lab LTDA</div>
+      </div>
+    </footer>
+  </div>
+  <script src="../js/starfield.js" defer></script>
+  <script>
+    const enEl = document.getElementById("content-en");
+    const ptEl = document.getElementById("content-pt");
+    document.getElementById("toggle-en").onclick = () => { enEl.classList.remove("hidden"); ptEl.classList.add("hidden"); document.documentElement.lang = "en"; };
+    document.getElementById("toggle-pt").onclick = () => { ptEl.classList.remove("hidden"); enEl.classList.add("hidden"); document.documentElement.lang = "pt-BR"; };
+  </script>
+</body>
+</html>

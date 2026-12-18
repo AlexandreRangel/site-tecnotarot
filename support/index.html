@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support &amp; Press — Tecno Tarot</title>
+  <meta name="description" content="Official support and press contact for Tecno Tarot, an artist's tarot app by Alexandre Rangel and Quase-Cinema Lab.">
+  <meta name="theme-color" content="#120E30">
+  <link rel="canonical" href="https://tecnotarot.com/support/">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand-mark" href="../">
+          <img src="../assets/favicon.png" alt="" width="34" height="34">
+          <span>Tecno Tarot</span>
+        </a>
+        <div style="display:flex;gap:0.6rem;align-items:center;">
+          <button type="button" class="btn btn-ghost" id="toggle-en">EN</button>
+          <button type="button" class="btn btn-ghost" id="toggle-pt">PT-BR</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container legal-main">
+      <article class="legal-card" id="content-en">
+        <span class="eyebrow">SUPPORT &amp; PRESS</span>
+        <h1>Support &amp; Press Contact</h1>
+        <p>Need help with Tecno Tarot on iOS, Android, Mac, or Windows, or looking for press kit materials and interviews with computational art pioneer <a href="https://alexandrerangel.art.br/" target="_blank" rel="noopener noreferrer">Alexandre Rangel</a>?</p>
+
+        <h2>App Support</h2>
+        <p>Write to <a href="mailto:contato@quasecinema.org">contato@quasecinema.org</a> with your device model, operating system version, and a brief note describing your question. Optional deck purchases are tied to your store account and can be restored directly inside the app via "Restore Purchases".</p>
+
+        <h2>Press &amp; Curatorial Inquiries</h2>
+        <p>For press releases, high-resolution artwork, exhibition inquiries, or interviews, contact <a href="mailto:contato@quasecinema.org">contato@quasecinema.org</a> or visit <a href="https://quasecinema.org/" target="_blank" rel="noopener noreferrer">quasecinema.org</a>.</p>
+
+        <p style="margin-top:2rem;"><a class="btn btn-secondary" href="../">← Back to Tecno Tarot</a></p>
+      </article>
+
+      <article class="legal-card hidden" id="content-pt" lang="pt-BR">
+        <span class="eyebrow">SUPORTE E IMPRENSA</span>
+        <h1>Suporte e Contato para Imprensa</h1>
+        <p>Precisa de ajuda com o Tecno Tarot no iOS, Android, Mac ou Windows, ou busca material de imprensa e entrevistas com o pioneiro da arte computacional <a href="https://alexandrerangel.art.br/" target="_blank" rel="noopener noreferrer">Alexandre Rangel</a>?</p>
+
+        <h2>Suporte do Aplicativo</h2>
+        <p>Escreva para <a href="mailto:contato@quasecinema.org">contato@quasecinema.org</a> informando o modelo do aparelho, a versão do sistema operacional e uma breve descrição da sua dúvida. Compras de baralhos opcionais ficam vinculadas à sua conta na loja e podem ser restauradas diretamente no app em "Restaurar Compras".</p>
+
+        <h2>Imprensa e Curadoria</h2>
+        <p>Para releases, imagens em alta resolução, convites para exposições ou entrevistas, entre em contato pelo e-mail <a href="mailto:contato@quasecinema.org">contato@quasecinema.org</a> ou visite <a href="https://quasecinema.org/" target="_blank" rel="noopener noreferrer">quasecinema.org</a>.</p>
+
+        <p style="margin-top:2rem;"><a class="btn btn-secondary" href="../">← Voltar ao Tecno Tarot</a></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-links">
+          <a href="../">Home</a>
+          <a href="../privacy/">Privacy Policy</a>
+        </div>
+        <div class="footer-meta">© Quase-Cinema Lab LTDA</div>
+      </div>
+    </footer>
+  </div>
+  <script src="../js/starfield.js" defer></script>
+  <script>
+    const enEl = document.getElementById("content-en");
+    const ptEl = document.getElementById("content-pt");
+    document.getElementById("toggle-en").onclick = () => { enEl.classList.remove("hidden"); ptEl.classList.add("hidden"); document.documentElement.lang = "en"; };
+    document.getElementById("toggle-pt").onclick = () => { ptEl.classList.remove("hidden"); enEl.classList.add("hidden"); document.documentElement.lang = "pt-BR"; };
+  </script>
+</body>
+</html>

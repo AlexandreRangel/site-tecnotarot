@@ -1,0 +1,10 @@
+{
+  "_meta": {
+    "locale": "tr",
+    "nativeName": "Türkçe",
+    "dir": "ltr",
+    "status": "pending",
+    "source": "en.json",
+    "note": "Run node scripts/translate-site.mjs on Mac after approving i18n/en.json"
+  }
+}

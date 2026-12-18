@@ -1,0 +1,212 @@
+[
+  {
+    "code": "en",
+    "nativeName": "English",
+    "flag": "🇺🇸",
+    "dir": "ltr",
+    "status": "complete"
+  },
+  {
+    "code": "pt-BR",
+    "nativeName": "Português (Brasil)",
+    "flag": "🇧🇷",
+    "dir": "ltr",
+    "status": "complete"
+  },
+  {
+    "code": "es",
+    "nativeName": "Español",
+    "flag": "🇪🇸",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "fr",
+    "nativeName": "Français",
+    "flag": "🇫🇷",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "de",
+    "nativeName": "Deutsch",
+    "flag": "🇩🇪",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "it",
+    "nativeName": "Italiano",
+    "flag": "🇮🇹",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "nl",
+    "nativeName": "Nederlands",
+    "flag": "🇳🇱",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "ru",
+    "nativeName": "Русский",
+    "flag": "🇷🇺",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "ja",
+    "nativeName": "日本語",
+    "flag": "🇯🇵",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "ko",
+    "nativeName": "한국어",
+    "flag": "🇰🇷",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "zh-Hans",
+    "nativeName": "简体中文",
+    "flag": "🇨🇳",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "zh-Hant",
+    "nativeName": "繁體中文",
+    "flag": "🇹🇼",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "ar",
+    "nativeName": "العربية",
+    "flag": "🇸🇦",
+    "dir": "rtl",
+    "status": "pending"
+  },
+  {
+    "code": "tr",
+    "nativeName": "Türkçe",
+    "flag": "🇹🇷",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "pl",
+    "nativeName": "Polski",
+    "flag": "🇵🇱",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "cs",
+    "nativeName": "Čeština",
+    "flag": "🇨🇿",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "da",
+    "nativeName": "Dansk",
+    "flag": "🇩🇰",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "el",
+    "nativeName": "Ελληνικά",
+    "flag": "🇬🇷",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "fi",
+    "nativeName": "Suomi",
+    "flag": "🇫🇮",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "he",
+    "nativeName": "עברית",
+    "flag": "🇮🇱",
+    "dir": "rtl",
+    "status": "pending"
+  },
+  {
+    "code": "hi",
+    "nativeName": "हिन्दी",
+    "flag": "🇮🇳",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "hu",
+    "nativeName": "Magyar",
+    "flag": "🇭🇺",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "id",
+    "nativeName": "Bahasa Indonesia",
+    "flag": "🇮🇩",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "ms",
+    "nativeName": "Bahasa Melayu",
+    "flag": "🇲🇾",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "nb",
+    "nativeName": "Norsk bokmål",
+    "flag": "🇳🇴",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "ro",
+    "nativeName": "Română",
+    "flag": "🇷🇴",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "sv",
+    "nativeName": "Svenska",
+    "flag": "🇸🇪",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "th",
+    "nativeName": "ไทย",
+    "flag": "🇹🇭",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "uk",
+    "nativeName": "Українська",
+    "flag": "🇺🇦",
+    "dir": "ltr",
+    "status": "pending"
+  },
+  {
+    "code": "vi",
+    "nativeName": "Tiếng Việt",
+    "flag": "🇻🇳",
+    "dir": "ltr",
+    "status": "pending"
+  }
+]
