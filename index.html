@@ -34,6 +34,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
 
+  <link rel="preload" href="assets/fonts/league-spartan-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
+
   <link rel="stylesheet" href="css/style.css">
 
   <!-- Valid Google Search Console Structured Data -->
@@ -93,6 +97,19 @@
   </script>
 </head>
 <body>
+  <!-- Card title effects matching the app's per-deck title styles -->
+  <svg class="card-chrome-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <filter id="ct-shadow-gaia" x="-20%" y="-60%" width="140%" height="240%">
+        <feDropShadow dx="0" dy="3.75" stdDeviation="2.35" flood-color="#08090a" flood-opacity="0.7"></feDropShadow>
+      </filter>
+      <filter id="ct-halo-alien" x="-30%" y="-80%" width="160%" height="280%">
+        <feDropShadow dx="0" dy="0" stdDeviation="25" flood-color="#08080e" flood-opacity="0.62"></feDropShadow>
+        <feDropShadow dx="0" dy="0" stdDeviation="12" flood-color="#08080e" flood-opacity="0.45"></feDropShadow>
+      </filter>
+    </defs>
+  </svg>
+
   <a class="skip-link" href="#main">Skip to content</a>
   <canvas id="starfield" aria-hidden="true"></canvas>
 
@@ -109,7 +126,7 @@
           <ul class="nav-links">
             <li><a href="#showcase" data-i18n="nav.showcase">3D Parallax</a></li>
             <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Daily Card</a></li>
-            <li><a href="#sound" data-i18n="nav.sound">Generative Audio</a></li>
+            <li><a href="#sound" data-i18n="nav.sound">Generative Ambient Music</a></li>
             <li><a href="#decks" data-i18n="nav.decks">Decks</a></li>
             <li><a href="#app" data-i18n="nav.app">Why the App</a></li>
             <li><a href="#author" data-i18n="nav.author">Artist</a></li>
@@ -132,14 +149,16 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div>
-            <span class="eyebrow" data-i18n="hero.eyebrow">AN ARTIST'S TAROT  •  3D PARALLAX  •  GENERATIVE AUDIO</span>
+            <span class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">AN ARTIST'S TAROT
+3D PARALLAX CARDS AND GENERATIVE AMBIENT MUSIC</span>
             <h1 data-i18n="hero.title">Tecno Tarot</h1>
             <p class="hero-lead" data-i18n="hero.lead">
               Tecno Tarot: an artist's tarot for phone and desktop by computational art pioneer Alexandre Rangel. Free offline app, no ads, no subscription. Cards gain 3D depth as you move your phone. Each deck has its own generative ambient music. Coming soon to iOS, Android, Mac and Windows.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#daily-draw" data-i18n="hero.ctaDraw">Draw today's card</a>
-              <a class="btn btn-secondary" href="#showcase" data-i18n="hero.ctaShowcase">Explore 3D cards</a>
+              <a class="btn btn-primary btn-hero btn-hero-download" href="#app" data-i18n="hero.ctaDownload">Download the app</a>
+              <a class="btn btn-secondary btn-hero" href="#daily-draw" data-i18n="hero.ctaDraw">Draw cards now</a>
+              <a class="btn btn-secondary btn-hero" href="#decks" data-i18n="hero.ctaShowcase">Explore 3D decks</a>
             </div>
             <div class="hero-pills">
               <span class="pill"><span class="pill-dot" aria-hidden="true"></span><span data-i18n="hero.badgeFree">Free offline app</span></span>
@@ -200,7 +219,10 @@
                   <img class="parallax-layer" data-depth="0.072" data-overscan="1.18" src="assets/showcase/bauhaus/l3.webp" alt="" decoding="async">
                   <img class="parallax-frame" src="assets/showcase/bauhaus/frame.webp" alt="" decoding="async">
                   <div class="parallax-sheen" aria-hidden="true"></div>
-                  <div class="card-title-ribbon" data-card-title-id="0">The Fool</div>
+                  <svg class="card-chrome chrome-bauhaus" viewBox="0 0 1856 3181" aria-hidden="true" focusable="false">
+                    <text class="card-num" data-card-num-id="0" x="1753.9" y="262.4"></text>
+                    <text class="card-title" data-card-title-id="0" x="100.2" y="3085.6">The Fool</text>
+                  </svg>
                 </div>
               </div>
               <div class="showcase-meta">
@@ -220,7 +242,10 @@
                   <img class="parallax-layer" data-depth="0.052" data-overscan="1.14" src="assets/showcase/gaia/fg.webp" alt="" decoding="async">
                   <img class="parallax-frame" src="assets/showcase/gaia/frame.webp" alt="" decoding="async">
                   <div class="parallax-sheen" aria-hidden="true"></div>
-                  <div class="card-title-ribbon" data-card-title-id="3">The Empress</div>
+                  <svg class="card-chrome chrome-gaia" viewBox="0 0 1856 3181" aria-hidden="true" focusable="false">
+                    <text class="card-num" data-card-num-id="3" x="928" y="155.8" filter="url(#ct-shadow-gaia)"></text>
+                    <text class="card-title" data-card-title-id="3" x="928" y="3107" filter="url(#ct-shadow-gaia)">The Empress</text>
+                  </svg>
                 </div>
               </div>
               <div class="showcase-meta">
@@ -239,7 +264,11 @@
                   <img class="parallax-layer" data-depth="0.045" data-overscan="1.14" src="assets/showcase/alien/fg.webp" alt="" decoding="async">
                   <img class="parallax-frame" src="assets/showcase/alien/frame.webp" alt="" decoding="async">
                   <div class="parallax-sheen" aria-hidden="true"></div>
-                  <div class="card-title-ribbon" data-card-title-id="17">The Star</div>
+                  <svg class="card-chrome chrome-alien" viewBox="0 0 1856 3181" aria-hidden="true" focusable="false">
+                    <line class="card-rule" x1="761" x2="1095" y1="2848.6" y2="2848.6"></line>
+                    <text class="card-num" data-card-num-id="17" x="928" y="2875.6"></text>
+                    <text class="card-title" data-card-title-id="17" x="928" y="3037.9" filter="url(#ct-halo-alien)">The Star</text>
+                  </svg>
                 </div>
               </div>
               <div class="showcase-meta">
@@ -319,7 +348,7 @@
         </div>
       </section>
 
-      <!-- GENERATIVE AUDIO: Bauhaus Live Web Audio Engine -->
+      <!-- GENERATIVE AMBIENT MUSIC: Bauhaus Live Web Audio Engine -->
       <section class="section" id="sound">
         <div class="container">
           <div class="section-header">
@@ -475,6 +504,7 @@
 
   <script src="js/starfield.js" defer></script>
   <script src="js/i18n.js" defer></script>
+  <script src="js/card-titles.js" defer></script>
   <script src="js/parallax.js" defer></script>
   <script src="js/daily-draw.js" defer></script>
   <script src="js/audio.js" defer></script>

@@ -62,7 +62,10 @@ window.TecnoDailyDraw = (() => {
           <img class="parallax-layer" data-depth="0.072" data-overscan="1.18" src="assets/bauhaus/${folder}/l3.webp" alt="" decoding="async">
           <img class="parallax-frame" src="assets/bauhaus/frame.webp" alt="" decoding="async">
           <div class="parallax-sheen" aria-hidden="true"></div>
-          <div class="card-title-ribbon" id="daily-card-ribbon"></div>
+          <svg class="card-chrome chrome-bauhaus" viewBox="0 0 1856 3181" aria-hidden="true" focusable="false">
+            <text class="card-num" id="daily-card-num" x="1753.9" y="262.4"></text>
+            <text class="card-title" id="daily-card-ribbon" x="100.2" y="3085.6"></text>
+          </svg>
         `;
       }
       if (animate) {
@@ -89,6 +92,9 @@ window.TecnoDailyDraw = (() => {
     const name = card ? card.name : `Card #${drawnCardId}`;
     if (nameEl) nameEl.textContent = name;
     if (ribbonEl) ribbonEl.textContent = name;
+    const numEl = document.getElementById("daily-card-num");
+    if (numEl) numEl.textContent = window.TecnoCardTitles ? window.TecnoCardTitles.numberFor(drawnCardId) : "";
+    if (window.TecnoCardTitles) window.TecnoCardTitles.fitAll();
     if (arcanaEl && window.TecnoI18n) {
       const isMajor = card ? card.arcana === "maior" : drawnCardId < 22;
       arcanaEl.textContent = isMajor ? window.TecnoI18n.t("daily.majorArcana") : window.TecnoI18n.t("daily.minorArcana");

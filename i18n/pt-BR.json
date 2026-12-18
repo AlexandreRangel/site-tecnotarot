@@ -6,18 +6,19 @@
   "nav": {
     "showcase": "Parallax 3D",
     "dailyDraw": "Carta do Dia",
-    "sound": "Áudio Generativo",
+    "sound": "Música Ambiente Generativa",
     "decks": "Baralhos",
     "app": "O Aplicativo",
     "author": "Autoria",
     "langLabel": "Idioma"
   },
   "hero": {
-    "eyebrow": "TARÔ DE ARTISTA  •  PARALLAX 3D  •  ÁUDIO GENERATIVO",
+    "eyebrow": "UM TARÔ DE ARTISTA\nCARTAS 3D COM PARALAXE E MÚSICA AMBIENTE GENERATIVA",
     "title": "Tecno Tarot",
     "lead": "Tecno Tarot: um tarô de artista para celular e desktop criado pelo pioneiro da arte computacional Alexandre Rangel. Aplicativo gratuito offline, sem anúncios e sem assinatura. As cartas ganham profundidade 3D conforme você move o celular. Cada baralho tem sua própria música ambiente generativa. Em breve para iOS, Android, Mac e Windows.",
-    "ctaDraw": "Tirar a carta de hoje",
-    "ctaShowcase": "Explorar cartas 3D",
+    "ctaDownload": "Baixar o aplicativo",
+    "ctaDraw": "Tirar cartas agora",
+    "ctaShowcase": "Explorar baralhos 3D",
     "badgeFree": "App gratuito offline",
     "badgeNoAds": "Sem anúncios, sem assinatura",
     "badgePlatforms": "Em breve: iOS · Android · Mac · Windows",
