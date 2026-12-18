@@ -56,6 +56,11 @@ window.TecnoI18n = (() => {
       const val = t(key);
       if (typeof val === "string") el.textContent = val;
     });
+    document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-title");
+      const val = t(key);
+      if (typeof val === "string") el.setAttribute("title", val);
+    });
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
       const key = el.getAttribute("data-i18n-aria");
       const val = t(key);
@@ -122,6 +127,9 @@ window.TecnoI18n = (() => {
         const next = opt.getAttribute("data-lang");
         picker.classList.remove("open");
         btn.setAttribute("aria-expanded", "false");
+        if (next && next !== currentLang && typeof gtag === "function") {
+          gtag("event", "language_change", { language: next });
+        }
         setLanguage(next);
       });
     });

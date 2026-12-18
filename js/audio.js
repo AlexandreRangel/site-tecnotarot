@@ -176,6 +176,9 @@ window.TecnoAudio = (() => {
     await preloadSamples();
     genPlaying = true;
     updateGenUi();
+    if (typeof gtag === "function") {
+      gtag("event", "audio_play", { deck: "bauhaus", engine: "generative" });
+    }
     scheduleDrone();
     genTimers.push(setTimeout(scheduleBellGesture, 650));
   }
@@ -220,6 +223,10 @@ window.TecnoAudio = (() => {
     activePreviewBtn = btnEl;
     previewAudio.src = src;
     previewAudio.play().catch(() => {});
+    if (typeof gtag === "function") {
+      const deck = (String(src).split("/").pop() || "").replace(/\.[a-z0-9]+$/i, "") || "unknown";
+      gtag("event", "audio_play", { deck, engine: "preview" });
+    }
     btnEl.classList.add("playing");
     btnEl.setAttribute("aria-pressed", "true");
     const label = window.TecnoI18n ? window.TecnoI18n.t("decks.previewPause") : "Pause preview";

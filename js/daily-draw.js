@@ -109,6 +109,9 @@ window.TecnoDailyDraw = (() => {
     const picked = rand[0] % 78;
     saveDraw(picked);
     renderDrawnCard(picked, true);
+    if (typeof gtag === "function") {
+      gtag("event", "daily_card_draw", { card_id: picked });
+    }
   }
 
   function init() {

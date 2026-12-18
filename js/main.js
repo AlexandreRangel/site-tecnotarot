@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (window.TecnoDailyDraw) window.TecnoDailyDraw.init();
   if (window.TecnoAudio) window.TecnoAudio.init();
   if (window.TecnoDecks) await window.TecnoDecks.init();
+  if (window.TecnoWorldMap) window.TecnoWorldMap.init();
 
   // Hero particle logo video controls
   const vid = document.getElementById("hero-logo-video");

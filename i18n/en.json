@@ -129,5 +129,26 @@
     "privacy": "Privacy Policy",
     "rights": "© Quase-Cinema Lab LTDA",
     "note": "Tecno Tarot — Free offline app for iOS, Android, Mac and Windows. Coming soon."
+  },
+  "world": {
+    "openLabel": "Tecno Tarot around the world · 30 languages",
+    "close": "Close",
+    "eyebrow": "AROUND THE WORLD",
+    "title": "Tecno Tarot in 30 languages",
+    "subtitle": "Explore where each of the 30 languages of Tecno Tarot is spoken. Hover or tap a language to see it on the map.",
+    "launchNote": "Just launched — aggregated visits by country and across our 30 languages will appear here as readers arrive.",
+    "hint": "Choose a language to highlight the countries where it is spoken.",
+    "langsLabel": "Languages",
+    "privacyNote": "Only aggregated country and language totals are shown — no personal data, no IP addresses.",
+    "totalVisits": "visits",
+    "countriesReached": "countries reached",
+    "languagesCount": "languages",
+    "countriesLabel": "countries",
+    "visitsLabel": "visits",
+    "updated": "Updated",
+    "totalVisitsOne": "visit",
+    "countriesReachedOne": "country reached",
+    "countriesLabelOne": "country",
+    "visitsLabelOne": "visit"
   }
 }
