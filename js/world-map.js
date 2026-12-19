@@ -1,4 +1,5 @@
 // Footer globe ("planetinha") + world map modal: 30 languages and aggregated visits by country.
+// Countries are coloured as a heatmap by real aggregated visits (no dots/markers). With 0 visits every country stays neutral.
 // Data comes from the static file data/world-stats.json (aggregated GA4 totals, refreshed manually/periodically).
 // Numbers are never invented: if the file says 0, the modal says the site just launched.
 window.TecnoWorldMap = (() => {
@@ -40,7 +41,7 @@ window.TecnoWorldMap = (() => {
     "vi":      { iso: ["VN"], at: [106.5, 16.5] }
   };
 
-  let modal, panel, openBtn, mapWrap, tooltip, detail, langsBox, statsRow, launchNote;
+  let modal, panel, openBtn, mapWrap, detail, langsBox, statsRow, launchNote;
   let languages = [];
   let stats = null;
   let svgLoaded = false;
@@ -127,7 +128,7 @@ window.TecnoWorldMap = (() => {
         svg.setAttribute("aria-hidden", "true");
         mapWrap.appendChild(document.importNode(svg, true));
         svgLoaded = true;
-        buildMarkers();
+        prepareMap();
         bindMap();
       }).catch(() => {}));
     }
@@ -138,38 +139,46 @@ window.TecnoWorldMap = (() => {
     return mapWrap.querySelector("svg");
   }
 
-  function buildMarkers() {
+  // Remove any legacy language dots and paint the visit heatmap on the countries themselves.
+  function prepareMap() {
     const svg = svgEl();
     if (!svg) return;
     const layer = svg.querySelector(".world-markers");
-    if (!layer) return;
-    layer.innerHTML = "";
-    Object.keys(LANG_GEO).forEach((code) => {
-      const [x, y] = project(LANG_GEO[code].at[0], LANG_GEO[code].at[1]);
-      const g = document.createElementNS(SVG_NS, "g");
-      g.setAttribute("class", "marker");
-      g.setAttribute("data-lang", code);
-      const halo = document.createElementNS(SVG_NS, "circle");
-      halo.setAttribute("class", "marker-halo");
-      halo.setAttribute("cx", x.toFixed(1));
-      halo.setAttribute("cy", y.toFixed(1));
-      halo.setAttribute("r", "9");
-      const dot = document.createElementNS(SVG_NS, "circle");
-      dot.setAttribute("class", "marker-dot");
-      dot.setAttribute("cx", x.toFixed(1));
-      dot.setAttribute("cy", y.toFixed(1));
-      dot.setAttribute("r", "3.6");
-      g.appendChild(halo);
-      g.appendChild(dot);
-      layer.appendChild(g);
+    if (layer) layer.innerHTML = "";
+    applyHeatmap();
+  }
+
+  // Heatmap scale: absolute-ish log scale so 1 visit is a light warm tint and the colour gets
+  // denser/brighter as visits accumulate (reference grows with the busiest country, min 100 visits).
+  const HEAT_LOW = [92, 66, 34];      // first real visit: soft warm tint
+  const HEAT_HIGH = [255, 200, 96];   // busiest country: bright gold
+  function heatColor(t) {
+    const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+    // t in (0, 1]; keep low values clearly warm but subtle, ramp to gold.
+    const rgb = t < 0.5 ? mix(HEAT_LOW, [176, 128, 52], t / 0.5) : mix([176, 128, 52], HEAT_HIGH, (t - 0.5) / 0.5);
+    return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+  }
+  function applyHeatmap() {
+    const svg = svgEl();
+    if (!svg) return;
+    const paths = Array.from(svg.querySelectorAll(".world-countries path"));
+    let max = 0;
+    paths.forEach((p) => { max = Math.max(max, countryVisits(p.getAttribute("data-iso"))); });
+    const ref = Math.log1p(Math.max(max, 100));
+    paths.forEach((p) => {
+      const v = countryVisits(p.getAttribute("data-iso"));
+      if (v > 0) {
+        const t = Math.min(1, Math.log1p(v) / ref);
+        p.classList.add("has-visits");
+        p.style.setProperty("--heat", heatColor(Math.max(t, 0.02)));
+        p.setAttribute("data-visits", String(v));
+      } else {
+        p.classList.remove("has-visits");
+        p.style.removeProperty("--heat");
+        p.removeAttribute("data-visits");
+      }
     });
-    // Mark countries tied to at least one language (interactive cursor)
-    const linked = new Set();
-    Object.values(LANG_GEO).forEach((g) => g.iso.forEach((i) => linked.add(i)));
-    svg.querySelectorAll(".world-countries path").forEach((p) => {
-      if (linked.has(p.getAttribute("data-iso"))) p.classList.add("has-lang");
-      if (countryVisits(p.getAttribute("data-iso")) > 0) p.classList.add("has-visits");
-    });
+    svg.classList.toggle("has-any-visits", max > 0);
   }
 
   function langsForCountry(iso) {
@@ -184,9 +193,6 @@ window.TecnoWorldMap = (() => {
       svg.querySelectorAll(".world-countries path").forEach((p) => {
         const iso = p.getAttribute("data-iso");
         p.classList.toggle("is-active", !!(geo && geo.iso.includes(iso)));
-      });
-      svg.querySelectorAll(".world-markers g.marker").forEach((m) => {
-        m.classList.toggle("is-active", m.getAttribute("data-lang") === code);
       });
     }
     langsBox.querySelectorAll(".world-lang-pill").forEach((b) => {
@@ -209,72 +215,55 @@ window.TecnoWorldMap = (() => {
     if (pinned) detail.dataset.pinned = code; else delete detail.dataset.pinned;
   }
 
-  function showTooltip(evt, html) {
-    const rect = mapWrap.getBoundingClientRect();
-    tooltip.innerHTML = html;
-    tooltip.hidden = false;
-    let x = evt.clientX - rect.left;
-    let y = evt.clientY - rect.top;
-    const tw = tooltip.offsetWidth;
-    x = Math.max(tw / 2 + 4, Math.min(rect.width - tw / 2 - 4, x));
-    if (y < tooltip.offsetHeight + 14) y = tooltip.offsetHeight + 14;
-    tooltip.style.left = `${x}px`;
-    tooltip.style.top = `${y}px`;
-  }
-
-  function hideTooltip() {
-    tooltip.hidden = true;
-  }
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  }
-
-  function countryTip(p) {
+  // Info line under the map (fixed reserved height -> no layout shift).
+  function showCountryDetail(p) {
     const iso = p.getAttribute("data-iso");
     const name = p.getAttribute("data-name") || iso;
     const langs = langsForCountry(iso).map((c) => langName(c));
     const visits = countryVisits(iso);
-    return `<b>${esc(name)}</b>${langs.length ? " · " + esc(langs.join(", ")) : ""}<br>${fmt(visits)} ${esc(unit(visits, "visitsLabel"))}`;
+    detail.innerHTML = "";
+    const b = document.createElement("b");
+    b.textContent = name;
+    detail.appendChild(b);
+    const rest = document.createElement("span");
+    rest.textContent = ` · ${fmt(visits)} ${unit(visits, "visitsLabel")}${langs.length ? " · " + langs.join(", ") : ""}`;
+    detail.appendChild(rest);
+  }
+
+  function restoreDetail() {
+    const pinned = detail.dataset.pinned;
+    if (!pinned) { setActive(null); return; }
+    if (pinned.startsWith("country:")) {
+      const p = svgEl() && svgEl().querySelector(`.world-countries path[data-iso="${pinned.slice(8)}"]`);
+      if (p) { showCountryDetail(p); return; }
+    }
+    setActive(pinned, true);
   }
 
   function bindMap() {
     const svg = svgEl();
     if (!svg) return;
     svg.addEventListener("pointermove", (e) => {
-      const marker = e.target.closest("g.marker");
-      if (marker) {
-        const code = marker.getAttribute("data-lang");
-        setActive(code);
-        showTooltip(e, `<b>${esc(langName(code))}</b><br>${fmt(langVisits(code))} ${esc(unit(langVisits(code), "visitsLabel"))}`);
-        return;
-      }
+      if (e.pointerType === "touch") return;
       const p = e.target.closest(".world-countries path");
-      if (p) {
-        showTooltip(e, countryTip(p));
-      } else {
-        hideTooltip();
-      }
+      if (p) showCountryDetail(p);
+      else restoreDetail();
     });
     svg.addEventListener("pointerleave", () => {
-      hideTooltip();
-      if (!detail.dataset.pinned) setActive(null);
+      restoreDetail();
     });
     svg.addEventListener("click", (e) => {
-      const marker = e.target.closest("g.marker");
-      if (marker) {
-        const code = marker.getAttribute("data-lang");
-        setActive(code, true);
-        showTooltip(e, `<b>${esc(langName(code))}</b><br>${fmt(langVisits(code))} ${esc(unit(langVisits(code), "visitsLabel"))}`);
-        return;
-      }
       const p = e.target.closest(".world-countries path");
       if (p) {
-        const langs = langsForCountry(p.getAttribute("data-iso"));
-        if (langs.length) setActive(langs[0], true);
-        showTooltip(e, countryTip(p));
+        const iso = p.getAttribute("data-iso");
+        const langs = langsForCountry(iso);
+        setActive(langs.length ? langs[0] : null, true);
+        showCountryDetail(p);
+        detail.dataset.pinned = `country:${iso}`;
       } else {
-        hideTooltip();
+        delete detail.dataset.pinned;
+        setActive(null);
+        svg.querySelectorAll(".world-countries path.is-active").forEach((c) => c.classList.remove("is-active"));
       }
     });
   }
@@ -306,7 +295,7 @@ window.TecnoWorldMap = (() => {
       b.addEventListener("click", () => setActive(l.code, true));
       langsBox.appendChild(b);
     });
-    langsBox.onpointerleave = () => { if (!detail.dataset.pinned) setActive(null); };
+    langsBox.onpointerleave = () => { restoreDetail(); };
   }
 
   function renderStats() {
@@ -341,7 +330,7 @@ window.TecnoWorldMap = (() => {
     modal.hidden = false;
     document.body.classList.add("world-modal-open");
     await loadData();
-    buildMarkers();
+    prepareMap();
     renderStats();
     renderLangPills();
     delete detail.dataset.pinned;
@@ -355,7 +344,6 @@ window.TecnoWorldMap = (() => {
     if (modal.hidden) return;
     modal.hidden = true;
     document.body.classList.remove("world-modal-open");
-    hideTooltip();
     if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   }
 
@@ -365,7 +353,6 @@ window.TecnoWorldMap = (() => {
     if (!modal || !openBtn) return;
     panel = modal.querySelector(".world-modal-panel");
     mapWrap = document.getElementById("world-map-wrap");
-    tooltip = document.getElementById("world-tooltip");
     detail = document.getElementById("world-detail");
     langsBox = document.getElementById("world-langs");
     statsRow = document.getElementById("world-stats-row");

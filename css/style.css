@@ -1806,9 +1806,14 @@ h3 {
   cursor: pointer;
 }
 
-.world-countries path.is-lit {
-  fill: #4a3a1e;
-  stroke: rgba(255, 214, 140, 0.85);
+.world-markers {
+  display: none; /* no dots: visits are shown as a heatmap on the countries themselves */
+}
+
+/* Visit heatmap painted on each country (JS sets --heat from aggregated GA visits; 0 visits = neutral) */
+.world-countries path.has-visits {
+  fill: var(--heat, #6b4f22);
+  stroke: rgba(255, 214, 140, 0.7);
 }
 
 .world-countries path.is-active {
@@ -1816,61 +1821,9 @@ h3 {
   stroke: #ffe2a3;
 }
 
-.world-countries path.has-visits {
-  fill: #6b4f22;
-}
-
-.world-markers circle.marker-halo {
-  fill: rgba(255, 193, 77, 0.18);
-  pointer-events: none;
-}
-
-.world-markers circle.marker-dot {
-  fill: #ffc14d;
-  stroke: #120e30;
-  stroke-width: 0.8;
-  pointer-events: none;
-}
-
-.world-markers g.marker {
-  cursor: pointer;
-}
-
-.world-markers g.marker.is-active circle.marker-dot {
-  fill: #fff3d1;
-}
-
-.world-markers g.marker.is-active circle.marker-halo {
-  fill: rgba(255, 226, 163, 0.38);
-}
-
-.world-tooltip {
-  position: absolute;
-  pointer-events: none;
-  z-index: 2;
-  padding: 0.4rem 0.65rem;
-  border-radius: 8px;
-  background: rgba(10, 7, 30, 0.94);
-  border: 1px solid rgba(255, 193, 77, 0.45);
-  color: var(--cream);
-  font-size: 0.8rem;
-  line-height: 1.35;
-  white-space: nowrap;
-  transform: translate(-50%, calc(-100% - 10px));
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-}
-
-.world-tooltip[hidden] {
-  display: none;
-}
-
-.world-tooltip b {
-  color: var(--gold);
-  font-weight: 500;
-}
-
 .world-detail {
-  min-height: 1.6em;
+  /* Fixed reserved space (3 lines on phones, 2 on larger screens) so changing the info never shifts the layout */
+  min-height: calc(3 * 1.62em);
   margin: 0.8rem 0 0.6rem;
   font-size: 0.92rem;
   color: var(--cream-muted);
