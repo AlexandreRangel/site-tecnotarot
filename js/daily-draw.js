@@ -1,4 +1,6 @@
-// Full 78-Card Bauhaus Daily Draw (Strictly 1 Card Per Local Day)
+// Full 78-Card Bauhaus Daily Draw
+// App-like flow: the page always opens with the deck face-down; each Draw shuffles,
+// then reveals a freshly drawn card and its reading. Nothing is restored on load.
 // Replicates the complete Reading Ficha from tarot-app (ReadingFichaView.swift)
 window.TecnoDailyDraw = (() => {
   const STORAGE_KEY = "tecnotarot_daily_v1";
@@ -9,38 +11,11 @@ window.TecnoDailyDraw = (() => {
   ];
 
   let drawnCardId = null;
+  let isShuffling = false;
+  const SHUFFLE_MS = 1050;
+  const REDUCED_SHUFFLE_MS = 220;
   let fichaUiCache = null;
   let fichaUiPromise = null;
-
-  function todayKey() {
-    const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
-  }
-
-  function readSaved() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return null;
-      const obj = JSON.parse(raw);
-      if (obj && obj.date === todayKey() && Number.isInteger(obj.cardId) && obj.cardId >= 0 && obj.cardId < 78) {
-        return obj.cardId;
-      }
-    } catch {
-      // ignore storage errors
-    }
-    return null;
-  }
-
-  function saveDraw(cardId) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ date: todayKey(), cardId }));
-    } catch {
-      // ignore storage errors
-    }
-  }
 
   function pad2(n) {
     return String(n).padStart(2, "0");
@@ -235,9 +210,8 @@ window.TecnoDailyDraw = (() => {
     drawnCardId = cardId;
     const backWrap = document.getElementById("daily-back-wrap");
     const revealWrap = document.getElementById("daily-reveal-wrap");
-    const idlePanel = document.getElementById("daily-panel-idle");
     const drawnPanel = document.getElementById("daily-panel-drawn");
-    if (!backWrap || !revealWrap || !idlePanel || !drawnPanel) return;
+    if (!backWrap || !revealWrap || !drawnPanel) return;
 
     const folder = pad2(cardId);
     const layerUrls = [
@@ -254,8 +228,10 @@ window.TecnoDailyDraw = (() => {
 
     backWrap.classList.add("hidden");
     revealWrap.classList.remove("hidden");
-    idlePanel.classList.add("hidden");
     drawnPanel.classList.remove("hidden");
+    drawnPanel.classList.remove("ficha-fade-in");
+    void drawnPanel.offsetWidth;
+    drawnPanel.classList.add("ficha-fade-in");
 
     const cardEl = document.getElementById("daily-parallax-card");
     if (cardEl) {
@@ -277,6 +253,13 @@ window.TecnoDailyDraw = (() => {
           tilt.classList.remove("card-reveal-anim");
           void tilt.offsetWidth;
           tilt.classList.add("card-reveal-anim");
+          // Drop the reveal animation when it ends so its filled transform
+          // does not override the 3D parallax tilt afterwards.
+          tilt.addEventListener(
+            "animationend",
+            () => tilt.classList.remove("card-reveal-anim"),
+            { once: true }
+          );
         }
       }
       if (window.TecnoParallax) window.TecnoParallax.attach(cardEl);
@@ -319,18 +302,84 @@ window.TecnoDailyDraw = (() => {
     });
   }
 
-  async function triggerDraw() {
-    const existing = readSaved();
-    if (existing !== null) {
-      await renderDrawnCard(existing, false);
-      focusDrawnCard();
-      return;
+  function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  function wait(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  function setControlsBusy(busy) {
+    const drawBtn = document.getElementById("daily-draw-btn");
+    const backBtn = document.getElementById("daily-deck-btn");
+    if (drawBtn) {
+      drawBtn.disabled = busy;
+      drawBtn.setAttribute("aria-busy", busy ? "true" : "false");
     }
+    if (backBtn) {
+      backBtn.disabled = busy;
+      backBtn.classList.toggle("is-shuffling", busy);
+    }
+  }
+
+  // Face-down deck on the table, no card and no reading revealed (initial state and re-draws)
+  function showFaceDownDeck() {
+    const backWrap = document.getElementById("daily-back-wrap");
+    const revealWrap = document.getElementById("daily-reveal-wrap");
+    const drawnPanel = document.getElementById("daily-panel-drawn");
+    if (backWrap) backWrap.classList.remove("hidden");
+    if (revealWrap) revealWrap.classList.add("hidden");
+    if (drawnPanel) drawnPanel.classList.add("hidden");
+    drawnCardId = null;
+    const live = document.getElementById("daily-live");
+    if (live) live.textContent = "";
+  }
+
+  function pickCard(previous) {
     const rand = new Uint32Array(1);
     crypto.getRandomValues(rand);
-    const picked = rand[0] % 78;
-    saveDraw(picked);
+    let picked = rand[0] % 78;
+    // A new draw should not repeat the card that was just on the table
+    if (previous !== null && picked === previous) picked = (picked + 1 + (rand[0] % 76)) % 78;
+    return picked;
+  }
+
+  async function triggerDraw() {
+    if (isShuffling) return;
+    isShuffling = true;
+    const previous = drawnCardId;
+    setControlsBusy(true);
+
+    // Bring the face-down deck back to the table (also for a re-draw) and shuffle it
+    showFaceDownDeck();
+    const deckBtn = document.getElementById("daily-deck-btn");
+    if (deckBtn) {
+      deckBtn.classList.remove("deck-return-anim");
+      if (previous !== null && !prefersReducedMotion()) {
+        void deckBtn.offsetWidth;
+        deckBtn.classList.add("deck-return-anim");
+      }
+      deckBtn.classList.add("is-shuffling");
+    }
+
+    const picked = pickCard(previous);
+    const folder = pad2(picked);
+    const preload = preloadImages([
+      "/assets/bauhaus/" + folder + "/l0.webp",
+      "/assets/bauhaus/" + folder + "/l1.webp",
+      "/assets/bauhaus/" + folder + "/l2.webp",
+      "/assets/bauhaus/" + folder + "/l3.webp",
+    ]);
+    await Promise.all([wait(prefersReducedMotion() ? REDUCED_SHUFFLE_MS : SHUFFLE_MS), preload]);
+
+    if (deckBtn) {
+      deckBtn.classList.remove("is-shuffling");
+      deckBtn.classList.remove("deck-return-anim");
+    }
     await renderDrawnCard(picked, true);
+    isShuffling = false;
+    setControlsBusy(false);
     focusDrawnCard();
     if (typeof gtag === "function") {
       gtag("event", "daily_card_draw", { card_id: picked });
@@ -360,13 +409,17 @@ window.TecnoDailyDraw = (() => {
     if (drawBtn) drawBtn.addEventListener("click", triggerDraw);
     bindDownloadCta();
 
-    const saved = readSaved();
-    if (saved !== null) {
-      renderDrawnCard(saved, false);
+    // Always start face-down, like the app: forget any card saved by the old
+    // "one card per day" behaviour so a returning visitor never lands on a drawn card.
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // ignore storage errors
     }
+    showFaceDownDeck();
 
     window.addEventListener("tecnotarot:langchange", updateCardText);
   }
 
-  return { init, triggerDraw, getDrawnId: () => drawnCardId };
+  return { init, triggerDraw, getDrawnId: () => drawnCardId, isShuffling: () => isShuffling };
 })();

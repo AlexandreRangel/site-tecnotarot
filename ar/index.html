@@ -368,9 +368,14 @@
               <!-- Card slot -->
               <div class="daily-card-slot">
                 <div id="daily-back-wrap">
-                  <button type="button" class="deck-back-btn" id="daily-deck-btn" aria-label="Draw your daily Bauhaus tarot card">
-                    <img src="/assets/bauhaus/back.webp" alt="Bauhaus Deck card back" loading="lazy" decoding="async">
-                    <span class="deck-back-overlay" data-i18n="daily.backPrompt">المس المجموعة لتكشف بطاقة Bauhaus لهذا اليوم</span>
+                  <button type="button" class="deck-back-btn deck-stack" id="daily-deck-btn" aria-label="Draw your daily Bauhaus tarot card">
+                    <span class="deck-stack-card deck-stack-card--3" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
+                    <span class="deck-stack-card deck-stack-card--2" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
+                    <span class="deck-stack-card deck-stack-card--1" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
+                    <span class="deck-stack-card deck-stack-card--0">
+                      <img src="/assets/bauhaus/back.webp" alt="Bauhaus Deck card back" width="933" height="1600" loading="lazy" decoding="async">
+                      <span class="deck-back-overlay" data-i18n="daily.backPrompt">المس المجموعة لتكشف بطاقة Bauhaus لهذا اليوم</span>
+                    </span>
                   </button>
                 </div>
 
@@ -385,9 +390,11 @@
               <!-- Idle / Drawn reading panel -->
               <div class="daily-panel">
                 <p class="visually-hidden" id="daily-live" role="status" aria-live="polite" aria-atomic="true"></p>
-                <div id="daily-panel-idle">
+                <div class="daily-draw-actions">
                   <button type="button" class="btn btn-primary" id="daily-draw-btn" data-i18n="daily.drawButton">اسحب بطاقتي اليومية</button>
                 </div>
+
+                <div id="daily-panel-idle" aria-hidden="true"></div>
 
                 <div id="daily-panel-drawn" class="hidden">
                   <article class="ficha-paper" id="daily-ficha" aria-label="Card reading"></article>

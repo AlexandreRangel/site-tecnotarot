@@ -3033,3 +3033,173 @@ html[dir="rtl"] .parallax-card {
     min-height: 36px;
   }
 }
+
+/* ==========================================================================
+   Face-down deck stack + shuffle (app-like draw flow)
+   ========================================================================== */
+#daily-panel-idle:empty {
+  display: none;
+}
+
+.daily-draw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+#daily-draw-btn[disabled] {
+  cursor: progress;
+  opacity: 0.78;
+}
+
+.deck-back-btn.deck-stack {
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.deck-stack-card {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  background: #f3ead2;
+  box-shadow:
+    0 0 0 1px rgba(255, 236, 190, 0.55),
+    0 1px 0 rgba(120, 90, 30, 0.35),
+    0 14px 34px rgba(4, 2, 18, 0.55);
+  transform-origin: 50% 85%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.deck-stack-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.deck-stack-card--3 { transform: translate(3.4%, 2.4%) rotate(2.4deg);  z-index: 1; filter: brightness(0.8) saturate(0.92); }
+.deck-stack-card--2 { transform: translate(2.3%, 1.6%) rotate(1.6deg); z-index: 2; filter: brightness(0.87) saturate(0.96); }
+.deck-stack-card--1 { transform: translate(1.2%, 0.8%) rotate(0.8deg);  z-index: 3; filter: brightness(0.94); }
+.deck-stack-card--0 {
+  transform: translate(0, 0) rotate(0deg);
+  z-index: 4;
+  box-shadow:
+    0 0 0 1px rgba(255, 236, 190, 0.7),
+    0 22px 52px rgba(4, 2, 18, 0.7),
+    0 0 44px rgba(255, 193, 77, 0.2);
+}
+
+.deck-back-btn.deck-stack:hover:not([disabled]) {
+  transform: translateY(-6px);
+  box-shadow: none;
+}
+.deck-back-btn.deck-stack:hover:not([disabled]) .deck-stack-card--3 { transform: translate(4.4%, 3.1%) rotate(3.2deg); }
+.deck-back-btn.deck-stack:hover:not([disabled]) .deck-stack-card--2 { transform: translate(3%, 2.1%) rotate(2.1deg); }
+.deck-back-btn.deck-stack:hover:not([disabled]) .deck-stack-card--1 { transform: translate(1.6%, 1.1%) rotate(1.1deg); }
+.deck-back-btn.deck-stack:hover:not([disabled]) .deck-stack-card--0 { transform: translate(-0.6%, -0.8%) rotate(-0.4deg); }
+
+.deck-back-btn.deck-stack:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 10px;
+}
+
+.deck-back-btn.deck-stack[disabled] {
+  cursor: progress;
+}
+
+/* Shuffle: the pile splits into two halves that riffle back together */
+.deck-stack.is-shuffling,
+.deck-stack.is-shuffling:hover {
+  transform: none;
+  pointer-events: none;
+}
+.deck-stack.is-shuffling .deck-stack-card { transition: none; }
+
+.deck-stack.is-shuffling .deck-stack-card--0 { animation: deckShuffleA 1.05s cubic-bezier(0.45, 0, 0.25, 1) both; }
+.deck-stack.is-shuffling .deck-stack-card--2 { animation: deckShuffleA 1.05s cubic-bezier(0.45, 0, 0.25, 1) 0.04s both; }
+.deck-stack.is-shuffling .deck-stack-card--1 { animation: deckShuffleB 1.05s cubic-bezier(0.45, 0, 0.25, 1) 0.02s both; }
+.deck-stack.is-shuffling .deck-stack-card--3 { animation: deckShuffleB 1.05s cubic-bezier(0.45, 0, 0.25, 1) 0.06s both; }
+
+.deck-stack.is-shuffling .deck-back-overlay {
+  animation: deckOverlayDip 1.05s ease both;
+}
+
+@keyframes deckShuffleA {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  18%  { transform: translate(-9%, -3.5%) rotate(-3.5deg); }
+  36%  { transform: translate(-7%, 0.5%) rotate(-2deg); }
+  52%  { transform: translate(-1%, -5%) rotate(1deg); }
+  66%  { transform: translate(-6%, -1.5%) rotate(-2.5deg); }
+  82%  { transform: translate(-1.5%, -2%) rotate(-0.6deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes deckShuffleB {
+  0%   { transform: translate(1.2%, 0.8%) rotate(0.8deg); }
+  18%  { transform: translate(10%, -2.5%) rotate(3.5deg); }
+  36%  { transform: translate(8%, 1.5%) rotate(2.2deg); }
+  52%  { transform: translate(2%, -3.5%) rotate(-0.8deg); }
+  66%  { transform: translate(7%, -0.5%) rotate(2.5deg); }
+  82%  { transform: translate(2.5%, -1%) rotate(1deg); }
+  100% { transform: translate(1.2%, 0.8%) rotate(0.8deg); }
+}
+
+@keyframes deckOverlayDip {
+  0%, 100% { opacity: 1; }
+  12%, 86% { opacity: 0; }
+}
+
+/* Re-draw: the face-down deck settles back onto the table */
+.deck-stack.deck-return-anim {
+  animation: deckReturn 0.32s ease-out both;
+}
+@keyframes deckReturn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Reveal: card turns over from its back, then the 3D parallax tilt takes over */
+.parallax-card .parallax-tilt.card-reveal-anim {
+  animation: cardFlipReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes cardFlipReveal {
+  0%   { opacity: 0; transform: perspective(1400px) rotateY(-88deg) scale(0.96); }
+  45%  { opacity: 1; }
+  100% { opacity: 1; transform: perspective(1400px) rotateY(0deg) scale(1); }
+}
+
+#daily-panel-drawn.ficha-fade-in {
+  animation: fichaFadeIn 0.6s ease 0.15s both;
+}
+@keyframes fichaFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-stack-card,
+  .deck-back-btn.deck-stack { transition: none; }
+  .deck-stack.is-shuffling .deck-stack-card,
+  .deck-stack.is-shuffling .deck-back-overlay,
+  .deck-stack.deck-return-anim,
+  .parallax-card .parallax-tilt.card-reveal-anim,
+  #daily-panel-drawn.ficha-fade-in { animation: none; }
+  .deck-back-btn.deck-stack:hover:not([disabled]) { transform: none; }
+}
+
+/* Room for the offset stack inside the table (table-surface clips overflow) */
+#daily-back-wrap {
+  box-sizing: border-box;
+  padding: 4px 5.5% 3.5% 1%;
+}
+[dir="rtl"] #daily-back-wrap {
+  padding: 4px 1% 3.5% 5.5%;
+}
