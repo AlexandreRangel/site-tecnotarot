@@ -1,0 +1,152 @@
+{
+ "ar": {
+  "0": "الأحمق",
+  "3": "الإمبراطورة",
+  "17": "النجمة"
+ },
+ "cs": {
+  "0": "Blázen",
+  "3": "Císařovna",
+  "17": "Hvězda"
+ },
+ "da": {
+  "0": "Narren",
+  "3": "Kejserinden",
+  "17": "Stjernen"
+ },
+ "de": {
+  "0": "Der Narr",
+  "3": "Die Herrscherin",
+  "17": "Der Stern"
+ },
+ "el": {
+  "0": "Ο Τρελός",
+  "3": "Η Αυτοκράτειρα",
+  "17": "Το Αστέρι"
+ },
+ "en": {
+  "0": "The Fool",
+  "3": "The Empress",
+  "17": "The Star"
+ },
+ "es": {
+  "0": "El Loco",
+  "3": "La Emperatriz",
+  "17": "La Estrella"
+ },
+ "fi": {
+  "0": "Narri",
+  "3": "Keisarinna",
+  "17": "Tähti"
+ },
+ "fr": {
+  "0": "Le Fou",
+  "3": "L'Impératrice",
+  "17": "L'Étoile"
+ },
+ "he": {
+  "0": "השוטה",
+  "3": "הקיסרית",
+  "17": "הכוכב"
+ },
+ "hi": {
+  "0": "मूर्ख",
+  "3": "साम्राज्ञी",
+  "17": "तारा"
+ },
+ "hu": {
+  "0": "A Bolond",
+  "3": "A Császárnő",
+  "17": "A Csillag"
+ },
+ "id": {
+  "0": "Si Bodoh",
+  "3": "Sang Permaisuri",
+  "17": "Bintang"
+ },
+ "it": {
+  "0": "Il Matto",
+  "3": "L'Imperatrice",
+  "17": "La Stella"
+ },
+ "ja": {
+  "0": "愚者",
+  "3": "女帝",
+  "17": "星"
+ },
+ "ko": {
+  "0": "바보",
+  "3": "여황제",
+  "17": "별"
+ },
+ "ms": {
+  "0": "Si Bodoh",
+  "3": "Maharani",
+  "17": "Bintang"
+ },
+ "nb": {
+  "0": "Narren",
+  "3": "Keiserinnen",
+  "17": "Stjernen"
+ },
+ "nl": {
+  "0": "De Dwaas",
+  "3": "De Keizerin",
+  "17": "De Ster"
+ },
+ "pl": {
+  "0": "Głupiec",
+  "3": "Cesarzowa",
+  "17": "Gwiazda"
+ },
+ "pt-BR": {
+  "0": "O Louco",
+  "3": "A Imperatriz",
+  "17": "A Estrela"
+ },
+ "ro": {
+  "0": "Nebunul",
+  "3": "Împărăteasa",
+  "17": "Steaua"
+ },
+ "ru": {
+  "0": "Шут",
+  "3": "Императрица",
+  "17": "Звезда"
+ },
+ "sv": {
+  "0": "Narren",
+  "3": "Kejsarinnan",
+  "17": "Stjärnan"
+ },
+ "th": {
+  "0": "คนโง่",
+  "3": "จักรพรรดินี",
+  "17": "ดวงดาว"
+ },
+ "tr": {
+  "0": "Deli",
+  "3": "İmparatoriçe",
+  "17": "Yıldız"
+ },
+ "uk": {
+  "0": "Блазень",
+  "3": "Імператриця",
+  "17": "Зірка"
+ },
+ "vi": {
+  "0": "Chàng Khờ",
+  "3": "Hoàng Hậu",
+  "17": "Ngôi Sao"
+ },
+ "zh-Hans": {
+  "0": "愚人",
+  "3": "皇后",
+  "17": "星星"
+ },
+ "zh-Hant": {
+  "0": "愚者",
+  "3": "皇后",
+  "17": "星星"
+ }
+}

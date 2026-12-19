@@ -5,7 +5,10 @@
  *
  * Outputs:
  *   - data/ficha-ui.json (UI labels for all 30 site locales)
- *   - data/cards/<locale>.json (78 cards with full sectioned readings per locale)
+ *   - data/showcase-titles.json (only the 3 showcase card titles per locale, for the static pages)
+ *   - <CARDS_PRIVATE_DIR>/<locale>.json: full readings, written OUTSIDE the site repo
+ *     (default /workspace/tecnotarot-private/cards) because the public site no longer
+ *     ships the readings bank; the draw Worker reads them from KV.
  */
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, readdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -16,7 +19,12 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 const TAROT_REPO = process.env.TAROT_APP_REPO || "/workspace/tarot-app";
-const CARDS_OUT_DIR = resolve(ROOT, "data/cards");
+const CARDS_OUT_DIR = resolve(process.env.CARDS_PRIVATE_DIR || "/workspace/tecnotarot-private/cards");
+const SHOWCASE_TITLES_OUT = resolve(ROOT, "data/showcase-titles.json");
+const SHOWCASE_IDS = [0, 3, 17];
+if (CARDS_OUT_DIR === ROOT || CARDS_OUT_DIR.startsWith(ROOT + "/")) {
+  throw new Error("CARDS_PRIVATE_DIR must be outside the site repo: " + CARDS_OUT_DIR);
+}
 const FICHA_UI_OUT = resolve(ROOT, "data/ficha-ui.json");
 
 const languages = JSON.parse(readFileSync(resolve(ROOT, "i18n/languages.json"), "utf8"));
@@ -289,11 +297,24 @@ try {
       },
     };
   }
+  if (existsSync(FICHA_UI_OUT)) {
+    try {
+      const prev = JSON.parse(readFileSync(FICHA_UI_OUT, "utf8"));
+      for (const loc of Object.keys(fichaUi)) {
+        for (const key of ["fullInAppNotice", "rateLimited", "drawError"]) {
+          if (prev[loc] && typeof prev[loc][key] === "string") fichaUi[loc][key] = prev[loc][key];
+        }
+      }
+    } catch {
+      // ignore unreadable previous file
+    }
+  }
   mkdirSync(dirname(FICHA_UI_OUT), { recursive: true });
   writeFileSync(FICHA_UI_OUT, JSON.stringify(fichaUi, null, 2) + "\n", "utf8");
 
-  // 2. Build data/cards/<locale>.json for all 30 locales
+  // 2. Build the private full-readings files (outside the repo) for all 30 locales
   mkdirSync(CARDS_OUT_DIR, { recursive: true });
+  const showcaseTitles = {};
   const enEssencia = JSON.parse(readFileSync(join(textosRoot, "en/ficha/essencia.json"), "utf8")).cartas || {};
 
   let totalCards = 0;
@@ -358,8 +379,12 @@ try {
     if (cards.length !== 78) {
       throw new Error(`Expected 78 cards for ${loc}, got ${cards.length}`);
     }
+    const names = Object.fromEntries(cards.map((c) => [c.id, c.name]));
+    showcaseTitles[loc] = Object.fromEntries(SHOWCASE_IDS.map((id) => [String(id), names[id]]));
     writeFileSync(resolve(CARDS_OUT_DIR, `${loc}.json`), JSON.stringify(cards) + "\n", "utf8");
   }
+
+  writeFileSync(SHOWCASE_TITLES_OUT, JSON.stringify(showcaseTitles, null, 1) + "\n", "utf8");
 
   console.log(`Synced ${totalCards} cards across ${languages.length} locales.`);
   console.log(`  6+ sections: ${fullSplitCount}/${totalCards}, light/shadow split: ${lightShadowSplitCount}/${totalCards}, question split: ${questionSplitCount}/${totalCards}, fallback: ${fallbackCount}`);

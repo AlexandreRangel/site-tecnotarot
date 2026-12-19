@@ -1,4 +1,4 @@
-// 30-Language i18n Engine + Static-URL Router + Lazy Card Data Loader
+// 30-Language i18n Engine + Static-URL Router
 window.TecnoI18n = (() => {
   const STORAGE_KEY = "tecnotarot_lang_v1";
   let languages = [];
@@ -6,7 +6,7 @@ window.TecnoI18n = (() => {
   let currentDict = null;
   let currentLang = "en";
   const dictCache = new Map();
-  const cardsCache = new Map();
+  const showcaseTitlesCache = new Map();
 
   function getNested(obj, path) {
     return path.split(".").reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), obj);
@@ -37,16 +37,17 @@ window.TecnoI18n = (() => {
     }
   }
 
-  async function loadCards(code) {
-    if (cardsCache.has(code)) return cardsCache.get(code);
+  // Only the 3 showcase card titles (ids 0, 3, 17) per locale. The readings
+  // themselves are served one card at a time by the draw Worker.
+  async function loadShowcaseTitles(code) {
+    if (showcaseTitlesCache.size) return showcaseTitlesCache.get(code) || {};
     try {
-      const data = await fetchJson(`/data/cards/${code}.json`);
-      cardsCache.set(code, data);
-      return data;
+      const data = await fetchJson("/data/showcase-titles.json");
+      Object.entries(data || {}).forEach(([k, v]) => showcaseTitlesCache.set(k, v));
     } catch {
-      if (code !== "en") return loadCards("en");
-      return [];
+      // titles stay as pre-rendered in the static page
     }
+    return showcaseTitlesCache.get(code) || {};
   }
 
   function langUrl(code) {
@@ -92,13 +93,11 @@ window.TecnoI18n = (() => {
     if (metaDesc && typeof descVal === "string") metaDesc.setAttribute("content", descVal);
   }
 
-  function updateShowcaseTitles(cards) {
-    if (!Array.isArray(cards) || !cards.length) return;
-    const byId = new Map(cards.map((c) => [c.id, c]));
+  function updateShowcaseTitles(titles) {
+    if (!titles || typeof titles !== "object") return;
     document.querySelectorAll("[data-card-title-id]").forEach((el) => {
-      const id = Number(el.getAttribute("data-card-title-id"));
-      const card = byId.get(id);
-      if (card && card.name) el.textContent = card.name;
+      const name = titles[el.getAttribute("data-card-title-id")];
+      if (name) el.textContent = name;
     });
   }
 
@@ -168,14 +167,14 @@ window.TecnoI18n = (() => {
     document.documentElement.dir = meta.dir || "ltr";
 
     currentDict = await loadDict(currentLang);
-    const cards = await loadCards(currentLang);
+    const titles = await loadShowcaseTitles(currentLang);
 
     applyDomTranslations();
-    updateShowcaseTitles(cards);
+    updateShowcaseTitles(titles);
     renderPicker();
 
     window.dispatchEvent(new CustomEvent("tecnotarot:langchange", {
-      detail: { lang: currentLang, meta, cards }
+      detail: { lang: currentLang, meta }
     }));
   }
 
@@ -312,7 +311,5 @@ window.TecnoI18n = (() => {
     setLanguage,
     langUrl,
     getLang: () => currentLang,
-    getCards: () => cardsCache.get(currentLang) || cardsCache.get("en") || [],
-    loadCards,
   };
 })();

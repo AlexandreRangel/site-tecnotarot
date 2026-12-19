@@ -16,6 +16,12 @@ window.TecnoDailyDraw = (() => {
   const REDUCED_SHUFFLE_MS = 220;
   let fichaUiCache = null;
   let fichaUiPromise = null;
+  // Drawn card payloads returned by the Cloudflare Worker, keyed by locale.
+  // The full readings bank is no longer shipped as static JSON.
+  const DRAW_ENDPOINT = "https://tecnotarot-draw.rangel-ce2.workers.dev/draw";
+  const DRAW_TIMEOUT_MS = 12000;
+  let drawnCard = null; // { lang, card, fullInApp }
+  let lastDrawnId = null; // last card shown, kept across re-draws so it is not repeated
 
   function pad2(n) {
     return String(n).padStart(2, "0");
@@ -115,7 +121,7 @@ window.TecnoDailyDraw = (() => {
     return out;
   }
 
-  function renderFicha(card, ui, locale) {
+  function renderFicha(card, ui, locale, options) {
     const root = document.getElementById("daily-ficha");
     if (!root) return;
 
@@ -148,6 +154,16 @@ window.TecnoDailyDraw = (() => {
       : card.teaser
       ? [{ kind: "about", paragraphs: [card.teaser] }]
       : [];
+
+    const fullInApp = Boolean(options && options.fullInApp);
+    const noticeText = ui.fullInAppNotice || "The complete reading is available in the Tecno Tarot app.";
+    const noticeHtml = fullInApp
+      ? `
+      <aside class="ficha-app-note">
+        <span class="ficha-app-note-mark" aria-hidden="true">✦</span>
+        <p><a class="ficha-app-note-link" href="#download">${escapeHtml(noticeText)}</a></p>
+      </aside>`
+      : "";
 
     const sectionsHtml = sections
       .map((sec) => {
@@ -202,12 +218,98 @@ window.TecnoDailyDraw = (() => {
       </header>
       <div class="ficha-sections">
         ${sectionsHtml}
-      </div>
+      </div>${noticeHtml}
     `;
+    bindAppNoteLink(root);
+  }
+
+  function scrollToDownload(target) {
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    const firstLink = target.querySelector("a, button") || target;
+    if (!firstLink.hasAttribute("tabindex") && firstLink === target) {
+      target.setAttribute("tabindex", "-1");
+    }
+    setTimeout(() => firstLink.focus({ preventScroll: true }), 450);
+  }
+
+  function bindAppNoteLink(root) {
+    const link = root.querySelector(".ficha-app-note-link");
+    if (!link) return;
+    link.addEventListener("click", (e) => {
+      const target = document.getElementById("download");
+      if (!target) return;
+      e.preventDefault();
+      scrollToDownload(target);
+    });
+  }
+
+  // Message shown in the reading area when the draw cannot be completed
+  // (rate limit or network failure). The deck stays face-down.
+  function renderDrawMessage(text, locale) {
+    const root = document.getElementById("daily-ficha");
+    const drawnPanel = document.getElementById("daily-panel-drawn");
+    if (!root || !drawnPanel) return;
+    root.classList.toggle("ficha-no-track", NO_TRACK_LOCALES.has(locale));
+    root.innerHTML = `
+      <div class="ficha-draw-message" role="alert">
+        <span class="ficha-app-note-mark" aria-hidden="true">✦</span>
+        <p>${escapeHtml(text)}</p>
+      </div>`;
+    drawnPanel.classList.remove("hidden");
+    drawnPanel.classList.add("ficha-message-only");
+    drawnPanel.classList.remove("ficha-fade-in");
+    void drawnPanel.offsetWidth;
+    drawnPanel.classList.add("ficha-fade-in");
+  }
+
+  class DrawError extends Error {
+    constructor(kind) {
+      super(kind);
+      this.kind = kind;
+    }
+  }
+
+  // Ask the Worker for one freshly drawn card (drawn on the server), with only
+  // the site portion of its reading (~first 5 of 7 sections).
+  async function requestDraw(locale, excludeId) {
+    const url = new URL(DRAW_ENDPOINT);
+    url.searchParams.set("lang", locale);
+    if (excludeId !== null && excludeId !== undefined) url.searchParams.set("exclude", String(excludeId));
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), DRAW_TIMEOUT_MS) : null;
+    let res;
+    try {
+      res = await fetch(url.toString(), {
+        method: "GET",
+        cache: "no-store",
+        credentials: "omit",
+        signal: controller ? controller.signal : undefined,
+      });
+    } catch {
+      throw new DrawError("network");
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+    if (res.status === 429) throw new DrawError("rate");
+    if (!res.ok) throw new DrawError("network");
+    let data;
+    try {
+      data = await res.json();
+    } catch {
+      throw new DrawError("network");
+    }
+    const card = data && data.card;
+    if (!card || typeof card.id !== "number" || card.id < 0 || card.id > 77) throw new DrawError("network");
+    return {
+      lang: data.lang || locale,
+      card,
+      fullInApp: Boolean(data.fullInApp || card.fullInApp),
+    };
   }
 
   async function renderDrawnCard(cardId, animate = false) {
     drawnCardId = cardId;
+    lastDrawnId = cardId;
     const backWrap = document.getElementById("daily-back-wrap");
     const revealWrap = document.getElementById("daily-reveal-wrap");
     const drawnPanel = document.getElementById("daily-panel-drawn");
@@ -229,6 +331,7 @@ window.TecnoDailyDraw = (() => {
     backWrap.classList.add("hidden");
     revealWrap.classList.remove("hidden");
     drawnPanel.classList.remove("hidden");
+    drawnPanel.classList.remove("ficha-message-only");
     drawnPanel.classList.remove("ficha-fade-in");
     void drawnPanel.offsetWidth;
     drawnPanel.classList.add("ficha-fade-in");
@@ -273,14 +376,8 @@ window.TecnoDailyDraw = (() => {
     const allUi = await loadFichaUi();
     const locale = window.TecnoI18n ? window.TecnoI18n.getLang() : "en";
     const ui = allUi[locale] || allUi.en || {};
-    const cards = window.TecnoI18n ? window.TecnoI18n.getCards() : [];
-    const card = cards.find((c) => c.id === drawnCardId) || {
-      id: drawnCardId,
-      name: `Card #${drawnCardId}`,
-      arcana: drawnCardId < 22 ? "maior" : "menor",
-      numero: drawnCardId,
-      sections: [],
-    };
+    if (!drawnCard || drawnCard.card.id !== drawnCardId) return;
+    const card = drawnCard.card;
 
     const ribbonEl = document.getElementById("daily-card-ribbon");
     if (ribbonEl) ribbonEl.textContent = card.name;
@@ -288,7 +385,7 @@ window.TecnoDailyDraw = (() => {
     if (numEl) numEl.textContent = window.TecnoCardTitles ? window.TecnoCardTitles.numberFor(drawnCardId) : "";
     if (window.TecnoCardTitles) window.TecnoCardTitles.fitAll();
 
-    renderFicha(card, ui, locale);
+    renderFicha(card, ui, locale, { fullInApp: drawnCard.fullInApp });
   }
 
   function focusDrawnCard() {
@@ -332,24 +429,36 @@ window.TecnoDailyDraw = (() => {
     if (revealWrap) revealWrap.classList.add("hidden");
     if (drawnPanel) drawnPanel.classList.add("hidden");
     drawnCardId = null;
+    drawnCard = null;
+    const msgPanel = document.getElementById("daily-panel-drawn");
+    if (msgPanel) msgPanel.classList.remove("ficha-message-only");
     const live = document.getElementById("daily-live");
     if (live) live.textContent = "";
-  }
-
-  function pickCard(previous) {
-    const rand = new Uint32Array(1);
-    crypto.getRandomValues(rand);
-    let picked = rand[0] % 78;
-    // A new draw should not repeat the card that was just on the table
-    if (previous !== null && picked === previous) picked = (picked + 1 + (rand[0] % 76)) % 78;
-    return picked;
   }
 
   async function triggerDraw() {
     if (isShuffling) return;
     isShuffling = true;
-    const previous = drawnCardId;
+    const previous = drawnCardId !== null ? drawnCardId : null;
+    const excludeId = previous !== null ? previous : lastDrawnId;
     setControlsBusy(true);
+
+    // Ask the Worker right away, so the card arrives while the deck is shuffling
+    const locale = window.TecnoI18n ? window.TecnoI18n.getLang() : "en";
+    const drawRequest = requestDraw(locale, excludeId).then(
+      async (result) => {
+        // Start decoding the card layers as soon as the draw arrives, during the shuffle
+        const folder = pad2(result.card.id);
+        preloadImages([
+          "/assets/bauhaus/" + folder + "/l0.webp",
+          "/assets/bauhaus/" + folder + "/l1.webp",
+          "/assets/bauhaus/" + folder + "/l2.webp",
+          "/assets/bauhaus/" + folder + "/l3.webp",
+        ]);
+        return { result };
+      },
+      (error) => ({ error })
+    );
 
     // Bring the face-down deck back to the table (also for a re-draw) and shuffle it
     showFaceDownDeck();
@@ -363,20 +472,37 @@ window.TecnoDailyDraw = (() => {
       deckBtn.classList.add("is-shuffling");
     }
 
-    const picked = pickCard(previous);
-    const folder = pad2(picked);
-    const preload = preloadImages([
-      "/assets/bauhaus/" + folder + "/l0.webp",
-      "/assets/bauhaus/" + folder + "/l1.webp",
-      "/assets/bauhaus/" + folder + "/l2.webp",
-      "/assets/bauhaus/" + folder + "/l3.webp",
-    ]);
-    await Promise.all([wait(prefersReducedMotion() ? REDUCED_SHUFFLE_MS : SHUFFLE_MS), preload]);
+    await wait(prefersReducedMotion() ? REDUCED_SHUFFLE_MS : SHUFFLE_MS);
+    const outcome = await drawRequest;
 
     if (deckBtn) {
       deckBtn.classList.remove("is-shuffling");
       deckBtn.classList.remove("deck-return-anim");
     }
+
+    if (outcome.error) {
+      const allUi = await loadFichaUi();
+      const uiLocale = window.TecnoI18n ? window.TecnoI18n.getLang() : locale;
+      const ui = allUi[uiLocale] || allUi.en || {};
+      const rate = outcome.error instanceof DrawError && outcome.error.kind === "rate";
+      const text = rate
+        ? ui.rateLimited || "Too many draws in a short time. Please wait a few minutes and try again."
+        : ui.drawError || "The card could not be drawn right now. Please try again in a moment.";
+      renderDrawMessage(text, uiLocale);
+      isShuffling = false;
+      setControlsBusy(false);
+      return;
+    }
+
+    drawnCard = outcome.result;
+    const picked = drawnCard.card.id;
+    const folder = pad2(picked);
+    await preloadImages([
+      "/assets/bauhaus/" + folder + "/l0.webp",
+      "/assets/bauhaus/" + folder + "/l1.webp",
+      "/assets/bauhaus/" + folder + "/l2.webp",
+      "/assets/bauhaus/" + folder + "/l3.webp",
+    ]);
     await renderDrawnCard(picked, true);
     isShuffling = false;
     setControlsBusy(false);
@@ -393,12 +519,7 @@ window.TecnoDailyDraw = (() => {
       const target = document.getElementById("download");
       if (!target) return;
       e.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "center" });
-      const firstLink = target.querySelector("a, button") || target;
-      if (!firstLink.hasAttribute("tabindex") && firstLink === target) {
-        target.setAttribute("tabindex", "-1");
-      }
-      setTimeout(() => firstLink.focus({ preventScroll: true }), 450);
+      scrollToDownload(target);
     });
   }
 

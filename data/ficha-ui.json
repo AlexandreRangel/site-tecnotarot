@@ -26,7 +26,10 @@
       "agua": "Water",
       "terra": "Earth",
       "ar": "Air"
-    }
+    },
+    "fullInAppNotice": "The complete reading is available in the Tecno Tarot app.",
+    "rateLimited": "Too many draws in a short time. Please wait a few minutes and try again.",
+    "drawError": "The card could not be drawn right now. Please try again in a moment."
   },
   "pt-BR": {
     "kicker": "Carta única",
@@ -55,7 +58,10 @@
       "agua": "Água",
       "terra": "Terra",
       "ar": "Ar"
-    }
+    },
+    "fullInAppNotice": "A leitura completa está disponível no app Tecno Tarot.",
+    "rateLimited": "Muitas tiragens em pouco tempo. Aguarde alguns minutos e tente de novo.",
+    "drawError": "Não foi possível tirar a carta agora. Tente de novo em instantes."
   },
   "es": {
     "kicker": "Carta única",
@@ -84,7 +90,10 @@
       "agua": "Agua",
       "terra": "Tierra",
       "ar": "Aire"
-    }
+    },
+    "fullInAppNotice": "La lectura completa está disponible en la app Tecno Tarot.",
+    "rateLimited": "Demasiadas tiradas en poco tiempo. Espera unos minutos e inténtalo de nuevo.",
+    "drawError": "No se pudo sacar la carta ahora. Inténtalo de nuevo en un momento."
   },
   "fr": {
     "kicker": "Carte seule",
@@ -113,7 +122,10 @@
       "agua": "Eau",
       "terra": "Terre",
       "ar": "Air"
-    }
+    },
+    "fullInAppNotice": "La lecture complète est disponible dans l’app Tecno Tarot.",
+    "rateLimited": "Trop de tirages en peu de temps. Patientez quelques minutes et réessayez.",
+    "drawError": "Impossible de tirer la carte pour le moment. Réessayez dans un instant."
   },
   "de": {
     "kicker": "Einzelkarte",
@@ -142,7 +154,10 @@
       "agua": "Wasser",
       "terra": "Erde",
       "ar": "Luft"
-    }
+    },
+    "fullInAppNotice": "Die vollständige Deutung gibt es in der App Tecno Tarot.",
+    "rateLimited": "Zu viele Ziehungen in kurzer Zeit. Bitte warte ein paar Minuten und versuche es erneut.",
+    "drawError": "Die Karte konnte gerade nicht gezogen werden. Bitte versuche es gleich noch einmal."
   },
   "it": {
     "kicker": "Singola carta",
@@ -171,7 +186,10 @@
       "agua": "Acqua",
       "terra": "Terra",
       "ar": "Aria"
-    }
+    },
+    "fullInAppNotice": "La lettura completa è disponibile nell’app Tecno Tarot.",
+    "rateLimited": "Troppe estrazioni in poco tempo. Attendi qualche minuto e riprova.",
+    "drawError": "Non è stato possibile estrarre la carta ora. Riprova tra poco."
   },
   "nl": {
     "kicker": "Enkele kaart",
@@ -200,7 +218,10 @@
       "agua": "Water",
       "terra": "Aarde",
       "ar": "Lucht"
-    }
+    },
+    "fullInAppNotice": "De volledige duiding vind je in de app Tecno Tarot.",
+    "rateLimited": "Te veel trekkingen in korte tijd. Wacht een paar minuten en probeer het opnieuw.",
+    "drawError": "De kaart kon nu niet worden getrokken. Probeer het zo meteen opnieuw."
   },
   "ru": {
     "kicker": "Одна карта",
@@ -229,7 +250,10 @@
       "agua": "Вода",
       "terra": "Земля",
       "ar": "Воздух"
-    }
+    },
+    "fullInAppNotice": "Полное толкование доступно в приложении Tecno Tarot.",
+    "rateLimited": "Слишком много вытягиваний за короткое время. Подождите несколько минут и попробуйте снова.",
+    "drawError": "Сейчас не удалось вытянуть карту. Попробуйте ещё раз чуть позже."
   },
   "ja": {
     "kicker": "1枚のカード",
@@ -258,7 +282,10 @@
       "agua": "水",
       "terra": "地",
       "ar": "風"
-    }
+    },
+    "fullInAppNotice": "完全なリーディングはTecno Tarotアプリでご覧いただけます。",
+    "rateLimited": "短い時間に何度もカードが引かれました。数分待ってからもう一度お試しください。",
+    "drawError": "今はカードを引けませんでした。少し時間をおいてもう一度お試しください。"
   },
   "ko": {
     "kicker": "한 장의 카드",
@@ -287,7 +314,10 @@
       "agua": "물",
       "terra": "흙",
       "ar": "공기"
-    }
+    },
+    "fullInAppNotice": "전체 리딩은 Tecno Tarot 앱에서 볼 수 있습니다.",
+    "rateLimited": "짧은 시간에 너무 많이 뽑았습니다. 몇 분 기다린 뒤 다시 시도해 주세요.",
+    "drawError": "지금은 카드를 뽑을 수 없습니다. 잠시 후 다시 시도해 주세요."
   },
   "zh-Hans": {
     "kicker": "单张牌",
@@ -316,7 +346,10 @@
       "agua": "水",
       "terra": "土",
       "ar": "风"
-    }
+    },
+    "fullInAppNotice": "完整解读可在 Tecno Tarot 应用中阅读。",
+    "rateLimited": "短时间内抽牌次数过多。请稍等几分钟后再试。",
+    "drawError": "现在无法抽取卡牌。请稍后再试。"
   },
   "zh-Hant": {
     "kicker": "單張牌",
@@ -345,7 +378,10 @@
       "agua": "水",
       "terra": "土",
       "ar": "風"
-    }
+    },
+    "fullInAppNotice": "完整解讀可在 Tecno Tarot App 中閱讀。",
+    "rateLimited": "短時間內抽牌次數過多。請稍等幾分鐘後再試。",
+    "drawError": "現在無法抽取牌卡。請稍後再試。"
   },
   "ar": {
     "kicker": "ورقة واحدة",
@@ -374,7 +410,10 @@
       "agua": "الماء",
       "terra": "الأرض",
       "ar": "الهواء"
-    }
+    },
+    "fullInAppNotice": "القراءة الكاملة متاحة في تطبيق Tecno Tarot.",
+    "rateLimited": "عمليات سحب كثيرة في وقت قصير. انتظر بضع دقائق ثم حاول مرة أخرى.",
+    "drawError": "تعذّر سحب البطاقة الآن. حاول مرة أخرى بعد قليل."
   },
   "tr": {
     "kicker": "Tek kart",
@@ -403,7 +442,10 @@
       "agua": "Su",
       "terra": "Toprak",
       "ar": "Hava"
-    }
+    },
+    "fullInAppNotice": "Okumanın tamamı Tecno Tarot uygulamasında.",
+    "rateLimited": "Kısa sürede çok fazla çekim yapıldı. Birkaç dakika bekleyip yeniden deneyin.",
+    "drawError": "Kart şu anda çekilemedi. Lütfen biraz sonra yeniden deneyin."
   },
   "pl": {
     "kicker": "Pojedyncza karta",
@@ -432,7 +474,10 @@
       "agua": "Woda",
       "terra": "Ziemia",
       "ar": "Powietrze"
-    }
+    },
+    "fullInAppNotice": "Pełna interpretacja jest dostępna w aplikacji Tecno Tarot.",
+    "rateLimited": "Zbyt wiele losowań w krótkim czasie. Odczekaj kilka minut i spróbuj ponownie.",
+    "drawError": "Nie udało się teraz wylosować karty. Spróbuj ponownie za chwilę."
   },
   "cs": {
     "kicker": "Jedna karta",
@@ -461,7 +506,10 @@
       "agua": "Voda",
       "terra": "Země",
       "ar": "Vzduch"
-    }
+    },
+    "fullInAppNotice": "Celý výklad najdete v aplikaci Tecno Tarot.",
+    "rateLimited": "Příliš mnoho tahů v krátké době. Počkejte pár minut a zkuste to znovu.",
+    "drawError": "Kartu se teď nepodařilo vytáhnout. Zkuste to prosím za chvilku znovu."
   },
   "da": {
     "kicker": "Enkelt kort",
@@ -490,7 +538,10 @@
       "agua": "Vand",
       "terra": "Jord",
       "ar": "Luft"
-    }
+    },
+    "fullInAppNotice": "Den fulde læsning findes i appen Tecno Tarot.",
+    "rateLimited": "For mange træk på kort tid. Vent et par minutter, og prøv igen.",
+    "drawError": "Kortet kunne ikke trækkes lige nu. Prøv igen om lidt."
   },
   "el": {
     "kicker": "Μία κάρτα",
@@ -519,7 +570,10 @@
       "agua": "Νερό",
       "terra": "Γη",
       "ar": "Αέρας"
-    }
+    },
+    "fullInAppNotice": "Η πλήρης ανάγνωση είναι διαθέσιμη στην εφαρμογή Tecno Tarot.",
+    "rateLimited": "Πολλές αναλήψεις σε σύντομο χρόνο. Περιμένετε λίγα λεπτά και δοκιμάστε ξανά.",
+    "drawError": "Δεν ήταν δυνατή η ανάληψη της κάρτας τώρα. Δοκιμάστε ξανά σε λίγο."
   },
   "fi": {
     "kicker": "Yksittäinen kortti",
@@ -548,7 +602,10 @@
       "agua": "Vesi",
       "terra": "Maa",
       "ar": "Ilma"
-    }
+    },
+    "fullInAppNotice": "Koko tulkinta on saatavilla Tecno Tarot -sovelluksessa.",
+    "rateLimited": "Liian monta nostoa lyhyessä ajassa. Odota muutama minuutti ja yritä uudelleen.",
+    "drawError": "Korttia ei voitu nostaa juuri nyt. Yritä hetken kuluttua uudelleen."
   },
   "he": {
     "kicker": "כרטה בודדת",
@@ -577,7 +634,10 @@
       "agua": "מים",
       "terra": "אדמה",
       "ar": "אוויר"
-    }
+    },
+    "fullInAppNotice": "הקריאה המלאה זמינה באפליקציית Tecno Tarot.",
+    "rateLimited": "יותר מדי שליפות בזמן קצר. המתינו כמה דקות ונסו שוב.",
+    "drawError": "לא ניתן לשלוף את הקלף כרגע. נסו שוב בעוד רגע."
   },
   "hi": {
     "kicker": "एकल कार्ड",
@@ -606,7 +666,10 @@
       "agua": "जल",
       "terra": "पृथ्वी",
       "ar": "वायु"
-    }
+    },
+    "fullInAppNotice": "पूरी रीडिंग Tecno Tarot ऐप में उपलब्ध है।",
+    "rateLimited": "थोड़े समय में बहुत बार कार्ड निकाले गए। कुछ मिनट रुककर फिर कोशिश करें।",
+    "drawError": "अभी कार्ड नहीं निकाला जा सका। थोड़ी देर बाद फिर कोशिश करें।"
   },
   "hu": {
     "kicker": "Egyetlen kártya",
@@ -635,7 +698,10 @@
       "agua": "Víz",
       "terra": "Föld",
       "ar": "Levegő"
-    }
+    },
+    "fullInAppNotice": "A teljes olvasat a Tecno Tarot alkalmazásban érhető el.",
+    "rateLimited": "Túl sok húzás rövid idő alatt. Várj néhány percet, és próbáld újra.",
+    "drawError": "A lapot most nem sikerült kihúzni. Próbáld újra egy kis idő múlva."
   },
   "id": {
     "kicker": "Satu Kartu",
@@ -664,7 +730,10 @@
       "agua": "Air",
       "terra": "Tanah",
       "ar": "Udara"
-    }
+    },
+    "fullInAppNotice": "Pembacaan lengkap tersedia di aplikasi Tecno Tarot.",
+    "rateLimited": "Terlalu banyak penarikan dalam waktu singkat. Tunggu beberapa menit lalu coba lagi.",
+    "drawError": "Kartu belum bisa ditarik sekarang. Coba lagi sebentar lagi."
   },
   "ms": {
     "kicker": "Kad Tunggal",
@@ -693,7 +762,10 @@
       "agua": "Air",
       "terra": "Tanah",
       "ar": "Udara"
-    }
+    },
+    "fullInAppNotice": "Bacaan penuh tersedia dalam aplikasi Tecno Tarot.",
+    "rateLimited": "Terlalu banyak cabutan dalam masa yang singkat. Tunggu beberapa minit dan cuba lagi.",
+    "drawError": "Kad tidak dapat dicabut sekarang. Cuba lagi sebentar lagi."
   },
   "nb": {
     "kicker": "Enkelt kort",
@@ -722,7 +794,10 @@
       "agua": "Vann",
       "terra": "Jord",
       "ar": "Luft"
-    }
+    },
+    "fullInAppNotice": "Den fullstendige lesningen finnes i Tecno Tarot-appen.",
+    "rateLimited": "For mange trekk på kort tid. Vent noen minutter og prøv igjen.",
+    "drawError": "Kortet kunne ikke trekkes akkurat nå. Prøv igjen om litt."
   },
   "ro": {
     "kicker": "O singură carte",
@@ -751,7 +826,10 @@
       "agua": "Apă",
       "terra": "Pământ",
       "ar": "Aer"
-    }
+    },
+    "fullInAppNotice": "Lectura completă este disponibilă în aplicația Tecno Tarot.",
+    "rateLimited": "Prea multe extrageri într-un timp scurt. Așteaptă câteva minute și încearcă din nou.",
+    "drawError": "Cartea nu a putut fi extrasă acum. Încearcă din nou peste câteva clipe."
   },
   "sv": {
     "kicker": "Ett enda kort",
@@ -780,7 +858,10 @@
       "agua": "Vatten",
       "terra": "Jord",
       "ar": "Luft"
-    }
+    },
+    "fullInAppNotice": "Hela läsningen finns i appen Tecno Tarot.",
+    "rateLimited": "För många dragningar på kort tid. Vänta några minuter och försök igen.",
+    "drawError": "Kortet kunde inte dras just nu. Försök igen om en liten stund."
   },
   "th": {
     "kicker": "ไพ่ใบเดียว",
@@ -809,7 +890,10 @@
       "agua": "น้ำ",
       "terra": "ดิน",
       "ar": "ลม"
-    }
+    },
+    "fullInAppNotice": "คำอ่านฉบับเต็มมีอยู่ในแอป Tecno Tarot",
+    "rateLimited": "เปิดไพ่บ่อยเกินไปในช่วงเวลาสั้น ๆ โปรดรอสักครู่แล้วลองใหม่",
+    "drawError": "ยังเปิดไพ่ไม่ได้ในตอนนี้ โปรดลองใหม่อีกครั้งในอีกสักครู่"
   },
   "uk": {
     "kicker": "Одна карта",
@@ -838,7 +922,10 @@
       "agua": "Вода",
       "terra": "Земля",
       "ar": "Повітря"
-    }
+    },
+    "fullInAppNotice": "Повне тлумачення доступне в застосунку Tecno Tarot.",
+    "rateLimited": "Забагато витягувань за короткий час. Зачекайте кілька хвилин і спробуйте ще раз.",
+    "drawError": "Зараз не вдалося витягнути карту. Спробуйте ще раз трохи згодом."
   },
   "vi": {
     "kicker": "Một lá bài",
@@ -867,6 +954,9 @@
       "agua": "Nước",
       "terra": "Đất",
       "ar": "Không khí"
-    }
+    },
+    "fullInAppNotice": "Bài đọc đầy đủ có trong ứng dụng Tecno Tarot.",
+    "rateLimited": "Rút bài quá nhiều lần trong thời gian ngắn. Hãy đợi vài phút rồi thử lại.",
+    "drawError": "Hiện chưa thể rút lá bài. Hãy thử lại sau giây lát."
   }
 }

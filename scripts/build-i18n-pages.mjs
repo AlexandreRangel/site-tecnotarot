@@ -107,13 +107,15 @@ function loadDict(code) {
   }
 }
 
-function loadCards(code) {
-  const fp = resolve(ROOT, `data/cards/${code}.json`);
-  if (!existsSync(fp)) return [];
+// Showcase card titles (ids 0, 3, 17) per locale: { "<locale>": { "0": "...", ... } }
+function loadShowcaseTitles(code) {
+  const fp = resolve(ROOT, "data/showcase-titles.json");
+  if (!existsSync(fp)) return {};
   try {
-    return JSON.parse(readFileSync(fp, "utf8"));
+    const all = JSON.parse(readFileSync(fp, "utf8"));
+    return (all && all[code]) || {};
   } catch {
-    return [];
+    return {};
   }
 }
 
@@ -273,16 +275,15 @@ function renderForLang(lang) {
     );
   }
 
-  // 10. Pre-render the 3 showcase card titles from data/cards/<lang>.json
-  const cards = loadCards(lang.code);
-  if (Array.isArray(cards) && cards.length > 0) {
-    const byId = new Map(cards.map((c) => [c.id, c]));
+  // 10. Pre-render the 3 showcase card titles from data/showcase-titles.json
+  const titles = loadShowcaseTitles(lang.code);
+  if (titles && Object.keys(titles).length > 0) {
     html = html.replace(
       /(<text\b[^>]*\bdata-card-title-id="(\d+)"[^>]*>)([^<]*)(<\/text>)/g,
       (match, openTag, idStr, _inner, closeTag) => {
-        const card = byId.get(Number(idStr));
-        if (!card || !card.name) return match;
-        return `${openTag}${escapeHtml(card.name)}${closeTag}`;
+        const name = titles[idStr];
+        if (!name) return match;
+        return `${openTag}${escapeHtml(name)}${closeTag}`;
       }
     );
   }

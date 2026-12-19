@@ -3,7 +3,7 @@
 - `languages.json`: Master list of all 30 app languages (code, nativeName, flag, dir, status).
 - `en.json`: Approved English source of truth.
 - `pt-BR.json`: Complete Portuguese (Brazil) translation.
-- `<locale>.json`: Remaining 28 locales (currently clean skeletons; the site automatically falls back to `en.json` for UI chrome while already showing **all 78 card titles and opening teasers in all 30 languages** from `data/cards/<locale>.json`).
+- `<locale>.json`: Remaining 28 locales (currently clean skeletons; the site automatically falls back to `en.json` for UI chrome while already showing **all 78 card titles and opening teasers in all 30 languages** from `data/showcase-titles.json` (the 3 showcase card titles per locale; readings are served one card at a time by the draw Worker)).
 
 ## Running the 28-language translation pipeline on Alexandre's Mac
 
