@@ -41,7 +41,7 @@ window.TecnoWorldMap = (() => {
     "vi":      { iso: ["VN"], at: [106.5, 16.5] }
   };
 
-  let modal, panel, openBtn, mapWrap, detail, langsBox, statsRow, launchNote;
+  let modal, panel, openBtn, mapWrap, detail, langsBox, statsRow;
   let languages = [];
   let stats = null;
   let svgLoaded = false;
@@ -271,7 +271,29 @@ window.TecnoWorldMap = (() => {
   function renderLangPills() {
     langsBox.innerHTML = "";
     const total = totalVisits();
-    languages.forEach((l) => {
+    langsBox.classList.toggle("has-counts", total > 0);
+    // Pack long language names with short ones so each row of 3 fits on phones.
+    const ROW_ORDER = [
+      "pt-BR", "ja", "ko",
+      "id", "th", "hi",
+      "ms", "ar", "he",
+      "nb", "pl", "fi",
+      "nl", "da", "tr",
+      "uk", "en", "it",
+      "vi", "es", "de",
+      "el", "fr", "ru",
+      "zh-Hans", "cs", "hu",
+      "zh-Hant", "ro", "sv"
+    ];
+    const rank = (code) => { const i = ROW_ORDER.indexOf(code); return i < 0 ? ROW_ORDER.length : i; };
+    const ordered = languages.slice().sort((a, b) => rank(a.code) - rank(b.code));
+    let row = null;
+    ordered.forEach((l, idx) => {
+      if (idx % 3 === 0) {
+        row = document.createElement("div");
+        row.className = "world-lang-row";
+        langsBox.appendChild(row);
+      }
       const b = document.createElement("button");
       b.type = "button";
       b.className = "world-lang-pill";
@@ -293,7 +315,7 @@ window.TecnoWorldMap = (() => {
       b.addEventListener("pointerenter", activate);
       b.addEventListener("focus", activate);
       b.addEventListener("click", () => setActive(l.code, true));
-      langsBox.appendChild(b);
+      row.appendChild(b);
     });
     langsBox.onpointerleave = () => { restoreDetail(); };
   }
@@ -312,13 +334,11 @@ window.TecnoWorldMap = (() => {
     add(total, unit(total, "totalVisits"));
     const countriesWithVisits = stats && stats.countries ? Object.keys(stats.countries).filter((k) => countryVisits(k) > 0).length : 0;
     add(countriesWithVisits, unit(countriesWithVisits, "countriesReached"));
-    add(languages.length || 30, t("world.languagesCount"));
     if (stats && stats.updatedAt && total > 0) {
       const s = document.createElement("span");
       s.textContent = `${t("world.updated")} ${stats.updatedAt}`;
       statsRow.appendChild(s);
     }
-    launchNote.hidden = total > 0;
   }
 
   function focusables() {
@@ -356,7 +376,6 @@ window.TecnoWorldMap = (() => {
     detail = document.getElementById("world-detail");
     langsBox = document.getElementById("world-langs");
     statsRow = document.getElementById("world-stats-row");
-    launchNote = document.getElementById("world-launch-note");
 
     openBtn.addEventListener("click", open);
     modal.querySelectorAll("[data-world-close]").forEach((el) => el.addEventListener("click", close));

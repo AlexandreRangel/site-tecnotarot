@@ -1822,11 +1822,22 @@ h3 {
 }
 
 .world-detail {
-  /* Fixed reserved space (3 lines on phones, 2 on larger screens) so changing the info never shifts the layout */
-  min-height: calc(3 * 1.62em);
-  margin: 0.8rem 0 0.6rem;
+  /* Fixed reserved space (2 lines on phones up to 479px, 1 line on wider screens) so changing the info never shifts the layout */
+  min-height: 1.62em;
+  margin: 0.6rem 0 0.45rem;
   font-size: 0.92rem;
   color: var(--cream-muted);
+}
+
+@media (max-width: 479px) {
+  .world-detail {
+    min-height: calc(2 * 1.62em);
+  }
+}
+
+/* Language pills grouped in rows of 3 (long name + two shorter names) */
+.world-lang-row {
+  display: contents;
 }
 
 .world-detail b {
@@ -1945,21 +1956,44 @@ body.world-modal-open {
 
 @media (max-width: 640px) {
   .world-langs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 0.35rem;
   }
+  .world-lang-row {
+    display: flex;
+    gap: 0.3rem;
+  }
   .world-lang-pill {
+    flex: 1 1 auto;
     justify-content: center;
     min-width: 0;
-    padding: 0.28rem 0.3rem;
-    font-size: 0.72rem;
+    min-height: 36px;
+    padding: 0.28rem 0.25rem;
+    gap: 0.25rem;
+    font-size: 0.75rem;
     white-space: nowrap;
-    overflow: hidden;
   }
-  .world-lang-pill > span:nth-child(2) {
-    overflow: hidden;
-    text-overflow: ellipsis;
+}
+
+/* With visit counts on the pills, tighten spacing so 3 pills still fit on narrow phones */
+.world-langs.has-counts .world-lang-row {
+  gap: 0.22rem;
+}
+.world-langs.has-counts .world-lang-pill {
+  padding-inline: 0.15rem;
+  gap: 0.2rem;
+}
+
+@media (max-width: 340px) {
+  .world-lang-row,
+  .world-langs.has-counts .world-lang-row {
+    gap: 0.18rem;
+  }
+  .world-lang-pill,
+  .world-langs.has-counts .world-lang-pill {
+    padding-inline: 0.08rem;
+    gap: 0.14rem;
   }
 }
 
