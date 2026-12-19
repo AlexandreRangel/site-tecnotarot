@@ -34,10 +34,24 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
       });
     }
+    const storeMap = {
+      ios: "app_store",
+      android: "google_play",
+      macos: "mac_app_store",
+      windows: "microsoft_store",
+    };
     dlButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         if (typeof gtag === "function") {
-          gtag("event", "download_platform_click", { platform: btn.dataset.platform });
+          const platform = btn.dataset.platform;
+          gtag("event", "download_platform_click", { platform });
+          const store = storeMap[platform];
+          if (store) {
+            const lang = (window.TecnoI18n && typeof window.TecnoI18n.getLang === "function"
+              ? window.TecnoI18n.getLang()
+              : document.documentElement.lang) || "en";
+            gtag("event", "store_click", { store, lang });
+          }
         }
         // Move keyboard focus to the destination section heading
         const heading = document.getElementById("app-heading");
