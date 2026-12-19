@@ -136,17 +136,16 @@
     ],
     "upcoming": [
       {
-        "id": "greek",
+        "id": "chinese",
         "name": {
-          "en": "Greek Deck",
-          "pt-BR": "Baralho Grego"
+          "en": "Chinese Deck",
+          "pt-BR": "Baralho Chinês"
         },
         "tagline": {
-          "en": "Sculpted marble light, Aegean myth, and modal lyre textures.",
-          "pt-BR": "Luz de mármore esculpido, mito egeu e texturas modais de lira."
+          "en": "Ancient China in flat lacquer-like painting, with misty mountains and a fine, pale bamboo frame.",
+          "pt-BR": "China antiga em pintura plana, como laca, com montanhas enevoadas e moldura fina e clara de bambu."
         },
-        "thumb": "assets/decks/greek.webp",
-        "audioPreview": "assets/audio/previews/greek.m4a",
+        "thumb": "assets/decks/chinese.webp",
         "releaseDateText": {
           "en": "Next release — date coming soon",
           "pt-BR": "Próximo lançamento — data em breve"
@@ -154,5 +153,26 @@
         "cards": 78
       }
     ]
-  }
+  },
+  "_upcomingReserve": [
+    {
+      "id": "greek",
+      "name": {
+        "en": "Greek Deck",
+        "pt-BR": "Baralho Grego"
+      },
+      "tagline": {
+        "en": "Sculpted marble light, Aegean myth, and modal lyre textures.",
+        "pt-BR": "Luz de mármore esculpido, mito egeu e texturas modais de lira."
+      },
+      "thumb": "assets/decks/greek.webp",
+      "audioPreview": "assets/audio/previews/greek.m4a",
+      "releaseDateText": {
+        "en": "Next release — date coming soon",
+        "pt-BR": "Próximo lançamento — data em breve"
+      },
+      "cards": 78
+    }
+  ],
+  "_upcomingReserveNote": "19 Dec 2026: Greek deck was the previous 'Next release'; replaced by the Chinese deck per Alexandre. Greek kept here in case it is scheduled later. The 'Next release' subsection is hidden while tiers.upcoming is empty."
 }

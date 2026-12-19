@@ -211,7 +211,7 @@
             <p class="hero-lead" data-i18n="hero.lead">Tecno Tarot: an artist's tarot for phone and desktop by computational art pioneer Alexandre Rangel. Free offline app, no ads, no subscription. Cards gain 3D depth as you move your phone. Each deck has its own generative ambient music. Coming soon to iOS, Android, Mac and Windows (January 1st, 2027)!</p>
             <!-- Download panel: 4 platforms always visible. At launch, set each href to its store URL (or data/stores.json). -->
             <div class="dl-panel" id="download">
-              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle">Download the app · Coming January 1st, 2027</span></p>
+              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">Download the app</span><span class="dl-head-line dl-head-date">Coming January 1st, 2027</span></span></p>
               <div class="dl-grid" role="group" aria-labelledby="dl-panel-title">
                 <a class="dl-platform" href="#app" data-platform="ios" aria-describedby="app-coming-note">
                   <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="1.8" width="11" height="20.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 4.4h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="19.6" r=".75" fill="currentColor"/></svg></span>
@@ -271,7 +271,6 @@
       <section class="section" id="showcase">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="showcase.eyebrow">LIVE ENGINE FROM THE APP</span>
             <h2 data-i18n="showcase.title">3D cards and generative music</h2>
             <p class="section-subtitle" data-i18n="showcase.subtitle">Move your cursor or tilt your phone to shift the painted depth planes inside each frame. Every card is composed in separate visual layers with dynamic localized titles across 30 languages.</p>
           </div>
@@ -374,7 +373,6 @@
                     <span class="deck-stack-card deck-stack-card--1" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--0">
                       <img src="/assets/bauhaus/back.webp" alt="Bauhaus Deck card back" width="933" height="1600" loading="lazy" decoding="async">
-                      <span class="deck-back-overlay" data-i18n="daily.backPrompt">Tap the deck to reveal today's Bauhaus card</span>
                     </span>
                   </button>
                 </div>
@@ -418,15 +416,13 @@
       <section class="section" id="sound">
         <div class="container">
           <div class="section-header">
-            <span class="eyebrow" data-i18n="sound.eyebrow">GENERATIVE SOUNDTRACK</span>
             <h2 data-i18n="sound.title">Generative ambient music &amp; spatial audio</h2>
             <p class="section-subtitle" data-i18n="sound.subtitle">Original composition by Alexandre Rangel — generative ambient music that never repeats, shaped in real time by each deck and the mood of the moment. Spatial sound fills the room warmly even on phone and laptop speakers without headphones.</p>
           </div>
 
           <div class="sound-card">
             <div>
-              <span class="badge badge-gold" data-i18n="sound.bauhausLiveBadge">LIVE IN YOUR BROWSER — WEB AUDIO ENGINE</span>
-              <h3 style="margin-top:0.85rem;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus Deck — &quot;One bell, then silence&quot;</h3>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus Deck — &quot;One bell, then silence&quot;</h3>
               <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Live generative ambient music composed by Alexandre Rangel for the Bauhaus Deck — an ever-shifting atmosphere that never repeats itself, responding to the deck and the mood of the moment.</p>
 
               <div class="audio-controls-row">
@@ -436,8 +432,6 @@
                   <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
                 </label>
               </div>
-              <div class="audio-status" id="gen-status" role="status" aria-live="polite" data-i18n="sound.liveStatusIdle">Ready — click to generate live Bauhaus soundscape</div>
-              <p class="spatial-note" data-i18n="sound.spatialNote">Spatial stereo field — plays clearly on speakers, no headphones required.</p>
             </div>
 
             <div class="visualizer-wrap">
@@ -517,6 +511,7 @@
         </div>
         <div class="footer-meta footer-rights">
           <span data-i18n="footer.rights">© Quase-Cinema Lab LTDA</span>
+          <span class="footer-sep" aria-hidden="true"></span>
           <button type="button" class="world-globe-btn" id="world-globe-btn" aria-haspopup="dialog" aria-controls="world-modal"
                   data-i18n-aria="world.openLabel" aria-label="Tecno Tarot around the world · 30 languages"
                   data-i18n-title="Tecno Tarot around the world · 30 languages" title="Tecno Tarot around the world · 30 languages">
@@ -526,6 +521,7 @@
               <path d="M3.1 9.2h17.8M3.1 14.8h17.8"/>
               <path d="M12 2.8v18.4" opacity="0.55"/>
             </svg>
+            <span class="world-globe-label" data-i18n="footer.whosUsing">Who's using?</span>
           </button>
         </div>
       </div>

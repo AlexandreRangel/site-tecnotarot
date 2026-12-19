@@ -58,11 +58,21 @@ window.TecnoI18n = (() => {
     return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
 
+  // data-i18n-split: one translated string "A · B" shown as two stacked lines (A / B).
+  function setSplitLines(el, val) {
+    const parts = String(val).split(/\s*[·・]\s*/);
+    if (parts.length < 2) { el.textContent = val; return; }
+    el.innerHTML = `<span class="dl-head-line">${escapeHtml(parts[0])}</span><span class="dl-head-line dl-head-date">${escapeHtml(parts.slice(1).join(" · "))}</span>`;
+  }
+
   function applyDomTranslations() {
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       const val = t(key);
-      if (typeof val === "string") el.textContent = val;
+      if (typeof val === "string") {
+        if (el.hasAttribute("data-i18n-split")) setSplitLines(el, val);
+        else el.textContent = val;
+      }
     });
     document.querySelectorAll("[data-i18n-title]").forEach((el) => {
       const key = el.getAttribute("data-i18n-title");

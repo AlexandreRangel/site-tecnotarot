@@ -211,7 +211,7 @@ CARTAS 3D COM PARALAXE E MÚSICA AMBIENTE GENERATIVA</span>
             <p class="hero-lead" data-i18n="hero.lead">Tecno Tarot: um tarô de artista para celular e desktop pelo pioneiro da arte computacional Alexandre Rangel. App gratuito offline, sem anúncios e sem assinatura. As cartas ganham profundidade 3D ao mover o celular. Cada baralho tem sua própria música ambiente generativa. Em breve para iOS, Android, Mac e Windows (1º de janeiro de 2027)!</p>
             <!-- Download panel: 4 platforms always visible. At launch, set each href to its store URL (or data/stores.json). -->
             <div class="dl-panel" id="download">
-              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle">Baixar o aplicativo · Em breve: 1º de janeiro de 2027</span></p>
+              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">Baixar o aplicativo</span><span class="dl-head-line dl-head-date">Em breve: 1º de janeiro de 2027</span></span></p>
               <div class="dl-grid" role="group" aria-labelledby="dl-panel-title">
                 <a class="dl-platform" href="#app" data-platform="ios" aria-describedby="app-coming-note">
                   <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="1.8" width="11" height="20.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 4.4h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="19.6" r=".75" fill="currentColor"/></svg></span>
@@ -271,7 +271,6 @@ CARTAS 3D COM PARALAXE E MÚSICA AMBIENTE GENERATIVA</span>
       <section class="section" id="showcase">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="showcase.eyebrow">MOTOR REAL DO APLICATIVO</span>
             <h2 data-i18n="showcase.title">Cartas em 3D e música generativa</h2>
             <p class="section-subtitle" data-i18n="showcase.subtitle">Mova o cursor ou incline o celular para deslocar os planos pintados dentro de cada moldura. Cada carta é composta em camadas visuais independentes, com títulos dinâmicos em 30 idiomas.</p>
           </div>
@@ -374,7 +373,6 @@ CARTAS 3D COM PARALAXE E MÚSICA AMBIENTE GENERATIVA</span>
                     <span class="deck-stack-card deck-stack-card--1" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--0">
                       <img src="/assets/bauhaus/back.webp" alt="Bauhaus Deck card back" width="933" height="1600" loading="lazy" decoding="async">
-                      <span class="deck-back-overlay" data-i18n="daily.backPrompt">Toque no baralho para revelar sua carta Bauhaus de hoje</span>
                     </span>
                   </button>
                 </div>
@@ -418,15 +416,13 @@ CARTAS 3D COM PARALAXE E MÚSICA AMBIENTE GENERATIVA</span>
       <section class="section" id="sound">
         <div class="container">
           <div class="section-header">
-            <span class="eyebrow" data-i18n="sound.eyebrow">TRILHA SONORA GENERATIVA</span>
             <h2 data-i18n="sound.title">Música ambiente generativa e áudio espacial</h2>
             <p class="section-subtitle" data-i18n="sound.subtitle">Composição original de Alexandre Rangel — música ambiente generativa que nunca se repete, criada em tempo real para cada deck e para o clima do momento. O áudio espacial envolve o ambiente mesmo nos alto-falantes do celular ou computador, sem precisar de fones.</p>
           </div>
 
           <div class="sound-card">
             <div>
-              <span class="badge badge-gold" data-i18n="sound.bauhausLiveBadge">AO VIVO NO NAVEGADOR — MOTOR WEB AUDIO</span>
-              <h3 style="margin-top:0.85rem;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Baralho Bauhaus — &quot;Um sino, então um silêncio&quot;</h3>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Baralho Bauhaus — &quot;Um sino, então um silêncio&quot;</h3>
               <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Música ambiente generativa ao vivo composta por Alexandre Rangel para o Baralho Bauhaus — uma atmosfera em constante transformação que nunca se repete, criada para o deck e para o clima do momento.</p>
 
               <div class="audio-controls-row">
@@ -436,8 +432,6 @@ CARTAS 3D COM PARALAXE E MÚSICA AMBIENTE GENERATIVA</span>
                   <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
                 </label>
               </div>
-              <div class="audio-status" id="gen-status" role="status" aria-live="polite" data-i18n="sound.liveStatusIdle">Pronto — clique para gerar a paisagem sonora Bauhaus ao vivo</div>
-              <p class="spatial-note" data-i18n="sound.spatialNote">Campo estéreo espacial — toca com clareza nos alto-falantes, sem precisar de fone.</p>
             </div>
 
             <div class="visualizer-wrap">
@@ -517,6 +511,7 @@ CARTAS 3D COM PARALAXE E MÚSICA AMBIENTE GENERATIVA</span>
         </div>
         <div class="footer-meta footer-rights">
           <span data-i18n="footer.rights">© Quase-Cinema Lab LTDA</span>
+          <span class="footer-sep" aria-hidden="true"></span>
           <button type="button" class="world-globe-btn" id="world-globe-btn" aria-haspopup="dialog" aria-controls="world-modal"
                   data-i18n-aria="world.openLabel" aria-label="Tecno Tarot pelo mundo · 30 idiomas"
                   data-i18n-title="Tecno Tarot around the world · 30 languages" title="Tecno Tarot around the world · 30 languages">
@@ -526,6 +521,7 @@ CARTAS 3D COM PARALAXE E MÚSICA AMBIENTE GENERATIVA</span>
               <path d="M3.1 9.2h17.8M3.1 14.8h17.8"/>
               <path d="M12 2.8v18.4" opacity="0.55"/>
             </svg>
+            <span class="world-globe-label" data-i18n="footer.whosUsing">Quem está usando?</span>
           </button>
         </div>
       </div>

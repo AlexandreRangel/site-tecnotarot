@@ -211,7 +211,7 @@
             <p class="hero-lead" data-i18n="hero.lead">Tecno Tarot: ไพ่ทาโรต์ของศิลปิน สำหรับโทรศัพท์และคอมพิวเตอร์ โดย Alexandre Rangel ผู้บุกเบิกศิลปะเชิงคำนวณ แอปฟรี ใช้งานออฟไลน์ ไม่มีโฆษณา ไม่ต้องสมัครสมาชิก ไพ่จะมีมิติลึกแบบ 3D เมื่อคุณขยับโทรศัพท์ และแต่ละสำรับมีดนตรีแอมเบียนต์เจเนอเรทีฟของตัวเอง พบกันเร็วๆ นี้บน iOS, Android, Mac และ Windows (1 มกราคม 2027)!</p>
             <!-- Download panel: 4 platforms always visible. At launch, set each href to its store URL (or data/stores.json). -->
             <div class="dl-panel" id="download">
-              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle">ดาวน์โหลดแอป · เปิดให้ใช้งาน 1 มกราคม 2027</span></p>
+              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">ดาวน์โหลดแอป</span><span class="dl-head-line dl-head-date">เปิดให้ใช้งาน 1 มกราคม 2027</span></span></p>
               <div class="dl-grid" role="group" aria-labelledby="dl-panel-title">
                 <a class="dl-platform" href="#app" data-platform="ios" aria-describedby="app-coming-note">
                   <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="1.8" width="11" height="20.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 4.4h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="19.6" r=".75" fill="currentColor"/></svg></span>
@@ -271,7 +271,6 @@
       <section class="section" id="showcase">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="showcase.eyebrow">เอนจินจริงจากแอป</span>
             <h2 data-i18n="showcase.title">ไพ่ 3D และดนตรีเจเนอเรทีฟ</h2>
             <p class="section-subtitle" data-i18n="showcase.subtitle">เลื่อนเคอร์เซอร์หรือเอียงโทรศัพท์เพื่อขยับระนาบความลึกที่วาดไว้ภายในกรอบไพ่แต่ละใบ ไพ่ทุกใบประกอบขึ้นจากเลเยอร์ภาพที่แยกจากกัน พร้อมชื่อไพ่ที่ปรับตามภาษาแบบไดนามิกใน 30 ภาษา</p>
           </div>
@@ -374,7 +373,6 @@
                     <span class="deck-stack-card deck-stack-card--1" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--0">
                       <img src="/assets/bauhaus/back.webp" alt="Bauhaus Deck card back" width="933" height="1600" loading="lazy" decoding="async">
-                      <span class="deck-back-overlay" data-i18n="daily.backPrompt">แตะที่สำรับเพื่อเปิดไพ่ Bauhaus ประจำวันนี้</span>
                     </span>
                   </button>
                 </div>
@@ -418,15 +416,13 @@
       <section class="section" id="sound">
         <div class="container">
           <div class="section-header">
-            <span class="eyebrow" data-i18n="sound.eyebrow">ซาวด์แทร็กเจเนอเรทีฟ</span>
             <h2 data-i18n="sound.title">ดนตรีแอมเบียนต์เจเนอเรทีฟและเสียงรอบทิศทาง</h2>
             <p class="section-subtitle" data-i18n="sound.subtitle">ทุกสำรับใน Tecno Tarot มีซาวด์แทร็กเจเนอเรทีฟต้นฉบับของตัวเอง — ประพันธ์จากเท็กซ์เจอร์เสียงอะคูสติกและอิเล็กทรอนิกส์ CC0 ที่ค่อยๆ เปลี่ยนแปลงแบบเรียลไทม์ จึงไม่วนซ้ำอย่างจักรกล เสียงรอบทิศทางให้ความอบอุ่นแม้เล่นผ่านลำโพงโทรศัพท์หรือแล็ปท็อปโดยไม่ต้องใช้หูฟัง</p>
           </div>
 
           <div class="sound-card">
             <div>
-              <span class="badge badge-gold" data-i18n="sound.bauhausLiveBadge">เล่นสดในเบราว์เซอร์ของคุณ — เอนจิน WEB AUDIO</span>
-              <h3 style="margin-top:0.85rem;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">สำรับ Bauhaus — &quot;ระฆังหนึ่งครั้ง แล้วจึงความเงียบ&quot;</h3>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">สำรับ Bauhaus — &quot;ระฆังหนึ่งครั้ง แล้วจึงความเงียบ&quot;</h3>
               <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">เอนจินแอมเบียนต์เจเนอเรทีฟแบบเรียลไทม์ ได้แรงบันดาลใจจากแถวเสียง 12 โทนในคีย์ A ของสำรับ Bauhaus ใช้แซมเปิลเสียง CC0 จริงจากแอป ทั้งระฆัง โครทาเล ไวบราโฟน แก้ว และเสียงโดรน</p>
 
               <div class="audio-controls-row">
@@ -436,8 +432,6 @@
                   <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
                 </label>
               </div>
-              <div class="audio-status" id="gen-status" role="status" aria-live="polite" data-i18n="sound.liveStatusIdle">พร้อมแล้ว — คลิกเพื่อสร้างภูมิทัศน์เสียง Bauhaus แบบสด</div>
-              <p class="spatial-note" data-i18n="sound.spatialNote">สนามเสียงสเตอริโอรอบทิศทาง — ฟังได้ชัดเจนผ่านลำโพง ไม่ต้องใช้หูฟัง</p>
             </div>
 
             <div class="visualizer-wrap">
@@ -517,6 +511,7 @@
         </div>
         <div class="footer-meta footer-rights">
           <span data-i18n="footer.rights">© Quase-Cinema Lab LTDA</span>
+          <span class="footer-sep" aria-hidden="true"></span>
           <button type="button" class="world-globe-btn" id="world-globe-btn" aria-haspopup="dialog" aria-controls="world-modal"
                   data-i18n-aria="world.openLabel" aria-label="Tecno Tarot ทั่วโลก · 30 ภาษา"
                   data-i18n-title="Tecno Tarot around the world · 30 languages" title="Tecno Tarot around the world · 30 languages">
@@ -526,6 +521,7 @@
               <path d="M3.1 9.2h17.8M3.1 14.8h17.8"/>
               <path d="M12 2.8v18.4" opacity="0.55"/>
             </svg>
+            <span class="world-globe-label" data-i18n="footer.whosUsing">Who's using?</span>
           </button>
         </div>
       </div>

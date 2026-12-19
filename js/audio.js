@@ -162,11 +162,11 @@ window.TecnoAudio = (() => {
   function updateGenUi() {
     const btn = document.getElementById("gen-play-btn");
     const status = document.getElementById("gen-status");
-    if (!btn || !status) return;
+    if (!btn) return;
     const t = window.TecnoI18n ? window.TecnoI18n.t : (k) => k;
     btn.textContent = genPlaying ? `❚❚ ${t("sound.stopLive")}` : `▶ ${t("sound.playLive")}`;
     btn.setAttribute("aria-pressed", String(genPlaying));
-    status.textContent = genPlaying ? t("sound.liveStatusPlaying") : t("sound.liveStatusIdle");
+    if (status) status.textContent = genPlaying ? t("sound.liveStatusPlaying") : t("sound.liveStatusIdle");
   }
 
   async function startGenerative() {
@@ -259,7 +259,7 @@ window.TecnoAudio = (() => {
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cw = Math.max(200, Math.floor(rect.width * dpr));
-      const ch = Math.max(120, Math.floor(rect.height * dpr));
+      const ch = Math.max(40, Math.floor(rect.height * dpr));
       if (canvas.width !== cw || canvas.height !== ch) {
         canvas.width = cw;
         canvas.height = ch;

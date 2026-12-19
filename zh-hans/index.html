@@ -211,7 +211,7 @@
             <p class="hero-lead" data-i18n="hero.lead">Tecno Tarot：计算艺术先驱 Alexandre Rangel 为手机与电脑创作的艺术家塔罗。免费离线App，无广告、无订阅。随着手机的移动，卡牌呈现出3D纵深。每副牌组都有自己的生成式氛围音乐。即将登陆iOS、Android、Mac与Windows（2027年1月1日）！</p>
             <!-- Download panel: 4 platforms always visible. At launch, set each href to its store URL (or data/stores.json). -->
             <div class="dl-panel" id="download">
-              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle">下载应用 · 2027年1月1日上线</span></p>
+              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">下载应用</span><span class="dl-head-line dl-head-date">2027年1月1日上线</span></span></p>
               <div class="dl-grid" role="group" aria-labelledby="dl-panel-title">
                 <a class="dl-platform" href="#app" data-platform="ios" aria-describedby="app-coming-note">
                   <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="1.8" width="11" height="20.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 4.4h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="19.6" r=".75" fill="currentColor"/></svg></span>
@@ -271,7 +271,6 @@
       <section class="section" id="showcase">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="showcase.eyebrow">来自App的实时引擎</span>
             <h2 data-i18n="showcase.title">3D卡牌与生成式音乐</h2>
             <p class="section-subtitle" data-i18n="showcase.subtitle">移动光标或倾斜手机，画框中手绘的纵深层次便随之流转。每张卡牌由独立的视觉图层构成，牌名以30种语言动态本地化呈现。</p>
           </div>
@@ -374,7 +373,6 @@
                     <span class="deck-stack-card deck-stack-card--1" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--0">
                       <img src="/assets/bauhaus/back.webp" alt="Bauhaus Deck card back" width="933" height="1600" loading="lazy" decoding="async">
-                      <span class="deck-back-overlay" data-i18n="daily.backPrompt">轻触牌组，揭开今日的 Bauhaus 之牌</span>
                     </span>
                   </button>
                 </div>
@@ -418,15 +416,13 @@
       <section class="section" id="sound">
         <div class="container">
           <div class="section-header">
-            <span class="eyebrow" data-i18n="sound.eyebrow">生成式配乐</span>
             <h2 data-i18n="sound.title">生成式氛围音乐与空间音频</h2>
             <p class="section-subtitle" data-i18n="sound.subtitle">Tecno Tarot 的每副牌组都配有自己的原创生成式配乐——以CC0原声与电子音色织就，实时演化，从不机械循环。空间音频即使通过手机或笔记本扬声器播放，无需耳机，也温润动听。</p>
           </div>
 
           <div class="sound-card">
             <div>
-              <span class="badge badge-gold" data-i18n="sound.bauhausLiveBadge">在浏览器中实时生成——WEB AUDIO 引擎</span>
-              <h3 style="margin-top:0.85rem;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus 牌组——“一声钟鸣，而后寂静”</h3>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus 牌组——“一声钟鸣，而后寂静”</h3>
               <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">实时生成式氛围音乐引擎，灵感源自 Bauhaus 牌组以A为基音的十二音列。采用App中真实的CC0钟声、古钹、颤音琴、玻璃与持续音采样。</p>
 
               <div class="audio-controls-row">
@@ -436,8 +432,6 @@
                   <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
                 </label>
               </div>
-              <div class="audio-status" id="gen-status" role="status" aria-live="polite" data-i18n="sound.liveStatusIdle">准备就绪——点击即可实时生成 Bauhaus 声景</div>
-              <p class="spatial-note" data-i18n="sound.spatialNote">空间立体声场——扬声器即可清晰播放，无需耳机。</p>
             </div>
 
             <div class="visualizer-wrap">
@@ -517,6 +511,7 @@
         </div>
         <div class="footer-meta footer-rights">
           <span data-i18n="footer.rights">© Quase-Cinema Lab LTDA</span>
+          <span class="footer-sep" aria-hidden="true"></span>
           <button type="button" class="world-globe-btn" id="world-globe-btn" aria-haspopup="dialog" aria-controls="world-modal"
                   data-i18n-aria="world.openLabel" aria-label="Tecno Tarot 在世界各地 · 30种语言"
                   data-i18n-title="Tecno Tarot around the world · 30 languages" title="Tecno Tarot around the world · 30 languages">
@@ -526,6 +521,7 @@
               <path d="M3.1 9.2h17.8M3.1 14.8h17.8"/>
               <path d="M12 2.8v18.4" opacity="0.55"/>
             </svg>
+            <span class="world-globe-label" data-i18n="footer.whosUsing">Who's using?</span>
           </button>
         </div>
       </div>

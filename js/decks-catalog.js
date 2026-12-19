@@ -72,7 +72,7 @@ window.TecnoDecks = (() => {
         <p class="apple-note">ⓘ ${esc(t("decks.appleUniversal"))}</p>
       </div>
 
-      <div class="deck-tier">
+      ${(tiers.upcoming || []).length ? `<div class="deck-tier">
         <div class="tier-head">
           <h3>${esc(t("decks.tierUpcoming"))}</h3>
           <p>${esc(t("decks.tierUpcomingSub"))}</p>
@@ -80,7 +80,7 @@ window.TecnoDecks = (() => {
         <div>
           ${(tiers.upcoming || []).map((d) => cardMarkup(d, "upcoming", lang, t)).join("")}
         </div>
-      </div>
+      </div>` : ""}
     `;
 
     root.querySelectorAll(".deck-audio-btn").forEach((btn) => {

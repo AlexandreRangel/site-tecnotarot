@@ -211,7 +211,7 @@
             <p class="hero-lead" data-i18n="hero.lead">Tecno Tarot: 컴퓨테이셔널 아트의 선구자 Alexandre Rangel이 만든, 스마트폰과 데스크톱을 위한 아티스트의 타로. 무료 오프라인 앱, 광고 없음, 구독 없음. 휴대폰을 움직이면 카드에 3D 깊이가 살아납니다. 덱마다 저마다의 제너러티브 앰비언트 음악이 흐릅니다. iOS, Android, Mac, Windows 출시 예정 (2027년 1월 1일)!</p>
             <!-- Download panel: 4 platforms always visible. At launch, set each href to its store URL (or data/stores.json). -->
             <div class="dl-panel" id="download">
-              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle">앱 다운로드 · 2027년 1월 1일 출시 예정</span></p>
+              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">앱 다운로드</span><span class="dl-head-line dl-head-date">2027년 1월 1일 출시 예정</span></span></p>
               <div class="dl-grid" role="group" aria-labelledby="dl-panel-title">
                 <a class="dl-platform" href="#app" data-platform="ios" aria-describedby="app-coming-note">
                   <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="1.8" width="11" height="20.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 4.4h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="19.6" r=".75" fill="currentColor"/></svg></span>
@@ -271,7 +271,6 @@
       <section class="section" id="showcase">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="showcase.eyebrow">앱의 실시간 엔진</span>
             <h2 data-i18n="showcase.title">3D 카드와 제너러티브 음악</h2>
             <p class="section-subtitle" data-i18n="showcase.subtitle">커서를 움직이거나 휴대폰을 기울여 각 프레임 안에 그려진 깊이의 층을 움직여 보세요. 모든 카드는 분리된 시각 레이어로 구성되며, 30개 언어로 실시간 현지화되는 제목을 담고 있습니다.</p>
           </div>
@@ -374,7 +373,6 @@
                     <span class="deck-stack-card deck-stack-card--1" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--0">
                       <img src="/assets/bauhaus/back.webp" alt="Bauhaus Deck card back" width="933" height="1600" loading="lazy" decoding="async">
-                      <span class="deck-back-overlay" data-i18n="daily.backPrompt">덱을 탭해 오늘의 Bauhaus 카드를 펼쳐 보세요</span>
                     </span>
                   </button>
                 </div>
@@ -418,15 +416,13 @@
       <section class="section" id="sound">
         <div class="container">
           <div class="section-header">
-            <span class="eyebrow" data-i18n="sound.eyebrow">제너러티브 사운드트랙</span>
             <h2 data-i18n="sound.title">제너러티브 앰비언트 음악과 공간 음향</h2>
             <p class="section-subtitle" data-i18n="sound.subtitle">Tecno Tarot의 모든 덱에는 저마다의 오리지널 제너러티브 사운드트랙이 있습니다. CC0 어쿠스틱·전자 텍스처로 작곡되어 실시간으로 변화하기에 기계적으로 반복되지 않습니다. 공간 음향은 헤드폰 없이 휴대폰과 노트북 스피커에서도 따뜻하게 울립니다.</p>
           </div>
 
           <div class="sound-card">
             <div>
-              <span class="badge badge-gold" data-i18n="sound.bauhausLiveBadge">브라우저에서 실시간 재생 — WEB AUDIO 엔진</span>
-              <h3 style="margin-top:0.85rem;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus 덱 — &quot;종소리 하나, 그리고 침묵&quot;</h3>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus 덱 — &quot;종소리 하나, 그리고 침묵&quot;</h3>
               <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Bauhaus 덱의 A음 기반 12음렬에서 영감을 받은 실시간 제너러티브 앰비언트 엔진. 앱에 수록된 실제 CC0 종, 크로탈, 비브라폰, 유리, 드론 샘플을 사용합니다.</p>
 
               <div class="audio-controls-row">
@@ -436,8 +432,6 @@
                   <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
                 </label>
               </div>
-              <div class="audio-status" id="gen-status" role="status" aria-live="polite" data-i18n="sound.liveStatusIdle">준비 완료 — 클릭하면 Bauhaus 사운드스케이프가 실시간으로 생성됩니다</div>
-              <p class="spatial-note" data-i18n="sound.spatialNote">공간 스테레오 필드 — 헤드폰 없이도 스피커로 선명하게 들립니다.</p>
             </div>
 
             <div class="visualizer-wrap">
@@ -517,6 +511,7 @@
         </div>
         <div class="footer-meta footer-rights">
           <span data-i18n="footer.rights">© Quase-Cinema Lab LTDA</span>
+          <span class="footer-sep" aria-hidden="true"></span>
           <button type="button" class="world-globe-btn" id="world-globe-btn" aria-haspopup="dialog" aria-controls="world-modal"
                   data-i18n-aria="world.openLabel" aria-label="세계 속의 Tecno Tarot · 30개 언어"
                   data-i18n-title="Tecno Tarot around the world · 30 languages" title="Tecno Tarot around the world · 30 languages">
@@ -526,6 +521,7 @@
               <path d="M3.1 9.2h17.8M3.1 14.8h17.8"/>
               <path d="M12 2.8v18.4" opacity="0.55"/>
             </svg>
+            <span class="world-globe-label" data-i18n="footer.whosUsing">Who's using?</span>
           </button>
         </div>
       </div>
