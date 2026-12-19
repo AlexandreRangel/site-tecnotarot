@@ -1,7 +1,14 @@
 {
   "updatedAt": "2026-12-18",
   "source": "Google Analytics (aggregated)",
-  "totalVisits": 0,
-  "countries": {},
-  "languages": {}
+  "totalVisits": 33,
+  "countries": {
+    "BR": 23,
+    "US": 7,
+    "CA": 2,
+    "NL": 1
+  },
+  "languages": {
+    "en": 33
+  }
 }
