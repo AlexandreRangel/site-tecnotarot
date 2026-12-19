@@ -304,7 +304,7 @@ a:hover {
    ========================================================================== */
 .eyebrow {
   display: inline-block;
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -532,7 +532,7 @@ h3 {
 }
 
 .hint-text {
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: var(--cream-dim);
 }
 
@@ -654,7 +654,7 @@ h3 {
 
 .badge {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -682,7 +682,7 @@ h3 {
 
 .showcase-desc {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--cream-muted);
   max-width: 28ch;
 }
@@ -1033,7 +1033,7 @@ h3 {
   border: 1px solid rgba(255, 193, 77, 0.28);
   border-radius: var(--radius-md);
   padding: 0.85rem 1.1rem;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: var(--cream-muted);
 }
 
@@ -1060,7 +1060,7 @@ h3 {
 .daily-cta-discreet p {
   margin: 0;
   flex: 1 1 260px;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   line-height: 1.5;
   color: var(--cream-muted);
 }
@@ -1158,14 +1158,14 @@ h3 {
 
 .audio-status {
   margin-top: 0.85rem;
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   color: var(--gold);
   min-height: 1.4em;
 }
 
 .spatial-note {
   margin-top: 0.45rem;
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   color: var(--cream-dim);
 }
 
@@ -1214,7 +1214,7 @@ h3 {
 
 .tier-head p {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   color: var(--cream-dim);
 }
 
@@ -1322,7 +1322,7 @@ h3 {
   border-radius: 999px;
   padding: 0.38rem 0.85rem;
   font-family: var(--font-ui);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
@@ -1336,7 +1336,7 @@ h3 {
 
 .apple-note {
   margin: 1rem 0 0;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   color: var(--cream-dim);
 }
 
@@ -1370,7 +1370,7 @@ h3 {
 
 .adv-card p {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   line-height: 1.55;
   color: var(--cream-muted);
 }
@@ -1402,7 +1402,7 @@ h3 {
 }
 
 .author-card h3 {
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold);
@@ -1429,7 +1429,7 @@ h3 {
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(18, 14, 48, 0.55);
   color: var(--cream-muted);
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -1508,7 +1508,7 @@ h3 {
 }
 
 .footer-meta {
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   color: var(--cream-dim);
 }
 
@@ -2244,7 +2244,7 @@ body.world-modal-open {
   line-height: 1.1;
 }
 .dl-store {
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   color: var(--cream-dim);
   letter-spacing: 0.02em;
   line-height: 1.1;
@@ -2522,7 +2522,7 @@ html[dir="rtl"] .parallax-card {
 }
 @media (max-width: 520px) {
   .dl-panel-head {
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     letter-spacing: 0.16em;
     line-height: 1.5;
     gap: 0.6rem;
@@ -2702,14 +2702,14 @@ html[dir="rtl"] .parallax-card {
     max-width: 250px;
   }
   .hero-eyebrow {
-    font-size: 11px;
+    font-size: 0.75rem;
     letter-spacing: 0.06em;
   }
 }
 
 @media (max-width: 560px) {
   .hero-eyebrow {
-    font-size: 11px;
+    font-size: 0.75rem;
     letter-spacing: 0.04em;
   }
 }
@@ -2800,20 +2800,20 @@ html[dir="rtl"] .parallax-card {
   }
   .decks-grid .badge {
     padding: 0.12rem 0.5rem;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
   }
   .decks-grid .deck-tagline {
-    font-size: 0.82rem;
+    font-size: 0.875rem;
     line-height: 1.35;
   }
   .decks-grid .deck-release-note {
-    font-size: 0.74rem;
+    font-size: 0.8rem;
     line-height: 1.3;
   }
   .decks-grid .deck-audio-btn {
     margin-top: 0.35rem;
     padding: 0.3rem 0.75rem;
-    font-size: 0.76rem;
+    font-size: 0.8125rem;
     min-height: 44px;
     min-width: 44px;
   }
@@ -2856,7 +2856,7 @@ html[dir="rtl"] .parallax-card {
   justify-content: center;
 }
 .ficha-kicker {
-  font-size: 0.72em;
+  font-size: 0.78em;
 }
 .ficha-card-name {
   font-size: 1.62em;
@@ -2873,7 +2873,7 @@ html[dir="rtl"] .parallax-card {
   gap: 3px;
 }
 .ficha-fact-label {
-  font-size: 0.66em;
+  font-size: 0.74em;
   white-space: normal;
   overflow: visible;
   text-overflow: clip;
