@@ -69,7 +69,7 @@
     "title": "Musica ambient generativa e audio spaziale",
     "subtitle": "Ogni mazzo di Tecno Tarot ha la propria colonna sonora generativa originale — composta con texture acustiche ed elettroniche CC0, in continua evoluzione in tempo reale così da non ripetersi mai in modo meccanico. L'audio spaziale suona caldo anche dagli altoparlanti di telefono e laptop, senza cuffie.",
     "bauhausLiveBadge": "DAL VIVO NEL TUO BROWSER — MOTORE WEB AUDIO",
-    "bauhausLiveTitle": "Mazzo Bauhaus — \"Una campana, poi il silenzio\"",
+    "bauhausLiveTitle": "Mazzo Bauhaus, musica ambient",
     "bauhausLiveDesc": "Motore ambient generativo in tempo reale ispirato alla serie dodecafonica in La del Mazzo Bauhaus. Utilizza autentici campioni CC0 di campane, crotali, vibrafono, vetro e drone provenienti dall'app.",
     "playLive": "Avvia la musica generativa",
     "stopLive": "Metti in pausa la musica generativa",
@@ -81,14 +81,13 @@
     "eyebrow": "COLLEZIONE ESPANDIBILE",
     "title": "Quattro mazzi inclusi — e nuovi mondi da collezionare",
     "subtitle": "L'app è gratuita e include quattro mazzi completi da 78 carte. Sostieni l'arte computazionale indipendente collezionando nell'app mazzi opzionali realizzati dall'artista — acquisto una tantum, senza abbonamento.",
-    "tierIncluded": "Inclusi gratis con l'app",
+    "tierIncluded": "Mazzi gratuiti inclusi nell'app",
     "tierIncludedSub": "Disponibili offline appena installi Tecno Tarot.",
     "tierReleased": "Mazzi opzionali da acquistare",
     "tierReleasedSub": "Mondi originali da 78 carte con parallasse 3D dedicata e colonne sonore generative.",
-    "tierUpcoming": "Prossima uscita",
-    "tierUpcomingSub": "Nuovi mazzi realizzati a mano arrivano progressivamente.",
+    "tierUpcoming": "Prossimo mazzo in uscita",
     "cardsCount": "78 carte",
-    "previewPlay": "Ascolta l'anteprima",
+    "previewPlay": "Ascolta la musica",
     "previewPause": "Metti in pausa l'anteprima",
     "liveEngineTag": "Web Audio dal vivo qui sopra",
     "appleUniversal": "Sui dispositivi Apple, i mazzi opzionali includono l'acquisto universale per iPhone, iPad e Mac."
@@ -123,15 +122,15 @@
         "body": "Ogni mazzo riproduce la propria musica ambient generativa in evoluzione, con audio spaziale reso dagli altoparlanti."
       }
     ],
-    "comingSoonBanner": "In arrivo su iOS, Android, Mac e Windows.",
+    "comingSoonBanner": "In arrivo su iOS, Android, Mac e Windows (1° gennaio 2027).",
     "algorithmTitle": "Algoritmo esclusivo di scelta delle carte",
     "algorithmText": "Sviluppato esclusivamente per l'app Tecno Tarot, l'algoritmo di estrazione combina informazioni come la data di nascita, la fase lunare, l'orario esatto del giorno e la lettura del giroscopio dello smartphone per generare estrazioni esclusive e informate, elaborate localmente sul tuo dispositivo."
   },
   "author": {
     "eyebrow": "CREAZIONE",
-    "title": "Creato da Alexandre Rangel",
+    "title": "Alexandre Rangel",
     "bio1": "Tecno Tarot è ideato, illustrato, composto e programmato dall'artista multimediale, pioniere dell'arte computazionale, sviluppatore di software creativo e inventore di software Alexandre Rangel. Sia la composizione visiva sia il sound design generativo sono opera dell'artista, che utilizza l'IA esclusivamente come strumento creativo di studio all'interno di un processo artigianale.",
-    "bio2": "Sviluppato a Brasília da Quase-Cinema Lab — uno studio indipendente dedicato a interfacce poetiche, strumenti audiovisivi e software interattivi.",
+    "bio2": "Sviluppato a Brasília da Quase-Cinema Lab, uno studio indipendente dedicato a interfacce poetiche, strumenti audiovisivi e software interattivi.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "Segui Tecno Tarot"
@@ -146,7 +145,7 @@
   "world": {
     "openLabel": "Tecno Tarot nel mondo · 30 lingue",
     "close": "Chiudi",
-    "title": "Tecno Tarot nel mondo",
+    "title": "Nel mondo",
     "launchNote": "Appena lanciato — le visite aggregate per paese e per ciascuna delle nostre 30 lingue appariranno qui man mano che arrivano i lettori.",
     "hint": "Scegli una lingua per evidenziare i paesi in cui è parlata.",
     "langsLabel": "Lingue",

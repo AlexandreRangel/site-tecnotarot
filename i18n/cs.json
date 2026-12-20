@@ -69,7 +69,7 @@
     "title": "Generativní ambientní hudba a prostorový zvuk",
     "subtitle": "Každá sada karet v Tecno Tarot má vlastní originální generativní soundtrack — složený z akustických a elektronických textur CC0, který se vyvíjí v reálném čase, takže se nikdy mechanicky neopakuje. Prostorový zvuk zní vřele i z reproduktorů telefonu a notebooku, bez sluchátek.",
     "bauhausLiveBadge": "ŽIVĚ VE VAŠEM PROHLÍŽEČI — WEB AUDIO ENGINE",
-    "bauhausLiveTitle": "Sada Bauhaus — „Jeden zvon, pak ticho“",
+    "bauhausLiveTitle": "Sada Bauhaus, ambientní hudba",
     "bauhausLiveDesc": "Generativní ambientní engine v reálném čase, inspirovaný dvanáctitónovou řadou sady Bauhaus v tónině A. Využívá skutečné vzorky CC0 z aplikace: zvony, krotaly, vibrafon, sklo a bordunové plochy.",
     "playLive": "Spustit generativní hudbu",
     "stopLive": "Pozastavit generativní hudbu",
@@ -81,14 +81,13 @@
     "eyebrow": "ROZŠIŘITELNÁ KOLEKCE",
     "title": "Čtyři sady v aplikaci — a nové světy ke sbírání",
     "subtitle": "Aplikace je zdarma a obsahuje čtyři kompletní sady po 78 kartách. Podpořte nezávislé počítačové umění a sbírejte v aplikaci volitelné sady vytvořené umělcem — jednorázový nákup, žádné předplatné.",
-    "tierIncluded": "Zdarma součástí aplikace",
+    "tierIncluded": "Bezplatné sady v aplikaci",
     "tierIncludedSub": "Připravené offline hned po instalaci Tecno Tarot.",
     "tierReleased": "Volitelné sady ke koupi",
     "tierReleasedSub": "Originální světy o 78 kartách s vlastní 3D paralaxou a generativními soundtracky.",
-    "tierUpcoming": "Připravujeme",
-    "tierUpcomingSub": "Nové ručně tvořené sady budou postupně přibývat.",
+    "tierUpcoming": "Další vydání sady",
     "cardsCount": "78 karet",
-    "previewPlay": "Poslechnout ukázku",
+    "previewPlay": "Ukázka hudby",
     "previewPause": "Pozastavit ukázku",
     "liveEngineTag": "Živé Web Audio výše",
     "appleUniversal": "Na zařízeních Apple zahrnují volitelné sady univerzální nákup pro iPhone, iPad i Mac."
@@ -123,15 +122,15 @@
         "body": "Každý balíček hraje vlastní, neustále se vyvíjející generativní ambientní hudbu s prostorovým zvukem."
       }
     ],
-    "comingSoonBanner": "Již brzy pro iOS, Android, Mac a Windows.",
+    "comingSoonBanner": "Již brzy pro iOS, Android, Mac a Windows (1. ledna 2027).",
     "algorithmTitle": "Exkluzivní algoritmus výběru karet",
     "algorithmText": "Algoritmus losování vyvinutý výhradně pro aplikaci Tecno Tarot kombinuje údaje, jako je datum narození, fáze měsíce, přesná denní doba a údaje gyroskopu telefonu, a vytváří tak exkluzivní, informovaná losování zpracovávaná lokálně ve vašem zařízení."
   },
   "author": {
     "eyebrow": "TVŮRCE",
-    "title": "Vytvořil Alexandre Rangel",
+    "title": "Alexandre Rangel",
     "bio1": "Tecno Tarot vymyslel, ilustroval, zkomponoval a naprogramoval Alexandre Rangel — multimediální umělec, průkopník počítačového umění, vývojář kreativního softwaru a vynálezce softwaru. Vizuální kompozice i generativní zvukový design jsou dílem umělce; AI slouží výhradně jako tvůrčí studiový nástroj v rámci řemeslného postupu.",
-    "bio2": "Vzniká v Brasílii ve studiu Quase-Cinema Lab — nezávislém studiu, které se věnuje poetickým rozhraním, audiovizuálním nástrojům a interaktivnímu softwaru.",
+    "bio2": "Vzniká v Brasílii ve studiu Quase-Cinema Lab, nezávislém studiu, které se věnuje poetickým rozhraním, audiovizuálním nástrojům a interaktivnímu softwaru.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "Sledujte Tecno Tarot"
@@ -146,7 +145,7 @@
   "world": {
     "openLabel": "Tecno Tarot ve světě · 30 jazyků",
     "close": "Zavřít",
-    "title": "Tecno Tarot ve světě",
+    "title": "Po celém světě",
     "launchNote": "Právě spuštěno — souhrnné návštěvy podle zemí a ve všech 30 jazycích se zde objeví, jakmile začnou přicházet čtenáři.",
     "hint": "Vyberte jazyk a zvýrazní se země, kde se jím mluví.",
     "langsLabel": "Jazyky",

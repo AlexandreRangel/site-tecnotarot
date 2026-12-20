@@ -199,14 +199,27 @@ window.TecnoAudio = (() => {
     else startGenerative();
   }
 
+  function setPreviewLabel(btnEl, icon, label) {
+    btnEl.textContent = "";
+    const ic = document.createElement("span");
+    ic.className = "deck-audio-icon";
+    ic.setAttribute("aria-hidden", "true");
+    ic.textContent = icon;
+    const tx = document.createElement("span");
+    tx.className = "deck-audio-label";
+    tx.textContent = label;
+    btnEl.appendChild(ic);
+    btnEl.appendChild(tx);
+  }
+
   function stopPreview() {
     previewAudio.pause();
     previewAudio.currentTime = 0;
     if (activePreviewBtn) {
       activePreviewBtn.classList.remove("playing");
       activePreviewBtn.setAttribute("aria-pressed", "false");
-      const label = window.TecnoI18n ? window.TecnoI18n.t("decks.previewPlay") : "Listen to preview";
-      activePreviewBtn.textContent = `▶ ${label}`;
+      const label = window.TecnoI18n ? window.TecnoI18n.t("decks.previewPlay") : "Preview music";
+      setPreviewLabel(activePreviewBtn, "▶", label);
       const dn = activePreviewBtn.getAttribute("data-deck-name");
       if (dn) activePreviewBtn.setAttribute("aria-label", `${label} — ${dn}`);
       activePreviewBtn = null;
@@ -232,7 +245,7 @@ window.TecnoAudio = (() => {
     btnEl.classList.add("playing");
     btnEl.setAttribute("aria-pressed", "true");
     const label = window.TecnoI18n ? window.TecnoI18n.t("decks.previewPause") : "Pause preview";
-    btnEl.textContent = `❚❚ ${label}`;
+    setPreviewLabel(btnEl, "❚❚", label);
     const deckName = btnEl.getAttribute("data-deck-name");
     if (deckName) btnEl.setAttribute("aria-label", `${label} — ${deckName}`);
   }

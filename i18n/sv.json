@@ -69,7 +69,7 @@
     "title": "Generativ ambient musik och rumsligt ljud",
     "subtitle": "Varje kortlek i Tecno Tarot har sitt eget originella generativa soundtrack – komponerat med akustiska och elektroniska CC0-texturer som utvecklas i realtid och aldrig loopar mekaniskt. Det rumsliga ljudet låter varmt även i telefonens och datorns högtalare, utan hörlurar.",
     "bauhausLiveBadge": "LIVE I DIN WEBBLÄSARE — WEB AUDIO-MOTOR",
-    "bauhausLiveTitle": "Bauhaus-kortleken — \"En klocka, sedan tystnad\"",
+    "bauhausLiveTitle": "Bauhaus-kortleken, ambient musik",
     "bauhausLiveDesc": "Generativ ambient motor i realtid, inspirerad av Bauhaus-kortlekens tolvtonsrad i A. Använder äkta CC0-sampel av klocka, krotaler, vibrafon, glas och drönarljud från appen.",
     "playLive": "Starta generativ musik",
     "stopLive": "Pausa generativ musik",
@@ -81,14 +81,13 @@
     "eyebrow": "SAMLING SOM VÄXER",
     "title": "Fyra kortlekar ingår – och nya världar att samla",
     "subtitle": "Appen är gratis och har fyra kompletta kortlekar med 78 kort vardera. Stöd oberoende datorkonst genom att samla valfria kortlekar skapade av konstnären i appen – engångsköp, ingen prenumeration.",
-    "tierIncluded": "Ingår gratis i appen",
+    "tierIncluded": "Gratis kortlekar i appen",
     "tierIncludedSub": "Tillgängliga offline så fort du installerar Tecno Tarot.",
     "tierReleased": "Kortlekar att köpa som tillval",
     "tierReleasedSub": "Originella världar med 78 kort, egen 3D-parallax och generativa soundtrack.",
-    "tierUpcoming": "Kommande",
-    "tierUpcomingSub": "Nya handgjorda kortlekar tillkommer efter hand.",
+    "tierUpcoming": "Nästa kortlek",
     "cardsCount": "78 kort",
-    "previewPlay": "Lyssna på smakprov",
+    "previewPlay": "Lyssna på musiken",
     "previewPause": "Pausa smakprov",
     "liveEngineTag": "Live Web Audio ovan",
     "appleUniversal": "På Apple-enheter gäller ett och samma köp av tillvalskortlekar på iPhone, iPad och Mac."
@@ -123,15 +122,15 @@
         "body": "Varje kortlek spelar sin egen föränderliga generativa ambientmusik med rumsligt ljud i högtalarna."
       }
     ],
-    "comingSoonBanner": "Lanseras snart för iOS, Android, Mac och Windows.",
+    "comingSoonBanner": "Lanseras snart för iOS, Android, Mac och Windows (1 januari 2027).",
     "algorithmTitle": "Exklusiv algoritm för kortval",
     "algorithmText": "Dragningsalgoritmen är utvecklad exklusivt för Tecno Tarot-appen och kombinerar uppgifter som ditt födelsedatum, månfasen, den exakta tiden på dygnet och avläsningar från telefonens gyroskop för att skapa exklusiva, informerade dragningar som behandlas lokalt på din enhet."
   },
   "author": {
     "eyebrow": "KONSTNÄREN",
-    "title": "Skapad av Alexandre Rangel",
+    "title": "Alexandre Rangel",
     "bio1": "Tecno Tarot är tänkt, illustrerad, komponerad och programmerad av Alexandre Rangel – multimediakonstnär, pionjär inom datorkonst, utvecklare av kreativ mjukvara och mjukvaruuppfinnare. Både den visuella kompositionen och den generativa ljuddesignen är skapade av konstnären, som använder AI enbart som ett kreativt verktyg i ett hantverksmässigt arbetsflöde.",
-    "bio2": "Utvecklad i Brasília av Quase-Cinema Lab – en oberoende studio som ägnar sig åt poetiska gränssnitt, audiovisuella instrument och interaktiv mjukvara.",
+    "bio2": "Utvecklad i Brasília av Quase-Cinema Lab, en oberoende studio som ägnar sig åt poetiska gränssnitt, audiovisuella instrument och interaktiv mjukvara.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "Följ Tecno Tarot"
@@ -146,7 +145,7 @@
   "world": {
     "openLabel": "Tecno Tarot runt om i världen · 30 språk",
     "close": "Stäng",
-    "title": "Tecno Tarot runt om i världen",
+    "title": "Runt om i världen",
     "launchNote": "Nyss lanserad – sammanställda besök per land och på våra 30 språk visas här i takt med att läsarna kommer.",
     "hint": "Välj ett språk för att markera länderna där det talas.",
     "langsLabel": "Språk",

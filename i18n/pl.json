@@ -69,7 +69,7 @@
     "title": "Generatywna muzyka ambient i dźwięk przestrzenny",
     "subtitle": "Każda talia w Tecno Tarot ma własną, oryginalną generatywną ścieżkę dźwiękową — skomponowaną z akustycznych i elektronicznych tekstur CC0 i ewoluującą w czasie rzeczywistym, dzięki czemu nigdy nie zapętla się mechanicznie. Dźwięk przestrzenny brzmi ciepło nawet z głośników telefonu i laptopa, bez słuchawek.",
     "bauhausLiveBadge": "NA ŻYWO W TWOJEJ PRZEGLĄDARCE — SILNIK WEB AUDIO",
-    "bauhausLiveTitle": "Talia Bauhaus — „Jeden dzwon, potem cisza”",
+    "bauhausLiveTitle": "Talia Bauhaus, muzyka ambient",
     "bauhausLiveDesc": "Generatywny silnik ambient działający w czasie rzeczywistym, inspirowany 12-tonowym szeregiem talii Bauhaus od dźwięku A. Wykorzystuje autentyczne sample CC0 z aplikacji: dzwony, krotale, wibrafon, szkło i drony.",
     "playLive": "Włącz muzykę generatywną",
     "stopLive": "Wstrzymaj muzykę generatywną",
@@ -81,14 +81,13 @@
     "eyebrow": "KOLEKCJA DO ROZBUDOWY",
     "title": "Cztery talie w zestawie — i nowe światy do kolekcjonowania",
     "subtitle": "Aplikacja jest darmowa i zawiera cztery kompletne talie po 78 kart. Wesprzyj niezależną sztukę obliczeniową, kolekcjonując w aplikacji opcjonalne talie tworzone przez artystę — jednorazowy zakup, bez subskrypcji.",
-    "tierIncluded": "W zestawie, za darmo z aplikacją",
+    "tierIncluded": "Darmowe talie w aplikacji",
     "tierIncludedSub": "Dostępne offline od chwili instalacji Tecno Tarot.",
     "tierReleased": "Opcjonalne talie do kupienia",
     "tierReleasedSub": "Oryginalne światy po 78 kart z dedykowaną paralaksą 3D i generatywnymi ścieżkami dźwiękowymi.",
-    "tierUpcoming": "Następne wydanie",
-    "tierUpcomingSub": "Nowe, ręcznie tworzone talie będą pojawiać się stopniowo.",
+    "tierUpcoming": "Następna talia",
     "cardsCount": "78 kart",
-    "previewPlay": "Posłuchaj próbki",
+    "previewPlay": "Posłuchaj muzyki",
     "previewPause": "Wstrzymaj próbkę",
     "liveEngineTag": "Web Audio na żywo powyżej",
     "appleUniversal": "Na urządzeniach Apple opcjonalne talie obejmują zakup uniwersalny na iPhone’a, iPada i Maca."
@@ -123,15 +122,15 @@
         "body": "Każda talia gra własną, stale zmieniającą się generatywną muzykę ambient z przestrzennym renderowaniem dźwięku."
       }
     ],
-    "comingSoonBanner": "Już wkrótce na iOS, Androida, Maca i Windows.",
+    "comingSoonBanner": "Już wkrótce na iOS, Androida, Maca i Windows (1 stycznia 2027).",
     "algorithmTitle": "Ekskluzywny algorytm wyboru kart",
     "algorithmText": "Algorytm losowania, opracowany wyłącznie na potrzeby aplikacji Tecno Tarot, łączy informacje takie jak data urodzenia, faza księżyca, dokładna pora dnia i odczyty żyroskopu telefonu, aby tworzyć ekskluzywne, przemyślane losowania, przetwarzane lokalnie na Twoim urządzeniu."
   },
   "author": {
     "eyebrow": "O ARTYŚCIE",
-    "title": "Twórca: Alexandre Rangel",
+    "title": "Alexandre Rangel",
     "bio1": "Za koncepcją, ilustracjami, muzyką i kodem Tecno Tarot stoi Alexandre Rangel — artysta multimedialny, pionier sztuki obliczeniowej, twórca kreatywnego oprogramowania i wynalazca oprogramowania. Zarówno kompozycja wizualna, jak i generatywny projekt dźwięku są dziełem artysty, który używa AI wyłącznie jako narzędzia twórczego w rzemieślniczym procesie pracowni.",
-    "bio2": "Projekt powstał w Brasílii, w Quase-Cinema Lab — niezależnym studiu poświęconym poetyckim interfejsom, instrumentom audiowizualnym i oprogramowaniu interaktywnemu.",
+    "bio2": "Projekt powstał w Brasílii, w Quase-Cinema Lab, niezależnym studiu poświęconym poetyckim interfejsom, instrumentom audiowizualnym i oprogramowaniu interaktywnemu.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "Obserwuj Tecno Tarot"
@@ -146,7 +145,7 @@
   "world": {
     "openLabel": "Tecno Tarot na świecie · 30 języków",
     "close": "Zamknij",
-    "title": "Tecno Tarot na świecie",
+    "title": "Na świecie",
     "launchNote": "Dopiero wystartowaliśmy — zbiorcze dane o wizytach według krajów i we wszystkich 30 językach pojawią się tutaj wraz z kolejnymi czytelnikami.",
     "hint": "Wybierz język, aby podświetlić kraje, w których się nim mówi.",
     "langsLabel": "Języki",

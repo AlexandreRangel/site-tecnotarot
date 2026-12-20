@@ -69,7 +69,7 @@
     "title": "Musik ambient generatif & audio spasial",
     "subtitle": "Setiap dek di Tecno Tarot membawa soundtrack generatif orisinalnya sendiri — disusun dari tekstur akustik dan elektronik CC0, berkembang secara real-time sehingga tak pernah berulang secara mekanis. Audio spasial terdengar hangat bahkan melalui speaker ponsel dan laptop, tanpa headphone.",
     "bauhausLiveBadge": "LANGSUNG DI BROWSER ANDA — MESIN WEB AUDIO",
-    "bauhausLiveTitle": "Dek Bauhaus — \"Satu denting lonceng, lalu hening\"",
+    "bauhausLiveTitle": "Dek Bauhaus, musik ambient",
     "bauhausLiveDesc": "Mesin ambient generatif real-time yang terinspirasi deret 12 nada dalam A dari Dek Bauhaus. Menggunakan sampel CC0 asli dari aplikasi: lonceng, crotale, vibrafon, kaca, dan drone.",
     "playLive": "Mulai musik generatif",
     "stopLive": "Jeda musik generatif",
@@ -81,14 +81,13 @@
     "eyebrow": "KOLEKSI YANG TERUS BERTAMBAH",
     "title": "Empat dek bawaan — dan dunia baru untuk dikoleksi",
     "subtitle": "Aplikasi ini gratis dan dilengkapi empat dek lengkap 78 kartu. Dukung seni komputasional independen dengan mengoleksi dek opsional karya seniman di dalam aplikasi — sekali beli, tanpa langganan.",
-    "tierIncluded": "Bawaan gratis dalam aplikasi",
+    "tierIncluded": "Dek gratis di dalam aplikasi",
     "tierIncludedSub": "Siap digunakan offline begitu Anda memasang Tecno Tarot.",
     "tierReleased": "Dek opsional untuk dibeli",
     "tierReleasedSub": "Dunia orisinal 78 kartu dengan 3D paralaks dan soundtrack generatif tersendiri.",
-    "tierUpcoming": "Rilis berikutnya",
-    "tierUpcomingSub": "Dek baru buatan tangan hadir secara bertahap.",
+    "tierUpcoming": "Rilis dek berikutnya",
     "cardsCount": "78 kartu",
-    "previewPlay": "Dengarkan cuplikan",
+    "previewPlay": "Dengarkan musik",
     "previewPause": "Jeda cuplikan",
     "liveEngineTag": "Web Audio langsung di atas",
     "appleUniversal": "Di perangkat Apple, dek opsional mendukung pembelian universal untuk iPhone, iPad, dan Mac."
@@ -123,15 +122,15 @@
         "body": "Setiap deck memainkan musik ambient generatifnya sendiri yang terus berkembang, dengan pemutaran suara spasial."
       }
     ],
-    "comingSoonBanner": "Segera hadir di iOS, Android, Mac, dan Windows.",
+    "comingSoonBanner": "Segera hadir di iOS, Android, Mac, dan Windows (1 Januari 2027).",
     "algorithmTitle": "Algoritma eksklusif pemilihan kartu",
     "algorithmText": "Dikembangkan secara eksklusif untuk aplikasi Tecno Tarot, algoritma pengundian ini memadukan informasi seperti tanggal lahir, fase bulan, waktu yang tepat dalam sehari, dan pembacaan giroskop ponsel untuk menghasilkan undian yang eksklusif dan berdasar, yang diproses secara lokal di perangkat Anda."
   },
   "author": {
     "eyebrow": "SANG KREATOR",
-    "title": "Diciptakan oleh Alexandre Rangel",
+    "title": "Alexandre Rangel",
     "bio1": "Tecno Tarot digagas, diilustrasikan, digubah, dan diprogram oleh Alexandre Rangel — seniman multimedia, pelopor seni komputasional, pengembang perangkat lunak kreatif, dan penemu perangkat lunak. Komposisi visual maupun desain suara generatif diciptakan oleh sang seniman, dengan AI digunakan semata-mata sebagai alat studio kreatif dalam alur kerja yang artisanal.",
-    "bio2": "Dikembangkan di Brasília oleh Quase-Cinema Lab — studio independen yang berfokus pada antarmuka puitis, instrumen audiovisual, dan perangkat lunak interaktif.",
+    "bio2": "Dikembangkan di Brasília oleh Quase-Cinema Lab, studio independen yang berfokus pada antarmuka puitis, instrumen audiovisual, dan perangkat lunak interaktif.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "Ikuti Tecno Tarot"
@@ -146,7 +145,7 @@
   "world": {
     "openLabel": "Tecno Tarot di seluruh dunia · 30 bahasa",
     "close": "Tutup",
-    "title": "Tecno Tarot di seluruh dunia",
+    "title": "Di seluruh dunia",
     "launchNote": "Baru saja diluncurkan — total kunjungan per negara dan di 30 bahasa kami akan muncul di sini seiring kedatangan para pembaca.",
     "hint": "Pilih bahasa untuk menyorot negara-negara tempat bahasa itu digunakan.",
     "langsLabel": "Bahasa",

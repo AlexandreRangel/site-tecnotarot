@@ -69,7 +69,7 @@
     "title": "Generatív ambient zene és térhatású hang",
     "subtitle": "A Tecno Tarot minden paklija saját, eredeti generatív hangsávval rendelkezik – CC0 akusztikus és elektronikus textúrákból komponálva, valós időben alakulva, így sosem ismétlődik gépiesen. A térhatású hang meleg tónusban szól telefon és laptop hangszóróin is, fejhallgató nélkül.",
     "bauhausLiveBadge": "ÉLŐBEN A BÖNGÉSZŐDBEN – WEB AUDIO MOTOR",
-    "bauhausLiveTitle": "Bauhaus pakli – „Egy harang, aztán csend”",
+    "bauhausLiveTitle": "Bauhaus pakli, ambient zene",
     "bauhausLiveDesc": "Valós idejű generatív ambient motor, amelyet a Bauhaus pakli az A hangra épülő tizenkét hangú sora ihletett. Az alkalmazás valódi CC0 harang-, crotale-, vibrafon-, üveg- és drone-mintáit használja.",
     "playLive": "Generatív zene indítása",
     "stopLive": "Generatív zene szüneteltetése",
@@ -81,14 +81,13 @@
     "eyebrow": "BŐVÍTHETŐ GYŰJTEMÉNY",
     "title": "Négy beépített pakli – és új világok, amelyeket gyűjthetsz",
     "subtitle": "Az app ingyenes, és négy teljes, 78 lapos paklit tartalmaz. Támogasd a független számítógépes művészetet azzal, hogy az appon belül választható, a művész által megalkotott paklikat gyűjtesz – egyszeri vásárlás, előfizetés nélkül.",
-    "tierIncluded": "Ingyenesen jár az apphoz",
+    "tierIncluded": "Ingyenes paklik az alkalmazásban",
     "tierIncludedSub": "Offline használható, amint telepíted a Tecno Tarot appot.",
     "tierReleased": "Megvásárolható, választható paklik",
     "tierReleasedSub": "Eredeti, 78 lapos világok saját 3D parallaxszal és generatív hangsávokkal.",
-    "tierUpcoming": "Következő megjelenés",
-    "tierUpcomingSub": "Új, kézzel alkotott paklik érkeznek folyamatosan.",
+    "tierUpcoming": "Következő pakli",
     "cardsCount": "78 lap",
-    "previewPlay": "Előzetes meghallgatása",
+    "previewPlay": "Zenei előzetes",
     "previewPause": "Előzetes szüneteltetése",
     "liveEngineTag": "Élő Web Audio fentebb",
     "appleUniversal": "Apple eszközökön a választható paklik univerzális vásárlással érhetők el iPhone-on, iPaden és Macen."
@@ -123,15 +122,15 @@
         "body": "Minden paklihoz saját, folyamatosan alakuló generatív ambient zene szól, térhatású hangszórós megjelenítéssel."
       }
     ],
-    "comingSoonBanner": "Hamarosan iOS-re, Androidra, Macre és Windowsra.",
+    "comingSoonBanner": "Hamarosan iOS-re, Androidra, Macre és Windowsra (2027. január 1.).",
     "algorithmTitle": "Exkluzív algoritmus a kártyák kiválasztásához",
     "algorithmText": "A kifejezetten a Tecno Tarot apphoz fejlesztett sorsolási algoritmus olyan adatokat kombinál, mint a születési dátum, a holdfázis, a nap pontos időpontja és a telefon giroszkópjának jelei, hogy exkluzív, megalapozott húzásokat hozzon létre, amelyeket a készüléked helyben dolgoz fel."
   },
   "author": {
     "eyebrow": "AZ ALKOTÓ",
-    "title": "Alkotó: Alexandre Rangel",
+    "title": "Alexandre Rangel",
     "bio1": "A Tecno Tarot koncepcióját, illusztrációit, zenéjét és programkódját Alexandre Rangel multimédia-művész, a számítógépes művészet úttörője, kreatív szoftverfejlesztő és szoftverfeltaláló alkotta. A vizuális kompozíció és a generatív hangdizájn egyaránt a művész munkája; a mesterséges intelligenciát kizárólag kreatív műhelyeszközként használja egy kézműves alkotófolyamaton belül.",
-    "bio2": "Brasíliában fejlesztette a Quase-Cinema Lab – független stúdió, amely költői felületeknek, audiovizuális hangszereknek és interaktív szoftvereknek szenteli munkáját.",
+    "bio2": "Brasíliában fejlesztette a Quase-Cinema Lab, független stúdió, amely költői felületeknek, audiovizuális hangszereknek és interaktív szoftvereknek szenteli munkáját.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "Kövesd a Tecno Tarot híreit"
@@ -146,7 +145,7 @@
   "world": {
     "openLabel": "Tecno Tarot a világban · 30 nyelv",
     "close": "Bezárás",
-    "title": "Tecno Tarot a világban",
+    "title": "A világban",
     "launchNote": "Most indultunk – az országonként és mind a 30 nyelvünkre összesített látogatások itt jelennek meg, ahogy megérkeznek az olvasók.",
     "hint": "Válassz egy nyelvet, hogy kiemeld azokat az országokat, ahol beszélik.",
     "langsLabel": "Nyelvek",

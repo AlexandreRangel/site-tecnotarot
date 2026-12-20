@@ -233,7 +233,7 @@
             </div>
             <!-- Waitlist / newsletter (Brevo, Lista #3): native form, submitted via js/waitlist.js. -->
             <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
-              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-star" aria-hidden="true">✦</span><span class="waitlist-title" data-i18n="waitlist.title">Get notified at launch &amp; when new decks arrive</span><span class="waitlist-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h2>
+              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.title">Get notified at launch &amp; when new decks arrive</span></button></h2>
               <div class="waitlist-body" id="waitlist-body">
               <div class="waitlist-body-inner">
               <form class="waitlist-form" id="waitlist-form" action="https://65cb22f2.sibforms.com/serve/MUIFAH8GGxCokwI3TRAaB6E0MezBOXkl7VlU48_cj8u7FXrI8ATPy5O_6Yh2sej19r3iJaMkoPkd2Fp6nSvUua__tWpDE_ECwri4ALABk6RDBgpDVNegW7tSvHMfGpIRtWOgImctgqWbhNOJwuKuAocXpnuc7HBJJuZ64zhNvdHwlph1jEDDBN482osKOrRHhBjhr6ObFi0qHGNs6Q==" method="POST" novalidate>
@@ -489,7 +489,7 @@
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus 牌组——“一声钟鸣，而后寂静”</h3>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus 牌组，氛围音乐</h3>
               <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">实时生成式氛围音乐引擎，灵感源自 Bauhaus 牌组以A为基音的十二音列。采用App中真实的CC0钟声、古钹、颤音琴、玻璃与持续音采样。</p>
 
               <div class="audio-controls-row">
@@ -501,9 +501,11 @@
               </div>
             </div>
 
+            <!-- Music visualizer (spectrogram) hidden by request (20/12/2026); kept here to restore later:
             <div class="visualizer-wrap">
               <canvas id="audio-viz" aria-hidden="true"></canvas>
             </div>
+            -->
           </div>
         </div>
       </section>
@@ -543,7 +545,7 @@
             <h3 data-i18n="advantages.algorithmTitle">专属选牌算法</h3>
             <p data-i18n="advantages.algorithmText">专为 Tecno Tarot 应用开发的抽牌算法结合出生日期、月相、当天的准确时刻以及手机陀螺仪读数等信息，生成专属且有依据的抽牌结果，所有处理均在您的设备本地完成。</p>
           </article>
-          <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">即将登陆iOS、Android、Mac与Windows。</div>
+          <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">即将登陆iOS、Android、Mac与Windows（2027年1月1日）。</div>
         </div>
       </section>
 
@@ -552,9 +554,9 @@
         <div class="container">
           <div class="author-card">
             <div>
-              <h2 data-i18n="author.title">由 Alexandre Rangel 创作</h2>
+              <h2 data-i18n="author.title">Alexandre Rangel</h2>
               <p class="section-subtitle" style="margin-bottom:1rem;" data-i18n="author.bio1">Tecno Tarot 的构思、绘画、作曲与编程，均由多媒体艺术家、计算艺术先驱、创意软件开发者与软件发明者 Alexandre Rangel 亲手完成。视觉构图与生成式声音设计皆出自艺术家本人之手，AI 仅作为手工创作流程中的工作室工具。</p>
-              <p class="section-subtitle" data-i18n="author.bio2">由位于巴西利亚的 Quase-Cinema Lab 开发——一家专注于诗意界面、视听乐器与交互软件的独立工作室。</p>
+              <p class="section-subtitle" data-i18n="author.bio2">由位于巴西利亚的 Quase-Cinema Lab 开发，一家专注于诗意界面、视听乐器与交互软件的独立工作室。</p>
             </div>
 
             <div>
@@ -607,14 +609,22 @@
     <div class="world-modal-panel" role="dialog" aria-modal="true" aria-labelledby="world-modal-title" tabindex="-1">
       <button type="button" class="world-modal-close" data-world-close data-i18n-aria="world.close" aria-label="关闭">&times;</button>
       <div class="world-modal-head">
-        <h2 id="world-modal-title" data-i18n="world.title">Tecno Tarot 在世界各地</h2>
+        <h2 id="world-modal-title" data-i18n="world.title">世界各地</h2>
       </div>
       <div class="world-stats-row" id="world-stats-row"></div>
       <div class="world-map-wrap" id="world-map-wrap">
       </div>
-      <p class="world-detail" id="world-detail" aria-live="polite" data-i18n="world.hint">选择一种语言，高亮显示使用该语言的国家。</p>
+      <div class="world-hint-row">
+        <p class="world-detail" id="world-detail" aria-live="polite" data-i18n="world.hint">选择一种语言，高亮显示使用该语言的国家。</p>
+        <span class="world-info" id="world-info">
+          <button type="button" class="world-info-btn" id="world-info-btn" aria-expanded="false" aria-controls="world-privacy-tip" data-i18n-aria="world.privacyNote" aria-label="仅显示按国家和语言汇总的总数——不含个人数据，不含IP地址。"><span aria-hidden="true">i</span></button>
+        </span>
+        <span class="world-tip world-privacy-tip" id="world-privacy-tip" role="tooltip" data-i18n="world.privacyNote">仅显示按国家和语言汇总的总数——不含个人数据，不含IP地址。</span>
+      </div>
       <div class="world-langs" id="world-langs" role="group" data-i18n-aria="world.langsLabel" aria-label="语言"></div>
+      <!-- Privacy footnote moved into the (i) tooltip next to the hint (20/12/2026):
       <p class="world-privacy-note" data-i18n="world.privacyNote">仅显示按国家和语言汇总的总数——不含个人数据，不含IP地址。</p>
+      -->
     </div>
   </div>
 

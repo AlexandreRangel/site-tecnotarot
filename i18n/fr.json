@@ -69,7 +69,7 @@
     "title": "Musique ambient générative & audio spatial",
     "subtitle": "Chaque jeu de Tecno Tarot porte sa propre bande-son générative originale — composée à partir de textures acoustiques et électroniques CC0, elle évolue en temps réel et ne tourne jamais en boucle mécanique. L'audio spatial sonne avec chaleur même sur les haut-parleurs d'un téléphone ou d'un ordinateur portable, sans casque.",
     "bauhausLiveBadge": "EN DIRECT DANS VOTRE NAVIGATEUR — MOTEUR WEB AUDIO",
-    "bauhausLiveTitle": "Jeu Bauhaus — « Une cloche, puis le silence »",
+    "bauhausLiveTitle": "Jeu Bauhaus, musique ambient",
     "bauhausLiveDesc": "Moteur ambient génératif en temps réel, inspiré de la série dodécaphonique en la du jeu Bauhaus. Il utilise d'authentiques échantillons CC0 de cloche, crotales, vibraphone, verre et bourdon issus de l'application.",
     "playLive": "Lancer la musique générative",
     "stopLive": "Mettre en pause la musique générative",
@@ -81,14 +81,13 @@
     "eyebrow": "COLLECTION ÉVOLUTIVE",
     "title": "Quatre jeux inclus — et de nouveaux mondes à collectionner",
     "subtitle": "L'application est gratuite et comprend quatre jeux complets de 78 cartes. Soutenez l'art computationnel indépendant en collectionnant, dans l'application, des jeux optionnels façonnés par l'artiste — paiement en une fois, sans abonnement.",
-    "tierIncluded": "Inclus gratuitement avec l'application",
+    "tierIncluded": "Jeux gratuits inclus dans l'application",
     "tierIncludedSub": "Disponibles hors ligne dès l'installation de Tecno Tarot.",
     "tierReleased": "Jeux optionnels à l'achat",
     "tierReleasedSub": "Des mondes originaux de 78 cartes, avec leur propre parallaxe 3D et leurs bandes-son génératives.",
-    "tierUpcoming": "Prochaine sortie",
-    "tierUpcomingSub": "De nouveaux jeux façonnés à la main arrivent progressivement.",
+    "tierUpcoming": "Prochain jeu à paraître",
     "cardsCount": "78 cartes",
-    "previewPlay": "Écouter l'extrait",
+    "previewPlay": "Écouter la musique",
     "previewPause": "Mettre l'extrait en pause",
     "liveEngineTag": "Web Audio en direct ci-dessus",
     "appleUniversal": "Sur les appareils Apple, les jeux optionnels bénéficient de l'achat universel sur iPhone, iPad et Mac."
@@ -123,15 +122,15 @@
         "body": "Chaque deck diffuse sa propre musique d'ambiance générative en constante évolution, avec un rendu spatial sur les haut-parleurs."
       }
     ],
-    "comingSoonBanner": "Bientôt disponible sur iOS, Android, Mac et Windows.",
+    "comingSoonBanner": "Bientôt disponible sur iOS, Android, Mac et Windows (1er janvier 2027).",
     "algorithmTitle": "Algorithme exclusif de sélection des cartes",
     "algorithmText": "Développé exclusivement pour l'application Tecno Tarot, l'algorithme de tirage combine des informations comme votre date de naissance, la phase de la lune, l'heure exacte de la journée et la lecture du gyroscope du téléphone pour générer des tirages exclusifs et éclairés, traités localement sur votre appareil."
   },
   "author": {
     "eyebrow": "CRÉATION",
-    "title": "Créé par Alexandre Rangel",
+    "title": "Alexandre Rangel",
     "bio1": "Tecno Tarot est conçu, illustré, composé et programmé par Alexandre Rangel, artiste multimédia, pionnier de l'art computationnel, développeur de logiciels créatifs et inventeur de logiciels. La composition visuelle comme le design sonore génératif sont signés par l'artiste, qui utilise l'IA strictement comme un outil d'atelier au sein d'un processus artisanal.",
-    "bio2": "Développé à Brasília par Quase-Cinema Lab — un studio indépendant consacré aux interfaces poétiques, aux instruments audiovisuels et aux logiciels interactifs.",
+    "bio2": "Développé à Brasília par Quase-Cinema Lab, un studio indépendant consacré aux interfaces poétiques, aux instruments audiovisuels et aux logiciels interactifs.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "Suivre Tecno Tarot"
@@ -146,7 +145,7 @@
   "world": {
     "openLabel": "Tecno Tarot dans le monde · 30 langues",
     "close": "Fermer",
-    "title": "Tecno Tarot dans le monde",
+    "title": "Dans le monde",
     "launchNote": "Tout juste lancé — les visites agrégées par pays et dans nos 30 langues apparaîtront ici au fil de l'arrivée des lecteurs.",
     "hint": "Choisissez une langue pour mettre en évidence les pays où elle est parlée.",
     "langsLabel": "Langues",

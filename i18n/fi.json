@@ -69,7 +69,7 @@
     "title": "Generatiivinen ambient-musiikki ja tilaääni",
     "subtitle": "Tecno Tarot -sovelluksen jokaisella pakalla on oma alkuperäinen generatiivinen ääniraitansa – sävelletty CC0-lisensoiduista akustisista ja elektronisista tekstuureista. Se kehittyy reaaliajassa eikä koskaan toistu mekaanisesti. Tilaääni soi lämpimästi myös puhelimen ja kannettavan kaiuttimista ilman kuulokkeita.",
     "bauhausLiveBadge": "LIVENÄ SELAIMESSASI — WEB AUDIO -MOOTTORI",
-    "bauhausLiveTitle": "Bauhaus-pakka — ”Yksi kello, sitten hiljaisuus”",
+    "bauhausLiveTitle": "Bauhaus-pakka, ambient-musiikki",
     "bauhausLiveDesc": "Reaaliaikainen generatiivinen ambient-moottori, jonka innoittajana on Bauhaus-pakan A:sta alkava 12-sävelrivi. Käyttää sovelluksen aitoja CC0-näytteitä: kelloja, krotaaleja, vibrafonia, lasia ja drone-ääniä.",
     "playLive": "Käynnistä generatiivinen musiikki",
     "stopLive": "Keskeytä generatiivinen musiikki",
@@ -81,14 +81,13 @@
     "eyebrow": "LAAJENEVA KOKOELMA",
     "title": "Neljä mukana tulevaa pakkaa – ja uusia maailmoja kerättäväksi",
     "subtitle": "Sovellus on ilmainen, ja siihen sisältyy neljä täyttä 78 kortin pakkaa. Tue itsenäistä laskennallista taidetta keräämällä sovelluksen sisällä taiteilijan luomia lisäpakkoja – kertaostos, ei tilausta.",
-    "tierIncluded": "Sisältyy ilmaiseksi sovellukseen",
+    "tierIncluded": "Ilmaiset pakat sovelluksessa",
     "tierIncludedSub": "Käytettävissä offline heti, kun asennat Tecno Tarot -sovelluksen.",
     "tierReleased": "Ostettavat lisäpakat",
     "tierReleasedSub": "Alkuperäisiä 78 kortin maailmoja omalla 3D-parallaksillaan ja generatiivisilla ääniraidoillaan.",
-    "tierUpcoming": "Seuraava julkaisu",
-    "tierUpcomingSub": "Uusia käsin luotuja pakkoja julkaistaan vähitellen.",
+    "tierUpcoming": "Seuraava pakkajulkaisu",
     "cardsCount": "78 korttia",
-    "previewPlay": "Kuuntele näyte",
+    "previewPlay": "Kuuntele musiikkia",
     "previewPause": "Keskeytä näyte",
     "liveEngineTag": "Web Audio livenä yllä",
     "appleUniversal": "Apple-laitteilla lisäpakkojen osto on universaali: sama ostos toimii iPhonessa, iPadissa ja Macissa."
@@ -123,15 +122,15 @@
         "body": "Jokainen pakka soittaa omaa kehittyvää generatiivista ambient-musiikkiaan tilaäänentoistolla."
       }
     ],
-    "comingSoonBanner": "Tulossa pian iOS:lle, Androidille, Macille ja Windowsille.",
+    "comingSoonBanner": "Tulossa pian iOS:lle, Androidille, Macille ja Windowsille (1. tammikuuta 2027).",
     "algorithmTitle": "Eksklusiivinen korttien valinta-algoritmi",
     "algorithmText": "Varta vasten Tecno Tarot -sovellukseen kehitetty arvonta-algoritmi yhdistää tietoja, kuten syntymäajan, kuun vaiheen, päivän tarkan kellonajan ja puhelimen gyroskoopin lukemat, ja tuottaa eksklusiivisia, perusteltuja arvontoja, jotka käsitellään paikallisesti laitteellasi."
   },
   "author": {
     "eyebrow": "TEKIJÄ",
-    "title": "Luonut Alexandre Rangel",
+    "title": "Alexandre Rangel",
     "bio1": "Tecno Tarot -teoksen on ideoinut, kuvittanut, säveltänyt ja ohjelmoinut multimediataiteilija, laskennallisen taiteen edelläkävijä, luovien ohjelmistojen kehittäjä ja ohjelmistokeksijä Alexandre Rangel. Sekä visuaalinen sommittelu että generatiivinen äänisuunnittelu ovat taiteilijan omaa työtä; tekoälyä hän käyttää pelkästään luovana studiotyökaluna käsityömäisessä työprosessissa.",
-    "bio2": "Kehittänyt Brasíliassa Quase-Cinema Lab – itsenäinen studio, joka on omistautunut runollisille käyttöliittymille, audiovisuaalisille soittimille ja interaktiivisille ohjelmistoille.",
+    "bio2": "Kehittänyt Brasíliassa Quase-Cinema Lab, itsenäinen studio, joka on omistautunut runollisille käyttöliittymille, audiovisuaalisille soittimille ja interaktiivisille ohjelmistoille.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "Seuraa Tecno Tarot -projektia"
@@ -146,7 +145,7 @@
   "world": {
     "openLabel": "Tecno Tarot maailmalla · 30 kieltä",
     "close": "Sulje",
-    "title": "Tecno Tarot maailmalla",
+    "title": "Maailmalla",
     "launchNote": "Juuri julkaistu – maakohtaiset yhteenlasketut käynnit kaikilla 30 kielellämme näkyvät täällä, kun lukijoita saapuu.",
     "hint": "Valitse kieli, niin maat, joissa sitä puhutaan, korostuvat.",
     "langsLabel": "Kielet",

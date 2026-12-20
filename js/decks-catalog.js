@@ -35,7 +35,7 @@ window.TecnoDecks = (() => {
           ${deck.generativeLive ? `<span class="deck-release-note">✦ ${esc(t("decks.liveEngineTag"))}</span>` : ""}
           ${deck.audioPreview ? `
             <button type="button" class="deck-audio-btn" data-audio="${esc(deck.audioPreview && !deck.audioPreview.startsWith("/") && !/^https?:/.test(deck.audioPreview) ? "/" + deck.audioPreview : deck.audioPreview)}" aria-pressed="false" data-deck-name="${esc(name)}" aria-label="${esc(t("decks.previewPlay"))} — ${esc(name)}">
-              ▶ ${esc(t("decks.previewPlay"))}
+              <span class="deck-audio-icon" aria-hidden="true">▶</span><span class="deck-audio-label">${esc(t("decks.previewPlay"))}</span>
             </button>
           ` : ""}
         </div>
@@ -61,6 +61,7 @@ window.TecnoDecks = (() => {
         </div>
       </div>
 
+      ${""/* "Optional decks for purchase" tier hidden by request (20/12/2026). Kept to restore later:
       <div class="deck-tier">
         <div class="tier-head">
           <h3>${esc(t("decks.tierReleased"))}</h3>
@@ -71,11 +72,11 @@ window.TecnoDecks = (() => {
         </div>
         <p class="apple-note">ⓘ ${esc(t("decks.appleUniversal"))}</p>
       </div>
+      */}
 
       ${(tiers.upcoming || []).length ? `<div class="deck-tier">
         <div class="tier-head">
           <h3>${esc(t("decks.tierUpcoming"))}</h3>
-          <p>${esc(t("decks.tierUpcomingSub"))}</p>
         </div>
         <div>
           ${(tiers.upcoming || []).map((d) => cardMarkup(d, "upcoming", lang, t)).join("")}

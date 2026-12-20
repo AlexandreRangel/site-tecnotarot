@@ -233,7 +233,7 @@ CĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ</span>
             </div>
             <!-- Waitlist / newsletter (Brevo, Lista #3): native form, submitted via js/waitlist.js. -->
             <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
-              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-star" aria-hidden="true">✦</span><span class="waitlist-title" data-i18n="waitlist.title">Get notified at launch &amp; when new decks arrive</span><span class="waitlist-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h2>
+              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.title">Get notified at launch &amp; when new decks arrive</span></button></h2>
               <div class="waitlist-body" id="waitlist-body">
               <div class="waitlist-body-inner">
               <form class="waitlist-form" id="waitlist-form" action="https://65cb22f2.sibforms.com/serve/MUIFAH8GGxCokwI3TRAaB6E0MezBOXkl7VlU48_cj8u7FXrI8ATPy5O_6Yh2sej19r3iJaMkoPkd2Fp6nSvUua__tWpDE_ECwri4ALABk6RDBgpDVNegW7tSvHMfGpIRtWOgImctgqWbhNOJwuKuAocXpnuc7HBJJuZ64zhNvdHwlph1jEDDBN482osKOrRHhBjhr6ObFi0qHGNs6Q==" method="POST" novalidate>
@@ -489,7 +489,7 @@ CĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ</span>
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Deck-ul Bauhaus — „Un clopot, apoi liniște”</h3>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Deck-ul Bauhaus, muzică ambientală</h3>
               <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Motor ambiental generativ în timp real, inspirat de seria dodecafonică în La a Deck-ului Bauhaus. Folosește sample-uri CC0 autentice din aplicație: clopot, crotale, vibrafon, sticlă și drone.</p>
 
               <div class="audio-controls-row">
@@ -501,9 +501,11 @@ CĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ</span>
               </div>
             </div>
 
+            <!-- Music visualizer (spectrogram) hidden by request (20/12/2026); kept here to restore later:
             <div class="visualizer-wrap">
               <canvas id="audio-viz" aria-hidden="true"></canvas>
             </div>
+            -->
           </div>
         </div>
       </section>
@@ -543,7 +545,7 @@ CĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ</span>
             <h3 data-i18n="advantages.algorithmTitle">Algoritm exclusiv de alegere a cărților</h3>
             <p data-i18n="advantages.algorithmText">Dezvoltat exclusiv pentru aplicația Tecno Tarot, algoritmul de extragere combină informații precum data nașterii, faza lunii, ora exactă a zilei și citirile giroscopului telefonului pentru a genera extrageri exclusive și informate, procesate local pe dispozitivul tău.</p>
           </article>
-          <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">În curând pe iOS, Android, Mac și Windows.</div>
+          <div class="coming-banner" id="app-coming-note" data-i18n="advantages.comingSoonBanner">În curând pe iOS, Android, Mac și Windows (1 ianuarie 2027).</div>
         </div>
       </section>
 
@@ -552,9 +554,9 @@ CĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ</span>
         <div class="container">
           <div class="author-card">
             <div>
-              <h2 data-i18n="author.title">Creat de Alexandre Rangel</h2>
+              <h2 data-i18n="author.title">Alexandre Rangel</h2>
               <p class="section-subtitle" style="margin-bottom:1rem;" data-i18n="author.bio1">Tecno Tarot este conceput, ilustrat, compus și programat de Alexandre Rangel — artist multimedia, pionier al artei computaționale, dezvoltator de software creativ și inventator de software. Atât compoziția vizuală, cât și designul sonor generativ sunt create de artist, care folosește AI strict ca instrument de studio într-un proces artizanal.</p>
-              <p class="section-subtitle" data-i18n="author.bio2">Dezvoltat la Brasília de Quase-Cinema Lab — un studio independent dedicat interfețelor poetice, instrumentelor audiovizuale și software-ului interactiv.</p>
+              <p class="section-subtitle" data-i18n="author.bio2">Dezvoltat la Brasília de Quase-Cinema Lab, un studio independent dedicat interfețelor poetice, instrumentelor audiovizuale și software-ului interactiv.</p>
             </div>
 
             <div>
@@ -607,14 +609,22 @@ CĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ</span>
     <div class="world-modal-panel" role="dialog" aria-modal="true" aria-labelledby="world-modal-title" tabindex="-1">
       <button type="button" class="world-modal-close" data-world-close data-i18n-aria="world.close" aria-label="Închide">&times;</button>
       <div class="world-modal-head">
-        <h2 id="world-modal-title" data-i18n="world.title">Tecno Tarot în lume</h2>
+        <h2 id="world-modal-title" data-i18n="world.title">În lume</h2>
       </div>
       <div class="world-stats-row" id="world-stats-row"></div>
       <div class="world-map-wrap" id="world-map-wrap">
       </div>
-      <p class="world-detail" id="world-detail" aria-live="polite" data-i18n="world.hint">Alege o limbă pentru a evidenția țările în care se vorbește.</p>
+      <div class="world-hint-row">
+        <p class="world-detail" id="world-detail" aria-live="polite" data-i18n="world.hint">Alege o limbă pentru a evidenția țările în care se vorbește.</p>
+        <span class="world-info" id="world-info">
+          <button type="button" class="world-info-btn" id="world-info-btn" aria-expanded="false" aria-controls="world-privacy-tip" data-i18n-aria="world.privacyNote" aria-label="Sunt afișate doar totaluri agregate pe țări și limbi — fără date personale, fără adrese IP."><span aria-hidden="true">i</span></button>
+        </span>
+        <span class="world-tip world-privacy-tip" id="world-privacy-tip" role="tooltip" data-i18n="world.privacyNote">Sunt afișate doar totaluri agregate pe țări și limbi — fără date personale, fără adrese IP.</span>
+      </div>
       <div class="world-langs" id="world-langs" role="group" data-i18n-aria="world.langsLabel" aria-label="Limbi"></div>
+      <!-- Privacy footnote moved into the (i) tooltip next to the hint (20/12/2026):
       <p class="world-privacy-note" data-i18n="world.privacyNote">Sunt afișate doar totaluri agregate pe țări și limbi — fără date personale, fără adrese IP.</p>
+      -->
     </div>
   </div>
 

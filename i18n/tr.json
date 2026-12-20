@@ -69,7 +69,7 @@
     "title": "Üretken ambient müzik ve uzamsal ses",
     "subtitle": "Tecno Tarot'taki her deste kendine ait, orijinal bir üretken müzik taşır — CC0 akustik ve elektronik dokularla bestelenir, gerçek zamanlı olarak evrilir ve asla mekanik bir döngüye girmez. Uzamsal ses, kulaklık olmadan telefon ve dizüstü bilgisayar hoparlörlerinde bile sıcak bir şekilde duyulur.",
     "bauhausLiveBadge": "TARAYICINIZDA CANLI — WEB AUDIO MOTORU",
-    "bauhausLiveTitle": "Bauhaus Destesi — \"Bir çan, sonra sessizlik\"",
+    "bauhausLiveTitle": "Bauhaus Destesi, ambient müzik",
     "bauhausLiveDesc": "Bauhaus Destesi'nin La merkezli 12 ton dizisinden ilham alan gerçek zamanlı üretken ambient motoru. Uygulamadaki gerçek CC0 çan, krotal, vibrafon, cam ve drone örneklerini kullanır.",
     "playLive": "Üretken müziği başlat",
     "stopLive": "Üretken müziği duraklat",
@@ -81,14 +81,13 @@
     "eyebrow": "GENİŞLETİLEBİLİR KOLEKSİYON",
     "title": "Dört deste uygulamayla birlikte — ve biriktirilecek yeni dünyalar",
     "subtitle": "Uygulama ücretsizdir ve 78 kartlık dört eksiksiz desteyle gelir. Sanatçının elinden çıkan isteğe bağlı desteleri uygulama içinden edinerek bağımsız hesaplamalı sanata destek olun — bir kerelik satın alma, abonelik yok.",
-    "tierIncluded": "Uygulamayla birlikte ücretsiz",
+    "tierIncluded": "Uygulamadaki ücretsiz desteler",
     "tierIncludedSub": "Tecno Tarot'u yüklediğiniz anda çevrimdışı kullanıma hazır.",
     "tierReleased": "Satın alınabilir isteğe bağlı desteler",
     "tierReleasedSub": "Her biri kendi 3D paralaksı ve üretken müziğiyle 78 kartlık orijinal dünyalar.",
-    "tierUpcoming": "Sıradaki yayın",
-    "tierUpcomingSub": "El işçiliğiyle hazırlanan yeni desteler adım adım geliyor.",
+    "tierUpcoming": "Sıradaki deste",
     "cardsCount": "78 kart",
-    "previewPlay": "Önizlemeyi dinle",
+    "previewPlay": "Müziği dinle",
     "previewPause": "Önizlemeyi duraklat",
     "liveEngineTag": "Yukarıda canlı Web Audio",
     "appleUniversal": "Apple cihazlarında isteğe bağlı desteler, iPhone, iPad ve Mac'te geçerli evrensel satın alma içerir."
@@ -123,13 +122,13 @@
         "body": "Her deste, mekânsal hoparlör işlemesiyle kendi gelişen üretken ambient müziğini çalar."
       }
     ],
-    "comingSoonBanner": "Çok yakında iOS, Android, Mac ve Windows'ta.",
+    "comingSoonBanner": "Çok yakında iOS, Android, Mac ve Windows'ta (1 Ocak 2027).",
     "algorithmTitle": "Kart seçimi için eksklüzif algoritma",
     "algorithmText": "Yalnızca Tecno Tarot uygulaması için geliştirilen çekiliş algoritması; doğum tarihiniz, ayın evresi, günün tam saati ve telefonun jiroskop verileri gibi bilgileri birleştirerek cihazınızda yerel olarak işlenen eksklüzif ve bilinçli çekilişler oluşturur."
   },
   "author": {
     "eyebrow": "SANATÇI",
-    "title": "Yaratıcısı: Alexandre Rangel",
+    "title": "Alexandre Rangel",
     "bio1": "Tecno Tarot; multimedya sanatçısı, hesaplamalı sanatın öncülerinden, yaratıcı yazılım geliştiricisi ve yazılım mucidi Alexandre Rangel tarafından tasarlanmış, resimlenmiş, bestelenmiş ve programlanmıştır. Görsel kompozisyon da üretken ses tasarımı da sanatçının kendi elinden çıkar; yapay zekâ, zanaatkâr bir üretim sürecinde yalnızca yaratıcı bir stüdyo aracı olarak kullanılır.",
     "bio2": "Brasília'da, şiirsel arayüzlere, görsel-işitsel enstrümanlara ve etkileşimli yazılımlara adanmış bağımsız bir stüdyo olan Quase-Cinema Lab tarafından geliştirildi.",
     "linkArtist": "alexandrerangel.art.br",
@@ -146,7 +145,7 @@
   "world": {
     "openLabel": "Dünyada Tecno Tarot · 30 dil",
     "close": "Kapat",
-    "title": "Dünyada Tecno Tarot",
+    "title": "Dünyada",
     "launchNote": "Yeni yayında — ziyaretçiler geldikçe ülkelere ve 30 dilimize göre toplu ziyaret verileri burada görünecek.",
     "hint": "Konuşulduğu ülkeleri vurgulamak için bir dil seçin.",
     "langsLabel": "Diller",

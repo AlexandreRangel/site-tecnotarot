@@ -69,7 +69,7 @@
     "title": "Generative ambient music & spatial audio",
     "subtitle": "Original composition by Alexandre Rangel — generative ambient music that never repeats, shaped in real time by each deck and the mood of the moment. Spatial sound fills the room warmly even on phone and laptop speakers without headphones.",
     "bauhausLiveBadge": "LIVE IN YOUR BROWSER — WEB AUDIO ENGINE",
-    "bauhausLiveTitle": "Bauhaus Deck — \"One bell, then silence\"",
+    "bauhausLiveTitle": "Bauhaus Deck, ambient music",
     "bauhausLiveDesc": "Live generative ambient music composed by Alexandre Rangel for the Bauhaus Deck — an ever-shifting atmosphere that never repeats itself, responding to the deck and the mood of the moment.",
     "playLive": "Start generative music",
     "stopLive": "Pause generative music",
@@ -81,14 +81,13 @@
     "eyebrow": "EXPANDABLE COLLECTION",
     "title": "Four included decks — and new worlds to collect",
     "subtitle": "The app is free and comes with four complete 78-card decks. Support independent computational art by collecting optional artist-crafted decks inside the app — one-time purchase, no subscription.",
-    "tierIncluded": "Included free with the app",
+    "tierIncluded": "Free decks included in the app",
     "tierIncludedSub": "Ready offline the moment you install Tecno Tarot.",
     "tierReleased": "Optional decks for purchase",
     "tierReleasedSub": "Original 78-card worlds with dedicated 3D parallax and generative soundtracks.",
-    "tierUpcoming": "Next release",
-    "tierUpcomingSub": "New hand-crafted decks arrive progressively.",
+    "tierUpcoming": "Next deck release",
     "cardsCount": "78 cards",
-    "previewPlay": "Listen to preview",
+    "previewPlay": "Preview music",
     "previewPause": "Pause preview",
     "liveEngineTag": "Live Web Audio above",
     "appleUniversal": "On Apple devices, optional decks include universal purchase across iPhone, iPad, and Mac."
@@ -123,15 +122,15 @@
         "body": "Each deck plays its own evolving generative ambient music with spatial speaker rendering."
       }
     ],
-    "comingSoonBanner": "Coming soon to iOS, Android, Mac and Windows.",
+    "comingSoonBanner": "Coming soon to iOS, Android, Mac and Windows (January 1st, 2027).",
     "algorithmTitle": "Exclusive card selection algorithm",
     "algorithmText": "Developed exclusively for the Tecno Tarot app, our card selection algorithm combines signals such as your birth date, moon phase, exact time of the day, and phone gyroscope to generate exclusive, informed draws, processed locally on your device."
   },
   "author": {
     "eyebrow": "AUTHORSHIP",
-    "title": "Created by Alexandre Rangel",
+    "title": "Alexandre Rangel",
     "bio1": "Tecno Tarot is conceived, illustrated, composed, and programmed by multimedia artist, computational art pioneer, creative software developer, and software inventor Alexandre Rangel. Both visual composition and generative sound design are authored by the artist, using AI strictly as a creative studio tool within an artisan pipeline.",
-    "bio2": "Developed in Brasília by Quase-Cinema Lab — an independent studio dedicated to poetic interfaces, audiovisual instruments, and interactive software.",
+    "bio2": "Developed in Brasília by Quase-Cinema Lab, an independent studio dedicated to poetic interfaces, audiovisual instruments, and interactive software.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "Follow Tecno Tarot"
@@ -146,7 +145,7 @@
   "world": {
     "openLabel": "Tecno Tarot around the world · 30 languages",
     "close": "Close",
-    "title": "Tecno Tarot around the world",
+    "title": "Around the World",
     "launchNote": "Just launched — aggregated visits by country and across our 30 languages will appear here as readers arrive.",
     "hint": "Choose a language to highlight the countries where it is spoken.",
     "langsLabel": "Languages",

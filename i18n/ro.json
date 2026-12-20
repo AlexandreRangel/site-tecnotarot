@@ -69,7 +69,7 @@
     "title": "Muzică ambientală generativă și audio spațial",
     "subtitle": "Fiecare deck din Tecno Tarot are propria coloană sonoră generativă originală — compusă din texturi acustice și electronice CC0, care evoluează în timp real și nu se repetă niciodată mecanic. Sunetul spațial rămâne cald chiar și pe difuzoarele telefonului sau laptopului, fără căști.",
     "bauhausLiveBadge": "LIVE ÎN BROWSERUL TĂU — MOTOR WEB AUDIO",
-    "bauhausLiveTitle": "Deck-ul Bauhaus — „Un clopot, apoi liniște”",
+    "bauhausLiveTitle": "Deck-ul Bauhaus, muzică ambientală",
     "bauhausLiveDesc": "Motor ambiental generativ în timp real, inspirat de seria dodecafonică în La a Deck-ului Bauhaus. Folosește sample-uri CC0 autentice din aplicație: clopot, crotale, vibrafon, sticlă și drone.",
     "playLive": "Pornește muzica generativă",
     "stopLive": "Pune pauză muzicii generative",
@@ -81,14 +81,13 @@
     "eyebrow": "COLECȚIE EXTENSIBILĂ",
     "title": "Patru deck-uri incluse — și noi lumi de colecționat",
     "subtitle": "Aplicația este gratuită și include patru deck-uri complete de 78 de cărți. Susține arta computațională independentă colecționând în aplicație deck-uri opționale create de artist — o singură plată, fără abonament.",
-    "tierIncluded": "Incluse gratuit în aplicație",
+    "tierIncluded": "Deck-uri gratuite incluse în aplicație",
     "tierIncludedSub": "Disponibile offline din clipa în care instalezi Tecno Tarot.",
     "tierReleased": "Deck-uri opționale de cumpărat",
     "tierReleasedSub": "Lumi originale de 78 de cărți, cu paralaxă 3D dedicată și coloane sonore generative.",
-    "tierUpcoming": "Următoarea lansare",
-    "tierUpcomingSub": "Noi deck-uri create manual sosesc treptat.",
+    "tierUpcoming": "Următorul deck lansat",
     "cardsCount": "78 de cărți",
-    "previewPlay": "Ascultă previzualizarea",
+    "previewPlay": "Ascultă muzica",
     "previewPause": "Pune pauză previzualizării",
     "liveEngineTag": "Web Audio live mai sus",
     "appleUniversal": "Pe dispozitivele Apple, deck-urile opționale beneficiază de achiziție universală pe iPhone, iPad și Mac."
@@ -123,15 +122,15 @@
         "body": "Fiecare deck redă propria muzică ambientală generativă, în continuă evoluție, cu randare spațială a sunetului."
       }
     ],
-    "comingSoonBanner": "În curând pe iOS, Android, Mac și Windows.",
+    "comingSoonBanner": "În curând pe iOS, Android, Mac și Windows (1 ianuarie 2027).",
     "algorithmTitle": "Algoritm exclusiv de alegere a cărților",
     "algorithmText": "Dezvoltat exclusiv pentru aplicația Tecno Tarot, algoritmul de extragere combină informații precum data nașterii, faza lunii, ora exactă a zilei și citirile giroscopului telefonului pentru a genera extrageri exclusive și informate, procesate local pe dispozitivul tău."
   },
   "author": {
     "eyebrow": "CREAȚIA",
-    "title": "Creat de Alexandre Rangel",
+    "title": "Alexandre Rangel",
     "bio1": "Tecno Tarot este conceput, ilustrat, compus și programat de Alexandre Rangel — artist multimedia, pionier al artei computaționale, dezvoltator de software creativ și inventator de software. Atât compoziția vizuală, cât și designul sonor generativ sunt create de artist, care folosește AI strict ca instrument de studio într-un proces artizanal.",
-    "bio2": "Dezvoltat la Brasília de Quase-Cinema Lab — un studio independent dedicat interfețelor poetice, instrumentelor audiovizuale și software-ului interactiv.",
+    "bio2": "Dezvoltat la Brasília de Quase-Cinema Lab, un studio independent dedicat interfețelor poetice, instrumentelor audiovizuale și software-ului interactiv.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "Urmărește Tecno Tarot"
@@ -146,7 +145,7 @@
   "world": {
     "openLabel": "Tecno Tarot în lume · 30 de limbi",
     "close": "Închide",
-    "title": "Tecno Tarot în lume",
+    "title": "În lume",
     "launchNote": "Abia lansat — vizitele agregate pe țări și în cele 30 de limbi vor apărea aici pe măsură ce sosesc cititorii.",
     "hint": "Alege o limbă pentru a evidenția țările în care se vorbește.",
     "langsLabel": "Limbi",

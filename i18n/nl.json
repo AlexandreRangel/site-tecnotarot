@@ -69,7 +69,7 @@
     "title": "Generatieve ambient muziek & ruimtelijke audio",
     "subtitle": "Elk deck in Tecno Tarot heeft zijn eigen originele generatieve soundtrack — gecomponeerd met akoestische en elektronische CC0-texturen die zich in realtime ontwikkelen, zodat de muziek nooit mechanisch herhaalt. De ruimtelijke audio klinkt warm, zelfs via de speakers van je telefoon of laptop, zonder koptelefoon.",
     "bauhausLiveBadge": "LIVE IN JE BROWSER — WEB AUDIO-ENGINE",
-    "bauhausLiveTitle": "Bauhaus Deck — \"Eén bel, dan stilte\"",
+    "bauhausLiveTitle": "Bauhaus Deck, ambient muziek",
     "bauhausLiveDesc": "Generatieve ambient engine in realtime, geïnspireerd op de twaalftoonsreeks in A van het Bauhaus Deck. Gebruikt echte CC0-samples van bel, crotale, vibrafoon, glas en drones uit de app.",
     "playLive": "Start generatieve muziek",
     "stopLive": "Pauzeer generatieve muziek",
@@ -81,14 +81,13 @@
     "eyebrow": "UITBREIDBARE COLLECTIE",
     "title": "Vier inbegrepen decks — en nieuwe werelden om te verzamelen",
     "subtitle": "De app is gratis en bevat vier complete decks van 78 kaarten. Steun onafhankelijke computationele kunst door in de app optionele decks te verzamelen, gemaakt door de kunstenaar — eenmalige aankoop, geen abonnement.",
-    "tierIncluded": "Gratis inbegrepen bij de app",
+    "tierIncluded": "Gratis decks in de app",
     "tierIncludedSub": "Direct offline beschikbaar zodra je Tecno Tarot installeert.",
     "tierReleased": "Optionele decks te koop",
     "tierReleasedSub": "Originele werelden van 78 kaarten met eigen 3D-parallax en generatieve soundtracks.",
-    "tierUpcoming": "Volgende uitgave",
-    "tierUpcomingSub": "Nieuwe, met de hand gemaakte decks verschijnen geleidelijk.",
+    "tierUpcoming": "Volgende deckrelease",
     "cardsCount": "78 kaarten",
-    "previewPlay": "Beluister fragment",
+    "previewPlay": "Muziek beluisteren",
     "previewPause": "Pauzeer fragment",
     "liveEngineTag": "Live Web Audio hierboven",
     "appleUniversal": "Op Apple-apparaten gelden optionele decks als universele aankoop voor iPhone, iPad en Mac."
@@ -123,15 +122,15 @@
         "body": "Elk deck heeft zijn eigen, steeds evoluerende generatieve ambientmuziek, met ruimtelijke weergave via je speakers."
       }
     ],
-    "comingSoonBanner": "Binnenkort op iOS, Android, Mac en Windows.",
+    "comingSoonBanner": "Binnenkort op iOS, Android, Mac en Windows (1 januari 2027).",
     "algorithmTitle": "Exclusief algoritme voor kaartselectie",
     "algorithmText": "Speciaal voor de Tecno Tarot-app ontwikkeld, combineert het trekkingsalgoritme gegevens zoals je geboortedatum, de maanfase, het exacte tijdstip van de dag en de uitlezing van de gyroscoop van je telefoon om exclusieve, onderbouwde trekkingen te maken, die lokaal op je apparaat worden verwerkt."
   },
   "author": {
     "eyebrow": "DE MAKER",
-    "title": "Gemaakt door Alexandre Rangel",
+    "title": "Alexandre Rangel",
     "bio1": "Tecno Tarot is bedacht, geïllustreerd, gecomponeerd en geprogrammeerd door multimediakunstenaar, pionier van computationele kunst, ontwikkelaar van creatieve software en software-uitvinder Alexandre Rangel. Zowel de visuele compositie als het generatieve sounddesign zijn van de hand van de kunstenaar, die AI uitsluitend inzet als creatief studio-instrument binnen een ambachtelijke werkwijze.",
-    "bio2": "Ontwikkeld in Brasília door Quase-Cinema Lab — een onafhankelijke studio gewijd aan poëtische interfaces, audiovisuele instrumenten en interactieve software.",
+    "bio2": "Ontwikkeld in Brasília door Quase-Cinema Lab, een onafhankelijke studio gewijd aan poëtische interfaces, audiovisuele instrumenten en interactieve software.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "Volg Tecno Tarot"
@@ -146,7 +145,7 @@
   "world": {
     "openLabel": "Tecno Tarot over de hele wereld · 30 talen",
     "close": "Sluiten",
-    "title": "Tecno Tarot over de hele wereld",
+    "title": "Over de hele wereld",
     "launchNote": "Net gelanceerd — geaggregeerde bezoeken per land en over onze 30 talen verschijnen hier zodra er lezers binnenkomen.",
     "hint": "Kies een taal om de landen te markeren waar die gesproken wordt.",
     "langsLabel": "Talen",

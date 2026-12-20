@@ -69,7 +69,7 @@
     "title": "Generative Ambient-Musik & räumlicher Klang",
     "subtitle": "Jedes Deck in Tecno Tarot hat seinen eigenen, originalen generativen Soundtrack – komponiert aus akustischen und elektronischen CC0-Texturen, die sich in Echtzeit wandeln und nie mechanisch wiederholen. Der räumliche Klang entfaltet sich warm, auch über Smartphone- und Laptop-Lautsprecher, ganz ohne Kopfhörer.",
     "bauhausLiveBadge": "LIVE IN DEINEM BROWSER – WEB-AUDIO-ENGINE",
-    "bauhausLiveTitle": "Bauhaus-Deck – „Eine Glocke, dann Stille“",
+    "bauhausLiveTitle": "Bauhaus-Deck, Ambient-Musik",
     "bauhausLiveDesc": "Generative Ambient-Engine in Echtzeit, inspiriert von der Zwölftonreihe in A des Bauhaus-Decks. Mit originalen CC0-Samples aus der App: Glocke, Crotales, Vibraphon, Glas und Drone.",
     "playLive": "Generative Musik starten",
     "stopLive": "Generative Musik pausieren",
@@ -81,14 +81,13 @@
     "eyebrow": "ERWEITERBARE SAMMLUNG",
     "title": "Vier enthaltene Decks – und neue Welten zum Sammeln",
     "subtitle": "Die App ist kostenlos und enthält vier vollständige Decks mit je 78 Karten. Unterstütze unabhängige Computerkunst, indem du in der App optionale, vom Künstler gestaltete Decks sammelst – Einmalkauf, kein Abo.",
-    "tierIncluded": "Kostenlos in der App enthalten",
+    "tierIncluded": "Kostenlose Decks in der App",
     "tierIncludedSub": "Sofort offline verfügbar, sobald du Tecno Tarot installierst.",
     "tierReleased": "Optionale Decks zum Kauf",
     "tierReleasedSub": "Originale Welten mit 78 Karten, eigener 3D-Parallax-Gestaltung und generativen Soundtracks.",
-    "tierUpcoming": "Nächste Veröffentlichung",
-    "tierUpcomingSub": "Neue, von Hand gestaltete Decks erscheinen nach und nach.",
+    "tierUpcoming": "Nächstes Deck",
     "cardsCount": "78 Karten",
-    "previewPlay": "Hörprobe abspielen",
+    "previewPlay": "Musik anhören",
     "previewPause": "Hörprobe pausieren",
     "liveEngineTag": "Live-Web-Audio oben",
     "appleUniversal": "Auf Apple-Geräten gilt der Kauf optionaler Decks universell für iPhone, iPad und Mac."
@@ -123,15 +122,15 @@
         "body": "Jedes Deck spielt seine eigene, sich stetig wandelnde generative Ambient-Musik mit räumlicher Lautsprecherwiedergabe."
       }
     ],
-    "comingSoonBanner": "Bald erhältlich für iOS, Android, Mac und Windows.",
+    "comingSoonBanner": "Bald erhältlich für iOS, Android, Mac und Windows (1. Januar 2027).",
     "algorithmTitle": "Exklusiver Algorithmus zur Kartenauswahl",
     "algorithmText": "Der eigens für die Tecno Tarot App entwickelte Ziehungsalgorithmus kombiniert Informationen wie Geburtsdatum, Mondphase, genaue Tageszeit und die Werte des Gyroskops im Smartphone, um exklusive, fundierte Ziehungen zu erzeugen, die lokal auf Ihrem Gerät verarbeitet werden."
   },
   "author": {
     "eyebrow": "KÜNSTLERISCHE HANDSCHRIFT",
-    "title": "Geschaffen von Alexandre Rangel",
+    "title": "Alexandre Rangel",
     "bio1": "Tecno Tarot wurde von Alexandre Rangel konzipiert, illustriert, komponiert und programmiert – Multimedia-Künstler, Pionier der Computerkunst, Entwickler kreativer Software und Software-Erfinder. Bildkomposition und generatives Sounddesign stammen vom Künstler selbst; KI dient dabei ausschließlich als kreatives Studiowerkzeug innerhalb eines handwerklichen Arbeitsprozesses.",
-    "bio2": "Entwickelt in Brasília von Quase-Cinema Lab – einem unabhängigen Studio für poetische Interfaces, audiovisuelle Instrumente und interaktive Software.",
+    "bio2": "Entwickelt in Brasília von Quase-Cinema Lab, einem unabhängigen Studio für poetische Interfaces, audiovisuelle Instrumente und interaktive Software.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "Folge Tecno Tarot"
@@ -146,7 +145,7 @@
   "world": {
     "openLabel": "Tecno Tarot weltweit · 30 Sprachen",
     "close": "Schließen",
-    "title": "Tecno Tarot weltweit",
+    "title": "Weltweit",
     "launchNote": "Gerade gestartet – sobald Leserinnen und Leser eintreffen, erscheinen hier die zusammengefassten Besuche nach Land und in unseren 30 Sprachen.",
     "hint": "Wähle eine Sprache, um die Länder hervorzuheben, in denen sie gesprochen wird.",
     "langsLabel": "Sprachen",

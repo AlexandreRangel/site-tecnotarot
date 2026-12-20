@@ -10,7 +10,7 @@ window.TecnoWorldMap = (() => {
   // Where each of the 30 site/app languages is mainly spoken (ISO 3166-1 alpha-2) + a label anchor [lon, lat].
   const LANG_GEO = {
     "en":      { iso: ["US", "GB", "CA", "AU", "NZ", "IE"], at: [-98, 39] },
-    "pt-BR":   { iso: ["BR", "PT", "AO", "MZ"], at: [-52, -10] },
+    "pt-BR":   { iso: ["BR", "PT", "AO", "MZ", "CV", "GW", "ST", "TL"], at: [-52, -10] },
     "es":      { iso: ["ES", "MX", "AR", "CO", "CL", "PE", "VE", "EC", "BO", "PY", "UY", "GT", "CU", "DO", "HN", "SV", "NI", "CR", "PA"], at: [-4, 40] },
     "fr":      { iso: ["FR", "BE", "CH", "CA", "SN", "CI", "ML", "BF", "NE", "GN", "BJ", "TG", "CM", "GA", "CG", "CD", "MG"], at: [2.5, 47] },
     "de":      { iso: ["DE", "AT", "CH"], at: [10.3, 51] },
@@ -107,7 +107,28 @@ window.TecnoWorldMap = (() => {
     return languages.find((l) => l.code === code);
   }
 
+  // Language names localized into the current browsing language (map modal only), e.g. "Japonês" on /pt-br/.
+  // "pt-BR" uses the base "pt" so it reads "Português"/"Portuguese" and covers all Lusophone countries.
+  const langNameCache = {};
   function langName(code) {
+    const ui = uiLang();
+    const key = ui + "|" + code;
+    if (langNameCache[key]) return langNameCache[key];
+    const base = code === "pt-BR" ? "pt" : code;
+    let out = "";
+    try {
+      if (typeof Intl !== "undefined" && Intl.DisplayNames) {
+        const dn = new Intl.DisplayNames([ui, "en"], { type: "language", fallback: "none" });
+        const s = dn.of(base);
+        if (s && s.toLowerCase() !== base.toLowerCase()) out = s.charAt(0).toLocaleUpperCase(ui) + s.slice(1);
+      }
+    } catch { out = ""; }
+    if (!out) out = code === "pt-BR" ? "Português" : nativeLangName(code);
+    langNameCache[key] = out;
+    return out;
+  }
+
+  function nativeLangName(code) {
     const m = langMeta(code);
     return m ? m.nativeName : code;
   }
@@ -143,9 +164,34 @@ window.TecnoWorldMap = (() => {
   function prepareMap() {
     const svg = svgEl();
     if (!svg) return;
+    ensureHatch(svg);
     const layer = svg.querySelector(".world-markers");
     if (layer) layer.innerHTML = "";
     applyHeatmap();
+  }
+
+  // Diagonal hatch used for countries highlighted by the selected language (distinct from the gold visit heatmap).
+  function ensureHatch(svg) {
+    if (svg.querySelector("#wl-hatch")) return;
+    let defs = svg.querySelector("defs");
+    if (!defs) { defs = document.createElementNS(SVG_NS, "defs"); svg.insertBefore(defs, svg.firstChild); }
+    const pat = document.createElementNS(SVG_NS, "pattern");
+    pat.setAttribute("id", "wl-hatch");
+    pat.setAttribute("patternUnits", "userSpaceOnUse");
+    pat.setAttribute("width", "6");
+    pat.setAttribute("height", "6");
+    pat.setAttribute("patternTransform", "rotate(45)");
+    const bg = document.createElementNS(SVG_NS, "rect");
+    bg.setAttribute("width", "6");
+    bg.setAttribute("height", "6");
+    bg.setAttribute("fill", "#1fb3a3");
+    const line = document.createElementNS(SVG_NS, "rect");
+    line.setAttribute("width", "2.4");
+    line.setAttribute("height", "6");
+    line.setAttribute("fill", "#fffaf0");
+    pat.appendChild(bg);
+    pat.appendChild(line);
+    defs.appendChild(pat);
   }
 
   // Heatmap scale: absolute-ish log scale so 1 visit is a light warm tint and the colour gets
@@ -185,7 +231,7 @@ window.TecnoWorldMap = (() => {
     return Object.keys(LANG_GEO).filter((code) => LANG_GEO[code].iso.includes(iso));
   }
 
-  function setActive(code, pinned = false) {
+  function setActive(code, pinned = false, preview = false) {
     activeLang = code;
     const svg = svgEl();
     const geo = code ? LANG_GEO[code] : null;
@@ -197,6 +243,7 @@ window.TecnoWorldMap = (() => {
     }
     langsBox.querySelectorAll(".world-lang-pill").forEach((b) => {
       b.classList.toggle("is-active", b.getAttribute("data-lang") === code);
+      if (pinned || !preview) b.setAttribute("aria-pressed", String(pinned && b.getAttribute("data-lang") === code));
     });
     if (!code) {
       detail.textContent = t("world.hint");
@@ -212,7 +259,7 @@ window.TecnoWorldMap = (() => {
     const rest = document.createElement("span");
     rest.textContent = ` · ${fmt(countries)} ${unit(countries, "countriesLabel")} · ${fmt(visits)} ${unit(visits, "visitsLabel")}`;
     detail.appendChild(rest);
-    if (pinned) detail.dataset.pinned = code; else delete detail.dataset.pinned;
+    if (pinned) detail.dataset.pinned = code; else if (!preview) delete detail.dataset.pinned;
   }
 
   // Info line under the map (fixed reserved height -> no layout shift).
@@ -302,7 +349,8 @@ window.TecnoWorldMap = (() => {
       flag.setAttribute("aria-hidden", "true");
       flag.textContent = l.flag;
       const name = document.createElement("span");
-      name.textContent = l.nativeName;
+      name.textContent = langName(l.code);
+      b.title = langName(l.code);
       b.appendChild(flag);
       b.appendChild(name);
       if (total > 0) {
@@ -311,10 +359,20 @@ window.TecnoWorldMap = (() => {
         c.textContent = fmt(langVisits(l.code));
         b.appendChild(c);
       }
-      const activate = () => setActive(l.code);
+      // Hover/focus previews without dropping the pinned choice; a second click on the pinned pill clears it.
+      const activate = () => setActive(l.code, false, true);
       b.addEventListener("pointerenter", activate);
       b.addEventListener("focus", activate);
-      b.addEventListener("click", () => setActive(l.code, true));
+      b.addEventListener("click", () => {
+        if (detail.dataset.pinned === l.code) {
+          delete detail.dataset.pinned;
+          setActive(null);
+          b.setAttribute("aria-pressed", "false");
+          return;
+        }
+        setActive(l.code, true);
+      });
+      b.setAttribute("aria-pressed", "false");
       row.appendChild(b);
     });
     langsBox.onpointerleave = () => { restoreDetail(); };
@@ -332,13 +390,102 @@ window.TecnoWorldMap = (() => {
       statsRow.appendChild(s);
     };
     add(total, unit(total, "totalVisits"));
-    const countriesWithVisits = stats && stats.countries ? Object.keys(stats.countries).filter((k) => countryVisits(k) > 0).length : 0;
-    add(countriesWithVisits, unit(countriesWithVisits, "countriesReached"));
+    const visited = stats && stats.countries ? Object.keys(stats.countries).filter((k) => countryVisits(k) > 0) : [];
+    renderCountriesStat(visited);
     if (stats && stats.updatedAt && total > 0) {
       const s = document.createElement("span");
       s.textContent = `${t("world.updated")} ${stats.updatedAt}`;
       statsRow.appendChild(s);
     }
+  }
+
+  function regionName(iso) {
+    try {
+      const dn = new Intl.DisplayNames([uiLang(), "en"], { type: "region" });
+      return dn.of(iso) || iso;
+    } catch { return iso; }
+  }
+
+  // "{N} countries" is a toggle: hover (desktop), focus or tap opens a scrollable bubble listing the countries.
+  function renderCountriesStat(visited) {
+    const n = visited.length;
+    const wrap = document.createElement("span");
+    wrap.className = "world-stat-countries";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "world-countries-btn";
+    btn.id = "world-countries-btn";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "world-countries-tip");
+    const st = document.createElement("strong");
+    st.textContent = fmt(n);
+    btn.appendChild(st);
+    btn.appendChild(document.createTextNode(unit(n, "countriesLabel")));
+    wrap.appendChild(btn);
+    statsRow.appendChild(wrap);
+    const tip = document.createElement("div");
+    tip.className = "world-tip world-countries-tip";
+    tip.id = "world-countries-tip";
+    tip.setAttribute("role", "region");
+    tip.setAttribute("aria-label", unit(n, "countriesLabel"));
+    const ul = document.createElement("ul");
+    visited
+      .map((iso) => ({ iso, v: countryVisits(iso), name: regionName(iso) }))
+      .sort((a, b) => b.v - a.v || a.name.localeCompare(b.name, uiLang()))
+      .forEach((c) => {
+        const li = document.createElement("li");
+        const nm = document.createElement("span");
+        nm.className = "wc-name";
+        nm.textContent = c.name;
+        const ct = document.createElement("span");
+        ct.className = "wc-count";
+        ct.textContent = fmt(c.v);
+        li.appendChild(nm);
+        li.appendChild(ct);
+        ul.appendChild(li);
+      });
+    tip.appendChild(ul);
+    statsRow.appendChild(tip);
+    if (!n) btn.disabled = true;
+    bindTip(wrap, btn);
+  }
+
+  function setTipOpen(host, btn, open) {
+    host.classList.toggle("is-open", open);
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    const tip = btn && document.getElementById(btn.getAttribute("aria-controls"));
+    if (tip) tip.classList.toggle("is-open", open);
+  }
+
+  function closeTips(except) {
+    if (!panel) return;
+    panel.querySelectorAll(".world-info, .world-stat-countries").forEach((h) => {
+      if (h === except) return;
+      setTipOpen(h, h.querySelector("button"), false);
+    });
+  }
+
+  function bindTip(host, btn) {
+    const canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+    const tipEl = document.getElementById(btn.getAttribute("aria-controls"));
+    let hoverTimer = null;
+    const show = () => { clearTimeout(hoverTimer); closeTips(host); setTipOpen(host, btn, true); };
+    const hide = () => { hoverTimer = setTimeout(() => setTipOpen(host, btn, false), 160); };
+    if (canHover) {
+      [host, tipEl].forEach((el) => {
+        if (!el) return;
+        el.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") show(); });
+        el.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") hide(); });
+      });
+    }
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = !host.classList.contains("is-open");
+      closeTips(host);
+      setTipOpen(host, btn, open);
+    });
+    btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) show(); });
+    btn.addEventListener("blur", () => { if (!canHover) return; hide(); });
   }
 
   function focusables() {
@@ -386,11 +533,18 @@ window.TecnoWorldMap = (() => {
     statsRow = document.getElementById("world-stats-row");
 
     openBtn.addEventListener("click", open);
+    const infoHost = document.getElementById("world-info");
+    const infoBtn = document.getElementById("world-info-btn");
+    if (infoHost && infoBtn) bindTip(infoHost, infoBtn);
+    panel.addEventListener("click", (e) => {
+      if (!e.target.closest(".world-info, .world-stat-countries, .world-tip")) closeTips(null);
+    });
     modal.querySelectorAll("[data-world-close]").forEach((el) => el.addEventListener("click", close));
     document.addEventListener("keydown", (e) => {
       if (modal.hidden) return;
       if (e.key === "Escape") {
         e.preventDefault();
+        if (panel.querySelector(".world-tip.is-open")) { closeTips(null); return; }
         close();
         return;
       }

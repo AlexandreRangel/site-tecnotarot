@@ -69,7 +69,7 @@
     "title": "生成式氛围音乐与空间音频",
     "subtitle": "Tecno Tarot 的每副牌组都配有自己的原创生成式配乐——以CC0原声与电子音色织就，实时演化，从不机械循环。空间音频即使通过手机或笔记本扬声器播放，无需耳机，也温润动听。",
     "bauhausLiveBadge": "在浏览器中实时生成——WEB AUDIO 引擎",
-    "bauhausLiveTitle": "Bauhaus 牌组——“一声钟鸣，而后寂静”",
+    "bauhausLiveTitle": "Bauhaus 牌组，氛围音乐",
     "bauhausLiveDesc": "实时生成式氛围音乐引擎，灵感源自 Bauhaus 牌组以A为基音的十二音列。采用App中真实的CC0钟声、古钹、颤音琴、玻璃与持续音采样。",
     "playLive": "开始生成音乐",
     "stopLive": "暂停生成音乐",
@@ -81,14 +81,13 @@
     "eyebrow": "可扩展的收藏",
     "title": "四副内置牌组——更有新的世界等你收藏",
     "subtitle": "App完全免费，内含四副完整的78张牌组。你可以在App内收藏艺术家精心创作的可选牌组，以此支持独立计算艺术——一次性购买，无需订阅。",
-    "tierIncluded": "随App免费附赠",
+    "tierIncluded": "应用内免费牌组",
     "tierIncludedSub": "安装 Tecno Tarot 后即可离线使用。",
     "tierReleased": "可购买的可选牌组",
     "tierReleasedSub": "原创的78张牌世界，配有独立的3D视差与生成式配乐。",
-    "tierUpcoming": "即将推出",
-    "tierUpcomingSub": "更多手工打造的牌组将陆续上线。",
+    "tierUpcoming": "下一款牌组",
     "cardsCount": "78张牌",
-    "previewPlay": "试听",
+    "previewPlay": "试听音乐",
     "previewPause": "暂停试听",
     "liveEngineTag": "上方为实时 Web Audio",
     "appleUniversal": "在 Apple 设备上，可选牌组支持在 iPhone、iPad 与 Mac 间通用购买。"
@@ -123,15 +122,15 @@
         "body": "每副牌都有自己不断演变的生成式氛围音乐,并以空间音频方式呈现。"
       }
     ],
-    "comingSoonBanner": "即将登陆iOS、Android、Mac与Windows。",
+    "comingSoonBanner": "即将登陆iOS、Android、Mac与Windows（2027年1月1日）。",
     "algorithmTitle": "专属选牌算法",
     "algorithmText": "专为 Tecno Tarot 应用开发的抽牌算法结合出生日期、月相、当天的准确时刻以及手机陀螺仪读数等信息，生成专属且有依据的抽牌结果，所有处理均在您的设备本地完成。"
   },
   "author": {
     "eyebrow": "创作者",
-    "title": "由 Alexandre Rangel 创作",
+    "title": "Alexandre Rangel",
     "bio1": "Tecno Tarot 的构思、绘画、作曲与编程，均由多媒体艺术家、计算艺术先驱、创意软件开发者与软件发明者 Alexandre Rangel 亲手完成。视觉构图与生成式声音设计皆出自艺术家本人之手，AI 仅作为手工创作流程中的工作室工具。",
-    "bio2": "由位于巴西利亚的 Quase-Cinema Lab 开发——一家专注于诗意界面、视听乐器与交互软件的独立工作室。",
+    "bio2": "由位于巴西利亚的 Quase-Cinema Lab 开发，一家专注于诗意界面、视听乐器与交互软件的独立工作室。",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "关注 Tecno Tarot"
@@ -146,7 +145,7 @@
   "world": {
     "openLabel": "Tecno Tarot 在世界各地 · 30种语言",
     "close": "关闭",
-    "title": "Tecno Tarot 在世界各地",
+    "title": "世界各地",
     "launchNote": "刚刚上线——随着读者的到来，按国家及30种语言汇总的访问数据将在此显示。",
     "hint": "选择一种语言，高亮显示使用该语言的国家。",
     "langsLabel": "语言",

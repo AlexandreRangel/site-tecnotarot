@@ -69,7 +69,7 @@
     "title": "Música ambiental generativa y audio espacial",
     "subtitle": "Cada baraja de Tecno Tarot tiene su propia banda sonora generativa original, compuesta con texturas acústicas y electrónicas CC0 que evolucionan en tiempo real, sin repetirse nunca de forma mecánica. El audio espacial suena cálido incluso en los altavoces del teléfono o del portátil, sin auriculares.",
     "bauhausLiveBadge": "EN VIVO EN TU NAVEGADOR — MOTOR WEB AUDIO",
-    "bauhausLiveTitle": "Baraja Bauhaus — \"Una campana, luego silencio\"",
+    "bauhausLiveTitle": "Baraja Bauhaus, música ambient",
     "bauhausLiveDesc": "Motor ambiental generativo en tiempo real inspirado en la serie dodecafónica en La de la Baraja Bauhaus. Usa muestras CC0 auténticas de la app: campana, crótalos, vibráfono, cristal y drones.",
     "playLive": "Iniciar música generativa",
     "stopLive": "Pausar música generativa",
@@ -81,14 +81,13 @@
     "eyebrow": "COLECCIÓN AMPLIABLE",
     "title": "Cuatro barajas incluidas y nuevos mundos por coleccionar",
     "subtitle": "La app es gratuita e incluye cuatro barajas completas de 78 cartas. Apoya el arte computacional independiente coleccionando barajas opcionales creadas por el artista dentro de la app: compra de una sola vez, sin suscripción.",
-    "tierIncluded": "Incluidas gratis con la app",
+    "tierIncluded": "Barajas gratuitas incluidas en la app",
     "tierIncludedSub": "Disponibles sin conexión desde el momento en que instalas Tecno Tarot.",
     "tierReleased": "Barajas opcionales de compra",
     "tierReleasedSub": "Mundos originales de 78 cartas con paralaje 3D y bandas sonoras generativas propias.",
-    "tierUpcoming": "Próximo lanzamiento",
-    "tierUpcomingSub": "Nuevas barajas artesanales llegan de forma progresiva.",
+    "tierUpcoming": "Próximo lanzamiento de baraja",
     "cardsCount": "78 cartas",
-    "previewPlay": "Escuchar adelanto",
+    "previewPlay": "Escuchar música",
     "previewPause": "Pausar adelanto",
     "liveEngineTag": "Web Audio en vivo arriba",
     "appleUniversal": "En dispositivos Apple, las barajas opcionales incluyen compra universal para iPhone, iPad y Mac."
@@ -123,13 +122,13 @@
         "body": "Cada mazo reproduce su propia música ambiental generativa, en evolución, con sonido espacial."
       }
     ],
-    "comingSoonBanner": "Muy pronto en iOS, Android, Mac y Windows.",
+    "comingSoonBanner": "Muy pronto en iOS, Android, Mac y Windows (1 de enero de 2027).",
     "algorithmTitle": "Algoritmo exclusivo de selección de cartas",
     "algorithmText": "Desarrollado exclusivamente para la app Tecno Tarot, el algoritmo de sorteo combina datos como tu fecha de nacimiento, la fase lunar, la hora exacta del día y la lectura del giroscopio del teléfono para generar tiradas exclusivas e informadas, procesadas localmente en tu dispositivo."
   },
   "author": {
     "eyebrow": "CREACIÓN",
-    "title": "Creado por Alexandre Rangel",
+    "title": "Alexandre Rangel",
     "bio1": "Tecno Tarot ha sido concebido, ilustrado, compuesto y programado por Alexandre Rangel: artista multimedia, voz pionera del arte computacional, con trayectoria en el desarrollo de software creativo y la invención de software. Tanto la composición visual como el diseño sonoro generativo son obra de Alexandre Rangel, con la IA empleada estrictamente como herramienta de estudio dentro de un proceso artesanal.",
     "bio2": "Desarrollado en Brasília por Quase-Cinema Lab, un estudio independiente dedicado a interfaces poéticas, instrumentos audiovisuales y software interactivo.",
     "linkArtist": "alexandrerangel.art.br",
@@ -146,7 +145,7 @@
   "world": {
     "openLabel": "Tecno Tarot en el mundo · 30 idiomas",
     "close": "Cerrar",
-    "title": "Tecno Tarot en el mundo",
+    "title": "Por el mundo",
     "launchNote": "Recién lanzado: aquí aparecerán las visitas agregadas por país y en nuestros 30 idiomas a medida que lleguen los lectores.",
     "hint": "Elige un idioma para destacar los países donde se habla.",
     "langsLabel": "Idiomas",
