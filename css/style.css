@@ -3382,17 +3382,78 @@ html[dir="rtl"] .parallax-card {
   border: 1px solid var(--stroke-gold);
   box-shadow: 0 14px 36px rgba(6, 4, 18, 0.38), inset 0 1px 0 rgba(255, 224, 160, 0.08);
 }
-.waitlist-title {
+.waitlist-heading {
+  margin: 0;
+  font: inherit;
+}
+/* Collapsed by default: the whole header bar is the toggle. */
+.waitlist-toggle {
   display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  margin: 0 0 0.7rem;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.1rem 0;
+  border: 0;
+  background: none;
+  color: var(--gold);
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 0.86rem;
   line-height: 1.45;
   letter-spacing: 0.06em;
+  text-align: start;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.waitlist-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.waitlist-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.waitlist-chevron {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-inline-start: auto;
+  border-radius: 50%;
+  border: 1px solid var(--stroke-gold);
+  background: rgba(255, 193, 77, 0.08);
   color: var(--gold);
+  transition: transform 0.3s ease, background 0.2s ease;
+}
+.waitlist-toggle:hover .waitlist-chevron {
+  background: rgba(255, 193, 77, 0.18);
+}
+.waitlist-toggle[aria-expanded="true"] .waitlist-chevron {
+  transform: rotate(180deg);
+}
+.waitlist-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s ease;
+}
+.waitlist.is-open .waitlist-body {
+  grid-template-rows: 1fr;
+}
+.waitlist-body-inner {
+  overflow: hidden;
+  min-height: 0;
+  visibility: hidden;
+  transition: visibility 0s linear 0.32s;
+}
+.waitlist.is-open .waitlist-body-inner {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.waitlist.is-open .waitlist-body-inner > :first-child {
+  margin-top: 0.75rem;
 }
 .waitlist-star {
   flex: none;
@@ -3550,5 +3611,12 @@ html[dir="rtl"] .waitlist-select {
   }
   .waitlist-input {
     font-size: 16px; /* prevent iOS zoom on focus */
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .waitlist-body,
+  .waitlist-chevron,
+  .waitlist-body-inner {
+    transition: none;
   }
 }

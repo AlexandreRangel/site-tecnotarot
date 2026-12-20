@@ -17,6 +17,29 @@
   var errorEl = document.getElementById("waitlist-error");
   var statusEl = document.getElementById("waitlist-status");
 
+  // Collapsible panel: collapsed on load, toggled by the header button.
+  var section = document.getElementById("waitlist");
+  var toggle = document.getElementById("waitlist-toggle");
+  var body = document.getElementById("waitlist-body");
+
+  function setOpen(open) {
+    if (!section || !toggle || !body) return;
+    section.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) body.removeAttribute("inert");
+    else body.setAttribute("inert", "");
+  }
+
+  function isOpen() {
+    return !!section && section.classList.contains("is-open");
+  }
+
+  if (toggle && body) {
+    setOpen(false);
+    // Native <button> fires click on Enter and Space.
+    toggle.addEventListener("click", function () { setOpen(!isOpen()); });
+  }
+
   var dictCache = {};
   var enDict = null;
   var userPickedLang = false;
@@ -157,6 +180,7 @@
     var lang = pageLang();
     var email = emailInput ? emailInput.value.trim() : "";
 
+    if (!isOpen()) setOpen(true);
     if (!isValidEmail(email)) {
       if (statusEl) statusEl.hidden = true;
       showError(t("invalidEmail", "Please enter a valid email address."));
