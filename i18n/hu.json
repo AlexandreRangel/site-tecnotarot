@@ -123,7 +123,9 @@
         "body": "Minden paklihoz saját, folyamatosan alakuló generatív ambient zene szól, térhatású hangszórós megjelenítéssel."
       }
     ],
-    "comingSoonBanner": "Hamarosan iOS-re, Androidra, Macre és Windowsra."
+    "comingSoonBanner": "Hamarosan iOS-re, Androidra, Macre és Windowsra.",
+    "algorithmTitle": "Exkluzív algoritmus a kártyák kiválasztásához",
+    "algorithmText": "A kifejezetten a Tecno Tarot apphoz fejlesztett sorsolási algoritmus olyan adatokat kombinál, mint a születési dátum, a holdfázis, a napszak és a telefon giroszkópjának jelei, hogy exkluzív, megalapozott húzásokat hozzon létre, amelyeket a készüléked helyben dolgoz fel."
   },
   "author": {
     "eyebrow": "AZ ALKOTÓ",

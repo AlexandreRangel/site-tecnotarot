@@ -123,7 +123,9 @@
         "body": "Each deck plays its own evolving generative ambient music with spatial speaker rendering."
       }
     ],
-    "comingSoonBanner": "Coming soon to iOS, Android, Mac and Windows."
+    "comingSoonBanner": "Coming soon to iOS, Android, Mac and Windows.",
+    "algorithmTitle": "Exclusive card selection algorithm",
+    "algorithmText": "Developed exclusively for the Tecno Tarot app, our card selection algorithm combines signals such as your birth date, moon phase, time of day, and phone gyroscope to generate exclusive, informed draws, processed locally on your device."
   },
   "author": {
     "eyebrow": "AUTHORSHIP",

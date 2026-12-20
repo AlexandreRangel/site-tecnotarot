@@ -123,7 +123,9 @@
         "body": "Každý balíček hraje vlastní, neustále se vyvíjející generativní ambientní hudbu s prostorovým zvukem."
       }
     ],
-    "comingSoonBanner": "Již brzy pro iOS, Android, Mac a Windows."
+    "comingSoonBanner": "Již brzy pro iOS, Android, Mac a Windows.",
+    "algorithmTitle": "Exkluzivní algoritmus výběru karet",
+    "algorithmText": "Algoritmus losování vyvinutý výhradně pro aplikaci Tecno Tarot kombinuje údaje, jako je datum narození, fáze měsíce, denní doba a údaje gyroskopu telefonu, a vytváří tak exkluzivní, informovaná losování zpracovávaná lokálně ve vašem zařízení."
   },
   "author": {
     "eyebrow": "TVŮRCE",

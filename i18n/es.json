@@ -123,7 +123,9 @@
         "body": "Cada mazo reproduce su propia música ambiental generativa, en evolución, con sonido espacial."
       }
     ],
-    "comingSoonBanner": "Muy pronto en iOS, Android, Mac y Windows."
+    "comingSoonBanner": "Muy pronto en iOS, Android, Mac y Windows.",
+    "algorithmTitle": "Algoritmo exclusivo de selección de cartas",
+    "algorithmText": "Desarrollado exclusivamente para la app Tecno Tarot, el algoritmo de sorteo combina datos como tu fecha de nacimiento, la fase lunar, la hora del día y la lectura del giroscopio del teléfono para generar tiradas exclusivas e informadas, procesadas localmente en tu dispositivo."
   },
   "author": {
     "eyebrow": "CREACIÓN",

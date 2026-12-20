@@ -123,7 +123,9 @@
         "body": "Mỗi bộ bài phát nhạc ambient sinh tạo riêng, luôn biến đổi, với âm thanh không gian qua loa."
       }
     ],
-    "comingSoonBanner": "Sắp ra mắt trên iOS, Android, Mac và Windows."
+    "comingSoonBanner": "Sắp ra mắt trên iOS, Android, Mac và Windows.",
+    "algorithmTitle": "Thuật toán độc quyền để chọn lá bài",
+    "algorithmText": "Được phát triển độc quyền cho ứng dụng Tecno Tarot, thuật toán rút bài kết hợp các thông tin như ngày sinh, pha mặt trăng, thời điểm trong ngày và dữ liệu con quay hồi chuyển của điện thoại để tạo ra những lượt rút độc quyền và có căn cứ, được xử lý cục bộ ngay trên thiết bị của bạn."
   },
   "author": {
     "eyebrow": "NGƯỜI SÁNG TẠO",

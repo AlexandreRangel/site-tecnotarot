@@ -123,7 +123,9 @@
         "body": "Chaque deck diffuse sa propre musique d'ambiance générative en constante évolution, avec un rendu spatial sur les haut-parleurs."
       }
     ],
-    "comingSoonBanner": "Bientôt disponible sur iOS, Android, Mac et Windows."
+    "comingSoonBanner": "Bientôt disponible sur iOS, Android, Mac et Windows.",
+    "algorithmTitle": "Algorithme exclusif de sélection des cartes",
+    "algorithmText": "Développé exclusivement pour l'application Tecno Tarot, l'algorithme de tirage combine des informations comme votre date de naissance, la phase de la lune, l'heure et la lecture du gyroscope du téléphone pour générer des tirages exclusifs et éclairés, traités localement sur votre appareil."
   },
   "author": {
     "eyebrow": "CRÉATION",

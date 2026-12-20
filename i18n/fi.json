@@ -123,7 +123,9 @@
         "body": "Jokainen pakka soittaa omaa kehittyvää generatiivista ambient-musiikkiaan tilaäänentoistolla."
       }
     ],
-    "comingSoonBanner": "Tulossa pian iOS:lle, Androidille, Macille ja Windowsille."
+    "comingSoonBanner": "Tulossa pian iOS:lle, Androidille, Macille ja Windowsille.",
+    "algorithmTitle": "Eksklusiivinen korttien valinta-algoritmi",
+    "algorithmText": "Varta vasten Tecno Tarot -sovellukseen kehitetty arvonta-algoritmi yhdistää tietoja, kuten syntymäajan, kuun vaiheen, kellonajan ja puhelimen gyroskoopin lukemat, ja tuottaa eksklusiivisia, perusteltuja arvontoja, jotka käsitellään paikallisesti laitteellasi."
   },
   "author": {
     "eyebrow": "TEKIJÄ",

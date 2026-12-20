@@ -123,7 +123,9 @@
         "body": "Varje kortlek spelar sin egen föränderliga generativa ambientmusik med rumsligt ljud i högtalarna."
       }
     ],
-    "comingSoonBanner": "Lanseras snart för iOS, Android, Mac och Windows."
+    "comingSoonBanner": "Lanseras snart för iOS, Android, Mac och Windows.",
+    "algorithmTitle": "Exklusiv algoritm för kortval",
+    "algorithmText": "Dragningsalgoritmen är utvecklad exklusivt för Tecno Tarot-appen och kombinerar uppgifter som ditt födelsedatum, månfasen, tiden på dygnet och avläsningar från telefonens gyroskop för att skapa exklusiva, informerade dragningar som behandlas lokalt på din enhet."
   },
   "author": {
     "eyebrow": "KONSTNÄREN",

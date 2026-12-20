@@ -311,7 +311,7 @@ function renderForLang(lang) {
       )
       .join("\n");
     html = html.replace(
-      /<div class="adv-grid" id="adv-grid">[\s\S]*?<\/div>(?=\s*<div class="coming-banner")/,
+      /<div class="adv-grid" id="adv-grid">[\s\S]*?<\/div>(?=\s*<article class="adv-card adv-algo")/,
       `<div class="adv-grid" id="adv-grid">\n${advHtml}\n          </div>`
     );
   }

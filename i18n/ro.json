@@ -123,7 +123,9 @@
         "body": "Fiecare deck redă propria muzică ambientală generativă, în continuă evoluție, cu randare spațială a sunetului."
       }
     ],
-    "comingSoonBanner": "În curând pe iOS, Android, Mac și Windows."
+    "comingSoonBanner": "În curând pe iOS, Android, Mac și Windows.",
+    "algorithmTitle": "Algoritm exclusiv de alegere a cărților",
+    "algorithmText": "Dezvoltat exclusiv pentru aplicația Tecno Tarot, algoritmul de extragere combină informații precum data nașterii, faza lunii, ora zilei și citirile giroscopului telefonului pentru a genera extrageri exclusive și informate, procesate local pe dispozitivul tău."
   },
   "author": {
     "eyebrow": "CREAȚIA",

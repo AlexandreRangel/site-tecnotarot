@@ -123,7 +123,9 @@
         "body": "每副牌都有自己不断演变的生成式氛围音乐,并以空间音频方式呈现。"
       }
     ],
-    "comingSoonBanner": "即将登陆iOS、Android、Mac与Windows。"
+    "comingSoonBanner": "即将登陆iOS、Android、Mac与Windows。",
+    "algorithmTitle": "专属选牌算法",
+    "algorithmText": "专为 Tecno Tarot 应用开发的抽牌算法结合出生日期、月相、时段以及手机陀螺仪读数等信息，生成专属且有依据的抽牌结果，所有处理均在您的设备本地完成。"
   },
   "author": {
     "eyebrow": "创作者",
