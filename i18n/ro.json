@@ -125,7 +125,7 @@
     ],
     "comingSoonBanner": "În curând pe iOS, Android, Mac și Windows.",
     "algorithmTitle": "Algoritm exclusiv de alegere a cărților",
-    "algorithmText": "Dezvoltat exclusiv pentru aplicația Tecno Tarot, algoritmul de extragere combină informații precum data nașterii, faza lunii, ora zilei și citirile giroscopului telefonului pentru a genera extrageri exclusive și informate, procesate local pe dispozitivul tău."
+    "algorithmText": "Dezvoltat exclusiv pentru aplicația Tecno Tarot, algoritmul de extragere combină informații precum data nașterii, faza lunii, ora exactă a zilei și citirile giroscopului telefonului pentru a genera extrageri exclusive și informate, procesate local pe dispozitivul tău."
   },
   "author": {
     "eyebrow": "CREAȚIA",

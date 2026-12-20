@@ -125,7 +125,7 @@
     ],
     "comingSoonBanner": "Em breve para iOS, Android, Mac e Windows.",
     "algorithmTitle": "Algoritmo exclusivo de escolha das cartas",
-    "algorithmText": "Desenvolvido exclusivamente para o aplicativo Tecno Tarot, o algoritmo de sorteio combina informações como data de nascimento, fase da lua, horário e leitura do giroscópio do celular para gerar tiragens exclusivas e informadas, processadas localmente no seu aparelho."
+    "algorithmText": "Desenvolvido exclusivamente para o aplicativo Tecno Tarot, o algoritmo de sorteio combina informações como data de nascimento, fase da lua, horário exato do dia e leitura do giroscópio do celular para gerar tiragens exclusivas e informadas, processadas localmente no seu aparelho."
   },
   "author": {
     "eyebrow": "AUTORIA",

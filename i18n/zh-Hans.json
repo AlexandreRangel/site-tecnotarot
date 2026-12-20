@@ -125,7 +125,7 @@
     ],
     "comingSoonBanner": "即将登陆iOS、Android、Mac与Windows。",
     "algorithmTitle": "专属选牌算法",
-    "algorithmText": "专为 Tecno Tarot 应用开发的抽牌算法结合出生日期、月相、时段以及手机陀螺仪读数等信息，生成专属且有依据的抽牌结果，所有处理均在您的设备本地完成。"
+    "algorithmText": "专为 Tecno Tarot 应用开发的抽牌算法结合出生日期、月相、当天的准确时刻以及手机陀螺仪读数等信息，生成专属且有依据的抽牌结果，所有处理均在您的设备本地完成。"
   },
   "author": {
     "eyebrow": "创作者",

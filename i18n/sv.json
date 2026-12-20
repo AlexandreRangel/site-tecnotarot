@@ -125,7 +125,7 @@
     ],
     "comingSoonBanner": "Lanseras snart för iOS, Android, Mac och Windows.",
     "algorithmTitle": "Exklusiv algoritm för kortval",
-    "algorithmText": "Dragningsalgoritmen är utvecklad exklusivt för Tecno Tarot-appen och kombinerar uppgifter som ditt födelsedatum, månfasen, tiden på dygnet och avläsningar från telefonens gyroskop för att skapa exklusiva, informerade dragningar som behandlas lokalt på din enhet."
+    "algorithmText": "Dragningsalgoritmen är utvecklad exklusivt för Tecno Tarot-appen och kombinerar uppgifter som ditt födelsedatum, månfasen, den exakta tiden på dygnet och avläsningar från telefonens gyroskop för att skapa exklusiva, informerade dragningar som behandlas lokalt på din enhet."
   },
   "author": {
     "eyebrow": "KONSTNÄREN",
