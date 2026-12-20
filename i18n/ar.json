@@ -129,7 +129,7 @@
   "author": {
     "eyebrow": "الفنان",
     "title": "Alexandre Rangel",
-    "bio1": "Tecno Tarot من تصوّر ورسم وتأليف موسيقي وبرمجة الفنان متعدد الوسائط، ورائد الفن الحاسوبي، ومطوّر البرمجيات الإبداعية، ومخترع البرمجيات Alexandre Rangel. فالتكوين البصري وتصميم الصوت التوليدي كلاهما من صنع الفنان نفسه، مع استخدام الذكاء الاصطناعي حصرًا كأداة استوديو إبداعية ضمن مسار عمل حِرفي.",
+    "bio1": "Tecno Tarot من تصوّر ورسم وتأليف موسيقي وبرمجة الفنان متعدد الوسائط، ورائد الفن الحاسوبي، ومطوّر البرمجيات الإبداعية، ومخترع البرمجيات Alexandre Rangel.",
     "bio2": "طُوِّر في برازيليا لدى Quase-Cinema Lab، استوديو مستقل مكرّس للواجهات الشعرية، والآلات السمعية البصرية، والبرمجيات التفاعلية.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
@@ -162,7 +162,7 @@
     "visitsLabelOne": "زيارة"
   },
   "waitlist": {
-    "title": "Get notified at launch & when new decks arrive",
+    "title": "احصل على إشعار عند الإطلاق وعند وصول مجموعات جديدة",
     "emailLabel": "Your email",
     "nameLabel": "First name (optional)",
     "langLabel": "Email language",

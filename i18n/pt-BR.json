@@ -80,7 +80,7 @@
   "decks": {
     "eyebrow": "COLEÇÃO EXPANSÍVEL",
     "title": "Quatro baralhos inclusos — e novos mundos para colecionar",
-    "subtitle": "O aplicativo é gratuito e já vem com quatro baralhos completos de 78 cartas. Apoie a arte computacional independente colecionando baralhos autorais opcionais no app — compra avulsa, sem assinatura.",
+    "subtitle": "O aplicativo é gratuito e já vem com quatro baralhos completos de 78 cartas. Apoie a arte computacional independente colecionando baralhos opcionais criados pelo artista no app — compra avulsa, sem assinatura.",
     "tierIncluded": "Baralhos gratuitos inclusos no app",
     "tierIncludedSub": "Prontos offline assim que você instala o Tecno Tarot.",
     "tierReleased": "Baralhos opcionais para compra",
@@ -129,7 +129,7 @@
   "author": {
     "eyebrow": "AUTORIA",
     "title": "Alexandre Rangel",
-    "bio1": "Tecno Tarot é concebido, ilustrado, composto e programado pelo artista multimídia, pioneiro da arte computacional, desenvolvedor de software criativo e inventor de software Alexandre Rangel. Tanto a composição visual quanto o desenho sonoro generativo são autorais, utilizando IA apenas como ferramenta de ateliê dentro de um processo artesanal.",
+    "bio1": "Tecno Tarot é concebido, ilustrado, composto e programado pelo artista multimídia, pioneiro da arte computacional, desenvolvedor de software criativo e inventor de software Alexandre Rangel.",
     "bio2": "Desenvolvido em Brasília pelo Quase-Cinema Lab, estúdio independente dedicado a interfaces poéticas, instrumentos audiovisuais e software interativo.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
