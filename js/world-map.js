@@ -360,10 +360,18 @@ window.TecnoWorldMap = (() => {
     if (typeof gtag === "function") gtag("event", "world_map_open");
   }
 
+  function isMapHash() {
+    const h = (window.location.hash || "").toLowerCase();
+    return h === "#map" || h === "#mapa";
+  }
+
   function close() {
     if (modal.hidden) return;
     modal.hidden = true;
     document.body.classList.remove("world-modal-open");
+    if (isMapHash() && window.history && typeof window.history.replaceState === "function") {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
     if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   }
 
@@ -406,6 +414,11 @@ window.TecnoWorldMap = (() => {
       renderLangPills();
       setActive(activeLang, !!detail.dataset.pinned);
     });
+    window.addEventListener("hashchange", () => {
+      if (isMapHash()) open();
+      else if (!modal.hidden) close();
+    });
+    if (isMapHash()) open();
   }
 
   return { init, open, close };
