@@ -74,6 +74,11 @@ window.TecnoI18n = (() => {
         else el.textContent = val;
       }
     });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      const val = t(key);
+      if (typeof val === "string") el.setAttribute("placeholder", val);
+    });
     document.querySelectorAll("[data-i18n-title]").forEach((el) => {
       const key = el.getAttribute("data-i18n-title");
       const val = t(key);

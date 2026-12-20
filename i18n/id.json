@@ -159,5 +159,16 @@
     "countriesReachedOne": "negara berpartisipasi",
     "countriesLabelOne": "negara",
     "visitsLabelOne": "kunjungan"
+  },
+  "waitlist": {
+    "title": "Get notified at launch & when new decks arrive",
+    "emailLabel": "Your email",
+    "nameLabel": "First name (optional)",
+    "langLabel": "Email language",
+    "submit": "Join the list",
+    "sending": "Sending...",
+    "consent": "Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.",
+    "success": "You're in! Check your email to confirm your subscription.",
+    "invalidEmail": "Please enter a valid email address."
   }
 }

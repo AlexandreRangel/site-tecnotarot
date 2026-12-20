@@ -3369,3 +3369,186 @@ html[dir="rtl"] .parallax-card {
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
+
+/* ==========================================================================
+   Waitlist / newsletter (Brevo), native form under the hero download panel
+   ========================================================================== */
+.waitlist {
+  position: relative;
+  margin: 0 0 1rem;
+  padding: 0.9rem 1rem 0.85rem;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(28, 22, 68, 0.62), rgba(18, 14, 48, 0.5));
+  border: 1px solid var(--stroke-gold);
+  box-shadow: 0 14px 36px rgba(6, 4, 18, 0.38), inset 0 1px 0 rgba(255, 224, 160, 0.08);
+}
+.waitlist-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+.waitlist-star {
+  flex: none;
+  font-size: 0.8rem;
+  color: var(--gold);
+}
+.waitlist-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 0.55rem 0.6rem;
+  align-items: end;
+}
+.waitlist-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.waitlist-field-lang {
+  grid-column: 1 / 2;
+}
+.waitlist-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--cream-muted);
+  padding-inline-start: 0.15rem;
+}
+.waitlist-input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--stroke);
+  background: rgba(10, 7, 30, 0.55);
+  color: var(--cream);
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  line-height: 1.2;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  box-sizing: border-box;
+}
+.waitlist-input::placeholder {
+  color: var(--cream-dim);
+  opacity: 1;
+}
+.waitlist-input:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+}
+.waitlist-input:focus-visible,
+.waitlist-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+.waitlist-input[aria-invalid="true"] {
+  border-color: #ff8a7a;
+}
+.waitlist-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: 2.1rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23ffc14d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 11px 7px;
+}
+html[dir="rtl"] .waitlist-select {
+  background-position: left 0.85rem center;
+}
+.waitlist-select option {
+  background: var(--navy);
+  color: var(--cream);
+}
+.waitlist-submit {
+  grid-column: 2 / 3;
+  height: 42px;
+  padding: 0 1.2rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  align-self: end;
+}
+.waitlist-submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+  transform: none;
+}
+/* Honeypot: zero-size and clipped (not display:none), never extends the page in RTL. */
+.waitlist-hp {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.waitlist-error,
+.waitlist-status {
+  margin: 0.55rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+.waitlist-error {
+  color: #ffb3a7;
+}
+.waitlist-status {
+  color: var(--gold);
+  font-weight: 500;
+}
+.waitlist-error[hidden],
+.waitlist-status[hidden] {
+  display: none;
+}
+.waitlist-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--cream-dim);
+}
+.waitlist-note a {
+  color: var(--cream-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.waitlist-note a:hover {
+  color: var(--gold);
+}
+@media (max-width: 520px) {
+  .waitlist {
+    padding: 0.85rem 0.75rem 0.8rem;
+    border-radius: 18px;
+  }
+  .waitlist-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .waitlist-field-lang,
+  .waitlist-submit {
+    grid-column: 1 / 2;
+  }
+  .waitlist-submit {
+    width: 100%;
+    margin-top: 0.15rem;
+  }
+  .waitlist-input {
+    font-size: 16px; /* prevent iOS zoom on focus */
+  }
+}

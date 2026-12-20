@@ -45,7 +45,8 @@ for (const lang of languages) {
     errors.push(`[${lang.code}] Key parity mismatch: missing=${missing.length}, extra=${extra.length}`);
   }
 
-  const rawText = JSON.stringify(dict);
+  // "First name" is the standard form-field label (waitlist), not a marketing claim; exempt only that phrase.
+  const rawText = JSON.stringify(dict).replace(/\bfirst([- ])name\b/gi, "given$1name");
   if (lang.code === "en" || lang.code === "pt-BR") {
     const m = rawText.match(FORBIDDEN_EN_PT);
     if (m) errors.push(`[${lang.code}] Forbidden word(s): ${[...new Set(m)].join(", ")}`);

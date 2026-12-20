@@ -249,6 +249,35 @@ function renderForLang(lang) {
       return tag.replace(/>$/, ` aria-label="${escapeAttr(val)}">`);
     }
   );
+  // 7b. Pre-render [data-i18n-placeholder="..."] (waitlist form inputs)
+  html = html.replace(
+    /(<[a-zA-Z0-9-]+\b[^>]*\bdata-i18n-placeholder="([^"]+)"[^>]*>)/g,
+    (tag, _full, key) => {
+      const val = t(key);
+      if (typeof val !== "string") return tag;
+      if (/\splaceholder="[^"]*"/.test(tag)) {
+        return tag.replace(/(\s)placeholder="[^"]*"/, `$1placeholder="${escapeAttr(val)}"`);
+      }
+      return tag.replace(/\s*\/?>$/, (end) => ` placeholder="${escapeAttr(val)}"${end}`);
+    }
+  );
+
+  // 7c. Waitlist (Brevo): preselect the page language in LANGUAGE and set the Brevo locale
+  html = html.replace(
+    /(<select\b[^>]*\bname="LANGUAGE"[^>]*>)([\s\S]*?)(<\/select>)/g,
+    (_m, open, inner, close) => {
+      const cleaned = inner.replace(/\sselected(?=[\s>])/g, "");
+      const codes = [...cleaned.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
+      const pick = codes.includes(lang.code) ? lang.code : "en";
+      const next = cleaned.replace(`<option value="${pick}"`, `<option value="${pick}" selected`);
+      return `${open}${next}${close}`;
+    }
+  );
+  html = html.replace(
+    /(<input\b[^>]*\bname="locale"[^>]*\bvalue=")[^"]*(")/g,
+    (_m, a, b) => `${a}${escapeAttr(lang.code || "en")}${b}`
+  );
+
   html = html.replace(
     /(<[a-zA-Z0-9-]+\b[^>]*\bdata-i18n-title="([^"]+)"[^>]*>)/g,
     (tag, _full, key) => {

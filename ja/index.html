@@ -231,6 +231,68 @@
                 </a>
               </div>
             </div>
+            <!-- Waitlist / newsletter (Brevo, Lista #3): native form, submitted via js/waitlist.js. -->
+            <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
+              <h2 class="waitlist-title" id="waitlist-title"><span class="waitlist-star" aria-hidden="true">✦</span><span data-i18n="waitlist.title">Get notified at launch &amp; when new decks arrive</span></h2>
+              <form class="waitlist-form" id="waitlist-form" action="https://65cb22f2.sibforms.com/serve/MUIFAH8GGxCokwI3TRAaB6E0MezBOXkl7VlU48_cj8u7FXrI8ATPy5O_6Yh2sej19r3iJaMkoPkd2Fp6nSvUua__tWpDE_ECwri4ALABk6RDBgpDVNegW7tSvHMfGpIRtWOgImctgqWbhNOJwuKuAocXpnuc7HBJJuZ64zhNvdHwlph1jEDDBN482osKOrRHhBjhr6ObFi0qHGNs6Q==" method="POST" novalidate>
+                <div class="waitlist-grid">
+                  <div class="waitlist-field waitlist-field-email">
+                    <label class="waitlist-label" for="waitlist-email" data-i18n="waitlist.emailLabel">Your email</label>
+                    <input class="waitlist-input" id="waitlist-email" type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="Your email" data-i18n-placeholder="waitlist.emailLabel" aria-describedby="waitlist-error">
+                  </div>
+                  <div class="waitlist-field waitlist-field-name">
+                    <label class="waitlist-label" for="waitlist-name" data-i18n="waitlist.nameLabel">First name (optional)</label>
+                    <input class="waitlist-input" id="waitlist-name" type="text" name="FIRSTNAME" autocomplete="given-name" placeholder="First name (optional)" data-i18n-placeholder="waitlist.nameLabel">
+                  </div>
+                  <div class="waitlist-field waitlist-field-lang">
+                    <label class="waitlist-label" for="waitlist-lang" data-i18n="waitlist.langLabel">Email language</label>
+                    <select class="waitlist-input waitlist-select" id="waitlist-lang" name="LANGUAGE">
+                <option value="en">English</option>
+                <option value="pt-BR">Português (Brasil)</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="it">Italiano</option>
+                <option value="nl">Nederlands</option>
+                <option value="ru">Русский</option>
+                <option value="ja" selected>日本語</option>
+                <option value="ko">한국어</option>
+                <option value="zh-Hans">简体中文</option>
+                <option value="zh-Hant">繁體中文</option>
+                <option value="ar">العربية</option>
+                <option value="tr">Türkçe</option>
+                <option value="pl">Polski</option>
+                <option value="cs">Čeština</option>
+                <option value="da">Dansk</option>
+                <option value="el">Ελληνικά</option>
+                <option value="fi">Suomi</option>
+                <option value="he">עברית</option>
+                <option value="hi">हिन्दी</option>
+                <option value="hu">Magyar</option>
+                <option value="id">Bahasa Indonesia</option>
+                <option value="ms">Bahasa Melayu</option>
+                <option value="nb">Norsk bokmål</option>
+                <option value="ro">Română</option>
+                <option value="sv">Svenska</option>
+                <option value="th">ไทย</option>
+                <option value="uk">Українська</option>
+                <option value="vi">Tiếng Việt</option>
+                    </select>
+                  </div>
+                  <button class="btn btn-primary waitlist-submit" type="submit"><span data-i18n="waitlist.submit">Join the list</span></button>
+                </div>
+                <!-- Brevo required hidden fields -->
+                <div class="waitlist-hp" aria-hidden="true">
+                  <label for="waitlist-email-check">Do not fill this field</label>
+                  <input type="text" id="waitlist-email-check" class="waitlist-hp" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+                </div>
+                <input type="hidden" name="locale" value="ja">
+                <input type="hidden" name="html_type" value="simple">
+              </form>
+              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Please enter a valid email address.</p>
+              <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite" hidden></p>
+              <p class="waitlist-note"><span data-i18n="waitlist.consent">Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.</span> <a href="/privacy/" data-i18n="footer.privacy">プライバシーポリシー</a></p>
+            </section>
             <div class="hero-actions">
               <a class="btn btn-secondary btn-hero btn-hero-draw" href="#daily-draw" data-i18n="hero.ctaDraw">いま一枚引く</a>
               <a class="btn btn-secondary btn-hero btn-hero-decks" href="#decks" data-i18n="hero.ctaShowcase">3Dデッキを見る</a>
@@ -555,6 +617,7 @@
   <script src="/js/audio.js" defer></script>
   <script src="/js/decks-catalog.js" defer></script>
   <script src="/js/world-map.js" defer></script>
+  <script src="/js/waitlist.js" defer></script>
   <script src="/js/main.js" defer></script>
 </body>
 </html>
