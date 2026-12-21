@@ -138,13 +138,170 @@ window.TecnoWorldMap = (() => {
   const STATS_LIVE_URL = "https://stats.tecnotarot.com/world-stats.json";
   const STATS_FALLBACK_URL = "/data/world-stats.json";
   function fetchStatsJson(url) {
-    return fetch(url, { cache: "no-cache" })
+    // no-store: never reuse a cached copy (the live file is Cache-Control: max-age=300). No custom headers -> no CORS preflight.
+    return fetch(url, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => (d && typeof d === "object" && d.countries && typeof d.countries === "object" ? d : null))
       .catch(() => null);
   }
-  function loadStats() {
-    return fetchStatsJson(STATS_LIVE_URL).then((d) => d || fetchStatsJson(STATS_FALLBACK_URL));
+
+  // --- Live auto-refresh while the map modal is open (21/12/2026) ---
+  // Before: stats were fetched on every open, but never again while the modal stayed open,
+  // so new hourly numbers only appeared after closing + reopening the modal or reloading the page.
+  const REFRESH_EVERY_MS = 5 * 60 * 1000;   // periodic check while open
+  const HOURLY_MINUTE = 1;                  // :01 past each hour, just after the Worker cron (0 * * * *) wrote the new file
+  const HOURLY_RETRY_MS = 2 * 60 * 1000;    // one extra check at :03 if the :01 file was still the old one
+  const VISIBLE_MIN_GAP_MS = 60 * 1000;     // throttle refreshes when the tab becomes visible again
+  const STALE_ON_OPEN_MS = 60 * 1000;       // reopening within 1 min reuses the in-memory snapshot
+  let statsFetchedAt = 0;
+  let statsAreLive = false;
+  let refreshTimer = null;
+  let hourlyRetryTimer = null;
+  let refreshInFlight = false;
+  let openSeq = 0;
+  let pendingPulses = [];
+
+  function clearRefreshTimers() {
+    if (refreshTimer) { clearTimeout(refreshTimer); refreshTimer = null; }
+    if (hourlyRetryTimer) { clearTimeout(hourlyRetryTimer); hourlyRetryTimer = null; }
+  }
+
+  function msUntilHourlyCheck(now = new Date()) {
+    const next = new Date(now.getTime());
+    next.setMinutes(HOURLY_MINUTE, 0, 0);
+    if (next.getTime() <= now.getTime()) next.setHours(next.getHours() + 1);
+    return next.getTime() - now.getTime();
+  }
+
+  function scheduleRefresh() {
+    if (refreshTimer) { clearTimeout(refreshTimer); refreshTimer = null; }
+    if (!modal || modal.hidden) return;
+    const delay = Math.max(1000, Math.min(REFRESH_EVERY_MS, msUntilHourlyCheck()));
+    refreshTimer = setTimeout(() => {
+      refreshTimer = null;
+      if (!modal || modal.hidden) return;
+      const m = new Date().getMinutes();
+      const hourly = m === HOURLY_MINUTE;
+      if (document.visibilityState === "hidden") { scheduleRefresh(); return; }
+      refreshStats().then((changed) => {
+        if (hourly && !changed && modal && !modal.hidden) {
+          if (hourlyRetryTimer) clearTimeout(hourlyRetryTimer);
+          hourlyRetryTimer = setTimeout(() => {
+            hourlyRetryTimer = null;
+            if (modal && !modal.hidden && document.visibilityState !== "hidden") refreshStats();
+          }, HOURLY_RETRY_MS);
+        }
+      }).finally(scheduleRefresh);
+    }, delay);
+  }
+
+  function statsKey(d) {
+    if (!d) return "";
+    try { return JSON.stringify([d.updatedAtIso || "", d.updatedAt || "", d.totalVisits ?? null, d.countries || null, d.languages || null]); }
+    catch { return String(Math.random()); }
+  }
+
+  function visitsOf(d, iso) {
+    if (!d || !d.countries) return 0;
+    const v = d.countries[iso];
+    if (v === undefined) return 0;
+    return typeof v === "object" && v !== null ? num(v.visits) : num(v);
+  }
+  function totalOf(d) {
+    if (!d) return 0;
+    const explicit = num(d.totalVisits);
+    if (explicit) return explicit;
+    return d.countries ? Object.keys(d.countries).reduce((a, iso) => a + visitsOf(d, iso), 0) : 0;
+  }
+  function visitedCountOf(d) {
+    return d && d.countries ? Object.keys(d.countries).filter((k) => visitsOf(d, k) > 0).length : 0;
+  }
+  function langVisitsOf(d, code) {
+    if (!d) return 0;
+    if (d.languages && d.languages[code] !== undefined) {
+      const v = d.languages[code];
+      return typeof v === "object" && v !== null ? num(v.visits) : num(v);
+    }
+    const geo = LANG_GEO[code];
+    if (!geo) return 0;
+    return geo.iso.reduce((acc, iso) => acc + visitsOf(d, iso), 0);
+  }
+
+  // Fetch fresh live stats and, only if something changed, re-render in place keeping the user's selection.
+  async function refreshStats() {
+    if (refreshInFlight || !modal || modal.hidden) return false;
+    refreshInFlight = true;
+    try {
+      const d = await fetchStatsJson(STATS_LIVE_URL);
+      statsFetchedAt = Date.now();
+      if (!d || !modal || modal.hidden) return false;
+      statsAreLive = true;
+      if (stats && statsKey(d) === statsKey(stats)) return false;   // identical payload: no re-render, no flicker
+      const prev = stats;
+      applyStatsUpdate(prev, d);
+      return true;
+    } finally {
+      refreshInFlight = false;
+    }
+  }
+
+  function applyStatsUpdate(prev, next) {
+    const pinned = detail.dataset.pinned || "";
+    const tipWasOpen = !!statsRow.querySelector(".world-stat-countries.is-open");
+    // What grew compared with the previous snapshot (only when there was a previous snapshot).
+    const grew = { total: false, countries: false, langs: [], isos: [] };
+    if (prev) {
+      grew.total = totalOf(next) > totalOf(prev);
+      grew.countries = visitedCountOf(next) > visitedCountOf(prev);
+      const codes = new Set([...Object.keys(prev.languages || {}), ...Object.keys(next.languages || {}), ...languages.map((l) => l.code)]);
+      codes.forEach((code) => { if (langVisitsOf(next, code) > langVisitsOf(prev, code)) grew.langs.push(code); });
+      const isos = new Set([...Object.keys(prev.countries || {}), ...Object.keys(next.countries || {})]);
+      isos.forEach((iso) => { if (visitsOf(next, iso) > visitsOf(prev, iso)) grew.isos.push(iso); });
+    }
+    stats = next;
+    applyHeatmap();
+    renderStats();
+    renderLangPills();
+    // keep the user's current selection (pinned language or pinned country)
+    if (pinned) {
+      detail.dataset.pinned = pinned;
+      restoreDetail();
+    } else {
+      setActive(null);
+    }
+    if (tipWasOpen) {
+      const host = statsRow.querySelector(".world-stat-countries");
+      if (host) setTipOpen(host, host.querySelector("button"), true);
+    }
+    if (prev) pulseGrown(grew);
+  }
+
+  const reduceMotion = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  function pulse3(el, cls) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.getBoundingClientRect();
+    el.classList.add(cls);
+    let done = false;
+    if (el._pulseTimer) clearTimeout(el._pulseTimer);
+    const cleanup = () => { if (done) return; done = true; clearTimeout(el._pulseTimer); el._pulseTimer = null; el.classList.remove(cls); el.removeEventListener("animationend", onEnd); };
+    const onEnd = (e) => { if (e.target === el) cleanup(); };
+    el.addEventListener("animationend", onEnd);
+    pendingPulses.push(cleanup);
+    el._pulseTimer = setTimeout(cleanup, 3600);
+  }
+
+  function pulseGrown(grew) {
+    if (reduceMotion()) return;
+    if (grew.total) pulse3(statsRow.querySelector(".world-stat-total strong"), "world-pulse-num");
+    if (grew.countries) pulse3(statsRow.querySelector(".world-countries-btn strong"), "world-pulse-num");
+    grew.langs.forEach((code) => {
+      const pill = langsBox.querySelector(`.world-lang-pill[data-lang="${code}"] .wl-count`);
+      pulse3(pill, "world-pulse-num");
+    });
+    const svg = svgEl();
+    if (svg) grew.isos.forEach((iso) => pulse3(svg.querySelector(`.world-countries path[data-iso="${iso}"]`), "world-pulse-country"));
   }
 
   async function loadData() {
@@ -152,7 +309,16 @@ window.TecnoWorldMap = (() => {
     if (!languages.length) {
       jobs.push(fetch("/i18n/languages.json").then((r) => (r.ok ? r.json() : [])).then((d) => { languages = Array.isArray(d) ? d : []; }).catch(() => {}));
     }
-    jobs.push(loadStats().then((d) => { stats = d; }));
+    const fresh = stats && statsAreLive && Date.now() - statsFetchedAt < STALE_ON_OPEN_MS;
+    if (!fresh) {
+      jobs.push(fetchStatsJson(STATS_LIVE_URL).then((d) => {
+        statsFetchedAt = Date.now();
+        if (d) { stats = d; statsAreLive = true; return; }
+        // live unavailable: keep what is shown if any, otherwise use the static fallback
+        if (stats && statsAreLive) return;
+        return fetchStatsJson(STATS_FALLBACK_URL).then((f) => { if (f || !stats) { stats = f; statsAreLive = false; } });
+      }));
+    }
     if (!svgLoaded) {
       jobs.push(fetch("/assets/world-map.svg").then((r) => (r.ok ? r.text() : "")).then((txt) => {
         if (!txt) return;
@@ -424,6 +590,7 @@ window.TecnoWorldMap = (() => {
       statsRow.appendChild(s);
     };
     add(total, unit(total, "totalVisits"));
+    statsRow.lastElementChild.classList.add("world-stat-total");
     const visited = stats && stats.countries ? Object.keys(stats.countries).filter((k) => countryVisits(k) > 0) : [];
     renderCountriesStat(visited);
     if (stats && stats.updatedAt && total > 0) {
@@ -528,10 +695,12 @@ window.TecnoWorldMap = (() => {
   }
 
   async function open() {
+    const seq = ++openSeq;
     lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.classList.add("world-modal-open");
     await loadData();
+    if (seq !== openSeq || modal.hidden) return;   // closed while loading: don't render or start timers
     prepareMap();
     renderStats();
     renderLangPills();
@@ -540,6 +709,7 @@ window.TecnoWorldMap = (() => {
     const closeBtn = panel.querySelector(".world-modal-close");
     (closeBtn || panel).focus();
     if (typeof gtag === "function") gtag("event", "world_map_open");
+    scheduleRefresh();
   }
 
   function isMapHash() {
@@ -549,6 +719,9 @@ window.TecnoWorldMap = (() => {
 
   function close() {
     if (modal.hidden) return;
+    openSeq++;
+    clearRefreshTimers();   // zero background requests while the modal is closed
+    pendingPulses.splice(0).forEach((fn) => fn());
     modal.hidden = true;
     document.body.classList.remove("world-modal-open");
     if (isMapHash() && window.history && typeof window.history.replaceState === "function") {
@@ -596,6 +769,11 @@ window.TecnoWorldMap = (() => {
           first.focus();
         }
       }
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState !== "visible" || !modal || modal.hidden) return;
+      if (Date.now() - statsFetchedAt < VISIBLE_MIN_GAP_MS) return;
+      refreshStats().finally(scheduleRefresh);
     });
     window.addEventListener("tecnotarot:langchange", () => {
       if (modal.hidden) return;
