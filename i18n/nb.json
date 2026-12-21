@@ -22,7 +22,7 @@
     "skip_to_content": "Hopp til innholdet"
   },
   "hero": {
-    "eyebrow": "EN KUNSTNERS TAROT\n3D-PARALLAKSEKORT OG GENERATIV AMBIENTMUSIKK",
+    "eyebrow": "EN INTERAKTIV KUNSTNER-TAROT\n3D-PARALLAKSEKORT OG GENERATIV AMBIENTMUSIKK",
     "title": "Tecno Tarot",
     "lead": "Tecno Tarot: en kunstners tarot for mobil og datamaskin, skapt av datakunstpioneren Alexandre Rangel. Gratis offline-app, uten reklame og uten abonnement. Kortene får 3D-dybde når du beveger telefonen. Hver kortstokk har sin egen generative ambientmusikk. Kommer snart til iOS, Android, Mac og Windows (1. januar 2027)!",
     "ctaDownload": "Last ned appen",
@@ -163,7 +163,7 @@
     "visitsLabelOne": "besøk"
   },
   "waitlist": {
-    "title": "Get notified at launch & when new decks arrive",
+    "title": "Abonner for å få beskjed ved lansering og når nye deck kommer",
     "emailLabel": "Your email",
     "nameLabel": "First name (optional)",
     "langLabel": "Email language",

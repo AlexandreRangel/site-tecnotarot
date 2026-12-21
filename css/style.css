@@ -4392,6 +4392,7 @@ html[dir="rtl"] .waitlist-select {
 }
 .waitlist-toggle .waitlist-title {
   font-size: 1.08rem; /* same size as .btn-hero-draw */
+}
 
 /* ==========================================================================
    Simplification pass (Alexandre, 21/12/2026)
@@ -4458,3 +4459,198 @@ html[dir="rtl"] .waitlist-select {
   font-size: 1.5em;
   line-height: 1;
 }
+
+/* ==========================================================================
+   MYS-42 (21/12/2026): hero top stack + global corner/height polish + download icons
+   ========================================================================== */
+
+/* --- Hero: 20% less space between the top bar and the animated logo; order becomes
+   animated logo -> "Tecno Tarot" -> two-line subtitle, on desktop and mobile. --- */
+.hero {
+  padding-top: clamp(1.92rem, 4vw, 3.52rem); /* 80% of clamp(2.4rem, 5vw, 4.4rem) */
+}
+.hero-grid {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: clamp(1.4rem, 3vw, 2.2rem);
+}
+.hero-grid > div:first-child {
+  display: contents; /* lets the logo, title and subtitle be ordered as one stack */
+}
+.hero-visual {
+  order: 1;
+  justify-self: center;
+  width: min(100%, 456px);
+  max-width: 456px;
+}
+.hero-grid h1 {
+  order: 2;
+  width: 100%;
+  margin-bottom: 0.55rem;
+  text-align: center;
+}
+.hero-eyebrow {
+  order: 3;
+  width: 100%;
+  margin-bottom: 0.4rem;
+  text-align: center;
+}
+.hero-lead { order: 4; }
+.dl-panel { order: 5; }
+.hero .hero-trust { order: 6; }
+.waitlist { order: 7; }
+.hero-actions { order: 8; }
+.hero-lead,
+.dl-panel,
+.hero .hero-trust,
+.waitlist,
+.hero-actions {
+  width: 100%;
+  max-width: 666px;
+  justify-self: center;
+}
+@media (max-width: 960px) {
+  .hero-visual {
+    order: 1;
+    width: min(100%, 360px);
+    max-width: 360px;
+  }
+}
+@media (max-width: 760px) {
+  .hero-visual {
+    width: min(100%, 250px);
+    max-width: 250px;
+  }
+}
+
+/* --- Text bubbles / boxes: border-radius -15% --- */
+.lang-menu,
+.mobile-nav-menu { border-radius: 15.3px; }          /* 18 */
+.table-surface,
+.sound-card,
+.author-card,
+.legal-card,
+.world-modal-panel { border-radius: 22.1px; }        /* 26 */
+.daily-limit-box,
+.daily-cta-box,
+.visualizer-wrap,
+.deck-card,
+.adv-card,
+.world-map-wrap { border-radius: 15.3px; }           /* 18 */
+.ficha-paper { border-radius: 17px; }                /* 20 */
+.dl-panel { border-radius: 18.7px; }                 /* 22 */
+.coming-banner { border-radius: 24px; }              /* was a full capsule (999px), ~57px tall */
+.badge { border-radius: 12.7px; }                    /* was a full capsule, ~30px tall */
+.world-tip,
+.world-countries-tip li { border-radius: 8.5px; }    /* 10 */
+.world-launch-note { border-radius: 0 8.5px 8.5px 0; }
+@media (max-width: 640px) {
+  .coming-banner { border-radius: 15.3px; }          /* 18 on small screens */
+}
+@media (max-width: 520px) {
+  .dl-panel { border-radius: 17px; }                 /* 20 */
+}
+@media (max-width: 640px) {
+  .world-modal-panel { border-radius: 15.3px; }      /* 18 */
+}
+
+/* --- Clickable buttons & pills: height -10%, border-radius -20%
+   (full capsules become crisp rounded rectangles ~20% under their half-height) --- */
+.btn {
+  border-radius: 12px;
+  padding-top: 0.774rem;   /* 0.86rem x 0.9 */
+  padding-bottom: 0.774rem;
+}
+.hero-actions .btn-hero {
+  border-radius: 12.8px;   /* 16 */
+  min-height: 52.2px;      /* 58 */
+  padding-top: 0.855rem;
+  padding-bottom: 0.855rem;
+}
+.hero-actions .btn-hero-draw {
+  min-height: 59.4px;      /* 66 */
+  padding-top: 1.008rem;
+  padding-bottom: 1.008rem;
+}
+.hero-actions .btn-hero-decks { min-height: 50.4px; }
+@media (max-width: 520px) {
+  .hero-actions .btn-hero { min-height: 52.2px; }
+  .hero-actions .btn-hero-draw { min-height: 55.8px; } /* 62 */
+  .hero-actions .btn-hero-decks { min-height: 48.6px; }
+}
+.dl-platform {
+  border-radius: 12.8px;   /* 16 */
+  min-height: 93.6px;      /* 104 */
+  padding-top: 0.63rem;
+  padding-bottom: 0.585rem;
+}
+@media (max-width: 520px) {
+  .dl-platform {
+    min-height: 64.8px;    /* 72 */
+    padding-top: 0.54rem;
+    padding-bottom: 0.54rem;
+  }
+}
+/* Get notified pill (the whole waitlist bar is the toggle) */
+.waitlist {
+  border-radius: 16px;     /* 20 */
+  padding-top: 0.81rem;    /* 0.9rem */
+  padding-bottom: 0.765rem;
+}
+.waitlist-toggle { border-radius: 8px; } /* 10 */
+@media (max-width: 520px) {
+  .waitlist {
+    border-radius: 14.4px; /* 18 */
+    padding-top: 0.765rem;
+    padding-bottom: 0.72rem;
+  }
+}
+/* Header language picker + mobile menu buttons */
+.lang-btn {
+  border-radius: 11px;
+  padding-top: 0.378rem;   /* 0.42rem */
+  padding-bottom: 0.378rem;
+}
+.mobile-nav-btn {
+  border-radius: 11px;
+  min-height: 39.6px;      /* 44 */
+  padding-top: 0.324rem;
+  padding-bottom: 0.324rem;
+}
+@media (max-width: 760px) {
+  .lang-btn { min-height: 39.6px; } /* 44 */
+}
+.lang-option,
+.mobile-nav-menu a { border-radius: 8px; } /* 10 */
+/* Other clickable pills */
+.deck-audio-btn,
+.social-link,
+.author-site-link,
+.pill { border-radius: 9px; }
+#daily-draw .deck-audio-btn, .deck-audio-btn { min-height: 23px; } /* 25.6 */
+@media (max-width: 980px) {
+  .decks-grid .deck-audio-btn, .deck-audio-btn { min-height: 31.7px; } /* 35.2 */
+}
+@media (max-width: 640px) {
+  .world-langs .world-lang-pill,
+  .world-langs.has-counts .world-lang-pill { height: 25.9px; min-height: 25.9px; } /* 28.8 */
+}
+.world-globe-btn:has(.world-globe-label),
+.site-footer .world-globe-btn:has(.world-globe-label),
+.author-world-row .world-globe-btn:has(.world-globe-label) { border-radius: 12px; }
+.world-langs .world-lang-pill,
+.world-langs.has-counts .world-lang-pill {
+  border-radius: 5.6px;    /* 7 */
+  height: 19.35px;         /* 21.5 */
+  min-height: 19.35px;
+}
+#daily-download-cta {
+  border-radius: 9.6px;    /* 12 */
+  padding-top: 0.54rem;    /* 0.6rem */
+  padding-bottom: 0.54rem;
+}
+.waitlist-input { border-radius: 9.6px; } /* 12, form fields */
+
+/* --- Download icons: Android robot +15% taller, iOS phone +10% wider --- */
+.dl-platform[data-platform="android"] .dl-ico svg { transform: scaleY(1.15); }
+.dl-platform[data-platform="ios"] .dl-ico svg { transform: scaleX(1.10); }

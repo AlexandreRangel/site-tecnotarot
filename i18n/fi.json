@@ -22,7 +22,7 @@
     "skip_to_content": "Siirry sisältöön"
   },
   "hero": {
-    "eyebrow": "TAITEILIJAN TAROT\n3D-PARALLAKSIKORTIT JA GENERATIIVINEN AMBIENT-MUSIIKKI",
+    "eyebrow": "INTERAKTIIVINEN TAITEILIJAN TAROT\n3D-PARALLAKSIKORTIT JA GENERATIIVINEN AMBIENT-MUSIIKKI",
     "title": "Tecno Tarot",
     "lead": "Tecno Tarot: taiteilijan tarot puhelimelle ja tietokoneelle, tekijänä laskennallisen taiteen edelläkävijä Alexandre Rangel. Ilmainen offline-sovellus, ei mainoksia, ei tilausta. Kortit saavat 3D-syvyyttä, kun liikutat puhelinta. Jokaisella pakalla on oma generatiivinen ambient-musiikkinsa. Tulossa pian iOS:lle, Androidille, Macille ja Windowsille (1. tammikuuta 2027)!",
     "ctaDownload": "Lataa sovellus",
@@ -163,7 +163,7 @@
     "visitsLabelOne": "käynti"
   },
   "waitlist": {
-    "title": "Get notified at launch & when new decks arrive",
+    "title": "Tilaa ilmoitus julkaisusta ja uusista deckeistä",
     "emailLabel": "Your email",
     "nameLabel": "First name (optional)",
     "langLabel": "Email language",

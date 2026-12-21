@@ -22,7 +22,7 @@
     "skip_to_content": "Ugrás a tartalomhoz"
   },
   "hero": {
-    "eyebrow": "EGY MŰVÉSZ TAROTJA\n3D PARALLAX LAPOK ÉS GENERATÍV AMBIENT ZENE",
+    "eyebrow": "EGY MŰVÉSZ INTERAKTÍV TAROTJA\n3D PARALLAX LAPOK ÉS GENERATÍV AMBIENT ZENE",
     "title": "Tecno Tarot",
     "lead": "Tecno Tarot: egy művész tarotja telefonra és számítógépre – Alexandre Rangel, a számítógépes művészet úttörőjének alkotása. Ingyenes offline app, reklámok és előfizetés nélkül. A lapok 3D mélységet kapnak, ahogy mozgatod a telefonod. Minden paklinak saját generatív ambient zenéje van. Hamarosan iOS-re, Androidra, Macre és Windowsra (2027. január 1.)!",
     "ctaDownload": "Töltsd le az appot",
@@ -163,7 +163,7 @@
     "visitsLabelOne": "látogatás"
   },
   "waitlist": {
-    "title": "Get notified at launch & when new decks arrive",
+    "title": "Iratkozz fel, hogy értesülj az indulásról és az új deckekről",
     "emailLabel": "Your email",
     "nameLabel": "First name (optional)",
     "langLabel": "Email language",

@@ -22,7 +22,7 @@
     "skip_to_content": "Saltar al contenido"
   },
   "hero": {
-    "eyebrow": "UN TAROT DE ARTISTA\nCARTAS 3D EN PARALAJE Y MÚSICA AMBIENTAL GENERATIVA",
+    "eyebrow": "UN TAROT DE ARTISTA INTERACTIVO\nCARTAS 3D EN PARALAJE Y MÚSICA AMBIENTAL GENERATIVA",
     "title": "Tecno Tarot",
     "lead": "Tecno Tarot: un tarot de artista para móvil y ordenador, de Alexandre Rangel, voz pionera del arte computacional. App gratis y sin conexión, sin anuncios ni suscripción. Las cartas ganan profundidad 3D al mover el teléfono. Cada baraja tiene su propia música ambiental generativa. ¡Muy pronto en iOS, Android, Mac y Windows (1 de enero de 2027)!",
     "ctaDownload": "Descarga la app",
@@ -163,7 +163,7 @@
     "visitsLabelOne": "visita"
   },
   "waitlist": {
-    "title": "Get notified at launch & when new decks arrive",
+    "title": "Suscríbete para recibir avisos en el lanzamiento y cuando lleguen nuevos decks",
     "emailLabel": "Your email",
     "nameLabel": "First name (optional)",
     "langLabel": "Email language",

@@ -22,7 +22,7 @@
     "skip_to_content": "İçeriğe geç"
   },
   "hero": {
-    "eyebrow": "BİR SANATÇI TAROTU\n3D PARALAKS KARTLAR VE ÜRETKEN AMBİENT MÜZİK",
+    "eyebrow": "İNTERAKTİF BİR SANATÇI TAROTU\n3D PARALAKS KARTLAR VE ÜRETKEN AMBİENT MÜZİK",
     "title": "Tecno Tarot",
     "lead": "Tecno Tarot: hesaplamalı sanatın öncülerinden Alexandre Rangel'den telefon ve masaüstü için bir sanatçı tarotu. Ücretsiz çevrimdışı uygulama, reklam yok, abonelik yok. Telefonunuzu hareket ettirdikçe kartlar 3D derinlik kazanır. Her destenin kendine ait üretken ambient müziği var. Çok yakında iOS, Android, Mac ve Windows'ta (1 Ocak 2027)!",
     "ctaDownload": "Uygulamayı indir",
@@ -163,7 +163,7 @@
     "visitsLabelOne": "ziyaret"
   },
   "waitlist": {
-    "title": "Get notified at launch & when new decks arrive",
+    "title": "Çıkışta ve yeni desteler geldiğinde haberdar olmak için abone olun",
     "emailLabel": "Your email",
     "nameLabel": "First name (optional)",
     "langLabel": "Email language",

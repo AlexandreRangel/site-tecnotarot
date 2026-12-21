@@ -22,7 +22,7 @@
     "skip_to_content": "Μετάβαση στο περιεχόμενο"
   },
   "hero": {
-    "eyebrow": "ΕΝΑ ΚΑΛΛΙΤΕΧΝΙΚΟ ΤΑΡΩ\nΚΑΡΤΕΣ 3D PARALLAX ΚΑΙ ΓΕΝΕΤΙΚΗ AMBIENT ΜΟΥΣΙΚΗ",
+    "eyebrow": "ΕΝΑ ΔΙΑΔΡΑΣΤΙΚΟ ΚΑΛΛΙΤΕΧΝΙΚΟ ΤΑΡΩ\nΚΑΡΤΕΣ 3D PARALLAX ΚΑΙ ΓΕΝΕΤΙΚΗ AMBIENT ΜΟΥΣΙΚΗ",
     "title": "Tecno Tarot",
     "lead": "Tecno Tarot: ένα καλλιτεχνικό ταρώ για κινητό και υπολογιστή από τον σκαπανέα της υπολογιστικής τέχνης Alexandre Rangel. Δωρεάν εφαρμογή χωρίς σύνδεση, χωρίς διαφημίσεις, χωρίς συνδρομή. Οι κάρτες αποκτούν τρισδιάστατο βάθος καθώς κινείς το κινητό σου. Κάθε τράπουλα έχει τη δική της γενετική ambient μουσική. Σύντομα διαθέσιμο σε iOS, Android, Mac και Windows (Ιανουάριος 2027, ημέρα 1)!",
     "ctaDownload": "Κατέβασε την εφαρμογή",
@@ -163,7 +163,7 @@
     "visitsLabelOne": "επίσκεψη"
   },
   "waitlist": {
-    "title": "Get notified at launch & when new decks arrive",
+    "title": "Εγγραφείτε για ειδοποίηση στην κυκλοφορία και όταν έρχονται νέα deck",
     "emailLabel": "Your email",
     "nameLabel": "First name (optional)",
     "langLabel": "Email language",

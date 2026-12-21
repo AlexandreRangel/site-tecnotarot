@@ -22,7 +22,7 @@
     "skip_to_content": "मुख्य सामग्री पर जाएँ"
   },
   "hero": {
-    "eyebrow": "एक कलाकार का टैरो\n3D पैरालैक्स कार्ड और जनरेटिव एम्बिएंट संगीत",
+    "eyebrow": "एक इंटरैक्टिव कलाकार टैरो\n3D पैरालैक्स कार्ड और जनरेटिव एम्बिएंट संगीत",
     "title": "Tecno Tarot",
     "lead": "Tecno Tarot: कंप्यूटेशनल कला के अग्रणी Alexandre Rangel द्वारा फ़ोन और डेस्कटॉप के लिए एक कलाकार का टैरो। फ्री ऑफलाइन ऐप, न विज्ञापन, न सब्सक्रिप्शन। फ़ोन हिलाते ही कार्ड 3D गहराई पा लेते हैं। हर डेक का अपना जनरेटिव एम्बिएंट संगीत है। जल्द ही iOS, Android, Mac और Windows पर (1 जनवरी 2027)!",
     "ctaDownload": "ऐप डाउनलोड करें",
@@ -163,7 +163,7 @@
     "visitsLabelOne": "विज़िट"
   },
   "waitlist": {
-    "title": "Get notified at launch & when new decks arrive",
+    "title": "लॉन्च और नए डेक आने पर सूचना पाने के लिए सदस्यता लें",
     "emailLabel": "Your email",
     "nameLabel": "First name (optional)",
     "langLabel": "Email language",

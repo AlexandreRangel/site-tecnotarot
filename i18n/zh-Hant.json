@@ -22,7 +22,7 @@
     "skip_to_content": "跳至主要內容"
   },
   "hero": {
-    "eyebrow": "藝術家的塔羅\n3D 視差牌卡與生成式環境音樂",
+    "eyebrow": "互動式藝術家塔羅\n3D 視差牌卡與生成式環境音樂",
     "title": "Tecno Tarot",
     "lead": "Tecno Tarot：由運算藝術先驅 Alexandre Rangel 創作的藝術家塔羅，適用於手機與電腦。免費離線 App，無廣告、免訂閱。移動手機時，牌卡會浮現 3D 景深。每套牌組都有各自的生成式環境音樂。即將登上 iOS、Android、Mac 與 Windows（2027 年 1 月 1 日）！",
     "ctaDownload": "下載 App",
@@ -163,7 +163,7 @@
     "visitsLabelOne": "次造訪"
   },
   "waitlist": {
-    "title": "Get notified at launch & when new decks arrive",
+    "title": "訂閱以在發布時和新牌組推出時收到通知",
     "emailLabel": "Your email",
     "nameLabel": "First name (optional)",
     "langLabel": "Email language",

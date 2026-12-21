@@ -22,7 +22,7 @@
     "skip_to_content": "コンテンツへスキップ"
   },
   "hero": {
-    "eyebrow": "アーティストが描くタロット\n3Dパララックスのカードとジェネラティブ・アンビエント音楽",
+    "eyebrow": "アーティストが描くインタラクティブ・タロット\n3Dパララックスのカードとジェネラティブ・アンビエント音楽",
     "title": "Tecno Tarot",
     "lead": "Tecno Tarot：コンピュテーショナル・アートの先駆者 Alexandre Rangel による、スマートフォンとデスクトップのためのアーティストのタロット。広告なし、サブスクなしの無料オフラインアプリです。スマートフォンを動かすと、カードに3Dの奥行きが生まれます。デッキごとに専用のジェネラティブ・アンビエント音楽が流れます。iOS・Android・Mac・Windows で近日公開（2027年1月1日）！",
     "ctaDownload": "アプリをダウンロード",
@@ -163,7 +163,7 @@
     "visitsLabelOne": "訪問"
   },
   "waitlist": {
-    "title": "Get notified at launch & when new decks arrive",
+    "title": "登録して、リリース時と新しいデッキの登場時に通知を受け取る",
     "emailLabel": "Your email",
     "nameLabel": "First name (optional)",
     "langLabel": "Email language",
