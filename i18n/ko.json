@@ -153,7 +153,7 @@
     "launchNote": "막 공개되었습니다 — 방문자가 찾아오는 대로 국가별, 그리고 30개 언어별 집계 방문 수가 이곳에 표시됩니다.",
     "hint": "언어를 선택하면 해당 국가가 강조됩니다",
     "langsLabel": "언어",
-    "privacyNote": "국가 및 언어별 집계 합계만 표시됩니다 — 개인 데이터도, IP 주소도 없습니다.",
+    "privacyNote": "국가 및 언어별 집계 합계만 표시하며, 개인 데이터도, IP 주소도 없습니다.",
     "totalVisits": "방문",
     "countriesReached": "참여 국가",
     "languagesCount": "언어",

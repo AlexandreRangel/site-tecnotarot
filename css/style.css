@@ -3845,7 +3845,7 @@ html[dir="rtl"] .waitlist-select {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: help;
+  cursor: default;
   -webkit-tap-highlight-color: transparent;
   transition: background 0.2s ease, color 0.2s ease;
 }
@@ -4820,4 +4820,17 @@ html[dir="rtl"] .waitlist-select {
 }
 @media (prefers-reduced-motion: reduce) {
   .langs-pop { transition: none; }
+}
+
+/* --- World map (i) popover: privacy sentence, then "Updated" on the next line (21/12/2026) --- */
+.world-privacy-tip .world-privacy-text,
+.world-privacy-tip .world-privacy-updated {
+  display: block;
+}
+.world-privacy-tip .world-privacy-updated {
+  margin-top: 0.45em;
+  opacity: 0.8;
+}
+.world-privacy-tip .world-privacy-updated[hidden] {
+  display: none;
 }

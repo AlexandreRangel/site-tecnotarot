@@ -153,7 +153,7 @@
     "launchNote": "Just launched — aggregated visits by country and across our 30 languages will appear here as readers arrive.",
     "hint": "Choose a language to highlight countries",
     "langsLabel": "Languages",
-    "privacyNote": "Only aggregated country and language totals are shown — no personal data, no IP addresses.",
+    "privacyNote": "Showing only aggregated country and language totals, no personal data, no IP addresses.",
     "totalVisits": "visits",
     "countriesReached": "countries participating",
     "languagesCount": "languages",

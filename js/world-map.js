@@ -761,6 +761,18 @@ window.TecnoWorldMap = (() => {
     return m ? `${m[1]} ${m[2]}` : raw;
   }
 
+  function renderPrivacyUpdated(total) {
+    const line = document.getElementById("world-privacy-updated");
+    if (!line) return;
+    if (stats && stats.updatedAt && total > 0) {
+      line.textContent = `${t("world.updated")} ${formatUpdated(stats)}`;
+      line.hidden = false;
+    } else {
+      line.textContent = "";
+      line.hidden = true;
+    }
+  }
+
   function renderStats() {
     const total = totalVisits();
     statsRow.innerHTML = "";
@@ -776,12 +788,8 @@ window.TecnoWorldMap = (() => {
     statsRow.lastElementChild.classList.add("world-stat-total");
     const visited = stats && stats.countries ? Object.keys(stats.countries).filter((k) => countryVisits(k) > 0) : [];
     renderCountriesStat(visited);
-    if (stats && stats.updatedAt && total > 0) {
-      const s = document.createElement("span");
-      s.className = "world-stat-updated";
-      s.textContent = `${t("world.updated")} ${formatUpdated(stats)}`;
-      statsRow.appendChild(s);
-    }
+    // "Updated" stamp lives inside the (i) privacy popover, on its own line (21/12/2026).
+    renderPrivacyUpdated(total);
   }
 
   function regionName(iso) {

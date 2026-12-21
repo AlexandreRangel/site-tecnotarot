@@ -153,7 +153,7 @@
     "launchNote": "Tout juste lancé — les visites agrégées par pays et dans nos 30 langues apparaîtront ici au fil de l'arrivée des lecteurs.",
     "hint": "Choisissez une langue pour voir ses pays",
     "langsLabel": "Langues",
-    "privacyNote": "Seuls les totaux agrégés par pays et par langue sont affichés — aucune donnée personnelle, aucune adresse IP.",
+    "privacyNote": "Affichant uniquement les totaux agrégés par pays et par langue, aucune donnée personnelle, aucune adresse IP.",
     "totalVisits": "visites",
     "countriesReached": "pays participants",
     "languagesCount": "langues",

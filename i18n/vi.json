@@ -153,7 +153,7 @@
     "launchNote": "Vừa ra mắt — số lượt truy cập tổng hợp theo quốc gia và theo 30 ngôn ngữ sẽ hiện ở đây khi người đọc ghé thăm.",
     "hint": "Chọn ngôn ngữ để làm nổi bật quốc gia của nó",
     "langsLabel": "Ngôn ngữ",
-    "privacyNote": "Chỉ hiển thị số liệu tổng hợp theo quốc gia và ngôn ngữ — không có dữ liệu cá nhân, không có địa chỉ IP.",
+    "privacyNote": "Chỉ hiển thị số liệu tổng hợp theo quốc gia và ngôn ngữ, không có dữ liệu cá nhân, không có địa chỉ IP.",
     "totalVisits": "lượt truy cập",
     "countriesReached": "quốc gia tham gia",
     "languagesCount": "ngôn ngữ",

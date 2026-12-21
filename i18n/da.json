@@ -153,7 +153,7 @@
     "launchNote": "Netop lanceret — samlede besøg pr. land og på tværs af vores 30 sprog vises her, efterhånden som læserne finder vej.",
     "hint": "Vælg et sprog for at fremhæve dets lande",
     "langsLabel": "Sprog",
-    "privacyNote": "Kun samlede tal for lande og sprog vises — ingen persondata, ingen IP-adresser.",
+    "privacyNote": "Viser kun samlede tal for lande og sprog, ingen persondata, ingen IP-adresser.",
     "totalVisits": "besøg",
     "countriesReached": "deltagende lande",
     "languagesCount": "sprog",
