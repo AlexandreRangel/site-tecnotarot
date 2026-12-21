@@ -4887,3 +4887,25 @@ html[dir="rtl"] .waitlist-select {
 @media (prefers-reduced-motion: reduce) {
   .deck-thumb-wrap.deck-carousel .deck-slide { transition: none; }
 }
+
+/* ==========================================================================
+   "Why download the app" bubbles: left icons removed, text uses the full
+   inner width; tighter vertical padding and title/description gap so each
+   bubble hugs its text (21 Dec 2026)
+   ========================================================================== */
+.adv-card {
+  display: block;
+  padding: 0.72rem 1.15rem 0.78rem;
+}
+.adv-card h3 {
+  margin: 0 0 0.22rem;
+  line-height: 1.28;
+}
+.adv-card p {
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .adv-card {
+    padding: 0.68rem 1rem 0.74rem;
+  }
+}

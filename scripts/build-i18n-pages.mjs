@@ -302,12 +302,11 @@ function renderForLang(lang) {
 
   // 9. Pre-render #adv-grid (advantages.items) so crawlers index all 6 advantage cards
   const advItems = t("advantages.items");
-  const icons = ["∞", "✦", "◎", "❖", "☾", "♫"];
   if (Array.isArray(advItems)) {
     const advHtml = advItems
       .map(
         (item, i) =>
-          `            <article class="adv-card"><div class="adv-icon" aria-hidden="true">${icons[i % icons.length]}</div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p></article>`
+          `            <article class="adv-card"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p></article>`
       )
       .join("\n");
     html = html.replace(

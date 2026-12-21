@@ -91,11 +91,9 @@ window.TecnoI18n = (() => {
     });
     const advGrid = document.getElementById("adv-grid");
     const items = t("advantages.items");
-    const icons = ["∞", "✦", "◎", "❖", "☾", "♫"];
     if (advGrid && Array.isArray(items)) {
       advGrid.innerHTML = items.map((item, i) => `
         <article class="adv-card">
-          <div class="adv-icon" aria-hidden="true">${icons[i % icons.length]}</div>
           <h3>${escapeHtml(item.title)}</h3>
           <p>${escapeHtml(item.body)}</p>
         </article>
