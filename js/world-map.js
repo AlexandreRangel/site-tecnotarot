@@ -520,13 +520,168 @@ window.TecnoWorldMap = (() => {
     });
   }
 
+  // Short pill labels for the map modal (21/12/2026): long names such as "Simplified Chinese",
+  // "Traditional Chinese" and "Norwegian Bokmål" were cut with an ellipsis on narrow phones.
+  // The qualifier ("simplified"/"traditional") is abbreviated naturally in each UI language and
+  // Norwegian Bokmål becomes just "Norwegian" (the site has a single Norwegian locale).
+  // b.title / aria-label keep the full localized name.
+  const PILL_SHORT_NAMES = {
+    "zh-Hans": {
+      "en": "Simp. Chinese", "pt-BR": "Chinês simp.", "es": "Chino simp.", "fr": "Chinois simp.",
+      "de": "Chin. (vereinf.)", "it": "Cinese sempl.", "nl": "Chin. (vereenv.)", "ru": "Кит. (упрощ.)",
+      "ar": "صينية مبسطة", "tr": "Basit. Çince", "pl": "Chiński uprosz.", "cs": "Čínština (zjedn.)",
+      "da": "Forenk. kinesisk", "el": "Κινεζικά (απλ.)", "fi": "Kiina (yksink.)", "hu": "Egysz. kínai",
+      "id": "Tionghoa (Sed.)", "nb": "Forenk. kinesisk", "ro": "Chineză simpl.", "sv": "Förenkl. kinesiska",
+      "uk": "Кит. (спрощ.)", "vi": "Trung (giản thể)"
+    },
+    "zh-Hant": {
+      "en": "Trad. Chinese", "pt-BR": "Chinês trad.", "es": "Chino trad.", "fr": "Chinois trad.",
+      "de": "Chin. (trad.)", "it": "Cinese trad.", "nl": "Chinees (trad.)", "ru": "Кит. (трад.)",
+      "ar": "صينية تقليدية", "tr": "Gelen. Çince", "pl": "Chiński trad.", "cs": "Čínština (trad.)",
+      "da": "Trad. kinesisk", "el": "Κινεζικά (παρ.)", "fi": "Kiina (perint.)", "hu": "Hagy. kínai",
+      "id": "Tionghoa (Trad.)", "ms": "Cina Trad.", "nb": "Trad. kinesisk", "ro": "Chineză trad.",
+      "sv": "Trad. kinesiska", "uk": "Кит. (трад.)", "vi": "Trung (phồn thể)"
+    }
+  };
+  function norwegianName(ui) {
+    try {
+      const dn = new Intl.DisplayNames([ui, "en"], { type: "language", fallback: "none" });
+      const s = dn.of("no");
+      if (s && s.toLowerCase() !== "no") return s.charAt(0).toLocaleUpperCase(ui) + s.slice(1);
+    } catch {}
+    return "";
+  }
+  function pillLangName(code) {
+    const full = langName(code);
+    const ui = uiLang();
+    if (code === "nb") {
+      const s = norwegianName(ui);
+      return s && s.length < full.length ? s : full;
+    }
+    const table = PILL_SHORT_NAMES[code];
+    if (table && table[ui]) return table[ui];
+    // Vietnamese prefixes almost every language with "Tiếng" ("Tiếng Bồ Đào Nha"); drop it on the pills.
+    if (ui === "vi" && /^Tiếng\s+\S/.test(full)) {
+      const s = full.replace(/^Tiếng\s+/, "");
+      return s.charAt(0).toLocaleUpperCase(ui) + s.slice(1);
+    }
+    return full;
+  }
+
+  // Width (px) of a pill label in the current pill font, measured on a canvas.
+  let measureCtx = null;
+  function makePillMeasurer() {
+    const probe = langsBox.querySelector(".wl-name") || langsBox;
+    const cs = getComputedStyle(probe);
+    if (!measureCtx) measureCtx = document.createElement("canvas").getContext("2d");
+    const ctx = measureCtx;
+    if (ctx) ctx.font = [cs.fontStyle, cs.fontWeight, cs.fontSize, cs.fontFamily].join(" ");
+    const cache = {};
+    return (text) => {
+      if (cache[text] !== undefined) return cache[text];
+      let w = text.length * 6.5;
+      try { if (ctx) w = ctx.measureText(text).width; } catch {}
+      cache[text] = w;
+      return w;
+    };
+  }
+
+  // Near-tie bands + long/short mixing (21/12/2026).
+  // "sorted" is already ordered by visits (countryScore, then langScore). Languages whose visit scores are
+  // equal or very close (scores <= 3 visits and within 1 of the first language of the band)
+  // form a band; bands stay in descending visit order, so the most visited languages never move down.
+  // Inside a band the languages may be reordered so that each visual row of 3 mixes long and short names.
+  // Rows are filled left to right; for each row the subset of the current band that brings the row's total
+  // label width closest to an even share of all remaining labels is chosen, which pairs long names with
+  // short ones and keeps every row's total similar. Ties keep the original visit/alphabetical order.
+  function arrangeBands(sorted, scoreOf, widthOf) {
+    const NEAR_MAX = 3;
+    const NEAR_DIFF = 1;
+    const PER_ROW = 3;
+    const bands = [];
+    for (const item of sorted) {
+      const band = bands[bands.length - 1];
+      const s = scoreOf(item);
+      if (band) {
+        const a = band.score;
+        const exact = s.cs === a.cs && s.ls === a.ls;
+        // Zero-visit languages never mix with languages that have visits.
+        const near = a.cs <= NEAR_MAX && s.cs <= NEAR_MAX && (a.cs - s.cs) <= NEAR_DIFF &&
+          (a.cs === 0) === (s.cs === 0) &&
+          (s.cs < a.cs || (a.ls - s.ls) <= NEAR_DIFF);
+        if (exact || near) { band.items.push(item); continue; }
+      }
+      bands.push({ score: s, items: [item] });
+    }
+    const out = [];
+    let bi = 0;
+    let remainingSum = sorted.reduce((a, c) => a + widthOf(c), 0);
+    let remainingCount = sorted.length;
+    while (bi < bands.length) {
+      let slots = PER_ROW;
+      const rowItems = [];
+      while (slots > 0 && bi < bands.length) {
+        const pool = bands[bi].items;
+        const k = Math.min(slots, pool.length);
+        const target = remainingCount ? (remainingSum / remainingCount) * PER_ROW : 0;
+        const chosen = k === pool.length ? pool.slice() : bestSubset(pool, k, rowItems, slots, bi, bands, widthOf, target);
+        chosen.forEach((c) => {
+          rowItems.push(c);
+          pool.splice(pool.indexOf(c), 1);
+          remainingSum -= widthOf(c);
+          remainingCount--;
+        });
+        slots -= k;
+        if (!pool.length) bi++;
+      }
+      rowItems.forEach((c) => out.push(c));
+    }
+    return out;
+  }
+
+  // Choose k items from pool for the current row: the subset whose row total (counting the pills already in
+  // the row and, when the row continues into later bands, the average width of those bands) is closest to
+  // an even share of the remaining labels.
+  function bestSubset(pool, k, rowItems, slots, bi, bands, widthOf, target) {
+    const base = rowItems.reduce((a, c) => a + widthOf(c), 0);
+    const after = slots - k;
+    let ahead = 0;
+    if (after > 0) {
+      let left = after;
+      for (let j = bi + 1; j < bands.length && left > 0; j++) {
+        const b = bands[j].items;
+        const avg = b.reduce((a, c) => a + widthOf(c), 0) / b.length;
+        const take = Math.min(left, b.length);
+        ahead += avg * take;
+        left -= take;
+      }
+    }
+    let best = null;
+    let bestScore = Infinity;
+    const combine = (start, acc) => {
+      if (acc.length === k) {
+        const sum = acc.reduce((a, i) => a + widthOf(pool[i]), 0);
+        const score = Math.abs(base + sum + ahead - target) + acc.reduce((a, i) => a + i, 0) * 1e-3;
+        if (score < bestScore - 1e-9) { bestScore = score; best = acc.slice(); }
+        return;
+      }
+      for (let i = start; i < pool.length; i++) {
+        acc.push(i);
+        combine(i + 1, acc);
+        acc.pop();
+      }
+    };
+    combine(0, []);
+    return best.map((i) => pool[i]);
+  }
+
   function renderLangPills() {
     langsBox.innerHTML = "";
     const total = totalVisits();
     langsBox.classList.toggle("has-counts", total > 0);
     // Order by most visits first (21/12/2026): sum of visits in the countries where the language is mainly spoken,
     // then visits by language (stats.languages), then localized name alphabetically so 0-visit languages stay tidy.
-    // Rows still hold 3 pills each, in strict visit order.
+    // Rows hold 3 pills each; within equal/near-equal visit bands, long and short names are mixed (see arrangeBands).
     const countryScore = (code) => {
       const geo = LANG_GEO[code];
       return geo ? geo.iso.reduce((acc, iso) => acc + countryVisits(iso), 0) : 0;
@@ -541,7 +696,10 @@ window.TecnoWorldMap = (() => {
       (countryScore(b.code) - countryScore(a.code)) ||
       (langScore(b.code) - langScore(a.code)) ||
       langName(a.code).localeCompare(langName(b.code), ui, { sensitivity: "base" }));
-    const ordered = byVisits;
+    const measure = makePillMeasurer();
+    const ordered = arrangeBands(byVisits,
+      (l) => ({ cs: countryScore(l.code), ls: langScore(l.code) }),
+      (l) => measure(pillLangName(l.code)));
     let row = null;
     ordered.forEach((l, idx) => {
       if (idx % 3 === 0) {
@@ -556,8 +714,9 @@ window.TecnoWorldMap = (() => {
       const flag = makeFlagEl(l.flag);
       const name = document.createElement("span");
       name.className = "wl-name";
-      name.textContent = langName(l.code);
+      name.textContent = pillLangName(l.code);
       b.title = langName(l.code);
+      if (name.textContent !== b.title) b.setAttribute("aria-label", b.title);
       if (flag) b.appendChild(flag);
       b.appendChild(name);
       if (total > 0) {

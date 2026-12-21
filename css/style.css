@@ -2047,6 +2047,7 @@ body.world-modal-open {
 
 @media (max-width: 340px) {
   .world-lang-row,
+  .world-langs .world-lang-row,
   .world-langs.has-counts .world-lang-row {
     gap: 0.18rem;
   }
@@ -4226,17 +4227,22 @@ html[dir="rtl"] .waitlist-select {
   }
 }
 
-/* --- Narrow phones: language pills sorted by visits can put 3 long names in one row;
-   switch each mobile row to 3 equal columns and let long names end in an ellipsis
-   instead of spilling out of the map panel (21/12/2026). --- */
+/* --- Narrow phones: language pills must never spill out of the map panel; long names end in an
+   ellipsis as a last resort (rows mix long and short names, 21/12/2026). --- */
 @media (max-width: 640px) {
+  /* Flex rows (21/12/2026): each pill starts from its natural width and grows equally, so a short
+     name leaves extra room for a long name in the same row instead of capping every pill at 1/3. */
   .world-langs .world-lang-row {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    gap: 0.3rem;
+  }
+  .world-langs.has-counts .world-lang-row {
+    gap: 0.22rem;
   }
   .world-langs .world-lang-pill,
   .world-langs.has-counts .world-lang-pill {
-    width: 100%;
+    flex: 1 1 auto;
+    width: auto;
     min-width: 0;
     overflow: hidden;
   }
