@@ -4727,7 +4727,7 @@ html[dir="rtl"] .waitlist-select {
   z-index: 40;
   top: calc(100% + 8px);
   left: 0;
-  display: block;
+  display: none; /* closed: never widens the page (mobile sideways scroll) */
   width: min(290px, calc(100vw - 16px));
   box-sizing: border-box;
   padding: 0.3rem;
@@ -4747,15 +4747,13 @@ html[dir="rtl"] .waitlist-select {
   transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
   pointer-events: none;
 }
-[dir="rtl"] .langs-pop {
-  left: auto;
-  right: 0;
-}
+/* RTL: keep the physical `left` anchor (right-anchoring adds left-side scrollable overflow on phones) */
 .langs-pop.is-above {
   top: auto;
   bottom: calc(100% + 8px);
 }
 .langs-pop-host.is-open .langs-pop {
+  display: block;
   opacity: 1;
   visibility: visible;
   transform: none;

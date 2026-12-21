@@ -234,12 +234,10 @@
     const w = tip.offsetWidth;
     let left = hr.left + hr.width / 2 - w / 2;      // centered under the phrase
     left = Math.max(margin, Math.min(left, vw - margin - w));
-    const rtl = getComputedStyle(host).direction === "rtl";
-    if (rtl) {
-      tip.style.right = (hr.right - (left + w)) + "px";
-    } else {
-      tip.style.left = (left - hr.left) + "px";
-    }
+    // Always anchor with physical `left`: in RTL, anchoring with `right` makes the popup add
+    // scrollable overflow on the left and the page scrolls sideways on phones.
+    tip.style.right = "auto";
+    tip.style.left = (left - hr.left) + "px";
     // open upward if there is not enough room below and more room above
     const below = window.innerHeight - hr.bottom;
     tip.classList.toggle("is-above", below < tip.offsetHeight + 12 && hr.top > below);
