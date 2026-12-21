@@ -1,6 +1,7 @@
 // Footer globe ("planetinha") + world map modal: 30 languages and aggregated visits by country.
 // Countries are coloured as a heatmap by real aggregated visits (no dots/markers). With 0 visits every country stays neutral.
-// Data comes from the static file data/world-stats.json (aggregated GA4 totals, refreshed manually/periodically).
+// Data comes from https://stats.tecnotarot.com/world-stats.json (hourly Cloudflare Worker reading GA4),
+// with /data/world-stats.json as static fallback (aggregated GA4 totals).
 // Numbers are never invented: if the file says 0, the modal says the site just launched.
 window.TecnoWorldMap = (() => {
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -133,12 +134,25 @@ window.TecnoWorldMap = (() => {
     return m ? m.nativeName : code;
   }
 
+  // Live stats from the hourly Cloudflare Worker; falls back to the static file if it fails or is invalid.
+  const STATS_LIVE_URL = "https://stats.tecnotarot.com/world-stats.json";
+  const STATS_FALLBACK_URL = "/data/world-stats.json";
+  function fetchStatsJson(url) {
+    return fetch(url, { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => (d && typeof d === "object" && d.countries && typeof d.countries === "object" ? d : null))
+      .catch(() => null);
+  }
+  function loadStats() {
+    return fetchStatsJson(STATS_LIVE_URL).then((d) => d || fetchStatsJson(STATS_FALLBACK_URL));
+  }
+
   async function loadData() {
     const jobs = [];
     if (!languages.length) {
       jobs.push(fetch("/i18n/languages.json").then((r) => (r.ok ? r.json() : [])).then((d) => { languages = Array.isArray(d) ? d : []; }).catch(() => {}));
     }
-    jobs.push(fetch("/data/world-stats.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((d) => { stats = d; }).catch(() => { stats = null; }));
+    jobs.push(loadStats().then((d) => { stats = d; }));
     if (!svgLoaded) {
       jobs.push(fetch("/assets/world-map.svg").then((r) => (r.ok ? r.text() : "")).then((txt) => {
         if (!txt) return;

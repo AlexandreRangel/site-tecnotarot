@@ -4004,3 +4004,33 @@ html[dir="rtl"] .waitlist-select {
     align-self: stretch;
   }
 }
+
+/* Users (world map) button moved below the author card, centered (21 Dec 2026) */
+.author-world-row {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1.1rem, 2.4vw, 1.8rem);
+}
+#author {
+  padding-bottom: clamp(1.1rem, 2.4vw, 1.8rem);
+}
+.author-world-row .world-globe-btn:has(.world-globe-label) {
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 40px;
+  padding: 0.35rem 0.95rem 0.35rem 0.7rem;
+  border-radius: 999px;
+}
+.world-globe-btn svg {
+  color: var(--accent-aquamarine);
+}
+@media (max-width: 640px) {
+  .author-world-row .world-globe-btn:has(.world-globe-label) {
+    min-height: 40px;
+  }
+  .author-world-row .world-globe-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+}
