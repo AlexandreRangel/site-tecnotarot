@@ -116,6 +116,17 @@ window.TecnoI18n = (() => {
     });
   }
 
+  function flagImgHtml(emoji) {
+    if (!emoji) return "";
+    let cc = "";
+    for (const ch of emoji) {
+      const cp = ch.codePointAt(0);
+      if (cp >= 0x1F1E6 && cp <= 0x1F1FF) cc += String.fromCharCode(cp - 0x1F1E6 + 97);
+    }
+    if (!cc) return emoji;
+    return `<img class="wl-flag" src="/assets/flags/${cc}.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true">`;
+  }
+
   function renderPicker() {
     const menu = document.getElementById("lang-menu");
     const btn = document.getElementById("lang-btn");
@@ -125,7 +136,7 @@ window.TecnoI18n = (() => {
     menu.innerHTML = languages.map((l) => `
       <button type="button" class="lang-option" role="option" tabindex="-1" data-lang="${l.code}" aria-selected="${l.code === currentLang}">
         <span class="lang-option-left">
-          <span class="lang-flag" aria-hidden="true">${l.flag}</span>
+          <span class="lang-flag" aria-hidden="true">${flagImgHtml(l.flag)}</span>
           <span>${escapeHtml(l.nativeName)}</span>
         </span>
         <span class="lang-code">${l.code}</span>
@@ -134,7 +145,7 @@ window.TecnoI18n = (() => {
 
     const active = languages.find((l) => l.code === currentLang) || languages[0];
     if (active) {
-      btn.querySelector(".lang-btn-flag").textContent = active.flag;
+      btn.querySelector(".lang-btn-flag").innerHTML = flagImgHtml(active.flag);
       btn.querySelector(".lang-btn-name").textContent = active.nativeName;
       const codeEl = btn.querySelector(".lang-btn-code");
       if (codeEl) codeEl.textContent = active.code.split("-")[0].toUpperCase();

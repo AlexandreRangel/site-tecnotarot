@@ -104,6 +104,29 @@ window.TecnoWorldMap = (() => {
     return 0;
   }
 
+  function flagCc(emoji) {
+    if (!emoji) return "";
+    let out = "";
+    for (const ch of emoji) {
+      const cp = ch.codePointAt(0);
+      if (cp >= 0x1F1E6 && cp <= 0x1F1FF) out += String.fromCharCode(cp - 0x1F1E6 + 97);
+    }
+    return out;
+  }
+  function makeFlagEl(emoji) {
+    const cc = flagCc(emoji);
+    if (!cc) return null;
+    const img = document.createElement("img");
+    img.className = "wl-flag";
+    img.src = `/assets/flags/${cc}.svg`;
+    img.alt = "";
+    img.width = 16;
+    img.height = 12;
+    img.decoding = "async";
+    img.setAttribute("aria-hidden", "true");
+    return img;
+  }
+
   function langMeta(code) {
     return languages.find((l) => l.code === code);
   }
@@ -433,7 +456,10 @@ window.TecnoWorldMap = (() => {
     const countries = geo ? geo.iso.length : 0;
     detail.innerHTML = "";
     const b = document.createElement("b");
-    b.textContent = langName(code);
+    const m = langMeta(code);
+    const f = m ? makeFlagEl(m.flag) : null;
+    if (f) b.appendChild(f);
+    b.appendChild(document.createTextNode(langName(code)));
     detail.appendChild(b);
     const rest = document.createElement("span");
     rest.textContent = ` · ${fmt(countries)} ${unit(countries, "countriesLabel")} · ${fmt(visits)} ${unit(visits, "visitsLabel")}`;
@@ -527,10 +553,12 @@ window.TecnoWorldMap = (() => {
       b.type = "button";
       b.className = "world-lang-pill";
       b.setAttribute("data-lang", l.code);
+      const flag = makeFlagEl(l.flag);
       const name = document.createElement("span");
       name.className = "wl-name";
       name.textContent = langName(l.code);
       b.title = langName(l.code);
+      if (flag) b.appendChild(flag);
       b.appendChild(name);
       if (total > 0) {
         const c = document.createElement("span");

@@ -4320,3 +4320,24 @@ html[dir="rtl"] .waitlist-select {
   .world-pulse-num,
   .world-countries path.world-pulse-country { animation: none; }
 }
+
+/* --- Crisp local SVG country flags (renders real flags on Windows too, 21/12/2026) --- */
+.wl-flag {
+  width: 15px;
+  height: 11px;
+  flex: 0 0 auto;
+  border-radius: 2px;
+  object-fit: cover;
+  display: inline-block;
+  vertical-align: -1px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.world-detail b .wl-flag {
+  margin-inline-end: 0.38rem;
+}
+.lang-btn-flag .wl-flag,
+.lang-flag .wl-flag {
+  width: 16px;
+  height: 12px;
+  vertical-align: -1px;
+}
