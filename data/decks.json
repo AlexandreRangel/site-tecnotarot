@@ -32,20 +32,6 @@
         "cards": 78
       },
       {
-        "id": "japanese",
-        "name": {
-          "en": "Japanese Deck",
-          "pt-BR": "Baralho Japonês"
-        },
-        "tagline": {
-          "en": "Woodblock poise, indigo ink, and contemplative ambient resonances.",
-          "pt-BR": "Traço de xilogravura, nanquim índigo e ressonâncias ambientais contemplativas."
-        },
-        "thumb": "assets/decks/japanese.webp",
-        "audioPreview": "assets/audio/previews/japanese.m4a",
-        "cards": 78
-      },
-      {
         "id": "classic",
         "name": {
           "en": "Classic 1909 Deck",
@@ -174,5 +160,22 @@
       "cards": 78
     }
   ],
-  "_upcomingReserveNote": "19 Dec 2026: Greek deck was the previous 'Next release'; replaced by the Chinese deck per Alexandre. Greek kept here in case it is scheduled later. The 'Next release' subsection is hidden while tiers.upcoming is empty."
+  "_upcomingReserveNote": "19 Dec 2026: Greek deck was the previous 'Next release'; replaced by the Chinese deck per Alexandre. Greek kept here in case it is scheduled later. The 'Next release' subsection is hidden while tiers.upcoming is empty.",
+  "_optionalReserve": [
+    {
+      "id": "japanese",
+      "name": {
+        "en": "Japanese Deck",
+        "pt-BR": "Baralho Japonês"
+      },
+      "tagline": {
+        "en": "Woodblock poise, indigo ink, and contemplative ambient resonances.",
+        "pt-BR": "Traço de xilogravura, nanquim índigo e ressonâncias ambientais contemplativas."
+      },
+      "thumb": "assets/decks/japanese.webp",
+      "audioPreview": "assets/audio/previews/japanese.m4a",
+      "cards": 78
+    }
+  ],
+  "_optionalReserveNote": "21 Dec 2026: Alexandre changed the free launch offer from 4 to 3 decks (Classic/Marseille, Bauhaus, Nature Goddesses). The Japanese deck was removed from tiers.included and kept here, hidden, with its assets and metadata preserved. The optional 'released' tier is currently hidden in js/decks-catalog.js."
 }

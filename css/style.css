@@ -1220,7 +1220,8 @@ h3 {
 
 .decks-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* 21 Dec 2026: 3 free included decks (Bauhaus, Nature Goddesses, Classic) — 3 balanced columns on desktop. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.9rem, 2vw, 1.5rem);
 }
 
@@ -3939,4 +3940,22 @@ html[dir="rtl"] .waitlist-select {
 .waitlist-toggle .waitlist-title {
   font-size: 1.18em;
   line-height: 1.3;
+}
+
+/* ==========================================================================
+   Three free included decks on tablets / unfolded foldables (601–980px):
+   2 + 1 would leave an orphan card, so show the 3 compact cards in one row.
+   ========================================================================== */
+@media (min-width: 601px) and (max-width: 980px) {
+  .decks-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .decks-grid .deck-card:not(.tier-upcoming) {
+    flex-direction: column;
+  }
+  .decks-grid .deck-card:not(.tier-upcoming) .deck-thumb-wrap {
+    flex: none;
+    align-self: stretch;
+  }
 }
