@@ -310,9 +310,11 @@
         active = active.filter((nd) => nd.bp === b || !lineEval(nd.bp, b + 1, nd.bp === 0).overfull || nd.bp === b);
       }
     }
-    active.sort((x, y) => x.demerits - y.demerits);
+    // Earlier breakpoints stay active, so pick the best path that reaches the paragraph end.
+    const finals = active.filter((nd) => nd.bp === last);
+    finals.sort((x, y) => x.demerits - y.demerits);
     const chain = [];
-    let node = active[0];
+    let node = finals[0];
     while (node && node.prev) { chain.push(node); node = node.prev; }
     chain.reverse();
     const lines = [];

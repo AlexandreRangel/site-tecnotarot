@@ -805,7 +805,7 @@ h3 {
   --ficha-paper: rgba(250, 247, 242, 0.96);
   --ficha-ink: #1a1717;
   --ficha-hairline: rgba(255, 255, 255, 0.22);
-  --ficha-body-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); /* MYS-37: 18px (narrow phones) → 20px (desktop), was 15.68px */
+  --ficha-body-size: clamp(1.294rem, 1.21rem + 0.345vw, 1.4375rem); /* MYS-37: +15% (t291u): 20.7px (narrow phones) → 23px (desktop); was 18 → 20px */
   --ficha-font: "LiterataReading", Georgia, "Times New Roman", serif;
 
   background: var(--ficha-paper);
