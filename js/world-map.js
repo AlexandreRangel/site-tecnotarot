@@ -433,8 +433,7 @@ window.TecnoWorldMap = (() => {
     const countries = geo ? geo.iso.length : 0;
     detail.innerHTML = "";
     const b = document.createElement("b");
-    const m = langMeta(code);
-    b.textContent = `${m ? m.flag + " " : ""}${langName(code)}`;
+    b.textContent = langName(code);
     detail.appendChild(b);
     const rest = document.createElement("span");
     rest.textContent = ` · ${fmt(countries)} ${unit(countries, "countriesLabel")} · ${fmt(visits)} ${unit(visits, "visitsLabel")}`;
@@ -528,13 +527,10 @@ window.TecnoWorldMap = (() => {
       b.type = "button";
       b.className = "world-lang-pill";
       b.setAttribute("data-lang", l.code);
-      const flag = document.createElement("span");
-      flag.setAttribute("aria-hidden", "true");
-      flag.textContent = l.flag;
       const name = document.createElement("span");
+      name.className = "wl-name";
       name.textContent = langName(l.code);
       b.title = langName(l.code);
-      b.appendChild(flag);
       b.appendChild(name);
       if (total > 0) {
         const c = document.createElement("span");
