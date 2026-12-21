@@ -4359,3 +4359,31 @@ html[dir="rtl"] .waitlist-select {
   height: 12px;
   vertical-align: -1px;
 }
+
+/* --- Hero reorder (21/12/2026): hide "Explore 3D decks"; the 3 app highlights sit tucked under the
+   download panel; doubled gaps between Downloads(+highlights) -> Get notified -> Draw one card now;
+   Get notified label in the same font as the "Draw one card now" button (Ubuntu, bold, mixed case). --- */
+.hero-actions .btn-hero-decks,
+.hero-actions .btn-hero-decks[hidden] {
+  display: none !important;
+}
+.dl-panel {
+  margin-bottom: 0.4rem; /* was 1rem: highlights tucked right under the panel */
+}
+.hero .hero-trust {
+  margin: 0 0 2rem; /* gap to Get notified: was 1rem (16px) -> 2rem (32px) */
+  padding-top: 0;
+}
+.waitlist {
+  margin-bottom: 2rem; /* gap to Draw one card now: was 1rem (16px) -> 2rem (32px) */
+}
+.waitlist-toggle,
+.waitlist-toggle .waitlist-title {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.03em;
+}
+.waitlist-toggle .waitlist-title {
+  font-size: 1.08rem; /* same size as .btn-hero-draw */
+}
