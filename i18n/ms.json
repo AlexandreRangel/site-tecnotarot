@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "ENJIN LANGSUNG DARIPADA APLIKASI",
-    "title": "Kad 3D dan muzik generatif",
-    "subtitle": "Gerakkan kursor atau condongkan telefon anda untuk menganjakkan satah kedalaman yang dilukis di dalam setiap bingkai. Setiap kad digubah dalam lapisan visual berasingan dengan tajuk dinamik yang disetempatkan dalam 30 bahasa.",
+    "title": "Kad 3D dengan muzik generatif",
+    "subtitle": "Gerakkan kursor atau condongkan telefon anda untuk menganjakkan satah kedalaman yang dilukis di dalam setiap bingkai. Setiap kad digubah dalam lapisan visual berasingan dengan bacaan dinamik yang disetempatkan dalam 30 bahasa.",
     "gyroEnable": "Aktifkan giroskop telefon",
     "gyroActive": "Giroskop aktif — condongkan telefon anda",
     "gyroHint": "Halakan kursor atau seret mana-mana kad untuk merasai satah kedalamannya",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Dek Disertakan",
     "cardGaiaDesc": "Kedalaman botani bercahaya daripada Dewi-Dewi Alam (Dek Disertakan)",
     "cardAlienTag": "Dek Pilihan",
-    "cardAlienDesc": "Lapisan ekso-botani daripada Dek Alien"
+    "cardAlienDesc": "Lapisan ekso-botani daripada Dek Alien",
+    "langsPhrase": "30 bahasa",
+    "langsColLanguage": "Bahasa",
+    "langsColUsers": "Pengguna"
   },
   "daily": {
     "eyebrow": "PRATONTON WEB\nDEK BAUHAUS LENGKAP",

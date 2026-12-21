@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "APPENS MOTOR, LIVE",
-    "title": "3D-kort och generativ musik",
-    "subtitle": "Rör markören eller luta telefonen så förskjuts de målade djupplanen i varje kort. Varje kort är uppbyggt av separata visuella lager med dynamiska, lokaliserade titlar på 30 språk.",
+    "title": "3D-kort med generativ musik",
+    "subtitle": "Rör markören eller luta telefonen så förskjuts de målade djupplanen i varje kort. Varje kort är uppbyggt av separata visuella lager med dynamiska, lokaliserade läsningar på 30 språk.",
     "gyroEnable": "Aktivera telefonens gyroskop",
     "gyroActive": "Gyroskopet är aktivt – luta telefonen",
     "gyroHint": "Hovra över eller dra i ett kort för att känna dess djupplan",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Ingår",
     "cardGaiaDesc": "Lysande botaniskt djup från Naturgudinnor (Ingår)",
     "cardAlienTag": "Tillval",
-    "cardAlienDesc": "Exobotaniska lager från Alien-kortleken"
+    "cardAlienDesc": "Exobotaniska lager från Alien-kortleken",
+    "langsPhrase": "30 språk",
+    "langsColLanguage": "Språk",
+    "langsColUsers": "Användare"
   },
   "daily": {
     "eyebrow": "SMAKPROV PÅ WEBBEN\nHELA BAUHAUS-KORTLEKEN",

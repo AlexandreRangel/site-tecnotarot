@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "UYGULAMANIN CANLI MOTORU",
-    "title": "3D kartlar ve üretken müzik",
-    "subtitle": "Her çerçevenin içindeki boyalı derinlik katmanlarını kaydırmak için imlecinizi hareket ettirin ya da telefonunuzu eğin. Her kart, 30 dilde dinamik olarak yerelleştirilen başlıklarla ayrı görsel katmanlar hâlinde kurgulanmıştır.",
+    "title": "Üretken müzikle 3D kartlar",
+    "subtitle": "Her çerçevenin içindeki boyalı derinlik katmanlarını kaydırmak için imlecinizi hareket ettirin ya da telefonunuzu eğin. Her kart, 30 dilde dinamik olarak yerelleştirilen okumalarla ayrı görsel katmanlar hâlinde kurgulanmıştır.",
     "gyroEnable": "Telefon jiroskopunu etkinleştir",
     "gyroActive": "Jiroskop etkin — telefonunuzu eğin",
     "gyroHint": "Derinlik katmanlarını hissetmek için herhangi bir kartın üzerine gelin ya da sürükleyin",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Uygulamayla Gelen Deste",
     "cardGaiaDesc": "Doğa Tanrıçaları'ndan ışıltılı botanik derinlik (Uygulamayla Gelen Deste)",
     "cardAlienTag": "İsteğe Bağlı Deste",
-    "cardAlienDesc": "Uzaylı Destesi'nden ekzobotanik katmanlar"
+    "cardAlienDesc": "Uzaylı Destesi'nden ekzobotanik katmanlar",
+    "langsPhrase": "30 dilde",
+    "langsColLanguage": "Dil",
+    "langsColUsers": "Kullanıcılar"
   },
   "daily": {
     "eyebrow": "WEB ÖNİZLEMESİ\nTAM BAUHAUS DESTESİ",

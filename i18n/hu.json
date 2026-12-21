@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "ÉLŐ MOTOR AZ ALKALMAZÁSBÓL",
-    "title": "3D lapok és generatív zene",
-    "subtitle": "Mozgasd a kurzort vagy döntsd meg a telefonod, és a festett mélységi síkok elmozdulnak minden képkockán belül. Minden lap külön vizuális rétegekből épül fel, dinamikusan lokalizált címekkel 30 nyelven.",
+    "title": "3D lapok generatív zenével",
+    "subtitle": "Mozgasd a kurzort vagy döntsd meg a telefonod, és a festett mélységi síkok elmozdulnak minden képkockán belül. Minden lap külön vizuális rétegekből épül fel, dinamikus, lokalizált olvasatokkal 30 nyelven.",
     "gyroEnable": "Telefon giroszkópjának bekapcsolása",
     "gyroActive": "Giroszkóp aktív – döntsd meg a telefonod",
     "gyroHint": "Vidd fölé a kurzort, vagy húzd meg bármelyik lapot, és érezd a mélységi síkjait",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Beépített pakli",
     "cardGaiaDesc": "Fénylő botanikai mélység a Természet Istennői pakliból (Beépített pakli)",
     "cardAlienTag": "Választható pakli",
-    "cardAlienDesc": "Exobotanikai rétegek az Alien pakliból"
+    "cardAlienDesc": "Exobotanikai rétegek az Alien pakliból",
+    "langsPhrase": "30 nyelven",
+    "langsColLanguage": "Nyelv",
+    "langsColUsers": "Felhasználók"
   },
   "daily": {
     "eyebrow": "WEBES ELŐZETES\nTELJES BAUHAUS PAKLI",

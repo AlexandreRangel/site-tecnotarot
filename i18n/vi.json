@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "ENGINE TRỰC TIẾP TỪ ỨNG DỤNG",
-    "title": "Lá bài 3D và nhạc tạo sinh",
-    "subtitle": "Di chuyển con trỏ hoặc nghiêng điện thoại để dịch chuyển các lớp chiều sâu được vẽ bên trong từng khung hình. Mỗi lá bài được dựng từ nhiều lớp hình ảnh riêng biệt, với tiêu đề bản địa hóa linh hoạt trong 30 ngôn ngữ.",
+    "title": "Lá bài 3D kèm nhạc tạo sinh",
+    "subtitle": "Di chuyển con trỏ hoặc nghiêng điện thoại để dịch chuyển các lớp chiều sâu được vẽ bên trong từng khung hình. Mỗi lá bài được dựng từ nhiều lớp hình ảnh riêng biệt, với phần diễn giải động được bản địa hóa trong 30 ngôn ngữ.",
     "gyroEnable": "Bật con quay hồi chuyển của điện thoại",
     "gyroActive": "Con quay hồi chuyển đang bật — hãy nghiêng điện thoại",
     "gyroHint": "Rê chuột hoặc kéo một lá bài bất kỳ để cảm nhận các lớp chiều sâu",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Bộ bài có sẵn",
     "cardGaiaDesc": "Chiều sâu thực vật rực sáng từ bộ Nữ Thần Thiên Nhiên (Bộ bài có sẵn)",
     "cardAlienTag": "Bộ bài tùy chọn",
-    "cardAlienDesc": "Những lớp thực vật ngoài hành tinh từ Bộ bài Alien"
+    "cardAlienDesc": "Những lớp thực vật ngoài hành tinh từ Bộ bài Alien",
+    "langsPhrase": "30 ngôn ngữ",
+    "langsColLanguage": "Ngôn ngữ",
+    "langsColUsers": "Người dùng"
   },
   "daily": {
     "eyebrow": "BẢN TRẢI NGHIỆM WEB\nTRỌN BỘ BÀI BAUHAUS",

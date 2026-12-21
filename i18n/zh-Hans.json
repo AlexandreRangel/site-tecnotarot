@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "来自App的实时引擎",
-    "title": "3D卡牌与生成式音乐",
-    "subtitle": "移动光标或倾斜手机，画框中手绘的纵深层次便随之流转。每张卡牌由独立的视觉图层构成，牌名以30种语言动态本地化呈现。",
+    "title": "3D卡牌与生成式音乐相伴",
+    "subtitle": "移动光标或倾斜手机，画框中手绘的纵深层次便随之流转。每张卡牌由独立的视觉图层构成，并配有以30种语言本地化的动态解读。",
     "gyroEnable": "启用手机陀螺仪",
     "gyroActive": "陀螺仪已启用——请倾斜手机",
     "gyroHint": "悬停或拖动任意卡牌，感受其纵深层次",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "内置牌组",
     "cardGaiaDesc": "自然女神牌组中光影流动的植物纵深（内置牌组）",
     "cardAlienTag": "可选牌组",
-    "cardAlienDesc": "异星牌组中的异域植物图层"
+    "cardAlienDesc": "异星牌组中的异域植物图层",
+    "langsPhrase": "30种语言",
+    "langsColLanguage": "语言",
+    "langsColUsers": "用户"
   },
   "daily": {
     "eyebrow": "网页体验\n完整 Bauhaus 牌组",

@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "SOVELLUKSEN MOOTTORI LIVENÄ",
-    "title": "3D-kortit ja generatiivinen musiikki",
-    "subtitle": "Liikuta kursoria tai kallista puhelinta, niin kunkin kehyksen maalatut syvyystasot siirtyvät. Jokainen kortti on sommiteltu erillisistä visuaalisista kerroksista, ja sen otsikko lokalisoituu dynaamisesti 30 kielelle.",
+    "title": "3D-kortit generatiivisen musiikin kera",
+    "subtitle": "Liikuta kursoria tai kallista puhelinta, niin kunkin kehyksen maalatut syvyystasot siirtyvät. Jokainen kortti on sommiteltu erillisistä visuaalisista kerroksista, ja sen dynaamiset tulkinnat lokalisoituvat 30 kielelle.",
     "gyroEnable": "Ota puhelimen gyroskooppi käyttöön",
     "gyroActive": "Gyroskooppi päällä – kallista puhelinta",
     "gyroHint": "Vie osoitin kortin päälle tai vedä sitä, niin tunnet sen syvyystasot",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Sisältyy sovellukseen",
     "cardGaiaDesc": "Hehkuvaa kasvitieteellistä syvyyttä Luonnon jumalattaret -pakasta (Sisältyy sovellukseen)",
     "cardAlienTag": "Lisäpakka",
-    "cardAlienDesc": "Eksobotaanisia kerroksia Alien-pakasta"
+    "cardAlienDesc": "Eksobotaanisia kerroksia Alien-pakasta",
+    "langsPhrase": "30 kielelle",
+    "langsColLanguage": "Kieli",
+    "langsColUsers": "Käyttäjät"
   },
   "daily": {
     "eyebrow": "VERKKOMAISTIAINEN\nKOKO BAUHAUS-PAKKA",

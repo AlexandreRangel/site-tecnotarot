@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "SILNIK APLIKACJI NA ŻYWO",
-    "title": "Karty 3D i muzyka generatywna",
-    "subtitle": "Poruszaj kursorem lub przechylaj telefon, aby przesuwać malowane plany głębi w każdej ramce. Każda karta składa się z osobnych warstw wizualnych z dynamicznymi, zlokalizowanymi tytułami w 30 językach.",
+    "title": "Karty 3D z muzyką generatywną",
+    "subtitle": "Poruszaj kursorem lub przechylaj telefon, aby przesuwać malowane plany głębi w każdej ramce. Każda karta składa się z osobnych warstw wizualnych z dynamicznymi, zlokalizowanymi odczytami w 30 językach.",
     "gyroEnable": "Włącz żyroskop telefonu",
     "gyroActive": "Żyroskop aktywny — przechyl telefon",
     "gyroHint": "Najedź na dowolną kartę lub ją przeciągnij, aby poczuć jej plany głębi",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Talia w zestawie",
     "cardGaiaDesc": "Świetlista botaniczna głębia z talii Boginie Natury (Talia w zestawie)",
     "cardAlienTag": "Talia opcjonalna",
-    "cardAlienDesc": "Egzobotaniczne warstwy z talii Alien"
+    "cardAlienDesc": "Egzobotaniczne warstwy z talii Alien",
+    "langsPhrase": "30 językach",
+    "langsColLanguage": "Język",
+    "langsColUsers": "Użytkownicy"
   },
   "daily": {
     "eyebrow": "PRZEDSMAK W PRZEGLĄDARCE\nPEŁNA TALIA BAUHAUS",

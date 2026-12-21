@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "MOTOR EN VIVO DE LA APP",
-    "title": "Cartas 3D y música generativa",
-    "subtitle": "Mueve el cursor o inclina el teléfono para desplazar los planos de profundidad pintados dentro de cada marco. Cada carta se compone en capas visuales independientes, con títulos dinámicos localizados en 30 idiomas.",
+    "title": "Cartas 3D con música generativa",
+    "subtitle": "Mueve el cursor o inclina el teléfono para desplazar los planos de profundidad pintados dentro de cada marco. Cada carta se compone en capas visuales independientes, con lecturas dinámicas localizadas en 30 idiomas.",
     "gyroEnable": "Activar el giroscopio del teléfono",
     "gyroActive": "Giroscopio activo: inclina el teléfono",
     "gyroHint": "Pasa el cursor o arrastra cualquier carta para sentir sus planos de profundidad",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Baraja incluida",
     "cardGaiaDesc": "Profundidad botánica luminosa de Diosas de la Naturaleza (Baraja incluida)",
     "cardAlienTag": "Baraja opcional",
-    "cardAlienDesc": "Capas exobotánicas de la Baraja Alien"
+    "cardAlienDesc": "Capas exobotánicas de la Baraja Alien",
+    "langsPhrase": "30 idiomas",
+    "langsColLanguage": "Idioma",
+    "langsColUsers": "Usuarios"
   },
   "daily": {
     "eyebrow": "ADELANTO WEB\nBARAJA BAUHAUS COMPLETA",

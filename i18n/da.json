@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "LIVEMOTOR FRA APPEN",
-    "title": "3D-kort og generativ musik",
-    "subtitle": "Bevæg markøren eller vip telefonen for at forskyde de malede dybdeplaner i hver ramme. Hvert kort er komponeret i separate visuelle lag med dynamiske, lokaliserede titler på 30 sprog.",
+    "title": "3D-kort med generativ musik",
+    "subtitle": "Bevæg markøren eller vip telefonen for at forskyde de malede dybdeplaner i hver ramme. Hvert kort er komponeret i separate visuelle lag med dynamiske, lokaliserede læsninger på 30 sprog.",
     "gyroEnable": "Aktivér telefonens gyroskop",
     "gyroActive": "Gyroskop aktivt — vip din telefon",
     "gyroHint": "Hold markøren over eller træk i et kort for at mærke dets dybdeplaner",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Inkluderet kortspil",
     "cardGaiaDesc": "Lysende botanisk dybde fra Naturgudinder (Inkluderet kortspil)",
     "cardAlienTag": "Valgfrit kortspil",
-    "cardAlienDesc": "Exobotaniske lag fra Alien-kortspillet"
+    "cardAlienDesc": "Exobotaniske lag fra Alien-kortspillet",
+    "langsPhrase": "30 sprog",
+    "langsColLanguage": "Sprog",
+    "langsColUsers": "Brugere"
   },
   "daily": {
     "eyebrow": "WEBSMAGSPRØVE\nHELE BAUHAUS-KORTSPILLET",

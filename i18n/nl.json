@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "LIVE ENGINE UIT DE APP",
-    "title": "3D-kaarten en generatieve muziek",
-    "subtitle": "Beweeg je cursor of kantel je telefoon om de geschilderde dieptelagen in elk kader te verschuiven. Elke kaart is opgebouwd uit afzonderlijke visuele lagen, met dynamische, gelokaliseerde titels in 30 talen.",
+    "title": "3D-kaarten met generatieve muziek",
+    "subtitle": "Beweeg je cursor of kantel je telefoon om de geschilderde dieptelagen in elk kader te verschuiven. Elke kaart is opgebouwd uit afzonderlijke visuele lagen, met dynamische duidingen, gelokaliseerd in 30 talen.",
     "gyroEnable": "Gyroscoop van je telefoon inschakelen",
     "gyroActive": "Gyroscoop actief — kantel je telefoon",
     "gyroHint": "Beweeg over een kaart of sleep eraan om de dieptelagen te voelen",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Inbegrepen deck",
     "cardGaiaDesc": "Lichtende botanische diepte uit Nature Goddesses (Inbegrepen deck)",
     "cardAlienTag": "Optioneel deck",
-    "cardAlienDesc": "Exobotanische lagen uit het Alien Deck"
+    "cardAlienDesc": "Exobotanische lagen uit het Alien Deck",
+    "langsPhrase": "30 talen",
+    "langsColLanguage": "Taal",
+    "langsColUsers": "Gebruikers"
   },
   "daily": {
     "eyebrow": "WEBVOORPROEF\nVOLLEDIG BAUHAUS DECK",

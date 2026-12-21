@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "MOTEUR EN DIRECT ISSU DE L'APPLICATION",
-    "title": "Cartes 3D et musique générative",
-    "subtitle": "Déplacez votre curseur ou inclinez votre téléphone pour faire glisser les plans de profondeur peints à l'intérieur de chaque cadre. Chaque carte est composée de couches visuelles distinctes, avec des titres localisés dynamiquement en 30 langues.",
+    "title": "Cartes 3D avec musique générative",
+    "subtitle": "Déplacez votre curseur ou inclinez votre téléphone pour faire glisser les plans de profondeur peints à l'intérieur de chaque cadre. Chaque carte est composée de couches visuelles distinctes, avec des lectures dynamiques localisées en 30 langues.",
     "gyroEnable": "Activer le gyroscope du téléphone",
     "gyroActive": "Gyroscope actif — inclinez votre téléphone",
     "gyroHint": "Survolez ou faites glisser une carte pour en ressentir les plans de profondeur",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Jeu inclus",
     "cardGaiaDesc": "Profondeur botanique et lumineuse du jeu Déesses de la Nature (Jeu inclus)",
     "cardAlienTag": "Jeu optionnel",
-    "cardAlienDesc": "Strates exobotaniques du jeu Alien"
+    "cardAlienDesc": "Strates exobotaniques du jeu Alien",
+    "langsPhrase": "30 langues",
+    "langsColLanguage": "Langue",
+    "langsColUsers": "Utilisateurs"
   },
   "daily": {
     "eyebrow": "APERÇU WEB\nJEU BAUHAUS COMPLET",

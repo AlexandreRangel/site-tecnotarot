@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "LIVE-ENGINE AUS DER APP",
-    "title": "3D-Karten und generative Musik",
-    "subtitle": "Bewege den Cursor oder neige dein Smartphone, um die gemalten Tiefenebenen in jedem Bild zu verschieben. Jede Karte ist aus separaten Bildebenen komponiert, mit dynamisch lokalisierten Titeln in 30 Sprachen.",
+    "title": "3D-Karten mit generativer Musik",
+    "subtitle": "Bewege den Cursor oder neige dein Smartphone, um die gemalten Tiefenebenen in jedem Bild zu verschieben. Jede Karte ist aus separaten Bildebenen komponiert, mit dynamischen Deutungen, lokalisiert in 30 Sprachen.",
     "gyroEnable": "Gyroskop des Smartphones aktivieren",
     "gyroActive": "Gyroskop aktiv – neige dein Smartphone",
     "gyroHint": "Fahre über eine Karte oder ziehe sie, um ihre Tiefenebenen zu spüren",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Enthaltenes Deck",
     "cardGaiaDesc": "Leuchtende botanische Tiefe aus „Naturgöttinnen“ (Enthaltenes Deck)",
     "cardAlienTag": "Optionales Deck",
-    "cardAlienDesc": "Exobotanische Ebenen aus dem Alien-Deck"
+    "cardAlienDesc": "Exobotanische Ebenen aus dem Alien-Deck",
+    "langsPhrase": "30 Sprachen",
+    "langsColLanguage": "Sprache",
+    "langsColUsers": "Nutzer"
   },
   "daily": {
     "eyebrow": "WEB-VORSCHAU\nVOLLSTÄNDIGES BAUHAUS-DECK",

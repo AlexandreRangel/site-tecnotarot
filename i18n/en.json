@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "LIVE ENGINE FROM THE APP",
-    "title": "3D cards and generative music",
-    "subtitle": "Move your cursor or tilt your phone to shift the painted depth planes inside each frame. Every card is composed in separate visual layers with dynamic localized titles across 30 languages.",
+    "title": "3D cards with generative music",
+    "subtitle": "Move your cursor or tilt your phone to shift the painted depth planes inside each frame. Every card is composed in separate visual layers with dynamic readings localized in 30 languages.",
     "gyroEnable": "Enable phone gyroscope",
     "gyroActive": "Gyroscope active — tilt your phone",
     "gyroHint": "Hover or drag any card to feel its depth planes",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Included Deck",
     "cardGaiaDesc": "Luminous botanical depth from nature goddess spirits (Included Deck)",
     "cardAlienTag": "Optional Deck",
-    "cardAlienDesc": "Exo-botanical layers from the Alien Deck"
+    "cardAlienDesc": "Exo-botanical layers from the Alien Deck",
+    "langsPhrase": "30 languages",
+    "langsColLanguage": "Language",
+    "langsColUsers": "Users"
   },
   "daily": {
     "eyebrow": "WEB TEASER\nFULL BAUHAUS DECK",

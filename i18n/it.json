@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "MOTORE DAL VIVO DELL'APP",
-    "title": "Carte 3D e musica generativa",
-    "subtitle": "Muovi il cursore o inclina il telefono per spostare i piani di profondità dipinti all'interno di ogni cornice. Ogni carta è composta da livelli visivi separati, con titoli localizzati dinamicamente in 30 lingue.",
+    "title": "Carte 3D con musica generativa",
+    "subtitle": "Muovi il cursore o inclina il telefono per spostare i piani di profondità dipinti all'interno di ogni cornice. Ogni carta è composta da livelli visivi separati, con letture dinamiche localizzate in 30 lingue.",
     "gyroEnable": "Attiva il giroscopio del telefono",
     "gyroActive": "Giroscopio attivo — inclina il telefono",
     "gyroHint": "Passa sopra o trascina una carta per percepirne i piani di profondità",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Mazzo incluso",
     "cardGaiaDesc": "Profondità botanica luminosa da Dee della Natura (Mazzo incluso)",
     "cardAlienTag": "Mazzo opzionale",
-    "cardAlienDesc": "Livelli eso-botanici dal Mazzo Alieno"
+    "cardAlienDesc": "Livelli eso-botanici dal Mazzo Alieno",
+    "langsPhrase": "30 lingue",
+    "langsColLanguage": "Lingua",
+    "langsColUsers": "Utenti"
   },
   "daily": {
     "eyebrow": "ANTEPRIMA WEB\nMAZZO BAUHAUS COMPLETO",

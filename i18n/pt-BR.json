@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "MOTOR REAL DO APLICATIVO",
-    "title": "Cartas em 3D e música generativa",
-    "subtitle": "Mova o cursor ou incline o celular para deslocar os planos pintados dentro de cada moldura. Cada carta é composta em camadas visuais independentes, com títulos dinâmicos em 30 idiomas.",
+    "title": "Cartas em 3D com música generativa",
+    "subtitle": "Mova o cursor ou incline o celular para deslocar os planos pintados dentro de cada moldura. Cada carta é composta em camadas visuais independentes, com leituras dinâmicas localizadas em 30 idiomas.",
     "gyroEnable": "Ativar giroscópio do celular",
     "gyroActive": "Giroscópio ativo — incline o celular",
     "gyroHint": "Passe o cursor ou arraste qualquer carta para sentir a profundidade",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Baralho incluso",
     "cardGaiaDesc": "Profundidade botânica luminosa de Deusas de Gaia (Baralho incluso)",
     "cardAlienTag": "Baralho opcional",
-    "cardAlienDesc": "Camadas exobotânicas do Baralho Alien"
+    "cardAlienDesc": "Camadas exobotânicas do Baralho Alien",
+    "langsPhrase": "30 idiomas",
+    "langsColLanguage": "Idioma",
+    "langsColUsers": "Usuários"
   },
   "daily": {
     "eyebrow": "TEASER WEB\nBARALHO BAUHAUS COMPLETO",

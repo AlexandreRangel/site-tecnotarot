@@ -37,8 +37,8 @@
   },
   "showcase": {
     "eyebrow": "ŽIVÝ ENGINE PŘÍMO Z APLIKACE",
-    "title": "3D karty a generativní hudba",
-    "subtitle": "Pohybujte kurzorem nebo nakloňte telefon a malované hloubkové plány uvnitř každého rámu se posunou. Každá karta je složena z oddělených vizuálních vrstev s dynamickými lokalizovanými názvy ve 30 jazycích.",
+    "title": "3D karty s generativní hudbou",
+    "subtitle": "Pohybujte kurzorem nebo nakloňte telefon a malované hloubkové plány uvnitř každého rámu se posunou. Každá karta je složena z oddělených vizuálních vrstev s dynamickými lokalizovanými výklady ve 30 jazycích.",
     "gyroEnable": "Zapnout gyroskop telefonu",
     "gyroActive": "Gyroskop je aktivní — nakloňte telefon",
     "gyroHint": "Najeďte na kartu nebo ji táhněte a vnímejte její hloubkové plány",
@@ -47,7 +47,10 @@
     "cardGaiaTag": "Sada v aplikaci",
     "cardGaiaDesc": "Zářivá botanická hloubka ze sady Bohyně přírody (Sada v aplikaci)",
     "cardAlienTag": "Volitelná sada",
-    "cardAlienDesc": "Exobotanické vrstvy z Mimozemské sady"
+    "cardAlienDesc": "Exobotanické vrstvy z Mimozemské sady",
+    "langsPhrase": "30 jazycích",
+    "langsColLanguage": "Jazyk",
+    "langsColUsers": "Uživatelé"
   },
   "daily": {
     "eyebrow": "WEBOVÁ UKÁZKA\nKOMPLETNÍ SADA BAUHAUS",
