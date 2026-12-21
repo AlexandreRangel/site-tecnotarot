@@ -1,26 +1,28 @@
 {
   "updatedAt": "2026-12-20",
   "source": "Google Analytics (aggregated)",
-  "totalVisits": 98,
+  "totalVisits": 113,
   "countries": {
-    "US": 34,
-    "BR": 28,
+    "US": 41,
+    "BR": 32,
     "NL": 9,
+    "FR": 7,
     "DE": 5,
-    "FR": 5,
     "AU": 3,
     "CA": 3,
     "AT": 2,
     "KR": 2,
     "PL": 2,
     "GB": 1,
+    "IN": 1,
     "IR": 1,
+    "IT": 1,
     "MT": 1,
     "SE": 1,
     "SG": 1
   },
   "languages": {
-    "en": 96,
+    "en": 112,
     "de": 1,
     "ja": 1,
     "nl": 1
