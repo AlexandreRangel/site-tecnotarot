@@ -3163,7 +3163,7 @@ html[dir="rtl"] .parallax-card {
   transform: none;
   pointer-events: none;
 }
-.deck-stack.is-shuffling .deck-stack-card { transition: none; }
+.deck-stack.is-shuffling .deck-stack-card { transition: none; transform-origin: 50% 50%; }
 
 .deck-stack.is-shuffling .deck-stack-card--0 { animation: deckShuffleA 1.05s cubic-bezier(0.45, 0, 0.25, 1) both; }
 .deck-stack.is-shuffling .deck-stack-card--2 { animation: deckShuffleA 1.05s cubic-bezier(0.45, 0, 0.25, 1) 0.04s both; }
@@ -4022,9 +4022,6 @@ html[dir="rtl"] .waitlist-select {
   padding: 0.35rem 0.95rem 0.35rem 0.7rem;
   border-radius: 999px;
 }
-.world-globe-btn svg {
-  color: var(--accent-aquamarine);
-}
 @media (max-width: 640px) {
   .author-world-row .world-globe-btn:has(.world-globe-label) {
     min-height: 40px;
@@ -4032,5 +4029,228 @@ html[dir="rtl"] .waitlist-select {
   .author-world-row .world-globe-btn svg {
     width: 18px;
     height: 18px;
+  }
+}
+
+/* --- Narrow folded phones (<= 390px): keep the author card content inside its border (21/12/2026) --- */
+.author-card > * {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 960px) {
+  .author-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 390px) {
+  .author-card {
+    padding: 1.25rem 0.85rem;
+  }
+  .author-card .social-rows {
+    gap: 0.4rem;
+  }
+  .social-row {
+    gap: 0.22rem;
+  }
+  .social-row .social-link,
+  .social-row .author-site-link {
+    gap: 0.24rem;
+    padding: 0.28rem 0.36rem;
+    font-size: 0.74rem;
+  }
+  .social-row .social-icon {
+    width: 14px;
+    height: 14px;
+    flex-basis: 14px;
+  }
+}
+@media (max-width: 340px) {
+  .author-card {
+    padding: 1.15rem 0.65rem;
+  }
+  .social-row {
+    gap: 0.18rem;
+  }
+  .social-row .social-link,
+  .social-row .author-site-link {
+    gap: 0.2rem;
+    padding: 0.26rem 0.3rem;
+    font-size: 0.7rem;
+  }
+  .social-row .social-icon {
+    width: 13px;
+    height: 13px;
+    flex-basis: 13px;
+  }
+}
+@media (max-width: 330px) {
+  .author-card {
+    padding-inline: 0.5rem;
+  }
+  .social-row .social-link,
+  .social-row .author-site-link {
+    padding-inline: 0.24rem;
+    font-size: 0.67rem;
+  }
+}
+
+/* --- Daily card of the day: ~14% smaller again on every breakpoint (21/12/2026) --- */
+@media (min-width: 961px) {
+  #daily-parallax-card,
+  #daily-deck-btn {
+    width: calc(min(100%, 440px) * 0.688);
+    max-width: 303px;
+  }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  #daily-parallax-card,
+  #daily-deck-btn {
+    width: calc(min(68vw, 490px) * 0.688);
+    max-width: 337px;
+  }
+}
+@media (max-width: 640px) {
+  #daily-parallax-card,
+  #daily-deck-btn {
+    width: calc(min(100%, 380px) * 0.688);
+    max-width: 261px;
+  }
+}
+
+/* --- Daily deck shuffle: wider riffle like the app (cards slide out to alternating sides,
+   fan and arc, then interleave back into the stack). The stage clips sideways so the wider
+   motion never causes horizontal page scroll (21/12/2026). --- */
+/* Let the shuffled cards fan out past the table edges (onto the page margins) instead of being
+   cut off; <body> already has overflow-x: hidden, so the page never scrolls sideways. */
+#daily-draw .table-surface:has(.deck-stack.is-shuffling),
+#daily-draw .daily-card-slot:has(.deck-stack.is-shuffling),
+#daily-draw #daily-back-wrap:has(.deck-stack.is-shuffling) {
+  overflow: visible;
+}
+.deck-stack.is-shuffling .deck-stack-card--0 { animation: deckRiffleA 1.05s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.deck-stack.is-shuffling .deck-stack-card--2 { animation: deckRiffleA 1.05s cubic-bezier(0.4, 0, 0.2, 1) 0.05s both; }
+.deck-stack.is-shuffling .deck-stack-card--1 { animation: deckRiffleB 1.05s cubic-bezier(0.4, 0, 0.2, 1) 0.02s both; }
+.deck-stack.is-shuffling .deck-stack-card--3 { animation: deckRiffleB 1.05s cubic-bezier(0.4, 0, 0.2, 1) 0.07s both; }
+
+@keyframes deckRiffleA {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  14%  { transform: translate(-6%, -6%) rotate(-22deg); }
+  26%  { transform: translate(-8%, -9%) rotate(-27deg); }
+  38%  { transform: translate(-2%, -3%) rotate(-12deg) scale(0.99); }
+  48%  { transform: translate(12%, 2%) rotate(9deg); }
+  60%  { transform: translate(28%, -7%) rotate(23deg); }
+  72%  { transform: translate(19%, -3%) rotate(15deg); }
+  84%  { transform: translate(6%, 2%) rotate(4deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes deckRiffleB {
+  0%   { transform: translate(1.2%, 0.8%) rotate(0.8deg); }
+  14%  { transform: translate(28%, -5%) rotate(23deg); }
+  26%  { transform: translate(34%, -8%) rotate(29deg); }
+  38%  { transform: translate(16%, -2%) rotate(13deg) scale(0.99); }
+  48%  { transform: translate(-2%, 2%) rotate(-8deg); }
+  60%  { transform: translate(-7%, -6%) rotate(-22deg); }
+  72%  { transform: translate(-4%, -2%) rotate(-14deg); }
+  84%  { transform: translate(0%, 2%) rotate(-3deg); }
+  100% { transform: translate(1.2%, 0.8%) rotate(0.8deg); }
+}
+
+/* Narrow phones: the daily table is barely wider than the deck, so keep the sideways
+   throw smaller there; the wide rotation still reads clearly. */
+@media (max-width: 480px) {
+  @keyframes deckRiffleA {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    14%  { transform: translate(0%, -6%) rotate(-22deg); }
+    26%  { transform: translate(0%, -9%) rotate(-27deg); }
+    38%  { transform: translate(0%, -3%) rotate(-12deg) scale(0.99); }
+    48%  { transform: translate(0%, 2%) rotate(9deg); }
+    60%  { transform: translate(0%, -7%) rotate(23deg); }
+    72%  { transform: translate(0%, -3%) rotate(15deg); }
+    84%  { transform: translate(0%, 2%) rotate(4deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+  }
+  @keyframes deckRiffleB {
+    0%   { transform: translate(0%, 0.8%) rotate(0.8deg); }
+    14%  { transform: translate(0%, -5%) rotate(23deg); }
+    26%  { transform: translate(0%, -8%) rotate(29deg); }
+    38%  { transform: translate(0%, -2%) rotate(13deg) scale(0.99); }
+    48%  { transform: translate(0%, 2%) rotate(-8deg); }
+    60%  { transform: translate(0%, -6%) rotate(-22deg); }
+    72%  { transform: translate(0%, -2%) rotate(-14deg); }
+    84%  { transform: translate(0%, 2%) rotate(-3deg); }
+    100% { transform: translate(0%, 0.8%) rotate(0.8deg); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-stack.is-shuffling .deck-stack-card--0,
+  .deck-stack.is-shuffling .deck-stack-card--1,
+  .deck-stack.is-shuffling .deck-stack-card--2,
+  .deck-stack.is-shuffling .deck-stack-card--3 { animation: none; }
+}
+@media (max-width: 390px) {
+  .author-card h2 {
+    font-size: clamp(1.3rem, 6.3vw, 1.55rem);
+    letter-spacing: 0.02em;
+  }
+}
+@media (max-width: 360px) {
+  .dl-platform {
+    gap: 0.5rem;
+    padding-inline: 0.55rem;
+  }
+  .dl-store {
+    font-size: 0.76rem;
+  }
+}
+
+/* --- Narrow phones: language pills sorted by visits can put 3 long names in one row;
+   switch each mobile row to 3 equal columns and let long names end in an ellipsis
+   instead of spilling out of the map panel (21/12/2026). --- */
+@media (max-width: 640px) {
+  .world-langs .world-lang-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .world-langs .world-lang-pill,
+  .world-langs.has-counts .world-lang-pill {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .world-lang-pill > span:nth-child(2) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .world-lang-pill > span:first-child,
+  .world-lang-pill .wl-count {
+    flex: none;
+  }
+}
+@media (min-width: 641px) and (max-width: 1099px) {
+  .world-lang-pill {
+    overflow: hidden;
+  }
+  .world-lang-pill > span:nth-child(2) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* --- 320px phones: "Microsoft Store" label stays inside its download bubble --- */
+@media (max-width: 330px) {
+  .dl-platform {
+    gap: 0.4rem;
+    padding-inline: 0.45rem;
+  }
+  .dl-platform .dl-store {
+    font-size: 0.7rem;
+    letter-spacing: 0;
+  }
+  .dl-platform .dl-tx {
+    min-width: 0;
   }
 }

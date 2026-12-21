@@ -333,21 +333,24 @@ window.TecnoWorldMap = (() => {
     langsBox.innerHTML = "";
     const total = totalVisits();
     langsBox.classList.toggle("has-counts", total > 0);
-    // Pack long language names with short ones so each row of 3 fits on phones.
-    const ROW_ORDER = [
-      "pt-BR", "ja", "ko",
-      "id", "th", "hi",
-      "ms", "ar", "he",
-      "nb", "pl", "fi",
-      "nl", "da", "tr",
-      "uk", "en", "it",
-      "vi", "es", "de",
-      "el", "fr", "ru",
-      "zh-Hans", "cs", "hu",
-      "zh-Hant", "ro", "sv"
-    ];
-    const rank = (code) => { const i = ROW_ORDER.indexOf(code); return i < 0 ? ROW_ORDER.length : i; };
-    const ordered = languages.slice().sort((a, b) => rank(a.code) - rank(b.code));
+    // Order by most visits first (21/12/2026): sum of visits in the countries where the language is mainly spoken,
+    // then visits by language (stats.languages), then localized name alphabetically so 0-visit languages stay tidy.
+    // Rows still hold 3 pills each, in strict visit order.
+    const countryScore = (code) => {
+      const geo = LANG_GEO[code];
+      return geo ? geo.iso.reduce((acc, iso) => acc + countryVisits(iso), 0) : 0;
+    };
+    const langScore = (code) => {
+      const v = stats && stats.languages ? stats.languages[code] : undefined;
+      if (v === undefined || v === null) return 0;
+      return typeof v === "object" ? num(v.visits) : num(v);
+    };
+    const ui = uiLang();
+    const byVisits = languages.slice().sort((a, b) =>
+      (countryScore(b.code) - countryScore(a.code)) ||
+      (langScore(b.code) - langScore(a.code)) ||
+      langName(a.code).localeCompare(langName(b.code), ui, { sensitivity: "base" }));
+    const ordered = byVisits;
     let row = null;
     ordered.forEach((l, idx) => {
       if (idx % 3 === 0) {
