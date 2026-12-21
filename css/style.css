@@ -1702,7 +1702,7 @@ h3 {
   color: var(--gold);
   border-color: rgba(255, 193, 77, 0.7);
   box-shadow: 0 0 14px rgba(255, 193, 77, 0.28);
-  transform: rotate(18deg);
+  /* 21/12/2026: 18° hover tilt removed — Users button now shows two people */
 }
 
 .world-modal {
