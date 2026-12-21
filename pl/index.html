@@ -343,7 +343,9 @@ KARTY 3D Z PARALAKSĄ I GENERATYWNA MUZYKA AMBIENT</span>
           </div>
 
           <div class="showcase-toolbar">
+            <!-- "Enable phone gyroscope" button hidden by request (21/12/2026); kept here to restore later:
             <button type="button" class="btn btn-secondary" id="gyro-btn" data-i18n="showcase.gyroEnable">Włącz żyroskop telefonu</button>
+            -->
             <span class="hint-text" data-i18n="showcase.gyroHint">Najedź na dowolną kartę lub ją przeciągnij, aby poczuć jej plany głębi</span>
           </div>
 
@@ -365,8 +367,7 @@ KARTY 3D Z PARALAKSĄ I GENERATYWNA MUZYKA AMBIENT</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardBauhausTag">Talia w zestawie</span>
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Wielowarstwowa kompozycja geometryczna z talii Bauhaus</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Wielowarstwowa kompozycja geometryczna z talii Bauhaus (Talia w zestawie)</p>
               </div>
             </div>
 
@@ -388,8 +389,7 @@ KARTY 3D Z PARALAKSĄ I GENERATYWNA MUZYKA AMBIENT</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardGaiaTag">Talia w zestawie</span>
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Świetlista botaniczna głębia z talii Boginie Natury</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Świetlista botaniczna głębia z talii Boginie Natury (Talia w zestawie)</p>
               </div>
             </div>
 
@@ -424,7 +424,8 @@ KARTY 3D Z PARALAKSĄ I GENERATYWNA MUZYKA AMBIENT</span>
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="daily.eyebrow">PRZEDSMAK W PRZEGLĄDARCE  •  PEŁNA TALIA BAUHAUS (78 KART)</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">PRZEDSMAK W PRZEGLĄDARCE
+PEŁNA TALIA BAUHAUS</span>
             <h2 data-i18n="daily.title">Wyciągnij swoją kartę dnia</h2>
             <p class="section-subtitle" data-i18n="daily.subtitle">Poznaj pełną, 78-kartową talię Bauhaus prosto na stole — z warstwami paralaksy 3D i tytułami, które zmieniają się na żywo we wszystkich 30 językach. W wersji internetowej możesz wyciągnąć jedną kartę dziennie.</p>
           </div>
@@ -490,14 +491,14 @@ KARTY 3D Z PARALAKSĄ I GENERATYWNA MUZYKA AMBIENT</span>
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Talia Bauhaus, muzyka ambient</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Generatywny silnik ambient działający w czasie rzeczywistym, inspirowany 12-tonowym szeregiem talii Bauhaus od dźwięku A. Wykorzystuje autentyczne sample CC0 z aplikacji: dzwony, krotale, wibrafon, szkło i drony.</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Talia Bauhaus muzyka ambient</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Generatywna muzyka ambient na żywo skomponowana przez Alexandre’a Rangela do talii Bauhaus, nieustannie zmieniający się atmosferyczny pejzaż dźwiękowy, który nigdy się nie powtarza i reaguje na talię oraz nastrój chwili.</p>
 
               <div class="audio-controls-row">
                 <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Włącz muzykę generatywną</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" aria-label="Generative music volume">
                 </label>
               </div>
             </div>

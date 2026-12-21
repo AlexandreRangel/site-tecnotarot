@@ -32,7 +32,7 @@ window.TecnoAudio = (() => {
       ctx = new AC();
       masterGain = ctx.createGain();
       const volSlider = document.getElementById("audio-volume");
-      masterGain.gain.value = volSlider ? parseFloat(volSlider.value) : 0.72;
+      masterGain.gain.value = volSlider ? parseFloat(volSlider.value) : 0.5;
 
       analyser = ctx.createAnalyser();
       analyser.fftSize = 128;

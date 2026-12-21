@@ -4386,4 +4386,69 @@ html[dir="rtl"] .waitlist-select {
 }
 .waitlist-toggle .waitlist-title {
   font-size: 1.08rem; /* same size as .btn-hero-draw */
+
+/* ==========================================================================
+   Simplification pass (Alexandre, 21/12/2026)
+   ========================================================================== */
+/* 1. Depth hint sits snug just above the Bauhaus / Nature Goddesses cards */
+.showcase-toolbar {
+  margin-bottom: 0.55rem;
+}
+/* 4. Daily eyebrow on two lines: "Web teaser" / "Full Bauhaus deck" */
+.eyebrow.eyebrow-twoline {
+  white-space: pre-line;
+  line-height: 1.5;
+}
+/* 5. Daily shuffle: much gentler rotation (was up to 29deg in bd2aee8), softer sideways slide */
+.deck-stack.is-shuffling .deck-stack-card--0 { animation-name: deckRiffleSoftA; }
+.deck-stack.is-shuffling .deck-stack-card--2 { animation-name: deckRiffleSoftA; }
+.deck-stack.is-shuffling .deck-stack-card--1 { animation-name: deckRiffleSoftB; }
+.deck-stack.is-shuffling .deck-stack-card--3 { animation-name: deckRiffleSoftB; }
+@keyframes deckRiffleSoftA {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  14%  { transform: translate(-3%, -4%) rotate(-3.5deg); }
+  26%  { transform: translate(-4%, -6%) rotate(-4.5deg); }
+  38%  { transform: translate(-1%, -2%) rotate(-2deg) scale(0.99); }
+  48%  { transform: translate(5%, 1.5%) rotate(1.5deg); }
+  60%  { transform: translate(10%, -4.5%) rotate(4deg); }
+  72%  { transform: translate(7%, -2%) rotate(2.5deg); }
+  84%  { transform: translate(2%, 1.5%) rotate(0.8deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes deckRiffleSoftB {
+  0%   { transform: translate(1.2%, 0.8%) rotate(0.8deg); }
+  14%  { transform: translate(10%, -3.5%) rotate(4deg); }
+  26%  { transform: translate(12%, -5.5%) rotate(5deg); }
+  38%  { transform: translate(6%, -1.5%) rotate(2.2deg) scale(0.99); }
+  48%  { transform: translate(-1%, 1.5%) rotate(-1.5deg); }
+  60%  { transform: translate(-3%, -4%) rotate(-3.8deg); }
+  72%  { transform: translate(-2%, -1.5%) rotate(-2.4deg); }
+  84%  { transform: translate(0%, 1.5%) rotate(-0.5deg); }
+  100% { transform: translate(1.2%, 0.8%) rotate(0.8deg); }
+}
+/* 7. Daily reading footer CTA: text and button centered; button 15% less tall, softer corners */
+.daily-cta-discreet {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.daily-cta-discreet p {
+  flex: 0 1 auto;
+  text-align: center;
+}
+.daily-cta-discreet > div {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+#daily-download-cta {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  border-radius: 12px;
+}
+/* 8. Speaker icon next to the volume slider 50% larger */
+.volume-wrap > span[aria-hidden="true"] {
+  font-size: 1.5em;
+  line-height: 1;
 }

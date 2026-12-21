@@ -343,7 +343,9 @@
           </div>
 
           <div class="showcase-toolbar">
+            <!-- "Enable phone gyroscope" button hidden by request (21/12/2026); kept here to restore later:
             <button type="button" class="btn btn-secondary" id="gyro-btn" data-i18n="showcase.gyroEnable">เปิดใช้ไจโรสโคปของโทรศัพท์</button>
+            -->
             <span class="hint-text" data-i18n="showcase.gyroHint">วางเมาส์หรือลากไพ่ใบใดก็ได้เพื่อสัมผัสระนาบความลึก</span>
           </div>
 
@@ -365,8 +367,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardBauhausTag">สำรับที่รวมมาในแอป</span>
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">องค์ประกอบเรขาคณิตหลายระนาบจากสำรับ Bauhaus</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">องค์ประกอบเรขาคณิตหลายระนาบจากสำรับ Bauhaus (สำรับที่รวมมาในแอป)</p>
               </div>
             </div>
 
@@ -388,8 +389,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardGaiaTag">สำรับที่รวมมาในแอป</span>
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">ความลึกแห่งพฤกษาอันเรืองรองจากสำรับเทพีแห่งธรรมชาติ</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">ความลึกแห่งพฤกษาอันเรืองรองจากสำรับเทพีแห่งธรรมชาติ (สำรับที่รวมมาในแอป)</p>
               </div>
             </div>
 
@@ -424,7 +424,8 @@
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="daily.eyebrow">ตัวอย่างบนเว็บ  •  สำรับ BAUHAUS ครบ 78 ใบ</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">ตัวอย่างบนเว็บ
+สำรับ BAUHAUS ครบทั้งสำรับ</span>
             <h2 data-i18n="daily.title">เปิดไพ่ประจำวันของคุณ</h2>
             <p class="section-subtitle" data-i18n="daily.subtitle">สัมผัสสำรับ Bauhaus ครบทั้ง 78 ใบบนโต๊ะตรงหน้า พร้อมเลเยอร์ 3D พารัลแลกซ์และชื่อไพ่ที่เปลี่ยนแบบเรียลไทม์ในทั้ง 30 ภาษา บนเว็บคุณเปิดไพ่ได้วันละหนึ่งใบ</p>
           </div>
@@ -490,14 +491,14 @@
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">สำรับ Bauhaus, ดนตรีแอมเบียนต์</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">เอนจินแอมเบียนต์เจเนอเรทีฟแบบเรียลไทม์ ได้แรงบันดาลใจจากแถวเสียง 12 โทนในคีย์ A ของสำรับ Bauhaus ใช้แซมเปิลเสียง CC0 จริงจากแอป ทั้งระฆัง โครทาเล ไวบราโฟน แก้ว และเสียงโดรน</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">สำรับ Bauhaus ดนตรีแอมเบียนต์</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">ดนตรีแอมเบียนต์เจเนอเรทีฟแบบสดที่ประพันธ์โดย Alexandre Rangel สำหรับสำรับ Bauhaus ทิวทัศน์เสียงแห่งบรรยากาศที่เปลี่ยนแปลงอยู่เสมอและไม่ซ้ำเดิม ตอบสนองต่อสำรับและอารมณ์ของช่วงเวลานั้น</p>
 
               <div class="audio-controls-row">
                 <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">เริ่มดนตรีเจเนอเรทีฟ</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" aria-label="Generative music volume">
                 </label>
               </div>
             </div>

@@ -343,7 +343,9 @@
           </div>
 
           <div class="showcase-toolbar">
+            <!-- "Enable phone gyroscope" button hidden by request (21/12/2026); kept here to restore later:
             <button type="button" class="btn btn-secondary" id="gyro-btn" data-i18n="showcase.gyroEnable">휴대폰 자이로스코프 켜기</button>
+            -->
             <span class="hint-text" data-i18n="showcase.gyroHint">카드에 마우스를 올리거나 드래그해 깊이의 층을 느껴 보세요</span>
           </div>
 
@@ -365,8 +367,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardBauhausTag">기본 포함 덱</span>
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Bauhaus 덱의 다층 기하학적 구성</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Bauhaus 덱의 다층 기하학적 구성 (기본 포함 덱)</p>
               </div>
             </div>
 
@@ -388,8 +389,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardGaiaTag">기본 포함 덱</span>
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">자연의 여신들 덱이 펼치는 빛나는 식물의 깊이</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">자연의 여신들 덱이 펼치는 빛나는 식물의 깊이 (기본 포함 덱)</p>
               </div>
             </div>
 
@@ -424,7 +424,8 @@
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="daily.eyebrow">웹 미리보기  •  78장 BAUHAUS 덱 전체</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">웹 미리보기
+BAUHAUS 덱 전체</span>
             <h2 data-i18n="daily.title">오늘의 카드를 뽑아 보세요</h2>
             <p class="section-subtitle" data-i18n="daily.subtitle">78장으로 이루어진 Bauhaus 덱 전체를 테이블 위에서 그대로 경험해 보세요. 3D 패럴랙스 레이어와 30개 언어로 실시간 전환되는 제목이 함께합니다. 웹에서는 하루에 한 장의 카드를 뽑을 수 있습니다.</p>
           </div>
@@ -490,14 +491,14 @@
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus 덱, 앰비언트 음악</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Bauhaus 덱의 A음 기반 12음렬에서 영감을 받은 실시간 제너러티브 앰비언트 엔진. 앱에 수록된 실제 CC0 종, 크로탈, 비브라폰, 유리, 드론 샘플을 사용합니다.</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus 덱 앰비언트 음악</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Alexandre Rangel이 Bauhaus 덱을 위해 작곡한 라이브 제너러티브 앰비언트 음악, 끊임없이 변화하는 대기 사운드스케이프로 결코 반복되지 않으며 덱과 그 순간의 분위기에 반응합니다.</p>
 
               <div class="audio-controls-row">
                 <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">제너러티브 음악 시작</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" aria-label="Generative music volume">
                 </label>
               </div>
             </div>

@@ -343,7 +343,9 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
           </div>
 
           <div class="showcase-toolbar">
+            <!-- "Enable phone gyroscope" button hidden by request (21/12/2026); kept here to restore later:
             <button type="button" class="btn btn-secondary" id="gyro-btn" data-i18n="showcase.gyroEnable">Aktifkan giroskop ponsel</button>
+            -->
             <span class="hint-text" data-i18n="showcase.gyroHint">Arahkan atau seret kartu mana pun untuk merasakan lapisan kedalamannya</span>
           </div>
 
@@ -365,8 +367,7 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardBauhausTag">Dek Bawaan</span>
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Komposisi geometris berlapis dari Dek Bauhaus</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Komposisi geometris berlapis dari Dek Bauhaus (Dek Bawaan)</p>
               </div>
             </div>
 
@@ -388,8 +389,7 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardGaiaTag">Dek Bawaan</span>
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Kedalaman botani yang bercahaya dari Dewi-Dewi Alam</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Kedalaman botani yang bercahaya dari Dewi-Dewi Alam (Dek Bawaan)</p>
               </div>
             </div>
 
@@ -424,7 +424,8 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="daily.eyebrow">CUPLIKAN WEB  •  DEK BAUHAUS LENGKAP 78 KARTU</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">CUPLIKAN WEB
+DEK BAUHAUS LENGKAP</span>
             <h2 data-i18n="daily.title">Tarik kartu Anda hari ini</h2>
             <p class="section-subtitle" data-i18n="daily.subtitle">Rasakan Dek Bauhaus lengkap 78 kartu langsung di atas meja, dengan lapisan 3D paralaks dan judul yang berganti seketika dalam 30 bahasa. Di web, Anda dapat menarik satu kartu per hari.</p>
           </div>
@@ -490,14 +491,14 @@ KARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF</span>
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Dek Bauhaus, musik ambient</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Mesin ambient generatif real-time yang terinspirasi deret 12 nada dalam A dari Dek Bauhaus. Menggunakan sampel CC0 asli dari aplikasi: lonceng, crotale, vibrafon, kaca, dan drone.</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Dek Bauhaus musik ambient</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Musik ambient generatif langsung yang digubah oleh Alexandre Rangel untuk Dek Bauhaus, lanskap suara beratmosfer yang terus berubah dan tak pernah berulang, merespons dek dan suasana saat itu.</p>
 
               <div class="audio-controls-row">
                 <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Mulai musik generatif</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" aria-label="Generative music volume">
                 </label>
               </div>
             </div>

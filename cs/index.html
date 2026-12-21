@@ -343,7 +343,9 @@
           </div>
 
           <div class="showcase-toolbar">
+            <!-- "Enable phone gyroscope" button hidden by request (21/12/2026); kept here to restore later:
             <button type="button" class="btn btn-secondary" id="gyro-btn" data-i18n="showcase.gyroEnable">Zapnout gyroskop telefonu</button>
+            -->
             <span class="hint-text" data-i18n="showcase.gyroHint">Najeďte na kartu nebo ji táhněte a vnímejte její hloubkové plány</span>
           </div>
 
@@ -365,8 +367,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardBauhausTag">Sada v aplikaci</span>
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Vícevrstvá geometrická kompozice ze sady Bauhaus</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Vícevrstvá geometrická kompozice ze sady Bauhaus (Sada v aplikaci)</p>
               </div>
             </div>
 
@@ -388,8 +389,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardGaiaTag">Sada v aplikaci</span>
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Zářivá botanická hloubka ze sady Bohyně přírody</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Zářivá botanická hloubka ze sady Bohyně přírody (Sada v aplikaci)</p>
               </div>
             </div>
 
@@ -424,7 +424,8 @@
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="daily.eyebrow">WEBOVÁ UKÁZKA  •  KOMPLETNÍ SADA BAUHAUS (78 KARET)</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">WEBOVÁ UKÁZKA
+KOMPLETNÍ SADA BAUHAUS</span>
             <h2 data-i18n="daily.title">Vytáhněte si kartu dne</h2>
             <p class="section-subtitle" data-i18n="daily.subtitle">Vyzkoušejte celou 78kartovou sadu Bauhaus přímo na stole — s 3D paralaxními vrstvami a názvy, které se živě mění ve všech 30 jazycích. Na webu si můžete vytáhnout jednu kartu denně.</p>
           </div>
@@ -490,14 +491,14 @@
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Sada Bauhaus, ambientní hudba</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Generativní ambientní engine v reálném čase, inspirovaný dvanáctitónovou řadou sady Bauhaus v tónině A. Využívá skutečné vzorky CC0 z aplikace: zvony, krotaly, vibrafon, sklo a bordunové plochy.</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Sada Bauhaus ambientní hudba</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Živá generativní ambientní hudba, kterou složil Alexandre Rangel pro sadu Bauhaus, neustále se proměňující zvuková krajina atmosféry, která se nikdy neopakuje a reaguje na sadu i náladu okamžiku.</p>
 
               <div class="audio-controls-row">
                 <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Spustit generativní hudbu</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" aria-label="Generative music volume">
                 </label>
               </div>
             </div>

@@ -332,6 +332,7 @@ window.TecnoDailyDraw = (() => {
     revealWrap.classList.remove("hidden");
     drawnPanel.classList.remove("hidden");
     drawnPanel.classList.remove("ficha-message-only");
+    setDrawButtonHidden(true);
     drawnPanel.classList.remove("ficha-fade-in");
     void drawnPanel.offsetWidth;
     drawnPanel.classList.add("ficha-fade-in");
@@ -407,6 +408,16 @@ window.TecnoDailyDraw = (() => {
     return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
+  // After a card is drawn, hide "Draw my daily card" so the reading stays clean (21/12/2026).
+  // It comes back whenever the face-down deck returns (showFaceDownDeck).
+  function setDrawButtonHidden(hide) {
+    const drawBtn = document.getElementById("daily-draw-btn");
+    if (!drawBtn) return;
+    drawBtn.classList.toggle("hidden", hide);
+    const actions = drawBtn.closest(".daily-draw-actions");
+    if (actions) actions.classList.toggle("hidden", hide);
+  }
+
   function setControlsBusy(busy) {
     const drawBtn = document.getElementById("daily-draw-btn");
     const backBtn = document.getElementById("daily-deck-btn");
@@ -430,6 +441,7 @@ window.TecnoDailyDraw = (() => {
     if (drawnPanel) drawnPanel.classList.add("hidden");
     drawnCardId = null;
     drawnCard = null;
+    setDrawButtonHidden(false);
     const msgPanel = document.getElementById("daily-panel-drawn");
     if (msgPanel) msgPanel.classList.remove("ficha-message-only");
     const live = document.getElementById("daily-live");

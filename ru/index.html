@@ -343,7 +343,9 @@
           </div>
 
           <div class="showcase-toolbar">
+            <!-- "Enable phone gyroscope" button hidden by request (21/12/2026); kept here to restore later:
             <button type="button" class="btn btn-secondary" id="gyro-btn" data-i18n="showcase.gyroEnable">Включить гироскоп телефона</button>
+            -->
             <span class="hint-text" data-i18n="showcase.gyroHint">Наведите курсор на любую карту или потяните её, чтобы ощутить планы глубины</span>
           </div>
 
@@ -365,8 +367,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardBauhausTag">Колода в комплекте</span>
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Многоплановая геометрическая композиция из колоды Bauhaus</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Многоплановая геометрическая композиция из колоды Bauhaus (Колода в комплекте)</p>
               </div>
             </div>
 
@@ -388,8 +389,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardGaiaTag">Колода в комплекте</span>
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Светящаяся ботаническая глубина из колоды «Богини природы»</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Светящаяся ботаническая глубина из колоды «Богини природы» (Колода в комплекте)</p>
               </div>
             </div>
 
@@ -424,7 +424,8 @@
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="daily.eyebrow">ВЕБ-ВЕРСИЯ  •  ПОЛНАЯ КОЛОДА BAUHAUS ИЗ 78 КАРТ</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">ВЕБ-ВЕРСИЯ
+ПОЛНАЯ КОЛОДА BAUHAUS</span>
             <h2 data-i18n="daily.title">Вытяните свою карту дня</h2>
             <p class="section-subtitle" data-i18n="daily.subtitle">Полная колода Bauhaus из 78 карт прямо на столе — со слоями 3D-параллакса и названиями, которые меняются в реальном времени на всех 30 языках. В веб-версии можно вытянуть одну карту в день.</p>
           </div>
@@ -490,14 +491,14 @@
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Колода Bauhaus, эмбиент</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Генеративный эмбиент-движок реального времени, вдохновлённый двенадцатитоновой серией колоды Bauhaus от ноты ля. Использует настоящие CC0-сэмплы колокола, кроталей, вибрафона, стекла и дрона из приложения.</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Колода Bauhaus эмбиент</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Живая генеративная эмбиент-музыка, написанная Александром Рангелом для колоды Bauhaus, постоянно меняющийся атмосферный звуковой ландшафт, который никогда не повторяется и откликается на колоду и настроение момента.</p>
 
               <div class="audio-controls-row">
                 <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Запустить генеративную музыку</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" aria-label="Generative music volume">
                 </label>
               </div>
             </div>

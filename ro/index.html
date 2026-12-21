@@ -343,7 +343,9 @@ CĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ</span>
           </div>
 
           <div class="showcase-toolbar">
+            <!-- "Enable phone gyroscope" button hidden by request (21/12/2026); kept here to restore later:
             <button type="button" class="btn btn-secondary" id="gyro-btn" data-i18n="showcase.gyroEnable">Activează giroscopul telefonului</button>
+            -->
             <span class="hint-text" data-i18n="showcase.gyroHint">Treci cu cursorul sau trage orice carte pentru a-i simți planurile de profunzime</span>
           </div>
 
@@ -365,8 +367,7 @@ CĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardBauhausTag">Deck inclus</span>
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Compoziție geometrică pe mai multe planuri din Deck-ul Bauhaus</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Compoziție geometrică pe mai multe planuri din Deck-ul Bauhaus (Deck inclus)</p>
               </div>
             </div>
 
@@ -388,8 +389,7 @@ CĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardGaiaTag">Deck inclus</span>
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Profunzime botanică luminoasă din Zeițele Naturii</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Profunzime botanică luminoasă din Zeițele Naturii (Deck inclus)</p>
               </div>
             </div>
 
@@ -424,7 +424,8 @@ CĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ</span>
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="daily.eyebrow">PREVIZUALIZARE WEB  •  DECK-UL BAUHAUS COMPLET DE 78 DE CĂRȚI</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">PREVIZUALIZARE WEB
+DECK-UL BAUHAUS COMPLET</span>
             <h2 data-i18n="daily.title">Trage cartea zilei</h2>
             <p class="section-subtitle" data-i18n="daily.subtitle">Descoperă pe masă Deck-ul Bauhaus complet, de 78 de cărți, cu straturi 3D cu paralaxă și titluri care se actualizează live în toate cele 30 de limbi. Pe web poți trage o carte pe zi.</p>
           </div>
@@ -490,14 +491,14 @@ CĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ</span>
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Deck-ul Bauhaus, muzică ambientală</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Motor ambiental generativ în timp real, inspirat de seria dodecafonică în La a Deck-ului Bauhaus. Folosește sample-uri CC0 autentice din aplicație: clopot, crotale, vibrafon, sticlă și drone.</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Deck-ul Bauhaus muzică ambientală</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Muzică ambientală generativă live compusă de Alexandre Rangel pentru Deck-ul Bauhaus, un peisaj sonor atmosferic în continuă schimbare care nu se repetă niciodată, răspunzând deck-ului și stării momentului.</p>
 
               <div class="audio-controls-row">
                 <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Pornește muzica generativă</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" aria-label="Generative music volume">
                 </label>
               </div>
             </div>

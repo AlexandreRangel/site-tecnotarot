@@ -343,7 +343,9 @@
           </div>
 
           <div class="showcase-toolbar">
+            <!-- "Enable phone gyroscope" button hidden by request (21/12/2026); kept here to restore later:
             <button type="button" class="btn btn-secondary" id="gyro-btn" data-i18n="showcase.gyroEnable">تفعيل جيروسكوب الهاتف</button>
+            -->
             <span class="hint-text" data-i18n="showcase.gyroHint">مرّر المؤشر فوق أي بطاقة أو اسحبها لتشعر بمستويات عمقها</span>
           </div>
 
@@ -365,8 +367,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardBauhausTag">مجموعة مضمّنة</span>
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">تكوين هندسي متعدد المستويات من مجموعة Bauhaus</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">تكوين هندسي متعدد المستويات من مجموعة Bauhaus (مجموعة مضمّنة)</p>
               </div>
             </div>
 
@@ -388,8 +389,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardGaiaTag">مجموعة مضمّنة</span>
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">عمق نباتي مضيء من مجموعة «آلهة الطبيعة»</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">عمق نباتي مضيء من مجموعة «آلهة الطبيعة» (مجموعة مضمّنة)</p>
               </div>
             </div>
 
@@ -424,7 +424,8 @@
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="daily.eyebrow">لمحة على الويب  •  مجموعة Bauhaus الكاملة من 78 بطاقة</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">لمحة على الويب
+مجموعة Bauhaus الكاملة</span>
             <h2 data-i18n="daily.title">اسحب بطاقة يومك</h2>
             <p class="section-subtitle" data-i18n="daily.subtitle">اختبر مجموعة Bauhaus الكاملة من 78 بطاقة على الطاولة مباشرةً، بطبقات بارالاكس ثلاثية الأبعاد وعناوين تتبدّل فورًا بجميع اللغات الثلاثين. على الويب، يمكنك سحب بطاقة واحدة يوميًا.</p>
           </div>
@@ -490,14 +491,14 @@
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">مجموعة Bauhaus، موسيقى محيطية</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">محرّك موسيقى محيطية توليدية في الزمن الحقيقي، مستوحى من سلسلة النغمات الاثنتي عشرة على درجة لا (A) في مجموعة Bauhaus. يستخدم عيّنات صوتية حقيقية مرخّصة CC0 من التطبيق: أجراس، وكروتال، وفيبرافون، وزجاج، وطنين ممتد.</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">مجموعة Bauhaus موسيقى محيطية</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">موسيقى محيطية توليدية حية من تأليف Alexandre Rangel لمجموعة Bauhaus، مشهد صوتي ذو أجواء متغيرة باستمرار لا يتكرر أبدًا، يستجيب للمجموعة ولمزاج اللحظة.</p>
 
               <div class="audio-controls-row">
                 <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">تشغيل الموسيقى التوليدية</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" aria-label="Generative music volume">
                 </label>
               </div>
             </div>

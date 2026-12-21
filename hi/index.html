@@ -343,7 +343,9 @@
           </div>
 
           <div class="showcase-toolbar">
+            <!-- "Enable phone gyroscope" button hidden by request (21/12/2026); kept here to restore later:
             <button type="button" class="btn btn-secondary" id="gyro-btn" data-i18n="showcase.gyroEnable">फ़ोन का जायरोस्कोप चालू करें</button>
+            -->
             <span class="hint-text" data-i18n="showcase.gyroHint">गहराई की परतें महसूस करने के लिए किसी भी कार्ड पर होवर करें या उसे खींचें</span>
           </div>
 
@@ -365,8 +367,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardBauhausTag">शामिल डेक</span>
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Bauhaus डेक की बहु-स्तरीय ज्यामितीय रचना</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Bauhaus डेक की बहु-स्तरीय ज्यामितीय रचना (शामिल डेक)</p>
               </div>
             </div>
 
@@ -388,8 +389,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardGaiaTag">शामिल डेक</span>
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">प्रकृति देवियाँ डेक की दीप्तिमान वानस्पतिक गहराई</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">प्रकृति देवियाँ डेक की दीप्तिमान वानस्पतिक गहराई (शामिल डेक)</p>
               </div>
             </div>
 
@@ -424,7 +424,8 @@
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="daily.eyebrow">वेब झलक  •  संपूर्ण 78-कार्ड Bauhaus डेक</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">वेब झलक
+संपूर्ण Bauhaus डेक</span>
             <h2 data-i18n="daily.title">आज का अपना कार्ड निकालें</h2>
             <p class="section-subtitle" data-i18n="daily.subtitle">संपूर्ण 78-कार्ड Bauhaus डेक को सीधे मेज़ पर अनुभव करें — 3D पैरालैक्स परतों और सभी 30 भाषाओं में लाइव बदलते शीर्षकों के साथ। वेब पर आप प्रतिदिन एक कार्ड निकाल सकते हैं।</p>
           </div>
@@ -490,14 +491,14 @@
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus डेक, एम्बिएंट संगीत</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Bauhaus डेक की A में 12-स्वर पंक्ति से प्रेरित रियल-टाइम जनरेटिव एम्बिएंट इंजन। इसमें ऐप के असली CC0 घंटी, क्रोटेल, वाइब्राफ़ोन, काँच और ड्रोन सैंपल इस्तेमाल होते हैं।</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus डेक एम्बिएंट संगीत</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Bauhaus डेक के लिए Alexandre Rangel द्वारा रचित लाइव जनरेटिव एम्बिएंट संगीत, लगातार बदलता एक वातावरणीय ध्वनि-परिदृश्य जो कभी खुद को नहीं दोहराता और डेक तथा पल के मूड के अनुसार ढलता है।</p>
 
               <div class="audio-controls-row">
                 <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">जनरेटिव संगीत शुरू करें</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" aria-label="Generative music volume">
                 </label>
               </div>
             </div>

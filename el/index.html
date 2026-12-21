@@ -343,7 +343,9 @@
           </div>
 
           <div class="showcase-toolbar">
+            <!-- "Enable phone gyroscope" button hidden by request (21/12/2026); kept here to restore later:
             <button type="button" class="btn btn-secondary" id="gyro-btn" data-i18n="showcase.gyroEnable">Ενεργοποίηση γυροσκοπίου κινητού</button>
+            -->
             <span class="hint-text" data-i18n="showcase.gyroHint">Πέρασε τον δείκτη ή σύρε οποιαδήποτε κάρτα για να νιώσεις τα επίπεδα βάθους της</span>
           </div>
 
@@ -365,8 +367,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardBauhausTag">Περιλαμβάνεται</span>
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Πολυεπίπεδη γεωμετρική σύνθεση από την Τράπουλα Bauhaus</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Πολυεπίπεδη γεωμετρική σύνθεση από την Τράπουλα Bauhaus (Περιλαμβάνεται)</p>
               </div>
             </div>
 
@@ -388,8 +389,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardGaiaTag">Περιλαμβάνεται</span>
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Φωτεινό βοτανικό βάθος από τις Θεές της Φύσης</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Φωτεινό βοτανικό βάθος από τις Θεές της Φύσης (Περιλαμβάνεται)</p>
               </div>
             </div>
 
@@ -424,7 +424,8 @@
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="daily.eyebrow">ΠΡΟΕΠΙΣΚΟΠΗΣΗ ΣΤΟ WEB  •  ΠΛΗΡΗΣ ΤΡΑΠΟΥΛΑ BAUHAUS 78 ΚΑΡΤΩΝ</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">ΠΡΟΕΠΙΣΚΟΠΗΣΗ ΣΤΟ WEB
+ΠΛΗΡΗΣ ΤΡΑΠΟΥΛΑ BAUHAUS</span>
             <h2 data-i18n="daily.title">Τράβηξε την κάρτα της ημέρας σου</h2>
             <p class="section-subtitle" data-i18n="daily.subtitle">Ζήσε ολόκληρη την Τράπουλα Bauhaus των 78 καρτών πάνω στο τραπέζι, με στρώματα 3D parallax και τίτλους που ενημερώνονται ζωντανά και στις 30 γλώσσες. Στο web μπορείς να τραβήξεις μία κάρτα την ημέρα.</p>
           </div>
@@ -490,14 +491,14 @@
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Τράπουλα Bauhaus, ambient μουσική</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Γενετική ambient μηχανή πραγματικού χρόνου, εμπνευσμένη από τη δωδεκάφθογγη σειρά σε Λα της Τράπουλας Bauhaus. Χρησιμοποιεί αυθεντικά δείγματα CC0 από καμπάνα, crotales, βιμπράφωνο, γυαλί και ισοκράτημα, απευθείας από την εφαρμογή.</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Τράπουλα Bauhaus ambient μουσική</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Ζωντανή γενετική ambient μουσική σε σύνθεση του Alexandre Rangel για την Τράπουλα Bauhaus, ένα διαρκώς μεταβαλλόμενο ατμοσφαιρικό ηχοτοπίο που δεν επαναλαμβάνεται ποτέ και ανταποκρίνεται στην τράπουλα και στη διάθεση της στιγμής.</p>
 
               <div class="audio-controls-row">
                 <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Έναρξη γενετικής μουσικής</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" aria-label="Generative music volume">
                 </label>
               </div>
             </div>

@@ -343,7 +343,9 @@
           </div>
 
           <div class="showcase-toolbar">
+            <!-- "Enable phone gyroscope" button hidden by request (21/12/2026); kept here to restore later:
             <button type="button" class="btn btn-secondary" id="gyro-btn" data-i18n="showcase.gyroEnable">啟用手機陀螺儀</button>
+            -->
             <span class="hint-text" data-i18n="showcase.gyroHint">將游標停在任一牌卡上或拖曳它，感受其景深層次</span>
           </div>
 
@@ -365,8 +367,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardBauhausTag">內含牌組</span>
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">來自 Bauhaus 牌組的多層次幾何構圖</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">來自 Bauhaus 牌組的多層次幾何構圖（內含牌組）</p>
               </div>
             </div>
 
@@ -388,8 +389,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-gold" data-i18n="showcase.cardGaiaTag">內含牌組</span>
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">來自「自然女神」牌組的明亮植物景深</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">來自「自然女神」牌組的明亮植物景深（內含牌組）</p>
               </div>
             </div>
 
@@ -424,7 +424,8 @@
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="daily.eyebrow">網頁體驗版  •  完整 78 張 Bauhaus 牌組</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">網頁體驗版
+完整 Bauhaus 牌組</span>
             <h2 data-i18n="daily.title">抽出你的今日之牌</h2>
             <p class="section-subtitle" data-i18n="daily.subtitle">就在這張牌桌上體驗完整的 78 張 Bauhaus 牌組，具備 3D 視差圖層，標題更會以全部 30 種語言即時更新。在網頁上，每天可抽一張牌。</p>
           </div>
@@ -490,14 +491,14 @@
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus 牌組，氛圍音樂</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">即時生成式環境音樂引擎，靈感來自 Bauhaus 牌組以 A 為基音的十二音列。採用 App 中真實的 CC0 鐘聲、古鈸、顫音琴、玻璃與持續音取樣。</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus 牌組 氛圍音樂</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">由 Alexandre Rangel 為 Bauhaus 牌組創作的即時生成式氛圍音樂，一片不斷變化的氛圍聲景，永不重複，並隨著牌組與當下的心境而變化。</p>
 
               <div class="audio-controls-row">
                 <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">開始生成音樂</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.72" aria-label="Generative music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" aria-label="Generative music volume">
                 </label>
               </div>
             </div>
