@@ -4235,6 +4235,9 @@ html[dir="rtl"] .waitlist-select {
   .world-langs .world-lang-row {
     display: flex;
     gap: 0.3rem;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
   .world-langs.has-counts .world-lang-row {
     gap: 0.22rem;
