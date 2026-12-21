@@ -15,7 +15,9 @@ window.TecnoDecks = (() => {
   function cardMarkup(deck, tier, lang, t) {
     const name = pickLoc(deck.name, lang);
     const tagline = pickLoc(deck.tagline, lang);
-    const releaseText = pickLoc(deck.releaseDateText, lang);
+    // Chinese deck: release date localized in all 30 languages via i18n (decks.chineseRelease); decks.json keeps the same texts as fallback.
+    const i18nRelease = tier === "upcoming" && deck.id === "chinese" ? t("decks.chineseRelease") : "";
+    const releaseText = i18nRelease && i18nRelease !== "decks.chineseRelease" ? i18nRelease : pickLoc(deck.releaseDateText, lang);
     const badgeClass = tier === "included" ? "badge-gold" : tier === "released" ? "badge-paid" : "badge-upcoming";
     const badgeLabel = tier === "included"
       ? t("decks.cardsCount")
