@@ -2,6 +2,16 @@
 window.TecnoDecks = (() => {
   let catalog = null;
 
+  // Non-interactive infinite carousel of the 22 Major Arcana (00–21) in the image slot
+  // of the free deck cards and the Chinese deck card (21 Dec 2026).
+  // Initial load shows only the existing cover (= card 00); the next card is fetched
+  // on demand right before each slide, so the carousel adds 0 KB to the initial load.
+  const CAROUSEL_DECKS = { bauhaus: "bauhaus", gaia: "gaia", classic: "classic", chinese: "chinese" };
+  const CAROUSEL_COUNT = 22;
+  const CAROUSEL_PAUSE_MS = 3000;
+  const CAROUSEL_SLIDE_MS = 900;
+  const reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
   function pickLoc(obj, lang) {
     if (!obj) return "";
     if (typeof obj === "string") return obj;
@@ -12,6 +22,14 @@ window.TecnoDecks = (() => {
     return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
 
+  function assetUrl(p) {
+    return p && !p.startsWith("/") && !/^https?:/.test(p) ? "/" + p : p;
+  }
+
+  function carouselSrc(deckId, i) {
+    return `/assets/decks/carousel/${CAROUSEL_DECKS[deckId]}/${String(i).padStart(2, "0")}.webp`;
+  }
+
   function cardMarkup(deck, tier, lang, t) {
     const name = pickLoc(deck.name, lang);
     const tagline = pickLoc(deck.tagline, lang);
@@ -19,14 +37,17 @@ window.TecnoDecks = (() => {
     const i18nRelease = tier === "upcoming" && deck.id === "chinese" ? t("decks.chineseRelease") : "";
     const releaseText = i18nRelease && i18nRelease !== "decks.chineseRelease" ? i18nRelease : pickLoc(deck.releaseDateText, lang);
     const badgeClass = tier === "included" ? "badge-gold" : tier === "released" ? "badge-paid" : "badge-upcoming";
+    // Free decks: the badge shows the localized deck name (always includes "Deck" / its equivalent); "78 cards" removed (21 Dec 2026).
+    const includedBadge = tier === "included" ? pickLoc(deck.badge, lang) : "";
     const badgeLabel = tier === "included"
-      ? t("decks.cardsCount")
+      ? (includedBadge || name)
       : (releaseText || t("decks.cardsCount"));
+    const carousel = CAROUSEL_DECKS[deck.id] ? ` deck-carousel" data-carousel-deck="${esc(deck.id)}` : "";
 
     return `
       <article class="deck-card tier-${tier}">
-        <div class="deck-thumb-wrap">
-          <img src="${esc(deck.thumb && !deck.thumb.startsWith("/") && !/^https?:/.test(deck.thumb) ? "/" + deck.thumb : deck.thumb)}" alt="${esc(name)}" loading="lazy" decoding="async">
+        <div class="deck-thumb-wrap${carousel}">
+          <img class="deck-slide is-current" src="${esc(assetUrl(deck.thumb))}" alt="${esc(name)}" loading="lazy" decoding="async">
         </div>
         <div class="deck-body">
           <div class="deck-title-row">
@@ -36,13 +57,93 @@ window.TecnoDecks = (() => {
           <p class="deck-tagline">${esc(tagline)}</p>
           ${deck.generativeLive ? `<span class="deck-release-note">✦ ${esc(t("decks.liveEngineTag"))}</span>` : ""}
           ${deck.audioPreview ? `
-            <button type="button" class="deck-audio-btn" data-audio="${esc(deck.audioPreview && !deck.audioPreview.startsWith("/") && !/^https?:/.test(deck.audioPreview) ? "/" + deck.audioPreview : deck.audioPreview)}" aria-pressed="false" data-deck-name="${esc(name)}" aria-label="${esc(t("decks.previewPlay"))} — ${esc(name)}">
+            <button type="button" class="deck-audio-btn" data-audio="${esc(assetUrl(deck.audioPreview))}" aria-pressed="false" data-deck-name="${esc(name)}" aria-label="${esc(t("decks.previewPlay"))} — ${esc(name)}">
               <span class="deck-audio-icon" aria-hidden="true">▶</span><span class="deck-audio-label">${esc(t("decks.previewPlay"))}</span>
             </button>
           ` : ""}
         </div>
       </article>
     `;
+  }
+
+  function preload(src) {
+    return new Promise((resolve) => {
+      const im = new Image();
+      im.decoding = "async";
+      im.onload = () => (im.decode ? im.decode().then(() => resolve(im), () => resolve(im)) : resolve(im));
+      im.onerror = () => resolve(null);
+      im.src = src;
+    });
+  }
+
+  function setupCarousel(wrap) {
+    if (wrap.dataset.carouselReady) return;
+    wrap.dataset.carouselReady = "1";
+    const deckId = wrap.getAttribute("data-carousel-deck");
+    let current = wrap.querySelector("img");
+    let index = 0;
+    let visible = false;
+    let busy = false;
+    let timer = null;
+
+    const schedule = (delay) => {
+      clearTimeout(timer);
+      if (!visible || document.hidden || (reduceMotion && reduceMotion.matches)) return;
+      timer = setTimeout(step, delay);
+    };
+
+    async function step() {
+      if (busy) return;
+      busy = true;
+      const next = (index + 1) % CAROUSEL_COUNT;
+      const loaded = await preload(carouselSrc(deckId, next));
+      if (!loaded) { busy = false; schedule(CAROUSEL_PAUSE_MS); return; }
+      const incoming = document.createElement("img");
+      incoming.className = "deck-slide is-incoming";
+      incoming.src = loaded.src;
+      incoming.alt = "";
+      incoming.setAttribute("aria-hidden", "true");
+      incoming.decoding = "async";
+      wrap.appendChild(incoming);
+      // force layout so the slide transition starts from the right edge
+      void incoming.offsetWidth;
+      wrap.classList.add("is-sliding");
+      const outgoing = current;
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        outgoing.remove();
+        incoming.classList.remove("is-incoming");
+        incoming.classList.add("is-current");
+        wrap.classList.remove("is-sliding");
+        current = incoming;
+        index = next;
+        busy = false;
+        // warm the following card while this one pauses
+        schedule(CAROUSEL_PAUSE_MS);
+      };
+      incoming.addEventListener("transitionend", finish, { once: true });
+      setTimeout(finish, CAROUSEL_SLIDE_MS + 400);
+      requestAnimationFrame(() => {
+        incoming.classList.add("is-in");
+        outgoing.classList.add("is-out");
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries.some((e) => e.isIntersecting);
+        schedule(CAROUSEL_PAUSE_MS);
+      }, { threshold: 0.2 }).observe(wrap);
+    } else {
+      visible = true;
+      schedule(CAROUSEL_PAUSE_MS);
+    }
+    document.addEventListener("visibilitychange", () => schedule(CAROUSEL_PAUSE_MS));
+    if (reduceMotion && reduceMotion.addEventListener) {
+      reduceMotion.addEventListener("change", () => schedule(CAROUSEL_PAUSE_MS));
+    }
   }
 
   function render() {
@@ -93,6 +194,8 @@ window.TecnoDecks = (() => {
         }
       });
     });
+
+    root.querySelectorAll(".deck-thumb-wrap[data-carousel-deck]").forEach(setupCarousel);
   }
 
   async function init() {
