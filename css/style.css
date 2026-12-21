@@ -4654,3 +4654,21 @@ html[dir="rtl"] .waitlist-select {
 /* --- Download icons: Android robot +15% taller, iOS phone +10% wider --- */
 .dl-platform[data-platform="android"] .dl-ico svg { transform: scaleY(1.15); }
 .dl-platform[data-platform="ios"] .dl-ico svg { transform: scaleX(1.10); }
+/* Post-reading footer: plain running text, no bubble boxes (Alexandre, 21 Dec 2026) */
+.daily-limit-box {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  text-align: center;
+  line-height: 1.5;
+}
+.daily-cta-box.daily-cta-discreet {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 1.4em 0 0;
+  gap: 1.1rem;
+}
