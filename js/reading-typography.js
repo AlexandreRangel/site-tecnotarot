@@ -401,10 +401,6 @@
       if (B.hyphen) inner += "-";
       const style = [];
       if (li === 0 && indent) style.push(`text-indent:${indent}px`);
-      if (!ln.last) {
-        const extra = Math.max(0, ln.gap - m.spaceW);
-        style.push(`word-spacing:${extra.toFixed(3)}px`);
-      }
       html.push(`<span class="tt-line${ln.last ? " tt-last" : ""}"${style.length ? ` style="${style.join(";")}"` : ""}>${inner}</span>`);
     });
     p.innerHTML = html.join("");

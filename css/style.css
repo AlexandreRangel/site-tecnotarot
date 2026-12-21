@@ -1007,9 +1007,20 @@ h3 {
   text-indent: 0 !important;
 }
 
+/* Each line chosen by the breaker is its own block. Non-final lines are justified by the browser
+   itself (text-align-last: justify), so the last glyph lands exactly on the right edge even if the
+   canvas measurements used for breaking drift slightly from DOM layout. The final line of each
+   paragraph (.tt-last) stays left aligned with natural word spacing. */
 .ficha-body .tt-line {
   display: block;
+  text-align: justify;
+  text-align-last: justify;
+  text-justify: inter-word;
+}
+
+.ficha-body .tt-line.tt-last {
   text-align: start;
+  text-align-last: auto;
 }
 
 .ficha-body p {
