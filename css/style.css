@@ -3798,8 +3798,8 @@ html[dir="rtl"] .waitlist-select {
 .world-hint-row {
   position: relative;
   display: flex;
-  /* baseline: the italic "i" of the (i) button sits on the same baseline as the hint text (21/12/2026) */
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
   gap: 0.5rem;
   margin: 0.6rem 0 0.45rem;
 }
