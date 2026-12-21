@@ -4672,3 +4672,19 @@ html[dir="rtl"] .waitlist-select {
   margin: 1.4em 0 0;
   gap: 1.1rem;
 }
+
+/* MYS-42 follow-up: finish the -10% height on buttons whose height comes from min-height / fixed size */
+@media (min-width: 761px) {
+  .lang-btn { min-height: 28.8px; padding-top: 0.2rem; padding-bottom: 0.2rem; } /* 32 */
+}
+.social-link,
+.author-site-link { min-height: 32.4px; padding-top: 0.288rem; padding-bottom: 0.288rem; } /* 36 */
+.world-globe-btn:has(.world-globe-label),
+.site-footer .world-globe-btn:has(.world-globe-label),
+.author-world-row .world-globe-btn:has(.world-globe-label) { height: 36px; min-height: 36px; } /* 40 */
+.deck-audio-btn,
+.decks-grid .deck-audio-btn,
+#daily-draw .deck-audio-btn { min-height: 23px; padding-top: 0; padding-bottom: 0; }
+@media (max-width: 980px) {
+  .decks-grid .deck-audio-btn, .deck-audio-btn { min-height: 31.7px; }
+}
