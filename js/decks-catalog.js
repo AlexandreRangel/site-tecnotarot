@@ -37,7 +37,7 @@ window.TecnoDecks = (() => {
     const i18nRelease = tier === "upcoming" && deck.id === "chinese" ? t("decks.chineseRelease") : "";
     const releaseText = i18nRelease && i18nRelease !== "decks.chineseRelease" ? i18nRelease : pickLoc(deck.releaseDateText, lang);
     const badgeClass = tier === "included" ? "badge-gold" : tier === "released" ? "badge-paid" : "badge-upcoming";
-    // Free decks: the badge shows the localized deck name (always includes "Deck" / its equivalent); "78 cards" removed (21 Dec 2026).
+    // Free decks: no badge pill at all (21 Dec 2026, by request: the pill repeated the deck title). Only the Chinese deck keeps its release-date pill.
     const includedBadge = tier === "included" ? pickLoc(deck.badge, lang) : "";
     const badgeLabel = tier === "included"
       ? (includedBadge || name)
@@ -52,7 +52,7 @@ window.TecnoDecks = (() => {
         <div class="deck-body">
           <div class="deck-title-row">
             <h4>${esc(name)}</h4>
-            <span class="badge ${badgeClass}">${esc(badgeLabel)}</span>
+            ${tier === "included" ? "" : `<span class="badge ${badgeClass}">${esc(badgeLabel)}</span>`}
           </div>
           <p class="deck-tagline">${esc(tagline)}</p>
           ${deck.generativeLive ? `<span class="deck-release-note">✦ ${esc(t("decks.liveEngineTag"))}</span>` : ""}
