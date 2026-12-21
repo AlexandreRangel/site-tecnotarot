@@ -4909,3 +4909,56 @@ html[dir="rtl"] .waitlist-select {
     padding: 0.68rem 1rem 0.74rem;
   }
 }
+
+/* ==========================================================================
+   MYS-46 (21/12/2026): CTA buttons slightly narrower + text ~14% larger;
+   header language bubble +10% tall, menu bubble exactly the same height
+   ========================================================================== */
+/* "Draw one card now": 85% of the column width, centered */
+.hero-actions .btn-hero-draw {
+  flex: 0 1 auto;
+  width: 85%;
+  max-width: 85%;
+  align-self: center;
+  margin-inline: auto;
+  font-size: 1.23rem; /* 1.08rem x 1.14 */
+}
+/* "Get notified" waitlist bar: slightly narrower, centered (desktop capped at 654px so the
+   English label stays on one line with the larger text) */
+.waitlist {
+  width: 88%;
+  max-width: 654px;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+  margin-inline: auto;
+  justify-self: center;
+}
+.waitlist-toggle .waitlist-title {
+  font-size: 1.23rem; /* 1.08rem x 1.14 */
+}
+/* "Draw my daily card" + post-reading download CTA: tighter horizontal padding */
+#daily-draw-btn,
+#daily-download-cta {
+  padding-left: 0.3rem;
+  padding-right: 0.3rem;
+  font-size: 1.094rem; /* 0.96rem x 1.14 */
+}
+/* Header bubbles */
+.lang-btn,
+.mobile-nav-btn {
+  box-sizing: border-box;
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .lang-btn,
+  .mobile-nav-btn {
+    height: 43.56px;     /* 39.6 x 1.10 */
+    min-height: 43.56px;
+  }
+}
+@media (min-width: 761px) {
+  .lang-btn {
+    height: 31.68px;     /* 28.8 x 1.10 */
+    min-height: 31.68px;
+  }
+}
