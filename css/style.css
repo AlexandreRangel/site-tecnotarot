@@ -805,7 +805,7 @@ h3 {
   --ficha-paper: rgba(250, 247, 242, 0.96);
   --ficha-ink: #1a1717;
   --ficha-hairline: rgba(255, 255, 255, 0.22);
-  --ficha-body-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  --ficha-body-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); /* MYS-37: 18px (narrow phones) → 20px (desktop), was 15.68px */
   --ficha-font: "LiterataReading", Georgia, "Times New Roman", serif;
 
   background: var(--ficha-paper);
@@ -987,11 +987,29 @@ h3 {
   gap: 0.65em;
   color: var(--ficha-ink);
   font-size: 1em;
-  line-height: 1.6;
+  line-height: 1.323; /* app line_height_em: 1.26 × 1.05 (design-tokens.md t1176u) */
   letter-spacing: 0.015em;
   text-align: justify;
   hyphens: auto;
   -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 2 3;
+  -webkit-hyphenate-limit-before: 2;
+  -webkit-hyphenate-limit-after: 3;
+  hyphenate-limit-lines: 2;
+  -webkit-hyphenate-limit-lines: 2;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* MYS-37: lines chosen by js/reading-typography.js (app rules t2434u/t2472u: word space between
+   the natural space and 2 average letters; per-language hyphenation 6/2/3, max 2 hyphenated lines) */
+.ficha-body p.tt-lined {
+  text-indent: 0 !important;
+}
+
+.ficha-body .tt-line {
+  display: block;
+  text-align: start;
 }
 
 .ficha-body p {
