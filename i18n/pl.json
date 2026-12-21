@@ -147,7 +147,7 @@
     "close": "Zamknij",
     "title": "Na świecie",
     "launchNote": "Dopiero wystartowaliśmy — zbiorcze dane o wizytach według krajów i we wszystkich 30 językach pojawią się tutaj wraz z kolejnymi czytelnikami.",
-    "hint": "Wybierz język, aby podświetlić kraje, w których się nim mówi.",
+    "hint": "Wybierz język, aby podświetlić jego kraje",
     "langsLabel": "Języki",
     "privacyNote": "Pokazujemy wyłącznie zbiorcze sumy według krajów i języków — bez danych osobowych i adresów IP.",
     "totalVisits": "wizyt",

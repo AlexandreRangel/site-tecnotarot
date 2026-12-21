@@ -147,7 +147,7 @@
     "close": "Sulje",
     "title": "Maailmalla",
     "launchNote": "Juuri julkaistu – maakohtaiset yhteenlasketut käynnit kaikilla 30 kielellämme näkyvät täällä, kun lukijoita saapuu.",
-    "hint": "Valitse kieli, niin maat, joissa sitä puhutaan, korostuvat.",
+    "hint": "Valitse kieli korostaaksesi sen maat",
     "langsLabel": "Kielet",
     "privacyNote": "Näytämme vain maiden ja kielten yhteenlasketut määrät – ei henkilötietoja, ei IP-osoitteita.",
     "totalVisits": "käyntiä",

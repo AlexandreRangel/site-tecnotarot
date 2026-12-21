@@ -147,7 +147,7 @@
     "close": "Kapat",
     "title": "Dünyada",
     "launchNote": "Yeni yayında — ziyaretçiler geldikçe ülkelere ve 30 dilimize göre toplu ziyaret verileri burada görünecek.",
-    "hint": "Konuşulduğu ülkeleri vurgulamak için bir dil seçin.",
+    "hint": "Ülkelerini vurgulamak için bir dil seçin",
     "langsLabel": "Diller",
     "privacyNote": "Yalnızca ülke ve dil bazında toplu sayılar gösterilir — kişisel veri yok, IP adresi yok.",
     "totalVisits": "ziyaret",

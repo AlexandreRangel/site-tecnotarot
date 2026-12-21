@@ -147,7 +147,7 @@
     "close": "Close",
     "title": "Around the World",
     "launchNote": "Just launched — aggregated visits by country and across our 30 languages will appear here as readers arrive.",
-    "hint": "Choose a language to highlight the countries where it is spoken.",
+    "hint": "Choose a language to highlight its countries",
     "langsLabel": "Languages",
     "privacyNote": "Only aggregated country and language totals are shown — no personal data, no IP addresses.",
     "totalVisits": "visits",
