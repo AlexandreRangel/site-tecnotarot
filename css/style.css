@@ -3812,14 +3812,16 @@ html[dir="rtl"] .waitlist-select {
   padding-top: 0.12em;
 }
 .world-info-btn {
-  width: 20px;
-  height: 20px;
+  position: relative;
+  /* 15% smaller outline than the original 20px (21/12/2026) */
+  width: 17px;
+  height: 17px;
   padding: 0;
   border-radius: 50%;
   border: 1px solid rgba(255, 193, 77, 0.6);
   background: rgba(255, 193, 77, 0.08);
   color: var(--gold);
-  font: italic 600 0.72rem/1 Georgia, "Times New Roman", serif;
+  font: italic 600 0.612rem/1 Georgia, "Times New Roman", serif;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -4252,5 +4254,44 @@ html[dir="rtl"] .waitlist-select {
   }
   .dl-platform .dl-tx {
     min-width: 0;
+  }
+}
+
+/* --- World map header: (i) outline 15% smaller (touch area kept ~29px) + "Updated" on the counters line (21/12/2026) --- */
+.world-info-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+.world-stat-updated {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  /* narrow phones (Razr Fold folded, 320-390px): tighter gaps + slightly smaller type so
+     visits / countries / Updated YYYY-MM-DD HH:MM share one line */
+  .world-stats-row {
+    gap: 0.3rem 0.7rem;
+    font-size: 0.74rem;
+  }
+  .world-stats-row strong {
+    font-size: 1.02rem;
+    margin-inline-end: 0.25rem;
+  }
+}
+@media (max-width: 480px) {
+  /* Razr Fold folded (320-390px): slimmer modal side padding so the line fits at 340px+ in PT/EN */
+  .world-modal {
+    padding: 0.25rem;
+  }
+  .world-modal-panel {
+    padding-inline: 0.6rem;
+  }
+  .world-stats-row {
+    gap: 0.3rem 0.45rem;
+    font-size: 0.7rem;
+  }
+  .world-stats-row strong {
+    font-size: 0.98rem;
   }
 }

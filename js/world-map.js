@@ -395,6 +395,23 @@ window.TecnoWorldMap = (() => {
     langsBox.onpointerleave = () => { restoreDetail(); };
   }
 
+  // "Updated" stamp: date + HH:MM in the visitor's local time when the live file carries updatedAtIso
+  // (e.g. "2026-12-21T12:00:23Z"). Date-only data (fallback /data/world-stats.json) shows the date alone,
+  // never a made-up 00:00.
+  function formatUpdated(st) {
+    const iso = st && typeof st.updatedAtIso === "string" ? st.updatedAtIso : "";
+    if (/\dT\d{2}:\d{2}/.test(iso)) {
+      const d = new Date(iso);
+      if (!Number.isNaN(d.getTime())) {
+        const p2 = (n) => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+      }
+    }
+    const raw = String((st && st.updatedAt) || "");
+    const m = raw.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+    return m ? `${m[1]} ${m[2]}` : raw;
+  }
+
   function renderStats() {
     const total = totalVisits();
     statsRow.innerHTML = "";
@@ -411,7 +428,8 @@ window.TecnoWorldMap = (() => {
     renderCountriesStat(visited);
     if (stats && stats.updatedAt && total > 0) {
       const s = document.createElement("span");
-      s.textContent = `${t("world.updated")} ${stats.updatedAt}`;
+      s.className = "world-stat-updated";
+      s.textContent = `${t("world.updated")} ${formatUpdated(stats)}`;
       statsRow.appendChild(s);
     }
   }
