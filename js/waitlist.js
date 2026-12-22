@@ -38,6 +38,18 @@
     setOpen(false);
     // Native <button> fires click on Enter and Space.
     toggle.addEventListener("click", function () { setOpen(!isOpen()); });
+    // The faded preview of the form (visible while collapsed) also opens the panel.
+    // The collapsed body is inert, so its clicks land on the section itself.
+    section.addEventListener("click", function (ev) {
+      if (isOpen() || toggle.contains(ev.target)) return;
+      var r = body.getBoundingClientRect();
+      if (ev.target !== section && !body.contains(ev.target)) return;
+      if (ev.clientY < r.top || ev.clientY > r.bottom) return;
+      setOpen(true);
+      if (emailInput) {
+        try { emailInput.focus({ preventScroll: true }); } catch (e) { emailInput.focus(); }
+      }
+    });
   }
 
   var dictCache = {};

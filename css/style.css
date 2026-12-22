@@ -4984,3 +4984,60 @@ html[dir="rtl"] .waitlist-select {
 .world-lang-pill > .wl-flag {
   margin-inline-end: 0.45em;
 }
+
+/* ==========================================================================
+   Waitlist: envelope icon instead of the chevron + faded preview of the form
+   while collapsed, hinting that the box expands downward (Alexandre, 22/12/2026)
+   ========================================================================== */
+.waitlist-toggle .waitlist-chevron.waitlist-mail {
+  width: 30px;
+  height: 30px;
+  border-color: rgba(255, 193, 77, 0.42);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 193, 77, 0.16), rgba(150, 96, 220, 0.1) 70%, rgba(255, 193, 77, 0.04));
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.waitlist-toggle:hover .waitlist-chevron.waitlist-mail {
+  border-color: rgba(255, 193, 77, 0.7);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 193, 77, 0.26), rgba(150, 96, 220, 0.14) 70%, rgba(255, 193, 77, 0.06));
+}
+/* The envelope does not flip when the panel opens (the old chevron did). */
+.waitlist-toggle[aria-expanded="true"] .waitlist-chevron.waitlist-mail {
+  transform: none;
+}
+.waitlist.is-open .waitlist-toggle .waitlist-chevron.waitlist-mail {
+  border-color: rgba(255, 193, 77, 0.6);
+}
+
+/* Collapsed: reveal the first line of the form (labels + top of the email field),
+   fading out toward the bottom so it reads as "there is more below". */
+.waitlist-body {
+  grid-template-rows: none;
+  display: block;
+  max-height: 4.3rem;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 38%, rgba(0, 0, 0, 0.45) 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 38%, rgba(0, 0, 0, 0.45) 72%, transparent 100%);
+  transition: max-height 0.36s ease;
+}
+.waitlist-body-inner {
+  visibility: visible;
+  transition: none;
+}
+.waitlist-body-inner > :first-child {
+  margin-top: 0.75rem;
+}
+.waitlist.is-open .waitlist-body {
+  max-height: 48rem;
+  cursor: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 100%, #000 100%, #000 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 100%, #000 100%, #000 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .waitlist-body {
+    transition: none;
+  }
+}
+
+.waitlist:not(.is-open) { cursor: pointer; }
+.waitlist-toggle { cursor: pointer; }
