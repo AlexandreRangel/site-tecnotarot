@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot — Aplikasi Tarot 3D Gratis & Kartu Tarot Harian",
-    "description": "Aplikasi tarot gratis: kartu 3D paralaks, kartu tarot harian, dan musik ambient tanpa akhir. Tarot karya seniman, tanpa iklan dan langganan.",
-    "keywords": "aplikasi tarot, aplikasi tarot gratis, tarot offline, kartu tarot harian, tarot hari ini, baca kartu tarot, tarot 3D, dek tarot Bauhaus, tarot meditasi, musik ambient tanpa akhir, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot — Aplikasi Tarot 3D Paralaks Gratis & Musik Ambient Tanpa Akhir",
-    "ogDescription": "Tarot karya seniman untuk iOS, Android, Mac, dan Windows. Aplikasi gratis, tanpa iklan, tanpa langganan — kartu 3D paralaks dan musik ambient tanpa akhir."
+    "description": "Aplikasi tarot gratis: kartu 3D paralaks, kartu tarot harian, dan musik ambient tanpa akhir yang terus berubah. Tarot karya seniman, tanpa iklan dan langganan.",
+    "keywords": "aplikasi tarot, aplikasi tarot gratis, tarot offline, kartu tarot harian, tarot hari ini, baca kartu tarot, tarot 3D, dek tarot Bauhaus, tarot meditasi, musik ambient tanpa akhir yang terus berubah, Tecno Tarot, Alexandre Rangel, Techno Tarot",
+    "ogTitle": "Tecno Tarot — Aplikasi Tarot 3D Paralaks Gratis & Musik Ambient Tanpa Akhir yang Terus Berubah",
+    "ogDescription": "Tarot karya seniman untuk iOS, Android, Mac, dan Windows. Aplikasi gratis, tanpa iklan, tanpa langganan — kartu 3D paralaks dan musik ambient tanpa akhir yang terus berubah."
   },
   "meta": {
-    "title": "Tecno Tarot — Tarot Karya Seniman dengan 3D Paralaks & Musik Ambient Tanpa Akhir",
-    "description": "Tecno Tarot: tarot karya seniman untuk ponsel dan desktop oleh Alexandre Rangel, pelopor seni komputasional. Aplikasi gratis, tanpa iklan, tanpa langganan. Kartu 3D paralaks dan musik ambient tanpa akhir."
+    "title": "Tecno Tarot — Tarot Karya Seniman dengan 3D Paralaks & Musik Ambient Tanpa Akhir yang Terus Berubah",
+    "description": "Tecno Tarot: tarot karya seniman untuk ponsel dan desktop oleh Alexandre Rangel, pelopor seni komputasional. Aplikasi gratis, tanpa iklan, tanpa langganan. Kartu 3D paralaks dan musik ambient tanpa akhir yang terus berubah."
   },
   "nav": {
     "showcase": "3D Paralaks",
     "dailyDraw": "Kartu Harian",
-    "sound": "Musik Ambient Tanpa Akhir",
+    "sound": "Musik Ambient Tanpa Akhir yang Terus Berubah",
     "decks": "Dek",
     "app": "Mengapa Aplikasinya",
     "author": "Sang Seniman",
@@ -22,9 +22,9 @@
     "skip_to_content": "Langsung ke konten"
   },
   "hero": {
-    "eyebrow": "TAROT INTERAKTIF KARYA SENIMAN\nKARTU 3D PARALAKS DAN MUSIK AMBIENT TANPA AKHIR",
+    "eyebrow": "TAROT INTERAKTIF KARYA SENIMAN\nKARTU 3D PARALAKS DAN MUSIK AMBIENT TANPA AKHIR YANG TERUS BERUBAH",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: tarot karya seniman untuk ponsel dan desktop oleh Alexandre Rangel, pelopor seni komputasional. Aplikasi gratis, tanpa iklan, tanpa langganan. Kartu mendapat kedalaman 3D saat Anda menggerakkan ponsel. Setiap dek memiliki musik ambient tanpa akhirnya sendiri. Segera hadir di iOS, Android, Mac, dan Windows (1 Januari 2027)!",
+    "lead": "Tecno Tarot: tarot karya seniman untuk ponsel dan desktop oleh Alexandre Rangel, pelopor seni komputasional. Aplikasi gratis, tanpa iklan, tanpa langganan. Kartu mendapat kedalaman 3D saat Anda menggerakkan ponsel. Setiap dek memiliki musik ambient tanpa akhir yang terus berubah sendiri. Segera hadir di iOS, Android, Mac, dan Windows (1 Januari 2027)!",
     "ctaDownload": "Unduh aplikasinya",
     "ctaDraw": "Tarik satu kartu sekarang",
     "ctaShowcase": "Jelajahi dek 3D",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "MESIN LIVE DARI APLIKASI",
-    "title": "Kartu 3D dengan musik ambient tanpa akhir",
+    "title": "Kartu 3D dengan musik ambient tanpa akhir yang terus berubah",
     "subtitle": "Gerakkan kursor atau miringkan ponsel untuk menggeser lapisan kedalaman yang dilukis di dalam setiap bingkai. Setiap kartu disusun dari lapisan visual terpisah, dengan pembacaan dinamis yang dilokalkan dalam 30 bahasa.",
     "gyroEnable": "Aktifkan giroskop ponsel",
     "gyroActive": "Giroskop aktif — miringkan ponsel Anda",
@@ -61,7 +61,7 @@
     "drawnBadge": "Kartu hari ini",
     "limitNotice": "Anda sudah menarik kartu web hari ini.",
     "teaserCtaTitle": "Ingin bacaan lengkapnya?",
-    "teaserCtaBody": "Unduh aplikasi lengkap gratis untuk mengakses deck eksklusif, musik ambient tanpa akhir, riwayat tarikan kartu, dan lainnya!",
+    "teaserCtaBody": "Unduh aplikasi lengkap gratis untuk mengakses deck eksklusif, musik ambient tanpa akhir yang terus berubah, riwayat tarikan kartu, dan lainnya!",
     "teaserCtaButton": "Unduh aplikasi lengkap",
     "majorArcana": "Arkana Mayor",
     "minorArcana": "Arkana Minor",
@@ -69,13 +69,13 @@
   },
   "sound": {
     "eyebrow": "SOUNDTRACK AMBIENT TANPA AKHIR",
-    "title": "Musik ambient tanpa akhir & audio spasial",
-    "subtitle": "Setiap dek di Tecno Tarot membawa soundtrack ambient tanpa akhir orisinalnya sendiri — disusun dari tekstur akustik dan elektronik CC0, berkembang secara real-time sehingga tak pernah berulang secara mekanis. Audio spasial terdengar hangat bahkan melalui speaker ponsel dan laptop, tanpa headphone.",
+    "title": "Musik ambient tanpa akhir yang terus berubah & audio spasial",
+    "subtitle": "Komposisi orisinal oleh Alexandre Rangel — musik ambient tanpa akhir yang terus berubah, tak pernah berulang, dan terbentuk secara real-time mengikuti setiap dek dan suasana saat itu. Audio spasial terdengar hangat bahkan melalui speaker ponsel dan laptop, tanpa headphone.",
     "bauhausLiveBadge": "LANGSUNG DI BROWSER ANDA — MESIN WEB AUDIO",
     "bauhausLiveTitle": "Dek Bauhaus musik ambient",
-    "bauhausLiveDesc": "Musik ambient tanpa akhir, digubah secara langsung oleh Alexandre Rangel untuk Dek Bauhaus, lanskap suara beratmosfer yang terus berubah dan tak pernah berulang, merespons dek dan suasana saat itu.",
-    "playLive": "Mulai musik ambient tanpa akhir",
-    "stopLive": "Jeda musik ambient tanpa akhir",
+    "bauhausLiveDesc": "Musik ambient tanpa akhir yang terus berubah, digubah secara langsung oleh Alexandre Rangel untuk Dek Bauhaus, lanskap suara beratmosfer yang terus berubah dan tak pernah berulang, merespons dek dan suasana saat itu.",
+    "playLive": "Mulai musik ambient tanpa akhir yang terus berubah",
+    "stopLive": "Jeda musik ambient tanpa akhir yang terus berubah",
     "liveStatusIdle": "Siap — klik untuk memainkan lanskap suara Bauhaus secara langsung",
     "liveStatusPlaying": "Diputar secara langsung di Web Audio…",
     "spatialNote": "Medan stereo spasial — terdengar jernih di speaker, tanpa perlu headphone."
@@ -123,7 +123,7 @@
       },
       {
         "title": "Lanskap suara tanpa akhir yang penuh",
-        "body": "Setiap deck memainkan musik ambientnya sendiri yang tanpa akhir dan terus berkembang, dengan pemutaran suara spasial."
+        "body": "Setiap deck memainkan musik ambientnya sendiri yang tanpa akhir dan terus berubah, dengan pemutaran suara spasial."
       }
     ],
     "comingSoonBanner": "1 Januari 2027 di\niOS, Android, Mac, dan Windows.",

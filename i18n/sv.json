@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot — Gratis tarotapp i 3D, dagens kort & ambient musik",
-    "description": "Gratis tarotapp med 3D-parallaxkort, dagens tarotkort och oändlig ambient musik. En konstnärs tarot – utan reklam, utan prenumeration.",
+    "description": "Gratis tarotapp med 3D-parallaxkort, dagens tarotkort och ständigt föränderlig, oändlig ambient musik. En konstnärs tarot – utan reklam, utan prenumeration.",
     "keywords": "tarotapp, gratis tarotapp, tarot offline, dagens tarotkort, dra ett tarotkort, 3D tarot, tarotläsning app, Bauhaus tarot, meditativ tarot, ambient musik, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot — Gratis tarotapp med 3D-parallax & oändlig ambient musik",
-    "ogDescription": "En konstnärs tarot för iOS, Android, Mac och Windows. Gratis app utan reklam och prenumeration – 3D-parallaxkort och oändlig ambient musik."
+    "ogTitle": "Tecno Tarot — Gratis tarotapp med 3D-parallax & ständigt föränderlig, oändlig ambient musik",
+    "ogDescription": "En konstnärs tarot för iOS, Android, Mac och Windows. Gratis app utan reklam och prenumeration – 3D-parallaxkort och ständigt föränderlig, oändlig ambient musik."
   },
   "meta": {
-    "title": "Tecno Tarot — En konstnärs tarot med 3D-parallax och oändlig ambient musik",
-    "description": "Tecno Tarot: en konstnärs tarot för mobil och dator av Alexandre Rangel, pionjär inom datorkonst. Gratis app utan reklam och prenumeration. 3D-parallaxkort och oändlig ambient musik."
+    "title": "Tecno Tarot — En konstnärs tarot med 3D-parallax och ständigt föränderlig, oändlig ambient musik",
+    "description": "Tecno Tarot: en konstnärs tarot för mobil och dator av Alexandre Rangel, pionjär inom datorkonst. Gratis app utan reklam och prenumeration. 3D-parallaxkort och ständigt föränderlig, oändlig ambient musik."
   },
   "nav": {
     "showcase": "3D-parallax",
     "dailyDraw": "Dagens kort",
-    "sound": "Oändlig ambient musik",
+    "sound": "Ständigt föränderlig, oändlig ambient musik",
     "decks": "Kortlekar",
     "app": "Varför appen",
     "author": "Konstnären",
@@ -22,9 +22,9 @@
     "skip_to_content": "Hoppa till innehållet"
   },
   "hero": {
-    "eyebrow": "EN INTERAKTIV KONSTNÄRS-TAROT\n3D-PARALLAXKORT OCH OÄNDLIG AMBIENT MUSIK",
+    "eyebrow": "EN INTERAKTIV KONSTNÄRS-TAROT\n3D-PARALLAXKORT OCH STÄNDIGT FÖRÄNDERLIG, OÄNDLIG AMBIENT MUSIK",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: en konstnärs tarot för mobil och dator av Alexandre Rangel, pionjär inom datorkonst. Gratis app utan reklam och prenumeration. Korten får djup i 3D när du rör telefonen. Varje kortlek har sin egen oändliga ambienta musik. Lanseras snart för iOS, Android, Mac och Windows (1 januari 2027)!",
+    "lead": "Tecno Tarot: en konstnärs tarot för mobil och dator av Alexandre Rangel, pionjär inom datorkonst. Gratis app utan reklam och prenumeration. Korten får djup i 3D när du rör telefonen. Varje kortlek har sin egen ständigt föränderliga, oändliga ambienta musik. Lanseras snart för iOS, Android, Mac och Windows (1 januari 2027)!",
     "ctaDownload": "Ladda ner appen",
     "ctaDraw": "Dra ett kort nu",
     "ctaShowcase": "Utforska kortlekar i 3D",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "APPENS MOTOR, LIVE",
-    "title": "3D-kort med oändlig ambient musik",
+    "title": "3D-kort med ständigt föränderlig, oändlig ambient musik",
     "subtitle": "Rör markören eller luta telefonen så förskjuts de målade djupplanen i varje kort. Varje kort är uppbyggt av separata visuella lager med dynamiska, lokaliserade läsningar på 30 språk.",
     "gyroEnable": "Aktivera telefonens gyroskop",
     "gyroActive": "Gyroskopet är aktivt – luta telefonen",
@@ -61,7 +61,7 @@
     "drawnBadge": "Dagens kort",
     "limitNotice": "Du har dragit dagens kort på webben.",
     "teaserCtaTitle": "Vill du ha hela tolkningen?",
-    "teaserCtaBody": "Ladda ner hela den gratis appen för att få tillgång till exklusiva kortlekar, oändlig ambientmusik, draghistorik och mycket mer!",
+    "teaserCtaBody": "Ladda ner hela den gratis appen för att få tillgång till exklusiva kortlekar, ständigt föränderlig, oändlig ambientmusik, draghistorik och mycket mer!",
     "teaserCtaButton": "Ladda ner hela appen",
     "majorArcana": "Stora arkanan",
     "minorArcana": "Lilla arkanan",
@@ -69,13 +69,13 @@
   },
   "sound": {
     "eyebrow": "OÄNDLIGT AMBIENT-SOUNDTRACK",
-    "title": "Oändlig ambient musik och rumsligt ljud",
-    "subtitle": "Varje kortlek i Tecno Tarot har sitt eget originella oändliga ambient-soundtrack – komponerat med akustiska och elektroniska CC0-texturer som utvecklas i realtid och aldrig loopar mekaniskt. Det rumsliga ljudet låter varmt även i telefonens och datorns högtalare, utan hörlurar.",
+    "title": "Ständigt föränderlig, oändlig ambient musik och rumsligt ljud",
+    "subtitle": "Originalkomposition av Alexandre Rangel – ständigt föränderlig, oändlig ambient musik som aldrig upprepar sig och formas i realtid av varje kortlek och stundens stämning. Det rumsliga ljudet låter varmt även i telefonens och datorns högtalare, utan hörlurar.",
     "bauhausLiveBadge": "LIVE I DIN WEBBLÄSARE — WEB AUDIO-MOTOR",
     "bauhausLiveTitle": "Bauhaus-kortleken ambient musik",
-    "bauhausLiveDesc": "Oändlig ambient musik, komponerad live av Alexandre Rangel för Bauhaus-kortleken, ett ständigt skiftande atmosfäriskt ljudlandskap som aldrig upprepar sig och svarar på kortleken och stundens stämning.",
-    "playLive": "Starta oändlig ambient musik",
-    "stopLive": "Pausa oändlig ambient musik",
+    "bauhausLiveDesc": "Ständigt föränderlig, oändlig ambient musik, komponerad live av Alexandre Rangel för Bauhaus-kortleken, ett ständigt skiftande atmosfäriskt ljudlandskap som aldrig upprepar sig och svarar på kortleken och stundens stämning.",
+    "playLive": "Starta ständigt föränderlig, oändlig ambient musik",
+    "stopLive": "Pausa ständigt föränderlig, oändlig ambient musik",
     "liveStatusIdle": "Redo – klicka för att skapa ett levande Bauhaus-ljudlandskap",
     "liveStatusPlaying": "Spelas live i Web Audio…",
     "spatialNote": "Rumsligt stereofält – låter tydligt i högtalare, inga hörlurar behövs."
@@ -123,7 +123,7 @@
       },
       {
         "title": "Fullständiga, oändliga ljudlandskap",
-        "body": "Varje kortlek spelar sin egen oändliga, föränderliga ambientmusik med rumsligt ljud i högtalarna."
+        "body": "Varje kortlek spelar sin egen ständigt föränderliga, oändliga ambientmusik med rumsligt ljud i högtalarna."
       }
     ],
     "comingSoonBanner": "1 januari 2027 för\niOS, Android, Mac och Windows.",

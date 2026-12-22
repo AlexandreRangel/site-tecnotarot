@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot — App de Tarô Grátis 3D e Carta do Dia",
-    "description": "Aplicativo de tarô gratuito com cartas 3D em paralaxe, carta do dia e música ambiente infinita. Um tarô de artista — sem anúncios e sem assinatura.",
-    "keywords": "app de tarô, aplicativo de tarô grátis, tarô offline, carta do dia tarô, leitura de tarô, tarô 3D, tarô Bauhaus, música ambiente infinita, tarô de artista, Tecno Tarot, Alexandre Rangel, aplicativo de tarot grátis, app de tarot, Techno Tarot",
-    "ogTitle": "Tecno Tarot — App de Tarô 3D e Música Ambiente Infinita",
-    "ogDescription": "Um tarô de artista para iOS, Android, Mac e Windows. App gratuito, sem anúncios e sem assinatura — cartas 3D em paralaxe e música ambiente infinita."
+    "description": "Aplicativo de tarô gratuito com cartas 3D em paralaxe, carta do dia e música ambiente infinita em constante transformação. Um tarô de artista — sem anúncios e sem assinatura.",
+    "keywords": "app de tarô, aplicativo de tarô grátis, tarô offline, carta do dia tarô, leitura de tarô, tarô 3D, tarô Bauhaus, música ambiente infinita em constante transformação, tarô de artista, Tecno Tarot, Alexandre Rangel, aplicativo de tarot grátis, app de tarot, Techno Tarot",
+    "ogTitle": "Tecno Tarot — App de Tarô 3D e Música Ambiente Infinita em Constante Transformação",
+    "ogDescription": "Um tarô de artista para iOS, Android, Mac e Windows. App gratuito, sem anúncios e sem assinatura — cartas 3D em paralaxe e música ambiente infinita em constante transformação."
   },
   "meta": {
-    "title": "Tecno Tarot — Um tarô de artista com paralaxe 3D e música ambiente infinita",
-    "description": "Tecno Tarot: um tarô de artista para celular e desktop pelo pioneiro da arte computacional Alexandre Rangel. App gratuito, sem anúncios e sem assinatura. Cartas em parallax 3D e música ambiente infinita."
+    "title": "Tecno Tarot — Um tarô de artista com paralaxe 3D e música ambiente infinita em constante transformação",
+    "description": "Tecno Tarot: um tarô de artista para celular e desktop pelo pioneiro da arte computacional Alexandre Rangel. App gratuito, sem anúncios e sem assinatura. Cartas em parallax 3D e música ambiente infinita em constante transformação."
   },
   "nav": {
     "showcase": "Parallax 3D",
     "dailyDraw": "Carta do Dia",
-    "sound": "Música Ambiente Infinita",
+    "sound": "Música Ambiente Infinita em Constante Transformação",
     "decks": "Baralhos",
     "app": "O Aplicativo",
     "author": "O Artista",
@@ -22,9 +22,9 @@
     "skip_to_content": "Pular para o conteúdo"
   },
   "hero": {
-    "eyebrow": "UM TARÔ DE ARTISTA INTERATIVO\nCARTAS 3D COM PARALAXE E MÚSICA AMBIENTE INFINITA",
+    "eyebrow": "UM TARÔ DE ARTISTA INTERATIVO\nCARTAS 3D COM PARALAXE E MÚSICA AMBIENTE INFINITA EM CONSTANTE TRANSFORMAÇÃO",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: um tarô de artista para celular e desktop pelo pioneiro da arte computacional Alexandre Rangel. App gratuito, sem anúncios e sem assinatura. As cartas ganham profundidade 3D ao mover o celular. Cada baralho tem sua própria música ambiente infinita. Em breve para iOS, Android, Mac e Windows (1º de janeiro de 2027)!",
+    "lead": "Tecno Tarot: um tarô de artista para celular e desktop pelo pioneiro da arte computacional Alexandre Rangel. App gratuito, sem anúncios e sem assinatura. As cartas ganham profundidade 3D ao mover o celular. Cada baralho tem sua própria música ambiente infinita em constante transformação. Em breve para iOS, Android, Mac e Windows (1º de janeiro de 2027)!",
     "ctaDownload": "Baixar o aplicativo",
     "ctaDraw": "Tirar uma carta agora",
     "ctaShowcase": "Explorar baralhos 3D",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "MOTOR REAL DO APLICATIVO",
-    "title": "Cartas em 3D com música ambiente infinita",
+    "title": "Cartas em 3D com música ambiente infinita em constante transformação",
     "subtitle": "Mova o cursor ou incline o celular para deslocar os planos pintados dentro de cada moldura. Cada carta é composta em camadas visuais independentes, com leituras dinâmicas localizadas em 30 idiomas.",
     "gyroEnable": "Ativar giroscópio do celular",
     "gyroActive": "Giroscópio ativo — incline o celular",
@@ -61,7 +61,7 @@
     "drawnBadge": "Carta de hoje",
     "limitNotice": "Você já tirou sua carta diária na web.",
     "teaserCtaTitle": "Quer a leitura completa?",
-    "teaserCtaBody": "Baixe o app gratuito completo para ter acesso a decks exclusivos, música ambiente infinita, histórico de tiragens e muito mais!",
+    "teaserCtaBody": "Baixe o app gratuito completo para ter acesso a decks exclusivos, música ambiente infinita em constante transformação, histórico de tiragens e muito mais!",
     "teaserCtaButton": "Baixar o aplicativo completo",
     "majorArcana": "Arcano Maior",
     "minorArcana": "Arcano Menor",
@@ -69,13 +69,13 @@
   },
   "sound": {
     "eyebrow": "TRILHA SONORA INFINITA",
-    "title": "Música ambiente infinita e áudio espacial",
-    "subtitle": "Composição original de Alexandre Rangel — música ambiente infinita que nunca se repete, criada em tempo real para cada deck e para o clima do momento. O áudio espacial envolve o ambiente mesmo nos alto-falantes do celular ou computador, sem precisar de fones.",
+    "title": "Música ambiente infinita em constante transformação e áudio espacial",
+    "subtitle": "Composição original de Alexandre Rangel — música ambiente infinita em constante transformação que nunca se repete, criada em tempo real para cada deck e para o clima do momento. O áudio espacial envolve o ambiente mesmo nos alto-falantes do celular ou computador, sem precisar de fones.",
     "bauhausLiveBadge": "AO VIVO NO NAVEGADOR — MOTOR WEB AUDIO",
     "bauhausLiveTitle": "Paisagem sonora do Bauhaus Deck",
-    "bauhausLiveDesc": "Música ambiente infinita, composta ao vivo por Alexandre Rangel para o Baralho Bauhaus, uma paisagem sonora de atmosfera em constante transformação que nunca se repete, criada para o deck e para o clima do momento.",
-    "playLive": "Iniciar música ambiente infinita",
-    "stopLive": "Pausar música ambiente infinita",
+    "bauhausLiveDesc": "Música ambiente infinita em constante transformação, composta ao vivo por Alexandre Rangel para o Baralho Bauhaus, uma paisagem sonora atmosférica que nunca se repete, criada para o deck e para o clima do momento.",
+    "playLive": "Iniciar música ambiente infinita em constante transformação",
+    "stopLive": "Pausar música ambiente infinita em constante transformação",
     "liveStatusIdle": "Pronto — clique para tocar a paisagem sonora Bauhaus ao vivo",
     "liveStatusPlaying": "Tocando ao vivo em Web Audio…",
     "spatialNote": "Campo estéreo espacial — toca com clareza nos alto-falantes, sem precisar de fone."
@@ -123,7 +123,7 @@
       },
       {
         "title": "Paisagens sonoras infinitas completas",
-        "body": "Cada baralho toca sua própria música ambiente infinita e em constante evolução com áudio espacial."
+        "body": "Cada baralho toca sua própria música ambiente infinita em constante transformação com áudio espacial."
       }
     ],
     "comingSoonBanner": "1º de janeiro de 2027 para\niOS, Android, Mac e Windows.",

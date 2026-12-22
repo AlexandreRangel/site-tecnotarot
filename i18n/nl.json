@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot — Gratis 3D-tarotapp, dagkaart & ambient muziek",
-    "description": "Gratis tarotapp met 3D-parallaxkaarten, je tarotkaart van de dag en eindeloze ambient muziek. Kunstenaarstarot zonder advertenties of abonnement.",
-    "keywords": "tarot app, gratis tarot app, tarot offline, tarotkaart van de dag, dagkaart tarot, 3D tarot, tarotkaarten trekken, Bauhaus tarot, eindeloze ambient muziek, kunstenaarstarot, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot — Gratis 3D-parallax tarotapp & eindeloze ambientmuziek",
-    "ogDescription": "Een kunstenaarstarot voor iOS, Android, Mac en Windows. Gratis app zonder advertenties of abonnement — 3D-parallaxkaarten en eindeloze ambient muziek."
+    "description": "Gratis tarotapp met 3D-parallaxkaarten, je tarotkaart van de dag en eindeloze, steeds veranderende ambient muziek. Kunstenaarstarot zonder advertenties of abonnement.",
+    "keywords": "tarot app, gratis tarot app, tarot offline, tarotkaart van de dag, dagkaart tarot, 3D tarot, tarotkaarten trekken, Bauhaus tarot, eindeloze, steeds veranderende ambient muziek, kunstenaarstarot, Tecno Tarot, Alexandre Rangel, Techno Tarot",
+    "ogTitle": "Tecno Tarot — Gratis 3D-parallax tarotapp & eindeloze, steeds veranderende ambientmuziek",
+    "ogDescription": "Een kunstenaarstarot voor iOS, Android, Mac en Windows. Gratis app zonder advertenties of abonnement — 3D-parallaxkaarten en eindeloze, steeds veranderende ambient muziek."
   },
   "meta": {
-    "title": "Tecno Tarot — Een kunstenaarstarot met 3D-parallax & eindeloze ambientmuziek",
-    "description": "Tecno Tarot: een kunstenaarstarot voor telefoon en desktop van Alexandre Rangel, pionier van computationele kunst. Gratis app, geen advertenties, geen abonnement. 3D-parallaxkaarten en eindeloze ambient muziek."
+    "title": "Tecno Tarot — Een kunstenaarstarot met 3D-parallax & eindeloze, steeds veranderende ambientmuziek",
+    "description": "Tecno Tarot: een kunstenaarstarot voor telefoon en desktop van Alexandre Rangel, pionier van computationele kunst. Gratis app, geen advertenties, geen abonnement. 3D-parallaxkaarten en eindeloze, steeds veranderende ambient muziek."
   },
   "nav": {
     "showcase": "3D-parallax",
     "dailyDraw": "Dagkaart",
-    "sound": "Eindeloze ambient muziek",
+    "sound": "Eindeloze, steeds veranderende ambient muziek",
     "decks": "Decks",
     "app": "Waarom de app",
     "author": "De kunstenaar",
@@ -22,9 +22,9 @@
     "skip_to_content": "Ga naar de inhoud"
   },
   "hero": {
-    "eyebrow": "EEN INTERACTIEVE KUNSTENAARSTAROT\n3D-PARALLAXKAARTEN EN EINDELOZE AMBIENT MUZIEK",
+    "eyebrow": "EEN INTERACTIEVE KUNSTENAARSTAROT\n3D-PARALLAXKAARTEN EN EINDELOZE, STEEDS VERANDERENDE AMBIENT MUZIEK",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: een kunstenaarstarot voor telefoon en desktop van Alexandre Rangel, pionier van computationele kunst. Gratis app, geen advertenties, geen abonnement. De kaarten krijgen 3D-diepte terwijl je je telefoon beweegt. Elk deck heeft zijn eigen eindeloze ambient muziek. Binnenkort op iOS, Android, Mac en Windows (1 januari 2027)!",
+    "lead": "Tecno Tarot: een kunstenaarstarot voor telefoon en desktop van Alexandre Rangel, pionier van computationele kunst. Gratis app, geen advertenties, geen abonnement. De kaarten krijgen 3D-diepte terwijl je je telefoon beweegt. Elk deck heeft zijn eigen eindeloze, steeds veranderende ambient muziek. Binnenkort op iOS, Android, Mac en Windows (1 januari 2027)!",
     "ctaDownload": "Download de app",
     "ctaDraw": "Trek nu een kaart",
     "ctaShowcase": "Ontdek de 3D-decks",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "LIVE ENGINE UIT DE APP",
-    "title": "3D-kaarten met eindeloze ambientmuziek",
+    "title": "3D-kaarten met eindeloze, steeds veranderende ambientmuziek",
     "subtitle": "Beweeg je cursor of kantel je telefoon om de geschilderde dieptelagen in elk kader te verschuiven. Elke kaart is opgebouwd uit afzonderlijke visuele lagen, met dynamische duidingen, gelokaliseerd in 30 talen.",
     "gyroEnable": "Gyroscoop van je telefoon inschakelen",
     "gyroActive": "Gyroscoop actief — kantel je telefoon",
@@ -61,7 +61,7 @@
     "drawnBadge": "Kaart van vandaag",
     "limitNotice": "Je hebt je dagkaart op het web getrokken.",
     "teaserCtaTitle": "Wil je de volledige duiding?",
-    "teaserCtaBody": "Download de volledige gratis app voor toegang tot exclusieve decks, eindeloze ambientmuziek, trekgeschiedenis en meer!",
+    "teaserCtaBody": "Download de volledige gratis app voor toegang tot exclusieve decks, eindeloze, steeds veranderende ambientmuziek, trekgeschiedenis en meer!",
     "teaserCtaButton": "Download de volledige app",
     "majorArcana": "Grote Arcana",
     "minorArcana": "Kleine Arcana",
@@ -69,13 +69,13 @@
   },
   "sound": {
     "eyebrow": "EINDELOZE AMBIENT-SOUNDTRACK",
-    "title": "Eindeloze ambient muziek & ruimtelijke audio",
-    "subtitle": "Elk deck in Tecno Tarot heeft zijn eigen originele eindeloze ambient-soundtrack — gecomponeerd met akoestische en elektronische CC0-texturen die zich in realtime ontwikkelen, zodat de muziek nooit mechanisch herhaalt. De ruimtelijke audio klinkt warm, zelfs via de speakers van je telefoon of laptop, zonder koptelefoon.",
+    "title": "Eindeloze, steeds veranderende ambient muziek & ruimtelijke audio",
+    "subtitle": "Originele compositie van Alexandre Rangel — eindeloze, steeds veranderende ambient muziek die nooit herhaalt en in realtime wordt gevormd door elk deck en de stemming van het moment. De ruimtelijke audio klinkt warm, zelfs via de speakers van je telefoon of laptop, zonder koptelefoon.",
     "bauhausLiveBadge": "LIVE IN JE BROWSER — WEB AUDIO-ENGINE",
     "bauhausLiveTitle": "Bauhaus Deck ambient muziek",
-    "bauhausLiveDesc": "Eindeloze ambientmuziek, live gecomponeerd door Alexandre Rangel voor het Bauhaus Deck, een steeds veranderend atmosferisch klanklandschap dat zich nooit herhaalt en reageert op het deck en de stemming van het moment.",
-    "playLive": "Start eindeloze ambientmuziek",
-    "stopLive": "Pauzeer eindeloze ambientmuziek",
+    "bauhausLiveDesc": "Eindeloze, steeds veranderende ambientmuziek, live gecomponeerd door Alexandre Rangel voor het Bauhaus Deck, een steeds veranderend atmosferisch klanklandschap dat zich nooit herhaalt en reageert op het deck en de stemming van het moment.",
+    "playLive": "Start eindeloze, steeds veranderende ambientmuziek",
+    "stopLive": "Pauzeer eindeloze, steeds veranderende ambientmuziek",
     "liveStatusIdle": "Klaar — klik om live een Bauhaus-klanklandschap af te spelen",
     "liveStatusPlaying": "Live afgespeeld in Web Audio…",
     "spatialNote": "Ruimtelijk stereobeeld — klinkt helder via speakers, geen koptelefoon nodig."
@@ -123,7 +123,7 @@
       },
       {
         "title": "Volledige, eindeloze soundscapes",
-        "body": "Elk deck heeft zijn eigen, eindeloze, steeds evoluerende ambientmuziek, met ruimtelijke weergave via je speakers."
+        "body": "Elk deck heeft zijn eigen, eindeloze, steeds veranderende ambientmuziek, met ruimtelijke weergave via je speakers."
       }
     ],
     "comingSoonBanner": "1 januari 2027 op\niOS, Android, Mac en Windows.",

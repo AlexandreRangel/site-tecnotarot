@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot｜免費 3D 塔羅牌 App・每日一牌與冥想環境音樂",
-    "description": "免費塔羅牌 App：3D 視差立體牌卡、每日塔羅抽牌，搭配無盡冥想環境音樂。藝術家親手創作的塔羅牌，無廣告、免訂閱，即將登上 iOS、Android、Mac 與 Windows。",
-    "keywords": "Tecno Tarot, Alexandre Rangel, 塔羅牌 App, 免費塔羅牌 App, 離線塔羅牌, 每日塔羅, 每日一牌, 線上抽塔羅牌, 3D 塔羅牌, Bauhaus 塔羅牌, 冥想塔羅, 無盡環境音樂",
-    "ogTitle": "Tecno Tarot｜免費 3D 視差塔羅牌 App・無盡氛圍音樂",
-    "ogDescription": "藝術家創作的塔羅牌，支援 iOS、Android、Mac 與 Windows。免費 App，無廣告、免訂閱——3D 視差牌卡與無盡環境音樂。"
+    "description": "免費塔羅牌 App：3D 視差立體牌卡、每日塔羅抽牌，搭配不斷變化的無盡環境音樂。藝術家親手創作的塔羅牌，無廣告、免訂閱，即將登上 iOS、Android、Mac 與 Windows。",
+    "keywords": "Tecno Tarot, Alexandre Rangel, 塔羅牌 App, 免費塔羅牌 App, 離線塔羅牌, 每日塔羅, 每日一牌, 線上抽塔羅牌, 3D 塔羅牌, Bauhaus 塔羅牌, 冥想塔羅, 不斷變化的無盡環境音樂",
+    "ogTitle": "Tecno Tarot｜免費 3D 視差塔羅牌 App・不斷變化的無盡氛圍音樂",
+    "ogDescription": "藝術家創作的塔羅牌，支援 iOS、Android、Mac 與 Windows。免費 App，無廣告、免訂閱——3D 視差牌卡與不斷變化的無盡環境音樂。"
   },
   "meta": {
-    "title": "Tecno Tarot — 藝術家的塔羅：3D 視差與無盡氛圍音樂",
-    "description": "Tecno Tarot：由運算藝術先驅 Alexandre Rangel 創作的藝術家塔羅，適用於手機與電腦。免費 App，無廣告、免訂閱。3D 視差牌卡與無盡環境音樂。"
+    "title": "Tecno Tarot — 藝術家的塔羅：3D 視差與不斷變化的無盡氛圍音樂",
+    "description": "Tecno Tarot：由運算藝術先驅 Alexandre Rangel 創作的藝術家塔羅，適用於手機與電腦。免費 App，無廣告、免訂閱。3D 視差牌卡與不斷變化的無盡環境音樂。"
   },
   "nav": {
     "showcase": "3D 視差",
     "dailyDraw": "每日一牌",
-    "sound": "無盡環境音樂",
+    "sound": "不斷變化的無盡環境音樂",
     "decks": "牌組",
     "app": "為何下載 App",
     "author": "藝術家",
@@ -22,9 +22,9 @@
     "skip_to_content": "跳至主要內容"
   },
   "hero": {
-    "eyebrow": "互動式藝術家塔羅\n3D 視差牌卡與無盡環境音樂",
+    "eyebrow": "互動式藝術家塔羅\n3D 視差牌卡與不斷變化的無盡環境音樂",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot：由運算藝術先驅 Alexandre Rangel 創作的藝術家塔羅，適用於手機與電腦。免費 App，無廣告、免訂閱。移動手機時，牌卡會浮現 3D 景深。每套牌組都有各自的無盡環境音樂。即將登上 iOS、Android、Mac 與 Windows（2027 年 1 月 1 日）！",
+    "lead": "Tecno Tarot：由運算藝術先驅 Alexandre Rangel 創作的藝術家塔羅，適用於手機與電腦。免費 App，無廣告、免訂閱。移動手機時，牌卡會浮現 3D 景深。每套牌組都有各自的不斷變化的無盡環境音樂。即將登上 iOS、Android、Mac 與 Windows（2027 年 1 月 1 日）！",
     "ctaDownload": "下載 App",
     "ctaDraw": "立即抽一張牌",
     "ctaShowcase": "探索 3D 牌組",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "App 即時引擎",
-    "title": "3D 牌卡搭配無盡的環境音樂",
+    "title": "3D 牌卡搭配不斷變化的無盡環境音樂",
     "subtitle": "移動游標或傾斜手機，即可讓每張牌框內手繪的景深層次隨之位移。每張牌卡皆由多個分離的視覺圖層構成，並配有以 30 種語言在地化的動態解讀。",
     "gyroEnable": "啟用手機陀螺儀",
     "gyroActive": "陀螺儀已啟用——請傾斜手機",
@@ -61,7 +61,7 @@
     "drawnBadge": "今日之牌",
     "limitNotice": "你已抽過今天的網頁牌卡。",
     "teaserCtaTitle": "想看完整解讀嗎？",
-    "teaserCtaBody": "下載完整版免費 App，即可使用完整版限定牌組、無盡氛圍音樂、抽牌紀錄等更多功能！",
+    "teaserCtaBody": "下載完整版免費 App，即可使用完整版限定牌組、不斷變化的無盡氛圍音樂、抽牌紀錄等更多功能！",
     "teaserCtaButton": "下載完整版 App",
     "majorArcana": "大阿爾克那",
     "minorArcana": "小阿爾克那",
@@ -69,13 +69,13 @@
   },
   "sound": {
     "eyebrow": "無盡氛圍配樂",
-    "title": "無盡環境音樂與空間音訊",
-    "subtitle": "Tecno Tarot 的每套牌組都擁有各自的原創無盡氛圍配樂——以 CC0 原聲與電子音色素材譜成，並即時演化，絕不機械式循環。即使不戴耳機，空間音訊在手機與筆電喇叭上也能溫潤播放。",
+    "title": "不斷變化的無盡環境音樂與空間音訊",
+    "subtitle": "Alexandre Rangel 的原創作品——不斷變化的無盡環境音樂，永不重複，並隨著每套牌組與當下的心境即時變化。即使不戴耳機，空間音訊在手機與筆電喇叭上也能溫潤播放。",
     "bauhausLiveBadge": "在你的瀏覽器中即時演奏——WEB AUDIO 引擎",
     "bauhausLiveTitle": "Bauhaus 牌組 氛圍音樂",
-    "bauhausLiveDesc": "由 Alexandre Rangel 為 Bauhaus 牌組即時創作的無盡氛圍音樂，一片不斷變化的氛圍聲景，永不重複，並隨著牌組與當下的心境而變化。",
-    "playLive": "開始播放無盡氛圍音樂",
-    "stopLive": "暫停播放無盡氛圍音樂",
+    "bauhausLiveDesc": "由 Alexandre Rangel 為 Bauhaus 牌組即時創作的不斷變化的無盡氛圍音樂，一片不斷變化的氛圍聲景，永不重複，並隨著牌組與當下的心境而變化。",
+    "playLive": "開始播放不斷變化的無盡氛圍音樂",
+    "stopLive": "暫停播放不斷變化的無盡氛圍音樂",
     "liveStatusIdle": "準備就緒——點擊即可即時播放 Bauhaus 聲景",
     "liveStatusPlaying": "正以 Web Audio 即時演奏中…",
     "spatialNote": "空間立體聲場——透過喇叭也能清晰播放，無需耳機。"
@@ -123,7 +123,7 @@
       },
       {
         "title": "完整無盡音景",
-        "body": "每個牌組都有自己無盡且持續演變的氛圍音樂，並以空間音訊方式呈現。"
+        "body": "每個牌組都有自己不斷變化的無盡氛圍音樂，並以空間音訊方式呈現。"
       }
     ],
     "comingSoonBanner": "2027 年 1 月 1 日登上\niOS、Android、Mac 與 Windows。",

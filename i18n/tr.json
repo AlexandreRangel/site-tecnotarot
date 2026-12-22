@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot — Ücretsiz 3D Tarot Uygulaması ve Günlük Tarot Kartı",
-    "description": "Ücretsiz tarot uygulaması: 3D paralaks kartlar, günlük tarot kartı ve sonsuz ambient müzik. Bir sanatçı tarotu — reklamsız, abonelik yok.",
+    "description": "Ücretsiz tarot uygulaması: 3D paralaks kartlar, günlük tarot kartı ve sürekli değişen, sonsuz ambient müzik. Bir sanatçı tarotu — reklamsız, abonelik yok.",
     "keywords": "tarot uygulaması, ücretsiz tarot uygulaması, internetsiz tarot, günlük tarot kartı, 3D tarot, tarot okuma uygulaması, tarot kartı çek, Bauhaus tarot, meditatif tarot, ambient müzik, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot — Ücretsiz 3D Paralaks Tarot Uygulaması ve Sonsuz Ambient Müzik",
-    "ogDescription": "iOS, Android, Mac ve Windows için bir sanatçı tarotu. Ücretsiz, reklamsız ve aboneliksiz — 3D paralaks kartlar ve sonsuz ambient müzik."
+    "ogTitle": "Tecno Tarot — Ücretsiz 3D Paralaks Tarot Uygulaması ve Sürekli Değişen, Sonsuz Ambient Müzik",
+    "ogDescription": "iOS, Android, Mac ve Windows için bir sanatçı tarotu. Ücretsiz, reklamsız ve aboneliksiz — 3D paralaks kartlar ve sürekli değişen, sonsuz ambient müzik."
   },
   "meta": {
-    "title": "Tecno Tarot — 3D Paralaks ve Sonsuz Ambient Müzikle Bir Sanatçı Tarotu",
-    "description": "Tecno Tarot: hesaplamalı sanatın öncülerinden Alexandre Rangel'den telefon ve masaüstü için bir sanatçı tarotu. Ücretsiz uygulama, reklam yok, abonelik yok. 3D paralaks kartlar ve sonsuz ambient müzik."
+    "title": "Tecno Tarot — 3D Paralaks ve Sürekli Değişen, Sonsuz Ambient Müzikle Bir Sanatçı Tarotu",
+    "description": "Tecno Tarot: hesaplamalı sanatın öncülerinden Alexandre Rangel'den telefon ve masaüstü için bir sanatçı tarotu. Ücretsiz uygulama, reklam yok, abonelik yok. 3D paralaks kartlar ve sürekli değişen, sonsuz ambient müzik."
   },
   "nav": {
     "showcase": "3D Paralaks",
     "dailyDraw": "Günün Kartı",
-    "sound": "Sonsuz Ambient Müzik",
+    "sound": "Sürekli Değişen, Sonsuz Ambient Müzik",
     "decks": "Desteler",
     "app": "Neden Uygulama",
     "author": "Sanatçı",
@@ -22,9 +22,9 @@
     "skip_to_content": "İçeriğe geç"
   },
   "hero": {
-    "eyebrow": "İNTERAKTİF BİR SANATÇI TAROTU\n3D PARALAKS KARTLAR VE SONSUZ AMBİENT MÜZİK",
+    "eyebrow": "İNTERAKTİF BİR SANATÇI TAROTU\n3D PARALAKS KARTLAR VE SÜREKLİ DEĞİŞEN, SONSUZ AMBİENT MÜZİK",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: hesaplamalı sanatın öncülerinden Alexandre Rangel'den telefon ve masaüstü için bir sanatçı tarotu. Ücretsiz uygulama, reklam yok, abonelik yok. Telefonunuzu hareket ettirdikçe kartlar 3D derinlik kazanır. Her destenin kendine ait sonsuz ambient müziği var. Çok yakında iOS, Android, Mac ve Windows'ta (1 Ocak 2027)!",
+    "lead": "Tecno Tarot: hesaplamalı sanatın öncülerinden Alexandre Rangel'den telefon ve masaüstü için bir sanatçı tarotu. Ücretsiz uygulama, reklam yok, abonelik yok. Telefonunuzu hareket ettirdikçe kartlar 3D derinlik kazanır. Her destenin kendine ait sürekli değişen, sonsuz ambient müziği var. Çok yakında iOS, Android, Mac ve Windows'ta (1 Ocak 2027)!",
     "ctaDownload": "Uygulamayı indir",
     "ctaDraw": "Şimdi bir kart çek",
     "ctaShowcase": "3D desteleri keşfet",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "UYGULAMANIN CANLI MOTORU",
-    "title": "Sonsuz ambient müzikle 3D kartlar",
+    "title": "Sürekli değişen, sonsuz ambient müzikle 3D kartlar",
     "subtitle": "Her çerçevenin içindeki boyalı derinlik katmanlarını kaydırmak için imlecinizi hareket ettirin ya da telefonunuzu eğin. Her kart, 30 dilde dinamik olarak yerelleştirilen okumalarla ayrı görsel katmanlar hâlinde kurgulanmıştır.",
     "gyroEnable": "Telefon jiroskopunu etkinleştir",
     "gyroActive": "Jiroskop etkin — telefonunuzu eğin",
@@ -61,21 +61,21 @@
     "drawnBadge": "Bugünün kartı",
     "limitNotice": "Bugünkü web kartınızı çektiniz.",
     "teaserCtaTitle": "Yorumun tamamını mı istiyorsunuz?",
-    "teaserCtaBody": "Özel desteler, sonsuz ambient müzik, çekim geçmişi ve daha fazlasına erişmek için ücretsiz uygulamanın tam sürümünü indirin!",
+    "teaserCtaBody": "Özel desteler, sürekli değişen, sonsuz ambient müzik, çekim geçmişi ve daha fazlasına erişmek için ücretsiz uygulamanın tam sürümünü indirin!",
     "teaserCtaButton": "Tam uygulamayı indirin",
     "majorArcana": "Büyük Arkana",
     "minorArcana": "Küçük Arkana",
     "tiltHint": "3D katmanları keşfetmek için imleci hareket ettirin ya da cihazı eğin"
   },
   "sound": {
-    "eyebrow": "SONSUZ AMBİENT MÜZİK",
-    "title": "Sonsuz ambient müzik ve uzamsal ses",
-    "subtitle": "Tecno Tarot'taki her deste kendine ait, orijinal bir sonsuz ambient müzik taşır — CC0 akustik ve elektronik dokularla bestelenir, gerçek zamanlı olarak evrilir ve asla mekanik bir döngüye girmez. Uzamsal ses, kulaklık olmadan telefon ve dizüstü bilgisayar hoparlörlerinde bile sıcak bir şekilde duyulur.",
+    "eyebrow": "SÜREKLİ DEĞİŞEN, SONSUZ AMBİENT MÜZİK",
+    "title": "Sürekli değişen, sonsuz ambient müzik ve uzamsal ses",
+    "subtitle": "Alexandre Rangel'in özgün bestesi — asla tekrarlamayan, sürekli değişen, sonsuz ambient müzik; her desteye ve o anın ruh hâline göre gerçek zamanlı olarak şekillenir. Uzamsal ses, kulaklık olmadan telefon ve dizüstü bilgisayar hoparlörlerinde bile sıcak bir şekilde duyulur.",
     "bauhausLiveBadge": "TARAYICINIZDA CANLI — WEB AUDIO MOTORU",
     "bauhausLiveTitle": "Bauhaus Destesi ambient müzik",
-    "bauhausLiveDesc": "Alexandre Rangel'in Bauhaus Destesi için canlı bestelediği sonsuz ambient müzik, sürekli değişen ve kendini asla tekrarlamayan atmosferik bir ses manzarası; desteye ve o anın ruh hâline yanıt verir.",
-    "playLive": "Sonsuz ambient müziği başlat",
-    "stopLive": "Sonsuz ambient müziği duraklat",
+    "bauhausLiveDesc": "Alexandre Rangel'in Bauhaus Destesi için canlı bestelediği sürekli değişen, sonsuz ambient müzik, sürekli değişen ve kendini asla tekrarlamayan atmosferik bir ses manzarası; desteye ve o anın ruh hâline yanıt verir.",
+    "playLive": "Sürekli değişen, sonsuz ambient müziği başlat",
+    "stopLive": "Sürekli değişen, sonsuz ambient müziği duraklat",
     "liveStatusIdle": "Hazır — canlı Bauhaus ses manzarası üretmek için tıklayın",
     "liveStatusPlaying": "Web Audio'da canlı üretiliyor…",
     "spatialNote": "Uzamsal stereo alan — hoparlörlerde net duyulur, kulaklık gerekmez."
@@ -87,7 +87,7 @@
     "tierIncluded": "Uygulamadaki ücretsiz desteler",
     "tierIncludedSub": "Tecno Tarot'u yüklediğiniz anda çevrimdışı kullanıma hazır.",
     "tierReleased": "Satın alınabilir isteğe bağlı desteler",
-    "tierReleasedSub": "Her biri kendi 3D paralaksı ve sonsuz ambient müziğiyle 78 kartlık orijinal dünyalar.",
+    "tierReleasedSub": "Her biri kendi 3D paralaksı ve sürekli değişen, sonsuz ambient müziğiyle 78 kartlık orijinal dünyalar.",
     "tierUpcoming": "Sıradaki deste",
     "chineseRelease": "Yayın 1 Ocak 2027",
     "cardsCount": "78 kart",
@@ -123,7 +123,7 @@
       },
       {
         "title": "Eksiksiz, sonsuz ses manzaraları",
-        "body": "Her deste, mekânsal hoparlör işlemesiyle kendi sonsuz, gelişen ambient müziğini çalar."
+        "body": "Her deste, mekânsal hoparlör işlemesiyle kendi sürekli değişen, sonsuz ambient müziğini çalar."
       }
     ],
     "comingSoonBanner": "1 Ocak 2027'de\niOS, Android, Mac ve Windows'ta.",

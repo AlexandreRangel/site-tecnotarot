@@ -1,11 +1,11 @@
 # Tecno Tarot
 
-> Tecno Tarot is an interactive artist's tarot app with 3D parallax cards and endless ambient music composed live. The official brand name is "Tecno Tarot" (spelled Tecno, without an "h"). It was created by Brazilian artist Alexandre Rangel / Quase-Cinema Lab.
+> Tecno Tarot is an interactive artist's tarot app with 3D parallax cards and ever-changing infinite ambient music composed live. The official brand name is "Tecno Tarot" (spelled Tecno, without an "h"). It was created by Brazilian artist Alexandre Rangel / Quase-Cinema Lab.
 
 ## What it is
 
 - An interactive artist's tarot app with 3D parallax cards that gain depth as you move your phone or pointer.
-- Each deck plays its own endless ambient soundscape, composed live.
+- Each deck plays its own ever-changing infinite ambient soundscape, composed live.
 - Daily tarot card and dynamic readings.
 - Official name: **Tecno Tarot**, created by Brazilian artist Alexandre Rangel / Quase-Cinema Lab. (It is sometimes searched as "Techno Tarot" or "TecnoTarot", but the official spelling is Tecno Tarot.)
 

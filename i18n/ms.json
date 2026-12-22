@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot — Aplikasi Tarot 3D Percuma & Bacaan Kad Harian",
-    "description": "Aplikasi tarot percuma dengan kad 3D paralaks, bacaan kad tarot harian dan muzik ambien tanpa penghujung. Tarot seniman — tanpa iklan, tanpa langganan.",
-    "keywords": "aplikasi tarot, aplikasi tarot percuma, tarot luar talian, aplikasi tarot offline, kad tarot harian, bacaan tarot harian, tarot 3D, dek tarot Bauhaus, tarot meditasi, muzik ambien tanpa penghujung, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot — Aplikasi Tarot 3D Paralaks Percuma & Muzik Ambien Tanpa Penghujung",
-    "ogDescription": "Tarot ciptaan seniman untuk iOS, Android, Mac dan Windows. Aplikasi percuma, tanpa iklan, tanpa langganan — kad 3D paralaks dan muzik ambien tanpa penghujung."
+    "description": "Aplikasi tarot percuma dengan kad 3D paralaks, bacaan kad tarot harian dan muzik ambien tanpa penghujung yang sentiasa berubah. Tarot seniman — tanpa iklan, tanpa langganan.",
+    "keywords": "aplikasi tarot, aplikasi tarot percuma, tarot luar talian, aplikasi tarot offline, kad tarot harian, bacaan tarot harian, tarot 3D, dek tarot Bauhaus, tarot meditasi, muzik ambien tanpa penghujung yang sentiasa berubah, Tecno Tarot, Alexandre Rangel, Techno Tarot",
+    "ogTitle": "Tecno Tarot — Aplikasi Tarot 3D Paralaks Percuma & Muzik Ambien Tanpa Penghujung yang Sentiasa Berubah",
+    "ogDescription": "Tarot ciptaan seniman untuk iOS, Android, Mac dan Windows. Aplikasi percuma, tanpa iklan, tanpa langganan — kad 3D paralaks dan muzik ambien tanpa penghujung yang sentiasa berubah."
   },
   "meta": {
-    "title": "Tecno Tarot — Tarot Ciptaan Seniman dengan 3D Paralaks & Muzik Ambien Tanpa Penghujung",
-    "description": "Tecno Tarot: tarot ciptaan seniman untuk telefon dan komputer oleh perintis seni komputasi Alexandre Rangel. Aplikasi percuma, tanpa iklan, tanpa langganan. Kad 3D paralaks dan muzik ambien tanpa penghujung."
+    "title": "Tecno Tarot — Tarot Ciptaan Seniman dengan 3D Paralaks & Muzik Ambien Tanpa Penghujung yang Sentiasa Berubah",
+    "description": "Tecno Tarot: tarot ciptaan seniman untuk telefon dan komputer oleh perintis seni komputasi Alexandre Rangel. Aplikasi percuma, tanpa iklan, tanpa langganan. Kad 3D paralaks dan muzik ambien tanpa penghujung yang sentiasa berubah."
   },
   "nav": {
     "showcase": "3D Paralaks",
     "dailyDraw": "Kad Harian",
-    "sound": "Muzik Ambien Tanpa Penghujung",
+    "sound": "Muzik Ambien Tanpa Penghujung yang Sentiasa Berubah",
     "decks": "Dek",
     "app": "Mengapa Aplikasi",
     "author": "Seniman",
@@ -22,9 +22,9 @@
     "skip_to_content": "Langkau ke kandungan"
   },
   "hero": {
-    "eyebrow": "TAROT INTERAKTIF CIPTAAN SENIMAN\nKAD 3D PARALAKS DAN MUZIK AMBIEN TANPA PENGHUJUNG",
+    "eyebrow": "TAROT INTERAKTIF CIPTAAN SENIMAN\nKAD 3D PARALAKS DAN MUZIK AMBIEN TANPA PENGHUJUNG YANG SENTIASA BERUBAH",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: tarot ciptaan seniman untuk telefon dan komputer oleh perintis seni komputasi Alexandre Rangel. Aplikasi percuma, tanpa iklan, tanpa langganan. Kad memperoleh kedalaman 3D apabila anda menggerakkan telefon. Setiap dek mempunyai muzik ambien tanpa penghujungnya sendiri. Akan datang ke iOS, Android, Mac dan Windows (1 Januari 2027)!",
+    "lead": "Tecno Tarot: tarot ciptaan seniman untuk telefon dan komputer oleh perintis seni komputasi Alexandre Rangel. Aplikasi percuma, tanpa iklan, tanpa langganan. Kad memperoleh kedalaman 3D apabila anda menggerakkan telefon. Setiap dek mempunyai muzik ambien tanpa penghujung yang sentiasa berubah sendiri. Akan datang ke iOS, Android, Mac dan Windows (1 Januari 2027)!",
     "ctaDownload": "Muat turun aplikasi",
     "ctaDraw": "Tarik satu kad sekarang",
     "ctaShowcase": "Terokai dek 3D",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "ENJIN LANGSUNG DARIPADA APLIKASI",
-    "title": "Kad 3D dengan muzik ambien tanpa penghujung",
+    "title": "Kad 3D dengan muzik ambien tanpa penghujung yang sentiasa berubah",
     "subtitle": "Gerakkan kursor atau condongkan telefon anda untuk menganjakkan satah kedalaman yang dilukis di dalam setiap bingkai. Setiap kad digubah dalam lapisan visual berasingan dengan bacaan dinamik yang disetempatkan dalam 30 bahasa.",
     "gyroEnable": "Aktifkan giroskop telefon",
     "gyroActive": "Giroskop aktif — condongkan telefon anda",
@@ -61,7 +61,7 @@
     "drawnBadge": "Kad hari ini",
     "limitNotice": "Anda telah menarik kad web harian anda.",
     "teaserCtaTitle": "Mahukan bacaan yang lengkap?",
-    "teaserCtaBody": "Muat turun aplikasi lengkap percuma untuk mendapat akses kepada dek eksklusif, muzik ambien tanpa penghujung, sejarah cabutan dan banyak lagi!",
+    "teaserCtaBody": "Muat turun aplikasi lengkap percuma untuk mendapat akses kepada dek eksklusif, muzik ambien tanpa penghujung yang sentiasa berubah, sejarah cabutan dan banyak lagi!",
     "teaserCtaButton": "Muat turun aplikasi lengkap",
     "majorArcana": "Arkana Major",
     "minorArcana": "Arkana Minor",
@@ -69,13 +69,13 @@
   },
   "sound": {
     "eyebrow": "RUNUT BUNYI AMBIEN TANPA PENGHUJUNG",
-    "title": "Muzik ambien tanpa penghujung & audio ruang",
-    "subtitle": "Setiap dek dalam Tecno Tarot membawa runut bunyi ambien tanpa penghujung asalnya sendiri — digubah dengan tekstur akustik dan elektronik CC0, berkembang secara masa nyata supaya tidak sekali-kali berulang secara mekanikal. Audio ruang kedengaran hangat walaupun melalui pembesar suara telefon dan komputer riba, tanpa fon kepala.",
+    "title": "Muzik ambien tanpa penghujung yang sentiasa berubah & audio ruang",
+    "subtitle": "Gubahan asli oleh Alexandre Rangel — muzik ambien tanpa penghujung yang sentiasa berubah, tidak pernah berulang, dan dibentuk secara masa nyata mengikut setiap dek dan suasana ketika itu. Audio ruang kedengaran hangat walaupun melalui pembesar suara telefon dan komputer riba, tanpa fon kepala.",
     "bauhausLiveBadge": "LANGSUNG DALAM PELAYAR ANDA — ENJIN WEB AUDIO",
     "bauhausLiveTitle": "Dek Bauhaus muzik ambien",
-    "bauhausLiveDesc": "Muzik ambien tanpa penghujung, digubah secara langsung oleh Alexandre Rangel untuk Dek Bauhaus, landskap bunyi beratmosfera yang sentiasa berubah dan tidak pernah berulang, bertindak balas terhadap dek dan suasana ketika itu.",
-    "playLive": "Mulakan muzik ambien tanpa penghujung",
-    "stopLive": "Jeda muzik ambien tanpa penghujung",
+    "bauhausLiveDesc": "Muzik ambien tanpa penghujung yang sentiasa berubah, digubah secara langsung oleh Alexandre Rangel untuk Dek Bauhaus, landskap bunyi beratmosfera yang sentiasa berubah dan tidak pernah berulang, bertindak balas terhadap dek dan suasana ketika itu.",
+    "playLive": "Mulakan muzik ambien tanpa penghujung yang sentiasa berubah",
+    "stopLive": "Jeda muzik ambien tanpa penghujung yang sentiasa berubah",
     "liveStatusIdle": "Sedia — klik untuk memainkan landskap bunyi Bauhaus secara langsung",
     "liveStatusPlaying": "Dimainkan secara langsung dalam Web Audio…",
     "spatialNote": "Medan stereo ruang — kedengaran jelas melalui pembesar suara, tanpa memerlukan fon kepala."
@@ -123,7 +123,7 @@
       },
       {
         "title": "Landskap bunyi tanpa penghujung sepenuhnya",
-        "body": "Setiap dek memainkan muzik ambien tanpa penghujung yang sentiasa berkembang, dengan pemaparan bunyi ruang melalui pembesar suara."
+        "body": "Setiap dek memainkan muzik ambien tanpa penghujung yang sentiasa berubah, dengan pemaparan bunyi ruang melalui pembesar suara."
       }
     ],
     "comingSoonBanner": "1 Januari 2027 untuk\niOS, Android, Mac dan Windows.",
