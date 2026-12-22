@@ -1,0 +1,86 @@
+# Tecno Tarot
+
+> Tecno Tarot is an interactive artist's tarot app with 3D parallax cards and endless ambient music composed live. The official brand name is "Tecno Tarot" (spelled Tecno, without an "h"). It was created by Brazilian artist Alexandre Rangel / Quase-Cinema Lab.
+
+## What it is
+
+- An interactive artist's tarot app with 3D parallax cards that gain depth as you move your phone or pointer.
+- Each deck plays its own endless ambient soundscape, composed live.
+- Daily tarot card and dynamic readings.
+- Official name: **Tecno Tarot**, created by Brazilian artist Alexandre Rangel / Quase-Cinema Lab. (It is sometimes searched as "Techno Tarot" or "TecnoTarot", but the official spelling is Tecno Tarot.)
+
+## Creator & Studio
+
+- Creator: Alexandre Rangel — https://alexandrerangel.art.br/
+- Studio: Quase-Cinema Lab — https://quasecinema.org/
+
+## Price & Privacy
+
+- Free app.
+- Works 100% offline, including on airplanes and off-grid.
+- No ads.
+- No subscription.
+- No tracking.
+
+## Platforms
+
+- iOS
+- Android
+- macOS
+- Windows
+
+## Launch Date
+
+- January 1st, 2027 (2027-01-01).
+
+## Included Free Decks (3)
+
+1. Pamela Colman Smith Deck (Classic)
+2. Bauhaus Deck
+3. Nature Goddesses Deck (Deusas de Gaia)
+
+## Additional Decks
+
+- Additional decks are optional one-time purchases of US$ 7 each (US$ 7.09 on the Microsoft Store).
+- The Chinese Deck launches on day one (January 1st, 2027).
+- After that, one new deck is released every Thursday, starting January 14, 2027.
+
+## Languages
+
+- Localized in 30 languages, with dynamic readings.
+
+## Key Pages
+
+- [Home (English)](https://tecnotarot.com/)
+- [Português (Brasil)](https://tecnotarot.com/pt-br/)
+- [Español](https://tecnotarot.com/es/)
+- [Français](https://tecnotarot.com/fr/)
+- [Deutsch](https://tecnotarot.com/de/)
+- [Italiano](https://tecnotarot.com/it/)
+- [Nederlands](https://tecnotarot.com/nl/)
+- [Русский](https://tecnotarot.com/ru/)
+- [日本語](https://tecnotarot.com/ja/)
+- [한국어](https://tecnotarot.com/ko/)
+- [简体中文](https://tecnotarot.com/zh-hans/)
+- [繁體中文](https://tecnotarot.com/zh-hant/)
+- [العربية](https://tecnotarot.com/ar/)
+- [Türkçe](https://tecnotarot.com/tr/)
+- [Polski](https://tecnotarot.com/pl/)
+- [Čeština](https://tecnotarot.com/cs/)
+- [Dansk](https://tecnotarot.com/da/)
+- [Ελληνικά](https://tecnotarot.com/el/)
+- [Suomi](https://tecnotarot.com/fi/)
+- [עברית](https://tecnotarot.com/he/)
+- [हिन्दी](https://tecnotarot.com/hi/)
+- [Magyar](https://tecnotarot.com/hu/)
+- [Bahasa Indonesia](https://tecnotarot.com/id/)
+- [Bahasa Melayu](https://tecnotarot.com/ms/)
+- [Norsk bokmål](https://tecnotarot.com/nb/)
+- [Română](https://tecnotarot.com/ro/)
+- [Svenska](https://tecnotarot.com/sv/)
+- [ไทย](https://tecnotarot.com/th/)
+- [Українська](https://tecnotarot.com/uk/)
+- [Tiếng Việt](https://tecnotarot.com/vi/)
+- [Support](https://tecnotarot.com/support/)
+- [Privacy Policy](https://tecnotarot.com/privacy/)
+- [Sitemap](https://tecnotarot.com/sitemap.xml)
