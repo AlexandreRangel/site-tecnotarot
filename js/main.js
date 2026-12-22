@@ -46,14 +46,19 @@ document.addEventListener("DOMContentLoaded", async () => {
           const platform = btn.dataset.platform;
           gtag("event", "download_platform_click", { platform });
           const store = storeMap[platform];
-          if (store) {
+          // Only count a store click when the badge really leads to a store (B2:
+          // until launch the badges open the email signup instead).
+          const isStoreLink = /^https?:\/\//i.test(btn.getAttribute("href") || "");
+          if (store && isStoreLink) {
             const lang = (window.TecnoI18n && typeof window.TecnoI18n.getLang === "function"
               ? window.TecnoI18n.getLang()
               : document.documentElement.lang) || "en";
             gtag("event", "store_click", { store, lang });
           }
         }
-        // Move keyboard focus to the destination section heading
+        // Until launch the badges point to #waitlist: the shared handler below opens
+        // the signup. If a badge ever points elsewhere, keep moving focus there.
+        if (btn.hasAttribute("data-open-waitlist")) return;
         const heading = document.getElementById("app-heading");
         if (heading) {
           setTimeout(() => heading.focus({ preventScroll: true }), 0);
@@ -160,4 +165,26 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (e.matches) closeMenu(false);
     });
   }
+});
+
+// B2 (until launch on January 1st, 2027): store badges, the final banner and the
+// post-draw button link to #waitlist. A click opens the email signup panel and
+// focuses the email field (js/waitlist.js exposes window.TecnoWaitlist.open).
+document.addEventListener("click", (e) => {
+  const link = e.target instanceof Element ? e.target.closest('a[data-open-waitlist][href="#waitlist"]') : null;
+  if (!link) return;
+  const section = document.getElementById("waitlist");
+  if (!section) return;
+  e.preventDefault();
+  if (window.TecnoWaitlist && typeof window.TecnoWaitlist.open === "function") {
+    window.TecnoWaitlist.open(true);
+  } else {
+    const toggle = document.getElementById("waitlist-toggle");
+    if (toggle && toggle.getAttribute("aria-expanded") !== "true") toggle.click();
+    const email = document.getElementById("waitlist-email");
+    if (email) email.focus({ preventScroll: true });
+  }
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  section.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  if (history.replaceState) history.replaceState(null, "", "#waitlist");
 });

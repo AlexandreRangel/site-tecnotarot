@@ -164,7 +164,7 @@ window.TecnoDecks = (() => {
         </div>
       </div>
 
-      ${""/* "Optional decks for purchase" tier hidden by request (20/12/2026). Kept to restore later:
+      <!-- "Optional decks for purchase" tier shown again by request (22/12/2026, B8). -->
       <div class="deck-tier">
         <div class="tier-head">
           <h3>${esc(t("decks.tierReleased"))}</h3>
@@ -175,7 +175,6 @@ window.TecnoDecks = (() => {
         </div>
         <p class="apple-note">ⓘ ${esc(t("decks.appleUniversal"))}</p>
       </div>
-      */}
 
       ${(tiers.upcoming || []).length ? `<div class="deck-tier">
         <div class="tier-head">

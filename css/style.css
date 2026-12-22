@@ -4954,8 +4954,8 @@ html[dir="rtl"] .waitlist-select {
 /* "Draw my daily card" + post-reading download CTA: tighter horizontal padding */
 #daily-draw-btn,
 #daily-download-cta {
-  padding-left: 0.3rem;
-  padding-right: 0.3rem;
+  padding-left: 1.1rem; /* B7 (22/12/2026): was 0.3rem */
+  padding-right: 1.1rem;
   font-size: 1.094rem; /* 0.96rem x 1.14 */
 }
 /* Header bubbles */
@@ -5112,3 +5112,13 @@ h2, h3 { text-wrap: balance; }
 @keyframes logo-ring-spin {
   to { transform: rotate(315deg); }
 }
+
+/* ===== Bloco B design decisions (22/12/2026) ===== */
+/* B6: while the deck is face-down, center the draw button beside the deck. */
+.daily-layout:has(#daily-panel-drawn.hidden) .daily-panel { align-self: center; }
+/* B7: more horizontal breathing room in the daily card buttons. */
+#daily-draw-btn, #daily-download-cta { padding-inline: 1.1rem; }
+/* B12: slightly smaller hero logo on low laptop screens so the main line shows sooner. */
+@media (min-width: 961px) and (max-height: 860px) { .hero-visual, .logo-stage { max-width: 340px; } }
+/* B2: the final launch banner is a link to the email signup until launch. */
+a.coming-banner { display: block; cursor: pointer; }

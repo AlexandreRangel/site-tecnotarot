@@ -161,7 +161,7 @@ window.TecnoDailyDraw = (() => {
       ? `
       <aside class="ficha-app-note">
         <span class="ficha-app-note-mark" aria-hidden="true">✦</span>
-        <p><a class="ficha-app-note-link" href="#download">${escapeHtml(noticeText)}</a></p>
+        <p><a class="ficha-app-note-link" href="#waitlist">${escapeHtml(noticeText)}</a></p>
       </aside>`
       : "";
 
@@ -236,6 +236,13 @@ window.TecnoDailyDraw = (() => {
     const link = root.querySelector(".ficha-app-note-link");
     if (!link) return;
     link.addEventListener("click", (e) => {
+      // B2: until launch, the reading's app note opens the email signup too.
+      const cta = document.getElementById("daily-download-cta");
+      if (cta && cta.hasAttribute("data-open-waitlist")) {
+        e.preventDefault();
+        cta.click();
+        return;
+      }
       const target = document.getElementById("download");
       if (!target) return;
       e.preventDefault();
@@ -527,6 +534,9 @@ window.TecnoDailyDraw = (() => {
   function bindDownloadCta() {
     const cta = document.getElementById("daily-download-cta");
     if (!cta) return;
+    // B2: until launch the post-draw button links to #waitlist and is handled by
+    // the shared signup opener in js/main.js.
+    if (cta.hasAttribute("data-open-waitlist")) return;
     cta.addEventListener("click", (e) => {
       const target = document.getElementById("download");
       if (!target) return;

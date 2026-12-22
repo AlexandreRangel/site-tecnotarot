@@ -52,6 +52,18 @@
     });
   }
 
+  // Public hook (B2, until launch on January 1st, 2027): store badges, the final
+  // banner and the post-draw button link to #waitlist and open this panel.
+  window.TecnoWaitlist = {
+    open: function (focusEmail) {
+      setOpen(true);
+      if (focusEmail !== false && emailInput) {
+        try { emailInput.focus({ preventScroll: true }); } catch (e) { emailInput.focus(); }
+      }
+    },
+    isOpen: isOpen
+  };
+
   var dictCache = {};
   var enDict = null;
   var userPickedLang = false;
