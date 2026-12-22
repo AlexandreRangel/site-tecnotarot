@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot — Gratis 3D tarot-app, dagens kort & ambient musik",
-    "description": "Gratis tarot-app med 3D-parallaksekort, dagens tarotkort og generativ ambient musik. En kunstners tarot — uden reklamer og uden abonnement.",
-    "keywords": "tarot app, gratis tarot app, tarot offline, dagens tarotkort, 3D tarot, tarotlægning app, Bauhaus tarot, meditativ tarot, generativ ambient musik, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot — Gratis 3D-parallakse tarot-app & generativ musik",
-    "ogDescription": "En kunstners tarot til iOS, Android, Mac og Windows. Gratis app uden reklamer og abonnement — 3D-parallaksekort og generativ ambient musik."
+    "description": "Gratis tarot-app med 3D-parallaksekort, dagens tarotkort og endeløs ambient musik. En kunstners tarot — uden reklamer og uden abonnement.",
+    "keywords": "tarot app, gratis tarot app, tarot offline, dagens tarotkort, 3D tarot, tarotlægning app, Bauhaus tarot, meditativ tarot, endeløs ambient musik, Tecno Tarot, Alexandre Rangel, Techno Tarot",
+    "ogTitle": "Tecno Tarot — Gratis 3D-parallakse tarot-app & endeløs ambient musik",
+    "ogDescription": "En kunstners tarot til iOS, Android, Mac og Windows. Gratis app uden reklamer og abonnement — 3D-parallaksekort og endeløs ambient musik."
   },
   "meta": {
-    "title": "Tecno Tarot — En kunstners tarot med 3D-parallakse & generativ musik",
-    "description": "Tecno Tarot: en kunstners tarot til telefon og computer af computerkunstpioneren Alexandre Rangel. Gratis app uden reklamer og abonnement. 3D-parallaksekort og generativ ambient musik."
+    "title": "Tecno Tarot — En kunstners tarot med 3D-parallakse & endeløs ambient musik",
+    "description": "Tecno Tarot: en kunstners tarot til telefon og computer af computerkunstpioneren Alexandre Rangel. Gratis app uden reklamer og abonnement. 3D-parallaksekort og endeløs ambient musik."
   },
   "nav": {
     "showcase": "3D-parallakse",
     "dailyDraw": "Dagens kort",
-    "sound": "Generativ ambient musik",
+    "sound": "Endeløs ambient musik",
     "decks": "Kortspil",
     "app": "Hvorfor appen",
     "author": "Kunstneren",
@@ -22,9 +22,9 @@
     "skip_to_content": "Gå til indhold"
   },
   "hero": {
-    "eyebrow": "EN INTERAKTIV KUNSTNER-TAROT\n3D-PARALLAKSEKORT OG GENERATIV AMBIENT MUSIK",
+    "eyebrow": "EN INTERAKTIV KUNSTNER-TAROT\n3D-PARALLAKSEKORT OG ENDELØS AMBIENT MUSIK",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: en kunstners tarot til telefon og computer af computerkunstpioneren Alexandre Rangel. Gratis app uden reklamer og abonnement. Kortene får 3D-dybde, når du bevæger telefonen. Hvert kortspil har sin egen generative ambient musik. Kommer snart til iOS, Android, Mac og Windows (01.01.2027)!",
+    "lead": "Tecno Tarot: en kunstners tarot til telefon og computer af computerkunstpioneren Alexandre Rangel. Gratis app uden reklamer og abonnement. Kortene får 3D-dybde, når du bevæger telefonen. Hvert kortspil har sin egen endeløse ambient musik. Kommer snart til iOS, Android, Mac og Windows (01.01.2027)!",
     "ctaDownload": "Hent appen",
     "ctaDraw": "Træk et kort nu",
     "ctaShowcase": "Udforsk 3D-kortspil",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "LIVEMOTOR FRA APPEN",
-    "title": "3D-kort med endeløs generativ musik",
+    "title": "3D-kort med endeløs ambient musik",
     "subtitle": "Bevæg markøren eller vip telefonen for at forskyde de malede dybdeplaner i hver ramme. Hvert kort er komponeret i separate visuelle lag med dynamiske, lokaliserede læsninger på 30 sprog.",
     "gyroEnable": "Aktivér telefonens gyroskop",
     "gyroActive": "Gyroskop aktivt — vip din telefon",
@@ -61,23 +61,23 @@
     "drawnBadge": "Dagens kort",
     "limitNotice": "Du har trukket dagens webkort.",
     "teaserCtaTitle": "Vil du have hele læsningen?",
-    "teaserCtaBody": "Download den komplette gratis app for at få adgang til eksklusive decks, generativ ambientmusik, trækhistorik og meget mere!",
+    "teaserCtaBody": "Download den komplette gratis app for at få adgang til eksklusive decks, endeløs ambientmusik, trækhistorik og meget mere!",
     "teaserCtaButton": "Download den komplette app",
     "majorArcana": "Store Arkana",
     "minorArcana": "Små Arkana",
     "tiltHint": "Bevæg markøren eller vip for at udforske 3D-lagene"
   },
   "sound": {
-    "eyebrow": "GENERATIVT SOUNDTRACK",
-    "title": "Generativ ambient musik & rumlig lyd",
-    "subtitle": "Hvert kortspil i Tecno Tarot har sit eget originale generative soundtrack — komponeret med akustiske og elektroniske CC0-teksturer, der udvikler sig i realtid, så det aldrig gentager sig mekanisk. Den rumlige lyd klinger varmt selv gennem telefon- og laptophøjttalere uden hovedtelefoner.",
+    "eyebrow": "ENDELØST AMBIENT-SOUNDTRACK",
+    "title": "Endeløs ambient musik & rumlig lyd",
+    "subtitle": "Hvert kortspil i Tecno Tarot har sit eget originale endeløse ambient-soundtrack — komponeret med akustiske og elektroniske CC0-teksturer, der udvikler sig i realtid, så det aldrig gentager sig mekanisk. Den rumlige lyd klinger varmt selv gennem telefon- og laptophøjttalere uden hovedtelefoner.",
     "bauhausLiveBadge": "LIVE I DIN BROWSER — WEB AUDIO-MOTOR",
     "bauhausLiveTitle": "Bauhaus-kortspillet ambient musik",
-    "bauhausLiveDesc": "Live generativ ambient musik komponeret af Alexandre Rangel til Bauhaus-kortspillet, et stadigt skiftende atmosfærisk lydlandskab, der aldrig gentager sig og reagerer på kortspillet og øjeblikkets stemning.",
-    "playLive": "Start generativ musik",
-    "stopLive": "Sæt generativ musik på pause",
+    "bauhausLiveDesc": "Endeløs ambient musik, komponeret live af Alexandre Rangel til Bauhaus-kortspillet, et stadigt skiftende atmosfærisk lydlandskab, der aldrig gentager sig og reagerer på kortspillet og øjeblikkets stemning.",
+    "playLive": "Start endeløs ambient musik",
+    "stopLive": "Sæt endeløs ambient musik på pause",
     "liveStatusIdle": "Klar — klik for at skabe et levende Bauhaus-lydbillede",
-    "liveStatusPlaying": "Genereres live i Web Audio…",
+    "liveStatusPlaying": "Afspilles live i Web Audio…",
     "spatialNote": "Rumligt stereofelt — lyder klart gennem højttalere, ingen hovedtelefoner nødvendige."
   },
   "decks": {
@@ -87,7 +87,7 @@
     "tierIncluded": "Gratis kortspil i appen",
     "tierIncludedSub": "Klar offline i samme øjeblik, du installerer Tecno Tarot.",
     "tierReleased": "Valgfrie kortspil til køb",
-    "tierReleasedSub": "Originale verdener på 78 kort med egen 3D-parallakse og generative soundtracks.",
+    "tierReleasedSub": "Originale verdener på 78 kort med egen 3D-parallakse og endeløse ambient-soundtracks.",
     "tierUpcoming": "Næste kortspil på vej",
     "chineseRelease": "Udgivelse 1. januar 2027",
     "cardsCount": "78 kort",
@@ -122,8 +122,8 @@
         "body": "Virker i fly og langt fra nettet. Ingen reklamer, ingen sporing, ingen abonnementer."
       },
       {
-        "title": "Fulde generative lydlandskaber",
-        "body": "Hvert deck spiller sin egen endeløse, udviklende, generative ambientmusik med rumlig højttalergengivelse."
+        "title": "Fyldige, endeløse lydlandskaber",
+        "body": "Hvert deck spiller sin egen endeløse, udviklende ambientmusik med rumlig højttalergengivelse."
       }
     ],
     "comingSoonBanner": "1. januar 2027 til\niOS, Android, Mac og Windows.",

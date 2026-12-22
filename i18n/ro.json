@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot — Aplicație Tarot Gratuită 3D și Tarotul Zilei",
-    "description": "Aplicație de tarot gratuită: cărți 3D cu paralaxă, tarotul zilei și muzică ambientală generativă. Tarot de artist, fără reclame, fără abonament.",
-    "keywords": "aplicație tarot, tarot gratuit, aplicație tarot gratuită, tarot offline, tarotul zilei, carte de tarot zilnică, interpretare tarot, tarot 3D, tarot Bauhaus, muzică ambientală generativă, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot — Aplicație Tarot 3D Gratuită și Muzică Generativă",
-    "ogDescription": "Un tarot de artist pentru iOS, Android, Mac și Windows. Aplicație gratuită, fără reclame și fără abonament — cărți 3D cu paralaxă și muzică ambientală generativă."
+    "description": "Aplicație de tarot gratuită: cărți 3D cu paralaxă, tarotul zilei și muzică ambientală infinită. Tarot de artist, fără reclame, fără abonament.",
+    "keywords": "aplicație tarot, tarot gratuit, aplicație tarot gratuită, tarot offline, tarotul zilei, carte de tarot zilnică, interpretare tarot, tarot 3D, tarot Bauhaus, muzică ambientală infinită, Tecno Tarot, Alexandre Rangel, Techno Tarot",
+    "ogTitle": "Tecno Tarot — Aplicație Tarot 3D Gratuită și Muzică Ambientală Infinită",
+    "ogDescription": "Un tarot de artist pentru iOS, Android, Mac și Windows. Aplicație gratuită, fără reclame și fără abonament — cărți 3D cu paralaxă și muzică ambientală infinită."
   },
   "meta": {
-    "title": "Tecno Tarot — Un tarot de artist cu paralaxă 3D și muzică generativă",
-    "description": "Tecno Tarot: un tarot de artist pentru telefon și desktop, creat de Alexandre Rangel, pionier al artei computaționale. Aplicație gratuită, fără reclame, fără abonament. Cărți 3D cu paralaxă și muzică ambientală generativă."
+    "title": "Tecno Tarot — Un tarot de artist cu paralaxă 3D și muzică ambientală infinită",
+    "description": "Tecno Tarot: un tarot de artist pentru telefon și desktop, creat de Alexandre Rangel, pionier al artei computaționale. Aplicație gratuită, fără reclame, fără abonament. Cărți 3D cu paralaxă și muzică ambientală infinită."
   },
   "nav": {
     "showcase": "Paralaxă 3D",
     "dailyDraw": "Cartea zilei",
-    "sound": "Muzică ambientală generativă",
+    "sound": "Muzică ambientală infinită",
     "decks": "Deck-uri",
     "app": "De ce aplicația",
     "author": "Artistul",
@@ -22,9 +22,9 @@
     "skip_to_content": "Sari la conținut"
   },
   "hero": {
-    "eyebrow": "UN TAROT DE ARTIST INTERACTIV\nCĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ GENERATIVĂ",
+    "eyebrow": "UN TAROT DE ARTIST INTERACTIV\nCĂRȚI 3D CU PARALAXĂ ȘI MUZICĂ AMBIENTALĂ INFINITĂ",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: un tarot de artist pentru telefon și desktop, creat de Alexandre Rangel, pionier al artei computaționale. Aplicație gratuită, fără reclame, fără abonament. Cărțile capătă profunzime 3D pe măsură ce îți miști telefonul. Fiecare deck are propria muzică ambientală generativă. În curând pe iOS, Android, Mac și Windows (1 ianuarie 2027)!",
+    "lead": "Tecno Tarot: un tarot de artist pentru telefon și desktop, creat de Alexandre Rangel, pionier al artei computaționale. Aplicație gratuită, fără reclame, fără abonament. Cărțile capătă profunzime 3D pe măsură ce îți miști telefonul. Fiecare deck are propria muzică ambientală infinită. În curând pe iOS, Android, Mac și Windows (1 ianuarie 2027)!",
     "ctaDownload": "Descarcă aplicația",
     "ctaDraw": "Trage o carte acum",
     "ctaShowcase": "Explorează deck-urile 3D",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "MOTORUL LIVE AL APLICAȚIEI",
-    "title": "Cărți 3D cu muzică generativă fără sfârșit",
+    "title": "Cărți 3D cu muzică ambientală fără sfârșit",
     "subtitle": "Mișcă cursorul sau înclină telefonul pentru a deplasa planurile pictate de profunzime din fiecare cadru. Fiecare carte este compusă din straturi vizuale separate, cu lecturi dinamice localizate în 30 de limbi.",
     "gyroEnable": "Activează giroscopul telefonului",
     "gyroActive": "Giroscop activ — înclină telefonul",
@@ -61,21 +61,21 @@
     "drawnBadge": "Cartea de azi",
     "limitNotice": "Ți-ai tras cartea zilei pe web.",
     "teaserCtaTitle": "Vrei interpretarea completă?",
-    "teaserCtaBody": "Descarcă aplicația gratuită completă pentru a avea acces la deck-uri exclusive, muzică ambientală generativă, istoricul tragerilor și multe altele!",
+    "teaserCtaBody": "Descarcă aplicația gratuită completă pentru a avea acces la deck-uri exclusive, muzică ambientală infinită, istoricul tragerilor și multe altele!",
     "teaserCtaButton": "Descarcă aplicația completă",
     "majorArcana": "Arcane Majore",
     "minorArcana": "Arcane Minore",
     "tiltHint": "Mișcă cursorul sau înclină pentru a explora straturile 3D"
   },
   "sound": {
-    "eyebrow": "COLOANĂ SONORĂ GENERATIVĂ",
-    "title": "Muzică ambientală generativă și audio spațial",
-    "subtitle": "Fiecare deck din Tecno Tarot are propria coloană sonoră generativă originală — compusă din texturi acustice și electronice CC0, care evoluează în timp real și nu se repetă niciodată mecanic. Sunetul spațial rămâne cald chiar și pe difuzoarele telefonului sau laptopului, fără căști.",
+    "eyebrow": "COLOANĂ SONORĂ INFINITĂ",
+    "title": "Muzică ambientală infinită și audio spațial",
+    "subtitle": "Fiecare deck din Tecno Tarot are propria coloană sonoră infinită originală — compusă din texturi acustice și electronice CC0, care evoluează în timp real și nu se repetă niciodată mecanic. Sunetul spațial rămâne cald chiar și pe difuzoarele telefonului sau laptopului, fără căști.",
     "bauhausLiveBadge": "LIVE ÎN BROWSERUL TĂU — MOTOR WEB AUDIO",
     "bauhausLiveTitle": "Deck-ul Bauhaus muzică ambientală",
-    "bauhausLiveDesc": "Muzică ambientală generativă live compusă de Alexandre Rangel pentru Deck-ul Bauhaus, un peisaj sonor atmosferic în continuă schimbare care nu se repetă niciodată, răspunzând deck-ului și stării momentului.",
-    "playLive": "Pornește muzica generativă",
-    "stopLive": "Pune pauză muzicii generative",
+    "bauhausLiveDesc": "Muzică ambientală infinită live compusă de Alexandre Rangel pentru Deck-ul Bauhaus, un peisaj sonor atmosferic în continuă schimbare care nu se repetă niciodată, răspunzând deck-ului și stării momentului.",
+    "playLive": "Pornește muzica ambientală infinită",
+    "stopLive": "Pune pauză muzicii ambientale infinite",
     "liveStatusIdle": "Pregătit — apasă pentru a genera live peisajul sonor Bauhaus",
     "liveStatusPlaying": "Se generează live în Web Audio…",
     "spatialNote": "Câmp stereo spațial — se aude clar pe difuzoare, fără să fie nevoie de căști."
@@ -87,7 +87,7 @@
     "tierIncluded": "Deck-uri gratuite incluse în aplicație",
     "tierIncludedSub": "Disponibile offline din clipa în care instalezi Tecno Tarot.",
     "tierReleased": "Deck-uri opționale de cumpărat",
-    "tierReleasedSub": "Lumi originale de 78 de cărți, cu paralaxă 3D dedicată și coloane sonore generative.",
+    "tierReleasedSub": "Lumi originale de 78 de cărți, cu paralaxă 3D dedicată și coloane sonore infinite.",
     "tierUpcoming": "Următorul deck lansat",
     "chineseRelease": "Lansare 1 ianuarie 2027",
     "cardsCount": "78 de cărți",
@@ -122,8 +122,8 @@
         "body": "Funcționează în avion și departe de rețea. Zero reclame, zero urmărire, zero abonamente."
       },
       {
-        "title": "Peisaje sonore generative complete",
-        "body": "Fiecare deck redă propria muzică ambientală generativă fără sfârșit, în continuă evoluție, cu randare spațială a sunetului."
+        "title": "Peisaje sonore infinite complete",
+        "body": "Fiecare deck redă propria muzică ambientală fără sfârșit, în continuă evoluție, cu randare spațială a sunetului."
       }
     ],
     "comingSoonBanner": "1 ianuarie 2027 pe\niOS, Android, Mac și Windows.",

@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot — App Tarocchi Gratis 3D, Carta del Giorno e Musica",
-    "description": "App di tarocchi gratis con carte 3D in parallasse, carta del giorno e musica ambient generativa. Tarocchi d'artista, senza pubblicità né abbonamenti.",
-    "keywords": "app tarocchi gratis, tarocchi gratis, tarocchi offline, carta del giorno tarocchi, tarocchi 3D, app lettura tarocchi, tarocchi Bauhaus, musica ambient generativa, tarocchi d'artista, tarocchi meditativi, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot — App Tarocchi Gratis con Carte 3D e Musica Generativa",
-    "ogDescription": "Tarocchi d'artista per iOS, Android, Mac e Windows. App gratuita, senza pubblicità né abbonamenti: carte 3D in parallasse e musica ambient generativa."
+    "description": "App di tarocchi gratis con carte 3D in parallasse, carta del giorno e musica ambient infinita. Tarocchi d'artista, senza pubblicità né abbonamenti.",
+    "keywords": "app tarocchi gratis, tarocchi gratis, tarocchi offline, carta del giorno tarocchi, tarocchi 3D, app lettura tarocchi, tarocchi Bauhaus, musica ambient infinita, tarocchi d'artista, tarocchi meditativi, Tecno Tarot, Alexandre Rangel, Techno Tarot",
+    "ogTitle": "Tecno Tarot — App Tarocchi Gratis con Carte 3D e Musica Ambient Infinita",
+    "ogDescription": "Tarocchi d'artista per iOS, Android, Mac e Windows. App gratuita, senza pubblicità né abbonamenti: carte 3D in parallasse e musica ambient infinita."
   },
   "meta": {
-    "title": "Tecno Tarot — Tarocchi d'Artista con Parallasse 3D e Musica Generativa",
-    "description": "Tecno Tarot: tarocchi d'artista per smartphone e desktop, creati dal pioniere dell'arte computazionale Alexandre Rangel. App gratuita, senza pubblicità né abbonamenti. Carte 3D in parallasse e musica ambient generativa."
+    "title": "Tecno Tarot — Tarocchi d'Artista con Parallasse 3D e Musica Ambient Infinita",
+    "description": "Tecno Tarot: tarocchi d'artista per smartphone e desktop, creati dal pioniere dell'arte computazionale Alexandre Rangel. App gratuita, senza pubblicità né abbonamenti. Carte 3D in parallasse e musica ambient infinita."
   },
   "nav": {
     "showcase": "Parallasse 3D",
     "dailyDraw": "Carta del giorno",
-    "sound": "Musica ambient generativa",
+    "sound": "Musica ambient infinita",
     "decks": "Mazzi",
     "app": "Perché l'app",
     "author": "L'artista",
@@ -22,9 +22,9 @@
     "skip_to_content": "Vai al contenuto"
   },
   "hero": {
-    "eyebrow": "TAROCCHI D'ARTISTA INTERATTIVI\nCARTE 3D IN PARALLASSE E MUSICA AMBIENT GENERATIVA",
+    "eyebrow": "TAROCCHI D'ARTISTA INTERATTIVI\nCARTE 3D IN PARALLASSE E MUSICA AMBIENT INFINITA",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: tarocchi d'artista per smartphone e desktop, creati dal pioniere dell'arte computazionale Alexandre Rangel. App gratuita, senza pubblicità né abbonamenti. Le carte acquistano profondità 3D mentre muovi il telefono. Ogni mazzo ha la propria musica ambient generativa. In arrivo su iOS, Android, Mac e Windows (1 gennaio 2027)!",
+    "lead": "Tecno Tarot: tarocchi d'artista per smartphone e desktop, creati dal pioniere dell'arte computazionale Alexandre Rangel. App gratuita, senza pubblicità né abbonamenti. Le carte acquistano profondità 3D mentre muovi il telefono. Ogni mazzo ha la propria musica ambient infinita. In arrivo su iOS, Android, Mac e Windows (1 gennaio 2027)!",
     "ctaDownload": "Scarica l'app",
     "ctaDraw": "Pesca una carta ora",
     "ctaShowcase": "Esplora i mazzi 3D",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "MOTORE DAL VIVO DELL'APP",
-    "title": "Carte 3D con musica generativa infinita",
+    "title": "Carte 3D con musica ambient infinita",
     "subtitle": "Muovi il cursore o inclina il telefono per spostare i piani di profondità dipinti all'interno di ogni cornice. Ogni carta è composta da livelli visivi separati, con letture dinamiche localizzate in 30 lingue.",
     "gyroEnable": "Attiva il giroscopio del telefono",
     "gyroActive": "Giroscopio attivo — inclina il telefono",
@@ -61,21 +61,21 @@
     "drawnBadge": "La carta di oggi",
     "limitNotice": "Hai già pescato la tua carta web di oggi.",
     "teaserCtaTitle": "Vuoi la lettura completa?",
-    "teaserCtaBody": "Scarica l'app gratuita completa per accedere a mazzi esclusivi, musica ambient generativa, storico delle estrazioni e altro ancora!",
+    "teaserCtaBody": "Scarica l'app gratuita completa per accedere a mazzi esclusivi, musica ambient infinita, storico delle estrazioni e altro ancora!",
     "teaserCtaButton": "Scarica l'app completa",
     "majorArcana": "Arcani Maggiori",
     "minorArcana": "Arcani Minori",
     "tiltHint": "Muovi il puntatore o inclina per esplorare i livelli 3D"
   },
   "sound": {
-    "eyebrow": "COLONNA SONORA GENERATIVA",
-    "title": "Musica ambient generativa e audio spaziale",
-    "subtitle": "Ogni mazzo di Tecno Tarot ha la propria colonna sonora generativa originale — composta con texture acustiche ed elettroniche CC0, in continua evoluzione in tempo reale così da non ripetersi mai in modo meccanico. L'audio spaziale suona caldo anche dagli altoparlanti di telefono e laptop, senza cuffie.",
+    "eyebrow": "COLONNA SONORA INFINITA",
+    "title": "Musica ambient infinita e audio spaziale",
+    "subtitle": "Ogni mazzo di Tecno Tarot ha la propria colonna sonora infinita originale — composta con texture acustiche ed elettroniche CC0, in continua evoluzione in tempo reale così da non ripetersi mai in modo meccanico. L'audio spaziale suona caldo anche dagli altoparlanti di telefono e laptop, senza cuffie.",
     "bauhausLiveBadge": "DAL VIVO NEL TUO BROWSER — MOTORE WEB AUDIO",
     "bauhausLiveTitle": "Mazzo Bauhaus musica ambient",
-    "bauhausLiveDesc": "Musica ambient generativa dal vivo composta da Alexandre Rangel per il Mazzo Bauhaus, un paesaggio sonoro d'atmosfera in continua trasformazione che non si ripete mai, che risponde al mazzo e al clima del momento.",
-    "playLive": "Avvia la musica generativa",
-    "stopLive": "Metti in pausa la musica generativa",
+    "bauhausLiveDesc": "Musica ambient infinita dal vivo composta da Alexandre Rangel per il Mazzo Bauhaus, un paesaggio sonoro d'atmosfera in continua trasformazione che non si ripete mai, che risponde al mazzo e al clima del momento.",
+    "playLive": "Avvia la musica ambient infinita",
+    "stopLive": "Metti in pausa la musica ambient infinita",
     "liveStatusIdle": "Pronto — clicca per generare dal vivo il paesaggio sonoro Bauhaus",
     "liveStatusPlaying": "Generazione dal vivo in Web Audio…",
     "spatialNote": "Campo stereo spaziale — suona nitido dagli altoparlanti, senza bisogno di cuffie."
@@ -87,7 +87,7 @@
     "tierIncluded": "Mazzi gratuiti inclusi nell'app",
     "tierIncludedSub": "Disponibili offline appena installi Tecno Tarot.",
     "tierReleased": "Mazzi opzionali da acquistare",
-    "tierReleasedSub": "Mondi originali da 78 carte con parallasse 3D dedicata e colonne sonore generative.",
+    "tierReleasedSub": "Mondi originali da 78 carte con parallasse 3D dedicata e colonne sonore infinite.",
     "tierUpcoming": "Prossimo mazzo in uscita",
     "chineseRelease": "Uscita 1° gennaio 2027",
     "cardsCount": "78 carte",
@@ -122,8 +122,8 @@
         "body": "Funziona in aereo e lontano dalla rete. Zero pubblicità, zero tracciamento, zero abbonamenti."
       },
       {
-        "title": "Paesaggi sonori generativi completi",
-        "body": "Ogni mazzo riproduce la propria musica ambient generativa infinita, in evoluzione, con audio spaziale reso dagli altoparlanti."
+        "title": "Paesaggi sonori infiniti e completi",
+        "body": "Ogni mazzo riproduce la propria musica ambient infinita, in evoluzione, con audio spaziale reso dagli altoparlanti."
       }
     ],
     "comingSoonBanner": "1° gennaio 2027 su\niOS, Android, Mac e Windows.",

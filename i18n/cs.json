@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot — 3D tarot zdarma, karta dne a ambientní hudba",
-    "description": "Tarot aplikace zdarma: 3D karty s paralaxou, tarotová karta dne a generativní ambientní hudba. Tarot umělce — bez reklam a bez předplatného.",
+    "description": "Tarot aplikace zdarma: 3D karty s paralaxou, tarotová karta dne a nekonečná ambientní hudba. Tarot umělce — bez reklam a bez předplatného.",
     "keywords": "tarot aplikace, tarot zdarma, výklad karet zdarma, tarot offline, karta dne, tarotová karta dne, 3D tarot, výklad tarotu aplikace, Bauhaus tarot, meditační ambientní hudba, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot — 3D tarot aplikace zdarma a generativní hudba",
-    "ogDescription": "Tarot umělce pro iOS, Android, Mac a Windows. Aplikace zdarma, bez reklam a předplatného — 3D karty s paralaxou a generativní ambientní hudba."
+    "ogTitle": "Tecno Tarot — 3D tarot aplikace zdarma a nekonečná ambientní hudba",
+    "ogDescription": "Tarot umělce pro iOS, Android, Mac a Windows. Aplikace zdarma, bez reklam a předplatného — 3D karty s paralaxou a nekonečná ambientní hudba."
   },
   "meta": {
-    "title": "Tecno Tarot — tarot umělce s 3D paralaxou a generativní hudbou",
-    "description": "Tecno Tarot: tarot umělce pro telefon i počítač, který vytvořil Alexandre Rangel, průkopník počítačového umění. Aplikace zdarma, bez reklam a předplatného. 3D karty s paralaxou a generativní ambientní hudba."
+    "title": "Tecno Tarot — tarot umělce s 3D paralaxou a nekonečnou ambientní hudbou",
+    "description": "Tecno Tarot: tarot umělce pro telefon i počítač, který vytvořil Alexandre Rangel, průkopník počítačového umění. Aplikace zdarma, bez reklam a předplatného. 3D karty s paralaxou a nekonečná ambientní hudba."
   },
   "nav": {
     "showcase": "3D paralaxa",
     "dailyDraw": "Karta dne",
-    "sound": "Generativní ambientní hudba",
+    "sound": "Nekonečná ambientní hudba",
     "decks": "Sady karet",
     "app": "Proč aplikace",
     "author": "Umělec",
@@ -22,9 +22,9 @@
     "skip_to_content": "Přeskočit na obsah"
   },
   "hero": {
-    "eyebrow": "INTERAKTIVNÍ TAROT UMĚLCE\n3D KARTY S PARALAXOU A GENERATIVNÍ AMBIENTNÍ HUDBA",
+    "eyebrow": "INTERAKTIVNÍ TAROT UMĚLCE\n3D KARTY S PARALAXOU A NEKONEČNÁ AMBIENTNÍ HUDBA",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot je tarot umělce pro telefon i počítač — vytvořil ho Alexandre Rangel, průkopník počítačového umění. Aplikace zdarma, bez reklam a bez předplatného. Když pohnete telefonem, karty získají 3D hloubku. Každá sada karet má vlastní generativní ambientní hudbu. Již brzy pro iOS, Android, Mac a Windows (1. ledna 2027)!",
+    "lead": "Tecno Tarot je tarot umělce pro telefon i počítač — vytvořil ho Alexandre Rangel, průkopník počítačového umění. Aplikace zdarma, bez reklam a bez předplatného. Když pohnete telefonem, karty získají 3D hloubku. Každá sada karet má vlastní nekonečnou ambientní hudbu. Již brzy pro iOS, Android, Mac a Windows (1. ledna 2027)!",
     "ctaDownload": "Stáhnout aplikaci",
     "ctaDraw": "Vytáhnout kartu hned teď",
     "ctaShowcase": "Prozkoumat 3D sady karet",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "ŽIVÝ ENGINE PŘÍMO Z APLIKACE",
-    "title": "3D karty s nekonečnou generativní hudbou",
+    "title": "3D karty s nekonečnou ambientní hudbou",
     "subtitle": "Pohybujte kurzorem nebo nakloňte telefon a malované hloubkové plány uvnitř každého rámu se posunou. Každá karta je složena z oddělených vizuálních vrstev s dynamickými lokalizovanými výklady ve 30 jazycích.",
     "gyroEnable": "Zapnout gyroskop telefonu",
     "gyroActive": "Gyroskop je aktivní — nakloňte telefon",
@@ -61,23 +61,23 @@
     "drawnBadge": "Dnešní karta",
     "limitNotice": "Dnešní webovou kartu už máte.",
     "teaserCtaTitle": "Chcete celý výklad?",
-    "teaserCtaBody": "Stáhněte si kompletní aplikaci zdarma a získejte přístup k dalším balíčkům, generativní ambientní hudbě, historii tahů a dalším funkcím!",
+    "teaserCtaBody": "Stáhněte si kompletní aplikaci zdarma a získejte přístup k dalším balíčkům, nekonečné ambientní hudbě, historii tahů a dalším funkcím!",
     "teaserCtaButton": "Stáhnout kompletní aplikaci",
     "majorArcana": "Velká arkána",
     "minorArcana": "Malá arkána",
     "tiltHint": "Pohněte kurzorem nebo nakloňte zařízení a prozkoumejte 3D vrstvy"
   },
   "sound": {
-    "eyebrow": "GENERATIVNÍ SOUNDTRACK",
-    "title": "Generativní ambientní hudba a prostorový zvuk",
-    "subtitle": "Každá sada karet v Tecno Tarot má vlastní originální generativní soundtrack — složený z akustických a elektronických textur CC0, který se vyvíjí v reálném čase, takže se nikdy mechanicky neopakuje. Prostorový zvuk zní vřele i z reproduktorů telefonu a notebooku, bez sluchátek.",
+    "eyebrow": "NEKONEČNÝ AMBIENTNÍ SOUNDTRACK",
+    "title": "Nekonečná ambientní hudba a prostorový zvuk",
+    "subtitle": "Každá sada karet v Tecno Tarot má vlastní originální nekonečný ambientní soundtrack — složený z akustických a elektronických textur CC0, který se vyvíjí v reálném čase, takže se nikdy mechanicky neopakuje. Prostorový zvuk zní vřele i z reproduktorů telefonu a notebooku, bez sluchátek.",
     "bauhausLiveBadge": "ŽIVĚ VE VAŠEM PROHLÍŽEČI — WEB AUDIO ENGINE",
     "bauhausLiveTitle": "Sada Bauhaus ambientní hudba",
-    "bauhausLiveDesc": "Živá generativní ambientní hudba, kterou složil Alexandre Rangel pro sadu Bauhaus, neustále se proměňující zvuková krajina atmosféry, která se nikdy neopakuje a reaguje na sadu i náladu okamžiku.",
-    "playLive": "Spustit generativní hudbu",
-    "stopLive": "Pozastavit generativní hudbu",
+    "bauhausLiveDesc": "Nekonečná ambientní hudba, kterou živě složil Alexandre Rangel pro sadu Bauhaus, neustále se proměňující zvuková krajina atmosféry, která se nikdy neopakuje a reaguje na sadu i náladu okamžiku.",
+    "playLive": "Spustit nekonečnou ambientní hudbu",
+    "stopLive": "Pozastavit nekonečnou ambientní hudbu",
     "liveStatusIdle": "Připraveno — klikněte a vytvořte živou zvukovou krajinu Bauhaus",
-    "liveStatusPlaying": "Živě generováno ve Web Audio…",
+    "liveStatusPlaying": "Živě přehráváno ve Web Audio…",
     "spatialNote": "Prostorové stereo pole — zní zřetelně i z reproduktorů, sluchátka nejsou potřeba."
   },
   "decks": {
@@ -87,7 +87,7 @@
     "tierIncluded": "Bezplatné sady v aplikaci",
     "tierIncludedSub": "Připravené offline hned po instalaci Tecno Tarot.",
     "tierReleased": "Volitelné sady ke koupi",
-    "tierReleasedSub": "Originální světy o 78 kartách s vlastní 3D paralaxou a generativními soundtracky.",
+    "tierReleasedSub": "Originální světy o 78 kartách s vlastní 3D paralaxou a nekonečnými ambientními soundtracky.",
     "tierUpcoming": "Další vydání sady",
     "chineseRelease": "Vydání 1. ledna 2027",
     "cardsCount": "78 karet",
@@ -122,8 +122,8 @@
         "body": "Funguje v letadle i mimo civilizaci. Žádné reklamy, žádné sledování, žádné předplatné."
       },
       {
-        "title": "Plnohodnotné generativní zvukové krajiny",
-        "body": "Každý balíček hraje vlastní, nekonečnou a neustále se vyvíjející generativní ambientní hudbu s prostorovým zvukem."
+        "title": "Plnohodnotné nekonečné zvukové krajiny",
+        "body": "Každý balíček hraje vlastní, nekonečnou a neustále se vyvíjející ambientní hudbu s prostorovým zvukem."
       }
     ],
     "comingSoonBanner": "1. ledna 2027 pro\niOS, Android, Mac a Windows.",

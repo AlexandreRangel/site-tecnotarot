@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot – Kostenlose 3D-Tarot-App, Tageskarte & Ambient-Musik",
-    "description": "Kostenlose Tarot-App: 3D-Parallax-Karten, Tageskarte ziehen und generative Ambient-Musik. Ein Künstler-Tarot – ohne Werbung, ohne Abo.",
-    "keywords": "Tarot App kostenlos, Tarot offline, Tageskarte Tarot, Tarotkarten ziehen, 3D Tarot, Bauhaus Tarot, Tarot Meditation, generative Ambient-Musik, Künstler-Tarot, Tecno Tarot, Alexandre Rangel, tarot app android, tarot app ios, Techno Tarot",
-    "ogTitle": "Tecno Tarot – Kostenlose 3D-Parallax-Tarot-App & generative Musik",
-    "ogDescription": "Ein Künstler-Tarot für iOS, Android, Mac und Windows. Kostenlos, ohne Werbung, ohne Abo – 3D-Parallax-Karten und generative Ambient-Musik."
+    "description": "Kostenlose Tarot-App: 3D-Parallax-Karten, Tageskarte ziehen und endlose Ambient-Musik. Ein Künstler-Tarot – ohne Werbung, ohne Abo.",
+    "keywords": "Tarot App kostenlos, Tarot offline, Tageskarte Tarot, Tarotkarten ziehen, 3D Tarot, Bauhaus Tarot, Tarot Meditation, endlose Ambient-Musik, Künstler-Tarot, Tecno Tarot, Alexandre Rangel, tarot app android, tarot app ios, Techno Tarot",
+    "ogTitle": "Tecno Tarot – Kostenlose 3D-Parallax-Tarot-App & endlose Ambient-Musik",
+    "ogDescription": "Ein Künstler-Tarot für iOS, Android, Mac und Windows. Kostenlos, ohne Werbung, ohne Abo – 3D-Parallax-Karten und endlose Ambient-Musik."
   },
   "meta": {
-    "title": "Tecno Tarot – Ein Künstler-Tarot mit 3D-Parallax & generativer Musik",
-    "description": "Tecno Tarot: ein Künstler-Tarot für Smartphone und Desktop vom Pionier der Computerkunst Alexandre Rangel. Kostenlose App, ohne Werbung, ohne Abo. 3D-Parallax-Karten und generative Ambient-Musik."
+    "title": "Tecno Tarot – Ein Künstler-Tarot mit 3D-Parallax & endloser Ambient-Musik",
+    "description": "Tecno Tarot: ein Künstler-Tarot für Smartphone und Desktop vom Pionier der Computerkunst Alexandre Rangel. Kostenlose App, ohne Werbung, ohne Abo. 3D-Parallax-Karten und endlose Ambient-Musik."
   },
   "nav": {
     "showcase": "3D-Parallax",
     "dailyDraw": "Tageskarte",
-    "sound": "Generative Ambient-Musik",
+    "sound": "Endlose Ambient-Musik",
     "decks": "Decks",
     "app": "Warum die App",
     "author": "Der Künstler",
@@ -22,9 +22,9 @@
     "skip_to_content": "Zum Inhalt springen"
   },
   "hero": {
-    "eyebrow": "EIN INTERAKTIVES KÜNSTLER-TAROT\n3D-PARALLAX-KARTEN UND GENERATIVE AMBIENT-MUSIK",
+    "eyebrow": "EIN INTERAKTIVES KÜNSTLER-TAROT\n3D-PARALLAX-KARTEN UND ENDLOSE AMBIENT-MUSIK",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: ein Künstler-Tarot für Smartphone und Desktop vom Pionier der Computerkunst Alexandre Rangel. Kostenlose App, ohne Werbung, ohne Abo. Die Karten gewinnen räumliche Tiefe, sobald du dein Smartphone bewegst. Jedes Deck hat seine eigene generative Ambient-Musik. Bald erhältlich für iOS, Android, Mac und Windows (1. Januar 2027)!",
+    "lead": "Tecno Tarot: ein Künstler-Tarot für Smartphone und Desktop vom Pionier der Computerkunst Alexandre Rangel. Kostenlose App, ohne Werbung, ohne Abo. Die Karten gewinnen räumliche Tiefe, sobald du dein Smartphone bewegst. Jedes Deck hat seine eigene endlose Ambient-Musik. Bald erhältlich für iOS, Android, Mac und Windows (1. Januar 2027)!",
     "ctaDownload": "App herunterladen",
     "ctaDraw": "Jetzt eine Karte ziehen",
     "ctaShowcase": "3D-Decks entdecken",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "LIVE-ENGINE AUS DER APP",
-    "title": "3D-Karten mit endloser generativer Musik",
+    "title": "3D-Karten mit endloser Ambient-Musik",
     "subtitle": "Bewege den Cursor oder neige dein Smartphone, um die gemalten Tiefenebenen in jedem Bild zu verschieben. Jede Karte ist aus separaten Bildebenen komponiert, mit dynamischen Deutungen, lokalisiert in 30 Sprachen.",
     "gyroEnable": "Gyroskop des Smartphones aktivieren",
     "gyroActive": "Gyroskop aktiv – neige dein Smartphone",
@@ -61,21 +61,21 @@
     "drawnBadge": "Karte des Tages",
     "limitNotice": "Du hast deine Web-Tageskarte bereits gezogen.",
     "teaserCtaTitle": "Möchtest du die ganze Deutung?",
-    "teaserCtaBody": "Lade die komplette kostenlose App herunter und erhalte Zugang zu exklusiven Decks, generativer Ambient-Musik, dem Verlauf deiner Ziehungen und mehr!",
+    "teaserCtaBody": "Lade die komplette kostenlose App herunter und erhalte Zugang zu exklusiven Decks, endloser Ambient-Musik, dem Verlauf deiner Ziehungen und mehr!",
     "teaserCtaButton": "Komplette App herunterladen",
     "majorArcana": "Große Arkana",
     "minorArcana": "Kleine Arkana",
     "tiltHint": "Zeiger bewegen oder Gerät neigen, um die 3D-Ebenen zu erkunden"
   },
   "sound": {
-    "eyebrow": "GENERATIVER SOUNDTRACK",
-    "title": "Generative Ambient-Musik & räumlicher Klang",
-    "subtitle": "Jedes Deck in Tecno Tarot hat seinen eigenen, originalen generativen Soundtrack – komponiert aus akustischen und elektronischen CC0-Texturen, die sich in Echtzeit wandeln und nie mechanisch wiederholen. Der räumliche Klang entfaltet sich warm, auch über Smartphone- und Laptop-Lautsprecher, ganz ohne Kopfhörer.",
+    "eyebrow": "ENDLOSER AMBIENT-SOUNDTRACK",
+    "title": "Endlose Ambient-Musik & räumlicher Klang",
+    "subtitle": "Jedes Deck in Tecno Tarot hat seinen eigenen, originalen endlosen Ambient-Soundtrack – komponiert aus akustischen und elektronischen CC0-Texturen, die sich in Echtzeit wandeln und nie mechanisch wiederholen. Der räumliche Klang entfaltet sich warm, auch über Smartphone- und Laptop-Lautsprecher, ganz ohne Kopfhörer.",
     "bauhausLiveBadge": "LIVE IN DEINEM BROWSER – WEB-AUDIO-ENGINE",
     "bauhausLiveTitle": "Bauhaus-Deck Ambient-Musik",
-    "bauhausLiveDesc": "Live generierte Ambient-Musik, komponiert von Alexandre Rangel für das Bauhaus-Deck, eine sich stetig wandelnde atmosphärische Klanglandschaft, die sich nie wiederholt und auf das Deck und die Stimmung des Augenblicks reagiert.",
-    "playLive": "Generative Musik starten",
-    "stopLive": "Generative Musik pausieren",
+    "bauhausLiveDesc": "Endlose Ambient-Musik, live komponiert von Alexandre Rangel für das Bauhaus-Deck, eine sich stetig wandelnde atmosphärische Klanglandschaft, die sich nie wiederholt und auf das Deck und die Stimmung des Augenblicks reagiert.",
+    "playLive": "Endlose Ambient-Musik starten",
+    "stopLive": "Endlose Ambient-Musik pausieren",
     "liveStatusIdle": "Bereit – klicke, um die Bauhaus-Klanglandschaft live zu erzeugen",
     "liveStatusPlaying": "Wird live in Web Audio erzeugt …",
     "spatialNote": "Räumliches Stereofeld – klingt klar über Lautsprecher, keine Kopfhörer nötig."
@@ -87,7 +87,7 @@
     "tierIncluded": "Kostenlose Decks in der App",
     "tierIncludedSub": "Sofort offline verfügbar, sobald du Tecno Tarot installierst.",
     "tierReleased": "Optionale Decks zum Kauf",
-    "tierReleasedSub": "Originale Welten mit 78 Karten, eigener 3D-Parallax-Gestaltung und generativen Soundtracks.",
+    "tierReleasedSub": "Originale Welten mit 78 Karten, eigener 3D-Parallax-Gestaltung und endlosen Ambient-Soundtracks.",
     "tierUpcoming": "Nächstes Deck",
     "chineseRelease": "Veröffentlichung 1. Januar 2027",
     "cardsCount": "78 Karten",
@@ -122,8 +122,8 @@
         "body": "Funktioniert im Flugzeug und abseits jedes Netzes. Keine Werbung, kein Tracking, keine Abos."
       },
       {
-        "title": "Generative Klanglandschaften",
-        "body": "Jedes Deck spielt seine eigene, endlose, sich stetig wandelnde generative Ambient-Musik mit räumlicher Lautsprecherwiedergabe."
+        "title": "Endlose Ambient-Klanglandschaften",
+        "body": "Jedes Deck spielt seine eigene, endlose, sich stetig wandelnde Ambient-Musik mit räumlicher Lautsprecherwiedergabe."
       }
     ],
     "comingSoonBanner": "1. Januar 2027 für\niOS, Android, Mac und Windows.",

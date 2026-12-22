@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot – Ingyenes 3D tarot app, napi lap és ambient zene",
-    "description": "Ingyenes tarot alkalmazás 3D parallaxos lapokkal, napi tarot kártyahúzással és generatív ambient zenével. Művészi tarot – reklám és előfizetés nélkül.",
-    "keywords": "tarot app, ingyenes tarot alkalmazás, ingyenes tarot kártya, offline tarot, napi tarot kártya, 3D tarot pakli, tarot kártyavetés app, Bauhaus tarot, meditatív tarot, generatív ambient zene, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot – Ingyenes 3D parallax tarot app és generatív zene",
-    "ogDescription": "Egy művész tarotja iOS-re, Androidra, Macre és Windowsra. Ingyenes app reklámok és előfizetés nélkül – 3D parallax lapok és generatív ambient zene."
+    "description": "Ingyenes tarot alkalmazás 3D parallaxos lapokkal, napi tarot kártyahúzással és végtelen ambient zenével. Művészi tarot – reklám és előfizetés nélkül.",
+    "keywords": "tarot app, ingyenes tarot alkalmazás, ingyenes tarot kártya, offline tarot, napi tarot kártya, 3D tarot pakli, tarot kártyavetés app, Bauhaus tarot, meditatív tarot, végtelen ambient zene, Tecno Tarot, Alexandre Rangel, Techno Tarot",
+    "ogTitle": "Tecno Tarot – Ingyenes 3D parallax tarot app és végtelen ambient zene",
+    "ogDescription": "Egy művész tarotja iOS-re, Androidra, Macre és Windowsra. Ingyenes app reklámok és előfizetés nélkül – 3D parallax lapok és végtelen ambient zene."
   },
   "meta": {
-    "title": "Tecno Tarot – Egy művész tarotja 3D parallaxszal és generatív zenével",
-    "description": "Tecno Tarot: egy művész tarotja telefonra és számítógépre – Alexandre Rangel, a számítógépes művészet úttörőjének alkotása. Ingyenes app, reklámok és előfizetés nélkül. 3D parallax lapok és generatív ambient zene."
+    "title": "Tecno Tarot – Egy művész tarotja 3D parallaxszal és végtelen ambient zenével",
+    "description": "Tecno Tarot: egy művész tarotja telefonra és számítógépre – Alexandre Rangel, a számítógépes művészet úttörőjének alkotása. Ingyenes app, reklámok és előfizetés nélkül. 3D parallax lapok és végtelen ambient zene."
   },
   "nav": {
     "showcase": "3D parallax",
     "dailyDraw": "Napi lap",
-    "sound": "Generatív ambient zene",
+    "sound": "Végtelen ambient zene",
     "decks": "Paklik",
     "app": "Miért az app?",
     "author": "A művész",
@@ -22,9 +22,9 @@
     "skip_to_content": "Ugrás a tartalomhoz"
   },
   "hero": {
-    "eyebrow": "EGY MŰVÉSZ INTERAKTÍV TAROTJA\n3D PARALLAX LAPOK ÉS GENERATÍV AMBIENT ZENE",
+    "eyebrow": "EGY MŰVÉSZ INTERAKTÍV TAROTJA\n3D PARALLAX LAPOK ÉS VÉGTELEN AMBIENT ZENE",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: egy művész tarotja telefonra és számítógépre – Alexandre Rangel, a számítógépes művészet úttörőjének alkotása. Ingyenes app, reklámok és előfizetés nélkül. A lapok 3D mélységet kapnak, ahogy mozgatod a telefonod. Minden paklinak saját generatív ambient zenéje van. Hamarosan iOS-re, Androidra, Macre és Windowsra (2027. január 1.)!",
+    "lead": "Tecno Tarot: egy művész tarotja telefonra és számítógépre – Alexandre Rangel, a számítógépes művészet úttörőjének alkotása. Ingyenes app, reklámok és előfizetés nélkül. A lapok 3D mélységet kapnak, ahogy mozgatod a telefonod. Minden paklinak saját végtelen ambient zenéje van. Hamarosan iOS-re, Androidra, Macre és Windowsra (2027. január 1.)!",
     "ctaDownload": "Töltsd le az appot",
     "ctaDraw": "Húzz most egy lapot",
     "ctaShowcase": "Fedezd fel a 3D paklikat",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "ÉLŐ MOTOR AZ ALKALMAZÁSBÓL",
-    "title": "3D lapok végtelen generatív zenével",
+    "title": "3D lapok végtelen ambient zenével",
     "subtitle": "Mozgasd a kurzort vagy döntsd meg a telefonod, és a festett mélységi síkok elmozdulnak minden képkockán belül. Minden lap külön vizuális rétegekből épül fel, dinamikus, lokalizált olvasatokkal 30 nyelven.",
     "gyroEnable": "Telefon giroszkópjának bekapcsolása",
     "gyroActive": "Giroszkóp aktív – döntsd meg a telefonod",
@@ -61,23 +61,23 @@
     "drawnBadge": "A mai lap",
     "limitNotice": "Ma már kihúztad a napi webes lapodat.",
     "teaserCtaTitle": "Szeretnéd a teljes értelmezést?",
-    "teaserCtaBody": "Töltsd le a teljes ingyenes alkalmazást, hogy hozzáférj az exkluzív paklikhoz, a generatív ambient zenéhez, a húzási előzményekhez és még sok máshoz!",
+    "teaserCtaBody": "Töltsd le a teljes ingyenes alkalmazást, hogy hozzáférj az exkluzív paklikhoz, a végtelen ambient zenéhez, a húzási előzményekhez és még sok máshoz!",
     "teaserCtaButton": "Töltsd le a teljes alkalmazást",
     "majorArcana": "Nagy Arkánum",
     "minorArcana": "Kis Arkánum",
     "tiltHint": "Mozgasd a mutatót vagy döntsd meg a készüléket a 3D rétegek felfedezéséhez"
   },
   "sound": {
-    "eyebrow": "GENERATÍV HANGSÁV",
-    "title": "Generatív ambient zene és térhatású hang",
-    "subtitle": "A Tecno Tarot minden paklija saját, eredeti generatív hangsávval rendelkezik – CC0 akusztikus és elektronikus textúrákból komponálva, valós időben alakulva, így sosem ismétlődik gépiesen. A térhatású hang meleg tónusban szól telefon és laptop hangszóróin is, fejhallgató nélkül.",
+    "eyebrow": "VÉGTELEN AMBIENT HANGSÁV",
+    "title": "Végtelen ambient zene és térhatású hang",
+    "subtitle": "A Tecno Tarot minden paklija saját, eredeti végtelen ambient hangsávval rendelkezik – CC0 akusztikus és elektronikus textúrákból komponálva, valós időben alakulva, így sosem ismétlődik gépiesen. A térhatású hang meleg tónusban szól telefon és laptop hangszóróin is, fejhallgató nélkül.",
     "bauhausLiveBadge": "ÉLŐBEN A BÖNGÉSZŐDBEN – WEB AUDIO MOTOR",
     "bauhausLiveTitle": "Bauhaus pakli ambient zene",
-    "bauhausLiveDesc": "Élő generatív ambient zene, amelyet Alexandre Rangel komponált a Bauhaus paklihoz, folyton változó atmoszférikus hangtáj, amely soha nem ismétli önmagát, és reagál a paklira és a pillanat hangulatára.",
-    "playLive": "Generatív zene indítása",
-    "stopLive": "Generatív zene szüneteltetése",
-    "liveStatusIdle": "Kész – kattints az élő Bauhaus hangtér generálásához",
-    "liveStatusPlaying": "Élő generálás Web Audióban…",
+    "bauhausLiveDesc": "Végtelen ambient zene, amelyet Alexandre Rangel élőben komponált a Bauhaus paklihoz, folyton változó atmoszférikus hangtáj, amely soha nem ismétli önmagát, és reagál a paklira és a pillanat hangulatára.",
+    "playLive": "Végtelen ambient zene indítása",
+    "stopLive": "Végtelen ambient zene szüneteltetése",
+    "liveStatusIdle": "Kész – kattints az élő Bauhaus hangtér elindításához",
+    "liveStatusPlaying": "Élő lejátszás Web Audióban…",
     "spatialNote": "Térhatású sztereó hangtér – hangszórón is tisztán szól, fejhallgató nem szükséges."
   },
   "decks": {
@@ -87,7 +87,7 @@
     "tierIncluded": "Ingyenes paklik az alkalmazásban",
     "tierIncludedSub": "Offline használható, amint telepíted a Tecno Tarot appot.",
     "tierReleased": "Megvásárolható, választható paklik",
-    "tierReleasedSub": "Eredeti, 78 lapos világok saját 3D parallaxszal és generatív hangsávokkal.",
+    "tierReleasedSub": "Eredeti, 78 lapos világok saját 3D parallaxszal és végtelen ambient hangsávokkal.",
     "tierUpcoming": "Következő pakli",
     "chineseRelease": "Megjelenés 2027. január 1.",
     "cardsCount": "78 lap",
@@ -122,8 +122,8 @@
         "body": "Repülőn és térerő nélkül is működik. Nulla hirdetés, nulla nyomkövetés, nulla előfizetés."
       },
       {
-        "title": "Teljes generatív hangtájak",
-        "body": "Minden paklihoz saját, végtelen és folyamatosan alakuló generatív ambient zene szól, térhatású hangszórós megjelenítéssel."
+        "title": "Teljes, végtelen hangtájak",
+        "body": "Minden paklihoz saját, végtelen és folyamatosan alakuló ambient zene szól, térhatású hangszórós megjelenítéssel."
       }
     ],
     "comingSoonBanner": "2027. január 1-jén\niOS-re, Androidra, Macre és Windowsra.",

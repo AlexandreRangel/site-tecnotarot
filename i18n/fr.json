@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot — Application tarot gratuite 3D & tirage du jour",
-    "description": "Application de tarot gratuite : cartes 3D en parallaxe, tirage de la carte du jour et musique ambient générative. Sans pub, sans abonnement.",
-    "keywords": "application tarot gratuite, tirage tarot gratuit, carte du jour tarot, tirage du jour, tarot hors ligne, tarot 3D, jeu de tarot, tarot Bauhaus, tarot méditatif, musique ambient générative, Tecno Tarot, Alexandre Rangel, application tarot en ligne gratuit, Techno Tarot",
-    "ogTitle": "Tecno Tarot — Tarot 3D en parallaxe gratuit & musique générative",
-    "ogDescription": "Un tarot d'artiste pour iOS, Android, Mac et Windows. Application gratuite, sans pub ni abonnement — cartes 3D en parallaxe et musique ambient générative."
+    "description": "Application de tarot gratuite : cartes 3D en parallaxe, tirage de la carte du jour et musique ambient sans fin. Sans pub, sans abonnement.",
+    "keywords": "application tarot gratuite, tirage tarot gratuit, carte du jour tarot, tirage du jour, tarot hors ligne, tarot 3D, jeu de tarot, tarot Bauhaus, tarot méditatif, musique ambient sans fin, Tecno Tarot, Alexandre Rangel, application tarot en ligne gratuit, Techno Tarot",
+    "ogTitle": "Tecno Tarot — Tarot 3D en parallaxe gratuit & musique ambient sans fin",
+    "ogDescription": "Un tarot d'artiste pour iOS, Android, Mac et Windows. Application gratuite, sans pub ni abonnement — cartes 3D en parallaxe et musique ambient sans fin."
   },
   "meta": {
-    "title": "Tecno Tarot — Un tarot d'artiste en 3D parallaxe & musique générative",
-    "description": "Tecno Tarot : un tarot d'artiste pour mobile et ordinateur, signé Alexandre Rangel, pionnier de l'art computationnel. Application gratuite, sans pub ni abonnement. Cartes 3D en parallaxe et musique ambient générative."
+    "title": "Tecno Tarot — Un tarot d'artiste en 3D parallaxe & musique ambient sans fin",
+    "description": "Tecno Tarot : un tarot d'artiste pour mobile et ordinateur, signé Alexandre Rangel, pionnier de l'art computationnel. Application gratuite, sans pub ni abonnement. Cartes 3D en parallaxe et musique ambient sans fin."
   },
   "nav": {
     "showcase": "Parallaxe 3D",
     "dailyDraw": "Carte du jour",
-    "sound": "Musique ambient générative",
+    "sound": "Musique ambient sans fin",
     "decks": "Jeux",
     "app": "Pourquoi l'application",
     "author": "L'artiste",
@@ -22,9 +22,9 @@
     "skip_to_content": "Aller au contenu"
   },
   "hero": {
-    "eyebrow": "UN TAROT D'ARTISTE INTERACTIF\nCARTES 3D EN PARALLAXE ET MUSIQUE AMBIENT GÉNÉRATIVE",
+    "eyebrow": "UN TAROT D'ARTISTE INTERACTIF\nCARTES 3D EN PARALLAXE ET MUSIQUE AMBIENT SANS FIN",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot : un tarot d'artiste pour mobile et ordinateur, signé Alexandre Rangel, pionnier de l'art computationnel. Application gratuite, sans pub ni abonnement. Les cartes gagnent en profondeur 3D lorsque vous bougez votre téléphone. Chaque jeu possède sa propre musique ambient générative. Bientôt disponible sur iOS, Android, Mac et Windows (le jour de l'An 2027) !",
+    "lead": "Tecno Tarot : un tarot d'artiste pour mobile et ordinateur, signé Alexandre Rangel, pionnier de l'art computationnel. Application gratuite, sans pub ni abonnement. Les cartes gagnent en profondeur 3D lorsque vous bougez votre téléphone. Chaque jeu possède sa propre musique ambient sans fin. Bientôt disponible sur iOS, Android, Mac et Windows (le jour de l'An 2027) !",
     "ctaDownload": "Télécharger l'application",
     "ctaDraw": "Tirer une carte maintenant",
     "ctaShowcase": "Explorer les jeux en 3D",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "MOTEUR EN DIRECT ISSU DE L'APPLICATION",
-    "title": "Cartes 3D avec musique générative sans fin",
+    "title": "Cartes 3D avec musique ambient sans fin",
     "subtitle": "Déplacez votre curseur ou inclinez votre téléphone pour faire glisser les plans de profondeur peints à l'intérieur de chaque cadre. Chaque carte est composée de couches visuelles distinctes, avec des lectures dynamiques localisées en 30 langues.",
     "gyroEnable": "Activer le gyroscope du téléphone",
     "gyroActive": "Gyroscope actif — inclinez votre téléphone",
@@ -61,23 +61,23 @@
     "drawnBadge": "Carte du jour",
     "limitNotice": "Vous avez tiré votre carte web du jour.",
     "teaserCtaTitle": "Envie de la lecture complète ?",
-    "teaserCtaBody": "Téléchargez l'application gratuite complète pour accéder à des decks exclusifs, à la musique d'ambiance générative, à l'historique des tirages et bien plus encore !",
+    "teaserCtaBody": "Téléchargez l'application gratuite complète pour accéder à des decks exclusifs, à la musique d'ambiance sans fin, à l'historique des tirages et bien plus encore !",
     "teaserCtaButton": "Télécharger l'application complète",
     "majorArcana": "Arcanes majeurs",
     "minorArcana": "Arcanes mineurs",
     "tiltHint": "Bougez le pointeur ou inclinez pour explorer les couches 3D"
   },
   "sound": {
-    "eyebrow": "BANDE-SON GÉNÉRATIVE",
-    "title": "Musique ambient générative & audio spatial",
-    "subtitle": "Chaque jeu de Tecno Tarot porte sa propre bande-son générative originale — composée à partir de textures acoustiques et électroniques CC0, elle évolue en temps réel et ne tourne jamais en boucle mécanique. L'audio spatial sonne avec chaleur même sur les haut-parleurs d'un téléphone ou d'un ordinateur portable, sans casque.",
+    "eyebrow": "BANDE-SON AMBIENT SANS FIN",
+    "title": "Musique ambient sans fin & audio spatial",
+    "subtitle": "Chaque jeu de Tecno Tarot porte sa propre bande-son ambient sans fin originale — composée à partir de textures acoustiques et électroniques CC0, elle évolue en temps réel et ne tourne jamais en boucle mécanique. L'audio spatial sonne avec chaleur même sur les haut-parleurs d'un téléphone ou d'un ordinateur portable, sans casque.",
     "bauhausLiveBadge": "EN DIRECT DANS VOTRE NAVIGATEUR — MOTEUR WEB AUDIO",
     "bauhausLiveTitle": "Jeu Bauhaus musique ambient",
-    "bauhausLiveDesc": "Musique ambient générative en direct composée par Alexandre Rangel pour le jeu Bauhaus, un paysage sonore d'atmosphère en perpétuelle évolution qui ne se répète jamais, réagissant au jeu et à l'humeur du moment.",
-    "playLive": "Lancer la musique générative",
-    "stopLive": "Mettre en pause la musique générative",
-    "liveStatusIdle": "Prêt — cliquez pour générer en direct le paysage sonore Bauhaus",
-    "liveStatusPlaying": "Génération en direct via Web Audio…",
+    "bauhausLiveDesc": "Musique ambient sans fin en direct composée par Alexandre Rangel pour le jeu Bauhaus, un paysage sonore d'atmosphère en perpétuelle évolution qui ne se répète jamais, réagissant au jeu et à l'humeur du moment.",
+    "playLive": "Lancer la musique ambient sans fin",
+    "stopLive": "Mettre en pause la musique ambient sans fin",
+    "liveStatusIdle": "Prêt — cliquez pour lancer en direct le paysage sonore Bauhaus",
+    "liveStatusPlaying": "Lecture en direct via Web Audio…",
     "spatialNote": "Champ stéréo spatial — un son clair sur haut-parleurs, sans casque."
   },
   "decks": {
@@ -87,7 +87,7 @@
     "tierIncluded": "Jeux gratuits inclus dans l'application",
     "tierIncludedSub": "Disponibles hors ligne dès l'installation de Tecno Tarot.",
     "tierReleased": "Jeux optionnels à l'achat",
-    "tierReleasedSub": "Des mondes originaux de 78 cartes, avec leur propre parallaxe 3D et leurs bandes-son génératives.",
+    "tierReleasedSub": "Des mondes originaux de 78 cartes, avec leur propre parallaxe 3D et leurs bandes-son ambient sans fin.",
     "tierUpcoming": "Prochain jeu à paraître",
     "chineseRelease": "Sortie 1er janvier 2027",
     "cardsCount": "78 cartes",
@@ -122,8 +122,8 @@
         "body": "Fonctionne en avion et hors réseau. Zéro publicité, zéro suivi, zéro abonnement."
       },
       {
-        "title": "Paysages sonores génératifs complets",
-        "body": "Chaque deck diffuse sa propre musique d'ambiance générative sans fin, en constante évolution, avec un rendu spatial sur les haut-parleurs."
+        "title": "Paysages sonores ambient sans fin",
+        "body": "Chaque deck diffuse sa propre musique d'ambiance sans fin, en constante évolution, avec un rendu spatial sur les haut-parleurs."
       }
     ],
     "comingSoonBanner": "1er janvier 2027 sur\niOS, Android, Mac et Windows.",

@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot — ilmainen 3D-tarot-sovellus ja päivän tarotkortti",
-    "description": "Ilmainen tarot-sovellus: 3D-parallaksikortit, päivän tarotkortti ja generatiivinen ambient-musiikki. Taiteilijan tarot – ei mainoksia, ei tilausta.",
-    "keywords": "tarot-sovellus, ilmainen tarot-sovellus, tarot offline, päivän tarotkortti, päivän tarot, 3D-tarot, tarotkortin nosto, tarot-tulkinta, Bauhaus-tarot, meditatiivinen tarot, generatiivinen ambient-musiikki, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot — ilmainen 3D-tarot-sovellus ja generatiivinen musiikki",
-    "ogDescription": "Taiteilijan tarot iOS:lle, Androidille, Macille ja Windowsille. Ilmainen sovellus ilman mainoksia ja tilausta – 3D-parallaksikortit ja generatiivinen ambient-musiikki."
+    "description": "Ilmainen tarot-sovellus: 3D-parallaksikortit, päivän tarotkortti ja loputon ambient-musiikki. Taiteilijan tarot – ei mainoksia, ei tilausta.",
+    "keywords": "tarot-sovellus, ilmainen tarot-sovellus, tarot offline, päivän tarotkortti, päivän tarot, 3D-tarot, tarotkortin nosto, tarot-tulkinta, Bauhaus-tarot, meditatiivinen tarot, loputon ambient-musiikki, Tecno Tarot, Alexandre Rangel, Techno Tarot",
+    "ogTitle": "Tecno Tarot — ilmainen 3D-tarot-sovellus ja loputon ambient-musiikki",
+    "ogDescription": "Taiteilijan tarot iOS:lle, Androidille, Macille ja Windowsille. Ilmainen sovellus ilman mainoksia ja tilausta – 3D-parallaksikortit ja loputon ambient-musiikki."
   },
   "meta": {
-    "title": "Tecno Tarot — taiteilijan tarot, 3D-parallaksi ja generatiivinen musiikki",
-    "description": "Tecno Tarot: taiteilijan tarot puhelimelle ja tietokoneelle, tekijänä laskennallisen taiteen edelläkävijä Alexandre Rangel. Ilmainen sovellus, ei mainoksia, ei tilausta. 3D-parallaksikortit ja generatiivinen ambient-musiikki."
+    "title": "Tecno Tarot — taiteilijan tarot, 3D-parallaksi ja loputon ambient-musiikki",
+    "description": "Tecno Tarot: taiteilijan tarot puhelimelle ja tietokoneelle, tekijänä laskennallisen taiteen edelläkävijä Alexandre Rangel. Ilmainen sovellus, ei mainoksia, ei tilausta. 3D-parallaksikortit ja loputon ambient-musiikki."
   },
   "nav": {
     "showcase": "3D-parallaksi",
     "dailyDraw": "Päivän kortti",
-    "sound": "Generatiivinen ambient-musiikki",
+    "sound": "Loputon ambient-musiikki",
     "decks": "Pakat",
     "app": "Miksi sovellus",
     "author": "Taiteilija",
@@ -22,9 +22,9 @@
     "skip_to_content": "Siirry sisältöön"
   },
   "hero": {
-    "eyebrow": "INTERAKTIIVINEN TAITEILIJAN TAROT\n3D-PARALLAKSIKORTIT JA GENERATIIVINEN AMBIENT-MUSIIKKI",
+    "eyebrow": "INTERAKTIIVINEN TAITEILIJAN TAROT\n3D-PARALLAKSIKORTIT JA LOPUTON AMBIENT-MUSIIKKI",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: taiteilijan tarot puhelimelle ja tietokoneelle, tekijänä laskennallisen taiteen edelläkävijä Alexandre Rangel. Ilmainen sovellus, ei mainoksia, ei tilausta. Kortit saavat 3D-syvyyttä, kun liikutat puhelinta. Jokaisella pakalla on oma generatiivinen ambient-musiikkinsa. Tulossa pian iOS:lle, Androidille, Macille ja Windowsille (1. tammikuuta 2027)!",
+    "lead": "Tecno Tarot: taiteilijan tarot puhelimelle ja tietokoneelle, tekijänä laskennallisen taiteen edelläkävijä Alexandre Rangel. Ilmainen sovellus, ei mainoksia, ei tilausta. Kortit saavat 3D-syvyyttä, kun liikutat puhelinta. Jokaisella pakalla on oma loputon ambient-musiikkinsa. Tulossa pian iOS:lle, Androidille, Macille ja Windowsille (1. tammikuuta 2027)!",
     "ctaDownload": "Lataa sovellus",
     "ctaDraw": "Nosta kortti nyt",
     "ctaShowcase": "Tutustu 3D-pakkoihin",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "SOVELLUKSEN MOOTTORI LIVENÄ",
-    "title": "3D-kortit loputtoman generatiivisen musiikin kera",
+    "title": "3D-kortit loputtoman ambient-musiikin kera",
     "subtitle": "Liikuta kursoria tai kallista puhelinta, niin kunkin kehyksen maalatut syvyystasot siirtyvät. Jokainen kortti on sommiteltu erillisistä visuaalisista kerroksista, ja sen dynaamiset tulkinnat lokalisoituvat 30 kielelle.",
     "gyroEnable": "Ota puhelimen gyroskooppi käyttöön",
     "gyroActive": "Gyroskooppi päällä – kallista puhelinta",
@@ -61,21 +61,21 @@
     "drawnBadge": "Päivän kortti",
     "limitNotice": "Olet jo nostanut päivän verkkokorttisi.",
     "teaserCtaTitle": "Haluatko koko tulkinnan?",
-    "teaserCtaBody": "Lataa koko ilmainen sovellus ja avaa käyttöösi eksklusiiviset pakat, generatiivinen ambient-musiikki, vetohistoria ja paljon muuta!",
+    "teaserCtaBody": "Lataa koko ilmainen sovellus ja avaa käyttöösi eksklusiiviset pakat, loputon ambient-musiikki, vetohistoria ja paljon muuta!",
     "teaserCtaButton": "Lataa koko sovellus",
     "majorArcana": "Suuret arkaanat",
     "minorArcana": "Pienet arkaanat",
     "tiltHint": "Liikuta osoitinta tai kallista laitetta ja tutki 3D-kerroksia"
   },
   "sound": {
-    "eyebrow": "GENERATIIVINEN ÄÄNIRAITA",
-    "title": "Generatiivinen ambient-musiikki ja tilaääni",
-    "subtitle": "Tecno Tarot -sovelluksen jokaisella pakalla on oma alkuperäinen generatiivinen ääniraitansa – sävelletty CC0-lisensoiduista akustisista ja elektronisista tekstuureista. Se kehittyy reaaliajassa eikä koskaan toistu mekaanisesti. Tilaääni soi lämpimästi myös puhelimen ja kannettavan kaiuttimista ilman kuulokkeita.",
+    "eyebrow": "LOPUTON AMBIENT-ÄÄNIRAITA",
+    "title": "Loputon ambient-musiikki ja tilaääni",
+    "subtitle": "Tecno Tarot -sovelluksen jokaisella pakalla on oma alkuperäinen loputon ambient-ääniraitansa – sävelletty CC0-lisensoiduista akustisista ja elektronisista tekstuureista. Se kehittyy reaaliajassa eikä koskaan toistu mekaanisesti. Tilaääni soi lämpimästi myös puhelimen ja kannettavan kaiuttimista ilman kuulokkeita.",
     "bauhausLiveBadge": "LIVENÄ SELAIMESSASI — WEB AUDIO -MOOTTORI",
     "bauhausLiveTitle": "Bauhaus-pakka ambient-musiikki",
-    "bauhausLiveDesc": "Elävä generatiivinen ambient-musiikki, jonka Alexandre Rangel on säveltänyt Bauhaus-pakalle, alati muuttuva tunnelmallinen äänimaisema, joka ei koskaan toista itseään ja joka reagoi pakkaan ja hetken tunnelmaan.",
-    "playLive": "Käynnistä generatiivinen musiikki",
-    "stopLive": "Keskeytä generatiivinen musiikki",
+    "bauhausLiveDesc": "Loputon ambient-musiikki, jonka Alexandre Rangel on säveltänyt livenä Bauhaus-pakalle, alati muuttuva tunnelmallinen äänimaisema, joka ei koskaan toista itseään ja joka reagoi pakkaan ja hetken tunnelmaan.",
+    "playLive": "Käynnistä loputon ambient-musiikki",
+    "stopLive": "Keskeytä loputon ambient-musiikki",
     "liveStatusIdle": "Valmis – klikkaa ja luo Bauhaus-äänimaisema livenä",
     "liveStatusPlaying": "Luodaan livenä Web Audiolla…",
     "spatialNote": "Tilallinen stereokenttä – soi selkeästi kaiuttimista, kuulokkeita ei tarvita."
@@ -87,7 +87,7 @@
     "tierIncluded": "Ilmaiset pakat sovelluksessa",
     "tierIncludedSub": "Käytettävissä offline heti, kun asennat Tecno Tarot -sovelluksen.",
     "tierReleased": "Ostettavat lisäpakat",
-    "tierReleasedSub": "Alkuperäisiä 78 kortin maailmoja omalla 3D-parallaksillaan ja generatiivisilla ääniraidoillaan.",
+    "tierReleasedSub": "Alkuperäisiä 78 kortin maailmoja omalla 3D-parallaksillaan ja loputtomilla ambient-ääniraidoillaan.",
     "tierUpcoming": "Seuraava pakkajulkaisu",
     "chineseRelease": "Julkaisu 1. tammikuuta 2027",
     "cardsCount": "78 korttia",
@@ -122,8 +122,8 @@
         "body": "Toimii lentokoneessa ja verkon ulkopuolella. Ei mainoksia, ei seurantaa, ei tilausmaksuja."
       },
       {
-        "title": "Täydet generatiiviset äänimaisemat",
-        "body": "Jokainen pakka soittaa omaa loputonta, kehittyvää generatiivista ambient-musiikkiaan tilaäänentoistolla."
+        "title": "Täydet, loputtomat äänimaisemat",
+        "body": "Jokainen pakka soittaa omaa loputonta, kehittyvää ambient-musiikkiaan tilaäänentoistolla."
       }
     ],
     "comingSoonBanner": "1. tammikuuta 2027\niOS:lle, Androidille, Macille ja Windowsille.",

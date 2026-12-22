@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot — darmowa aplikacja tarot 3D, karta dnia i muzyka",
-    "description": "Darmowa aplikacja z tarotem: karty 3D z efektem paralaksy, karta dnia i generatywna muzyka ambient. Tarot artysty — bez reklam i subskrypcji.",
-    "keywords": "aplikacja tarot, darmowy tarot, darmowa aplikacja do tarota, tarot offline, karta dnia tarot, tarot 3D, tarot Bauhaus, medytacyjny tarot, generatywna muzyka ambient, tarot artysty, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot — darmowy tarot 3D z paralaksą i muzyką generatywną",
-    "ogDescription": "Tarot artysty na iOS, Androida, Maca i Windows. Darmowa aplikacja bez reklam i subskrypcji — karty 3D z paralaksą i generatywna muzyka ambient."
+    "description": "Darmowa aplikacja z tarotem: karty 3D z efektem paralaksy, karta dnia i niekończąca się muzyka ambient. Tarot artysty — bez reklam i subskrypcji.",
+    "keywords": "aplikacja tarot, darmowy tarot, darmowa aplikacja do tarota, tarot offline, karta dnia tarot, tarot 3D, tarot Bauhaus, medytacyjny tarot, niekończąca się muzyka ambient, tarot artysty, Tecno Tarot, Alexandre Rangel, Techno Tarot",
+    "ogTitle": "Tecno Tarot — darmowy tarot 3D z paralaksą i niekończącą się muzyką ambient",
+    "ogDescription": "Tarot artysty na iOS, Androida, Maca i Windows. Darmowa aplikacja bez reklam i subskrypcji — karty 3D z paralaksą i niekończąca się muzyka ambient."
   },
   "meta": {
-    "title": "Tecno Tarot — tarot artysty z paralaksą 3D i muzyką generatywną",
-    "description": "Tecno Tarot: tarot artysty na telefon i komputer. Twórca: Alexandre Rangel, pionier sztuki obliczeniowej. Darmowa aplikacja, bez reklam i subskrypcji. Karty 3D z paralaksą i generatywna muzyka ambient."
+    "title": "Tecno Tarot — tarot artysty z paralaksą 3D i niekończącą się muzyką ambient",
+    "description": "Tecno Tarot: tarot artysty na telefon i komputer. Twórca: Alexandre Rangel, pionier sztuki obliczeniowej. Darmowa aplikacja, bez reklam i subskrypcji. Karty 3D z paralaksą i niekończąca się muzyka ambient."
   },
   "nav": {
     "showcase": "Paralaksa 3D",
     "dailyDraw": "Karta dnia",
-    "sound": "Generatywna muzyka ambient",
+    "sound": "Niekończąca się muzyka ambient",
     "decks": "Talie",
     "app": "Dlaczego aplikacja",
     "author": "Artysta",
@@ -22,9 +22,9 @@
     "skip_to_content": "Przejdź do treści"
   },
   "hero": {
-    "eyebrow": "INTERAKTYWNY TAROT ARTYSTY\nKARTY 3D Z PARALAKSĄ I GENERATYWNA MUZYKA AMBIENT",
+    "eyebrow": "INTERAKTYWNY TAROT ARTYSTY\nKARTY 3D Z PARALAKSĄ I NIEKOŃCZĄCA SIĘ MUZYKA AMBIENT",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: tarot artysty na telefon i komputer. Twórca: Alexandre Rangel, pionier sztuki obliczeniowej. Darmowa aplikacja, bez reklam i subskrypcji. Karty nabierają trójwymiarowej głębi, gdy poruszasz telefonem. Każda talia ma własną generatywną muzykę ambient. Już wkrótce na iOS, Androida, Maca i Windows (1 stycznia 2027)!",
+    "lead": "Tecno Tarot: tarot artysty na telefon i komputer. Twórca: Alexandre Rangel, pionier sztuki obliczeniowej. Darmowa aplikacja, bez reklam i subskrypcji. Karty nabierają trójwymiarowej głębi, gdy poruszasz telefonem. Każda talia ma własną niekończącą się muzykę ambient. Już wkrótce na iOS, Androida, Maca i Windows (1 stycznia 2027)!",
     "ctaDownload": "Pobierz aplikację",
     "ctaDraw": "Wyciągnij kartę teraz",
     "ctaShowcase": "Odkryj talie 3D",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "SILNIK APLIKACJI NA ŻYWO",
-    "title": "Karty 3D z niekończącą się muzyką generatywną",
+    "title": "Karty 3D z niekończącą się muzyką ambient",
     "subtitle": "Poruszaj kursorem lub przechylaj telefon, aby przesuwać malowane plany głębi w każdej ramce. Każda karta składa się z osobnych warstw wizualnych z dynamicznymi, zlokalizowanymi odczytami w 30 językach.",
     "gyroEnable": "Włącz żyroskop telefonu",
     "gyroActive": "Żyroskop aktywny — przechyl telefon",
@@ -61,23 +61,23 @@
     "drawnBadge": "Dzisiejsza karta",
     "limitNotice": "Twoja karta dnia w przeglądarce została już wyciągnięta.",
     "teaserCtaTitle": "Chcesz pełnego odczytu?",
-    "teaserCtaBody": "Pobierz pełną darmową aplikację, aby uzyskać dostęp do ekskluzywnych talii, generatywnej muzyki ambient, historii losowań i nie tylko!",
+    "teaserCtaBody": "Pobierz pełną darmową aplikację, aby uzyskać dostęp do ekskluzywnych talii, niekończącej się muzyki ambient, historii losowań i nie tylko!",
     "teaserCtaButton": "Pobierz pełną aplikację",
     "majorArcana": "Arkana Wielkie",
     "minorArcana": "Arkana Małe",
     "tiltHint": "Porusz kursorem lub przechyl urządzenie, by odkryć warstwy 3D"
   },
   "sound": {
-    "eyebrow": "GENERATYWNA ŚCIEŻKA DŹWIĘKOWA",
-    "title": "Generatywna muzyka ambient i dźwięk przestrzenny",
-    "subtitle": "Każda talia w Tecno Tarot ma własną, oryginalną generatywną ścieżkę dźwiękową — skomponowaną z akustycznych i elektronicznych tekstur CC0 i ewoluującą w czasie rzeczywistym, dzięki czemu nigdy nie zapętla się mechanicznie. Dźwięk przestrzenny brzmi ciepło nawet z głośników telefonu i laptopa, bez słuchawek.",
+    "eyebrow": "NIEKOŃCZĄCA SIĘ ŚCIEŻKA DŹWIĘKOWA",
+    "title": "Niekończąca się muzyka ambient i dźwięk przestrzenny",
+    "subtitle": "Każda talia w Tecno Tarot ma własną, oryginalną niekończącą się ścieżkę dźwiękową — skomponowaną z akustycznych i elektronicznych tekstur CC0 i ewoluującą w czasie rzeczywistym, dzięki czemu nigdy nie zapętla się mechanicznie. Dźwięk przestrzenny brzmi ciepło nawet z głośników telefonu i laptopa, bez słuchawek.",
     "bauhausLiveBadge": "NA ŻYWO W TWOJEJ PRZEGLĄDARCE — SILNIK WEB AUDIO",
     "bauhausLiveTitle": "Talia Bauhaus muzyka ambient",
-    "bauhausLiveDesc": "Generatywna muzyka ambient na żywo skomponowana przez Alexandre’a Rangela do talii Bauhaus, nieustannie zmieniający się atmosferyczny pejzaż dźwiękowy, który nigdy się nie powtarza i reaguje na talię oraz nastrój chwili.",
-    "playLive": "Włącz muzykę generatywną",
-    "stopLive": "Wstrzymaj muzykę generatywną",
+    "bauhausLiveDesc": "Niekończąca się muzyka ambient, skomponowana na żywo przez Alexandre’a Rangela do talii Bauhaus, nieustannie zmieniający się atmosferyczny pejzaż dźwiękowy, który nigdy się nie powtarza i reaguje na talię oraz nastrój chwili.",
+    "playLive": "Włącz niekończącą się muzykę ambient",
+    "stopLive": "Wstrzymaj niekończącą się muzykę ambient",
     "liveStatusIdle": "Gotowe — kliknij, by wygenerować na żywo pejzaż dźwiękowy Bauhaus",
-    "liveStatusPlaying": "Generowanie na żywo w Web Audio…",
+    "liveStatusPlaying": "Odtwarzanie na żywo w Web Audio…",
     "spatialNote": "Przestrzenne pole stereo — brzmi wyraźnie z głośników, bez słuchawek."
   },
   "decks": {
@@ -87,7 +87,7 @@
     "tierIncluded": "Darmowe talie w aplikacji",
     "tierIncludedSub": "Dostępne offline od chwili instalacji Tecno Tarot.",
     "tierReleased": "Opcjonalne talie do kupienia",
-    "tierReleasedSub": "Oryginalne światy po 78 kart z dedykowaną paralaksą 3D i generatywnymi ścieżkami dźwiękowymi.",
+    "tierReleasedSub": "Oryginalne światy po 78 kart z dedykowaną paralaksą 3D i niekończącymi się ścieżkami dźwiękowymi.",
     "tierUpcoming": "Następna talia",
     "chineseRelease": "Premiera 1 stycznia 2027",
     "cardsCount": "78 kart",
@@ -122,8 +122,8 @@
         "body": "Działa w samolocie i z dala od sieci. Zero reklam, zero śledzenia, zero subskrypcji."
       },
       {
-        "title": "Pełne generatywne pejzaże dźwiękowe",
-        "body": "Każda talia gra własną, niekończącą się i stale zmieniającą się generatywną muzykę ambient z przestrzennym renderowaniem dźwięku."
+        "title": "Pełne, niekończące się pejzaże dźwiękowe",
+        "body": "Każda talia gra własną, niekończącą się i stale zmieniającą się muzykę ambient z przestrzennym renderowaniem dźwięku."
       }
     ],
     "comingSoonBanner": "1 stycznia 2027 na\niOS, Androida, Maca i Windows.",

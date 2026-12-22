@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Tecno Tarot — App Tarot 3D Miễn Phí, Lá Bài Mỗi Ngày & Nhạc Thiền",
-    "description": "App tarot miễn phí: lá bài 3D parallax, rút bài tarot mỗi ngày và nhạc ambient tạo sinh. Tarot của nghệ sĩ — không quảng cáo, không thuê bao.",
+    "description": "App tarot miễn phí: lá bài 3D parallax, rút bài tarot mỗi ngày và nhạc ambient bất tận. Tarot của nghệ sĩ — không quảng cáo, không thuê bao.",
     "keywords": "ứng dụng tarot, app tarot miễn phí, tarot offline, rút bài tarot hằng ngày, lá bài tarot mỗi ngày, tarot 3D, xem tarot, trải bài tarot, tarot thiền định, nhạc ambient thư giãn, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot — App Tarot 3D Parallax Miễn Phí & Nhạc Tạo Sinh",
-    "ogDescription": "Tarot của nghệ sĩ cho iOS, Android, Mac và Windows. App miễn phí, không quảng cáo, không thuê bao — lá bài 3D parallax và nhạc ambient tạo sinh."
+    "ogTitle": "Tecno Tarot — App Tarot 3D Parallax Miễn Phí & Nhạc Ambient Bất Tận",
+    "ogDescription": "Tarot của nghệ sĩ cho iOS, Android, Mac và Windows. App miễn phí, không quảng cáo, không thuê bao — lá bài 3D parallax và nhạc ambient bất tận."
   },
   "meta": {
-    "title": "Tecno Tarot — Tarot của Nghệ Sĩ với 3D Parallax & Nhạc Tạo Sinh",
-    "description": "Tecno Tarot: bộ tarot của nghệ sĩ dành cho điện thoại và máy tính, do nhà tiên phong nghệ thuật điện toán Alexandre Rangel sáng tạo. Ứng dụng miễn phí, không quảng cáo, không thuê bao. Lá bài 3D parallax và nhạc ambient tạo sinh."
+    "title": "Tecno Tarot — Tarot của Nghệ Sĩ với 3D Parallax & Nhạc Ambient Bất Tận",
+    "description": "Tecno Tarot: bộ tarot của nghệ sĩ dành cho điện thoại và máy tính, do nhà tiên phong nghệ thuật điện toán Alexandre Rangel sáng tạo. Ứng dụng miễn phí, không quảng cáo, không thuê bao. Lá bài 3D parallax và nhạc ambient bất tận."
   },
   "nav": {
     "showcase": "3D Parallax",
     "dailyDraw": "Lá Bài Mỗi Ngày",
-    "sound": "Nhạc Ambient Tạo Sinh",
+    "sound": "Nhạc Ambient Bất Tận",
     "decks": "Bộ Bài",
     "app": "Vì Sao Nên Dùng App",
     "author": "Nghệ Sĩ",
@@ -22,9 +22,9 @@
     "skip_to_content": "Chuyển đến nội dung"
   },
   "hero": {
-    "eyebrow": "TAROT NGHỆ SĨ TƯƠNG TÁC\nLÁ BÀI 3D PARALLAX VÀ NHẠC AMBIENT TẠO SINH",
+    "eyebrow": "TAROT NGHỆ SĨ TƯƠNG TÁC\nLÁ BÀI 3D PARALLAX VÀ NHẠC AMBIENT BẤT TẬN",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: bộ tarot của nghệ sĩ dành cho điện thoại và máy tính, do nhà tiên phong nghệ thuật điện toán Alexandre Rangel sáng tạo. Ứng dụng miễn phí, không quảng cáo, không thuê bao. Lá bài hiện chiều sâu 3D khi bạn nghiêng điện thoại. Mỗi bộ bài có nhạc ambient tạo sinh riêng. Sắp ra mắt trên iOS, Android, Mac và Windows (ngày 1 tháng 1 năm 2027)!",
+    "lead": "Tecno Tarot: bộ tarot của nghệ sĩ dành cho điện thoại và máy tính, do nhà tiên phong nghệ thuật điện toán Alexandre Rangel sáng tạo. Ứng dụng miễn phí, không quảng cáo, không thuê bao. Lá bài hiện chiều sâu 3D khi bạn nghiêng điện thoại. Mỗi bộ bài có nhạc ambient bất tận riêng. Sắp ra mắt trên iOS, Android, Mac và Windows (ngày 1 tháng 1 năm 2027)!",
     "ctaDownload": "Tải ứng dụng",
     "ctaDraw": "Rút một lá bài ngay",
     "ctaShowcase": "Khám phá các bộ bài 3D",
@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "ENGINE TRỰC TIẾP TỪ ỨNG DỤNG",
-    "title": "Lá bài 3D kèm nhạc tạo sinh bất tận",
+    "title": "Lá bài 3D kèm nhạc ambient bất tận",
     "subtitle": "Di chuyển con trỏ hoặc nghiêng điện thoại để dịch chuyển các lớp chiều sâu được vẽ bên trong từng khung hình. Mỗi lá bài được dựng từ nhiều lớp hình ảnh riêng biệt, với phần diễn giải động được bản địa hóa trong 30 ngôn ngữ.",
     "gyroEnable": "Bật con quay hồi chuyển của điện thoại",
     "gyroActive": "Con quay hồi chuyển đang bật — hãy nghiêng điện thoại",
@@ -61,21 +61,21 @@
     "drawnBadge": "Lá bài hôm nay",
     "limitNotice": "Bạn đã rút lá bài web của hôm nay.",
     "teaserCtaTitle": "Muốn đọc trọn vẹn lá bài?",
-    "teaserCtaBody": "Tải ứng dụng miễn phí đầy đủ để mở khóa các bộ bài đặc biệt, nhạc ambient sinh tạo, lịch sử rút bài và nhiều hơn nữa!",
+    "teaserCtaBody": "Tải ứng dụng miễn phí đầy đủ để mở khóa các bộ bài đặc biệt, nhạc ambient bất tận, lịch sử rút bài và nhiều hơn nữa!",
     "teaserCtaButton": "Tải ứng dụng đầy đủ",
     "majorArcana": "Ẩn Chính",
     "minorArcana": "Ẩn Phụ",
     "tiltHint": "Di chuyển con trỏ hoặc nghiêng máy để khám phá các lớp 3D"
   },
   "sound": {
-    "eyebrow": "NHẠC NỀN TẠO SINH",
-    "title": "Nhạc ambient tạo sinh & âm thanh không gian",
-    "subtitle": "Mỗi bộ bài trong Tecno Tarot mang một bản nhạc nền tạo sinh nguyên bản riêng — được soạn từ các chất liệu âm thanh acoustic và điện tử CC0, biến chuyển theo thời gian thực nên không bao giờ lặp lại một cách máy móc. Âm thanh không gian vẫn ấm áp ngay cả trên loa điện thoại và laptop, không cần tai nghe.",
+    "eyebrow": "NHẠC NỀN AMBIENT BẤT TẬN",
+    "title": "Nhạc ambient bất tận & âm thanh không gian",
+    "subtitle": "Mỗi bộ bài trong Tecno Tarot mang một bản nhạc nền ambient bất tận nguyên bản riêng — được soạn từ các chất liệu âm thanh acoustic và điện tử CC0, biến chuyển theo thời gian thực nên không bao giờ lặp lại một cách máy móc. Âm thanh không gian vẫn ấm áp ngay cả trên loa điện thoại và laptop, không cần tai nghe.",
     "bauhausLiveBadge": "PHÁT TRỰC TIẾP TRÊN TRÌNH DUYỆT — ENGINE WEB AUDIO",
     "bauhausLiveTitle": "Bộ bài Bauhaus nhạc ambient",
-    "bauhausLiveDesc": "Nhạc ambient tạo sinh trực tiếp do Alexandre Rangel sáng tác cho Bộ bài Bauhaus, một khung cảnh âm thanh đầy không khí luôn biến đổi và không bao giờ lặp lại, phản hồi theo bộ bài và tâm trạng của khoảnh khắc.",
-    "playLive": "Bắt đầu nhạc tạo sinh",
-    "stopLive": "Tạm dừng nhạc tạo sinh",
+    "bauhausLiveDesc": "Nhạc ambient bất tận do Alexandre Rangel sáng tác trực tiếp cho Bộ bài Bauhaus, một khung cảnh âm thanh đầy không khí luôn biến đổi và không bao giờ lặp lại, phản hồi theo bộ bài và tâm trạng của khoảnh khắc.",
+    "playLive": "Bắt đầu nhạc ambient bất tận",
+    "stopLive": "Tạm dừng nhạc ambient bất tận",
     "liveStatusIdle": "Sẵn sàng — nhấn để tạo không gian âm thanh Bauhaus trực tiếp",
     "liveStatusPlaying": "Đang tạo trực tiếp bằng Web Audio…",
     "spatialNote": "Trường âm stereo không gian — nghe rõ trên loa, không cần tai nghe."
@@ -87,7 +87,7 @@
     "tierIncluded": "Bộ bài miễn phí có sẵn trong ứng dụng",
     "tierIncludedSub": "Dùng offline ngay khi bạn cài đặt Tecno Tarot.",
     "tierReleased": "Bộ bài tùy chọn để mua",
-    "tierReleasedSub": "Những thế giới 78 lá nguyên bản với 3D parallax và nhạc nền tạo sinh riêng.",
+    "tierReleasedSub": "Những thế giới 78 lá nguyên bản với 3D parallax và nhạc nền ambient bất tận riêng.",
     "tierUpcoming": "Bộ bài sắp phát hành",
     "chineseRelease": "Phát hành ngày 1 tháng 1 năm 2027",
     "cardsCount": "78 lá",
@@ -122,8 +122,8 @@
         "body": "Dùng được trên máy bay và nơi không có mạng. Không quảng cáo, không theo dõi, không đăng ký trả phí."
       },
       {
-        "title": "Không gian âm thanh sinh tạo trọn vẹn",
-        "body": "Mỗi bộ bài phát nhạc ambient sinh tạo riêng bất tận, luôn biến đổi, với âm thanh không gian qua loa."
+        "title": "Không gian âm thanh bất tận trọn vẹn",
+        "body": "Mỗi bộ bài phát nhạc ambient riêng bất tận, luôn biến đổi, với âm thanh không gian qua loa."
       }
     ],
     "comingSoonBanner": "Ngày 1 tháng 1 năm 2027 trên\niOS, Android, Mac và Windows.",
