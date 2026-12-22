@@ -163,7 +163,9 @@
     "totalVisitsOne": "การเข้าชม",
     "countriesReachedOne": "ประเทศที่ร่วมใช้งาน",
     "countriesLabelOne": "ประเทศ",
-    "visitsLabelOne": "การเข้าชม"
+    "visitsLabelOne": "การเข้าชม",
+    "whatsNewPrefix": "ใหม่ตอนนี้:",
+    "whatsNewMore": "อีก +{n}"
   },
   "waitlist": {
     "title": "สมัครรับข่าวสารเพื่อรับแจ้งเตือนเมื่อเปิดตัวและเมื่อมีเด็คใหม่",

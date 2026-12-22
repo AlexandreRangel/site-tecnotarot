@@ -163,7 +163,9 @@
     "totalVisitsOne": "ziyaret",
     "countriesReachedOne": "katılan ülke",
     "countriesLabelOne": "ülke",
-    "visitsLabelOne": "ziyaret"
+    "visitsLabelOne": "ziyaret",
+    "whatsNewPrefix": "Şimdi yeni:",
+    "whatsNewMore": "+{n} daha"
   },
   "waitlist": {
     "title": "Çıkışta ve yeni desteler geldiğinde haberdar olmak için abone olun",

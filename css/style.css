@@ -4337,11 +4337,11 @@ html[dir="rtl"] .waitlist-select {
   }
 }
 
-/* --- World map live auto-refresh: 3 warm golden pulses on numbers/countries that grew (21/12/2026) --- */
+/* --- World map live auto-refresh: 9 warm golden blinks in 9 s on numbers/countries that grew (21/12/2026; 9 s / 9 blinks per Alexandre 22/12/2026) --- */
 .world-pulse-num {
   display: inline-block;
   transform-origin: center;
-  animation: world-pulse-num 0.9s ease-in-out 3;
+  animation: world-pulse-num 1s ease-in-out 9;
 }
 @keyframes world-pulse-num {
   0%, 100% { transform: scale(1); color: inherit; text-shadow: none; }
@@ -4350,7 +4350,7 @@ html[dir="rtl"] .waitlist-select {
 .world-countries path.world-pulse-country,
 .world-countries path.has-visits.world-pulse-country,
 .world-countries path.is-active.world-pulse-country {
-  animation: world-pulse-country 0.9s ease-in-out 3;
+  animation: world-pulse-country 1s ease-in-out 9;
 }
 @keyframes world-pulse-country {
   0%, 100% { stroke-opacity: 1; filter: brightness(1) drop-shadow(0 0 0 rgba(255, 200, 90, 0)); }
@@ -4359,6 +4359,19 @@ html[dir="rtl"] .waitlist-select {
 @media (prefers-reduced-motion: reduce) {
   .world-pulse-num,
   .world-countries path.world-pulse-country { animation: none; }
+}
+
+/* Hint line while it announces what grew in the hourly update (9 s), then back to "Choose a language" */
+.world-detail.world-lang-prompt-new {
+  color: #ffd56a;
+  animation: world-whats-new-glow 3s ease-in-out 3;
+}
+@keyframes world-whats-new-glow {
+  0%, 100% { text-shadow: none; }
+  50% { text-shadow: 0 0 8px rgba(255, 200, 90, 0.7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-detail.world-lang-prompt-new { animation: none; }
 }
 
 /* --- Crisp local SVG country flags (renders real flags on Windows too, 21/12/2026) --- */

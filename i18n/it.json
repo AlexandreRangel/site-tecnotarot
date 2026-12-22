@@ -163,7 +163,9 @@
     "totalVisitsOne": "visita",
     "countriesReachedOne": "paese partecipante",
     "countriesLabelOne": "paese",
-    "visitsLabelOne": "visita"
+    "visitsLabelOne": "visita",
+    "whatsNewPrefix": "Novità ora:",
+    "whatsNewMore": "+{n} altri"
   },
   "waitlist": {
     "title": "Iscriviti per ricevere un avviso al lancio e all'arrivo di nuovi deck",

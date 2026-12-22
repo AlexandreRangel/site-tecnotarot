@@ -163,7 +163,9 @@
     "totalVisitsOne": "návštěva",
     "countriesReachedOne": "zapojená země",
     "countriesLabelOne": "země",
-    "visitsLabelOne": "návštěva"
+    "visitsLabelOne": "návštěva",
+    "whatsNewPrefix": "Novinka:",
+    "whatsNewMore": "+{n} další"
   },
   "waitlist": {
     "title": "Přihlaste se k odběru novinek o vydání a nových balíčcích",

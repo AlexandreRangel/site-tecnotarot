@@ -163,7 +163,9 @@
     "totalVisitsOne": "vizită",
     "countriesReachedOne": "țară participantă",
     "countriesLabelOne": "țară",
-    "visitsLabelOne": "vizită"
+    "visitsLabelOne": "vizită",
+    "whatsNewPrefix": "Nou acum:",
+    "whatsNewMore": "+{n} în plus"
   },
   "waitlist": {
     "title": "Abonează-te pentru a fi anunțat la lansare și la apariția deck-urilor noi",

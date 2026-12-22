@@ -163,7 +163,9 @@
     "totalVisitsOne": "विज़िट",
     "countriesReachedOne": "भाग लेने वाला देश",
     "countriesLabelOne": "देश",
-    "visitsLabelOne": "विज़िट"
+    "visitsLabelOne": "विज़िट",
+    "whatsNewPrefix": "अभी नया:",
+    "whatsNewMore": "+{n} और"
   },
   "waitlist": {
     "title": "लॉन्च और नए डेक आने पर सूचना पाने के लिए सदस्यता लें",

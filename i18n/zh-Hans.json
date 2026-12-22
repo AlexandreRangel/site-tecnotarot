@@ -163,7 +163,9 @@
     "totalVisitsOne": "次访问",
     "countriesReachedOne": "个参与国家",
     "countriesLabelOne": "个国家",
-    "visitsLabelOne": "次访问"
+    "visitsLabelOne": "次访问",
+    "whatsNewPrefix": "最新:",
+    "whatsNewMore": "另有 +{n}"
   },
   "waitlist": {
     "title": "订阅以在发布时和新牌组推出时收到通知",

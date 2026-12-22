@@ -163,7 +163,9 @@
     "totalVisitsOne": "besök",
     "countriesReachedOne": "deltagande land",
     "countriesLabelOne": "land",
-    "visitsLabelOne": "besök"
+    "visitsLabelOne": "besök",
+    "whatsNewPrefix": "Nytt nu:",
+    "whatsNewMore": "+{n} till"
   },
   "waitlist": {
     "title": "Prenumerera för att få besked vid lanseringen och när nya deck kommer",

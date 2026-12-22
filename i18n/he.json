@@ -163,7 +163,9 @@
     "totalVisitsOne": "ביקור",
     "countriesReachedOne": "מדינה משתתפת",
     "countriesLabelOne": "מדינה",
-    "visitsLabelOne": "ביקור"
+    "visitsLabelOne": "ביקור",
+    "whatsNewPrefix": "חדש עכשיו:",
+    "whatsNewMore": "+{n} נוספים"
   },
   "waitlist": {
     "title": "הירשמו כדי לקבל עדכון בהשקה וכשיגיעו חפיסות חדשות",

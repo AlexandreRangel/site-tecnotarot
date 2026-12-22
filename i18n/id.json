@@ -163,7 +163,9 @@
     "totalVisitsOne": "kunjungan",
     "countriesReachedOne": "negara berpartisipasi",
     "countriesLabelOne": "negara",
-    "visitsLabelOne": "kunjungan"
+    "visitsLabelOne": "kunjungan",
+    "whatsNewPrefix": "Baru sekarang:",
+    "whatsNewMore": "+{n} lagi"
   },
   "waitlist": {
     "title": "Berlangganan untuk dikabari saat peluncuran dan saat deck baru hadir",

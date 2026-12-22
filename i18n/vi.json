@@ -163,7 +163,9 @@
     "totalVisitsOne": "lượt truy cập",
     "countriesReachedOne": "quốc gia tham gia",
     "countriesLabelOne": "quốc gia",
-    "visitsLabelOne": "lượt truy cập"
+    "visitsLabelOne": "lượt truy cập",
+    "whatsNewPrefix": "Mới lúc này:",
+    "whatsNewMore": "+{n} nữa"
   },
   "waitlist": {
     "title": "Đăng ký để nhận thông báo khi ra mắt và khi có bộ bài mới",

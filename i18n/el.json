@@ -163,7 +163,9 @@
     "totalVisitsOne": "επίσκεψη",
     "countriesReachedOne": "χώρα συμμετέχει",
     "countriesLabelOne": "χώρα",
-    "visitsLabelOne": "επίσκεψη"
+    "visitsLabelOne": "επίσκεψη",
+    "whatsNewPrefix": "Νέο τώρα:",
+    "whatsNewMore": "+{n} ακόμη"
   },
   "waitlist": {
     "title": "Εγγραφείτε για ειδοποίηση στην κυκλοφορία και όταν έρχονται νέα deck",

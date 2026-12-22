@@ -163,7 +163,9 @@
     "totalVisitsOne": "wizyta",
     "countriesReachedOne": "uczestniczący kraj",
     "countriesLabelOne": "kraj",
-    "visitsLabelOne": "wizyta"
+    "visitsLabelOne": "wizyta",
+    "whatsNewPrefix": "Nowość:",
+    "whatsNewMore": "+{n} więcej"
   },
   "waitlist": {
     "title": "Zapisz się, aby otrzymać powiadomienie o premierze i nowych taliach",

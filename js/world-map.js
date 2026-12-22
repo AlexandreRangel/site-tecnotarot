@@ -281,6 +281,8 @@ window.TecnoWorldMap = (() => {
       const isos = new Set([...Object.keys(prev.countries || {}), ...Object.keys(next.countries || {})]);
       isos.forEach((iso) => { if (visitsOf(next, iso) > visitsOf(prev, iso)) grew.isos.push(iso); });
     }
+    // Exact deltas for the "what's new" line (22/12/2026).
+    const diff = prev ? computeDiff(prev, next, grew) : null;
     stats = next;
     applyHeatmap();
     renderStats();
@@ -297,11 +299,77 @@ window.TecnoWorldMap = (() => {
       if (host) setTipOpen(host, host.querySelector("button"), true);
     }
     if (prev) pulseGrown(grew);
+    if (diff && diff.any) showWhatsNew(diff);
+  }
+
+  // --- "What's new" in the hint line under the map during the 9 s update blink (22/12/2026, Alexandre) ---
+  // e.g. EN "New now: +4 · Brazil +3, France +1" / PT-BR "Novidade agora: +4 · Brasil +3, França +1".
+  const WHATS_NEW_MS = 9000;
+  const WHATS_NEW_MAX_ITEMS = 3;
+  let whatsNew = null;        // the diff currently announced (kept so a language switch can re-render it localized)
+  let whatsNewTimer = null;
+
+  function computeDiff(prev, next, grew) {
+    const byDelta = (a, b) => b.delta - a.delta;
+    const countries = grew.isos
+      .map((iso) => ({ iso, delta: visitsOf(next, iso) - visitsOf(prev, iso), isNew: visitsOf(prev, iso) === 0 }))
+      .filter((c) => c.delta > 0)
+      .sort(byDelta);
+    const langs = grew.langs
+      .map((code) => ({ code, delta: langVisitsOf(next, code) - langVisitsOf(prev, code) }))
+      .filter((l) => l.delta > 0)
+      .sort(byDelta);
+    const total = Math.max(0, totalOf(next) - totalOf(prev));
+    return { total, countries, langs, any: total > 0 || countries.length > 0 || langs.length > 0 };
+  }
+
+  function fillN(str, n) {
+    return String(str).replace(/\{n\}/g, fmt(n));
+  }
+
+  function whatsNewText(diff) {
+    const prefix = t("world.whatsNewPrefix");
+    const items = diff.countries.length
+      ? diff.countries.map((c) => regionName(c.iso) + " +" + fmt(c.delta))
+      : diff.langs.map((l) => langName(l.code) + " +" + fmt(l.delta));
+    const shown = items.slice(0, WHATS_NEW_MAX_ITEMS);
+    if (items.length > WHATS_NEW_MAX_ITEMS) shown.push(fillN(t("world.whatsNewMore"), items.length - WHATS_NEW_MAX_ITEMS));
+    const head = diff.total > 0 ? "+" + fmt(diff.total) : "";
+    const body = [head, shown.join(", ")].filter(Boolean).join(" · ");
+    return body ? prefix + " " + body : prefix;
+  }
+
+  // Only take over the hint line while it shows the idle "Choose a language" prompt (no pinned language/country).
+  function whatsNewIdle() {
+    return !!whatsNew && !detail.dataset.pinned;
+  }
+
+  function renderWhatsNew() {
+    if (!whatsNewIdle()) return false;
+    detail.textContent = whatsNewText(whatsNew);
+    detail.classList.add("world-lang-prompt-new");
+    return true;
+  }
+
+  function showWhatsNew(diff) {
+    whatsNew = diff;
+    if (whatsNewTimer) clearTimeout(whatsNewTimer);
+    renderWhatsNew();
+    whatsNewTimer = setTimeout(endWhatsNew, WHATS_NEW_MS);
+  }
+
+  function endWhatsNew() {
+    if (whatsNewTimer) { clearTimeout(whatsNewTimer); whatsNewTimer = null; }
+    if (!whatsNew) return;
+    const wasShown = detail.classList.contains("world-lang-prompt-new");
+    whatsNew = null;
+    detail.classList.remove("world-lang-prompt-new");
+    if (wasShown && modal && !modal.hidden) restoreDetail();
   }
 
   const reduceMotion = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-  function pulse3(el, cls) {
+  function pulse9(el, cls) {
     if (!el) return;
     el.classList.remove(cls);
     void el.getBoundingClientRect();
@@ -312,19 +380,19 @@ window.TecnoWorldMap = (() => {
     const onEnd = (e) => { if (e.target === el) cleanup(); };
     el.addEventListener("animationend", onEnd);
     pendingPulses.push(cleanup);
-    el._pulseTimer = setTimeout(cleanup, 3600);
+    el._pulseTimer = setTimeout(cleanup, 9600);
   }
 
   function pulseGrown(grew) {
     if (reduceMotion()) return;
-    if (grew.total) pulse3(statsRow.querySelector(".world-stat-total strong"), "world-pulse-num");
-    if (grew.countries) pulse3(statsRow.querySelector(".world-countries-btn strong"), "world-pulse-num");
+    if (grew.total) pulse9(statsRow.querySelector(".world-stat-total strong"), "world-pulse-num");
+    if (grew.countries) pulse9(statsRow.querySelector(".world-countries-btn strong"), "world-pulse-num");
     grew.langs.forEach((code) => {
       const pill = langsBox.querySelector(`.world-lang-pill[data-lang="${code}"] .wl-count`);
-      pulse3(pill, "world-pulse-num");
+      pulse9(pill, "world-pulse-num");
     });
     const svg = svgEl();
-    if (svg) grew.isos.forEach((iso) => pulse3(svg.querySelector(`.world-countries path[data-iso="${iso}"]`), "world-pulse-country"));
+    if (svg) grew.isos.forEach((iso) => pulse9(svg.querySelector(`.world-countries path[data-iso="${iso}"]`), "world-pulse-country"));
   }
 
   async function loadData() {
@@ -449,9 +517,13 @@ window.TecnoWorldMap = (() => {
       if (pinned || !preview) b.setAttribute("aria-pressed", String(pinned && b.getAttribute("data-lang") === code));
     });
     if (!code) {
-      detail.textContent = t("world.hint");
+      if (!renderWhatsNew()) {
+        detail.classList.remove("world-lang-prompt-new");
+        detail.textContent = t("world.hint");
+      }
       return;
     }
+    detail.classList.remove("world-lang-prompt-new");
     const visits = langVisits(code);
     const countries = geo ? geo.iso.length : 0;
     detail.innerHTML = "";
@@ -470,6 +542,7 @@ window.TecnoWorldMap = (() => {
   // Info line under the map (fixed reserved height -> no layout shift).
   function showCountryDetail(p) {
     const iso = p.getAttribute("data-iso");
+    detail.classList.remove("world-lang-prompt-new");
     const name = p.getAttribute("data-name") || iso;
     const langs = langsForCountry(iso).map((c) => langName(c));
     const visits = countryVisits(iso);
@@ -913,6 +986,7 @@ window.TecnoWorldMap = (() => {
     openSeq++;
     clearRefreshTimers();   // zero background requests while the modal is closed
     pendingPulses.splice(0).forEach((fn) => fn());
+    endWhatsNew();
     modal.hidden = true;
     document.body.classList.remove("world-modal-open");
     if (isMapHash() && window.history && typeof window.history.replaceState === "function") {
@@ -979,5 +1053,17 @@ window.TecnoWorldMap = (() => {
     if (isMapHash()) open();
   }
 
-  return { init, open, close };
+  // Safe test hook (console / headless checks only, never called by the page): simulates an hourly update
+  // by applying mutate(cloneOfCurrentStats) as the freshly fetched snapshot, exactly like a real refresh.
+  function simulateHourlyUpdate(mutate) {
+    if (!modal || modal.hidden || !stats) return false;
+    const next = JSON.parse(JSON.stringify(stats));
+    if (typeof mutate === "function") mutate(next);
+    const prev = stats;
+    if (statsKey(next) === statsKey(prev)) return false;
+    applyStatsUpdate(prev, next);
+    return true;
+  }
+
+  return { init, open, close, simulateHourlyUpdate };
 })();

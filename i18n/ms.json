@@ -163,7 +163,9 @@
     "totalVisitsOne": "lawatan",
     "countriesReachedOne": "negara menyertai",
     "countriesLabelOne": "negara",
-    "visitsLabelOne": "lawatan"
+    "visitsLabelOne": "lawatan",
+    "whatsNewPrefix": "Baharu sekarang:",
+    "whatsNewMore": "+{n} lagi"
   },
   "waitlist": {
     "title": "Langgan untuk dimaklumkan semasa pelancaran dan apabila dek baharu tiba",

@@ -163,7 +163,9 @@
     "totalVisitsOne": "訪問",
     "countriesReachedOne": "参加国",
     "countriesLabelOne": "か国",
-    "visitsLabelOne": "訪問"
+    "visitsLabelOne": "訪問",
+    "whatsNewPrefix": "新着:",
+    "whatsNewMore": "他 +{n}"
   },
   "waitlist": {
     "title": "登録して、リリース時と新しいデッキの登場時に通知を受け取る",

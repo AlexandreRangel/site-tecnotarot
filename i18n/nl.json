@@ -163,7 +163,9 @@
     "totalVisitsOne": "bezoek",
     "countriesReachedOne": "deelnemend land",
     "countriesLabelOne": "land",
-    "visitsLabelOne": "bezoek"
+    "visitsLabelOne": "bezoek",
+    "whatsNewPrefix": "Nieuw nu:",
+    "whatsNewMore": "+{n} meer"
   },
   "waitlist": {
     "title": "Schrijf je in voor een melding bij de lancering en bij nieuwe decks",

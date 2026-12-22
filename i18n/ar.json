@@ -163,7 +163,9 @@
     "totalVisitsOne": "زيارة",
     "countriesReachedOne": "دولة مشاركة",
     "countriesLabelOne": "دولة",
-    "visitsLabelOne": "زيارة"
+    "visitsLabelOne": "زيارة",
+    "whatsNewPrefix": "جديد الآن:",
+    "whatsNewMore": "+{n} أخرى"
   },
   "waitlist": {
     "title": "اشترك ليصلك إشعار عند الإطلاق وعند وصول مجموعات جديدة",

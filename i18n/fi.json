@@ -163,7 +163,9 @@
     "totalVisitsOne": "käynti",
     "countriesReachedOne": "maa mukana",
     "countriesLabelOne": "maa",
-    "visitsLabelOne": "käynti"
+    "visitsLabelOne": "käynti",
+    "whatsNewPrefix": "Uutta nyt:",
+    "whatsNewMore": "+{n} lisää"
   },
   "waitlist": {
     "title": "Tilaa ilmoitus julkaisusta ja uusista deckeistä",

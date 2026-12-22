@@ -163,7 +163,9 @@
     "totalVisitsOne": "방문",
     "countriesReachedOne": "참여 국가",
     "countriesLabelOne": "국가",
-    "visitsLabelOne": "방문"
+    "visitsLabelOne": "방문",
+    "whatsNewPrefix": "새 소식:",
+    "whatsNewMore": "+{n}개 더"
   },
   "waitlist": {
     "title": "구독하고 출시 소식과 새 덱 소식을 받아보세요",

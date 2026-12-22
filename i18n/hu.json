@@ -163,7 +163,9 @@
     "totalVisitsOne": "látogatás",
     "countriesReachedOne": "részt vevő ország",
     "countriesLabelOne": "ország",
-    "visitsLabelOne": "látogatás"
+    "visitsLabelOne": "látogatás",
+    "whatsNewPrefix": "Újdonság:",
+    "whatsNewMore": "+{n} további"
   },
   "waitlist": {
     "title": "Iratkozz fel, hogy értesülj az indulásról és az új deckekről",

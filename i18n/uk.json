@@ -163,7 +163,9 @@
     "totalVisitsOne": "відвідування",
     "countriesReachedOne": "країна-учасниця",
     "countriesLabelOne": "країна",
-    "visitsLabelOne": "відвідування"
+    "visitsLabelOne": "відвідування",
+    "whatsNewPrefix": "Нове зараз:",
+    "whatsNewMore": "ще +{n}"
   },
   "waitlist": {
     "title": "Підпишіться, щоб дізнатися про запуск і нові колоди",
