@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "SOVELLUKSEN MOOTTORI LIVENÄ",
     "title": "3D-kortit alati muuttuvan, loputtoman ambient-musiikin kera",
-    "subtitle": "Liikuta kursoria, napauta tai klikkaa, niin kunkin kehyksen maalatut syvyystasot siirtyvät. Jokainen kortti on sommiteltu erillisistä visuaalisista kerroksista, ja sen dynaamiset tulkinnat lokalisoituvat 30 kielelle.",
+    "subtitle": "Liikuta kursoria, napauta tai klikkaa, niin kunkin kortin syvyystasot siirtyvät. Jokainen kortti on sommiteltu erillisistä visuaalisista kerroksista, ja sen dynaamiset tulkinnat lokalisoituvat 30 kielelle.",
     "gyroEnable": "Ota puhelimen gyroskooppi käyttöön",
     "gyroActive": "Gyroskooppi päällä – kallista puhelinta",
     "gyroHint": "Vie osoitin kortin päälle tai vedä sitä, niin tunnet sen syvyystasot",

@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "ÉLŐ MOTOR AZ ALKALMAZÁSBÓL",
     "title": "3D lapok folyamatosan változó, végtelen ambient zenével",
-    "subtitle": "Mozgasd a kurzort, koppints vagy kattints, és a festett mélységi síkok elmozdulnak minden képkockán belül. Minden lap külön vizuális rétegekből épül fel, dinamikus, lokalizált olvasatokkal 30 nyelven.",
+    "subtitle": "Mozgasd a kurzort, koppints vagy kattints, és a mélységi síkok elmozdulnak minden lapon belül. Minden lap külön vizuális rétegekből épül fel, dinamikus, lokalizált olvasatokkal 30 nyelven.",
     "gyroEnable": "Telefon giroszkópjának bekapcsolása",
     "gyroActive": "Giroszkóp aktív – döntsd meg a telefonod",
     "gyroHint": "Vidd fölé a kurzort, vagy húzd meg bármelyik lapot, és érezd a mélységi síkjait",

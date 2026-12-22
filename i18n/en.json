@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "LIVE ENGINE FROM THE APP",
     "title": "3D cards with ever-changing infinite ambient music",
-    "subtitle": "Move your cursor, tap or click to shift the painted depth planes inside each frame. Every card is composed in separate visual layers with dynamic readings localized in 30 languages.",
+    "subtitle": "Move your cursor, tap or click to shift the depth planes inside each card. Every card is composed in separate visual layers with dynamic readings localized in 30 languages.",
     "gyroEnable": "Enable phone gyroscope",
     "gyroActive": "Gyroscope active — tilt your phone",
     "gyroHint": "Hover or drag any card to feel its depth planes",
