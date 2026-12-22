@@ -76,7 +76,7 @@
     "bauhausLiveDesc": "Niekończąca się muzyka ambient, skomponowana na żywo przez Alexandre’a Rangela do talii Bauhaus, nieustannie zmieniający się atmosferyczny pejzaż dźwiękowy, który nigdy się nie powtarza i reaguje na talię oraz nastrój chwili.",
     "playLive": "Włącz niekończącą się muzykę ambient",
     "stopLive": "Wstrzymaj niekończącą się muzykę ambient",
-    "liveStatusIdle": "Gotowe — kliknij, by wygenerować na żywo pejzaż dźwiękowy Bauhaus",
+    "liveStatusIdle": "Gotowe — kliknij, by odtworzyć na żywo pejzaż dźwiękowy Bauhaus",
     "liveStatusPlaying": "Odtwarzanie na żywo w Web Audio…",
     "spatialNote": "Przestrzenne pole stereo — brzmi wyraźnie z głośników, bez słuchawek."
   },

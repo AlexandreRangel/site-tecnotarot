@@ -76,8 +76,8 @@
     "bauhausLiveDesc": "Música ambiental infinita, compuesta en vivo por Alexandre Rangel para la Baraja Bauhaus, un paisaje sonoro de atmósfera siempre cambiante que nunca se repite y responde a la baraja y al clima del momento.",
     "playLive": "Iniciar música ambiental infinita",
     "stopLive": "Pausar música ambiental infinita",
-    "liveStatusIdle": "Listo: haz clic para generar en vivo el paisaje sonoro Bauhaus",
-    "liveStatusPlaying": "Generando en vivo con Web Audio…",
+    "liveStatusIdle": "Listo: haz clic para reproducir en vivo el paisaje sonoro Bauhaus",
+    "liveStatusPlaying": "Reproduciendo en vivo con Web Audio…",
     "spatialNote": "Campo estéreo espacial: suena con claridad en altavoces, sin necesidad de auriculares."
   },
   "decks": {
@@ -128,7 +128,7 @@
     ],
     "comingSoonBanner": "1 de enero de 2027 en\niOS, Android, Mac y Windows.",
     "algorithmTitle": "Algoritmo exclusivo de selección de cartas",
-    "algorithmText": "Desarrollado exclusivamente para la app Tecno Tarot, el algoritmo de sorteo combina datos como tu fecha de nacimiento, la fase lunar, la hora exacta del día y la lectura del giroscopio del teléfono para generar tiradas exclusivas e informadas, procesadas localmente en tu dispositivo."
+    "algorithmText": "Desarrollado exclusivamente para la app Tecno Tarot, el algoritmo de sorteo combina datos como tu fecha de nacimiento, la fase lunar, la hora exacta del día y la lectura del giroscopio del teléfono para crear tiradas exclusivas e informadas, procesadas localmente en tu dispositivo."
   },
   "author": {
     "eyebrow": "CREACIÓN",

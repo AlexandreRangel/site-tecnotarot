@@ -76,8 +76,8 @@
     "bauhausLiveDesc": "Musica ambient infinita dal vivo composta da Alexandre Rangel per il Mazzo Bauhaus, un paesaggio sonoro d'atmosfera in continua trasformazione che non si ripete mai, che risponde al mazzo e al clima del momento.",
     "playLive": "Avvia la musica ambient infinita",
     "stopLive": "Metti in pausa la musica ambient infinita",
-    "liveStatusIdle": "Pronto — clicca per generare dal vivo il paesaggio sonoro Bauhaus",
-    "liveStatusPlaying": "Generazione dal vivo in Web Audio…",
+    "liveStatusIdle": "Pronto — clicca per riprodurre dal vivo il paesaggio sonoro Bauhaus",
+    "liveStatusPlaying": "Riproduzione dal vivo in Web Audio…",
     "spatialNote": "Campo stereo spaziale — suona nitido dagli altoparlanti, senza bisogno di cuffie."
   },
   "decks": {
@@ -128,7 +128,7 @@
     ],
     "comingSoonBanner": "1° gennaio 2027 su\niOS, Android, Mac e Windows.",
     "algorithmTitle": "Algoritmo esclusivo di scelta delle carte",
-    "algorithmText": "Sviluppato esclusivamente per l'app Tecno Tarot, l'algoritmo di estrazione combina informazioni come la data di nascita, la fase lunare, l'orario esatto del giorno e la lettura del giroscopio dello smartphone per generare estrazioni esclusive e informate, elaborate localmente sul tuo dispositivo."
+    "algorithmText": "Sviluppato esclusivamente per l'app Tecno Tarot, l'algoritmo di estrazione combina informazioni come la data di nascita, la fase lunare, l'orario esatto del giorno e la lettura del giroscopio dello smartphone per creare estrazioni esclusive e informate, elaborate localmente sul tuo dispositivo."
   },
   "author": {
     "eyebrow": "CREAZIONE",

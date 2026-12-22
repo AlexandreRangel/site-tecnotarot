@@ -76,7 +76,7 @@
     "bauhausLiveDesc": "Endeløs ambientmusikk, komponert live av Alexandre Rangel for Bauhaus-kortstokken, et stadig skiftende atmosfærisk lydlandskap som aldri gjentar seg og responderer på kortstokken og stemningen i øyeblikket.",
     "playLive": "Start endeløs ambientmusikk",
     "stopLive": "Sett endeløs ambientmusikk på pause",
-    "liveStatusIdle": "Klar — klikk for å generere et Bauhaus-lydlandskap i sanntid",
+    "liveStatusIdle": "Klar — klikk for å spille av et Bauhaus-lydlandskap i sanntid",
     "liveStatusPlaying": "Spilles i sanntid med Web Audio…",
     "spatialNote": "Romlig stereobilde — klinger tydelig gjennom høyttalere, uten behov for hodetelefoner."
   },

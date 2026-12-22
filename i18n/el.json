@@ -77,7 +77,7 @@
     "playLive": "Έναρξη ατέρμονης ambient μουσικής",
     "stopLive": "Παύση ατέρμονης ambient μουσικής",
     "liveStatusIdle": "Έτοιμο — κάνε κλικ για να δημιουργηθεί ζωντανά το ηχοτοπίο Bauhaus",
-    "liveStatusPlaying": "Ζωντανή παραγωγή σε Web Audio…",
+    "liveStatusPlaying": "Ζωντανή αναπαραγωγή σε Web Audio…",
     "spatialNote": "Χωρικό στερεοφωνικό πεδίο — ακούγεται καθαρά από ηχεία, χωρίς να χρειάζονται ακουστικά."
   },
   "decks": {

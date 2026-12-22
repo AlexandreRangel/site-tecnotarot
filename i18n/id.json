@@ -76,8 +76,8 @@
     "bauhausLiveDesc": "Musik ambient tanpa akhir, digubah secara langsung oleh Alexandre Rangel untuk Dek Bauhaus, lanskap suara beratmosfer yang terus berubah dan tak pernah berulang, merespons dek dan suasana saat itu.",
     "playLive": "Mulai musik ambient tanpa akhir",
     "stopLive": "Jeda musik ambient tanpa akhir",
-    "liveStatusIdle": "Siap — klik untuk menghasilkan lanskap suara Bauhaus secara langsung",
-    "liveStatusPlaying": "Menghasilkan secara langsung di Web Audio…",
+    "liveStatusIdle": "Siap — klik untuk memainkan lanskap suara Bauhaus secara langsung",
+    "liveStatusPlaying": "Diputar secara langsung di Web Audio…",
     "spatialNote": "Medan stereo spasial — terdengar jernih di speaker, tanpa perlu headphone."
   },
   "decks": {
@@ -128,7 +128,7 @@
     ],
     "comingSoonBanner": "1 Januari 2027 di\niOS, Android, Mac, dan Windows.",
     "algorithmTitle": "Algoritma eksklusif pemilihan kartu",
-    "algorithmText": "Dikembangkan secara eksklusif untuk aplikasi Tecno Tarot, algoritma pengundian ini memadukan informasi seperti tanggal lahir, fase bulan, waktu yang tepat dalam sehari, dan pembacaan giroskop ponsel untuk menghasilkan undian yang eksklusif dan berdasar, yang diproses secara lokal di perangkat Anda."
+    "algorithmText": "Dikembangkan secara eksklusif untuk aplikasi Tecno Tarot, algoritma pengundian ini memadukan informasi seperti tanggal lahir, fase bulan, waktu yang tepat dalam sehari, dan pembacaan giroskop ponsel untuk membuat undian yang eksklusif dan berdasar, yang diproses secara lokal di perangkat Anda."
   },
   "author": {
     "eyebrow": "SANG KREATOR",

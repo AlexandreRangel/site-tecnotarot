@@ -76,8 +76,8 @@
     "bauhausLiveDesc": "Muzică ambientală infinită live compusă de Alexandre Rangel pentru Deck-ul Bauhaus, un peisaj sonor atmosferic în continuă schimbare care nu se repetă niciodată, răspunzând deck-ului și stării momentului.",
     "playLive": "Pornește muzica ambientală infinită",
     "stopLive": "Pune pauză muzicii ambientale infinite",
-    "liveStatusIdle": "Pregătit — apasă pentru a genera live peisajul sonor Bauhaus",
-    "liveStatusPlaying": "Se generează live în Web Audio…",
+    "liveStatusIdle": "Pregătit — apasă pentru a reda live peisajul sonor Bauhaus",
+    "liveStatusPlaying": "Se redă live în Web Audio…",
     "spatialNote": "Câmp stereo spațial — se aude clar pe difuzoare, fără să fie nevoie de căști."
   },
   "decks": {
@@ -128,7 +128,7 @@
     ],
     "comingSoonBanner": "1 ianuarie 2027 pe\niOS, Android, Mac și Windows.",
     "algorithmTitle": "Algoritm exclusiv de alegere a cărților",
-    "algorithmText": "Dezvoltat exclusiv pentru aplicația Tecno Tarot, algoritmul de extragere combină informații precum data nașterii, faza lunii, ora exactă a zilei și citirile giroscopului telefonului pentru a genera extrageri exclusive și informate, procesate local pe dispozitivul tău."
+    "algorithmText": "Dezvoltat exclusiv pentru aplicația Tecno Tarot, algoritmul de extragere combină informații precum data nașterii, faza lunii, ora exactă a zilei și citirile giroscopului telefonului pentru a crea extrageri exclusive și informate, procesate local pe dispozitivul tău."
   },
   "author": {
     "eyebrow": "CREAȚIA",

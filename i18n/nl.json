@@ -76,7 +76,7 @@
     "bauhausLiveDesc": "Eindeloze ambientmuziek, live gecomponeerd door Alexandre Rangel voor het Bauhaus Deck, een steeds veranderend atmosferisch klanklandschap dat zich nooit herhaalt en reageert op het deck en de stemming van het moment.",
     "playLive": "Start eindeloze ambientmuziek",
     "stopLive": "Pauzeer eindeloze ambientmuziek",
-    "liveStatusIdle": "Klaar — klik om live een Bauhaus-klanklandschap te genereren",
+    "liveStatusIdle": "Klaar — klik om live een Bauhaus-klanklandschap af te spelen",
     "liveStatusPlaying": "Live afgespeeld in Web Audio…",
     "spatialNote": "Ruimtelijk stereobeeld — klinkt helder via speakers, geen koptelefoon nodig."
   },

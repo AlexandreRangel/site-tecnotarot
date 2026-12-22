@@ -76,8 +76,8 @@
     "bauhausLiveDesc": "Alexandre Rangel이 Bauhaus 덱을 위해 라이브로 작곡한 끝없이 이어지는 앰비언트 음악, 끊임없이 변화하는 대기 사운드스케이프로 결코 반복되지 않으며 덱과 그 순간의 분위기에 반응합니다.",
     "playLive": "끝없이 이어지는 앰비언트 음악 시작",
     "stopLive": "끝없이 이어지는 앰비언트 음악 일시정지",
-    "liveStatusIdle": "준비 완료 — 클릭하면 Bauhaus 사운드스케이프가 실시간으로 생성됩니다",
-    "liveStatusPlaying": "Web Audio로 실시간 생성 중…",
+    "liveStatusIdle": "준비 완료 — 클릭하면 Bauhaus 사운드스케이프가 실시간으로 재생됩니다",
+    "liveStatusPlaying": "Web Audio로 실시간 재생 중…",
     "spatialNote": "공간 스테레오 필드 — 헤드폰 없이도 스피커로 선명하게 들립니다."
   },
   "decks": {
