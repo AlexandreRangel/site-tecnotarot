@@ -43,7 +43,7 @@
     "gyroActive": "Gyroscope active — tilt your phone",
     "gyroHint": "Hover or drag any card to feel its depth planes",
     "cardBauhausTag": "Included Deck",
-    "cardBauhausDesc": "Multiplane geometric composition inspired on the Bauhaus design (Included Deck)",
+    "cardBauhausDesc": "Multiplane geometric composition inspired by the Bauhaus design (Included Deck)",
     "cardGaiaTag": "Included Deck",
     "cardGaiaDesc": "Luminous botanical depth from nature goddess spirits (Included Deck)",
     "cardAlienTag": "Optional Deck",
@@ -73,7 +73,7 @@
     "subtitle": "Original composition by Alexandre Rangel — ever-changing infinite ambient music that never repeats, shaped in real time by each deck and the mood of the moment. Spatial sound fills the room warmly even on phone and laptop speakers without headphones.",
     "bauhausLiveBadge": "LIVE IN YOUR BROWSER — WEB AUDIO ENGINE",
     "bauhausLiveTitle": "Bauhaus Deck Soundscape",
-    "bauhausLiveDesc": "Ever-changing infinite ambient music, composed live by Alexandre Rangel for the Bauhaus Deck, an ever-shifting atmosphere soundscape that never repeats itself, responding to the deck and the mood of the moment.",
+    "bauhausLiveDesc": "Ever-changing infinite ambient music, composed live by Alexandre Rangel for the Bauhaus Deck, an ever-shifting atmospheric soundscape that never repeats itself, responding to the deck and the mood of the moment.",
     "playLive": "Start ever-changing infinite ambient music",
     "stopLive": "Pause ever-changing infinite ambient music",
     "liveStatusIdle": "Ready — click to play the live Bauhaus soundscape",
@@ -111,7 +111,7 @@
       },
       {
         "title": "Real phone gyroscope 3D",
-        "body": "Native hardware motion sensors shift every painted layer effortlessly as you tilt your phone."
+        "body": "Native hardware motion sensors shift every layer effortlessly as you tilt your phone."
       },
       {
         "title": "Complete decks & full readings",
@@ -128,7 +128,7 @@
     ],
     "comingSoonBanner": "January 1st, 2027 for\niOS, Android, Mac and Windows.",
     "algorithmTitle": "Exclusive card selection algorithm",
-    "algorithmText": "Developed exclusively for the Tecno Tarot app, our card selection algorithm combines signals such as your birth date, moon phase, exact time of the day, and phone gyroscope to create exclusive, informed draws, processed locally on your device."
+    "algorithmText": "Developed exclusively for the Tecno Tarot app, our card selection algorithm combines signals such as your birth date, moon phase, exact time of day, and phone gyroscope to create exclusive, informed draws, processed locally on your device."
   },
   "author": {
     "eyebrow": "AUTHORSHIP",
@@ -177,5 +177,17 @@
     "consent": "Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.",
     "success": "You're in! Check your email to confirm your subscription.",
     "invalidEmail": "Please enter a valid email address."
+  },
+  "a11y": {
+    "home": "Tecno Tarot home",
+    "primaryNav": "Primary",
+    "selectLanguage": "Select language",
+    "appHighlights": "App highlights",
+    "showcaseBauhaus": "Bauhaus Deck 3D parallax card",
+    "showcaseGoddesses": "Nature Goddesses 3D parallax card",
+    "dailyDeck": "Draw your daily Bauhaus tarot card",
+    "dailyDrawn": "Your drawn Bauhaus 3D parallax card",
+    "cardReading": "Card reading",
+    "musicVolume": "Ever-changing infinite ambient music volume"
   }
 }

@@ -177,5 +177,17 @@
     "consent": "Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.",
     "success": "You're in! Check your email to confirm your subscription.",
     "invalidEmail": "Please enter a valid email address."
+  },
+  "a11y": {
+    "home": "Tecno Tarot home",
+    "primaryNav": "Primary",
+    "selectLanguage": "Select language",
+    "appHighlights": "App highlights",
+    "showcaseBauhaus": "Bauhaus Deck 3D parallax card",
+    "showcaseGoddesses": "Nature Goddesses 3D parallax card",
+    "dailyDeck": "Draw your daily Bauhaus tarot card",
+    "dailyDrawn": "Your drawn Bauhaus 3D parallax card",
+    "cardReading": "Card reading",
+    "musicVolume": "Ever-changing infinite ambient music volume"
   }
 }

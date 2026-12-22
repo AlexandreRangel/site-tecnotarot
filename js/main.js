@@ -73,6 +73,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       const key = playing ? "hero.logoPause" : "hero.logoPlay";
       vid.setAttribute("data-i18n-aria", key);
       vid.setAttribute("aria-label", tr(key, playing ? "Pause the animated particle logo" : "Play the animated particle logo"));
+      const stage = vid.closest(".logo-stage");
+      if (stage) stage.classList.toggle("is-paused", vid.paused && !vid.ended);
     };
     const showPoster = () => {
       vid.pause();

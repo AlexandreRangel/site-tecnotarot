@@ -11,12 +11,12 @@
     "description": "Tecno Tarot: um tarô de artista para celular e desktop pelo pioneiro da arte computacional Alexandre Rangel. App gratuito, sem anúncios e sem assinatura. Cartas em parallax 3D e música ambiente infinita em constante transformação."
   },
   "nav": {
-    "showcase": "Parallax 3D",
-    "dailyDraw": "Carta do Dia",
+    "showcase": "Parallax 3D",
+    "dailyDraw": "Carta do Dia",
     "sound": "Música Ambiente Infinita em Constante Transformação",
     "decks": "Baralhos",
-    "app": "O Aplicativo",
-    "author": "O Artista",
+    "app": "O Aplicativo",
+    "author": "O Artista",
     "langLabel": "Idioma",
     "menu_label": "Menu",
     "skip_to_content": "Pular para o conteúdo"
@@ -177,5 +177,17 @@
     "consent": "Receba o aviso de 1º de janeiro e novidades de novos decks do Tecno Tarot. Sem spam, descadastro em 1 clique.",
     "success": "Pronto! Confira seu e-mail para confirmar a inscrição.",
     "invalidEmail": "Digite um endereço de e-mail válido."
+  },
+  "a11y": {
+    "home": "Página inicial do Tecno Tarot",
+    "primaryNav": "Principal",
+    "selectLanguage": "Selecionar idioma",
+    "appHighlights": "Destaques do aplicativo",
+    "showcaseBauhaus": "Carta 3D em paralaxe do Baralho Bauhaus",
+    "showcaseGoddesses": "Carta 3D em paralaxe de Deusas da Natureza",
+    "dailyDeck": "Tirar sua carta do dia do Baralho Bauhaus",
+    "dailyDrawn": "Sua carta 3D em paralaxe tirada do Baralho Bauhaus",
+    "cardReading": "Leitura da carta",
+    "musicVolume": "Volume da música ambiente infinita em constante transformação"
   }
 }

@@ -31,7 +31,7 @@
   --on-gold: #1a1204;
   --cream: #f4e8c8;
   --cream-muted: rgba(244, 232, 200, 0.76);
-  --cream-dim: rgba(244, 232, 200, 0.54);
+  --cream-dim: rgba(244, 232, 200, 0.66);
   --stroke: rgba(255, 255, 255, 0.14);
   --stroke-gold: rgba(255, 193, 77, 0.34);
   --stroke-paid: rgba(169, 134, 255, 0.36);
@@ -5041,3 +5041,74 @@ html[dir="rtl"] .waitlist-select {
 
 .waitlist:not(.is-open) { cursor: pointer; }
 .waitlist-toggle { cursor: pointer; }
+
+/* ==========================================================================
+   MYS-71: Bloco A (technical / legibility fixes) + B1 (logo gradient ring)
+   ========================================================================== */
+/* A4: language button never shrinks or wraps its name onto 2 lines */
+.lang-picker { flex: none; }
+.lang-btn-name { white-space: nowrap; }
+/* A6: showcase hint centered under the centered text (phones) */
+.showcase-toolbar { text-align: center; }
+/* A8: gold hero line at 12px on very narrow phones */
+@media (max-width: 359px) {
+  .hero-eyebrow { font-size: 12px; }
+}
+/* A9: balanced headings, no orphan words in subtitles */
+h2, h3 { text-wrap: balance; }
+.section-subtitle, .hero-lead { text-wrap: pretty; }
+/* A10: more opaque sticky top bar so scrolled text does not show through */
+.topbar { background: rgba(18, 14, 48, 0.93); }
+/* A11: download panel date in UI font; hide the trailing gold line on phones */
+.dl-head-date { font-family: var(--font-ui); letter-spacing: 0.06em; }
+@media (max-width: 520px) {
+  .dl-panel-head::after { display: none; }
+}
+/* A14: music preview buttons 28px tall on desktop, 40px on phones/tablets */
+.deck-audio-btn,
+.decks-grid .deck-audio-btn,
+#daily-draw .deck-audio-btn { min-height: 28px; }
+@media (max-width: 980px) {
+  .decks-grid .deck-audio-btn,
+  .deck-audio-btn,
+  #daily-draw .deck-audio-btn { min-height: 40px; }
+}
+
+/* B1: logo outline, fixed stroke, colour travelling around (1 turn / 16s) */
+@supports (background: conic-gradient(red, blue)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-stage {
+      --ring-gold: rgba(255, 193, 77, 0.85);
+      --ring-violet: rgba(138, 92, 246, 0.7);
+      --ring-time: 16s;
+      isolation: isolate;
+      overflow: hidden;      /* clips the disc; the outer shadow stays */
+      background: none;      /* replaces the static gradient */
+    }
+
+    .logo-stage::before {
+      content: "";
+      position: absolute;
+      inset: -22%;           /* 144% of the side: covers the diagonal (141.4%) */
+      z-index: -1;           /* behind the inner panel and the video */
+      pointer-events: none;
+      background: conic-gradient(
+        var(--ring-gold) 0deg,
+        var(--ring-violet) 140deg,
+        var(--ring-violet) 220deg,
+        var(--ring-gold) 360deg
+      );
+      transform: rotate(-45deg);   /* gold starts at the top-left corner */
+      will-change: transform;
+      animation: logo-ring-spin var(--ring-time) linear infinite;
+    }
+
+    .logo-stage.is-paused::before {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@keyframes logo-ring-spin {
+  to { transform: rotate(315deg); }
+}
