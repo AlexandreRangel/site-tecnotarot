@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "MOTORUL LIVE AL APLICAȚIEI",
     "title": "Cărți 3D cu muzică ambientală infinită, în continuă transformare",
-    "subtitle": "Mișcă cursorul sau înclină telefonul pentru a deplasa planurile pictate de profunzime din fiecare cadru. Fiecare carte este compusă din straturi vizuale separate, cu lecturi dinamice localizate în 30 de limbi.",
+    "subtitle": "Mișcă cursorul, atinge sau dă clic pentru a deplasa planurile pictate de profunzime din fiecare cadru. Fiecare carte este compusă din straturi vizuale separate, cu lecturi dinamice localizate în 30 de limbi.",
     "gyroEnable": "Activează giroscopul telefonului",
     "gyroActive": "Giroscop activ — înclină telefonul",
     "gyroHint": "Treci cu cursorul sau trage orice carte pentru a-i simți planurile de profunzime",
@@ -65,7 +65,7 @@
     "teaserCtaButton": "Descarcă aplicația completă",
     "majorArcana": "Arcane Majore",
     "minorArcana": "Arcane Minore",
-    "tiltHint": "Mișcă cursorul sau înclină pentru a explora straturile 3D"
+    "tiltHint": "Mișcă cursorul, atinge sau dă clic pentru a explora straturile 3D"
   },
   "sound": {
     "eyebrow": "COLOANĂ SONORĂ INFINITĂ",

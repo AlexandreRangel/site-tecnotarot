@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "SILNIK APLIKACJI NA ŻYWO",
     "title": "Karty 3D z niekończącą się, stale zmieniającą się muzyką ambient",
-    "subtitle": "Poruszaj kursorem lub przechylaj telefon, aby przesuwać malowane plany głębi w każdej ramce. Każda karta składa się z osobnych warstw wizualnych z dynamicznymi, zlokalizowanymi odczytami w 30 językach.",
+    "subtitle": "Poruszaj kursorem, dotknij lub kliknij, aby przesuwać malowane plany głębi w każdej ramce. Każda karta składa się z osobnych warstw wizualnych z dynamicznymi, zlokalizowanymi odczytami w 30 językach.",
     "gyroEnable": "Włącz żyroskop telefonu",
     "gyroActive": "Żyroskop aktywny — przechyl telefon",
     "gyroHint": "Najedź na dowolną kartę lub ją przeciągnij, aby poczuć jej plany głębi",
@@ -65,7 +65,7 @@
     "teaserCtaButton": "Pobierz pełną aplikację",
     "majorArcana": "Arkana Wielkie",
     "minorArcana": "Arkana Małe",
-    "tiltHint": "Porusz kursorem lub przechyl urządzenie, by odkryć warstwy 3D"
+    "tiltHint": "Porusz kursorem, dotknij lub kliknij, by odkryć warstwy 3D"
   },
   "sound": {
     "eyebrow": "NIEKOŃCZĄCA SIĘ ŚCIEŻKA DŹWIĘKOWA",

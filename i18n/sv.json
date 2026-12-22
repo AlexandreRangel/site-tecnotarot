@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "APPENS MOTOR, LIVE",
     "title": "3D-kort med ständigt föränderlig, oändlig ambient musik",
-    "subtitle": "Rör markören eller luta telefonen så förskjuts de målade djupplanen i varje kort. Varje kort är uppbyggt av separata visuella lager med dynamiska, lokaliserade läsningar på 30 språk.",
+    "subtitle": "Rör markören, tryck eller klicka så förskjuts de målade djupplanen i varje kort. Varje kort är uppbyggt av separata visuella lager med dynamiska, lokaliserade läsningar på 30 språk.",
     "gyroEnable": "Aktivera telefonens gyroskop",
     "gyroActive": "Gyroskopet är aktivt – luta telefonen",
     "gyroHint": "Hovra över eller dra i ett kort för att känna dess djupplan",
@@ -65,7 +65,7 @@
     "teaserCtaButton": "Ladda ner hela appen",
     "majorArcana": "Stora arkanan",
     "minorArcana": "Lilla arkanan",
-    "tiltHint": "Rör pekaren eller luta för att utforska 3D-lagren"
+    "tiltHint": "Rör pekaren, tryck eller klicka för att utforska 3D-lagren"
   },
   "sound": {
     "eyebrow": "OÄNDLIGT AMBIENT-SOUNDTRACK",

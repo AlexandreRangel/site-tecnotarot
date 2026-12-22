@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "UYGULAMANIN CANLI MOTORU",
     "title": "Sürekli değişen, sonsuz ambient müzikle 3D kartlar",
-    "subtitle": "Her çerçevenin içindeki boyalı derinlik katmanlarını kaydırmak için imlecinizi hareket ettirin ya da telefonunuzu eğin. Her kart, 30 dilde dinamik olarak yerelleştirilen okumalarla ayrı görsel katmanlar hâlinde kurgulanmıştır.",
+    "subtitle": "Her çerçevenin içindeki boyalı derinlik katmanlarını kaydırmak için imlecinizi hareket ettirin, dokunun ya da tıklayın. Her kart, 30 dilde dinamik olarak yerelleştirilen okumalarla ayrı görsel katmanlar hâlinde kurgulanmıştır.",
     "gyroEnable": "Telefon jiroskopunu etkinleştir",
     "gyroActive": "Jiroskop etkin — telefonunuzu eğin",
     "gyroHint": "Derinlik katmanlarını hissetmek için herhangi bir kartın üzerine gelin ya da sürükleyin",
@@ -65,7 +65,7 @@
     "teaserCtaButton": "Tam uygulamayı indirin",
     "majorArcana": "Büyük Arkana",
     "minorArcana": "Küçük Arkana",
-    "tiltHint": "3D katmanları keşfetmek için imleci hareket ettirin ya da cihazı eğin"
+    "tiltHint": "3D katmanları keşfetmek için imleci hareket ettirin, dokunun ya da tıklayın"
   },
   "sound": {
     "eyebrow": "SÜREKLİ DEĞİŞEN, SONSUZ AMBİENT MÜZİK",

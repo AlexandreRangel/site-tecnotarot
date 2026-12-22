@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "ENGINE TRỰC TIẾP TỪ ỨNG DỤNG",
     "title": "Lá bài 3D kèm nhạc ambient bất tận luôn biến đổi",
-    "subtitle": "Di chuyển con trỏ hoặc nghiêng điện thoại để dịch chuyển các lớp chiều sâu được vẽ bên trong từng khung hình. Mỗi lá bài được dựng từ nhiều lớp hình ảnh riêng biệt, với phần diễn giải động được bản địa hóa trong 30 ngôn ngữ.",
+    "subtitle": "Di chuyển con trỏ, chạm hoặc nhấp để dịch chuyển các lớp chiều sâu được vẽ bên trong từng khung hình. Mỗi lá bài được dựng từ nhiều lớp hình ảnh riêng biệt, với phần diễn giải động được bản địa hóa trong 30 ngôn ngữ.",
     "gyroEnable": "Bật con quay hồi chuyển của điện thoại",
     "gyroActive": "Con quay hồi chuyển đang bật — hãy nghiêng điện thoại",
     "gyroHint": "Rê chuột hoặc kéo một lá bài bất kỳ để cảm nhận các lớp chiều sâu",
@@ -65,7 +65,7 @@
     "teaserCtaButton": "Tải ứng dụng đầy đủ",
     "majorArcana": "Ẩn Chính",
     "minorArcana": "Ẩn Phụ",
-    "tiltHint": "Di chuyển con trỏ hoặc nghiêng máy để khám phá các lớp 3D"
+    "tiltHint": "Di chuyển con trỏ, chạm hoặc nhấp để khám phá các lớp 3D"
   },
   "sound": {
     "eyebrow": "NHẠC NỀN AMBIENT BẤT TẬN",

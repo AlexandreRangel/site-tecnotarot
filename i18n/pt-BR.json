@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "MOTOR REAL DO APLICATIVO",
     "title": "Cartas em 3D com música ambiente infinita em constante transformação",
-    "subtitle": "Mova o cursor ou incline o celular para deslocar os planos pintados dentro de cada moldura. Cada carta é composta em camadas visuais independentes, com leituras dinâmicas localizadas em 30 idiomas.",
+    "subtitle": "Mova o cursor, toque ou clique para deslocar os planos pintados dentro de cada moldura. Cada carta é composta em camadas visuais independentes, com leituras dinâmicas localizadas em 30 idiomas.",
     "gyroEnable": "Ativar giroscópio do celular",
     "gyroActive": "Giroscópio ativo — incline o celular",
     "gyroHint": "Passe o cursor ou arraste qualquer carta para sentir a profundidade",
@@ -65,7 +65,7 @@
     "teaserCtaButton": "Baixar o aplicativo completo",
     "majorArcana": "Arcano Maior",
     "minorArcana": "Arcano Menor",
-    "tiltHint": "Mova o cursor ou incline o aparelho para explorar as camadas 3D"
+    "tiltHint": "Mova o cursor, toque ou clique para explorar as camadas 3D"
   },
   "sound": {
     "eyebrow": "TRILHA SONORA INFINITA",

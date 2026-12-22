@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "ÉLŐ MOTOR AZ ALKALMAZÁSBÓL",
     "title": "3D lapok folyamatosan változó, végtelen ambient zenével",
-    "subtitle": "Mozgasd a kurzort vagy döntsd meg a telefonod, és a festett mélységi síkok elmozdulnak minden képkockán belül. Minden lap külön vizuális rétegekből épül fel, dinamikus, lokalizált olvasatokkal 30 nyelven.",
+    "subtitle": "Mozgasd a kurzort, koppints vagy kattints, és a festett mélységi síkok elmozdulnak minden képkockán belül. Minden lap külön vizuális rétegekből épül fel, dinamikus, lokalizált olvasatokkal 30 nyelven.",
     "gyroEnable": "Telefon giroszkópjának bekapcsolása",
     "gyroActive": "Giroszkóp aktív – döntsd meg a telefonod",
     "gyroHint": "Vidd fölé a kurzort, vagy húzd meg bármelyik lapot, és érezd a mélységi síkjait",
@@ -65,7 +65,7 @@
     "teaserCtaButton": "Töltsd le a teljes alkalmazást",
     "majorArcana": "Nagy Arkánum",
     "minorArcana": "Kis Arkánum",
-    "tiltHint": "Mozgasd a mutatót vagy döntsd meg a készüléket a 3D rétegek felfedezéséhez"
+    "tiltHint": "Mozgasd a mutatót, koppints vagy kattints a 3D rétegek felfedezéséhez"
   },
   "sound": {
     "eyebrow": "VÉGTELEN AMBIENT HANGSÁV",

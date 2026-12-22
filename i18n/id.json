@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "MESIN LIVE DARI APLIKASI",
     "title": "Kartu 3D dengan musik ambient tanpa akhir yang terus berubah",
-    "subtitle": "Gerakkan kursor atau miringkan ponsel untuk menggeser lapisan kedalaman yang dilukis di dalam setiap bingkai. Setiap kartu disusun dari lapisan visual terpisah, dengan pembacaan dinamis yang dilokalkan dalam 30 bahasa.",
+    "subtitle": "Gerakkan kursor, ketuk atau klik untuk menggeser lapisan kedalaman yang dilukis di dalam setiap bingkai. Setiap kartu disusun dari lapisan visual terpisah, dengan pembacaan dinamis yang dilokalkan dalam 30 bahasa.",
     "gyroEnable": "Aktifkan giroskop ponsel",
     "gyroActive": "Giroskop aktif — miringkan ponsel Anda",
     "gyroHint": "Arahkan atau seret kartu mana pun untuk merasakan lapisan kedalamannya",
@@ -65,7 +65,7 @@
     "teaserCtaButton": "Unduh aplikasi lengkap",
     "majorArcana": "Arkana Mayor",
     "minorArcana": "Arkana Minor",
-    "tiltHint": "Gerakkan penunjuk atau miringkan untuk menjelajahi lapisan 3D"
+    "tiltHint": "Gerakkan penunjuk, ketuk atau klik untuk menjelajahi lapisan 3D"
   },
   "sound": {
     "eyebrow": "SOUNDTRACK AMBIENT TANPA AKHIR",

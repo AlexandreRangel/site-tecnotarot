@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "MOTORE DAL VIVO DELL'APP",
     "title": "Carte 3D con musica ambient infinita in continua trasformazione",
-    "subtitle": "Muovi il cursore o inclina il telefono per spostare i piani di profondità dipinti all'interno di ogni cornice. Ogni carta è composta da livelli visivi separati, con letture dinamiche localizzate in 30 lingue.",
+    "subtitle": "Muovi il cursore, tocca o clicca per spostare i piani di profondità dipinti all'interno di ogni cornice. Ogni carta è composta da livelli visivi separati, con letture dinamiche localizzate in 30 lingue.",
     "gyroEnable": "Attiva il giroscopio del telefono",
     "gyroActive": "Giroscopio attivo — inclina il telefono",
     "gyroHint": "Passa sopra o trascina una carta per percepirne i piani di profondità",
@@ -65,7 +65,7 @@
     "teaserCtaButton": "Scarica l'app completa",
     "majorArcana": "Arcani Maggiori",
     "minorArcana": "Arcani Minori",
-    "tiltHint": "Muovi il puntatore o inclina per esplorare i livelli 3D"
+    "tiltHint": "Muovi il puntatore, tocca o clicca per esplorare i livelli 3D"
   },
   "sound": {
     "eyebrow": "COLONNA SONORA INFINITA",

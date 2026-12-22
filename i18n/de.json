@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "LIVE-ENGINE AUS DER APP",
     "title": "3D-Karten mit endloser Ambient-Musik im stetigen Wandel",
-    "subtitle": "Bewege den Cursor oder neige dein Smartphone, um die gemalten Tiefenebenen in jedem Bild zu verschieben. Jede Karte ist aus separaten Bildebenen komponiert, mit dynamischen Deutungen, lokalisiert in 30 Sprachen.",
+    "subtitle": "Bewege den Cursor, tippe oder klicke, um die gemalten Tiefenebenen in jedem Bild zu verschieben. Jede Karte ist aus separaten Bildebenen komponiert, mit dynamischen Deutungen, lokalisiert in 30 Sprachen.",
     "gyroEnable": "Gyroskop des Smartphones aktivieren",
     "gyroActive": "Gyroskop aktiv – neige dein Smartphone",
     "gyroHint": "Fahre über eine Karte oder ziehe sie, um ihre Tiefenebenen zu spüren",
@@ -65,7 +65,7 @@
     "teaserCtaButton": "Komplette App herunterladen",
     "majorArcana": "Große Arkana",
     "minorArcana": "Kleine Arkana",
-    "tiltHint": "Zeiger bewegen oder Gerät neigen, um die 3D-Ebenen zu erkunden"
+    "tiltHint": "Zeiger bewegen, tippen oder klicken, um die 3D-Ebenen zu erkunden"
   },
   "sound": {
     "eyebrow": "ENDLOSER AMBIENT-SOUNDTRACK",

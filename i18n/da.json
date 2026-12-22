@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "LIVEMOTOR FRA APPEN",
     "title": "3D-kort med endeløs ambient musik i stadig forandring",
-    "subtitle": "Bevæg markøren eller vip telefonen for at forskyde de malede dybdeplaner i hver ramme. Hvert kort er komponeret i separate visuelle lag med dynamiske, lokaliserede læsninger på 30 sprog.",
+    "subtitle": "Bevæg markøren, tryk eller klik for at forskyde de malede dybdeplaner i hver ramme. Hvert kort er komponeret i separate visuelle lag med dynamiske, lokaliserede læsninger på 30 sprog.",
     "gyroEnable": "Aktivér telefonens gyroskop",
     "gyroActive": "Gyroskop aktivt — vip din telefon",
     "gyroHint": "Hold markøren over eller træk i et kort for at mærke dets dybdeplaner",
@@ -65,7 +65,7 @@
     "teaserCtaButton": "Download den komplette app",
     "majorArcana": "Store Arkana",
     "minorArcana": "Små Arkana",
-    "tiltHint": "Bevæg markøren eller vip for at udforske 3D-lagene"
+    "tiltHint": "Bevæg markøren, tryk eller klik for at udforske 3D-lagene"
   },
   "sound": {
     "eyebrow": "ENDELØST AMBIENT-SOUNDTRACK",

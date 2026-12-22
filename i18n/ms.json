@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "ENJIN LANGSUNG DARIPADA APLIKASI",
     "title": "Kad 3D dengan muzik ambien tanpa penghujung yang sentiasa berubah",
-    "subtitle": "Gerakkan kursor atau condongkan telefon anda untuk menganjakkan satah kedalaman yang dilukis di dalam setiap bingkai. Setiap kad digubah dalam lapisan visual berasingan dengan bacaan dinamik yang disetempatkan dalam 30 bahasa.",
+    "subtitle": "Gerakkan kursor, ketik atau klik untuk menganjakkan satah kedalaman yang dilukis di dalam setiap bingkai. Setiap kad digubah dalam lapisan visual berasingan dengan bacaan dinamik yang disetempatkan dalam 30 bahasa.",
     "gyroEnable": "Aktifkan giroskop telefon",
     "gyroActive": "Giroskop aktif — condongkan telefon anda",
     "gyroHint": "Halakan kursor atau seret mana-mana kad untuk merasai satah kedalamannya",
@@ -65,7 +65,7 @@
     "teaserCtaButton": "Muat turun aplikasi lengkap",
     "majorArcana": "Arkana Major",
     "minorArcana": "Arkana Minor",
-    "tiltHint": "Gerakkan penuding atau condongkan untuk meneroka lapisan 3D"
+    "tiltHint": "Gerakkan penuding, ketik atau klik untuk meneroka lapisan 3D"
   },
   "sound": {
     "eyebrow": "RUNUT BUNYI AMBIEN TANPA PENGHUJUNG",

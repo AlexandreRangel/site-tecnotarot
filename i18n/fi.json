@@ -38,7 +38,7 @@
   "showcase": {
     "eyebrow": "SOVELLUKSEN MOOTTORI LIVENÄ",
     "title": "3D-kortit alati muuttuvan, loputtoman ambient-musiikin kera",
-    "subtitle": "Liikuta kursoria tai kallista puhelinta, niin kunkin kehyksen maalatut syvyystasot siirtyvät. Jokainen kortti on sommiteltu erillisistä visuaalisista kerroksista, ja sen dynaamiset tulkinnat lokalisoituvat 30 kielelle.",
+    "subtitle": "Liikuta kursoria, napauta tai klikkaa, niin kunkin kehyksen maalatut syvyystasot siirtyvät. Jokainen kortti on sommiteltu erillisistä visuaalisista kerroksista, ja sen dynaamiset tulkinnat lokalisoituvat 30 kielelle.",
     "gyroEnable": "Ota puhelimen gyroskooppi käyttöön",
     "gyroActive": "Gyroskooppi päällä – kallista puhelinta",
     "gyroHint": "Vie osoitin kortin päälle tai vedä sitä, niin tunnet sen syvyystasot",
@@ -65,7 +65,7 @@
     "teaserCtaButton": "Lataa koko sovellus",
     "majorArcana": "Suuret arkaanat",
     "minorArcana": "Pienet arkaanat",
-    "tiltHint": "Liikuta osoitinta tai kallista laitetta ja tutki 3D-kerroksia"
+    "tiltHint": "Liikuta osoitinta, napauta tai klikkaa ja tutki 3D-kerroksia"
   },
   "sound": {
     "eyebrow": "LOPUTON AMBIENT-ÄÄNIRAITA",
