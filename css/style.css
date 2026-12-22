@@ -4964,3 +4964,10 @@ html[dir="rtl"] .waitlist-select {
     min-height: 31.68px;
   }
 }
+
+/* --- World map language pills: half-letter space between flag and language name (22/12/2026, Alexandre).
+   Added as margin on the flag only, so the gap between the name and the visit count stays as it was.
+   Logical property keeps it correct in RTL languages (ar, he, fa). --- */
+.world-lang-pill > .wl-flag {
+  margin-inline-end: 0.45em;
+}
