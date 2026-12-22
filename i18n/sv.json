@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "APPENS MOTOR, LIVE",
-    "title": "3D-kort med generativ musik",
+    "title": "3D-kort med oändlig generativ musik",
     "subtitle": "Rör markören eller luta telefonen så förskjuts de målade djupplanen i varje kort. Varje kort är uppbyggt av separata visuella lager med dynamiska, lokaliserade läsningar på 30 språk.",
     "gyroEnable": "Aktivera telefonens gyroskop",
     "gyroActive": "Gyroskopet är aktivt – luta telefonen",
@@ -123,10 +123,10 @@
       },
       {
         "title": "Fullständiga generativa ljudlandskap",
-        "body": "Varje kortlek spelar sin egen föränderliga generativa ambientmusik med rumsligt ljud i högtalarna."
+        "body": "Varje kortlek spelar sin egen oändliga, föränderliga generativa ambientmusik med rumsligt ljud i högtalarna."
       }
     ],
-    "comingSoonBanner": "1 januari 2027 för iOS, Android, Mac och Windows.",
+    "comingSoonBanner": "1 januari 2027 för\niOS, Android, Mac och Windows.",
     "algorithmTitle": "Exklusiv algoritm för kortval",
     "algorithmText": "Dragningsalgoritmen är utvecklad exklusivt för Tecno Tarot-appen och kombinerar uppgifter som ditt födelsedatum, månfasen, den exakta tiden på dygnet och avläsningar från telefonens gyroskop för att skapa exklusiva, informerade dragningar som behandlas lokalt på din enhet."
   },

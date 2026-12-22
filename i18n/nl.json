@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "LIVE ENGINE UIT DE APP",
-    "title": "3D-kaarten met generatieve muziek",
+    "title": "3D-kaarten met eindeloze generatieve muziek",
     "subtitle": "Beweeg je cursor of kantel je telefoon om de geschilderde dieptelagen in elk kader te verschuiven. Elke kaart is opgebouwd uit afzonderlijke visuele lagen, met dynamische duidingen, gelokaliseerd in 30 talen.",
     "gyroEnable": "Gyroscoop van je telefoon inschakelen",
     "gyroActive": "Gyroscoop actief — kantel je telefoon",
@@ -123,10 +123,10 @@
       },
       {
         "title": "Volledige generatieve soundscapes",
-        "body": "Elk deck heeft zijn eigen, steeds evoluerende generatieve ambientmuziek, met ruimtelijke weergave via je speakers."
+        "body": "Elk deck heeft zijn eigen, eindeloze, steeds evoluerende generatieve ambientmuziek, met ruimtelijke weergave via je speakers."
       }
     ],
-    "comingSoonBanner": "1 januari 2027 op iOS, Android, Mac en Windows.",
+    "comingSoonBanner": "1 januari 2027 op\niOS, Android, Mac en Windows.",
     "algorithmTitle": "Exclusief algoritme voor kaartselectie",
     "algorithmText": "Speciaal voor de Tecno Tarot-app ontwikkeld, combineert het trekkingsalgoritme gegevens zoals je geboortedatum, de maanfase, het exacte tijdstip van de dag en de uitlezing van de gyroscoop van je telefoon om exclusieve, onderbouwde trekkingen te maken, die lokaal op je apparaat worden verwerkt."
   },

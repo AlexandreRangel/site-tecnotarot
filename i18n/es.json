@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "MOTOR EN VIVO DE LA APP",
-    "title": "Cartas 3D con música generativa",
+    "title": "Cartas 3D con música generativa infinita",
     "subtitle": "Mueve el cursor o inclina el teléfono para desplazar los planos de profundidad pintados dentro de cada marco. Cada carta se compone en capas visuales independientes, con lecturas dinámicas localizadas en 30 idiomas.",
     "gyroEnable": "Activar el giroscopio del teléfono",
     "gyroActive": "Giroscopio activo: inclina el teléfono",
@@ -123,10 +123,10 @@
       },
       {
         "title": "Paisajes sonoros generativos completos",
-        "body": "Cada mazo reproduce su propia música ambiental generativa, en evolución, con sonido espacial."
+        "body": "Cada mazo reproduce su propia música ambiental generativa infinita, en evolución, con sonido espacial."
       }
     ],
-    "comingSoonBanner": "1 de enero de 2027 en iOS, Android, Mac y Windows.",
+    "comingSoonBanner": "1 de enero de 2027 en\niOS, Android, Mac y Windows.",
     "algorithmTitle": "Algoritmo exclusivo de selección de cartas",
     "algorithmText": "Desarrollado exclusivamente para la app Tecno Tarot, el algoritmo de sorteo combina datos como tu fecha de nacimiento, la fase lunar, la hora exacta del día y la lectura del giroscopio del teléfono para generar tiradas exclusivas e informadas, procesadas localmente en tu dispositivo."
   },

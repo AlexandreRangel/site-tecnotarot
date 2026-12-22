@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "MESIN LIVE DARI APLIKASI",
-    "title": "Kartu 3D dengan musik generatif",
+    "title": "Kartu 3D dengan musik generatif tanpa akhir",
     "subtitle": "Gerakkan kursor atau miringkan ponsel untuk menggeser lapisan kedalaman yang dilukis di dalam setiap bingkai. Setiap kartu disusun dari lapisan visual terpisah, dengan pembacaan dinamis yang dilokalkan dalam 30 bahasa.",
     "gyroEnable": "Aktifkan giroskop ponsel",
     "gyroActive": "Giroskop aktif — miringkan ponsel Anda",
@@ -123,10 +123,10 @@
       },
       {
         "title": "Lanskap suara generatif penuh",
-        "body": "Setiap deck memainkan musik ambient generatifnya sendiri yang terus berkembang, dengan pemutaran suara spasial."
+        "body": "Setiap deck memainkan musik ambient generatifnya sendiri yang tanpa akhir dan terus berkembang, dengan pemutaran suara spasial."
       }
     ],
-    "comingSoonBanner": "1 Januari 2027 di iOS, Android, Mac, dan Windows.",
+    "comingSoonBanner": "1 Januari 2027 di\niOS, Android, Mac, dan Windows.",
     "algorithmTitle": "Algoritma eksklusif pemilihan kartu",
     "algorithmText": "Dikembangkan secara eksklusif untuk aplikasi Tecno Tarot, algoritma pengundian ini memadukan informasi seperti tanggal lahir, fase bulan, waktu yang tepat dalam sehari, dan pembacaan giroskop ponsel untuk menghasilkan undian yang eksklusif dan berdasar, yang diproses secara lokal di perangkat Anda."
   },

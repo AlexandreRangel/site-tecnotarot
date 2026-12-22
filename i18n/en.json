@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "LIVE ENGINE FROM THE APP",
-    "title": "3D cards with generative music",
+    "title": "3D cards with endless generative music",
     "subtitle": "Move your cursor or tilt your phone to shift the painted depth planes inside each frame. Every card is composed in separate visual layers with dynamic readings localized in 30 languages.",
     "gyroEnable": "Enable phone gyroscope",
     "gyroActive": "Gyroscope active — tilt your phone",
@@ -123,10 +123,10 @@
       },
       {
         "title": "Full generative soundscapes",
-        "body": "Each deck plays its own evolving generative ambient music with spatial speaker rendering."
+        "body": "Each deck plays its own endless evolving generative ambient music with spatial speaker rendering."
       }
     ],
-    "comingSoonBanner": "January 1st, 2027 for iOS, Android, Mac and Windows.",
+    "comingSoonBanner": "January 1st, 2027 for\niOS, Android, Mac and Windows.",
     "algorithmTitle": "Exclusive card selection algorithm",
     "algorithmText": "Developed exclusively for the Tecno Tarot app, our card selection algorithm combines signals such as your birth date, moon phase, exact time of the day, and phone gyroscope to generate exclusive, informed draws, processed locally on your device."
   },

@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "来自App的实时引擎",
-    "title": "3D卡牌与生成式音乐相伴",
+    "title": "3D卡牌与无尽的生成式音乐相伴",
     "subtitle": "移动光标或倾斜手机，画框中手绘的纵深层次便随之流转。每张卡牌由独立的视觉图层构成，并配有以30种语言本地化的动态解读。",
     "gyroEnable": "启用手机陀螺仪",
     "gyroActive": "陀螺仪已启用——请倾斜手机",
@@ -123,10 +123,10 @@
       },
       {
         "title": "完整的生成式音景",
-        "body": "每副牌都有自己不断演变的生成式氛围音乐,并以空间音频方式呈现。"
+        "body": "每副牌都有自己无尽且不断演变的生成式氛围音乐,并以空间音频方式呈现。"
       }
     ],
-    "comingSoonBanner": "2027年1月1日登陆iOS、Android、Mac与Windows。",
+    "comingSoonBanner": "2027年1月1日登陆\niOS、Android、Mac与Windows。",
     "algorithmTitle": "专属选牌算法",
     "algorithmText": "专为 Tecno Tarot 应用开发的抽牌算法结合出生日期、月相、当天的准确时刻以及手机陀螺仪读数等信息，生成专属且有依据的抽牌结果，所有处理均在您的设备本地完成。"
   },

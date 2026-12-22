@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "MOTORUL LIVE AL APLICAȚIEI",
-    "title": "Cărți 3D cu muzică generativă",
+    "title": "Cărți 3D cu muzică generativă fără sfârșit",
     "subtitle": "Mișcă cursorul sau înclină telefonul pentru a deplasa planurile pictate de profunzime din fiecare cadru. Fiecare carte este compusă din straturi vizuale separate, cu lecturi dinamice localizate în 30 de limbi.",
     "gyroEnable": "Activează giroscopul telefonului",
     "gyroActive": "Giroscop activ — înclină telefonul",
@@ -123,10 +123,10 @@
       },
       {
         "title": "Peisaje sonore generative complete",
-        "body": "Fiecare deck redă propria muzică ambientală generativă, în continuă evoluție, cu randare spațială a sunetului."
+        "body": "Fiecare deck redă propria muzică ambientală generativă fără sfârșit, în continuă evoluție, cu randare spațială a sunetului."
       }
     ],
-    "comingSoonBanner": "1 ianuarie 2027 pe iOS, Android, Mac și Windows.",
+    "comingSoonBanner": "1 ianuarie 2027 pe\niOS, Android, Mac și Windows.",
     "algorithmTitle": "Algoritm exclusiv de alegere a cărților",
     "algorithmText": "Dezvoltat exclusiv pentru aplicația Tecno Tarot, algoritmul de extragere combină informații precum data nașterii, faza lunii, ora exactă a zilei și citirile giroscopului telefonului pentru a genera extrageri exclusive și informate, procesate local pe dispozitivul tău."
   },

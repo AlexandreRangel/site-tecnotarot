@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "ENJIN LANGSUNG DARIPADA APLIKASI",
-    "title": "Kad 3D dengan muzik generatif",
+    "title": "Kad 3D dengan muzik generatif tanpa penghujung",
     "subtitle": "Gerakkan kursor atau condongkan telefon anda untuk menganjakkan satah kedalaman yang dilukis di dalam setiap bingkai. Setiap kad digubah dalam lapisan visual berasingan dengan bacaan dinamik yang disetempatkan dalam 30 bahasa.",
     "gyroEnable": "Aktifkan giroskop telefon",
     "gyroActive": "Giroskop aktif — condongkan telefon anda",
@@ -123,10 +123,10 @@
       },
       {
         "title": "Landskap bunyi generatif sepenuhnya",
-        "body": "Setiap dek memainkan muzik ambien generatif yang sentiasa berkembang, dengan pemaparan bunyi ruang melalui pembesar suara."
+        "body": "Setiap dek memainkan muzik ambien generatif tanpa penghujung yang sentiasa berkembang, dengan pemaparan bunyi ruang melalui pembesar suara."
       }
     ],
-    "comingSoonBanner": "1 Januari 2027 untuk iOS, Android, Mac dan Windows.",
+    "comingSoonBanner": "1 Januari 2027 untuk\niOS, Android, Mac dan Windows.",
     "algorithmTitle": "Algoritma eksklusif pemilihan kad",
     "algorithmText": "Dibangunkan secara eksklusif untuk aplikasi Tecno Tarot, algoritma cabutan ini menggabungkan maklumat seperti tarikh lahir, fasa bulan, waktu yang tepat dalam sehari dan bacaan giroskop telefon untuk menghasilkan cabutan yang eksklusif dan berasas, yang diproses secara setempat pada peranti anda."
   },

@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "ÉLŐ MOTOR AZ ALKALMAZÁSBÓL",
-    "title": "3D lapok generatív zenével",
+    "title": "3D lapok végtelen generatív zenével",
     "subtitle": "Mozgasd a kurzort vagy döntsd meg a telefonod, és a festett mélységi síkok elmozdulnak minden képkockán belül. Minden lap külön vizuális rétegekből épül fel, dinamikus, lokalizált olvasatokkal 30 nyelven.",
     "gyroEnable": "Telefon giroszkópjának bekapcsolása",
     "gyroActive": "Giroszkóp aktív – döntsd meg a telefonod",
@@ -123,10 +123,10 @@
       },
       {
         "title": "Teljes generatív hangtájak",
-        "body": "Minden paklihoz saját, folyamatosan alakuló generatív ambient zene szól, térhatású hangszórós megjelenítéssel."
+        "body": "Minden paklihoz saját, végtelen és folyamatosan alakuló generatív ambient zene szól, térhatású hangszórós megjelenítéssel."
       }
     ],
-    "comingSoonBanner": "2027. január 1-jén iOS-re, Androidra, Macre és Windowsra.",
+    "comingSoonBanner": "2027. január 1-jén\niOS-re, Androidra, Macre és Windowsra.",
     "algorithmTitle": "Exkluzív algoritmus a kártyák kiválasztásához",
     "algorithmText": "A kifejezetten a Tecno Tarot apphoz fejlesztett sorsolási algoritmus olyan adatokat kombinál, mint a születési dátum, a holdfázis, a nap pontos időpontja és a telefon giroszkópjának jelei, hogy exkluzív, megalapozott húzásokat hozzon létre, amelyeket a készüléked helyben dolgoz fel."
   },

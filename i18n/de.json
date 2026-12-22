@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "LIVE-ENGINE AUS DER APP",
-    "title": "3D-Karten mit generativer Musik",
+    "title": "3D-Karten mit endloser generativer Musik",
     "subtitle": "Bewege den Cursor oder neige dein Smartphone, um die gemalten Tiefenebenen in jedem Bild zu verschieben. Jede Karte ist aus separaten Bildebenen komponiert, mit dynamischen Deutungen, lokalisiert in 30 Sprachen.",
     "gyroEnable": "Gyroskop des Smartphones aktivieren",
     "gyroActive": "Gyroskop aktiv – neige dein Smartphone",
@@ -123,10 +123,10 @@
       },
       {
         "title": "Generative Klanglandschaften",
-        "body": "Jedes Deck spielt seine eigene, sich stetig wandelnde generative Ambient-Musik mit räumlicher Lautsprecherwiedergabe."
+        "body": "Jedes Deck spielt seine eigene, endlose, sich stetig wandelnde generative Ambient-Musik mit räumlicher Lautsprecherwiedergabe."
       }
     ],
-    "comingSoonBanner": "1. Januar 2027 für iOS, Android, Mac und Windows.",
+    "comingSoonBanner": "1. Januar 2027 für\niOS, Android, Mac und Windows.",
     "algorithmTitle": "Exklusiver Algorithmus zur Kartenauswahl",
     "algorithmText": "Der eigens für die Tecno Tarot App entwickelte Ziehungsalgorithmus kombiniert Informationen wie Geburtsdatum, Mondphase, genaue Tageszeit und die Werte des Gyroskops im Smartphone, um exklusive, fundierte Ziehungen zu erzeugen, die lokal auf Ihrem Gerät verarbeitet werden."
   },

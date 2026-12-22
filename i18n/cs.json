@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "ŽIVÝ ENGINE PŘÍMO Z APLIKACE",
-    "title": "3D karty s generativní hudbou",
+    "title": "3D karty s nekonečnou generativní hudbou",
     "subtitle": "Pohybujte kurzorem nebo nakloňte telefon a malované hloubkové plány uvnitř každého rámu se posunou. Každá karta je složena z oddělených vizuálních vrstev s dynamickými lokalizovanými výklady ve 30 jazycích.",
     "gyroEnable": "Zapnout gyroskop telefonu",
     "gyroActive": "Gyroskop je aktivní — nakloňte telefon",
@@ -123,10 +123,10 @@
       },
       {
         "title": "Plnohodnotné generativní zvukové krajiny",
-        "body": "Každý balíček hraje vlastní, neustále se vyvíjející generativní ambientní hudbu s prostorovým zvukem."
+        "body": "Každý balíček hraje vlastní, nekonečnou a neustále se vyvíjející generativní ambientní hudbu s prostorovým zvukem."
       }
     ],
-    "comingSoonBanner": "1. ledna 2027 pro iOS, Android, Mac a Windows.",
+    "comingSoonBanner": "1. ledna 2027 pro\niOS, Android, Mac a Windows.",
     "algorithmTitle": "Exkluzivní algoritmus výběru karet",
     "algorithmText": "Algoritmus losování vyvinutý výhradně pro aplikaci Tecno Tarot kombinuje údaje, jako je datum narození, fáze měsíce, přesná denní doba a údaje gyroskopu telefonu, a vytváří tak exkluzivní, informovaná losování zpracovávaná lokálně ve vašem zařízení."
   },

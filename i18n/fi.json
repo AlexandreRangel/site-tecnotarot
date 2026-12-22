@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "SOVELLUKSEN MOOTTORI LIVENÄ",
-    "title": "3D-kortit generatiivisen musiikin kera",
+    "title": "3D-kortit loputtoman generatiivisen musiikin kera",
     "subtitle": "Liikuta kursoria tai kallista puhelinta, niin kunkin kehyksen maalatut syvyystasot siirtyvät. Jokainen kortti on sommiteltu erillisistä visuaalisista kerroksista, ja sen dynaamiset tulkinnat lokalisoituvat 30 kielelle.",
     "gyroEnable": "Ota puhelimen gyroskooppi käyttöön",
     "gyroActive": "Gyroskooppi päällä – kallista puhelinta",
@@ -123,10 +123,10 @@
       },
       {
         "title": "Täydet generatiiviset äänimaisemat",
-        "body": "Jokainen pakka soittaa omaa kehittyvää generatiivista ambient-musiikkiaan tilaäänentoistolla."
+        "body": "Jokainen pakka soittaa omaa loputonta, kehittyvää generatiivista ambient-musiikkiaan tilaäänentoistolla."
       }
     ],
-    "comingSoonBanner": "1. tammikuuta 2027 iOS:lle, Androidille, Macille ja Windowsille.",
+    "comingSoonBanner": "1. tammikuuta 2027\niOS:lle, Androidille, Macille ja Windowsille.",
     "algorithmTitle": "Eksklusiivinen korttien valinta-algoritmi",
     "algorithmText": "Varta vasten Tecno Tarot -sovellukseen kehitetty arvonta-algoritmi yhdistää tietoja, kuten syntymäajan, kuun vaiheen, päivän tarkan kellonajan ja puhelimen gyroskoopin lukemat, ja tuottaa eksklusiivisia, perusteltuja arvontoja, jotka käsitellään paikallisesti laitteellasi."
   },

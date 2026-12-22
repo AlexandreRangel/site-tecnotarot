@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "ENGINE TRỰC TIẾP TỪ ỨNG DỤNG",
-    "title": "Lá bài 3D kèm nhạc tạo sinh",
+    "title": "Lá bài 3D kèm nhạc tạo sinh bất tận",
     "subtitle": "Di chuyển con trỏ hoặc nghiêng điện thoại để dịch chuyển các lớp chiều sâu được vẽ bên trong từng khung hình. Mỗi lá bài được dựng từ nhiều lớp hình ảnh riêng biệt, với phần diễn giải động được bản địa hóa trong 30 ngôn ngữ.",
     "gyroEnable": "Bật con quay hồi chuyển của điện thoại",
     "gyroActive": "Con quay hồi chuyển đang bật — hãy nghiêng điện thoại",
@@ -123,10 +123,10 @@
       },
       {
         "title": "Không gian âm thanh sinh tạo trọn vẹn",
-        "body": "Mỗi bộ bài phát nhạc ambient sinh tạo riêng, luôn biến đổi, với âm thanh không gian qua loa."
+        "body": "Mỗi bộ bài phát nhạc ambient sinh tạo riêng bất tận, luôn biến đổi, với âm thanh không gian qua loa."
       }
     ],
-    "comingSoonBanner": "Ngày 1 tháng 1 năm 2027 trên iOS, Android, Mac và Windows.",
+    "comingSoonBanner": "Ngày 1 tháng 1 năm 2027 trên\niOS, Android, Mac và Windows.",
     "algorithmTitle": "Thuật toán độc quyền để chọn lá bài",
     "algorithmText": "Được phát triển độc quyền cho ứng dụng Tecno Tarot, thuật toán rút bài kết hợp các thông tin như ngày sinh, pha mặt trăng, thời điểm chính xác trong ngày và dữ liệu con quay hồi chuyển của điện thoại để tạo ra những lượt rút độc quyền và có căn cứ, được xử lý cục bộ ngay trên thiết bị của bạn."
   },

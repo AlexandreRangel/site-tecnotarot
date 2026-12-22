@@ -37,7 +37,7 @@
   },
   "showcase": {
     "eyebrow": "UYGULAMANIN CANLI MOTORU",
-    "title": "Üretken müzikle 3D kartlar",
+    "title": "Sonsuz üretken müzikle 3D kartlar",
     "subtitle": "Her çerçevenin içindeki boyalı derinlik katmanlarını kaydırmak için imlecinizi hareket ettirin ya da telefonunuzu eğin. Her kart, 30 dilde dinamik olarak yerelleştirilen okumalarla ayrı görsel katmanlar hâlinde kurgulanmıştır.",
     "gyroEnable": "Telefon jiroskopunu etkinleştir",
     "gyroActive": "Jiroskop etkin — telefonunuzu eğin",
@@ -123,10 +123,10 @@
       },
       {
         "title": "Eksiksiz üretken ses manzaraları",
-        "body": "Her deste, mekânsal hoparlör işlemesiyle kendi gelişen üretken ambient müziğini çalar."
+        "body": "Her deste, mekânsal hoparlör işlemesiyle kendi sonsuz, gelişen üretken ambient müziğini çalar."
       }
     ],
-    "comingSoonBanner": "1 Ocak 2027'de iOS, Android, Mac ve Windows'ta.",
+    "comingSoonBanner": "1 Ocak 2027'de\niOS, Android, Mac ve Windows'ta.",
     "algorithmTitle": "Kart seçimi için eksklüzif algoritma",
     "algorithmText": "Yalnızca Tecno Tarot uygulaması için geliştirilen çekiliş algoritması; doğum tarihiniz, ayın evresi, günün tam saati ve telefonun jiroskop verileri gibi bilgileri birleştirerek cihazınızda yerel olarak işlenen eksklüzif ve bilinçli çekilişler oluşturur."
   },
