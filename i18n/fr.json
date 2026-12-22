@@ -1,14 +1,14 @@
 {
   "seo": {
     "title": "Tecno Tarot — Application tarot gratuite 3D & tirage du jour",
-    "description": "Application de tarot gratuite et hors ligne : cartes 3D en parallaxe, tirage de la carte du jour et musique ambient générative. Sans pub, sans abonnement.",
+    "description": "Application de tarot gratuite : cartes 3D en parallaxe, tirage de la carte du jour et musique ambient générative. Sans pub, sans abonnement.",
     "keywords": "application tarot gratuite, tirage tarot gratuit, carte du jour tarot, tirage du jour, tarot hors ligne, tarot 3D, jeu de tarot, tarot Bauhaus, tarot méditatif, musique ambient générative, Tecno Tarot, Alexandre Rangel, application tarot en ligne gratuit, Techno Tarot",
     "ogTitle": "Tecno Tarot — Tarot 3D en parallaxe gratuit & musique générative",
-    "ogDescription": "Un tarot d'artiste pour iOS, Android, Mac et Windows. Application gratuite hors ligne, sans pub ni abonnement — cartes 3D en parallaxe et musique ambient générative."
+    "ogDescription": "Un tarot d'artiste pour iOS, Android, Mac et Windows. Application gratuite, sans pub ni abonnement — cartes 3D en parallaxe et musique ambient générative."
   },
   "meta": {
     "title": "Tecno Tarot — Un tarot d'artiste en 3D parallaxe & musique générative",
-    "description": "Tecno Tarot : un tarot d'artiste pour mobile et ordinateur, signé Alexandre Rangel, pionnier de l'art computationnel. Application gratuite hors ligne, sans pub ni abonnement. Cartes 3D en parallaxe et musique ambient générative."
+    "description": "Tecno Tarot : un tarot d'artiste pour mobile et ordinateur, signé Alexandre Rangel, pionnier de l'art computationnel. Application gratuite, sans pub ni abonnement. Cartes 3D en parallaxe et musique ambient générative."
   },
   "nav": {
     "showcase": "Parallaxe 3D",
@@ -24,11 +24,11 @@
   "hero": {
     "eyebrow": "UN TAROT D'ARTISTE INTERACTIF\nCARTES 3D EN PARALLAXE ET MUSIQUE AMBIENT GÉNÉRATIVE",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot : un tarot d'artiste pour mobile et ordinateur, signé Alexandre Rangel, pionnier de l'art computationnel. Application gratuite hors ligne, sans pub ni abonnement. Les cartes gagnent en profondeur 3D lorsque vous bougez votre téléphone. Chaque jeu possède sa propre musique ambient générative. Bientôt disponible sur iOS, Android, Mac et Windows (le jour de l'An 2027) !",
+    "lead": "Tecno Tarot : un tarot d'artiste pour mobile et ordinateur, signé Alexandre Rangel, pionnier de l'art computationnel. Application gratuite, sans pub ni abonnement. Les cartes gagnent en profondeur 3D lorsque vous bougez votre téléphone. Chaque jeu possède sa propre musique ambient générative. Bientôt disponible sur iOS, Android, Mac et Windows (le jour de l'An 2027) !",
     "ctaDownload": "Télécharger l'application",
     "ctaDraw": "Tirer une carte maintenant",
     "ctaShowcase": "Explorer les jeux en 3D",
-    "badgeFree": "Application gratuite hors ligne",
+    "badgeFree": "Application gratuite",
     "badgeNoAds": "Sans publicité",
     "badgeNoSub": "Sans abonnement",
     "dlPanelTitle": "Téléchargez l'application · Disponible le 1er janvier 2027",
@@ -97,7 +97,7 @@
     "appleUniversal": "Sur les appareils Apple, les jeux optionnels bénéficient de l'achat universel sur iPhone, iPad et Mac."
   },
   "advantages": {
-    "eyebrow": "APPLICATION GRATUITE HORS LIGNE",
+    "eyebrow": "APPLICATION GRATUITE",
     "title": "Pourquoi télécharger l'application Tecno Tarot ?",
     "subtitle": "Le site propose une carte Bauhaus par jour, comme une fenêtre ouverte sur le projet. L'application gratuite met toute la table contemplative dans votre poche et sur votre ordinateur.",
     "items": [
@@ -144,7 +144,7 @@
     "privacy": "Politique de confidentialité",
     "rights": "© Quase-Cinema Lab LTDA",
     "whosUsing": "Users",
-    "note": "Tecno Tarot — Application gratuite hors ligne pour iOS, Android, Mac et Windows. Bientôt disponible."
+    "note": "Tecno Tarot — Application gratuite pour iOS, Android, Mac et Windows. Bientôt disponible."
   },
   "world": {
     "openLabel": "Tecno Tarot dans le monde · 30 langues",

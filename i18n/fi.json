@@ -1,14 +1,14 @@
 {
   "seo": {
     "title": "Tecno Tarot — ilmainen 3D-tarot-sovellus ja päivän tarotkortti",
-    "description": "Ilmainen offline-tarot-sovellus: 3D-parallaksikortit, päivän tarotkortti ja generatiivinen ambient-musiikki. Taiteilijan tarot – ei mainoksia, ei tilausta.",
+    "description": "Ilmainen tarot-sovellus: 3D-parallaksikortit, päivän tarotkortti ja generatiivinen ambient-musiikki. Taiteilijan tarot – ei mainoksia, ei tilausta.",
     "keywords": "tarot-sovellus, ilmainen tarot-sovellus, tarot offline, päivän tarotkortti, päivän tarot, 3D-tarot, tarotkortin nosto, tarot-tulkinta, Bauhaus-tarot, meditatiivinen tarot, generatiivinen ambient-musiikki, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot — ilmainen 3D-tarot-sovellus ja generatiivinen musiikki",
-    "ogDescription": "Taiteilijan tarot iOS:lle, Androidille, Macille ja Windowsille. Ilmainen offline-sovellus ilman mainoksia ja tilausta – 3D-parallaksikortit ja generatiivinen ambient-musiikki."
+    "ogDescription": "Taiteilijan tarot iOS:lle, Androidille, Macille ja Windowsille. Ilmainen sovellus ilman mainoksia ja tilausta – 3D-parallaksikortit ja generatiivinen ambient-musiikki."
   },
   "meta": {
     "title": "Tecno Tarot — taiteilijan tarot, 3D-parallaksi ja generatiivinen musiikki",
-    "description": "Tecno Tarot: taiteilijan tarot puhelimelle ja tietokoneelle, tekijänä laskennallisen taiteen edelläkävijä Alexandre Rangel. Ilmainen offline-sovellus, ei mainoksia, ei tilausta. 3D-parallaksikortit ja generatiivinen ambient-musiikki."
+    "description": "Tecno Tarot: taiteilijan tarot puhelimelle ja tietokoneelle, tekijänä laskennallisen taiteen edelläkävijä Alexandre Rangel. Ilmainen sovellus, ei mainoksia, ei tilausta. 3D-parallaksikortit ja generatiivinen ambient-musiikki."
   },
   "nav": {
     "showcase": "3D-parallaksi",
@@ -24,11 +24,11 @@
   "hero": {
     "eyebrow": "INTERAKTIIVINEN TAITEILIJAN TAROT\n3D-PARALLAKSIKORTIT JA GENERATIIVINEN AMBIENT-MUSIIKKI",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: taiteilijan tarot puhelimelle ja tietokoneelle, tekijänä laskennallisen taiteen edelläkävijä Alexandre Rangel. Ilmainen offline-sovellus, ei mainoksia, ei tilausta. Kortit saavat 3D-syvyyttä, kun liikutat puhelinta. Jokaisella pakalla on oma generatiivinen ambient-musiikkinsa. Tulossa pian iOS:lle, Androidille, Macille ja Windowsille (1. tammikuuta 2027)!",
+    "lead": "Tecno Tarot: taiteilijan tarot puhelimelle ja tietokoneelle, tekijänä laskennallisen taiteen edelläkävijä Alexandre Rangel. Ilmainen sovellus, ei mainoksia, ei tilausta. Kortit saavat 3D-syvyyttä, kun liikutat puhelinta. Jokaisella pakalla on oma generatiivinen ambient-musiikkinsa. Tulossa pian iOS:lle, Androidille, Macille ja Windowsille (1. tammikuuta 2027)!",
     "ctaDownload": "Lataa sovellus",
     "ctaDraw": "Nosta kortti nyt",
     "ctaShowcase": "Tutustu 3D-pakkoihin",
-    "badgeFree": "Ilmainen offline-sovellus",
+    "badgeFree": "Ilmainen sovellus",
     "badgeNoAds": "Ei mainoksia",
     "badgeNoSub": "Ei tilausta",
     "dlPanelTitle": "Lataa sovellus · Tulossa 1. tammikuuta 2027",
@@ -97,7 +97,7 @@
     "appleUniversal": "Apple-laitteilla lisäpakkojen osto on universaali: sama ostos toimii iPhonessa, iPadissa ja Macissa."
   },
   "advantages": {
-    "eyebrow": "ILMAINEN OFFLINE-SOVELLUS",
+    "eyebrow": "ILMAINEN SOVELLUS",
     "title": "Miksi ladata Tecno Tarot -sovellus?",
     "subtitle": "Verkkosivusto tarjoaa yhden Bauhaus-kortin päivässä ikkunana projektiin. Ilmainen sovellus tuo koko mietiskelevän pöydän taskuusi ja työpöydällesi.",
     "items": [
@@ -144,7 +144,7 @@
     "privacy": "Tietosuojakäytäntö",
     "rights": "© Quase-Cinema Lab LTDA",
     "whosUsing": "Users",
-    "note": "Tecno Tarot — ilmainen offline-sovellus iOS:lle, Androidille, Macille ja Windowsille. Tulossa pian."
+    "note": "Tecno Tarot — ilmainen sovellus iOS:lle, Androidille, Macille ja Windowsille. Tulossa pian."
   },
   "world": {
     "openLabel": "Tecno Tarot maailmalla · 30 kieltä",

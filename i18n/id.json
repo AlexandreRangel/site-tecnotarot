@@ -1,14 +1,14 @@
 {
   "seo": {
     "title": "Tecno Tarot — Aplikasi Tarot 3D Gratis & Kartu Tarot Harian",
-    "description": "Aplikasi tarot gratis & offline: kartu 3D paralaks, kartu tarot harian, dan musik ambient generatif. Tarot karya seniman, tanpa iklan dan langganan.",
+    "description": "Aplikasi tarot gratis: kartu 3D paralaks, kartu tarot harian, dan musik ambient generatif. Tarot karya seniman, tanpa iklan dan langganan.",
     "keywords": "aplikasi tarot, aplikasi tarot gratis, tarot offline, kartu tarot harian, tarot hari ini, baca kartu tarot, tarot 3D, dek tarot Bauhaus, tarot meditasi, musik ambient generatif, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot — Aplikasi Tarot 3D Paralaks Gratis & Musik Generatif",
-    "ogDescription": "Tarot karya seniman untuk iOS, Android, Mac, dan Windows. Aplikasi offline gratis, tanpa iklan, tanpa langganan — kartu 3D paralaks dan musik ambient generatif."
+    "ogDescription": "Tarot karya seniman untuk iOS, Android, Mac, dan Windows. Aplikasi gratis, tanpa iklan, tanpa langganan — kartu 3D paralaks dan musik ambient generatif."
   },
   "meta": {
     "title": "Tecno Tarot — Tarot Karya Seniman dengan 3D Paralaks & Musik Generatif",
-    "description": "Tecno Tarot: tarot karya seniman untuk ponsel dan desktop oleh Alexandre Rangel, pelopor seni komputasional. Aplikasi offline gratis, tanpa iklan, tanpa langganan. Kartu 3D paralaks dan musik ambient generatif."
+    "description": "Tecno Tarot: tarot karya seniman untuk ponsel dan desktop oleh Alexandre Rangel, pelopor seni komputasional. Aplikasi gratis, tanpa iklan, tanpa langganan. Kartu 3D paralaks dan musik ambient generatif."
   },
   "nav": {
     "showcase": "3D Paralaks",
@@ -24,11 +24,11 @@
   "hero": {
     "eyebrow": "TAROT INTERAKTIF KARYA SENIMAN\nKARTU 3D PARALAKS DAN MUSIK AMBIENT GENERATIF",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: tarot karya seniman untuk ponsel dan desktop oleh Alexandre Rangel, pelopor seni komputasional. Aplikasi offline gratis, tanpa iklan, tanpa langganan. Kartu mendapat kedalaman 3D saat Anda menggerakkan ponsel. Setiap dek memiliki musik ambient generatifnya sendiri. Segera hadir di iOS, Android, Mac, dan Windows (1 Januari 2027)!",
+    "lead": "Tecno Tarot: tarot karya seniman untuk ponsel dan desktop oleh Alexandre Rangel, pelopor seni komputasional. Aplikasi gratis, tanpa iklan, tanpa langganan. Kartu mendapat kedalaman 3D saat Anda menggerakkan ponsel. Setiap dek memiliki musik ambient generatifnya sendiri. Segera hadir di iOS, Android, Mac, dan Windows (1 Januari 2027)!",
     "ctaDownload": "Unduh aplikasinya",
     "ctaDraw": "Tarik satu kartu sekarang",
     "ctaShowcase": "Jelajahi dek 3D",
-    "badgeFree": "Aplikasi offline gratis",
+    "badgeFree": "Aplikasi gratis",
     "badgeNoAds": "Tanpa iklan",
     "badgeNoSub": "Tanpa langganan",
     "dlPanelTitle": "Unduh aplikasinya · Hadir 1 Januari 2027",
@@ -97,7 +97,7 @@
     "appleUniversal": "Di perangkat Apple, dek opsional mendukung pembelian universal untuk iPhone, iPad, dan Mac."
   },
   "advantages": {
-    "eyebrow": "APLIKASI OFFLINE GRATIS",
+    "eyebrow": "APLIKASI GRATIS",
     "title": "Mengapa mengunduh aplikasi Tecno Tarot?",
     "subtitle": "Situs web ini menghadirkan satu kartu Bauhaus per hari sebagai jendela menuju proyek ini. Aplikasi gratisnya membawa meja kontemplatif yang utuh ke saku dan desktop Anda.",
     "items": [
@@ -144,7 +144,7 @@
     "privacy": "Kebijakan Privasi",
     "rights": "© Quase-Cinema Lab LTDA",
     "whosUsing": "Users",
-    "note": "Tecno Tarot — Aplikasi offline gratis untuk iOS, Android, Mac, dan Windows. Segera hadir."
+    "note": "Tecno Tarot — Aplikasi gratis untuk iOS, Android, Mac, dan Windows. Segera hadir."
   },
   "world": {
     "openLabel": "Tecno Tarot di seluruh dunia · 30 bahasa",

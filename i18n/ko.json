@@ -1,14 +1,14 @@
 {
   "seo": {
     "title": "Tecno Tarot — 무료 3D 타로 앱 · 오늘의 타로 카드 · 앰비언트 음악",
-    "description": "광고도 구독도 없는 무료 오프라인 타로 앱. 3D 패럴랙스 카드로 오늘의 타로 카드를 뽑고, 제너러티브 앰비언트 음악과 함께 차분히 나를 돌아보세요. 아티스트가 만든 명상 타로.",
+    "description": "광고도 구독도 없는 무료 타로 앱. 3D 패럴랙스 카드로 오늘의 타로 카드를 뽑고, 제너러티브 앰비언트 음악과 함께 차분히 나를 돌아보세요. 아티스트가 만든 명상 타로.",
     "keywords": "타로 앱, 무료 타로 앱, 오프라인 타로, 오늘의 타로, 타로카드 앱, 타로 리딩 앱, 3D 타로, 명상 타로, Bauhaus 타로, 제너러티브 앰비언트 음악, Tecno Tarot, Alexandre Rangel",
     "ogTitle": "Tecno Tarot — 무료 3D 패럴랙스 타로 앱 & 제너러티브 음악",
-    "ogDescription": "iOS, Android, Mac, Windows를 위한 아티스트의 타로. 광고도 구독도 없는 무료 오프라인 앱 — 3D 패럴랙스 카드와 제너러티브 앰비언트 음악."
+    "ogDescription": "iOS, Android, Mac, Windows를 위한 아티스트의 타로. 광고도 구독도 없는 무료 앱 — 3D 패럴랙스 카드와 제너러티브 앰비언트 음악."
   },
   "meta": {
     "title": "Tecno Tarot — 3D 패럴랙스와 제너러티브 음악을 담은 아티스트의 타로",
-    "description": "Tecno Tarot: 컴퓨테이셔널 아트의 선구자 Alexandre Rangel이 만든 스마트폰·데스크톱용 아티스트의 타로. 무료 오프라인 앱, 광고 없음, 구독 없음. 3D 패럴랙스 카드와 제너러티브 앰비언트 음악."
+    "description": "Tecno Tarot: 컴퓨테이셔널 아트의 선구자 Alexandre Rangel이 만든 스마트폰·데스크톱용 아티스트의 타로. 무료 앱, 광고 없음, 구독 없음. 3D 패럴랙스 카드와 제너러티브 앰비언트 음악."
   },
   "nav": {
     "showcase": "3D 패럴랙스",
@@ -24,11 +24,11 @@
   "hero": {
     "eyebrow": "아티스트의 인터랙티브 타로\n3D 패럴랙스 카드와 제너러티브 앰비언트 음악",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: 컴퓨테이셔널 아트의 선구자 Alexandre Rangel이 만든, 스마트폰과 데스크톱을 위한 아티스트의 타로. 무료 오프라인 앱, 광고 없음, 구독 없음. 휴대폰을 움직이면 카드에 3D 깊이가 살아납니다. 덱마다 저마다의 제너러티브 앰비언트 음악이 흐릅니다. iOS, Android, Mac, Windows 출시 예정 (2027년 1월 1일)!",
+    "lead": "Tecno Tarot: 컴퓨테이셔널 아트의 선구자 Alexandre Rangel이 만든, 스마트폰과 데스크톱을 위한 아티스트의 타로. 무료 앱, 광고 없음, 구독 없음. 휴대폰을 움직이면 카드에 3D 깊이가 살아납니다. 덱마다 저마다의 제너러티브 앰비언트 음악이 흐릅니다. iOS, Android, Mac, Windows 출시 예정 (2027년 1월 1일)!",
     "ctaDownload": "앱 다운로드",
     "ctaDraw": "지금 카드 한 장 뽑기",
     "ctaShowcase": "3D 덱 둘러보기",
-    "badgeFree": "무료 오프라인 앱",
+    "badgeFree": "무료 앱",
     "badgeNoAds": "광고 없음",
     "badgeNoSub": "구독 없음",
     "dlPanelTitle": "앱 다운로드 · 2027년 1월 1일 출시 예정",
@@ -97,7 +97,7 @@
     "appleUniversal": "Apple 기기에서는 선택 덱을 한 번 구매하면 iPhone, iPad, Mac에서 모두 사용할 수 있습니다(유니버설 구매)."
   },
   "advantages": {
-    "eyebrow": "무료 오프라인 앱",
+    "eyebrow": "무료 앱",
     "title": "왜 Tecno Tarot 앱을 내려받아야 할까요?",
     "subtitle": "웹사이트는 프로젝트로 들어서는 창으로서 하루 한 장의 Bauhaus 카드를 제공합니다. 무료 앱은 온전한 명상의 테이블을 주머니와 데스크톱으로 옮겨 옵니다.",
     "items": [
@@ -144,7 +144,7 @@
     "privacy": "개인정보처리방침",
     "rights": "© Quase-Cinema Lab LTDA",
     "whosUsing": "Users",
-    "note": "Tecno Tarot — iOS, Android, Mac, Windows용 무료 오프라인 앱. 출시 예정."
+    "note": "Tecno Tarot — iOS, Android, Mac, Windows용 무료 앱. 출시 예정."
   },
   "world": {
     "openLabel": "세계 속의 Tecno Tarot · 30개 언어",

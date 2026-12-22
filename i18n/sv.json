@@ -1,14 +1,14 @@
 {
   "seo": {
     "title": "Tecno Tarot — Gratis tarotapp i 3D, dagens kort & ambient musik",
-    "description": "Gratis tarotapp offline med 3D-parallaxkort, dagens tarotkort och generativ ambient musik. En konstnärs tarot – utan reklam, utan prenumeration.",
+    "description": "Gratis tarotapp med 3D-parallaxkort, dagens tarotkort och generativ ambient musik. En konstnärs tarot – utan reklam, utan prenumeration.",
     "keywords": "tarotapp, gratis tarotapp, tarot offline, dagens tarotkort, dra ett tarotkort, 3D tarot, tarotläsning app, Bauhaus tarot, meditativ tarot, ambient musik, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot — Gratis tarotapp med 3D-parallax & generativ musik",
-    "ogDescription": "En konstnärs tarot för iOS, Android, Mac och Windows. Gratis offlineapp utan reklam och prenumeration – 3D-parallaxkort och generativ ambient musik."
+    "ogDescription": "En konstnärs tarot för iOS, Android, Mac och Windows. Gratis app utan reklam och prenumeration – 3D-parallaxkort och generativ ambient musik."
   },
   "meta": {
     "title": "Tecno Tarot — En konstnärs tarot med 3D-parallax och generativ musik",
-    "description": "Tecno Tarot: en konstnärs tarot för mobil och dator av Alexandre Rangel, pionjär inom datorkonst. Gratis offlineapp utan reklam och prenumeration. 3D-parallaxkort och generativ ambient musik."
+    "description": "Tecno Tarot: en konstnärs tarot för mobil och dator av Alexandre Rangel, pionjär inom datorkonst. Gratis app utan reklam och prenumeration. 3D-parallaxkort och generativ ambient musik."
   },
   "nav": {
     "showcase": "3D-parallax",
@@ -24,11 +24,11 @@
   "hero": {
     "eyebrow": "EN INTERAKTIV KONSTNÄRS-TAROT\n3D-PARALLAXKORT OCH GENERATIV AMBIENT MUSIK",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: en konstnärs tarot för mobil och dator av Alexandre Rangel, pionjär inom datorkonst. Gratis offlineapp utan reklam och prenumeration. Korten får djup i 3D när du rör telefonen. Varje kortlek har sin egen generativa ambienta musik. Lanseras snart för iOS, Android, Mac och Windows (1 januari 2027)!",
+    "lead": "Tecno Tarot: en konstnärs tarot för mobil och dator av Alexandre Rangel, pionjär inom datorkonst. Gratis app utan reklam och prenumeration. Korten får djup i 3D när du rör telefonen. Varje kortlek har sin egen generativa ambienta musik. Lanseras snart för iOS, Android, Mac och Windows (1 januari 2027)!",
     "ctaDownload": "Ladda ner appen",
     "ctaDraw": "Dra ett kort nu",
     "ctaShowcase": "Utforska kortlekar i 3D",
-    "badgeFree": "Gratis offlineapp",
+    "badgeFree": "Gratis app",
     "badgeNoAds": "Ingen reklam",
     "badgeNoSub": "Ingen prenumeration",
     "dlPanelTitle": "Ladda ner appen · Kommer den 1 januari 2027",
@@ -97,7 +97,7 @@
     "appleUniversal": "På Apple-enheter gäller ett och samma köp av tillvalskortlekar på iPhone, iPad och Mac."
   },
   "advantages": {
-    "eyebrow": "GRATIS OFFLINEAPP",
+    "eyebrow": "GRATIS APP",
     "title": "Varför ladda ner appen Tecno Tarot?",
     "subtitle": "Webbplatsen ger dig ett Bauhaus-kort per dag som ett fönster in i projektet. Den kostnadsfria appen ger dig hela det kontemplativa bordet i fickan och på datorn.",
     "items": [
@@ -144,7 +144,7 @@
     "privacy": "Integritetspolicy",
     "rights": "© Quase-Cinema Lab LTDA",
     "whosUsing": "Users",
-    "note": "Tecno Tarot — Gratis offlineapp för iOS, Android, Mac och Windows. Lanseras snart."
+    "note": "Tecno Tarot — Gratis app för iOS, Android, Mac och Windows. Lanseras snart."
   },
   "world": {
     "openLabel": "Tecno Tarot runt om i världen · 30 språk",

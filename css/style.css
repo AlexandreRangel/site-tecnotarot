@@ -3697,8 +3697,9 @@ html[dir="rtl"] .waitlist-select {
    Algorithm highlight card under the 6 "Why download" cards + tighter
    vertical spacing between sections (about -22%), 20 Dec 2026
    ========================================================================== */
+/* MYS-48 (21/12/2026): algorithm card moved to the top of the advantages, full width above the 6-card grid */
 .adv-algo {
-  margin-top: clamp(0.9rem, 2vw, 1.4rem);
+  margin-bottom: clamp(0.9rem, 2vw, 1.4rem);
   background: linear-gradient(135deg, rgba(38, 29, 88, 0.72), rgba(28, 22, 68, 0.6));
   border-color: rgba(255, 193, 77, 0.32);
 }

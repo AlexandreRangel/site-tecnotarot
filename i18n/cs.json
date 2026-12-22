@@ -1,14 +1,14 @@
 {
   "seo": {
     "title": "Tecno Tarot — 3D tarot zdarma, karta dne a ambientní hudba",
-    "description": "Tarot aplikace zdarma a offline: 3D karty s paralaxou, tarotová karta dne a generativní ambientní hudba. Tarot umělce — bez reklam a bez předplatného.",
+    "description": "Tarot aplikace zdarma: 3D karty s paralaxou, tarotová karta dne a generativní ambientní hudba. Tarot umělce — bez reklam a bez předplatného.",
     "keywords": "tarot aplikace, tarot zdarma, výklad karet zdarma, tarot offline, karta dne, tarotová karta dne, 3D tarot, výklad tarotu aplikace, Bauhaus tarot, meditační ambientní hudba, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot — 3D tarot aplikace zdarma a generativní hudba",
-    "ogDescription": "Tarot umělce pro iOS, Android, Mac a Windows. Offline aplikace zdarma, bez reklam a předplatného — 3D karty s paralaxou a generativní ambientní hudba."
+    "ogDescription": "Tarot umělce pro iOS, Android, Mac a Windows. Aplikace zdarma, bez reklam a předplatného — 3D karty s paralaxou a generativní ambientní hudba."
   },
   "meta": {
     "title": "Tecno Tarot — tarot umělce s 3D paralaxou a generativní hudbou",
-    "description": "Tecno Tarot: tarot umělce pro telefon i počítač, který vytvořil Alexandre Rangel, průkopník počítačového umění. Offline aplikace zdarma, bez reklam a předplatného. 3D karty s paralaxou a generativní ambientní hudba."
+    "description": "Tecno Tarot: tarot umělce pro telefon i počítač, který vytvořil Alexandre Rangel, průkopník počítačového umění. Aplikace zdarma, bez reklam a předplatného. 3D karty s paralaxou a generativní ambientní hudba."
   },
   "nav": {
     "showcase": "3D paralaxa",
@@ -24,11 +24,11 @@
   "hero": {
     "eyebrow": "INTERAKTIVNÍ TAROT UMĚLCE\n3D KARTY S PARALAXOU A GENERATIVNÍ AMBIENTNÍ HUDBA",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot je tarot umělce pro telefon i počítač — vytvořil ho Alexandre Rangel, průkopník počítačového umění. Offline aplikace zdarma, bez reklam a bez předplatného. Když pohnete telefonem, karty získají 3D hloubku. Každá sada karet má vlastní generativní ambientní hudbu. Již brzy pro iOS, Android, Mac a Windows (1. ledna 2027)!",
+    "lead": "Tecno Tarot je tarot umělce pro telefon i počítač — vytvořil ho Alexandre Rangel, průkopník počítačového umění. Aplikace zdarma, bez reklam a bez předplatného. Když pohnete telefonem, karty získají 3D hloubku. Každá sada karet má vlastní generativní ambientní hudbu. Již brzy pro iOS, Android, Mac a Windows (1. ledna 2027)!",
     "ctaDownload": "Stáhnout aplikaci",
     "ctaDraw": "Vytáhnout kartu hned teď",
     "ctaShowcase": "Prozkoumat 3D sady karet",
-    "badgeFree": "Offline aplikace zdarma",
+    "badgeFree": "Aplikace zdarma",
     "badgeNoAds": "Bez reklam",
     "badgeNoSub": "Bez předplatného",
     "dlPanelTitle": "Stáhněte si aplikaci · Již brzy, od 1. ledna 2027",
@@ -97,7 +97,7 @@
     "appleUniversal": "Na zařízeních Apple zahrnují volitelné sady univerzální nákup pro iPhone, iPad i Mac."
   },
   "advantages": {
-    "eyebrow": "OFFLINE APLIKACE ZDARMA",
+    "eyebrow": "APLIKACE ZDARMA",
     "title": "Proč si stáhnout aplikaci Tecno Tarot?",
     "subtitle": "Web nabízí jednu kartu Bauhaus denně jako okno do projektu. Aplikace zdarma přináší celý kontemplativní stůl do vaší kapsy i na počítač.",
     "items": [
@@ -144,7 +144,7 @@
     "privacy": "Zásady ochrany osobních údajů",
     "rights": "© Quase-Cinema Lab LTDA",
     "whosUsing": "Users",
-    "note": "Tecno Tarot — offline aplikace zdarma pro iOS, Android, Mac a Windows. Již brzy."
+    "note": "Tecno Tarot — aplikace zdarma pro iOS, Android, Mac a Windows. Již brzy."
   },
   "world": {
     "openLabel": "Tecno Tarot ve světě · 30 jazyků",

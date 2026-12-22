@@ -1,14 +1,14 @@
 {
   "seo": {
     "title": "Tecno Tarot – Ingyenes 3D tarot app, napi lap és ambient zene",
-    "description": "Ingyenes offline tarot alkalmazás 3D parallaxos lapokkal, napi tarot kártyahúzással és generatív ambient zenével. Művészi tarot – reklám és előfizetés nélkül.",
+    "description": "Ingyenes tarot alkalmazás 3D parallaxos lapokkal, napi tarot kártyahúzással és generatív ambient zenével. Művészi tarot – reklám és előfizetés nélkül.",
     "keywords": "tarot app, ingyenes tarot alkalmazás, ingyenes tarot kártya, offline tarot, napi tarot kártya, 3D tarot pakli, tarot kártyavetés app, Bauhaus tarot, meditatív tarot, generatív ambient zene, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot – Ingyenes 3D parallax tarot app és generatív zene",
-    "ogDescription": "Egy művész tarotja iOS-re, Androidra, Macre és Windowsra. Ingyenes offline app reklámok és előfizetés nélkül – 3D parallax lapok és generatív ambient zene."
+    "ogDescription": "Egy művész tarotja iOS-re, Androidra, Macre és Windowsra. Ingyenes app reklámok és előfizetés nélkül – 3D parallax lapok és generatív ambient zene."
   },
   "meta": {
     "title": "Tecno Tarot – Egy művész tarotja 3D parallaxszal és generatív zenével",
-    "description": "Tecno Tarot: egy művész tarotja telefonra és számítógépre – Alexandre Rangel, a számítógépes művészet úttörőjének alkotása. Ingyenes offline app, reklámok és előfizetés nélkül. 3D parallax lapok és generatív ambient zene."
+    "description": "Tecno Tarot: egy művész tarotja telefonra és számítógépre – Alexandre Rangel, a számítógépes művészet úttörőjének alkotása. Ingyenes app, reklámok és előfizetés nélkül. 3D parallax lapok és generatív ambient zene."
   },
   "nav": {
     "showcase": "3D parallax",
@@ -24,11 +24,11 @@
   "hero": {
     "eyebrow": "EGY MŰVÉSZ INTERAKTÍV TAROTJA\n3D PARALLAX LAPOK ÉS GENERATÍV AMBIENT ZENE",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: egy művész tarotja telefonra és számítógépre – Alexandre Rangel, a számítógépes művészet úttörőjének alkotása. Ingyenes offline app, reklámok és előfizetés nélkül. A lapok 3D mélységet kapnak, ahogy mozgatod a telefonod. Minden paklinak saját generatív ambient zenéje van. Hamarosan iOS-re, Androidra, Macre és Windowsra (2027. január 1.)!",
+    "lead": "Tecno Tarot: egy művész tarotja telefonra és számítógépre – Alexandre Rangel, a számítógépes művészet úttörőjének alkotása. Ingyenes app, reklámok és előfizetés nélkül. A lapok 3D mélységet kapnak, ahogy mozgatod a telefonod. Minden paklinak saját generatív ambient zenéje van. Hamarosan iOS-re, Androidra, Macre és Windowsra (2027. január 1.)!",
     "ctaDownload": "Töltsd le az appot",
     "ctaDraw": "Húzz most egy lapot",
     "ctaShowcase": "Fedezd fel a 3D paklikat",
-    "badgeFree": "Ingyenes offline app",
+    "badgeFree": "Ingyenes app",
     "badgeNoAds": "Reklámok nélkül",
     "badgeNoSub": "Előfizetés nélkül",
     "dlPanelTitle": "Töltsd le az appot · Érkezik 2027. január 1-jén",
@@ -97,7 +97,7 @@
     "appleUniversal": "Apple eszközökön a választható paklik univerzális vásárlással érhetők el iPhone-on, iPaden és Macen."
   },
   "advantages": {
-    "eyebrow": "INGYENES OFFLINE APP",
+    "eyebrow": "INGYENES APP",
     "title": "Miért töltsd le a Tecno Tarot appot?",
     "subtitle": "A weboldal naponta egy Bauhaus lapot kínál betekintésként a projektbe. Az ingyenes app a teljes, elmélyülésre hívó asztalt a zsebedbe és a számítógépedre hozza.",
     "items": [
@@ -144,7 +144,7 @@
     "privacy": "Adatvédelmi irányelvek",
     "rights": "© Quase-Cinema Lab LTDA",
     "whosUsing": "Users",
-    "note": "Tecno Tarot – Ingyenes offline app iOS-re, Androidra, Macre és Windowsra. Hamarosan."
+    "note": "Tecno Tarot – Ingyenes app iOS-re, Androidra, Macre és Windowsra. Hamarosan."
   },
   "world": {
     "openLabel": "Tecno Tarot a világban · 30 nyelv",

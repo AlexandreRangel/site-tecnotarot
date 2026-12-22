@@ -1,14 +1,14 @@
 {
   "seo": {
-    "title": "Tecno Tarot — Free Offline 3D Tarot App, Daily Card & Music",
-    "description": "Free offline tarot app with 3D parallax cards, daily tarot card reading, and generative ambient music. An artist's tarot — no ads, no subscription.",
+    "title": "Tecno Tarot — Free 3D Tarot App, Daily Card & Music",
+    "description": "Free tarot app with 3D parallax cards, daily tarot card reading, and generative ambient music. An artist's tarot — no ads, no subscription.",
     "keywords": "tarot app, free tarot app, offline tarot, daily tarot card, 3D tarot, tarot reading app, Bauhaus tarot, generative ambient music, artist tarot, Tecno Tarot, Alexandre Rangel, Techno Tarot, tarot app download, free tarot app for android, free tarot app for iphone, offline tarot app",
     "ogTitle": "Tecno Tarot — Free 3D Parallax Tarot App & Generative Music",
-    "ogDescription": "An artist's tarot for iOS, Android, Mac and Windows. Free offline app, no ads, no subscription — 3D parallax cards and generative ambient music."
+    "ogDescription": "An artist's tarot for iOS, Android, Mac and Windows. Free app, no ads, no subscription — 3D parallax cards and generative ambient music."
   },
   "meta": {
     "title": "Tecno Tarot — An Artist's Tarot with 3D Parallax & Generative Music",
-    "description": "Tecno Tarot: an artist's tarot for phone and desktop by computational art pioneer Alexandre Rangel. Free offline app, no ads, no subscription. 3D parallax cards and generative ambient music."
+    "description": "Tecno Tarot: an artist's tarot for phone and desktop by computational art pioneer Alexandre Rangel. Free app, no ads, no subscription. 3D parallax cards and generative ambient music."
   },
   "nav": {
     "showcase": "3D Parallax",
@@ -24,11 +24,11 @@
   "hero": {
     "eyebrow": "AN INTERACTIVE ARTIST'S TAROT\n3D PARALLAX CARDS AND GENERATIVE AMBIENT MUSIC",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: an artist's tarot for phone and desktop by computational art pioneer Alexandre Rangel. Free offline app, no ads, no subscription. Cards gain 3D depth as you move your phone. Each deck has its own generative ambient music. Coming soon to iOS, Android, Mac and Windows (January 1st, 2027)!",
+    "lead": "Tecno Tarot: an artist's tarot for phone and desktop by computational art pioneer Alexandre Rangel. Free app, no ads, no subscription. Cards gain 3D depth as you move your phone. Each deck has its own generative ambient music. Coming soon to iOS, Android, Mac and Windows (January 1st, 2027)!",
     "ctaDownload": "Download the app",
     "ctaDraw": "Draw one card now",
     "ctaShowcase": "Explore 3D decks",
-    "badgeFree": "Free offline app",
+    "badgeFree": "Free app",
     "badgeNoAds": "No ads",
     "badgeNoSub": "No subscription",
     "dlPanelTitle": "Download the app · Coming January 1st, 2027",
@@ -97,7 +97,7 @@
     "appleUniversal": "On Apple devices, optional decks include universal purchase across iPhone, iPad, and Mac."
   },
   "advantages": {
-    "eyebrow": "FREE OFFLINE APP",
+    "eyebrow": "FREE APP",
     "title": "Why download the Tecno Tarot app?",
     "subtitle": "The website offers one Bauhaus card per day as a window into the project. The free app brings the complete contemplative table to your pocket and desktop.",
     "items": [
@@ -144,7 +144,7 @@
     "privacy": "Privacy Policy",
     "rights": "© Quase-Cinema Lab LTDA",
     "whosUsing": "Users",
-    "note": "Tecno Tarot — Free offline app for iOS, Android, Mac and Windows. Coming soon."
+    "note": "Tecno Tarot — Free app for iOS, Android, Mac and Windows. Coming soon."
   },
   "world": {
     "openLabel": "Tecno Tarot around the world · 30 languages",

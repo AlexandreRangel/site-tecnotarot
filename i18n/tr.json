@@ -1,14 +1,14 @@
 {
   "seo": {
     "title": "Tecno Tarot — Ücretsiz 3D Tarot Uygulaması ve Günlük Tarot Kartı",
-    "description": "Ücretsiz ve çevrimdışı tarot uygulaması: 3D paralaks kartlar, günlük tarot kartı ve üretken ambient müzik. Bir sanatçı tarotu — reklamsız, abonelik yok.",
+    "description": "Ücretsiz tarot uygulaması: 3D paralaks kartlar, günlük tarot kartı ve üretken ambient müzik. Bir sanatçı tarotu — reklamsız, abonelik yok.",
     "keywords": "tarot uygulaması, ücretsiz tarot uygulaması, internetsiz tarot, günlük tarot kartı, 3D tarot, tarot okuma uygulaması, tarot kartı çek, Bauhaus tarot, meditatif tarot, ambient müzik, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot — Ücretsiz 3D Paralaks Tarot Uygulaması ve Üretken Müzik",
-    "ogDescription": "iOS, Android, Mac ve Windows için bir sanatçı tarotu. Ücretsiz, çevrimdışı, reklamsız ve aboneliksiz — 3D paralaks kartlar ve üretken ambient müzik."
+    "ogDescription": "iOS, Android, Mac ve Windows için bir sanatçı tarotu. Ücretsiz, reklamsız ve aboneliksiz — 3D paralaks kartlar ve üretken ambient müzik."
   },
   "meta": {
     "title": "Tecno Tarot — 3D Paralaks ve Üretken Müzikle Bir Sanatçı Tarotu",
-    "description": "Tecno Tarot: hesaplamalı sanatın öncülerinden Alexandre Rangel'den telefon ve masaüstü için bir sanatçı tarotu. Ücretsiz çevrimdışı uygulama, reklam yok, abonelik yok. 3D paralaks kartlar ve üretken ambient müzik."
+    "description": "Tecno Tarot: hesaplamalı sanatın öncülerinden Alexandre Rangel'den telefon ve masaüstü için bir sanatçı tarotu. Ücretsiz uygulama, reklam yok, abonelik yok. 3D paralaks kartlar ve üretken ambient müzik."
   },
   "nav": {
     "showcase": "3D Paralaks",
@@ -24,11 +24,11 @@
   "hero": {
     "eyebrow": "İNTERAKTİF BİR SANATÇI TAROTU\n3D PARALAKS KARTLAR VE ÜRETKEN AMBİENT MÜZİK",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: hesaplamalı sanatın öncülerinden Alexandre Rangel'den telefon ve masaüstü için bir sanatçı tarotu. Ücretsiz çevrimdışı uygulama, reklam yok, abonelik yok. Telefonunuzu hareket ettirdikçe kartlar 3D derinlik kazanır. Her destenin kendine ait üretken ambient müziği var. Çok yakında iOS, Android, Mac ve Windows'ta (1 Ocak 2027)!",
+    "lead": "Tecno Tarot: hesaplamalı sanatın öncülerinden Alexandre Rangel'den telefon ve masaüstü için bir sanatçı tarotu. Ücretsiz uygulama, reklam yok, abonelik yok. Telefonunuzu hareket ettirdikçe kartlar 3D derinlik kazanır. Her destenin kendine ait üretken ambient müziği var. Çok yakında iOS, Android, Mac ve Windows'ta (1 Ocak 2027)!",
     "ctaDownload": "Uygulamayı indir",
     "ctaDraw": "Şimdi bir kart çek",
     "ctaShowcase": "3D desteleri keşfet",
-    "badgeFree": "Ücretsiz çevrimdışı uygulama",
+    "badgeFree": "Ücretsiz uygulama",
     "badgeNoAds": "Reklamsız",
     "badgeNoSub": "Aboneliksiz",
     "dlPanelTitle": "Uygulamayı indir · 1 Ocak 2027'de geliyor",
@@ -97,7 +97,7 @@
     "appleUniversal": "Apple cihazlarında isteğe bağlı desteler, iPhone, iPad ve Mac'te geçerli evrensel satın alma içerir."
   },
   "advantages": {
-    "eyebrow": "ÜCRETSİZ ÇEVRİMDIŞI UYGULAMA",
+    "eyebrow": "ÜCRETSİZ UYGULAMA",
     "title": "Neden Tecno Tarot uygulamasını indirmelisiniz?",
     "subtitle": "Web sitesi, projeye açılan bir pencere olarak günde bir Bauhaus kartı sunar. Ücretsiz uygulama ise tefekkür masasının tamamını cebinize ve masaüstünüze taşır.",
     "items": [
@@ -144,7 +144,7 @@
     "privacy": "Gizlilik Politikası",
     "rights": "© Quase-Cinema Lab LTDA",
     "whosUsing": "Users",
-    "note": "Tecno Tarot — iOS, Android, Mac ve Windows için ücretsiz çevrimdışı uygulama. Çok yakında."
+    "note": "Tecno Tarot — iOS, Android, Mac ve Windows için ücretsiz uygulama. Çok yakında."
   },
   "world": {
     "openLabel": "Dünyada Tecno Tarot · 30 dil",

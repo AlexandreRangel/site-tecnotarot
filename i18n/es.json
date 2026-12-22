@@ -1,14 +1,14 @@
 {
   "seo": {
     "title": "Tecno Tarot — App de Tarot Gratis 3D, Carta del Día y Música",
-    "description": "App de tarot gratis y sin internet con cartas 3D en paralaje, tu carta del día y música ambiental generativa. Un tarot de artista, sin anuncios ni suscripción.",
+    "description": "App de tarot gratis con cartas 3D en paralaje, tu carta del día y música ambiental generativa. Un tarot de artista, sin anuncios ni suscripción.",
     "keywords": "app de tarot, app de tarot gratis, tarot gratis sin internet, carta del día tarot, tarot 3D, tirada de tarot, tarot Bauhaus, tarot meditativo, música ambiental generativa, tarot de artista, Tecno Tarot, Alexandre Rangel, app lectura de tarot gratis, Techno Tarot",
     "ogTitle": "Tecno Tarot — App de Tarot 3D Gratis con Paralaje y Música Generativa",
-    "ogDescription": "Un tarot de artista para iOS, Android, Mac y Windows. App gratis y sin conexión, sin anuncios ni suscripción: cartas 3D en paralaje y música ambiental generativa."
+    "ogDescription": "Un tarot de artista para iOS, Android, Mac y Windows. App gratis, sin anuncios ni suscripción: cartas 3D en paralaje y música ambiental generativa."
   },
   "meta": {
     "title": "Tecno Tarot — Un tarot de artista con paralaje 3D y música generativa",
-    "description": "Tecno Tarot: un tarot de artista para móvil y ordenador, de Alexandre Rangel, voz pionera del arte computacional. App gratis y sin conexión, sin anuncios ni suscripción. Cartas 3D en paralaje y música ambiental generativa."
+    "description": "Tecno Tarot: un tarot de artista para móvil y ordenador, de Alexandre Rangel, voz pionera del arte computacional. App gratis, sin anuncios ni suscripción. Cartas 3D en paralaje y música ambiental generativa."
   },
   "nav": {
     "showcase": "Paralaje 3D",
@@ -24,11 +24,11 @@
   "hero": {
     "eyebrow": "UN TAROT DE ARTISTA INTERACTIVO\nCARTAS 3D EN PARALAJE Y MÚSICA AMBIENTAL GENERATIVA",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: un tarot de artista para móvil y ordenador, de Alexandre Rangel, voz pionera del arte computacional. App gratis y sin conexión, sin anuncios ni suscripción. Las cartas ganan profundidad 3D al mover el teléfono. Cada baraja tiene su propia música ambiental generativa. ¡Muy pronto en iOS, Android, Mac y Windows (1 de enero de 2027)!",
+    "lead": "Tecno Tarot: un tarot de artista para móvil y ordenador, de Alexandre Rangel, voz pionera del arte computacional. App gratis, sin anuncios ni suscripción. Las cartas ganan profundidad 3D al mover el teléfono. Cada baraja tiene su propia música ambiental generativa. ¡Muy pronto en iOS, Android, Mac y Windows (1 de enero de 2027)!",
     "ctaDownload": "Descarga la app",
     "ctaDraw": "Saca una carta ahora",
     "ctaShowcase": "Explora las barajas 3D",
-    "badgeFree": "App gratis sin conexión",
+    "badgeFree": "App gratis",
     "badgeNoAds": "Sin anuncios",
     "badgeNoSub": "Sin suscripción",
     "dlPanelTitle": "Descarga la app · Disponible el 1 de enero de 2027",
@@ -97,7 +97,7 @@
     "appleUniversal": "En dispositivos Apple, las barajas opcionales incluyen compra universal para iPhone, iPad y Mac."
   },
   "advantages": {
-    "eyebrow": "APP GRATIS SIN CONEXIÓN",
+    "eyebrow": "APP GRATIS",
     "title": "¿Por qué descargar la app Tecno Tarot?",
     "subtitle": "La web ofrece una carta Bauhaus al día como ventana al proyecto. La app gratuita lleva la mesa contemplativa completa a tu bolsillo y a tu escritorio.",
     "items": [
@@ -144,7 +144,7 @@
     "privacy": "Política de privacidad",
     "rights": "© Quase-Cinema Lab LTDA",
     "whosUsing": "Users",
-    "note": "Tecno Tarot — App gratis y sin conexión para iOS, Android, Mac y Windows. Muy pronto."
+    "note": "Tecno Tarot — App gratis para iOS, Android, Mac y Windows. Muy pronto."
   },
   "world": {
     "openLabel": "Tecno Tarot en el mundo · 30 idiomas",
