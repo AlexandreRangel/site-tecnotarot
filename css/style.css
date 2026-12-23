@@ -5265,3 +5265,49 @@ a.coming-banner { display: block; cursor: pointer; }
   .world-map-controls { top: 6px; inset-inline-end: 6px; }
   .world-map-stage > .world-privacy-tip { top: 32px; inset-inline-end: 6px; width: min(340px, calc(100% - 12px)); }
 }
+
+/* --- World map modal, per Alexandre (23/12/2026): play + (i) out of the map, on the counters line above it;
+   flags closer to the hint line. The (i) tooltip opens downward from the counters line. --- */
+.world-stats-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.world-stats-bar .world-stats-row {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.world-stats-actions {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-inline-start: auto;
+}
+.world-stats-bar > .world-privacy-tip {
+  top: calc(100% + 6px);
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  width: min(340px, 100%);
+  z-index: 7;
+}
+.world-hint-row {
+  margin-top: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+@media (max-width: 640px) {
+  .world-stats-bar { gap: 0.4rem; }
+  .world-stats-actions { gap: 0.35rem; }
+  .world-hint-row { margin-top: 0.35rem; margin-bottom: 0.2rem; }
+}
+@media (max-width: 479px) {
+  /* phones: the hint line no longer reserves a second empty line (it grows only if the text really wraps) */
+  .world-hint-row .world-detail { min-height: 1.62em; }
+}
+@media (max-width: 360px) {
+  .world-stats-bar { gap: 0.3rem; }
+  .world-stats-bar .world-stats-row { gap: 0.25rem 0.45rem; font-size: 0.68rem; }
+  .world-stats-bar .world-stats-row strong { font-size: 0.95rem; margin-inline-end: 0.2rem; }
+  .world-stats-bar .world-stat-date { font-size: 0.68rem; }
+}
