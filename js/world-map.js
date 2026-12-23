@@ -301,7 +301,7 @@ window.TecnoWorldMap = (() => {
       if (host) setTipOpen(host, host.querySelector("button"), true);
     }
     if (prev) pulseGrown(grew);
-    if (diff && diff.any) showWhatsNew(diff);
+    if (diff && diff.any) { lastUpdate = { at: Date.now(), updatedAtIso: next.updatedAtIso || "", diff, grew }; showWhatsNew(diff); }
   }
 
   // --- "What's new" in the hint line under the map during the 9 s update blink (22/12/2026, Alexandre) ---
@@ -863,6 +863,10 @@ window.TecnoWorldMap = (() => {
     };
     add(total, unit(total, "totalVisits"));
     statsRow.lastElementChild.classList.add("world-stat-total");
+    // Visits counter = hotspot (23/12/2026, Alexandre): click / tap / Enter / Space replays the
+    // "latest additions" blink (7 times) and shows the list of countries that gained visits.
+    statsRow.lastElementChild.setAttribute("role", "button");
+    statsRow.lastElementChild.setAttribute("tabindex", "0");
     const visited = stats && stats.countries ? Object.keys(stats.countries).filter((k) => countryVisits(k) > 0) : [];
     renderCountriesStat(visited);
     // "Updated" stamp lives inside the (i) privacy popover, on its own line (21/12/2026).
@@ -999,6 +1003,7 @@ window.TecnoWorldMap = (() => {
   function close() {
     if (modal.hidden) return;
     openSeq++;
+    clickPulseSeq++;
     clearRefreshTimers();   // zero background requests while the modal is closed
     pendingPulses.splice(0).forEach((fn) => fn());
     endWhatsNew();
@@ -1024,6 +1029,19 @@ window.TecnoWorldMap = (() => {
     openBtn.addEventListener("click", open);
     playBtn = document.getElementById("world-play-btn");
     if (playBtn) playBtn.addEventListener("click", onPlayClick);
+    // Visits counter hotspot (23/12/2026, Alexandre)
+    statsRow.addEventListener("click", (e) => {
+      if (e.target.closest(".world-stat-total")) onVisitsHotspot();
+    });
+    statsRow.addEventListener("keydown", (e) => {
+      const el = e.target.closest && e.target.closest(".world-stat-total");
+      if (!el) return;
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        if (e.repeat) return;
+        onVisitsHotspot();
+      }
+    });
     const infoHost = document.getElementById("world-info");
     const infoBtn = document.getElementById("world-info-btn");
     if (infoHost && infoBtn) bindTip(infoHost, infoBtn);
@@ -1476,6 +1494,144 @@ window.TecnoWorldMap = (() => {
     startTimelineLoop();
   }
 
+
+  // --- Visits counter hotspot (23/12/2026, Alexandre) ---
+  // Clicking / tapping "N visitas" above the map (or Enter / Space on it) replays the hourly "what's new"
+  // system on demand: the countries that gained visits in the latest update blink 7 times (the automatic
+  // hourly blink keeps its 9 blinks set by Alexandre on 22/12/2026) and #world-detail shows the full list
+  // "Novidade agora: País: N, País: N" (no "+", never grouped) for 7 s, then returns to the normal hint.
+  const CLICK_PULSE_BLINKS = 7;
+  const CLICK_PULSE_MS = CLICK_PULSE_BLINKS * 1000;
+  let lastUpdate = null;          // { at, updatedAtIso, diff, grew } of the latest hourly update seen in this session
+  let rawLog = null;              // hourly entries of world-stats-log.json (fetchLog keeps only one frame per day)
+  let rawLogPromise = null;
+  let rawLogFetchedAt = 0;
+  let clickPulseSeq = 0;
+
+  function fetchRawLog(force) {
+    if (rawLog && !force && Date.now() - rawLogFetchedAt < 60000) return Promise.resolve(rawLog);
+    if (rawLogPromise) return rawLogPromise;
+    rawLogPromise = fetch(LOG_URL, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        rawLogPromise = null;
+        if (!d || !Array.isArray(d.entries)) return rawLog;
+        const entries = d.entries
+          .filter((e) => e && typeof e.ts === "string" && !Number.isNaN(Date.parse(e.ts)) && e.countries && typeof e.countries === "object")
+          .map((e) => ({ t: Date.parse(e.ts), ts: e.ts, deltaCountries: e.deltaCountries, deltaLangs: e.deltaLangs, deltaTotal: e.deltaTotal,
+            stats: { totalVisits: num(e.total), countries: e.countries, languages: e.langs && typeof e.langs === "object" ? e.langs : {} } }))
+          .sort((a, b) => a.t - b.t);
+        if (entries.length) { rawLog = entries; rawLogFetchedAt = Date.now(); }
+        return rawLog;
+      })
+      .catch(() => { rawLogPromise = null; return rawLog; });
+    return rawLogPromise;
+  }
+
+  function grewFromDiff(prevStats, nextStats, diff) {
+    const grew = { total: diff.total > 0, countries: false, langs: diff.langs.map((l) => l.code), isos: diff.countries.map((c) => c.iso) };
+    if (prevStats && nextStats) grew.countries = visitedCountOf(nextStats) > visitedCountOf(prevStats);
+    else grew.countries = diff.countries.some((c) => c.isNew);
+    return grew;
+  }
+
+  // Latest update with additions, from the hourly log: the newest entry whose countries grew.
+  function latestFromLog(entries) {
+    if (!entries || !entries.length) return null;
+    for (let i = entries.length - 1; i >= 0; i--) {
+      const e = entries[i];
+      const prev = i > 0 ? entries[i - 1].stats : null;
+      let diff;
+      if (prev) {
+        const grew = { langs: [], isos: [] };
+        const codes = new Set([...Object.keys(prev.languages || {}), ...Object.keys(e.stats.languages || {})]);
+        codes.forEach((code) => { if (langVisitsOf(e.stats, code) > langVisitsOf(prev, code)) grew.langs.push(code); });
+        const isos = new Set([...Object.keys(prev.countries || {}), ...Object.keys(e.stats.countries || {})]);
+        isos.forEach((iso) => { if (visitsOf(e.stats, iso) > visitsOf(prev, iso)) grew.isos.push(iso); });
+        diff = computeDiff(prev, e.stats, grew);
+      } else {
+        const dc = e.deltaCountries && typeof e.deltaCountries === "object" ? e.deltaCountries : {};
+        const dl = e.deltaLangs && typeof e.deltaLangs === "object" ? e.deltaLangs : {};
+        diff = {
+          total: num(e.deltaTotal),
+          countries: Object.keys(dc).map((iso) => ({ iso, delta: num(dc[iso]), isNew: true })).filter((c) => c.delta > 0).sort((a, b) => b.delta - a.delta),
+          langs: Object.keys(dl).map((code) => ({ code, delta: num(dl[code]) })).filter((l) => l.delta > 0).sort((a, b) => b.delta - a.delta),
+          any: true,
+        };
+      }
+      if (diff.countries.length || diff.langs.length) return { at: e.t, diff, grew: grewFromDiff(prev, e.stats, diff) };
+    }
+    return null;
+  }
+
+  // Clear every running blink (hourly 9x or a previous click 7x) so the sequence restarts from zero.
+  function clearAllPulses() {
+    pendingPulses.splice(0).forEach((fn) => fn());
+    const root = modal || document;
+    root.querySelectorAll(".world-pulse-num, .world-pulse-country, .world-pulse-num-7, .world-pulse-country-7").forEach((el) => {
+      el.classList.remove("world-pulse-num", "world-pulse-country", "world-pulse-num-7", "world-pulse-country-7");
+    });
+    void (modal && modal.getBoundingClientRect());
+  }
+
+  function pulse7(el, cls) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.getBoundingClientRect();
+    el.classList.add(cls);
+    let done = false;
+    if (el._pulseTimer) clearTimeout(el._pulseTimer);
+    const cleanup = () => { if (done) return; done = true; clearTimeout(el._pulseTimer); el._pulseTimer = null; el.classList.remove(cls); el.removeEventListener("animationend", onEnd); };
+    const onEnd = (e) => { if (e.target === el) cleanup(); };
+    el.addEventListener("animationend", onEnd);
+    pendingPulses.push(cleanup);
+    el._pulseTimer = setTimeout(cleanup, CLICK_PULSE_MS + 600);
+  }
+
+  function pulseGrown7(grew) {
+    if (reduceMotion()) return;
+    if (grew.total) pulse7(statsRow.querySelector(".world-stat-total strong"), "world-pulse-num-7");
+    if (grew.countries) pulse7(statsRow.querySelector(".world-countries-btn strong"), "world-pulse-num-7");
+    grew.langs.forEach((code) => {
+      pulse7(langsBox.querySelector(`.world-lang-pill[data-lang="${code}"] .wl-count`), "world-pulse-num-7");
+    });
+    const svg = svgEl();
+    if (svg) grew.isos.forEach((iso) => pulse7(svg.querySelector(`.world-countries path[data-iso="${iso}"]`), "world-pulse-country-7"));
+  }
+
+  function showWhatsNewFor(diff, ms) {
+    whatsNew = diff;
+    if (whatsNewTimer) clearTimeout(whatsNewTimer);
+    renderWhatsNew();
+    whatsNewTimer = setTimeout(endWhatsNew, ms);
+  }
+
+  async function onVisitsHotspot() {
+    if (!modal || modal.hidden) return;
+    const seq = ++clickPulseSeq;
+    const open = openSeq;
+    // Timeline playing, paused or loading: end it and go back to the live view first.
+    if (tl) {
+      if (tl.loading) { tl = null; setPlayState("idle"); }
+      else stopTimeline(true);
+    }
+    const entries = await fetchRawLog(false);
+    if (seq !== clickPulseSeq || open !== openSeq || !modal || modal.hidden) return;
+    if (tl) return;   // playback started meanwhile: leave it alone
+    let latest = latestFromLog(entries);
+    // An hourly update seen live in this session is newer than the log snapshot: use it.
+    // Session update wins when it describes the snapshot currently shown (same updatedAtIso), or when the log is unavailable.
+    if (lastUpdate && (!latest || (lastUpdate.updatedAtIso && stats && lastUpdate.updatedAtIso === stats.updatedAtIso))) {
+      latest = lastUpdate;
+    }
+    if (!latest) return;
+    clearAllPulses();
+    closeTips(null);
+    if (detail.dataset.pinned) { delete detail.dataset.pinned; setActive(null); }
+    pulseGrown7(latest.grew);
+    showWhatsNewFor(latest.diff, CLICK_PULSE_MS);
+  }
+
   // Safe test hook (console / headless checks only, never called by the page): simulates an hourly update
   // by applying mutate(cloneOfCurrentStats) as the freshly fetched snapshot, exactly like a real refresh.
   function simulateHourlyUpdate(mutate) {
@@ -1488,5 +1644,5 @@ window.TecnoWorldMap = (() => {
     return true;
   }
 
-  return { init, open, close, simulateHourlyUpdate };
+  return { init, open, close, simulateHourlyUpdate, replayLatestAdditions: onVisitsHotspot };
 })();

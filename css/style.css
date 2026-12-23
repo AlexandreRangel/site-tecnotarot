@@ -5505,3 +5505,32 @@ html[dir="rtl"] .world-head-actions .world-modal-close { left: auto; right: auto
   height: 21.35px;          /* 19.35 + 2 */
   min-height: 21.35px;
 }
+
+/* --- World map modal, per Alexandre (23/12/2026): the visits counter above the map is a hotspot (no underline,
+   same look and fixed slot) that replays the latest-additions blink 7 times and lists the countries. --- */
+.world-stats-row .world-stat-total {
+  cursor: pointer;
+  text-decoration: none;
+  text-decoration-line: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.world-stats-row .world-stat-total:focus { outline: none; }
+.world-stats-row .world-stat-total:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.world-pulse-num-7 {
+  display: inline-block;
+  transform-origin: center;
+  animation: world-pulse-num 1s ease-in-out 7;
+}
+.world-countries path.world-pulse-country-7,
+.world-countries path.has-visits.world-pulse-country-7,
+.world-countries path.is-active.world-pulse-country-7 {
+  animation: world-pulse-country 1s ease-in-out 7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-pulse-num-7,
+  .world-countries path.world-pulse-country-7 { animation: none; }
+}
