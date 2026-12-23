@@ -1,0 +1,40 @@
+{
+  "home": "Home",
+  "privacy": {
+    "title": "Privacybeleid — Tecno Tarot",
+    "description": "Privacybeleid voor de app Tecno Tarot en de website tecnotarot.com. De app werkt volledig offline, zonder advertenties en zonder tracking; de website gebruikt privacyvriendelijke, geaggregeerde statistieken.",
+    "eyebrow": "PRIVACYBELEID",
+    "h1": "Privacybeleid",
+    "effective": "<strong>Ingangsdatum:</strong> december 2026",
+    "intro": "Tecno Tarot is vanaf het begin ontworpen als een privé, 100% offline kunstenaarstarot-app voor iOS, Android, Mac en Windows.",
+    "hApp": "De app Tecno Tarot: geen gegevensverzameling",
+    "appItems": [
+      "We verzamelen, bewaren, verkopen of delen geen persoonsgegevens, leggingsdagboeken of gebruiksstatistieken.",
+      "De app bevat geen advertentie-SDK's van derden, geen trackers en vereist geen gebruikersaccount.",
+      "Je leggingen, voorkeuren en dagboeknotities blijven uitsluitend op je apparaat."
+    ],
+    "hPurchases": "Optionele aankopen in de stores",
+    "purchases": "Optionele decks worden uitsluitend verwerkt door de Apple App Store, Google Play of de Microsoft Store. Quase-Cinema Lab ontvangt nooit je betaalgegevens.",
+    "hStorage": "Lokale opslag van de website",
+    "storage": "De website tecnotarot.com bewaart slechts twee niet-persoonlijke waarden in de localStorage van je browser: de gekozen taal en de datum/kaartindex van je dagelijkse trekking in de Bauhaus-webvoorproef.",
+    "hAnalytics": "Websitestatistieken",
+    "analytics": "De website tecnotarot.com gebruikt Google Analytics met privacyvriendelijke instellingen: Google Signals en advertentiepersonalisatie zijn uitgeschakeld. Het wordt alleen gebruikt om geaggregeerde statistieken zoals bezoeken, landen en talen te begrijpen. De kleine wereldbol in de voettekst opent een wereldkaart die alleen geaggregeerde totalen per land en taal toont, zonder persoonsgegevens en zonder IP-adressen. Google Analytics gebruikt cookies om bezoeken te onderscheiden; je kunt ze blokkeren of verwijderen in je browserinstellingen.",
+    "hWaitlist": "Wachtlijst & nieuwsbrief",
+    "waitlist": "Als je je op deze website aanmeldt voor de wachtlijst van Tecno Tarot, gebruikt Quase-Cinema Lab LTDA het e-mailadres dat je opgeeft, samen met je naam en voorkeurstaal als je die invult, uitsluitend om de melding van de lancering van Tecno Tarot en nieuws te sturen wanneer er nieuwe decks verschijnen. Deze gegevens worden verwerkt via Brevo, onze e-maildienstverlener, in overeenstemming met de LGPD (Brazilië) en de AVG. Je kunt je met 1 klik afmelden via de link in elke e-mail, of vragen om je gegevens te verwijderen door te schrijven naar <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
+    "hContact": "Contact",
+    "contact": "Vragen over privacy? Mail naar <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a>.",
+    "back": "← Terug naar Tecno Tarot"
+  },
+  "support": {
+    "title": "Support & pers — Tecno Tarot",
+    "description": "Officieel support- en perscontact voor Tecno Tarot, een kunstenaarstarot-app van Alexandre Rangel en Quase-Cinema Lab.",
+    "eyebrow": "SUPPORT & PERS",
+    "h1": "Support & perscontact",
+    "intro": "Heb je hulp nodig met Tecno Tarot op iOS, Android, Mac of Windows, of zoek je persmateriaal en interviews met pionier van computationele kunst <a href=\"https://alexandrerangel.art.br/\" target=\"_blank\" rel=\"noopener noreferrer\">Alexandre Rangel</a>?",
+    "hApp": "App-support",
+    "app": "Schrijf naar <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> met het model van je apparaat, de versie van het besturingssysteem en een korte beschrijving van je vraag. Aankopen van optionele decks zijn gekoppeld aan je store-account en kunnen direct in de app worden hersteld via \"Aankopen herstellen\".",
+    "hPress": "Pers & curatoriale vragen",
+    "press": "Voor persberichten, afbeeldingen in hoge resolutie, vragen over tentoonstellingen of interviews kun je contact opnemen via <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> of <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a> bezoeken.",
+    "back": "← Terug naar Tecno Tarot"
+  }
+}

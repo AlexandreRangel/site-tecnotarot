@@ -1,0 +1,40 @@
+{
+  "home": "Accueil",
+  "privacy": {
+    "title": "Politique de confidentialité — Tecno Tarot",
+    "description": "Politique de confidentialité de l'application Tecno Tarot et du site tecnotarot.com. L'application fonctionne entièrement hors ligne, sans publicité ni suivi ; le site utilise des statistiques agrégées respectueuses de la vie privée.",
+    "eyebrow": "POLITIQUE DE CONFIDENTIALITÉ",
+    "h1": "Politique de confidentialité",
+    "effective": "<strong>Date d'entrée en vigueur :</strong> décembre 2026",
+    "intro": "Tecno Tarot a été conçu dès l'origine comme une application de tarot d'artiste, privée et 100 % hors ligne, pour iOS, Android, Mac et Windows.",
+    "hApp": "L'application Tecno Tarot : zéro collecte de données",
+    "appItems": [
+      "Nous ne collectons, ne stockons, ne vendons ni ne partageons de données personnelles, de journaux de tirages ou de statistiques d'utilisation.",
+      "L'application ne contient aucun SDK publicitaire tiers, aucun traceur, et ne nécessite aucun compte utilisateur.",
+      "Vos tirages, préférences et notes de journal restent exclusivement sur votre appareil."
+    ],
+    "hPurchases": "Achats facultatifs dans les boutiques",
+    "purchases": "Les jeux facultatifs sont traités exclusivement par l'Apple App Store, Google Play ou le Microsoft Store. Quase-Cinema Lab ne reçoit jamais vos informations de paiement.",
+    "hStorage": "Stockage local du site",
+    "storage": "Le site tecnotarot.com ne conserve que deux valeurs non personnelles dans le localStorage de votre navigateur : la langue choisie et la date/l'index de la carte de votre tirage quotidien de l'aperçu web Bauhaus.",
+    "hAnalytics": "Statistiques du site",
+    "analytics": "Le site tecnotarot.com utilise Google Analytics avec des paramètres respectueux de la vie privée : Google Signals et la personnalisation des publicités sont désactivés. Il sert uniquement à comprendre des statistiques agrégées telles que les visites, les pays et les langues. Le petit globe en bas de page ouvre une carte du monde qui affiche uniquement des totaux agrégés par pays et par langue, sans données personnelles ni adresses IP. Google Analytics utilise des cookies pour distinguer les visites ; vous pouvez les bloquer ou les supprimer dans les paramètres de votre navigateur.",
+    "hWaitlist": "Liste d'attente et newsletter",
+    "waitlist": "Si vous vous inscrivez sur la liste d'attente de Tecno Tarot sur ce site, Quase-Cinema Lab LTDA utilise l'adresse e-mail que vous indiquez, ainsi que votre nom et votre langue préférée si vous les fournissez, uniquement pour envoyer l'alerte de sortie de Tecno Tarot et des nouveautés à l'arrivée de nouveaux jeux. Ces données sont traitées par Brevo, notre prestataire d'envoi d'e-mails, conformément à la LGPD (Brésil) et au RGPD. Vous pouvez vous désinscrire en 1 clic grâce au lien présent dans chaque e-mail, ou demander la suppression de vos données en écrivant à <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
+    "hContact": "Contact",
+    "contact": "Des questions sur la confidentialité ? Écrivez à <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a>.",
+    "back": "← Retour à Tecno Tarot"
+  },
+  "support": {
+    "title": "Assistance & presse — Tecno Tarot",
+    "description": "Contact officiel pour l'assistance et la presse de Tecno Tarot, une application de tarot d'artiste par Alexandre Rangel et Quase-Cinema Lab.",
+    "eyebrow": "ASSISTANCE & PRESSE",
+    "h1": "Assistance et contact presse",
+    "intro": "Besoin d'aide avec Tecno Tarot sur iOS, Android, Mac ou Windows, ou à la recherche de documents de presse et d'entretiens avec le pionnier de l'art computationnel <a href=\"https://alexandrerangel.art.br/\" target=\"_blank\" rel=\"noopener noreferrer\">Alexandre Rangel</a> ?",
+    "hApp": "Assistance de l'application",
+    "app": "Écrivez à <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> en indiquant le modèle de votre appareil, la version du système d'exploitation et une brève description de votre question. Les achats de jeux facultatifs sont liés à votre compte de la boutique et peuvent être restaurés directement dans l'application via « Restaurer les achats ».",
+    "hPress": "Presse et demandes curatoriales",
+    "press": "Pour les communiqués de presse, les images en haute résolution, les invitations à des expositions ou les entretiens, contactez <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> ou visitez <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
+    "back": "← Retour à Tecno Tarot"
+  }
+}

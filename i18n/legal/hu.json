@@ -1,0 +1,40 @@
+{
+  "home": "Kezdőlap",
+  "privacy": {
+    "title": "Adatvédelmi irányelvek — Tecno Tarot",
+    "description": "A Tecno Tarot alkalmazás és a tecnotarot.com webhely adatvédelmi irányelvei. Az alkalmazás teljesen offline működik, reklámok és nyomkövetés nélkül; a webhely adatvédelem-barát, összesített statisztikákat használ.",
+    "eyebrow": "ADATVÉDELMI IRÁNYELVEK",
+    "h1": "Adatvédelmi irányelvek",
+    "effective": "<strong>Hatálybalépés:</strong> 2026. december",
+    "intro": "A Tecno Tarotot a kezdetektől privát, 100%-ban offline működő művészi tarot-alkalmazásként tervezték iOS, Android, Mac és Windows eszközökre.",
+    "hApp": "A Tecno Tarot alkalmazás: nulla adatgyűjtés",
+    "appItems": [
+      "Nem gyűjtünk, nem tárolunk, nem adunk el és nem osztunk meg személyes adatokat, kirakásnaplókat vagy használati statisztikákat.",
+      "Az alkalmazás nem tartalmaz harmadik féltől származó reklám-SDK-kat, nem tartalmaz nyomkövetőket, és nem igényel felhasználói fiókot.",
+      "A kirakásaid, beállításaid és naplójegyzeteid kizárólag a készülékeden maradnak."
+    ],
+    "hPurchases": "Opcionális vásárlások az áruházakban",
+    "purchases": "Az opcionális paklikat kizárólag az Apple App Store, a Google Play vagy a Microsoft Store dolgozza fel. A Quase-Cinema Lab soha nem kapja meg a fizetési adataidat.",
+    "hStorage": "A webhely helyi tárhelye",
+    "storage": "A tecnotarot.com webhely csak két nem személyes értéket tárol a böngésződ localStorage tárolójában: a kiválasztott nyelvet és a Bauhaus webes ízelítőben végzett napi húzásod dátumát/kártyaazonosítóját.",
+    "hAnalytics": "Webhelystatisztika",
+    "analytics": "A tecnotarot.com webhely a Google Analyticset adatvédelem-barát beállításokkal használja: a Google Signals és a hirdetések személyre szabása ki van kapcsolva. Kizárólag összesített statisztikák, például látogatások, országok és nyelvek megértésére szolgál. A láblécben lévő kis földgömb egy világtérképet nyit meg, amely csak országonkénti és nyelvenkénti összesített adatokat mutat, személyes adatok és IP-címek nélkül. A Google Analytics sütiket használ a látogatások megkülönböztetésére; ezeket a böngésző beállításaiban letilthatod vagy törölheted.",
+    "hWaitlist": "Várólista és hírlevél",
+    "waitlist": "Ha ezen a webhelyen feliratkozol a Tecno Tarot várólistájára, a Quase-Cinema Lab LTDA a megadott e-mail-címet, valamint – ha megadod – a nevedet és a választott nyelvedet kizárólag a Tecno Tarot megjelenéséről szóló értesítés és az új paklik érkezésekor küldött hírek elküldésére használja. Ezeket az adatokat a Brevo, az e-mail-szolgáltatónk dolgozza fel, az LGPD (Brazília) és a GDPR előírásainak megfelelően. A leiratkozás minden e-mailben megtalálható hivatkozással, 1 kattintással lehetséges, vagy kérheted adataid törlését a következő címen: <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
+    "hContact": "Kapcsolat",
+    "contact": "Kérdésed van az adatvédelemmel kapcsolatban? Írj a <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> címre.",
+    "back": "← Vissza a Tecno Tarothoz"
+  },
+  "support": {
+    "title": "Támogatás és sajtó — Tecno Tarot",
+    "description": "A Tecno Tarot hivatalos támogatási és sajtókapcsolata. A Tecno Tarot Alexandre Rangel és a Quase-Cinema Lab művészi tarot-alkalmazása.",
+    "eyebrow": "TÁMOGATÁS ÉS SAJTÓ",
+    "h1": "Támogatás és sajtókapcsolat",
+    "intro": "Segítségre van szükséged a Tecno Tarottal kapcsolatban iOS, Android, Mac vagy Windows rendszeren, vagy sajtóanyagokat és interjúkat keresel <a href=\"https://alexandrerangel.art.br/\" target=\"_blank\" rel=\"noopener noreferrer\">Alexandre Rangel</a>lel, a számítógépes művészet úttörőjével?",
+    "hApp": "Alkalmazástámogatás",
+    "app": "Írj a <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> címre, és add meg a készüléked modelljét, az operációs rendszer verzióját, valamint röviden írd le a kérdésedet. Az opcionális paklik vásárlásai az áruházi fiókodhoz kötődnek, és közvetlenül az alkalmazásban, a „Vásárlások visszaállítása” lehetőséggel állíthatók vissza.",
+    "hPress": "Sajtó és kurátori megkeresések",
+    "press": "Sajtóközleményekkel, nagy felbontású képekkel, kiállítási megkeresésekkel vagy interjúkkal kapcsolatban írj a <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> címre, vagy látogass el a <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a> oldalra.",
+    "back": "← Vissza a Tecno Tarothoz"
+  }
+}

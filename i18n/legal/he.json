@@ -1,0 +1,40 @@
+{
+  "home": "דף הבית",
+  "privacy": {
+    "title": "מדיניות פרטיות — Tecno Tarot",
+    "description": "מדיניות הפרטיות של אפליקציית Tecno Tarot ושל האתר tecnotarot.com. האפליקציה פועלת לגמרי לא מקוונת, בלי פרסומות ובלי מעקב; האתר משתמש בסטטיסטיקה מצטברת המכבדת את הפרטיות.",
+    "eyebrow": "מדיניות פרטיות",
+    "h1": "מדיניות פרטיות",
+    "effective": "<strong>תאריך תחילה:</strong> דצמבר 2026",
+    "intro": "Tecno Tarot תוכננה מלכתחילה כאפליקציית טארוט של אמן, פרטית ופועלת 100% לא מקוון, עבור iOS, Android, Mac ו-Windows.",
+    "hApp": "אפליקציית Tecno Tarot: אפס איסוף נתונים",
+    "appItems": [
+      "איננו אוספים, שומרים, מוכרים או משתפים מידע אישי, יומני קריאות או סטטיסטיקות שימוש.",
+      "האפליקציה אינה כוללת ערכות SDK פרסומיות של צד שלישי, אינה כוללת רכיבי מעקב ואינה דורשת חשבון משתמש.",
+      "הקריאות, ההעדפות ורשימות היומן שלך נשארות אך ורק במכשיר שלך."
+    ],
+    "hPurchases": "רכישות אופציונליות בחנויות",
+    "purchases": "חפיסות אופציונליות מעובדות אך ורק על ידי Apple App Store, Google Play או Microsoft Store. Quase-Cinema Lab לעולם אינה מקבלת את פרטי התשלום שלך.",
+    "hStorage": "אחסון מקומי באתר",
+    "storage": "האתר tecnotarot.com שומר רק שני ערכים שאינם אישיים ב-localStorage של הדפדפן שלך: השפה שבחרת והתאריך/מספר הקלף של השליפה היומית שלך בטעימה של Bauhaus ברשת.",
+    "hAnalytics": "סטטיסטיקת האתר",
+    "analytics": "האתר tecnotarot.com משתמש ב-Google Analytics עם הגדרות המכבדות את הפרטיות: Google Signals והתאמה אישית של פרסומות מושבתים. הוא משמש רק להבנת סטטיסטיקה מצטברת כמו ביקורים, מדינות ושפות. הגלובוס הקטן בתחתית הדף פותח מפת עולם שמציגה רק סכומים מצטברים לפי מדינה ולפי שפה, בלי מידע אישי ובלי כתובות IP. Google Analytics משתמש בקובצי Cookie כדי להבחין בין ביקורים; אפשר לחסום או למחוק אותם בהגדרות הדפדפן.",
+    "hWaitlist": "רשימת המתנה וניוזלטר",
+    "waitlist": "אם תצטרפו לרשימת ההמתנה של Tecno Tarot באתר זה, Quase-Cinema Lab LTDA תשתמש בכתובת האימייל שתמסרו, יחד עם השם והשפה המועדפת אם תציינו אותם, אך ורק כדי לשלוח את ההתראה על השקת Tecno Tarot ועדכונים כשמגיעות חפיסות חדשות. נתונים אלה מעובדים באמצעות Brevo, ספק שירותי האימייל שלנו, בהתאם ל-LGPD (ברזיל) ול-GDPR. אפשר לבטל את ההרשמה בלחיצה אחת דרך הקישור שבכל אימייל, או לבקש למחוק את הנתונים שלכם בכתיבה אל <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
+    "hContact": "יצירת קשר",
+    "contact": "יש שאלות על פרטיות? כתבו אל <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a>.",
+    "back": "→ חזרה אל Tecno Tarot"
+  },
+  "support": {
+    "title": "תמיכה ועיתונות — Tecno Tarot",
+    "description": "פרטי הקשר הרשמיים לתמיכה ולעיתונות של Tecno Tarot, אפליקציית טארוט של אמן מאת Alexandre Rangel ו-Quase-Cinema Lab.",
+    "eyebrow": "תמיכה ועיתונות",
+    "h1": "תמיכה ויצירת קשר לעיתונות",
+    "intro": "צריכים עזרה עם Tecno Tarot ב-iOS, ב-Android, ב-Mac או ב-Windows, או מחפשים חומרי עיתונות וראיונות עם חלוץ האמנות החישובית <a href=\"https://alexandrerangel.art.br/\" target=\"_blank\" rel=\"noopener noreferrer\">Alexandre Rangel</a>?",
+    "hApp": "תמיכה באפליקציה",
+    "app": "כתבו אל <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> וציינו את דגם המכשיר, גרסת מערכת ההפעלה ותיאור קצר של השאלה. רכישות של חפיסות אופציונליות מקושרות לחשבון החנות שלכם וניתן לשחזר אותן ישירות באפליקציה דרך \"שחזור רכישות\".",
+    "hPress": "עיתונות ופניות אוצרות",
+    "press": "להודעות לעיתונות, לתמונות ברזולוציה גבוהה, לפניות בנושא תערוכות או לראיונות, פנו אל <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> או בקרו ב-<a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
+    "back": "→ חזרה אל Tecno Tarot"
+  }
+}

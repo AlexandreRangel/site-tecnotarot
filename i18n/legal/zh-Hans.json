@@ -1,0 +1,40 @@
+{
+  "home": "首页",
+  "privacy": {
+    "title": "隐私政策 — Tecno Tarot",
+    "description": "Tecno Tarot 应用与 tecnotarot.com 网站的隐私政策。应用完全离线运行，无广告、无追踪；网站使用注重隐私的汇总统计。",
+    "eyebrow": "隐私政策",
+    "h1": "隐私政策",
+    "effective": "<strong>生效日期：</strong>2026年12月",
+    "intro": "Tecno Tarot 从一开始就被设计为一款面向 iOS、Android、Mac 和 Windows 的私密、100% 离线的艺术家塔罗应用。",
+    "hApp": "Tecno Tarot 应用：零数据收集",
+    "appItems": [
+      "我们不会收集、存储、出售或共享个人数据、解读记录或使用统计。",
+      "应用不含第三方广告 SDK，不含追踪器，也无需注册用户账户。",
+      "你的解读、偏好设置和日志笔记仅保存在你的设备上。"
+    ],
+    "hPurchases": "商店中的可选购买",
+    "purchases": "可选牌组的购买仅由 Apple App Store、Google Play 或 Microsoft Store 处理。Quase-Cinema Lab 绝不会收到你的支付信息。",
+    "hStorage": "网站本地存储",
+    "storage": "tecnotarot.com 网站仅在浏览器的 localStorage 中保存两项非个人信息：你选择的语言，以及你在 Bauhaus 网页预览中每日抽牌的日期/牌卡编号。",
+    "hAnalytics": "网站统计",
+    "analytics": "tecnotarot.com 网站使用注重隐私设置的 Google Analytics：Google Signals 和广告个性化均已关闭。它仅用于了解访问量、国家和地区、语言等汇总统计。页脚的小地球图标会打开一张世界地图，只显示按国家和地区和语言汇总的总数，不含个人数据，不含 IP 地址。Google Analytics 使用 Cookie 来区分访问；你可以在浏览器设置中阻止或删除它们。",
+    "hWaitlist": "等候名单与资讯订阅",
+    "waitlist": "如果你在本网站加入 Tecno Tarot 等候名单，Quase-Cinema Lab LTDA 会使用你提交的电子邮箱地址，以及你填写的姓名和偏好语言，仅用于发送 Tecno Tarot 上线通知，以及新牌组推出时的消息。这些数据通过我们的邮件服务提供商 Brevo 处理，并遵守 LGPD（巴西）和 GDPR。你可以点击每封邮件中的链接一键退订，或写信至 <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a> 要求删除你的数据。",
+    "hContact": "联系我们",
+    "contact": "对隐私有疑问？请写信至 <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a>。",
+    "back": "← 返回 Tecno Tarot"
+  },
+  "support": {
+    "title": "支持与媒体 — Tecno Tarot",
+    "description": "Tecno Tarot 的官方支持与媒体联系方式，这是由 Alexandre Rangel 和 Quase-Cinema Lab 打造的艺术家塔罗应用。",
+    "eyebrow": "支持与媒体",
+    "h1": "支持与媒体联系",
+    "intro": "在 iOS、Android、Mac 或 Windows 上使用 Tecno Tarot 时需要帮助，或想获取计算艺术先驱 <a href=\"https://alexandrerangel.art.br/\" target=\"_blank\" rel=\"noopener noreferrer\">Alexandre Rangel</a> 的媒体资料和采访？",
+    "hApp": "应用支持",
+    "app": "请写信至 <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a>，并注明你的设备型号、操作系统版本以及问题的简要描述。可选牌组的购买与你的商店账户绑定，可直接在应用内通过“恢复购买”恢复。",
+    "hPress": "媒体与策展咨询",
+    "press": "如需新闻稿、高分辨率图片、展览邀请或采访，请联系 <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> 或访问 <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>。",
+    "back": "← 返回 Tecno Tarot"
+  }
+}

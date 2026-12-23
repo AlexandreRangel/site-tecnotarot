@@ -1,0 +1,40 @@
+{
+  "home": "Ana sayfa",
+  "privacy": {
+    "title": "Gizlilik Politikası — Tecno Tarot",
+    "description": "Tecno Tarot uygulaması ve tecnotarot.com web sitesi için Gizlilik Politikası. Uygulama tamamen çevrimdışı çalışır, reklam ve takip içermez; web sitesi gizliliğe özen gösteren toplu istatistikler kullanır.",
+    "eyebrow": "GİZLİLİK POLİTİKASI",
+    "h1": "Gizlilik Politikası",
+    "effective": "<strong>Yürürlük tarihi:</strong> Aralık 2026",
+    "intro": "Tecno Tarot, iOS, Android, Mac ve Windows için gizli ve %100 çevrimdışı çalışan bir sanatçı tarot uygulaması olarak en baştan tasarlandı.",
+    "hApp": "Tecno Tarot Uygulaması: Sıfır Veri Toplama",
+    "appItems": [
+      "Kişisel verileri, açılım günlüklerini veya kullanım istatistiklerini toplamıyor, saklamıyor, satmıyor ya da paylaşmıyoruz.",
+      "Uygulama üçüncü taraf reklam SDK'ları ve takip araçları içermez, kullanıcı hesabı gerektirmez.",
+      "Açılımlarınız, tercihleriniz ve günlük notlarınız yalnızca cihazınızda kalır."
+    ],
+    "hPurchases": "Mağazalardaki İsteğe Bağlı Satın Almalar",
+    "purchases": "İsteğe bağlı desteler yalnızca Apple App Store, Google Play veya Microsoft Store tarafından işlenir. Quase-Cinema Lab ödeme bilgilerinizi asla almaz.",
+    "hStorage": "Web Sitesinin Yerel Depolaması",
+    "storage": "tecnotarot.com web sitesi, tarayıcınızın localStorage alanında kişisel olmayan yalnızca iki değer saklar: seçtiğiniz dil ve Bauhaus web tanıtımındaki günlük kart çekiminizin tarihi/kart numarası.",
+    "hAnalytics": "Web Sitesi İstatistikleri",
+    "analytics": "tecnotarot.com web sitesi, gizliliğe özen gösteren ayarlarla Google Analytics kullanır: Google Signals ve reklam kişiselleştirme kapalıdır. Yalnızca ziyaretler, ülkeler ve diller gibi toplu istatistikleri anlamak için kullanılır. Alt bilgideki küçük küre, yalnızca ülkeye ve dile göre toplu toplamları gösteren, kişisel veri ve IP adresi içermeyen bir dünya haritası açar. Google Analytics ziyaretleri ayırt etmek için çerezler kullanır; bunları tarayıcı ayarlarınızdan engelleyebilir veya silebilirsiniz.",
+    "hWaitlist": "Bekleme Listesi ve Bülten",
+    "waitlist": "Bu web sitesinde Tecno Tarot bekleme listesine katılırsanız, Quase-Cinema Lab LTDA girdiğiniz e-posta adresini, belirtirseniz adınız ve tercih ettiğiniz dille birlikte, yalnızca Tecno Tarot çıkış bildirimini ve yeni desteler geldiğinde haberleri göndermek için kullanır. Bu veriler, e-posta hizmet sağlayıcımız Brevo aracılığıyla LGPD (Brezilya) ve GDPR'ye uygun olarak işlenir. Her e-postadaki bağlantıyla tek tıkla abonelikten çıkabilir veya <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a> adresine yazarak verilerinizin silinmesini isteyebilirsiniz.",
+    "hContact": "İletişim",
+    "contact": "Gizlilikle ilgili sorularınız mı var? <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> adresine yazın.",
+    "back": "← Tecno Tarot'a dön"
+  },
+  "support": {
+    "title": "Destek ve Basın — Tecno Tarot",
+    "description": "Alexandre Rangel ve Quase-Cinema Lab tarafından hazırlanan sanatçı tarot uygulaması Tecno Tarot için resmi destek ve basın iletişim bilgileri.",
+    "eyebrow": "DESTEK VE BASIN",
+    "h1": "Destek ve Basın İletişimi",
+    "intro": "iOS, Android, Mac veya Windows'ta Tecno Tarot ile ilgili yardıma mı ihtiyacınız var, yoksa bilgisayarlı sanatın öncüsü <a href=\"https://alexandrerangel.art.br/\" target=\"_blank\" rel=\"noopener noreferrer\">Alexandre Rangel</a> ile ilgili basın kiti materyalleri ve röportajlar mı arıyorsunuz?",
+    "hApp": "Uygulama Desteği",
+    "app": "Cihazınızın modelini, işletim sistemi sürümünü ve sorunuzu kısaca anlatan bir notu ekleyerek <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> adresine yazın. İsteğe bağlı deste satın almaları mağaza hesabınıza bağlıdır ve doğrudan uygulama içinden \"Satın Almaları Geri Yükle\" ile geri yüklenebilir.",
+    "hPress": "Basın ve Küratöryel Talepler",
+    "press": "Basın bültenleri, yüksek çözünürlüklü görseller, sergi talepleri veya röportajlar için <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> adresine yazın ya da <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a> adresini ziyaret edin.",
+    "back": "← Tecno Tarot'a dön"
+  }
+}

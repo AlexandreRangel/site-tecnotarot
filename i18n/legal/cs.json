@@ -1,0 +1,40 @@
+{
+  "home": "Domů",
+  "privacy": {
+    "title": "Zásady ochrany osobních údajů — Tecno Tarot",
+    "description": "Zásady ochrany osobních údajů pro aplikaci Tecno Tarot a web tecnotarot.com. Aplikace funguje zcela offline, bez reklam a bez sledování; web používá souhrnné statistiky šetrné k soukromí.",
+    "eyebrow": "ZÁSADY OCHRANY OSOBNÍCH ÚDAJŮ",
+    "h1": "Zásady ochrany osobních údajů",
+    "effective": "<strong>Datum účinnosti:</strong> prosinec 2026",
+    "intro": "Tecno Tarot byl od základu navržen jako soukromá, 100% offline aplikace uměleckého tarotu pro iOS, Android, Mac a Windows.",
+    "hApp": "Aplikace Tecno Tarot: žádný sběr dat",
+    "appItems": [
+      "Neshromažďujeme, neukládáme, neprodáváme ani nesdílíme osobní údaje, deníky výkladů ani statistiky používání.",
+      "Aplikace neobsahuje reklamní SDK třetích stran ani sledovací nástroje a nevyžaduje uživatelský účet.",
+      "Vaše výklady, předvolby a poznámky v deníku zůstávají výhradně ve vašem zařízení."
+    ],
+    "hPurchases": "Volitelné nákupy v obchodech",
+    "purchases": "Volitelné balíčky karet zpracovávají výhradně Apple App Store, Google Play nebo Microsoft Store. Quase-Cinema Lab nikdy nezíská vaše platební údaje.",
+    "hStorage": "Místní úložiště webu",
+    "storage": "Web tecnotarot.com ukládá do localStorage vašeho prohlížeče pouze dvě neosobní hodnoty: zvolený jazyk a datum/číslo karty vašeho denního tahu ve webové ukázce Bauhaus.",
+    "hAnalytics": "Statistiky webu",
+    "analytics": "Web tecnotarot.com používá Google Analytics s nastavením šetrným k soukromí: Google Signals a personalizace reklam jsou vypnuté. Slouží pouze k pochopení souhrnných statistik, jako jsou návštěvy, země a jazyky. Malý glóbus v zápatí otevře mapu světa, která zobrazuje pouze souhrnné součty podle země a jazyka, bez osobních údajů a bez IP adres. Google Analytics používá soubory cookie k rozlišení návštěv; můžete je zablokovat nebo smazat v nastavení prohlížeče.",
+    "hWaitlist": "Čekací listina a newsletter",
+    "waitlist": "Pokud se na tomto webu zapíšete na čekací listinu Tecno Tarot, Quase-Cinema Lab LTDA použije vámi zadanou e-mailovou adresu spolu se jménem a preferovaným jazykem, pokud je uvedete, výhradně k zaslání upozornění na vydání Tecno Tarot a novinek, až přijdou nové balíčky karet. Tyto údaje jsou zpracovávány prostřednictvím Brevo, našeho poskytovatele e-mailových služeb, v souladu s LGPD (Brazílie) a GDPR. Odběr můžete zrušit jedním kliknutím přes odkaz v každém e-mailu, nebo požádat o smazání svých údajů na adrese <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
+    "hContact": "Kontakt",
+    "contact": "Máte dotazy ohledně soukromí? Napište na <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a>.",
+    "back": "← Zpět na Tecno Tarot"
+  },
+  "support": {
+    "title": "Podpora a tisk — Tecno Tarot",
+    "description": "Oficiální kontakt pro podporu a tisk pro Tecno Tarot, aplikaci uměleckého tarotu od Alexandre Rangela a Quase-Cinema Lab.",
+    "eyebrow": "PODPORA A TISK",
+    "h1": "Podpora a kontakt pro tisk",
+    "intro": "Potřebujete pomoc s Tecno Tarot na iOS, Androidu, Macu nebo Windows, nebo hledáte tiskové materiály a rozhovory s průkopníkem počítačového umění <a href=\"https://alexandrerangel.art.br/\" target=\"_blank\" rel=\"noopener noreferrer\">Alexandrem Rangelem</a>?",
+    "hApp": "Podpora aplikace",
+    "app": "Napište na <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> a uveďte model zařízení, verzi operačního systému a stručný popis svého dotazu. Nákupy volitelných balíčků karet jsou vázány na váš účet v obchodě a lze je obnovit přímo v aplikaci pomocí „Obnovit nákupy“.",
+    "hPress": "Tisk a kurátorské dotazy",
+    "press": "Ohledně tiskových zpráv, obrázků ve vysokém rozlišení, dotazů k výstavám nebo rozhovorů napište na <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> nebo navštivte <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
+    "back": "← Zpět na Tecno Tarot"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "home": "Laman utama",
+  "privacy": {
+    "title": "Dasar Privasi — Tecno Tarot",
+    "description": "Dasar Privasi untuk aplikasi Tecno Tarot dan laman web tecnotarot.com. Aplikasi berfungsi sepenuhnya di luar talian, tanpa iklan dan tanpa penjejakan; laman web menggunakan statistik agregat yang mengambil berat tentang privasi.",
+    "eyebrow": "DASAR PRIVASI",
+    "h1": "Dasar Privasi",
+    "effective": "<strong>Tarikh kuat kuasa:</strong> Disember 2026",
+    "intro": "Tecno Tarot direka sejak awal sebagai aplikasi tarot ciptaan seniman yang peribadi dan 100% di luar talian untuk iOS, Android, Mac dan Windows.",
+    "hApp": "Aplikasi Tecno Tarot: Tiada Pengumpulan Data",
+    "appItems": [
+      "Kami tidak mengumpul, menyimpan, menjual atau berkongsi data peribadi, jurnal bacaan atau statistik penggunaan.",
+      "Aplikasi tidak mengandungi SDK pengiklanan pihak ketiga, tiada penjejak dan tidak memerlukan akaun pengguna.",
+      "Bacaan, keutamaan dan nota jurnal anda kekal secara eksklusif pada peranti anda."
+    ],
+    "hPurchases": "Pembelian Pilihan di Gedung Aplikasi",
+    "purchases": "Dek pilihan diproses secara eksklusif oleh Apple App Store, Google Play atau Microsoft Store. Quase-Cinema Lab tidak pernah menerima butiran pembayaran anda.",
+    "hStorage": "Storan Setempat Laman Web",
+    "storage": "Laman web tecnotarot.com hanya menyimpan dua nilai bukan peribadi dalam localStorage pelayar anda: bahasa yang anda pilih dan tarikh/nombor kad cabutan harian anda dalam pratonton web Bauhaus.",
+    "hAnalytics": "Statistik Laman Web",
+    "analytics": "Laman web tecnotarot.com menggunakan Google Analytics dengan tetapan yang mengambil berat tentang privasi: Google Signals dan pemperibadian iklan dinyahdayakan. Ia digunakan semata-mata untuk memahami statistik agregat seperti lawatan, negara dan bahasa. Glob kecil di pengaki membuka peta dunia yang hanya menunjukkan jumlah agregat mengikut negara dan bahasa, tanpa data peribadi dan tanpa alamat IP. Google Analytics menggunakan kuki untuk membezakan lawatan; anda boleh menyekat atau memadamkannya dalam tetapan pelayar.",
+    "hWaitlist": "Senarai Menunggu & Surat Berita",
+    "waitlist": "Jika anda menyertai senarai menunggu Tecno Tarot di laman web ini, Quase-Cinema Lab LTDA menggunakan alamat e-mel yang anda berikan, berserta nama dan bahasa pilihan anda jika anda menyatakannya, semata-mata untuk menghantar pemberitahuan pelancaran Tecno Tarot dan berita apabila dek baharu tiba. Data ini diproses melalui Brevo, penyedia perkhidmatan e-mel kami, selaras dengan LGPD (Brazil) dan GDPR. Anda boleh berhenti melanggan dengan 1 klik melalui pautan dalam setiap e-mel, atau meminta data anda dipadamkan dengan menulis kepada <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
+    "hContact": "Hubungi",
+    "contact": "Ada soalan tentang privasi? Tulis kepada <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a>.",
+    "back": "← Kembali ke Tecno Tarot"
+  },
+  "support": {
+    "title": "Sokongan & Akhbar — Tecno Tarot",
+    "description": "Hubungan rasmi sokongan dan akhbar untuk Tecno Tarot, aplikasi tarot ciptaan seniman oleh Alexandre Rangel dan Quase-Cinema Lab.",
+    "eyebrow": "SOKONGAN & AKHBAR",
+    "h1": "Sokongan & Hubungan Akhbar",
+    "intro": "Perlukan bantuan dengan Tecno Tarot pada iOS, Android, Mac atau Windows, atau mencari bahan akhbar dan temu bual dengan perintis seni komputasi <a href=\"https://alexandrerangel.art.br/\" target=\"_blank\" rel=\"noopener noreferrer\">Alexandre Rangel</a>?",
+    "hApp": "Sokongan Aplikasi",
+    "app": "Tulis kepada <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> dengan menyatakan model peranti, versi sistem pengendalian dan penerangan ringkas tentang soalan anda. Pembelian dek pilihan terikat pada akaun gedung anda dan boleh dipulihkan terus dalam aplikasi melalui \"Pulihkan Pembelian\".",
+    "hPress": "Akhbar & Pertanyaan Kuratorial",
+    "press": "Untuk siaran akhbar, imej beresolusi tinggi, pertanyaan pameran atau temu bual, hubungi <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> atau lawati <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
+    "back": "← Kembali ke Tecno Tarot"
+  }
+}

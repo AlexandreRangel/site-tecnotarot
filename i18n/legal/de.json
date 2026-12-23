@@ -1,0 +1,40 @@
+{
+  "home": "Startseite",
+  "privacy": {
+    "title": "Datenschutzerklärung — Tecno Tarot",
+    "description": "Datenschutzerklärung für die App Tecno Tarot und die Website tecnotarot.com. Die App funktioniert vollständig offline, ohne Werbung und ohne Tracking; die Website nutzt datenschutzfreundliche, zusammengefasste Statistiken.",
+    "eyebrow": "DATENSCHUTZERKLÄRUNG",
+    "h1": "Datenschutzerklärung",
+    "effective": "<strong>Gültig ab:</strong> Dezember 2026",
+    "intro": "Tecno Tarot wurde von Grund auf als private, zu 100 % offline funktionierende Künstler-Tarot-App für iOS, Android, Mac und Windows konzipiert.",
+    "hApp": "Die App Tecno Tarot: keinerlei Datenerhebung",
+    "appItems": [
+      "Wir erheben, speichern, verkaufen oder teilen keine personenbezogenen Daten, Legungs-Tagebücher oder Nutzungsstatistiken.",
+      "Die App enthält keine Werbe-SDKs von Drittanbietern, keine Tracker und erfordert kein Benutzerkonto.",
+      "Deine Legungen, Einstellungen und Tagebuchnotizen bleiben ausschließlich auf deinem Gerät."
+    ],
+    "hPurchases": "Optionale Käufe in den Stores",
+    "purchases": "Optionale Decks werden ausschließlich über den Apple App Store, Google Play oder den Microsoft Store abgewickelt. Quase-Cinema Lab erhält niemals deine Zahlungsdaten.",
+    "hStorage": "Lokaler Speicher der Website",
+    "storage": "Die Website tecnotarot.com speichert im localStorage deines Browsers nur zwei nicht personenbezogene Werte: die gewählte Sprache und das Datum bzw. den Kartenindex deiner täglichen Ziehung der Bauhaus-Webvorschau.",
+    "hAnalytics": "Website-Statistiken",
+    "analytics": "Die Website tecnotarot.com nutzt Google Analytics mit datenschutzfreundlichen Einstellungen: Google Signals und die Personalisierung von Werbung sind deaktiviert. Sie dient ausschließlich dazu, zusammengefasste Statistiken wie Besuche, Länder und Sprachen zu verstehen. Die kleine Weltkugel in der Fußzeile öffnet eine Weltkarte, die nur zusammengefasste Summen nach Land und Sprache zeigt, ohne personenbezogene Daten und ohne IP-Adressen. Google Analytics verwendet Cookies, um Besuche zu unterscheiden; du kannst sie in deinen Browsereinstellungen blockieren oder löschen.",
+    "hWaitlist": "Warteliste & Newsletter",
+    "waitlist": "Wenn du dich auf dieser Website in die Warteliste von Tecno Tarot einträgst, verwendet Quase-Cinema Lab LTDA die von dir angegebene E-Mail-Adresse, zusammen mit deinem Namen und deiner bevorzugten Sprache, falls du sie angibst, ausschließlich, um die Benachrichtigung zum Erscheinen von Tecno Tarot und Neuigkeiten zu senden, wenn neue Decks kommen. Diese Daten werden über Brevo, unseren E-Mail-Dienstleister, im Einklang mit der LGPD (Brasilien) und der DSGVO verarbeitet. Du kannst dich mit 1 Klick über den Link in jeder E-Mail abmelden oder die Löschung deiner Daten beantragen, indem du an <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a> schreibst.",
+    "hContact": "Kontakt",
+    "contact": "Fragen zum Datenschutz? Schreib an <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a>.",
+    "back": "← Zurück zu Tecno Tarot"
+  },
+  "support": {
+    "title": "Support & Presse — Tecno Tarot",
+    "description": "Offizieller Support- und Pressekontakt für Tecno Tarot, eine Künstler-Tarot-App von Alexandre Rangel und Quase-Cinema Lab.",
+    "eyebrow": "SUPPORT & PRESSE",
+    "h1": "Support & Pressekontakt",
+    "intro": "Brauchst du Hilfe mit Tecno Tarot auf iOS, Android, Mac oder Windows oder suchst du Pressematerial und Interviews mit dem Pionier der Computerkunst <a href=\"https://alexandrerangel.art.br/\" target=\"_blank\" rel=\"noopener noreferrer\">Alexandre Rangel</a>?",
+    "hApp": "App-Support",
+    "app": "Schreib an <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> und gib dein Gerätemodell, die Version des Betriebssystems und eine kurze Beschreibung deiner Frage an. Käufe optionaler Decks sind mit deinem Store-Konto verknüpft und können direkt in der App über „Käufe wiederherstellen“ wiederhergestellt werden.",
+    "hPress": "Presse & kuratorische Anfragen",
+    "press": "Für Pressemitteilungen, hochauflösende Bilder, Ausstellungsanfragen oder Interviews schreib an <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> oder besuche <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
+    "back": "← Zurück zu Tecno Tarot"
+  }
+}

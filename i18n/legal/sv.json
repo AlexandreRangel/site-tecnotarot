@@ -1,0 +1,40 @@
+{
+  "home": "Hem",
+  "privacy": {
+    "title": "Integritetspolicy — Tecno Tarot",
+    "description": "Integritetspolicy för appen Tecno Tarot och webbplatsen tecnotarot.com. Appen fungerar helt offline, utan reklam och utan spårning; webbplatsen använder integritetsvänlig, aggregerad statistik.",
+    "eyebrow": "INTEGRITETSPOLICY",
+    "h1": "Integritetspolicy",
+    "effective": "<strong>Gäller från:</strong> december 2026",
+    "intro": "Tecno Tarot är från grunden utformad som en privat tarotapp av en konstnär som fungerar 100 % offline, för iOS, Android, Mac och Windows.",
+    "hApp": "Appen Tecno Tarot: ingen datainsamling",
+    "appItems": [
+      "Vi samlar inte in, lagrar, säljer eller delar personuppgifter, dagböcker över läggningar eller användningsstatistik.",
+      "Appen innehåller inga reklam-SDK:er från tredje part, inga spårare och kräver inget användarkonto.",
+      "Dina läggningar, inställningar och dagboksanteckningar stannar uteslutande på din enhet."
+    ],
+    "hPurchases": "Valfria köp i butikerna",
+    "purchases": "Valfria kortlekar hanteras uteslutande av Apple App Store, Google Play eller Microsoft Store. Quase-Cinema Lab får aldrig dina betalningsuppgifter.",
+    "hStorage": "Webbplatsens lokala lagring",
+    "storage": "Webbplatsen tecnotarot.com sparar bara två icke-personliga värden i webbläsarens localStorage: det språk du valt och datumet/kortindexet för ditt dagliga drag i Bauhaus-webbförhandstittningen.",
+    "hAnalytics": "Webbplatsstatistik",
+    "analytics": "Webbplatsen tecnotarot.com använder Google Analytics med integritetsvänliga inställningar: Google Signals och anpassning av annonser är avstängda. Den används enbart för att förstå aggregerad statistik som besök, länder och språk. Den lilla jordgloben i sidfoten öppnar en världskarta som bara visar aggregerade totalsummor per land och språk, utan personuppgifter och utan IP-adresser. Google Analytics använder cookies för att skilja besök åt; du kan blockera eller radera dem i webbläsarens inställningar.",
+    "hWaitlist": "Väntelista och nyhetsbrev",
+    "waitlist": "Om du anmäler dig till Tecno Tarots väntelista på den här webbplatsen använder Quase-Cinema Lab LTDA den e-postadress du anger, tillsammans med ditt namn och önskat språk om du anger dem, enbart för att skicka beskedet om lanseringen av Tecno Tarot och nyheter när nya kortlekar kommer. Dessa uppgifter behandlas via Brevo, vår e-postleverantör, i enlighet med LGPD (Brasilien) och GDPR. Du kan avsluta prenumerationen med ett klick via länken i varje e-postmeddelande, eller be om att dina uppgifter raderas genom att skriva till <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
+    "hContact": "Kontakt",
+    "contact": "Frågor om integritet? Skriv till <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a>.",
+    "back": "← Tillbaka till Tecno Tarot"
+  },
+  "support": {
+    "title": "Support och press — Tecno Tarot",
+    "description": "Officiell support- och presskontakt för Tecno Tarot, en tarotapp av en konstnär skapad av Alexandre Rangel och Quase-Cinema Lab.",
+    "eyebrow": "SUPPORT OCH PRESS",
+    "h1": "Support och presskontakt",
+    "intro": "Behöver du hjälp med Tecno Tarot på iOS, Android, Mac eller Windows, eller letar du efter pressmaterial och intervjuer med pionjären inom datorkonst <a href=\"https://alexandrerangel.art.br/\" target=\"_blank\" rel=\"noopener noreferrer\">Alexandre Rangel</a>?",
+    "hApp": "Appsupport",
+    "app": "Skriv till <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> och ange din enhets modell, operativsystemets version och en kort beskrivning av din fråga. Köp av valfria kortlekar är knutna till ditt butikskonto och kan återställas direkt i appen via ”Återställ köp”.",
+    "hPress": "Press och kuratoriella förfrågningar",
+    "press": "För pressmeddelanden, högupplösta bilder, förfrågningar om utställningar eller intervjuer, kontakta <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> eller besök <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
+    "back": "← Tillbaka till Tecno Tarot"
+  }
+}

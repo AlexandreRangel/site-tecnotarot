@@ -1,0 +1,40 @@
+{
+  "home": "Etusivu",
+  "privacy": {
+    "title": "Tietosuojakäytäntö — Tecno Tarot",
+    "description": "Tecno Tarot -sovelluksen ja tecnotarot.com-sivuston tietosuojakäytäntö. Sovellus toimii täysin offline-tilassa, ilman mainoksia ja ilman seurantaa; sivusto käyttää yksityisyyttä kunnioittavia koostetilastoja.",
+    "eyebrow": "TIETOSUOJAKÄYTÄNTÖ",
+    "h1": "Tietosuojakäytäntö",
+    "effective": "<strong>Voimaantulopäivä:</strong> joulukuu 2026",
+    "intro": "Tecno Tarot on suunniteltu alusta alkaen yksityiseksi, 100-prosenttisesti offline-tilassa toimivaksi taiteilijan tarot-sovellukseksi iOS:lle, Androidille, Macille ja Windowsille.",
+    "hApp": "Tecno Tarot -sovellus: ei tietojen keruuta",
+    "appItems": [
+      "Emme kerää, tallenna, myy tai jaa henkilötietoja, tulkintapäiväkirjoja tai käyttötilastoja.",
+      "Sovellus ei sisällä kolmansien osapuolten mainos-SDK:ita eikä seurantaohjelmia, eikä se vaadi käyttäjätiliä.",
+      "Tulkintasi, asetuksesi ja päiväkirjamerkintäsi pysyvät yksinomaan laitteellasi."
+    ],
+    "hPurchases": "Valinnaiset ostot kaupoissa",
+    "purchases": "Valinnaiset pakat käsitellään yksinomaan Apple App Storessa, Google Playssa tai Microsoft Storessa. Quase-Cinema Lab ei koskaan saa maksutietojasi.",
+    "hStorage": "Sivuston paikallinen tallennus",
+    "storage": "tecnotarot.com-sivusto tallentaa selaimesi localStorageen vain kaksi ei-henkilökohtaista arvoa: valitsemasi kielen sekä Bauhaus-verkkomaistiaisen päivittäisen nostosi päivämäärän/kortin numeron.",
+    "hAnalytics": "Sivuston tilastot",
+    "analytics": "tecnotarot.com-sivusto käyttää Google Analyticsia yksityisyyttä kunnioittavilla asetuksilla: Google Signals ja mainosten personointi on poistettu käytöstä. Sitä käytetään vain koostetilastojen, kuten käyntien, maiden ja kielten, ymmärtämiseen. Alatunnisteen pieni maapallo avaa maailmankartan, joka näyttää vain koostetut summat maittain ja kielittäin, ilman henkilötietoja ja ilman IP-osoitteita. Google Analytics käyttää evästeitä käyntien erottamiseen; voit estää tai poistaa ne selaimen asetuksista.",
+    "hWaitlist": "Jonotuslista ja uutiskirje",
+    "waitlist": "Jos liityt Tecno Tarotin jonotuslistalle tällä sivustolla, Quase-Cinema Lab LTDA käyttää antamaasi sähköpostiosoitetta sekä nimeäsi ja kielitoivettasi, jos ilmoitat ne, ainoastaan Tecno Tarotin julkaisuilmoituksen ja uusien pakkojen saapuessa lähetettävien uutisten lähettämiseen. Näitä tietoja käsitellään sähköpostipalveluntarjoajamme Brevon kautta LGPD:n (Brasilia) ja GDPR:n mukaisesti. Voit peruuttaa tilauksen yhdellä napsautuksella jokaisessa viestissä olevan linkin kautta tai pyytää tietojesi poistamista kirjoittamalla osoitteeseen <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
+    "hContact": "Yhteystiedot",
+    "contact": "Kysyttävää tietosuojasta? Kirjoita osoitteeseen <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a>.",
+    "back": "← Takaisin Tecno Tarotiin"
+  },
+  "support": {
+    "title": "Tuki ja lehdistö — Tecno Tarot",
+    "description": "Tecno Tarotin virallinen tuki- ja lehdistöyhteys. Tecno Tarot on Alexandre Rangelin ja Quase-Cinema Labin taiteilijan tarot-sovellus.",
+    "eyebrow": "TUKI JA LEHDISTÖ",
+    "h1": "Tuki ja lehdistöyhteydet",
+    "intro": "Tarvitsetko apua Tecno Tarotin kanssa iOS:llä, Androidilla, Macilla tai Windowsilla, tai etsitkö lehdistömateriaalia ja haastatteluja laskennallisen taiteen edelläkävijän <a href=\"https://alexandrerangel.art.br/\" target=\"_blank\" rel=\"noopener noreferrer\">Alexandre Rangelin</a> kanssa?",
+    "hApp": "Sovellustuki",
+    "app": "Kirjoita osoitteeseen <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> ja kerro laitteesi malli, käyttöjärjestelmän versio ja lyhyt kuvaus kysymyksestäsi. Valinnaisten pakkojen ostot on sidottu kauppatiliisi, ja ne voi palauttaa suoraan sovelluksessa kohdasta \"Palauta ostot\".",
+    "hPress": "Lehdistö ja kuratointikyselyt",
+    "press": "Lehdistötiedotteita, korkearesoluutioisia kuvia, näyttelykyselyjä tai haastatteluja varten ota yhteyttä osoitteeseen <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> tai käy osoitteessa <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
+    "back": "← Takaisin Tecno Tarotiin"
+  }
+}

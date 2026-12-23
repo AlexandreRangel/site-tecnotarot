@@ -364,7 +364,7 @@ for (const lang of languages) {
   }
 }
 
-// Generate Google Search Console-proof sitemap.xml (30 localized homepages + support + privacy = 32 URLs)
+// Generate Google Search Console-proof sitemap.xml (30 localized homepages + 30 support + 30 privacy = 90 URLs)
 const today = new Date().toISOString().slice(0, 10);
 const xhtmlLinks = [
   ...languages.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${langPageUrl(l.code)}"/>`),
@@ -381,20 +381,26 @@ ${xhtmlLinks}
   )
   .join("\n");
 
+const legalUrl = (code, kind) => (code === "en" ? `${SITE_ORIGIN}/${kind}/` : `${SITE_ORIGIN}/${langSlug(code)}/${kind}/`);
+const legalEntries = (kind) => {
+  const links = [
+    ...languages.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${legalUrl(l.code, kind)}"/>`),
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${legalUrl("en", kind)}"/>`
+  ].join("\n");
+  return languages
+    .map((l) => `  <url>\n    <loc>${legalUrl(l.code, kind)}</loc>\n    <lastmod>${today}</lastmod>\n${links}\n  </url>`)
+    .join("\n");
+};
+
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${homeEntries}
-  <url>
-    <loc>${SITE_ORIGIN}/support/</loc>
-    <lastmod>${today}</lastmod>
-  </url>
-  <url>
-    <loc>${SITE_ORIGIN}/privacy/</loc>
-    <lastmod>${today}</lastmod>
-  </url>
+${legalEntries("support")}
+${legalEntries("privacy")}
 </urlset>
 `;
 
 writeFileSync(resolve(ROOT, "sitemap.xml"), sitemapXml, "utf8");
-console.log(`Built ${languages.length} static localized homepages + sitemap.xml (32 URLs).`);
+await import("./build-legal-pages.mjs");
+console.log(`Built ${languages.length} static localized homepages + 58 localized privacy/support pages + sitemap.xml (${languages.length * 3} URLs).`);

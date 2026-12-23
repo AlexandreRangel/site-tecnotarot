@@ -1,0 +1,40 @@
+{
+  "home": "Trang chủ",
+  "privacy": {
+    "title": "Chính sách quyền riêng tư — Tecno Tarot",
+    "description": "Chính sách quyền riêng tư của ứng dụng Tecno Tarot và trang web tecnotarot.com. Ứng dụng hoạt động hoàn toàn ngoại tuyến, không quảng cáo và không theo dõi; trang web sử dụng số liệu thống kê tổng hợp có chú trọng quyền riêng tư.",
+    "eyebrow": "CHÍNH SÁCH QUYỀN RIÊNG TƯ",
+    "h1": "Chính sách quyền riêng tư",
+    "effective": "<strong>Ngày có hiệu lực:</strong> tháng 12 năm 2026",
+    "intro": "Tecno Tarot được thiết kế ngay từ đầu như một ứng dụng tarot của nghệ sĩ, riêng tư và hoạt động 100% ngoại tuyến, dành cho iOS, Android, Mac và Windows.",
+    "hApp": "Ứng dụng Tecno Tarot: Không thu thập dữ liệu",
+    "appItems": [
+      "Chúng tôi không thu thập, lưu trữ, bán hoặc chia sẻ dữ liệu cá nhân, nhật ký trải bài hay số liệu thống kê sử dụng.",
+      "Ứng dụng không chứa SDK quảng cáo của bên thứ ba, không có trình theo dõi và không yêu cầu tài khoản người dùng.",
+      "Các lần trải bài, tùy chọn và ghi chú nhật ký của bạn chỉ được lưu trên thiết bị của bạn."
+    ],
+    "hPurchases": "Các giao dịch mua tùy chọn trên cửa hàng",
+    "purchases": "Các bộ bài tùy chọn được xử lý hoàn toàn bởi Apple App Store, Google Play hoặc Microsoft Store. Quase-Cinema Lab không bao giờ nhận được thông tin thanh toán của bạn.",
+    "hStorage": "Bộ nhớ cục bộ của trang web",
+    "storage": "Trang web tecnotarot.com chỉ lưu hai giá trị không mang tính cá nhân trong localStorage của trình duyệt: ngôn ngữ bạn đã chọn và ngày/số thứ tự lá bài trong lượt rút bài hằng ngày của bạn ở bản xem trước Bauhaus trên web.",
+    "hAnalytics": "Số liệu thống kê của trang web",
+    "analytics": "Trang web tecnotarot.com sử dụng Google Analytics với các cài đặt chú trọng quyền riêng tư: Google Signals và cá nhân hóa quảng cáo đều bị tắt. Công cụ này chỉ được dùng để tìm hiểu các số liệu thống kê tổng hợp như lượt truy cập, quốc gia và ngôn ngữ. Quả địa cầu nhỏ ở chân trang mở ra một bản đồ thế giới chỉ hiển thị tổng số tổng hợp theo quốc gia và ngôn ngữ, không có dữ liệu cá nhân và không có địa chỉ IP. Google Analytics dùng cookie để phân biệt các lượt truy cập; bạn có thể chặn hoặc xóa chúng trong cài đặt trình duyệt.",
+    "hWaitlist": "Danh sách chờ và bản tin",
+    "waitlist": "Nếu bạn tham gia danh sách chờ của Tecno Tarot trên trang web này, Quase-Cinema Lab LTDA sẽ sử dụng địa chỉ email bạn gửi, cùng với tên và ngôn ngữ ưa thích nếu bạn cung cấp, chỉ để gửi thông báo ra mắt Tecno Tarot và tin tức khi có bộ bài mới. Dữ liệu này được xử lý thông qua Brevo, nhà cung cấp dịch vụ email của chúng tôi, tuân thủ LGPD (Brazil) và GDPR. Bạn có thể hủy đăng ký chỉ với 1 cú nhấp vào liên kết trong mỗi email, hoặc yêu cầu xóa dữ liệu của bạn bằng cách viết thư đến <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
+    "hContact": "Liên hệ",
+    "contact": "Bạn có câu hỏi về quyền riêng tư? Hãy viết thư đến <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a>.",
+    "back": "← Quay lại Tecno Tarot"
+  },
+  "support": {
+    "title": "Hỗ trợ & Báo chí — Tecno Tarot",
+    "description": "Đầu mối liên hệ chính thức về hỗ trợ và báo chí của Tecno Tarot, ứng dụng tarot của nghệ sĩ do Alexandre Rangel và Quase-Cinema Lab thực hiện.",
+    "eyebrow": "HỖ TRỢ & BÁO CHÍ",
+    "h1": "Hỗ trợ & Liên hệ báo chí",
+    "intro": "Bạn cần trợ giúp với Tecno Tarot trên iOS, Android, Mac hoặc Windows, hay đang tìm tài liệu báo chí và các cuộc phỏng vấn với người tiên phong của nghệ thuật điện toán <a href=\"https://alexandrerangel.art.br/\" target=\"_blank\" rel=\"noopener noreferrer\">Alexandre Rangel</a>?",
+    "hApp": "Hỗ trợ ứng dụng",
+    "app": "Hãy viết thư đến <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a>, kèm theo mẫu thiết bị, phiên bản hệ điều hành và mô tả ngắn về câu hỏi của bạn. Các giao dịch mua bộ bài tùy chọn được gắn với tài khoản cửa hàng của bạn và có thể được khôi phục trực tiếp trong ứng dụng qua mục \"Khôi phục giao dịch mua\".",
+    "hPress": "Báo chí & Yêu cầu về giám tuyển",
+    "press": "Để nhận thông cáo báo chí, hình ảnh độ phân giải cao, yêu cầu về triển lãm hoặc phỏng vấn, hãy liên hệ <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> hoặc truy cập <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
+    "back": "← Quay lại Tecno Tarot"
+  }
+}

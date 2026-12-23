@@ -102,8 +102,8 @@ for (const lang of languages) {
 // Sitemap checks
 const sitemap = readFileSync(resolve(ROOT, "sitemap.xml"), "utf8");
 const urlBlocks = sitemap.match(/<url>[\s\S]*?<\/url>/g) || [];
-if (urlBlocks.length !== languages.length + 2) {
-  errors.push(`sitemap.xml: expected ${languages.length + 2} <url> entries, got ${urlBlocks.length}`);
+if (urlBlocks.length !== languages.length * 3) {
+  errors.push(`sitemap.xml: expected ${languages.length * 3} <url> entries, got ${urlBlocks.length}`);
 }
 const locs = (sitemap.match(/<loc>([^<]+)<\/loc>/g) || []).map((s) => s.replace(/<\/?loc>/g, ""));
 const uniqueLocs = new Set(locs);
@@ -111,7 +111,52 @@ if (uniqueLocs.size !== locs.length) {
   errors.push(`sitemap.xml: duplicate <loc> entries found!`);
 }
 
-console.log(`Audited ${languages.length} locales, ${languages.length} HTML pages, and sitemap.xml (${urlBlocks.length} URLs).`);
+
+// Localized Privacy + Support pages (MYS-75): canonical, hreflang set, lang/dir, home links, forbidden terms
+const legalSlug = (code) => (code === "en" ? "" : code.toLowerCase());
+const legalPath = (code, kind) => (code === "en" ? `/${kind}/` : `/${legalSlug(code)}/${kind}/`);
+const LEGAL_FORBIDDEN = /generativ|генератив|\bauthorial\b|\bautor(?:al|ais)\b|\bunique\b|\búnic[oa]s?\b|\bfirst\b|\bprimeir[oa]s?\b|prediction|previs(?:ão|ões)|\bdestiny\b|\bdestino\b|rider[- ]waite|\bpacks?\b|dolby|vj xorume|cc0/gi;
+let legalPages = 0;
+for (const kind of ["privacy", "support"]) {
+  for (const lang of languages) {
+    const fp = resolve(ROOT, "." + legalPath(lang.code, kind), "index.html");
+    if (!existsSync(fp)) {
+      errors.push(`Missing legal page: ${legalPath(lang.code, kind)}`);
+      continue;
+    }
+    legalPages++;
+    const html = readFileSync(fp, "utf8");
+    const expected = `https://tecnotarot.com${legalPath(lang.code, kind)}`;
+    if (!html.includes(`<link rel="canonical" href="${expected}">`)) errors.push(`[${lang.code}/${kind}] Missing canonical ${expected}`);
+    const hl = html.match(/<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g) || [];
+    if (hl.length !== languages.length + 1) errors.push(`[${lang.code}/${kind}] Expected ${languages.length + 1} hreflang tags, got ${hl.length}`);
+    for (const other of languages) {
+      if (!html.includes(`hreflang="${other.code}" href="https://tecnotarot.com${legalPath(other.code, kind)}"`)) errors.push(`[${lang.code}/${kind}] Missing hreflang ${other.code}`);
+    }
+    if (!html.includes(`hreflang="x-default" href="https://tecnotarot.com/${kind}/"`)) errors.push(`[${lang.code}/${kind}] Missing x-default`);
+    if (lang.code !== "en" && !html.includes(`<html lang="${lang.code}" dir="${lang.dir}">`)) errors.push(`[${lang.code}/${kind}] Wrong lang/dir`);
+    if (lang.code !== "en") {
+      const home = lang.code === "en" ? "/" : `/${legalSlug(lang.code)}/`;
+      const homeLinks = (html.match(new RegExp(`href="${home}"`, "g")) || []).length;
+      if (homeLinks < 3) errors.push(`[${lang.code}/${kind}] Logo/back/footer should link to ${home} (found ${homeLinks})`);
+    }
+    const visible = html.replace(/<script[\s\S]*?<\/script>/g, " ");
+    const fm = visible.match(LEGAL_FORBIDDEN);
+    if (fm) errors.push(`[${lang.code}/${kind}] Forbidden term(s): ${[...new Set(fm)].join(", ")}`);
+    if (!locs.includes(expected)) errors.push(`sitemap.xml: missing ${expected}`);
+  }
+}
+// Home pages: privacy/support links point to the same language
+for (const lang of languages) {
+  const fp = lang.code === "en" ? resolve(ROOT, "index.html") : resolve(ROOT, legalSlug(lang.code), "index.html");
+  const html = readFileSync(fp, "utf8");
+  for (const kind of ["privacy", "support"]) {
+    const links = [...html.matchAll(new RegExp(`href="(/[^"]*${kind}/)"`, "g"))].map((m) => m[1]);
+    if (!links.length || links.some((h) => h !== legalPath(lang.code, kind))) errors.push(`[home ${lang.code}] ${kind} links not localized: ${links.join(" ")}`);
+  }
+}
+
+console.log(`Audited ${languages.length} locales, ${languages.length} HTML pages, ${legalPages} privacy/support pages, and sitemap.xml (${urlBlocks.length} URLs).`);
 if (errors.length > 0) {
   console.error(`FAILED with ${errors.length} error(s):`);
   for (const e of errors) console.error(" -", e);
