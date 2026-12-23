@@ -5224,3 +5224,19 @@ a.coming-banner { display: block; cursor: pointer; }
   .world-modal-head { margin-bottom: 0.7rem; }
   .world-stats-row { margin-bottom: 0.65rem; }
 }
+
+/* --- World map modal on phones: less side space so the map grows proportionally (23/12/2026, Alexandre) ---
+   Overlay side padding goes to 0, panel side padding to 0.35rem, and the map wrapper is pulled out to the
+   panel edges (negative side margins, no side borders), so no country is cropped and the texts/pills keep
+   a small breathing margin. Desktop/tablet (>= 641px) unchanged. */
+@media (max-width: 640px) {
+  .world-modal { padding-left: 0; padding-right: 0; }
+  .world-modal-panel { padding-left: 0.35rem; padding-right: 0.35rem; }
+  .world-map-wrap {
+    margin-left: calc(-0.35rem - 1px);
+    margin-right: calc(-0.35rem - 1px);
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
+}
