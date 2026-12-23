@@ -5470,3 +5470,38 @@ html[dir="rtl"] .world-head-actions .world-modal-close { left: auto; right: auto
 .world-head-actions .world-modal-close {
   font-size: calc(1.2rem + 0.5pt);
 }
+
+/* --- World map modal, per Alexandre (23/12/2026): hourly "what's new" line lists every country that gained
+   visits ("Brasil: 1, Hong Kong: 3"), never grouped, wrapping onto as many lines as needed, full width,
+   aligned to the modal's left axis (right axis in RTL). --- */
+.world-hint-row .world-detail.world-detail-whats-new {
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: start;
+}
+
+/* --- World map modal, per Alexandre (23/12/2026): map ~10% taller on desktop/tablet, gaining the space from the
+   top of the modal (panel top padding, title -> counters gap, counters -> map gap); the modal keeps its outer
+   height and does not scroll at 1280x800. Phones: the map already fills the full width, so it keeps its
+   proportions; only the top spacing is tightened a little. Language pills 2px taller. --- */
+@media (min-width: 641px) {
+  .world-modal-panel { padding-top: clamp(0.4rem, 0.6vw, 0.5rem); padding-bottom: clamp(0.6rem, 1.1vw, 0.9rem); }
+  .world-modal-head { margin-bottom: 0.15rem; }
+  .world-stats-row { margin-bottom: 0.1rem; }
+}
+@media (min-width: 641px) and (max-height: 960px) {
+  .world-map-wrap svg { max-height: 44.77vh; }   /* 40.7vh + 10% */
+}
+@media (max-width: 640px) {
+  .world-modal-panel { padding-top: 0.8rem; }
+  .world-modal-head { margin-bottom: 0.5rem; }
+  .world-stats-row { margin-bottom: 0.5rem; }
+}
+.world-langs .world-lang-pill,
+.world-langs.has-counts .world-lang-pill {
+  height: 21.35px;          /* 19.35 + 2 */
+  min-height: 21.35px;
+}

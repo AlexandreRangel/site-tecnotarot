@@ -306,8 +306,10 @@ window.TecnoWorldMap = (() => {
 
   // --- "What's new" in the hint line under the map during the 9 s update blink (22/12/2026, Alexandre) ---
   // e.g. EN "New now: +4 · Brazil +3, France +1" / PT-BR "Novidade agora: +4 · Brasil +3, França +1".
+  // 23/12/2026, Alexandre: never group or cut the list (no "+N more"), no "+" signs; every country that gained
+  // visits is listed as "Country: N, Country: N" with short country names, wrapping onto extra lines if needed.
+  // e.g. PT-BR "Novidade agora: Brasil: 1, Hong Kong: 3".
   const WHATS_NEW_MS = 9000;
-  const WHATS_NEW_MAX_ITEMS = 3;
   let whatsNew = null;        // the diff currently announced (kept so a language switch can re-render it localized)
   let whatsNewTimer = null;
 
@@ -325,19 +327,28 @@ window.TecnoWorldMap = (() => {
     return { total, countries, langs, any: total > 0 || countries.length > 0 || langs.length > 0 };
   }
 
-  function fillN(str, n) {
-    return String(str).replace(/\{n\}/g, fmt(n));
+  // Short country name in the page language (e.g. "EUA"/"US", "Hong Kong"), falling back to the normal name.
+  function regionNameShort(iso) {
+    try {
+      const dn = new Intl.DisplayNames([uiLang(), "en"], { type: "region", style: "short" });
+      const s = dn.of(iso);
+      if (s) return s;
+    } catch { /* older engines without style:"short" */ }
+    return regionName(iso);
+  }
+
+  // List separator (23/12/2026, Alexandre: "Brasil: 1, Hong Kong: 3"): comma + space, Arabic comma in Arabic.
+  function listSeparator() {
+    return /^ar\b/i.test(uiLang()) ? "، " : ", ";
   }
 
   function whatsNewText(diff) {
     const prefix = t("world.whatsNewPrefix");
     const items = diff.countries.length
-      ? diff.countries.map((c) => regionName(c.iso) + " +" + fmt(c.delta))
-      : diff.langs.map((l) => langName(l.code) + " +" + fmt(l.delta));
-    const shown = items.slice(0, WHATS_NEW_MAX_ITEMS);
-    if (items.length > WHATS_NEW_MAX_ITEMS) shown.push(fillN(t("world.whatsNewMore"), items.length - WHATS_NEW_MAX_ITEMS));
-    const head = diff.total > 0 ? "+" + fmt(diff.total) : "";
-    const body = [head, shown.join(", ")].filter(Boolean).join(" · ");
+      ? diff.countries.map((c) => regionNameShort(c.iso) + ": " + fmt(c.delta))
+      : diff.langs.map((l) => langName(l.code) + ": " + fmt(l.delta));
+    // All items, never grouped (23/12/2026, Alexandre).
+    const body = items.join(listSeparator());
     return body ? prefix + " " + body : prefix;
   }
 
@@ -347,9 +358,10 @@ window.TecnoWorldMap = (() => {
   }
 
   function renderWhatsNew() {
-    if (!whatsNewIdle()) return false;
+    if (!whatsNewIdle()) { detail.classList.remove("world-detail-whats-new"); return false; }
     detail.textContent = whatsNewText(whatsNew);
     detail.classList.add("world-lang-prompt-new");
+    detail.classList.add("world-detail-whats-new");
     return true;
   }
 
@@ -366,6 +378,7 @@ window.TecnoWorldMap = (() => {
     const wasShown = detail.classList.contains("world-lang-prompt-new");
     whatsNew = null;
     detail.classList.remove("world-lang-prompt-new");
+    detail.classList.remove("world-detail-whats-new");
     if (wasShown && modal && !modal.hidden) restoreDetail();
   }
 
@@ -520,12 +533,12 @@ window.TecnoWorldMap = (() => {
     });
     if (!code) {
       if (!renderWhatsNew()) {
-        detail.classList.remove("world-lang-prompt-new");
+        detail.classList.remove("world-lang-prompt-new", "world-detail-whats-new");
         detail.textContent = t("world.hint");
       }
       return;
     }
-    detail.classList.remove("world-lang-prompt-new");
+    detail.classList.remove("world-lang-prompt-new", "world-detail-whats-new");
     const visits = langVisits(code);
     const countries = geo ? geo.iso.length : 0;
     detail.innerHTML = "";
@@ -544,7 +557,7 @@ window.TecnoWorldMap = (() => {
   // Info line under the map (fixed reserved height -> no layout shift).
   function showCountryDetail(p) {
     const iso = p.getAttribute("data-iso");
-    detail.classList.remove("world-lang-prompt-new");
+    detail.classList.remove("world-lang-prompt-new", "world-detail-whats-new");
     const name = p.getAttribute("data-name") || iso;
     const langs = langsForCountry(iso).map((c) => langName(c));
     const visits = countryVisits(iso);
