@@ -2,7 +2,7 @@
   "home": "Domů",
   "privacy": {
     "title": "Zásady ochrany osobních údajů — Tecno Tarot",
-    "description": "Zásady ochrany osobních údajů pro aplikaci Tecno Tarot a web tecnotarot.com. Aplikace funguje zcela offline, bez reklam a bez sledování; web používá souhrnné statistiky šetrné k soukromí.",
+    "description": "Zásady ochrany osobních údajů pro aplikaci Tecno Tarot a web tecnotarot.com. Aplikace funguje zcela offline, bez reklam a bez sledování; web používá souhrnné statistiky šetrné k soukromí a Reddit Pixel k měření návštěv.",
     "eyebrow": "ZÁSADY OCHRANY OSOBNÍCH ÚDAJŮ",
     "h1": "Zásady ochrany osobních údajů",
     "effective": "<strong>Datum účinnosti:</strong> prosinec 2026",
@@ -18,7 +18,7 @@
     "hStorage": "Místní úložiště webu",
     "storage": "Web tecnotarot.com ukládá do localStorage vašeho prohlížeče pouze dvě neosobní hodnoty: zvolený jazyk a datum/číslo karty vašeho denního tahu ve webové ukázce Bauhaus.",
     "hAnalytics": "Statistiky webu",
-    "analytics": "Web tecnotarot.com používá Google Analytics s nastavením šetrným k soukromí: Google Signals a personalizace reklam jsou vypnuté. Slouží pouze k pochopení souhrnných statistik, jako jsou návštěvy, země a jazyky. Malý glóbus v zápatí otevře mapu světa, která zobrazuje pouze souhrnné součty podle země a jazyka, bez osobních údajů a bez IP adres. Google Analytics používá soubory cookie k rozlišení návštěv; můžete je zablokovat nebo smazat v nastavení prohlížeče.",
+    "analytics": "Web tecnotarot.com používá Google Analytics s nastavením šetrným k soukromí: Google Signals a personalizace reklam jsou vypnuté. Slouží pouze k pochopení souhrnných statistik, jako jsou návštěvy, země a jazyky. Malý glóbus v zápatí otevře mapu světa, která zobrazuje pouze souhrnné součty podle země a jazyka, bez osobních údajů a bez IP adres. Google Analytics používá soubory cookie k rozlišení návštěv; můžete je zablokovat nebo smazat v nastavení prohlížeče.</p>\n        <p>Web tecnotarot.com používá také Reddit Pixel k měření návštěv a k vyloučení vracejících se návštěvníků z reklamních kampaní Tecno Tarot na Redditu. Reddit Pixel může ve vašem prohlížeči používat soubory cookie nebo podobné technologie; můžete je zablokovat nebo smazat v nastavení prohlížeče. Aplikace Tecno Tarot Reddit Pixel nepoužívá a nadále neobsahuje reklamy ani sledování.",
     "hWaitlist": "Čekací listina a newsletter",
     "waitlist": "Pokud se na tomto webu zapíšete na čekací listinu Tecno Tarot, Quase-Cinema Lab LTDA použije vámi zadanou e-mailovou adresu spolu se jménem a preferovaným jazykem, pokud je uvedete, výhradně k zaslání upozornění na vydání Tecno Tarot a novinek, až přijdou nové balíčky karet. Tyto údaje jsou zpracovávány prostřednictvím Brevo, našeho poskytovatele e-mailových služeb, v souladu s LGPD (Brazílie) a GDPR. Odběr můžete zrušit jedním kliknutím přes odkaz v každém e-mailu, nebo požádat o smazání svých údajů na adrese <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
     "hContact": "Kontakt",

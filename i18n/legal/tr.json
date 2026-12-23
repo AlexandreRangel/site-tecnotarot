@@ -2,7 +2,7 @@
   "home": "Ana sayfa",
   "privacy": {
     "title": "Gizlilik Politikası — Tecno Tarot",
-    "description": "Tecno Tarot uygulaması ve tecnotarot.com web sitesi için Gizlilik Politikası. Uygulama tamamen çevrimdışı çalışır, reklam ve takip içermez; web sitesi gizliliğe özen gösteren toplu istatistikler kullanır.",
+    "description": "Tecno Tarot uygulaması ve tecnotarot.com web sitesi için Gizlilik Politikası. Uygulama tamamen çevrimdışı çalışır, reklam ve takip içermez; web sitesi gizliliğe özen gösteren toplu istatistikler ve ziyaretleri ölçmek için Reddit Pixel kullanır.",
     "eyebrow": "GİZLİLİK POLİTİKASI",
     "h1": "Gizlilik Politikası",
     "effective": "<strong>Yürürlük tarihi:</strong> Aralık 2026",
@@ -18,7 +18,7 @@
     "hStorage": "Web Sitesinin Yerel Depolaması",
     "storage": "tecnotarot.com web sitesi, tarayıcınızın localStorage alanında kişisel olmayan yalnızca iki değer saklar: seçtiğiniz dil ve Bauhaus web tanıtımındaki günlük kart çekiminizin tarihi/kart numarası.",
     "hAnalytics": "Web Sitesi İstatistikleri",
-    "analytics": "tecnotarot.com web sitesi, gizliliğe özen gösteren ayarlarla Google Analytics kullanır: Google Signals ve reklam kişiselleştirme kapalıdır. Yalnızca ziyaretler, ülkeler ve diller gibi toplu istatistikleri anlamak için kullanılır. Alt bilgideki küçük küre, yalnızca ülkeye ve dile göre toplu toplamları gösteren, kişisel veri ve IP adresi içermeyen bir dünya haritası açar. Google Analytics ziyaretleri ayırt etmek için çerezler kullanır; bunları tarayıcı ayarlarınızdan engelleyebilir veya silebilirsiniz.",
+    "analytics": "tecnotarot.com web sitesi, gizliliğe özen gösteren ayarlarla Google Analytics kullanır: Google Signals ve reklam kişiselleştirme kapalıdır. Yalnızca ziyaretler, ülkeler ve diller gibi toplu istatistikleri anlamak için kullanılır. Alt bilgideki küçük küre, yalnızca ülkeye ve dile göre toplu toplamları gösteren, kişisel veri ve IP adresi içermeyen bir dünya haritası açar. Google Analytics ziyaretleri ayırt etmek için çerezler kullanır; bunları tarayıcı ayarlarınızdan engelleyebilir veya silebilirsiniz.</p>\n        <p>tecnotarot.com web sitesi, ziyaretleri ölçmek ve geri dönen ziyaretçileri Reddit'teki Tecno Tarot reklam kampanyalarından hariç tutmak için Reddit Pixel'i de kullanır. Reddit Pixel, tarayıcınızda çerezler veya benzer teknolojiler kullanabilir; bunları tarayıcı ayarlarınızdan engelleyebilir veya silebilirsiniz. Tecno Tarot uygulaması Reddit Pixel'i kullanmaz ve reklam ile takip içermemeye devam eder.",
     "hWaitlist": "Bekleme Listesi ve Bülten",
     "waitlist": "Bu web sitesinde Tecno Tarot bekleme listesine katılırsanız, Quase-Cinema Lab LTDA girdiğiniz e-posta adresini, belirtirseniz adınız ve tercih ettiğiniz dille birlikte, yalnızca Tecno Tarot çıkış bildirimini ve yeni desteler geldiğinde haberleri göndermek için kullanır. Bu veriler, e-posta hizmet sağlayıcımız Brevo aracılığıyla LGPD (Brezilya) ve GDPR'ye uygun olarak işlenir. Her e-postadaki bağlantıyla tek tıkla abonelikten çıkabilir veya <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a> adresine yazarak verilerinizin silinmesini isteyebilirsiniz.",
     "hContact": "İletişim",

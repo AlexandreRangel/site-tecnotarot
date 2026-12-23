@@ -2,7 +2,7 @@
   "home": "Etusivu",
   "privacy": {
     "title": "Tietosuojakäytäntö — Tecno Tarot",
-    "description": "Tecno Tarot -sovelluksen ja tecnotarot.com-sivuston tietosuojakäytäntö. Sovellus toimii täysin offline-tilassa, ilman mainoksia ja ilman seurantaa; sivusto käyttää yksityisyyttä kunnioittavia koostetilastoja.",
+    "description": "Tecno Tarot -sovelluksen ja tecnotarot.com-sivuston tietosuojakäytäntö. Sovellus toimii täysin offline-tilassa, ilman mainoksia ja ilman seurantaa; sivusto käyttää yksityisyyttä kunnioittavia koostetilastoja ja Reddit Pixeliä käyntien mittaamiseen.",
     "eyebrow": "TIETOSUOJAKÄYTÄNTÖ",
     "h1": "Tietosuojakäytäntö",
     "effective": "<strong>Voimaantulopäivä:</strong> joulukuu 2026",
@@ -18,7 +18,7 @@
     "hStorage": "Sivuston paikallinen tallennus",
     "storage": "tecnotarot.com-sivusto tallentaa selaimesi localStorageen vain kaksi ei-henkilökohtaista arvoa: valitsemasi kielen sekä Bauhaus-verkkomaistiaisen päivittäisen nostosi päivämäärän/kortin numeron.",
     "hAnalytics": "Sivuston tilastot",
-    "analytics": "tecnotarot.com-sivusto käyttää Google Analyticsia yksityisyyttä kunnioittavilla asetuksilla: Google Signals ja mainosten personointi on poistettu käytöstä. Sitä käytetään vain koostetilastojen, kuten käyntien, maiden ja kielten, ymmärtämiseen. Alatunnisteen pieni maapallo avaa maailmankartan, joka näyttää vain koostetut summat maittain ja kielittäin, ilman henkilötietoja ja ilman IP-osoitteita. Google Analytics käyttää evästeitä käyntien erottamiseen; voit estää tai poistaa ne selaimen asetuksista.",
+    "analytics": "tecnotarot.com-sivusto käyttää Google Analyticsia yksityisyyttä kunnioittavilla asetuksilla: Google Signals ja mainosten personointi on poistettu käytöstä. Sitä käytetään vain koostetilastojen, kuten käyntien, maiden ja kielten, ymmärtämiseen. Alatunnisteen pieni maapallo avaa maailmankartan, joka näyttää vain koostetut summat maittain ja kielittäin, ilman henkilötietoja ja ilman IP-osoitteita. Google Analytics käyttää evästeitä käyntien erottamiseen; voit estää tai poistaa ne selaimen asetuksista.</p>\n        <p>tecnotarot.com-sivusto käyttää myös Reddit Pixeliä käyntien mittaamiseen ja palaavien kävijöiden sulkemiseen pois Tecno Tarotin mainoskampanjoista Redditissä. Reddit Pixel saattaa käyttää evästeitä tai vastaavia tekniikoita selaimessasi; voit estää tai poistaa ne selaimen asetuksista. Tecno Tarot -sovellus ei käytä Reddit Pixeliä, ja se toimii edelleen ilman mainoksia ja ilman seurantaa.",
     "hWaitlist": "Jonotuslista ja uutiskirje",
     "waitlist": "Jos liityt Tecno Tarotin jonotuslistalle tällä sivustolla, Quase-Cinema Lab LTDA käyttää antamaasi sähköpostiosoitetta sekä nimeäsi ja kielitoivettasi, jos ilmoitat ne, ainoastaan Tecno Tarotin julkaisuilmoituksen ja uusien pakkojen saapuessa lähetettävien uutisten lähettämiseen. Näitä tietoja käsitellään sähköpostipalveluntarjoajamme Brevon kautta LGPD:n (Brasilia) ja GDPR:n mukaisesti. Voit peruuttaa tilauksen yhdellä napsautuksella jokaisessa viestissä olevan linkin kautta tai pyytää tietojesi poistamista kirjoittamalla osoitteeseen <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
     "hContact": "Yhteystiedot",

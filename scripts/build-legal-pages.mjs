@@ -102,7 +102,7 @@ function renderPage(kind, lang) {
   let description;
   if (code === "pt-BR") {
     description = kind === "privacy"
-      ? "Política de Privacidade do aplicativo Tecno Tarot e do site tecnotarot.com. O aplicativo funciona totalmente offline, sem anúncios e sem rastreamento; o site usa estatísticas agregadas que respeitam a privacidade."
+      ? "Política de Privacidade do aplicativo Tecno Tarot e do site tecnotarot.com. O aplicativo funciona totalmente offline, sem anúncios e sem rastreamento; o site usa estatísticas agregadas que respeitam a privacidade e o Reddit Pixel para medir visitas."
       : "Contato oficial de suporte e imprensa do Tecno Tarot, um aplicativo de tarô de artista de Alexandre Rangel e do Quase-Cinema Lab.";
   } else description = L[kind].description;
   const home = L ? L.home : "Início";

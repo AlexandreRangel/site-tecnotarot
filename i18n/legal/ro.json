@@ -2,7 +2,7 @@
   "home": "Acasă",
   "privacy": {
     "title": "Politica de confidențialitate — Tecno Tarot",
-    "description": "Politica de confidențialitate pentru aplicația Tecno Tarot și site-ul tecnotarot.com. Aplicația funcționează complet offline, fără reclame și fără urmărire; site-ul folosește statistici agregate care respectă confidențialitatea.",
+    "description": "Politica de confidențialitate pentru aplicația Tecno Tarot și site-ul tecnotarot.com. Aplicația funcționează complet offline, fără reclame și fără urmărire; site-ul folosește statistici agregate care respectă confidențialitatea și Reddit Pixel pentru a măsura vizitele.",
     "eyebrow": "POLITICA DE CONFIDENȚIALITATE",
     "h1": "Politica de confidențialitate",
     "effective": "<strong>Data intrării în vigoare:</strong> decembrie 2026",
@@ -18,7 +18,7 @@
     "hStorage": "Stocarea locală a site-ului",
     "storage": "Site-ul tecnotarot.com păstrează doar două valori nepersonale în localStorage-ul browserului tău: limba aleasă și data/numărul cărții din extragerea ta zilnică din prezentarea web Bauhaus.",
     "hAnalytics": "Statisticile site-ului",
-    "analytics": "Site-ul tecnotarot.com folosește Google Analytics cu setări care respectă confidențialitatea: Google Signals și personalizarea reclamelor sunt dezactivate. Este folosit doar pentru a înțelege statistici agregate, precum vizite, țări și limbi. Micul glob din subsol deschide o hartă a lumii care arată doar totaluri agregate pe țări și limbi, fără date personale și fără adrese IP. Google Analytics folosește cookie-uri pentru a distinge vizitele; le poți bloca sau șterge din setările browserului.",
+    "analytics": "Site-ul tecnotarot.com folosește Google Analytics cu setări care respectă confidențialitatea: Google Signals și personalizarea reclamelor sunt dezactivate. Este folosit doar pentru a înțelege statistici agregate, precum vizite, țări și limbi. Micul glob din subsol deschide o hartă a lumii care arată doar totaluri agregate pe țări și limbi, fără date personale și fără adrese IP. Google Analytics folosește cookie-uri pentru a distinge vizitele; le poți bloca sau șterge din setările browserului.</p>\n        <p>Site-ul tecnotarot.com folosește și Reddit Pixel pentru a măsura vizitele și pentru a exclude vizitatorii care revin din campaniile publicitare Tecno Tarot de pe Reddit. Reddit Pixel poate folosi cookie-uri sau tehnologii similare în browserul tău; le poți bloca sau șterge din setările browserului. Aplicația Tecno Tarot nu folosește Reddit Pixel și rămâne fără reclame și fără urmărire.",
     "hWaitlist": "Lista de așteptare și newsletterul",
     "waitlist": "Dacă te înscrii pe lista de așteptare Tecno Tarot de pe acest site, Quase-Cinema Lab LTDA folosește adresa de e-mail pe care o introduci, împreună cu numele și limba preferată, dacă le furnizezi, doar pentru a trimite anunțul lansării Tecno Tarot și noutăți când apar deck-uri noi. Aceste date sunt procesate prin Brevo, furnizorul nostru de servicii de e-mail, în conformitate cu LGPD (Brazilia) și GDPR. Te poți dezabona dintr-un singur clic prin linkul din fiecare e-mail sau poți cere ștergerea datelor tale scriind la <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
     "hContact": "Contact",

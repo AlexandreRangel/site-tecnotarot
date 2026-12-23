@@ -2,7 +2,7 @@
   "home": "Strona główna",
   "privacy": {
     "title": "Polityka prywatności — Tecno Tarot",
-    "description": "Polityka prywatności aplikacji Tecno Tarot i strony tecnotarot.com. Aplikacja działa całkowicie offline, bez reklam i bez śledzenia; strona korzysta ze zbiorczych statystyk z poszanowaniem prywatności.",
+    "description": "Polityka prywatności aplikacji Tecno Tarot i strony tecnotarot.com. Aplikacja działa całkowicie offline, bez reklam i bez śledzenia; strona korzysta ze zbiorczych statystyk z poszanowaniem prywatności oraz z Reddit Pixel do mierzenia wizyt.",
     "eyebrow": "POLITYKA PRYWATNOŚCI",
     "h1": "Polityka prywatności",
     "effective": "<strong>Data wejścia w życie:</strong> grudzień 2026",
@@ -18,7 +18,7 @@
     "hStorage": "Pamięć lokalna strony",
     "storage": "Strona tecnotarot.com zapisuje w localStorage Twojej przeglądarki tylko dwie nieosobowe wartości: wybrany język oraz datę/numer karty Twojego codziennego losowania w internetowej zapowiedzi Bauhaus.",
     "hAnalytics": "Statystyki strony",
-    "analytics": "Strona tecnotarot.com korzysta z Google Analytics z ustawieniami dbającymi o prywatność: Google Signals i personalizacja reklam są wyłączone. Służy wyłącznie do poznawania zbiorczych statystyk, takich jak wizyty, kraje i języki. Mały globus w stopce otwiera mapę świata, która pokazuje tylko zbiorcze sumy według kraju i języka, bez danych osobowych i bez adresów IP. Google Analytics używa plików cookie do rozróżniania wizyt; możesz je zablokować lub usunąć w ustawieniach przeglądarki.",
+    "analytics": "Strona tecnotarot.com korzysta z Google Analytics z ustawieniami dbającymi o prywatność: Google Signals i personalizacja reklam są wyłączone. Służy wyłącznie do poznawania zbiorczych statystyk, takich jak wizyty, kraje i języki. Mały globus w stopce otwiera mapę świata, która pokazuje tylko zbiorcze sumy według kraju i języka, bez danych osobowych i bez adresów IP. Google Analytics używa plików cookie do rozróżniania wizyt; możesz je zablokować lub usunąć w ustawieniach przeglądarki.</p>\n        <p>Strona tecnotarot.com korzysta również z Reddit Pixel, aby mierzyć wizyty i wykluczać powracających odwiedzających z kampanii reklamowych Tecno Tarot na Reddicie. Reddit Pixel może używać plików cookie lub podobnych technologii w Twojej przeglądarce; możesz je zablokować lub usunąć w ustawieniach przeglądarki. Aplikacja Tecno Tarot nie korzysta z Reddit Pixel i nadal nie zawiera reklam ani śledzenia.",
     "hWaitlist": "Lista oczekujących i newsletter",
     "waitlist": "Jeśli zapiszesz się na listę oczekujących Tecno Tarot na tej stronie, Quase-Cinema Lab LTDA wykorzystuje podany przez Ciebie adres e-mail, wraz z imieniem i preferowanym językiem, jeśli je podasz, wyłącznie do wysłania powiadomienia o premierze Tecno Tarot oraz nowości, gdy pojawią się nowe talie. Dane te są przetwarzane za pośrednictwem Brevo, naszego dostawcy usług e-mail, zgodnie z LGPD (Brazylia) i RODO. Możesz zrezygnować z subskrypcji jednym kliknięciem przez link w każdej wiadomości lub poprosić o usunięcie swoich danych, pisząc na adres <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
     "hContact": "Kontakt",

@@ -2,7 +2,7 @@
   "home": "Home",
   "privacy": {
     "title": "Privacybeleid — Tecno Tarot",
-    "description": "Privacybeleid voor de app Tecno Tarot en de website tecnotarot.com. De app werkt volledig offline, zonder advertenties en zonder tracking; de website gebruikt privacyvriendelijke, geaggregeerde statistieken.",
+    "description": "Privacybeleid voor de app Tecno Tarot en de website tecnotarot.com. De app werkt volledig offline, zonder advertenties en zonder tracking; de website gebruikt privacyvriendelijke, geaggregeerde statistieken en de Reddit Pixel om bezoeken te meten.",
     "eyebrow": "PRIVACYBELEID",
     "h1": "Privacybeleid",
     "effective": "<strong>Ingangsdatum:</strong> december 2026",
@@ -18,7 +18,7 @@
     "hStorage": "Lokale opslag van de website",
     "storage": "De website tecnotarot.com bewaart slechts twee niet-persoonlijke waarden in de localStorage van je browser: de gekozen taal en de datum/kaartindex van je dagelijkse trekking in de Bauhaus-webvoorproef.",
     "hAnalytics": "Websitestatistieken",
-    "analytics": "De website tecnotarot.com gebruikt Google Analytics met privacyvriendelijke instellingen: Google Signals en advertentiepersonalisatie zijn uitgeschakeld. Het wordt alleen gebruikt om geaggregeerde statistieken zoals bezoeken, landen en talen te begrijpen. De kleine wereldbol in de voettekst opent een wereldkaart die alleen geaggregeerde totalen per land en taal toont, zonder persoonsgegevens en zonder IP-adressen. Google Analytics gebruikt cookies om bezoeken te onderscheiden; je kunt ze blokkeren of verwijderen in je browserinstellingen.",
+    "analytics": "De website tecnotarot.com gebruikt Google Analytics met privacyvriendelijke instellingen: Google Signals en advertentiepersonalisatie zijn uitgeschakeld. Het wordt alleen gebruikt om geaggregeerde statistieken zoals bezoeken, landen en talen te begrijpen. De kleine wereldbol in de voettekst opent een wereldkaart die alleen geaggregeerde totalen per land en taal toont, zonder persoonsgegevens en zonder IP-adressen. Google Analytics gebruikt cookies om bezoeken te onderscheiden; je kunt ze blokkeren of verwijderen in je browserinstellingen.</p>\n        <p>De website tecnotarot.com gebruikt ook de Reddit Pixel om bezoeken te meten en terugkerende bezoekers uit te sluiten van de advertentiecampagnes van Tecno Tarot op Reddit. De Reddit Pixel kan cookies of vergelijkbare technologieën in je browser gebruiken; je kunt ze blokkeren of verwijderen in je browserinstellingen. De app Tecno Tarot gebruikt de Reddit Pixel niet en blijft zonder advertenties en zonder tracking.",
     "hWaitlist": "Wachtlijst & nieuwsbrief",
     "waitlist": "Als je je op deze website aanmeldt voor de wachtlijst van Tecno Tarot, gebruikt Quase-Cinema Lab LTDA het e-mailadres dat je opgeeft, samen met je naam en voorkeurstaal als je die invult, uitsluitend om de melding van de lancering van Tecno Tarot en nieuws te sturen wanneer er nieuwe decks verschijnen. Deze gegevens worden verwerkt via Brevo, onze e-maildienstverlener, in overeenstemming met de LGPD (Brazilië) en de AVG. Je kunt je met 1 klik afmelden via de link in elke e-mail, of vragen om je gegevens te verwijderen door te schrijven naar <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
     "hContact": "Contact",

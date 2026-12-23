@@ -2,7 +2,7 @@
   "home": "Kezdőlap",
   "privacy": {
     "title": "Adatvédelmi irányelvek — Tecno Tarot",
-    "description": "A Tecno Tarot alkalmazás és a tecnotarot.com webhely adatvédelmi irányelvei. Az alkalmazás teljesen offline működik, reklámok és nyomkövetés nélkül; a webhely adatvédelem-barát, összesített statisztikákat használ.",
+    "description": "A Tecno Tarot alkalmazás és a tecnotarot.com webhely adatvédelmi irányelvei. Az alkalmazás teljesen offline működik, reklámok és nyomkövetés nélkül; a webhely adatvédelem-barát, összesített statisztikákat és a látogatások mérésére a Reddit Pixelt használja.",
     "eyebrow": "ADATVÉDELMI IRÁNYELVEK",
     "h1": "Adatvédelmi irányelvek",
     "effective": "<strong>Hatálybalépés:</strong> 2026. december",
@@ -18,7 +18,7 @@
     "hStorage": "A webhely helyi tárhelye",
     "storage": "A tecnotarot.com webhely csak két nem személyes értéket tárol a böngésződ localStorage tárolójában: a kiválasztott nyelvet és a Bauhaus webes ízelítőben végzett napi húzásod dátumát/kártyaazonosítóját.",
     "hAnalytics": "Webhelystatisztika",
-    "analytics": "A tecnotarot.com webhely a Google Analyticset adatvédelem-barát beállításokkal használja: a Google Signals és a hirdetések személyre szabása ki van kapcsolva. Kizárólag összesített statisztikák, például látogatások, országok és nyelvek megértésére szolgál. A láblécben lévő kis földgömb egy világtérképet nyit meg, amely csak országonkénti és nyelvenkénti összesített adatokat mutat, személyes adatok és IP-címek nélkül. A Google Analytics sütiket használ a látogatások megkülönböztetésére; ezeket a böngésző beállításaiban letilthatod vagy törölheted.",
+    "analytics": "A tecnotarot.com webhely a Google Analyticset adatvédelem-barát beállításokkal használja: a Google Signals és a hirdetések személyre szabása ki van kapcsolva. Kizárólag összesített statisztikák, például látogatások, országok és nyelvek megértésére szolgál. A láblécben lévő kis földgömb egy világtérképet nyit meg, amely csak országonkénti és nyelvenkénti összesített adatokat mutat, személyes adatok és IP-címek nélkül. A Google Analytics sütiket használ a látogatások megkülönböztetésére; ezeket a böngésző beállításaiban letilthatod vagy törölheted.</p>\n        <p>A tecnotarot.com webhely a Reddit Pixelt is használja a látogatások mérésére, valamint arra, hogy a visszatérő látogatókat kizárja a Tecno Tarot Redditen futó hirdetési kampányaiból. A Reddit Pixel sütiket vagy hasonló technológiákat használhat a böngésződben; ezeket a böngésző beállításaiban letilthatod vagy törölheted. A Tecno Tarot alkalmazás nem használja a Reddit Pixelt, és továbbra is reklámok és nyomkövetés nélkül működik.",
     "hWaitlist": "Várólista és hírlevél",
     "waitlist": "Ha ezen a webhelyen feliratkozol a Tecno Tarot várólistájára, a Quase-Cinema Lab LTDA a megadott e-mail-címet, valamint – ha megadod – a nevedet és a választott nyelvedet kizárólag a Tecno Tarot megjelenéséről szóló értesítés és az új paklik érkezésekor küldött hírek elküldésére használja. Ezeket az adatokat a Brevo, az e-mail-szolgáltatónk dolgozza fel, az LGPD (Brazília) és a GDPR előírásainak megfelelően. A leiratkozás minden e-mailben megtalálható hivatkozással, 1 kattintással lehetséges, vagy kérheted adataid törlését a következő címen: <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
     "hContact": "Kapcsolat",

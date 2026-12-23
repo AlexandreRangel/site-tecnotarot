@@ -2,7 +2,7 @@
   "home": "Laman utama",
   "privacy": {
     "title": "Dasar Privasi — Tecno Tarot",
-    "description": "Dasar Privasi untuk aplikasi Tecno Tarot dan laman web tecnotarot.com. Aplikasi berfungsi sepenuhnya di luar talian, tanpa iklan dan tanpa penjejakan; laman web menggunakan statistik agregat yang mengambil berat tentang privasi.",
+    "description": "Dasar Privasi untuk aplikasi Tecno Tarot dan laman web tecnotarot.com. Aplikasi berfungsi sepenuhnya di luar talian, tanpa iklan dan tanpa penjejakan; laman web menggunakan statistik agregat yang mengambil berat tentang privasi serta Reddit Pixel untuk mengukur lawatan.",
     "eyebrow": "DASAR PRIVASI",
     "h1": "Dasar Privasi",
     "effective": "<strong>Tarikh kuat kuasa:</strong> Disember 2026",
@@ -18,7 +18,7 @@
     "hStorage": "Storan Setempat Laman Web",
     "storage": "Laman web tecnotarot.com hanya menyimpan dua nilai bukan peribadi dalam localStorage pelayar anda: bahasa yang anda pilih dan tarikh/nombor kad cabutan harian anda dalam pratonton web Bauhaus.",
     "hAnalytics": "Statistik Laman Web",
-    "analytics": "Laman web tecnotarot.com menggunakan Google Analytics dengan tetapan yang mengambil berat tentang privasi: Google Signals dan pemperibadian iklan dinyahdayakan. Ia digunakan semata-mata untuk memahami statistik agregat seperti lawatan, negara dan bahasa. Glob kecil di pengaki membuka peta dunia yang hanya menunjukkan jumlah agregat mengikut negara dan bahasa, tanpa data peribadi dan tanpa alamat IP. Google Analytics menggunakan kuki untuk membezakan lawatan; anda boleh menyekat atau memadamkannya dalam tetapan pelayar.",
+    "analytics": "Laman web tecnotarot.com menggunakan Google Analytics dengan tetapan yang mengambil berat tentang privasi: Google Signals dan pemperibadian iklan dinyahdayakan. Ia digunakan semata-mata untuk memahami statistik agregat seperti lawatan, negara dan bahasa. Glob kecil di pengaki membuka peta dunia yang hanya menunjukkan jumlah agregat mengikut negara dan bahasa, tanpa data peribadi dan tanpa alamat IP. Google Analytics menggunakan kuki untuk membezakan lawatan; anda boleh menyekat atau memadamkannya dalam tetapan pelayar.</p>\n        <p>Laman web tecnotarot.com juga menggunakan Reddit Pixel untuk mengukur lawatan dan mengecualikan pelawat yang kembali daripada kempen iklan Tecno Tarot di Reddit. Reddit Pixel mungkin menggunakan kuki atau teknologi serupa dalam pelayar anda; anda boleh menyekat atau memadamkannya dalam tetapan pelayar. Aplikasi Tecno Tarot tidak menggunakan Reddit Pixel dan kekal tanpa iklan serta tanpa penjejakan.",
     "hWaitlist": "Senarai Menunggu & Surat Berita",
     "waitlist": "Jika anda menyertai senarai menunggu Tecno Tarot di laman web ini, Quase-Cinema Lab LTDA menggunakan alamat e-mel yang anda berikan, berserta nama dan bahasa pilihan anda jika anda menyatakannya, semata-mata untuk menghantar pemberitahuan pelancaran Tecno Tarot dan berita apabila dek baharu tiba. Data ini diproses melalui Brevo, penyedia perkhidmatan e-mel kami, selaras dengan LGPD (Brazil) dan GDPR. Anda boleh berhenti melanggan dengan 1 klik melalui pautan dalam setiap e-mel, atau meminta data anda dipadamkan dengan menulis kepada <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
     "hContact": "Hubungi",

@@ -2,7 +2,7 @@
   "home": "Trang chủ",
   "privacy": {
     "title": "Chính sách quyền riêng tư — Tecno Tarot",
-    "description": "Chính sách quyền riêng tư của ứng dụng Tecno Tarot và trang web tecnotarot.com. Ứng dụng hoạt động hoàn toàn ngoại tuyến, không quảng cáo và không theo dõi; trang web sử dụng số liệu thống kê tổng hợp có chú trọng quyền riêng tư.",
+    "description": "Chính sách quyền riêng tư của ứng dụng Tecno Tarot và trang web tecnotarot.com. Ứng dụng hoạt động hoàn toàn ngoại tuyến, không quảng cáo và không theo dõi; trang web sử dụng số liệu thống kê tổng hợp có chú trọng quyền riêng tư và Reddit Pixel để đo lượt truy cập.",
     "eyebrow": "CHÍNH SÁCH QUYỀN RIÊNG TƯ",
     "h1": "Chính sách quyền riêng tư",
     "effective": "<strong>Ngày có hiệu lực:</strong> tháng 12 năm 2026",
@@ -18,7 +18,7 @@
     "hStorage": "Bộ nhớ cục bộ của trang web",
     "storage": "Trang web tecnotarot.com chỉ lưu hai giá trị không mang tính cá nhân trong localStorage của trình duyệt: ngôn ngữ bạn đã chọn và ngày/số thứ tự lá bài trong lượt rút bài hằng ngày của bạn ở bản xem trước Bauhaus trên web.",
     "hAnalytics": "Số liệu thống kê của trang web",
-    "analytics": "Trang web tecnotarot.com sử dụng Google Analytics với các cài đặt chú trọng quyền riêng tư: Google Signals và cá nhân hóa quảng cáo đều bị tắt. Công cụ này chỉ được dùng để tìm hiểu các số liệu thống kê tổng hợp như lượt truy cập, quốc gia và ngôn ngữ. Quả địa cầu nhỏ ở chân trang mở ra một bản đồ thế giới chỉ hiển thị tổng số tổng hợp theo quốc gia và ngôn ngữ, không có dữ liệu cá nhân và không có địa chỉ IP. Google Analytics dùng cookie để phân biệt các lượt truy cập; bạn có thể chặn hoặc xóa chúng trong cài đặt trình duyệt.",
+    "analytics": "Trang web tecnotarot.com sử dụng Google Analytics với các cài đặt chú trọng quyền riêng tư: Google Signals và cá nhân hóa quảng cáo đều bị tắt. Công cụ này chỉ được dùng để tìm hiểu các số liệu thống kê tổng hợp như lượt truy cập, quốc gia và ngôn ngữ. Quả địa cầu nhỏ ở chân trang mở ra một bản đồ thế giới chỉ hiển thị tổng số tổng hợp theo quốc gia và ngôn ngữ, không có dữ liệu cá nhân và không có địa chỉ IP. Google Analytics dùng cookie để phân biệt các lượt truy cập; bạn có thể chặn hoặc xóa chúng trong cài đặt trình duyệt.</p>\n        <p>Trang web tecnotarot.com cũng sử dụng Reddit Pixel để đo lượt truy cập và loại trừ những khách truy cập quay lại khỏi các chiến dịch quảng cáo của Tecno Tarot trên Reddit. Reddit Pixel có thể dùng cookie hoặc các công nghệ tương tự trong trình duyệt của bạn; bạn có thể chặn hoặc xóa chúng trong cài đặt trình duyệt. Ứng dụng Tecno Tarot không sử dụng Reddit Pixel và vẫn không có quảng cáo, không theo dõi.",
     "hWaitlist": "Danh sách chờ và bản tin",
     "waitlist": "Nếu bạn tham gia danh sách chờ của Tecno Tarot trên trang web này, Quase-Cinema Lab LTDA sẽ sử dụng địa chỉ email bạn gửi, cùng với tên và ngôn ngữ ưa thích nếu bạn cung cấp, chỉ để gửi thông báo ra mắt Tecno Tarot và tin tức khi có bộ bài mới. Dữ liệu này được xử lý thông qua Brevo, nhà cung cấp dịch vụ email của chúng tôi, tuân thủ LGPD (Brazil) và GDPR. Bạn có thể hủy đăng ký chỉ với 1 cú nhấp vào liên kết trong mỗi email, hoặc yêu cầu xóa dữ liệu của bạn bằng cách viết thư đến <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
     "hContact": "Liên hệ",
