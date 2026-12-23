@@ -5310,6 +5310,7 @@ a.coming-banner { display: block; cursor: pointer; }
   .world-stats-bar .world-stats-row { gap: 0.25rem 0.45rem; font-size: 0.68rem; }
   .world-stats-bar .world-stats-row strong { font-size: 0.95rem; margin-inline-end: 0.2rem; }
   .world-stats-bar .world-stat-date { font-size: 0.68rem; }
+}
 
 /* ==========================================================================
    Music section simplified, per Alexandre (23/12/2026): no card/bubble around the
@@ -5368,10 +5369,11 @@ a.coming-banner { display: block; cursor: pointer; }
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 8px;
 }
 .world-head-actions .world-stats-actions {
   margin-inline-start: 0;
+  gap: 8px;
 }
 .world-head-actions .world-play-btn,
 .world-head-actions .world-info-btn,
@@ -5379,8 +5381,8 @@ a.coming-banner { display: block; cursor: pointer; }
   position: relative;
   top: auto;
   inset-inline-end: auto;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   box-sizing: border-box;
   border-radius: 50%;
   display: inline-flex;
@@ -5419,12 +5421,13 @@ a.coming-banner { display: block; cursor: pointer; }
     border-right: 1px solid rgba(255, 193, 77, 0.16);
     border-radius: var(--radius-md);
   }
-  .world-head-actions { gap: 0.4rem; }
+  .world-head-actions,
+  .world-head-actions .world-stats-actions { gap: 10px; }
   .world-head-actions .world-play-btn,
   .world-head-actions .world-info-btn,
   .world-head-actions .world-modal-close {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
   }
   .world-head-actions .world-play-icon { width: 14px; height: 14px; }
 }
