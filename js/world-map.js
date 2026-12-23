@@ -308,7 +308,7 @@ window.TecnoWorldMap = (() => {
   // e.g. EN "New now: +4 · Brazil +3, France +1" / PT-BR "Novidade agora: +4 · Brasil +3, França +1".
   // 23/12/2026, Alexandre: never group or cut the list (no "+N more"), no "+" signs; every country that gained
   // visits is listed as "Country: N, Country: N" with short country names, wrapping onto extra lines if needed.
-  // e.g. PT-BR "Novidade agora: Brasil: 1, Hong Kong: 3".
+  // e.g. PT-BR "Novos: Brasil: 1, Hong Kong: 3" (23/12/2026, Alexandre: short prefix "Novos:" / "New:" and the shortest natural word per language).
   const WHATS_NEW_MS = 9000;
   let whatsNew = null;        // the diff currently announced (kept so a language switch can re-render it localized)
   let whatsNewTimer = null;
@@ -1499,7 +1499,7 @@ window.TecnoWorldMap = (() => {
   // Clicking / tapping "N visitas" above the map (or Enter / Space on it) replays the hourly "what's new"
   // system on demand: the countries that gained visits in the latest update blink 7 times (the automatic
   // hourly blink keeps its 9 blinks set by Alexandre on 22/12/2026) and #world-detail shows the full list
-  // "Novidade agora: País: N, País: N" (no "+", never grouped) for 7 s, then returns to the normal hint.
+  // "Novos: País: N, País: N" (no "+", never grouped) for 7 s, then returns to the normal hint.
   const CLICK_PULSE_BLINKS = 7;
   const CLICK_PULSE_MS = CLICK_PULSE_BLINKS * 1000;
   let lastUpdate = null;          // { at, updatedAtIso, diff, grew } of the latest hourly update seen in this session
