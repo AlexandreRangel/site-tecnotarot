@@ -70,7 +70,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261223-mys74e">
+  <link rel="stylesheet" href="/css/style.css?v=20261223-mys74f">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -612,21 +612,23 @@ iOS, Android, Mac and Windows.</a>
   <div class="world-modal" id="world-modal" hidden>
     <div class="world-modal-backdrop" data-world-close></div>
     <div class="world-modal-panel" role="dialog" aria-modal="true" aria-labelledby="world-modal-title" tabindex="-1">
-      <button type="button" class="world-modal-close" data-world-close data-i18n-aria="world.close" aria-label="Close">&times;</button>
       <div class="world-modal-head">
         <h2 id="world-modal-title" data-i18n="world.title">Around the World</h2>
+        <div class="world-head-actions">
+            <span class="world-hint-actions world-stats-actions">
+              <button type="button" class="world-play-btn" id="world-play-btn" aria-pressed="false" data-state="idle"
+                  data-i18n-aria="world.playLabel" aria-label="Play the timeline"
+                  data-i18n-title="world.playLabel" title="Play the timeline"><svg class="world-play-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="wpi-play" d="M5.6 3.9v8.2a.6.6 0 0 0 .92.5l6.3-4.1a.6.6 0 0 0 0-1L6.52 3.4a.6.6 0 0 0-.92.5z"/><path class="wpi-pause" d="M4.9 3.8h2.1v8.4H4.9zM9 3.8h2.1v8.4H9z"/></svg></button>
+            <span class="world-info" id="world-info">
+              <button type="button" class="world-info-btn" id="world-info-btn" aria-expanded="false" aria-controls="world-privacy-tip" data-i18n-aria="world.privacyNote" aria-label="Showing only aggregated country and language totals, no personal data, no IP addresses."><span aria-hidden="true">i</span></button>
+            </span>
+            </span>
+          <button type="button" class="world-modal-close" id="world-close-btn" data-world-close data-i18n-aria="world.close" aria-label="Close">&times;</button>
+        </div>
+            <span class="world-tip world-privacy-tip" id="world-privacy-tip" role="tooltip"><span class="world-privacy-text" data-i18n="world.privacyNote">Showing only aggregated country and language totals, no personal data, no IP addresses.</span><span class="world-privacy-updated" id="world-privacy-updated" hidden></span></span>
       </div>
       <div class="world-stats-bar" id="world-stats-bar">
       <div class="world-stats-row" id="world-stats-row"></div>
-          <span class="world-hint-actions world-stats-actions">
-            <button type="button" class="world-play-btn" id="world-play-btn" aria-pressed="false" data-state="idle"
-                data-i18n-aria="world.playLabel" aria-label="Play the timeline"
-                data-i18n-title="world.playLabel" title="Play the timeline"><svg class="world-play-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="wpi-play" d="M5.6 3.9v8.2a.6.6 0 0 0 .92.5l6.3-4.1a.6.6 0 0 0 0-1L6.52 3.4a.6.6 0 0 0-.92.5z"/><path class="wpi-pause" d="M4.9 3.8h2.1v8.4H4.9zM9 3.8h2.1v8.4H9z"/></svg></button>
-          <span class="world-info" id="world-info">
-            <button type="button" class="world-info-btn" id="world-info-btn" aria-expanded="false" aria-controls="world-privacy-tip" data-i18n-aria="world.privacyNote" aria-label="Showing only aggregated country and language totals, no personal data, no IP addresses."><span aria-hidden="true">i</span></button>
-          </span>
-          </span>
-          <span class="world-tip world-privacy-tip" id="world-privacy-tip" role="tooltip"><span class="world-privacy-text" data-i18n="world.privacyNote">Showing only aggregated country and language totals, no personal data, no IP addresses.</span><span class="world-privacy-updated" id="world-privacy-updated" hidden></span></span>
       </div>
       <div class="world-map-wrap" id="world-map-wrap">
       </div>
@@ -649,7 +651,7 @@ iOS, Android, Mac and Windows.</a>
   <script src="/js/reading-typography.js?v=20261221-mys37j" defer></script>
   <script src="/js/audio.js?v=20261222-mys72" defer></script>
   <script src="/js/decks-catalog.js?v=20261223-mys73b" defer></script>
-  <script src="/js/world-map.js?v=20261223-mys74e" defer></script>
+  <script src="/js/world-map.js?v=20261223-mys74f" defer></script>
   <script src="/js/langs-popup.js?v=20261221-mys43b" defer></script>
   <script src="/js/waitlist.js?v=20261222-mys72" defer></script>
   <script src="/js/main.js?v=20261222-mys72" defer></script>

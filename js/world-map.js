@@ -1050,7 +1050,12 @@ window.TecnoWorldMap = (() => {
       renderStats();
       renderLangPills();
       setActive(activeLang, !!detail.dataset.pinned);
-      if (tl && !tl.loading) { setPlayState(playBtn ? playBtn.dataset.state : "idle"); showPlayDate(tl.shownDate || tl.t0); }
+      if (tl && !tl.loading) {
+        setPlayState(playBtn ? playBtn.dataset.state : "idle");
+        lockStatsSlots(tl.entries, tl.liveStats);
+        showPlayDate(tl.shownDate || tl.entries[0].t);
+        applyStatsSlots();
+      }
     });
     window.addEventListener("hashchange", () => {
       if (isMapHash()) open();
@@ -1087,8 +1092,14 @@ window.TecnoWorldMap = (() => {
           .map((e) => ({ t: Date.parse(e.ts), ts: e.ts, stats: { totalVisits: num(e.total), countries: e.countries, languages: e.langs && typeof e.langs === "object" ? e.langs : {} } }))
           .sort((a, b) => a.t - b.t);
         if (entries.length < 2) return null;
-        logCache = entries;
-        return entries;
+        // One frame per day (23/12/2026, Alexandre): keep only the last record of each UTC day,
+        // so playback jumps from day to day with no intermediate hourly values.
+        const byDay = new Map();
+        entries.forEach((e) => byDay.set(new Date(e.t).toISOString().slice(0, 10), e));
+        const daily = Array.from(byDay.values());
+        if (daily.length < 2) return null;
+        logCache = daily;
+        return daily;
       })
       .catch(() => { logPromise = null; return null; });
     return logPromise;
@@ -1119,6 +1130,84 @@ window.TecnoWorldMap = (() => {
 
   // The date being played sits in the counters line above the map, right after the countries counter
   // (23/12/2026, Alexandre). #world-detail below the map keeps its normal hint text.
+  // Fixed horizontal slots (23/12/2026, Alexandre): before playback, reserve for visits, countries and date
+  // the width of their widest value (largest counts, singular/plural labels, every day label), so nothing
+  // moves horizontally while the numbers and the date change. Numbers use tabular figures.
+  let slotWidths = null;
+  let measureBox = null;
+  function measureWidth(sample, like) {
+    if (!measureBox) {
+      measureBox = document.createElement("span");
+      measureBox.setAttribute("aria-hidden", "true");
+      measureBox.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;pointer-events:none;inset-inline-start:-9999px;top:0;";
+      document.body.appendChild(measureBox);
+    }
+    const cs = getComputedStyle(like);
+    measureBox.style.font = cs.font;
+    measureBox.style.fontVariantNumeric = "tabular-nums";
+    measureBox.style.letterSpacing = cs.letterSpacing;
+    measureBox.innerHTML = "";
+    measureBox.appendChild(sample);
+    return measureBox.getBoundingClientRect().width;
+  }
+  function statSample(value, label, strongLike) {
+    const s = document.createElement("span");
+    const st = document.createElement("strong");
+    const sc = getComputedStyle(strongLike);
+    st.style.font = sc.font;
+    st.style.marginInlineEnd = sc.marginInlineEnd;
+    st.style.fontVariantNumeric = "tabular-nums";
+    st.textContent = fmt(value);
+    s.appendChild(st);
+    s.appendChild(document.createTextNode(label));
+    return s;
+  }
+  function lockStatsSlots(frames, live) {
+    const totalEl = statsRow.querySelector(".world-stat-total");
+    const cBtn = statsRow.querySelector(".world-countries-btn");
+    if (!totalEl || !cBtn) { slotWidths = null; return; }
+    const strongT = totalEl.querySelector("strong") || totalEl;
+    const strongC = cBtn.querySelector("strong") || cBtn;
+    let maxTotal = live ? totalOf(live) : 0;
+    let maxCountries = live ? visitedCountOf(live) : 0;
+    frames.forEach((f) => { maxTotal = Math.max(maxTotal, totalOf(f.stats)); maxCountries = Math.max(maxCountries, visitedCountOf(f.stats)); });
+    const labelSet = (key) => {
+      const out = [t("world." + key), t("world." + key + "One"), unit(maxTotal, key), unit(maxCountries, key), unit(1, key), unit(2, key)];
+      return out.filter((x, i, arr) => typeof x === "string" && x.indexOf("world.") !== 0 && arr.indexOf(x) === i);
+    };
+    let wT = 0;
+    labelSet("totalVisits").forEach((lb) => {
+      wT = Math.max(wT, measureWidth(statSample(maxTotal, lb, strongT), totalEl), measureWidth(statSample(1, lb, strongT), totalEl));
+    });
+    let wC = 0;
+    labelSet("countriesLabel").forEach((lb) => {
+      wC = Math.max(wC, measureWidth(statSample(maxCountries, lb, strongC), cBtn), measureWidth(statSample(1, lb, strongC), cBtn));
+    });
+    const dateProbe = document.createElement("span");
+    dateProbe.className = "world-stat-date";
+    statsRow.appendChild(dateProbe);
+    let wD = 0;
+    frames.forEach((f) => { const sp = document.createElement("span"); sp.textContent = formatPlayDate(f.t); wD = Math.max(wD, measureWidth(sp, dateProbe)); });
+    dateProbe.remove();
+    // small safety margin: cloned measurements can be a few px short of the live rendering
+    slotWidths = { total: Math.ceil(wT) + 3, countries: Math.ceil(wC) + 4, date: Math.ceil(wD) + 3 };
+    applyStatsSlots();
+  }
+  function applyStatsSlots() {
+    if (!slotWidths || !tl) return;
+    statsRow.classList.add("world-stats-locked");
+    const totalEl = statsRow.querySelector(".world-stat-total");
+    const cWrap = statsRow.querySelector(".world-stat-countries");
+    if (totalEl) totalEl.style.minWidth = slotWidths.total + "px";
+    if (cWrap) cWrap.style.minWidth = slotWidths.countries + "px";
+    const d = statsRow.querySelector(".world-stat-date");
+    if (d) d.style.minWidth = slotWidths.date + "px";
+  }
+  function unlockStatsSlots() {
+    slotWidths = null;
+    if (statsRow) statsRow.classList.remove("world-stats-locked");
+  }
+
   function showPlayDate(ms) {
     let el = statsRow.querySelector(".world-stat-date");
     if (!el) {
@@ -1178,10 +1267,12 @@ window.TecnoWorldMap = (() => {
       });
     }
     showPlayDate(dateMs);
+    applyStatsSlots();
   }
 
   function restoreLiveAfterTimeline() {
     heatRefOverride = null;
+    unlockStatsSlots();
     detail.setAttribute("aria-live", "polite");
     const live = tl && tl.liveStats;
     tl = null;
@@ -1210,27 +1301,15 @@ window.TecnoWorldMap = (() => {
     const s = tl;
     s.raf = null;
     const elapsed = s.elapsed + (now - s.lastNow);
-    const frac = Math.min(1, elapsed / s.duration);
-    let vt = s.t0 + (s.t1 - s.t0) * frac;
-    let dateMs = vt;
-    let frame;
-    if (s.reduced) {
-      // reduced motion: discrete steps, one per day, no interpolation
-      const dayIdx = Math.floor(elapsed / MS_PER_DAY);
-      vt = Math.min(s.t1, s.t0 + dayIdx * DAY_MS);
-      dateMs = vt;
-      frame = snapshotAt(s.entries, vt);
-    } else {
-      frame = frameAt(s.entries, vt);
+    const frames = s.entries;
+    const idx = Math.min(frames.length - 1, Math.floor(elapsed / MS_PER_DAY));
+    if (idx !== s.idx) {
+      s.idx = idx;
+      renderTimelineFrame(frames[idx].stats, frames[idx].t);
     }
-    const key = JSON.stringify(frame) + "|" + formatPlayDate(dateMs);
-    if (key !== s.lastKey) {
-      s.lastKey = key;
-      renderTimelineFrame(frame, dateMs);
-    }
-    if (frac >= 1) {
-      s.finished = true;
-      s.timer = setTimeout(() => { if (tl === s) restoreLiveAfterTimeline(); }, END_HOLD_MS);
+    if (elapsed >= frames.length * MS_PER_DAY) {
+      // last day has been shown for its 2 s: back to the normal live view
+      restoreLiveAfterTimeline();
       return;
     }
     s.raf = requestAnimationFrame(timelineTick);
@@ -1279,15 +1358,14 @@ window.TecnoWorldMap = (() => {
     setActive(null);   // the hint line below the map keeps its normal text during playback
     const t0 = entries[0].t;
     const t1 = entries[entries.length - 1].t;
-    const days = Math.max(0, (t1 - t0) / DAY_MS);
     const reduced = reduceMotion();
-    const duration = reduced ? Math.max(MIN_PLAY_MS, (Math.floor(days) + 1) * MS_PER_DAY) : Math.max(MIN_PLAY_MS, days * MS_PER_DAY);
     let maxFinal = 0;
     const lastC = entries[entries.length - 1].stats.countries;
     Object.keys(lastC).forEach((iso) => { maxFinal = Math.max(maxFinal, visitsOf(entries[entries.length - 1].stats, iso)); });
     if (stats && stats.countries) Object.keys(stats.countries).forEach((iso) => { maxFinal = Math.max(maxFinal, visitsOf(stats, iso)); });
     heatRefOverride = maxFinal;
-    tl = { loading: false, liveStats: tl.liveStats, entries, t0, t1, duration, reduced, elapsed: 0, lastNow: 0, paused: false, finished: false, raf: null, timer: null, lastKey: "" };
+    lockStatsSlots(entries, tl.liveStats);
+    tl = { loading: false, liveStats: tl.liveStats, entries, t0, t1, reduced, idx: -1, elapsed: 0, lastNow: 0, paused: false, finished: false, raf: null, timer: null, lastKey: "" };
     startTimelineLoop();
   }
 

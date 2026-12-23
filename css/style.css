@@ -5311,3 +5311,100 @@ a.coming-banner { display: block; cursor: pointer; }
   .world-stats-bar .world-stats-row strong { font-size: 0.95rem; margin-inline-end: 0.2rem; }
   .world-stats-bar .world-stat-date { font-size: 0.68rem; }
 }
+
+/* --- World map timeline: fixed slots for visits / countries / date so nothing shifts horizontally (23/12/2026, Alexandre) --- */
+.world-stats-row.world-stats-locked .world-stat-total,
+.world-stats-row.world-stats-locked .world-stat-countries,
+.world-stats-row.world-stats-locked .world-stat-date {
+  display: inline-block;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+.world-stats-row.world-stats-locked strong,
+.world-stats-row.world-stats-locked .world-stat-date {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- World map modal, per Alexandre (23/12/2026): Play, (i) and close together on the title line, same circle size;
+   right edge of the close button on the right edge of the map; one shared left/right axis for title, counters,
+   map, hint and language flags (phones included, map stays wide but on the same axis). --- */
+.world-modal-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-inline-end: 0;
+}
+.world-modal-head h2 {
+  min-width: 0;
+}
+.world-head-actions {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.world-head-actions .world-stats-actions {
+  margin-inline-start: 0;
+}
+.world-head-actions .world-play-btn,
+.world-head-actions .world-info-btn,
+.world-head-actions .world-modal-close {
+  position: relative;
+  top: auto;
+  inset-inline-end: auto;
+  width: 30px;
+  height: 30px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.world-head-actions .world-modal-close {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.world-head-actions .world-info-btn {
+  font-size: 0.9rem;
+}
+.world-head-actions .world-play-icon {
+  width: 15px;
+  height: 15px;
+}
+.world-head-actions .world-play-btn::after,
+.world-head-actions .world-info-btn::after {
+  inset: -4px;
+}
+.world-modal-head > .world-privacy-tip {
+  top: calc(100% + 6px);
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  width: min(340px, 100%);
+  z-index: 7;
+}
+@media (max-width: 640px) {
+  .world-modal-panel { padding-left: 0.35rem; padding-right: 0.35rem; }
+  .world-map-wrap {
+    margin-left: 0;
+    margin-right: 0;
+    border-left: 1px solid rgba(255, 193, 77, 0.16);
+    border-right: 1px solid rgba(255, 193, 77, 0.16);
+    border-radius: var(--radius-md);
+  }
+  .world-head-actions { gap: 0.4rem; }
+  .world-head-actions .world-play-btn,
+  .world-head-actions .world-info-btn,
+  .world-head-actions .world-modal-close {
+    width: 28px;
+    height: 28px;
+  }
+  .world-head-actions .world-play-icon { width: 14px; height: 14px; }
+}
+html[dir="rtl"] .world-head-actions .world-modal-close { left: auto; right: auto; }
+@media (max-width: 400px) {
+  /* keep the title on one line beside the three round buttons */
+  .world-modal-head h2 { font-size: 1.2rem; }
+}
