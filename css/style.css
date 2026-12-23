@@ -5178,11 +5178,12 @@ a.coming-banner { display: block; cursor: pointer; }
 .world-hint-row .world-play-btn + .world-info {
   margin-inline-start: 0.15rem;
 }
-/* Date being played, shown in the reserved hint line under the map */
-.world-detail.world-timeline-date {
+/* Date being played, shown in the counters line above the map, after the countries counter (23/12/2026) */
+.world-stats-row .world-stat-date {
   color: var(--gold);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 .world-hint-actions {
   flex: 0 0 auto;
@@ -5239,4 +5240,28 @@ a.coming-banner { display: block; cursor: pointer; }
     border-right: 0;
     border-radius: 0;
   }
+}
+
+/* --- World map: play + (i) buttons moved to the top inline-end corner of the map, tooltip opens downward (23/12/2026, Alexandre) ---
+   The controls and the privacy tooltip live in .world-map-stage (outside the overflow-hidden map wrapper),
+   so the tooltip is never clipped and can extend below the map on small phones. */
+.world-map-stage {
+  position: relative;
+}
+.world-map-controls {
+  position: absolute;
+  z-index: 5;
+  top: 8px;
+  inset-inline-end: 8px;
+}
+.world-map-stage > .world-privacy-tip {
+  top: 34px;
+  inset-inline-start: auto;
+  inset-inline-end: 8px;
+  width: min(340px, calc(100% - 16px));
+  z-index: 7;
+}
+@media (max-width: 640px) {
+  .world-map-controls { top: 6px; inset-inline-end: 6px; }
+  .world-map-stage > .world-privacy-tip { top: 32px; inset-inline-end: 6px; width: min(340px, calc(100% - 12px)); }
 }

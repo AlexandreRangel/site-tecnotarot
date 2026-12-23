@@ -1117,11 +1117,17 @@ window.TecnoWorldMap = (() => {
     }
   }
 
+  // The date being played sits in the counters line above the map, right after the countries counter
+  // (23/12/2026, Alexandre). #world-detail below the map keeps its normal hint text.
   function showPlayDate(ms) {
-    detail.classList.remove("world-lang-prompt-new");
-    detail.classList.add("world-timeline-date");
+    let el = statsRow.querySelector(".world-stat-date");
+    if (!el) {
+      el = document.createElement("span");
+      el.className = "world-stat-date";
+      statsRow.appendChild(el);
+    }
     const txt = formatPlayDate(ms);
-    if (detail.textContent !== txt) detail.textContent = txt;
+    if (el.textContent !== txt) el.textContent = txt;
   }
 
   // Frame between two hourly snapshots: counts interpolated linearly and rounded, so counters and colours move smoothly.
@@ -1176,7 +1182,6 @@ window.TecnoWorldMap = (() => {
 
   function restoreLiveAfterTimeline() {
     heatRefOverride = null;
-    detail.classList.remove("world-timeline-date");
     detail.setAttribute("aria-live", "polite");
     const live = tl && tl.liveStats;
     tl = null;
@@ -1271,7 +1276,7 @@ window.TecnoWorldMap = (() => {
     endWhatsNew();
     closeTips(null);
     delete detail.dataset.pinned;
-    detail.setAttribute("aria-live", "off");
+    setActive(null);   // the hint line below the map keeps its normal text during playback
     const t0 = entries[0].t;
     const t1 = entries[entries.length - 1].t;
     const days = Math.max(0, (t1 - t0) / DAY_MS);
