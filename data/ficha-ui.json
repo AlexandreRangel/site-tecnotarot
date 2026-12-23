@@ -32,7 +32,7 @@
     "drawError": "The card could not be drawn right now. Please try again in a moment."
   },
   "pt-BR": {
-    "kicker": "Carta única",
+    "kicker": "Uma carta",
     "headings": {
       "about": "Sobre a carta",
       "lightShadow": "Luz e sombra",
@@ -64,7 +64,7 @@
     "drawError": "Não foi possível tirar a carta agora. Tente de novo em instantes."
   },
   "es": {
-    "kicker": "Carta única",
+    "kicker": "Una carta",
     "headings": {
       "about": "Sobre la carta",
       "lightShadow": "Luz y sombra",

@@ -13,7 +13,7 @@
   "nav": {
     "showcase": "3Dパララックス",
     "dailyDraw": "今日の一枚",
-    "sound": "絶えず変化し続ける終わりのないアンビエント音楽",
+    "sound": "音楽",
     "decks": "デッキ",
     "app": "アプリの魅力",
     "author": "アーティスト",
@@ -22,46 +22,46 @@
     "skip_to_content": "コンテンツへスキップ"
   },
   "hero": {
-    "eyebrow": "アーティストが描くインタラクティブ・タロット\n3Dパララックスのカードと\n絶えず変化し続ける終わりのないアンビエント音楽",
+    "eyebrow": "アーティストが描くインタラクティブ・タロット",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot：コンピュテーショナル・アートの先駆者 Alexandre Rangel による、スマートフォンとデスクトップのためのアーティストのタロット。広告なし、サブスクなしの無料アプリです。スマートフォンを動かすと、カードに3Dの奥行きが生まれます。デッキごとに専用の絶えず変化し続ける終わりのないアンビエント音楽が流れます。iOS・Android・Mac・Windows で近日公開（2027年1月1日）！",
+    "lead": "カードを動かすと、3Dのレイヤーが開いていきます。デッキごとに専用の絶えず変化し続ける終わりのないアンビエント音楽が流れます。コンピュテーショナル・アートの先駆者 Alexandre Rangel によるアプリで、78枚そろった3つのデッキを収録しています。",
     "ctaDownload": "アプリをダウンロード",
     "ctaDraw": "いま一枚引く",
     "ctaShowcase": "3Dデッキを見る",
     "badgeFree": "無料アプリ",
     "badgeNoAds": "広告なし",
     "badgeNoSub": "サブスクなし",
-    "dlPanelTitle": "アプリをダウンロード · 2027年1月1日公開予定",
+    "dlPanelTitle": "2027年1月1日公開 · スマートフォンとパソコンで無料",
     "logoPlay": "アニメーションするパーティクルロゴを再生",
     "logoPause": "アニメーションするパーティクルロゴを一時停止"
   },
   "showcase": {
     "eyebrow": "アプリのエンジンをそのままライブで",
-    "title": "絶えず変化し続ける終わりのないアンビエント音楽付きの3Dカード",
-    "subtitle": "カーソルを動かすか、タップまたはクリックすると、各カードの中の奥行きの層がずれていきます。すべてのカードは独立した複数のビジュアルレイヤーで構成され、30言語にローカライズされた動的なリーディング付きです。",
+    "title": "すべてのカードに奥行きがある",
+    "subtitle": "すべてのカードは独立したレイヤーでできています。カーソルや指をカードの上で動かすと、奥行きが現れるのがわかります。30言語でのリーディング。",
     "gyroEnable": "スマートフォンのジャイロスコープを有効にする",
     "gyroActive": "ジャイロスコープ作動中 — スマートフォンを傾けてみてください",
     "gyroHint": "カードにカーソルを重ねるかドラッグして、奥行きの層を感じてください",
     "cardBauhausTag": "収録デッキ",
-    "cardBauhausDesc": "Bauhaus デッキより、多層的な幾何学コンポジション（収録デッキ）",
+    "cardBauhausDesc": "Bauhaus デッキ · アプリに収録",
     "cardGaiaTag": "収録デッキ",
-    "cardGaiaDesc": "「自然の女神」デッキより、光あふれる植物の奥行き（収録デッキ）",
+    "cardGaiaDesc": "「自然の女神」デッキ · アプリに収録",
     "cardAlienTag": "追加デッキ",
     "cardAlienDesc": "「エイリアン」デッキより、異星の植物のレイヤー",
     "langsPhrase": "30言語",
     "langsColLanguage": "言語",
-    "langsColUsers": "ユーザー"
+    "langsColUsers": "世界各地で"
   },
   "daily": {
-    "eyebrow": "ウェブ体験版\nBauhaus デッキ全体",
+    "eyebrow": "今すぐ試す",
     "title": "今日の一枚を引く",
-    "subtitle": "全78枚の Bauhaus デッキを、このテーブルの上でそのまま体験できます。3Dパララックスのレイヤーと、30言語すべてでリアルタイムに切り替わるタイトル付き。ウェブ版では1日に1枚引くことができます。",
+    "subtitle": "Bauhaus デッキの78枚すべてがテーブルに並んでいます。1枚引いて、ここで読み解きましょう。",
     "backPrompt": "デッキをタップして、今日の Bauhaus カードを開きましょう",
     "drawButton": "今日の一枚を引く",
     "drawnBadge": "今日のカード",
     "limitNotice": "今日のウェブ版カードはすでに引かれました。",
     "teaserCtaTitle": "リーディングの全文を読みたいですか？",
-    "teaserCtaBody": "完全版の無料アプリをダウンロードすると、限定デッキ、絶えず変化し続ける終わりのないアンビエント音楽、引いたカードの履歴などをご利用いただけます！",
+    "teaserCtaBody": "続きはアプリで：各カードの完全なリーディング、回数無制限のドロー、引いたカードすべての履歴。",
     "teaserCtaButton": "完全版アプリをダウンロード",
     "majorArcana": "大アルカナ",
     "minorArcana": "小アルカナ",
@@ -72,24 +72,24 @@
     "title": "絶えず変化し続ける終わりのないアンビエント音楽と空間オーディオ",
     "subtitle": "Alexandre Rangel によるオリジナル作品——決して繰り返すことなく、それぞれのデッキとその瞬間のムードに合わせてリアルタイムに形づくられる、絶えず変化し続ける終わりのないアンビエント音楽。空間オーディオは、ヘッドホンなしでもスマートフォンやノートパソコンのスピーカーで温かく響きます。",
     "bauhausLiveBadge": "ブラウザでライブ再生 — WEB AUDIO エンジン",
-    "bauhausLiveTitle": "Bauhaus デッキ アンビエント音楽",
-    "bauhausLiveDesc": "Alexandre Rangel が Bauhaus デッキのためにライブで作曲した、絶えず変化し続ける終わりのないアンビエント音楽、絶えず移ろう大気のサウンドスケープは決して同じ繰り返しをせず、デッキと、その瞬間のムードに呼応します。",
-    "playLive": "絶えず変化し続ける終わりのないアンビエント音楽を再生",
-    "stopLive": "絶えず変化し続ける終わりのないアンビエント音楽を一時停止",
+    "bauhausLiveTitle": "Bauhaus デッキを聴く",
+    "bauhausLiveDesc": "ミニマルで十二音的、ブラウザでライブ再生。",
+    "playLive": "音楽を再生",
+    "stopLive": "音楽を一時停止",
     "liveStatusIdle": "準備完了 — クリックして Bauhaus のサウンドスケープをライブ再生",
     "liveStatusPlaying": "Web Audio でライブ再生中…",
     "spatialNote": "空間的なステレオ音場 — スピーカーでもクリアに響き、ヘッドホンは不要です。"
   },
   "decks": {
     "eyebrow": "広がり続けるコレクション",
-    "title": "3つの収録デッキ... そして、集めていく新しい世界",
-    "subtitle": "アプリは無料で、78枚そろった3つのデッキを収録しています。アーティストが手がけた追加デッキをアプリ内でコレクションして、インディペンデントなコンピュテーショナル・アートを応援してください。買い切りで、サブスクはありません。",
+    "title": "3つのデッキを収録。集めていく新しい世界。",
+    "subtitle": "まずは3つの完全なデッキから。別の世界が欲しくなったら、心惹かれるデッキだけをアプリ内で購入できます。",
     "tierIncluded": "アプリに無料で収録されたデッキ",
     "tierIncludedSub": "Tecno Tarot をインストールした瞬間から、オフラインで使えます。",
     "tierReleased": "購入できる追加デッキ",
     "tierReleasedSub": "専用の3Dパララックスと終わりなく続くアンビエント・サウンドトラックを備えた、78枚のオリジナルの世界。",
     "tierUpcoming": "次のデッキのリリース",
-    "chineseRelease": "リリース 2027年1月1日",
+    "chineseRelease": "2027年1月1日",
     "cardsCount": "78枚",
     "previewPlay": "音楽を試聴",
     "previewPause": "プレビューを一時停止",
@@ -97,9 +97,9 @@
     "appleUniversal": "Apple デバイスでは、追加デッキはユニバーサル購入に対応し、iPhone・iPad・Mac でご利用いただけます。"
   },
   "advantages": {
-    "eyebrow": "無料アプリ",
-    "title": "Tecno Tarot アプリをダウンロードする理由",
-    "subtitle": "ウェブサイトでは、プロジェクトへの窓として1日1枚の Bauhaus カードを提供しています。無料アプリなら、瞑想的なテーブルのすべてを、ポケットとデスクトップに。",
+    "eyebrow": "ダウンロードする理由",
+    "title": "ここでは1枚。アプリではテーブル全体。",
+    "subtitle": "無制限のドロー、完全なリーディング、コレクションのすべてを、オフラインでも。",
     "items": [
       {
         "title": "1日の回数制限なし",
@@ -111,7 +111,7 @@
       },
       {
         "title": "スマホのジャイロで動く本格3D",
-        "body": "端末のモーションセンサーが、スマホを傾けるたびに描かれたすべてのレイヤーをなめらかに動かします。"
+        "body": "端末のモーションセンサーが、スマホを傾けるたびにすべてのレイヤーをなめらかに動かします。"
       },
       {
         "title": "全デッキ・全カードの解説を収録",
@@ -122,18 +122,18 @@
         "body": "機内でも圏外でも使えます。広告なし、トラッキングなし、サブスクリプションなし。"
       },
       {
-        "title": "終わりなく広がるサウンドスケープ",
-        "body": "デッキごとに、空間オーディオで広がる、絶えず変化し続ける終わりのないアンビエント音楽が流れます。"
+        "title": "集めていくデッキ",
+        "body": "アプリ内で買い切りの新しいデッキを追加できます。"
       }
     ],
     "comingSoonBanner": "2027年1月1日、\niOS・Android・Mac・Windows 向け。",
     "algorithmTitle": "カード選択のための専用アルゴリズム",
-    "algorithmText": "Tecno Tarotアプリのために専用に開発された抽選アルゴリズムは、生年月日、月の満ち欠け、その日の正確な時刻、スマートフォンのジャイロスコープの読み取りなどの情報を組み合わせ、根拠に基づいた専用のドローを生み出します。処理はすべてお使いの端末内で行われます。"
+    "algorithmText": "あなたの今この瞬間とつながるドロー。Tecno Tarot の専用アルゴリズムが、生年月日、月の満ち欠け、正確な時刻、スマートフォンのジャイロスコープなどの情報を組み合わせます。処理はすべてお使いの端末内で行われます。"
   },
   "author": {
     "eyebrow": "制作者",
     "title": "Alexandre Rangel",
-    "bio1": "Tecno Tarot は、コンピュテーショナル・アートの先駆者でありソフトウェア発明家である Alexandre Rangel が構想し、制作しました。",
+    "bio1": "コンピュテーショナル・アートの先駆者、ソフトウェア発明家、Tecno Tarot の制作者。",
     "bio2": "ブラジリアの Quase-Cinema Lab により開発。詩的なインターフェース、オーディオビジュアル楽器、インタラクティブ・ソフトウェアに取り組むインディペンデント・スタジオです。",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
@@ -143,8 +143,8 @@
     "support": "サポート＆プレス",
     "privacy": "プライバシーポリシー",
     "rights": "© Quase-Cinema Lab LTDA",
-    "whosUsing": "Users",
-    "note": "Tecno Tarot — iOS・Android・Mac・Windows 向けの無料アプリ。近日公開。"
+    "whosUsing": "世界各地で",
+    "note": "iOS・Android・Mac・Windows 向けの無料アプリ。"
   },
   "world": {
     "openLabel": "世界の Tecno Tarot · 30言語",
@@ -168,26 +168,26 @@
     "whatsNewMore": "他 +{n}"
   },
   "waitlist": {
-    "title": "登録して、リリース時と新しいデッキの登場時に通知を受け取る",
-    "emailLabel": "Your email",
-    "nameLabel": "First name (optional)",
-    "langLabel": "Email language",
-    "submit": "Join the list",
-    "sending": "Sending...",
-    "consent": "Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.",
-    "success": "You're in! Check your email to confirm your subscription.",
-    "invalidEmail": "Please enter a valid email address."
+    "title": "公開日にメールで知らせてほしい",
+    "emailLabel": "メールアドレス",
+    "nameLabel": "お名前（任意）",
+    "langLabel": "メールの言語",
+    "submit": "リストに登録",
+    "sending": "送信中...",
+    "consent": "1月1日の公開のお知らせと、新しい Tecno Tarot デッキの情報をお届けします。スパムは送りません。ワンクリックで配信停止できます。",
+    "success": "登録を受け付けました！メールを確認して登録を完了してください。",
+    "invalidEmail": "有効なメールアドレスを入力してください。"
   },
   "a11y": {
-    "home": "Tecno Tarot home",
-    "primaryNav": "Primary",
-    "selectLanguage": "Select language",
-    "appHighlights": "App highlights",
-    "showcaseBauhaus": "Bauhaus Deck 3D parallax card",
-    "showcaseGoddesses": "Nature Goddesses 3D parallax card",
-    "dailyDeck": "Draw your daily Bauhaus tarot card",
-    "dailyDrawn": "Your drawn Bauhaus 3D parallax card",
-    "cardReading": "Card reading",
-    "musicVolume": "Ever-changing infinite ambient music volume"
+    "home": "Tecno Tarot ホーム",
+    "primaryNav": "メインナビゲーション",
+    "selectLanguage": "言語を選択",
+    "appHighlights": "アプリの特徴",
+    "showcaseBauhaus": "Bauhaus デッキの3Dパララックスカード",
+    "showcaseGoddesses": "「自然の女神」デッキの3Dパララックスカード",
+    "dailyDeck": "Bauhaus デッキから今日のカードを引く",
+    "dailyDrawn": "あなたが引いた Bauhaus デッキの3Dパララックスカード",
+    "cardReading": "カードのリーディング",
+    "musicVolume": "絶えず変化し続ける終わりのないアンビエント音楽の音量"
   }
 }

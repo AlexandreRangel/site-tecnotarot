@@ -154,16 +154,16 @@
     <!-- Sticky Navigation + 30-Language Dropdown -->
     <header class="topbar">
       <div class="container topbar-inner">
-        <a class="brand-mark" href="#top" data-i18n-aria="a11y.home" aria-label="Tecno Tarot home">
+        <a class="brand-mark" href="#top" data-i18n-aria="a11y.home" aria-label="Beranda Tecno Tarot">
           <img src="/assets/favicon.png" alt="" width="34" height="34">
           <span>Tecno Tarot</span>
         </a>
 
-        <nav aria-label="Primary" class="nav-desktop" data-i18n-aria="a11y.primaryNav">
+        <nav aria-label="Navigasi utama" class="nav-desktop" data-i18n-aria="a11y.primaryNav">
           <ul class="nav-links">
             <li><a href="#showcase" data-i18n="nav.showcase">3D Paralaks</a></li>
             <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Kartu Harian</a></li>
-            <li><a href="#sound" data-i18n="nav.sound">Musik Ambient Tanpa Akhir yang Terus Berubah</a></li>
+            <li><a href="#sound" data-i18n="nav.sound">Musik</a></li>
             <li><a href="#decks" data-i18n="nav.decks">Dek</a></li>
             <li><a href="#app" data-i18n="nav.app">Mengapa Aplikasinya</a></li>
             <li><a href="#author" data-i18n="nav.author">Sang Seniman</a></li>
@@ -180,7 +180,7 @@
             <ul>
               <li><a href="#showcase" data-i18n="nav.showcase">3D Paralaks</a></li>
               <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Kartu Harian</a></li>
-              <li><a href="#sound" data-i18n="nav.sound">Musik Ambient Tanpa Akhir yang Terus Berubah</a></li>
+              <li><a href="#sound" data-i18n="nav.sound">Musik</a></li>
               <li><a href="#decks" data-i18n="nav.decks">Dek</a></li>
               <li><a href="#app" data-i18n="nav.app">Mengapa Aplikasinya</a></li>
               <li><a href="#author" data-i18n="nav.author">Sang Seniman</a></li>
@@ -195,7 +195,7 @@
             <span class="lang-btn-code" aria-hidden="true">EN</span>
             <span class="caret" aria-hidden="true">▾</span>
           </button>
-          <div class="lang-menu" id="lang-menu" role="listbox" data-i18n-aria="a11y.selectLanguage" aria-label="Select language"></div>
+          <div class="lang-menu" id="lang-menu" role="listbox" data-i18n-aria="a11y.selectLanguage" aria-label="Pilih bahasa"></div>
         </div>
       </div>
     </header>
@@ -205,14 +205,12 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div>
-            <span class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">TAROT INTERAKTIF KARYA SENIMAN
-KARTU 3D PARALAKS DENGAN
-MUSIK AMBIENT TANPA AKHIR YANG TERUS BERUBAH</span>
+            <span class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">TAROT INTERAKTIF KARYA SENIMAN</span>
             <h1 data-i18n="hero.title">Tecno Tarot</h1>
-            <p class="hero-lead" data-i18n="hero.lead">Tecno Tarot: tarot karya seniman untuk ponsel dan desktop oleh Alexandre Rangel, pelopor seni komputasional. Aplikasi gratis, tanpa iklan, tanpa langganan. Kartu mendapat kedalaman 3D saat Anda menggerakkan ponsel. Setiap dek memiliki musik ambient tanpa akhir yang terus berubah sendiri. Segera hadir di iOS, Android, Mac, dan Windows (1 Januari 2027)!</p>
+            <p class="hero-lead" data-i18n="hero.lead">Gerakkan sebuah kartu dan kartu itu terbuka dalam lapisan 3D. Setiap dek memainkan musik ambient tanpa akhir yang terus berubah miliknya sendiri. Aplikasi dari pelopor seni komputasional Alexandre Rangel, dengan tiga dek lengkap 78 kartu termasuk di dalamnya.</p>
             <!-- Download panel: 4 platforms always visible. At launch, set each href to its store URL (or data/stores.json). -->
             <div class="dl-panel" id="download">
-              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">Unduh aplikasinya</span><span class="dl-head-line dl-head-date">Hadir 1 Januari 2027</span></span></p>
+              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">Hadir 1 Januari 2027</span><span class="dl-head-line dl-head-date">Gratis di ponsel dan komputer</span></span></p>
               <div class="dl-grid" role="group" aria-labelledby="dl-panel-title">
                 <a class="dl-platform" href="#waitlist" data-open-waitlist data-platform="ios" aria-describedby="app-coming-note">
                   <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="1.8" width="11" height="20.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 4.4h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="19.6" r=".75" fill="currentColor"/></svg></span>
@@ -232,28 +230,28 @@ MUSIK AMBIENT TANPA AKHIR YANG TERUS BERUBAH</span>
                 </a>
               </div>
             </div>
-            <ul class="hero-trust" data-i18n-aria="a11y.appHighlights" aria-label="App highlights">
+            <ul class="hero-trust" data-i18n-aria="a11y.appHighlights" aria-label="Keunggulan aplikasi">
               <li data-i18n="hero.badgeFree">Aplikasi gratis</li>
               <li data-i18n="hero.badgeNoAds">Tanpa iklan</li>
               <li data-i18n="hero.badgeNoSub">Tanpa langganan</li>
             </ul>
             <!-- Waitlist / newsletter (Brevo, Lista #3): native form, submitted via js/waitlist.js. -->
             <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
-              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron waitlist-mail" aria-hidden="true"><svg viewBox="0 0 20 16" width="17" height="14" focusable="false"><rect x="1.2" y="1.6" width="17.6" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 3.1 10 9.1l7.8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.title">Berlangganan untuk dikabari saat peluncuran dan saat deck baru hadir</span></button></h2>
+              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron waitlist-mail" aria-hidden="true"><svg viewBox="0 0 20 16" width="17" height="14" focusable="false"><rect x="1.2" y="1.6" width="17.6" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 3.1 10 9.1l7.8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.title">Kirimi saya email pada hari peluncuran</span></button></h2>
               <div class="waitlist-body" id="waitlist-body">
               <div class="waitlist-body-inner">
               <form class="waitlist-form" id="waitlist-form" action="https://65cb22f2.sibforms.com/serve/MUIFAH8GGxCokwI3TRAaB6E0MezBOXkl7VlU48_cj8u7FXrI8ATPy5O_6Yh2sej19r3iJaMkoPkd2Fp6nSvUua__tWpDE_ECwri4ALABk6RDBgpDVNegW7tSvHMfGpIRtWOgImctgqWbhNOJwuKuAocXpnuc7HBJJuZ64zhNvdHwlph1jEDDBN482osKOrRHhBjhr6ObFi0qHGNs6Q==" method="POST" novalidate>
                 <div class="waitlist-grid">
                   <div class="waitlist-field waitlist-field-email">
-                    <label class="waitlist-label" for="waitlist-email" data-i18n="waitlist.emailLabel">Your email</label>
-                    <input class="waitlist-input" id="waitlist-email" type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="Your email" data-i18n-placeholder="waitlist.emailLabel" aria-describedby="waitlist-error">
+                    <label class="waitlist-label" for="waitlist-email" data-i18n="waitlist.emailLabel">Email Anda</label>
+                    <input class="waitlist-input" id="waitlist-email" type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="Email Anda" data-i18n-placeholder="waitlist.emailLabel" aria-describedby="waitlist-error">
                   </div>
                   <div class="waitlist-field waitlist-field-name">
-                    <label class="waitlist-label" for="waitlist-name" data-i18n="waitlist.nameLabel">First name (optional)</label>
-                    <input class="waitlist-input" id="waitlist-name" type="text" name="FIRSTNAME" autocomplete="given-name" placeholder="First name (optional)" data-i18n-placeholder="waitlist.nameLabel">
+                    <label class="waitlist-label" for="waitlist-name" data-i18n="waitlist.nameLabel">Nama Anda (opsional)</label>
+                    <input class="waitlist-input" id="waitlist-name" type="text" name="FIRSTNAME" autocomplete="given-name" placeholder="Nama Anda (opsional)" data-i18n-placeholder="waitlist.nameLabel">
                   </div>
                   <div class="waitlist-field waitlist-field-lang">
-                    <label class="waitlist-label" for="waitlist-lang" data-i18n="waitlist.langLabel">Email language</label>
+                    <label class="waitlist-label" for="waitlist-lang" data-i18n="waitlist.langLabel">Bahasa email</label>
                     <select class="waitlist-input waitlist-select" id="waitlist-lang" name="LANGUAGE">
                 <option value="en">English</option>
                 <option value="pt-BR">Português (Brasil)</option>
@@ -287,7 +285,7 @@ MUSIK AMBIENT TANPA AKHIR YANG TERUS BERUBAH</span>
                 <option value="vi">Tiếng Việt</option>
                     </select>
                   </div>
-                  <button class="btn btn-primary waitlist-submit" type="submit"><span data-i18n="waitlist.submit">Join the list</span></button>
+                  <button class="btn btn-primary waitlist-submit" type="submit"><span data-i18n="waitlist.submit">Gabung ke daftar</span></button>
                 </div>
                 <!-- Brevo required hidden fields -->
                 <div class="waitlist-hp" aria-hidden="true">
@@ -297,9 +295,9 @@ MUSIK AMBIENT TANPA AKHIR YANG TERUS BERUBAH</span>
                 <input type="hidden" name="locale" value="id">
                 <input type="hidden" name="html_type" value="simple">
               </form>
-              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Please enter a valid email address.</p>
+              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Masukkan alamat email yang valid.</p>
               <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite" hidden></p>
-              <p class="waitlist-note"><span data-i18n="waitlist.consent">Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.</span> <a href="/privacy/" data-i18n="footer.privacy">Kebijakan Privasi</a></p>
+              <p class="waitlist-note"><span data-i18n="waitlist.consent">Terima pemberitahuan peluncuran 1 Januari dan kabar saat dek Tecno Tarot baru hadir. Tanpa spam, berhenti berlangganan dengan 1 klik.</span> <a href="/privacy/" data-i18n="footer.privacy">Kebijakan Privasi</a></p>
               </div>
               </div>
               <noscript><style>.waitlist-body{max-height:none !important;-webkit-mask-image:none !important;mask-image:none !important;cursor:auto !important}.waitlist-body-inner{visibility:visible !important}.waitlist-chevron{display:none !important}</style></noscript>
@@ -339,8 +337,8 @@ MUSIK AMBIENT TANPA AKHIR YANG TERUS BERUBAH</span>
       <section class="section" id="showcase">
         <div class="container">
           <div class="section-header centered">
-            <h2 data-i18n="showcase.title">Kartu 3D dengan musik ambient tanpa akhir yang terus berubah</h2>
-            <p class="section-subtitle" data-i18n="showcase.subtitle">Gerakkan kursor, ketuk atau klik untuk menggeser lapisan kedalaman di dalam setiap kartu. Setiap kartu disusun dari lapisan visual terpisah, dengan pembacaan dinamis yang dilokalkan dalam 30 bahasa.</p>
+            <h2 data-i18n="showcase.title">Setiap kartu punya kedalaman</h2>
+            <p class="section-subtitle" data-i18n="showcase.subtitle">Setiap kartu dibuat dari lapisan-lapisan terpisah. Gerakkan kursor atau jari di atasnya dan lihat kedalamannya muncul. Pembacaan dalam 30 bahasa.</p>
           </div>
 
           <div class="showcase-toolbar">
@@ -352,7 +350,7 @@ MUSIK AMBIENT TANPA AKHIR YANG TERUS BERUBAH</span>
           <div class="showcase-grid">
             <!-- 1. Bauhaus Showcase Card (00 The Fool) -->
             <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="Bauhaus Deck 3D parallax card">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="Kartu paralaks 3D Dek Bauhaus">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.068" data-overscan="1.18" src="/assets/showcase/bauhaus/l0.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="0.015" data-overscan="1.18" src="/assets/showcase/bauhaus/l1.webp" alt="" decoding="async">
@@ -367,13 +365,13 @@ MUSIK AMBIENT TANPA AKHIR YANG TERUS BERUBAH</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Komposisi geometris berlapis dari Dek Bauhaus (Dek Bawaan)</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Dek Bauhaus · Termasuk dalam aplikasi</p>
               </div>
             </div>
 
             <!-- 2. Nature Goddesses Showcase Card (03 The Empress) -->
             <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="Nature Goddesses 3D parallax card">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="Kartu paralaks 3D Dewi-Dewi Alam">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.045" data-overscan="1.14" src="/assets/showcase/gaia/bg.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="-0.018" data-overscan="1.14" src="/assets/showcase/gaia/mid.webp" alt="" decoding="async">
@@ -389,7 +387,7 @@ MUSIK AMBIENT TANPA AKHIR YANG TERUS BERUBAH</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Kedalaman botani yang bercahaya dari Dewi-Dewi Alam (Dek Bawaan)</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Dek Dewi-Dewi Alam · Termasuk dalam aplikasi</p>
               </div>
             </div>
 
@@ -424,10 +422,9 @@ MUSIK AMBIENT TANPA AKHIR YANG TERUS BERUBAH</span>
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">CUPLIKAN WEB
-DEK BAUHAUS LENGKAP</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">COBA SEKARANG</span>
             <h2 data-i18n="daily.title">Tarik kartu Anda hari ini</h2>
-            <p class="section-subtitle" data-i18n="daily.subtitle">Rasakan Dek Bauhaus lengkap 78 kartu langsung di atas meja, dengan lapisan 3D paralaks dan judul yang berganti seketika dalam 30 bahasa. Di web, Anda dapat menarik satu kartu per hari.</p>
+            <p class="section-subtitle" data-i18n="daily.subtitle">Ke-78 kartu Dek Bauhaus ada di atas meja. Tarik satu dan baca di sini.</p>
           </div>
 
           <div class="table-surface">
@@ -436,7 +433,7 @@ DEK BAUHAUS LENGKAP</span>
               <!-- Card slot -->
               <div class="daily-card-slot">
                 <div id="daily-back-wrap">
-                  <button type="button" class="deck-back-btn deck-stack" id="daily-deck-btn" data-i18n-aria="a11y.dailyDeck" aria-label="Draw your daily Bauhaus tarot card">
+                  <button type="button" class="deck-back-btn deck-stack" id="daily-deck-btn" data-i18n-aria="a11y.dailyDeck" aria-label="Tarik kartu harian Anda dari Dek Bauhaus">
                     <span class="deck-stack-card deck-stack-card--3" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--2" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--1" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
@@ -447,7 +444,7 @@ DEK BAUHAUS LENGKAP</span>
                 </div>
 
                 <div id="daily-reveal-wrap" class="hidden">
-                  <div class="parallax-card" id="daily-parallax-card" role="img" data-i18n-aria="a11y.dailyDrawn" aria-label="Your drawn Bauhaus 3D parallax card">
+                  <div class="parallax-card" id="daily-parallax-card" role="img" data-i18n-aria="a11y.dailyDrawn" aria-label="Kartu paralaks 3D yang Anda tarik dari Dek Bauhaus">
                     <div class="parallax-tilt"></div>
                   </div>
                   <p class="hint-text" style="text-align:center;margin:0.75rem 0 0;" data-i18n="daily.tiltHint">Gerakkan penunjuk, ketuk atau klik untuk menjelajahi lapisan 3D</p>
@@ -464,12 +461,12 @@ DEK BAUHAUS LENGKAP</span>
                 <div id="daily-panel-idle" aria-hidden="true"></div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <article class="ficha-paper" id="daily-ficha" data-i18n-aria="a11y.cardReading" aria-label="Card reading"></article>
+                  <article class="ficha-paper" id="daily-ficha" data-i18n-aria="a11y.cardReading" aria-label="Pembacaan kartu"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Anda sudah menarik kartu web hari ini.</div>
 
                   <div class="daily-cta-box daily-cta-discreet">
-                    <p data-i18n="daily.teaserCtaBody">Unduh aplikasi lengkap gratis untuk mengakses deck eksklusif, musik ambient tanpa akhir yang terus berubah, riwayat tarikan kartu, dan lainnya!</p>
+                    <p data-i18n="daily.teaserCtaBody">Lanjutkan di aplikasi: pembacaan lengkap setiap kartu, tarikan tanpa batas, dan riwayat semua kartu yang Anda tarik.</p>
                     <div>
                       <a class="btn btn-primary" id="daily-download-cta" href="#waitlist" data-open-waitlist data-i18n="daily.teaserCtaButton">Unduh aplikasi lengkap</a>
                     </div>
@@ -491,14 +488,14 @@ DEK BAUHAUS LENGKAP</span>
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Dek Bauhaus musik ambient</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Musik ambient tanpa akhir yang terus berubah, digubah secara langsung oleh Alexandre Rangel untuk Dek Bauhaus, lanskap suara beratmosfer yang terus berubah dan tak pernah berulang, merespons dek dan suasana saat itu.</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Dengarkan Dek Bauhaus</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Minimalis dan dua belas nada, langsung di peramban Anda.</p>
 
               <div class="audio-controls-row">
-                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Mulai musik ambient tanpa akhir yang terus berubah</span></button>
+                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Putar musik</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Ever-changing infinite ambient music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Volume musik ambient tanpa akhir yang terus berubah">
                 </label>
               </div>
             </div>
@@ -517,8 +514,8 @@ DEK BAUHAUS LENGKAP</span>
         <div class="container">
           <div class="section-header">
             <span class="eyebrow" data-i18n="decks.eyebrow">KOLEKSI YANG TERUS BERTAMBAH</span>
-            <h2 data-i18n="decks.title">Tiga dek bawaan... dan dunia baru untuk dikoleksi</h2>
-            <p class="section-subtitle" data-i18n="decks.subtitle">Aplikasi ini gratis dan dilengkapi tiga dek lengkap 78 kartu. Dukung seni komputasional independen dengan mengoleksi dek opsional karya seniman di dalam aplikasi — sekali beli, tanpa langganan.</p>
+            <h2 data-i18n="decks.title">Tiga dek termasuk. Dunia baru untuk dikoleksi.</h2>
+            <p class="section-subtitle" data-i18n="decks.subtitle">Mulailah dengan tiga dek lengkap. Saat ingin dunia lain, beli saja dek yang memanggil Anda, di dalam aplikasi.</p>
           </div>
 
           <div id="decks-catalog-root" aria-live="polite"></div>
@@ -529,22 +526,22 @@ DEK BAUHAUS LENGKAP</span>
       <section class="section" id="app">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="advantages.eyebrow">APLIKASI GRATIS</span>
-            <h2 id="app-heading" tabindex="-1" data-i18n="advantages.title">Mengapa mengunduh aplikasi Tecno Tarot?</h2>
-            <p class="section-subtitle" data-i18n="advantages.subtitle">Situs web ini menghadirkan satu kartu Bauhaus per hari sebagai jendela menuju proyek ini. Aplikasi gratisnya membawa meja kontemplatif yang utuh ke saku dan desktop Anda.</p>
+            <span class="eyebrow" data-i18n="advantages.eyebrow">MENGAPA MENGUNDUH</span>
+            <h2 id="app-heading" tabindex="-1" data-i18n="advantages.title">Di sini, satu kartu. Di aplikasi, seluruh meja.</h2>
+            <p class="section-subtitle" data-i18n="advantages.subtitle">Tarikan tanpa batas, pembacaan lengkap, dan seluruh koleksi Anda, bahkan saat offline.</p>
           </div>
 
           <article class="adv-card adv-algo" id="adv-algorithm">
             <h3 data-i18n="advantages.algorithmTitle">Algoritma eksklusif pemilihan kartu</h3>
-            <p data-i18n="advantages.algorithmText">Dikembangkan secara eksklusif untuk aplikasi Tecno Tarot, algoritma pengundian ini memadukan informasi seperti tanggal lahir, fase bulan, waktu yang tepat dalam sehari, dan pembacaan giroskop ponsel untuk membuat undian yang eksklusif dan berdasar, yang diproses secara lokal di perangkat Anda.</p>
+            <p data-i18n="advantages.algorithmText">Tarikan yang terhubung dengan momen Anda. Algoritma eksklusif Tecno Tarot menggabungkan informasi seperti tanggal lahir Anda, fase bulan, waktu yang tepat, dan giroskop ponsel. Semuanya diproses di perangkat Anda.</p>
           </article>
           <div class="adv-grid" id="adv-grid">
             <article class="adv-card"><h3>Tarikan kartu harian tanpa batas</h3><p>Tarik kartu sebanyak yang Anda mau setiap hari, dari semua deck yang Anda miliki, tanpa batas harian.</p></article>
             <article class="adv-card"><h3>Beragam susunan kartu tarot</h3><p>Satu kartu, susunan tiga kartu, tata letak bertema, dan riwayat setiap kartu yang pernah Anda tarik.</p></article>
-            <article class="adv-card"><h3>3D dengan giroskop ponsel sungguhan</h3><p>Sensor gerak bawaan perangkat menggeser setiap lapisan lukisan dengan mulus saat Anda memiringkan ponsel.</p></article>
+            <article class="adv-card"><h3>3D dengan giroskop ponsel sungguhan</h3><p>Sensor gerak bawaan perangkat menggeser setiap lapisan dengan mulus saat Anda memiringkan ponsel.</p></article>
             <article class="adv-card"><h3>Deck lengkap &amp; tafsir menyeluruh</h3><p>Baca tafsir berlapis yang lengkap untuk seluruh 78 kartu dalam 30 bahasa.</p></article>
             <article class="adv-card"><h3>100% offline &amp; privat</h3><p>Berjalan di pesawat maupun di tempat tanpa jaringan. Tanpa iklan, tanpa pelacakan, tanpa langganan.</p></article>
-            <article class="adv-card"><h3>Lanskap suara tanpa akhir yang penuh</h3><p>Setiap deck memainkan musik ambientnya sendiri yang tanpa akhir dan terus berubah, dengan pemutaran suara spasial.</p></article>
+            <article class="adv-card"><h3>Dek untuk dikoleksi</h3><p>Tambahkan dek baru dengan pembelian sekali bayar, langsung di aplikasi.</p></article>
           </div>
           <a class="coming-banner" id="app-coming-note" href="#waitlist" data-open-waitlist data-i18n="advantages.comingSoonBanner">1 Januari 2027 di
 iOS, Android, Mac, dan Windows.</a>
@@ -557,7 +554,7 @@ iOS, Android, Mac, dan Windows.</a>
           <div class="author-card">
             <div>
               <h2 data-i18n="author.title">Alexandre Rangel</h2>
-              <p class="section-subtitle" style="margin-bottom:1rem;" data-i18n="author.bio1">Tecno Tarot, digagas dan diciptakan oleh pelopor seni komputasional dan penemu perangkat lunak Alexandre Rangel.</p>
+              <p class="section-subtitle" style="margin-bottom:1rem;" data-i18n="author.bio1">Pelopor seni komputasional, penemu perangkat lunak, dan pencipta Tecno Tarot.</p>
               <p class="section-subtitle" data-i18n="author.bio2">Dikembangkan di Brasília oleh Quase-Cinema Lab, studio independen yang berfokus pada antarmuka puitis, instrumen audiovisual, dan perangkat lunak interaktif.</p>
             </div>
 
@@ -586,7 +583,7 @@ iOS, Android, Mac, dan Windows.</a>
               <path d="M2.3 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
               <path d="M11.7 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
             </svg>
-            <span class="world-globe-label" data-i18n="footer.whosUsing">Users</span>
+            <span class="world-globe-label" data-i18n="footer.whosUsing">Di seluruh dunia</span>
           </button>
           </div>
         </div>
@@ -601,7 +598,7 @@ iOS, Android, Mac, dan Windows.</a>
             <a href="/support/" data-i18n="footer.support">Dukungan &amp; Pers</a>
             <a href="/privacy/" data-i18n="footer.privacy">Kebijakan Privasi</a>
           </div>
-          <p class="footer-meta footer-note" data-i18n="footer.note">Tecno Tarot — Aplikasi gratis untuk iOS, Android, Mac, dan Windows. Segera hadir.</p>
+          <p class="footer-meta footer-note" data-i18n="footer.note">Aplikasi gratis untuk iOS, Android, Mac, dan Windows.</p>
         </div>
         <div class="footer-meta footer-rights">
           <span data-i18n="footer.rights">© Quase-Cinema Lab LTDA</span>
@@ -644,7 +641,7 @@ iOS, Android, Mac, dan Windows.</a>
   <script src="/js/daily-draw.js?v=20261222-mys72" defer></script>
   <script src="/js/reading-typography.js?v=20261221-mys37j" defer></script>
   <script src="/js/audio.js?v=20261222-mys72" defer></script>
-  <script src="/js/decks-catalog.js?v=20261222-mys72" defer></script>
+  <script src="/js/decks-catalog.js?v=20261223-mys73" defer></script>
   <script src="/js/world-map.js?v=20261222-mys57" defer></script>
   <script src="/js/langs-popup.js?v=20261221-mys43b" defer></script>
   <script src="/js/waitlist.js?v=20261222-mys72" defer></script>

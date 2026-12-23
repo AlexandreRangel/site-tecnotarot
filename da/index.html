@@ -154,16 +154,16 @@
     <!-- Sticky Navigation + 30-Language Dropdown -->
     <header class="topbar">
       <div class="container topbar-inner">
-        <a class="brand-mark" href="#top" data-i18n-aria="a11y.home" aria-label="Tecno Tarot home">
+        <a class="brand-mark" href="#top" data-i18n-aria="a11y.home" aria-label="Tecno Tarot forside">
           <img src="/assets/favicon.png" alt="" width="34" height="34">
           <span>Tecno Tarot</span>
         </a>
 
-        <nav aria-label="Primary" class="nav-desktop" data-i18n-aria="a11y.primaryNav">
+        <nav aria-label="Primær navigation" class="nav-desktop" data-i18n-aria="a11y.primaryNav">
           <ul class="nav-links">
             <li><a href="#showcase" data-i18n="nav.showcase">3D-parallakse</a></li>
             <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Dagens kort</a></li>
-            <li><a href="#sound" data-i18n="nav.sound">Endeløs ambient musik i stadig forandring</a></li>
+            <li><a href="#sound" data-i18n="nav.sound">Musik</a></li>
             <li><a href="#decks" data-i18n="nav.decks">Kortspil</a></li>
             <li><a href="#app" data-i18n="nav.app">Hvorfor appen</a></li>
             <li><a href="#author" data-i18n="nav.author">Kunstneren</a></li>
@@ -180,7 +180,7 @@
             <ul>
               <li><a href="#showcase" data-i18n="nav.showcase">3D-parallakse</a></li>
               <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Dagens kort</a></li>
-              <li><a href="#sound" data-i18n="nav.sound">Endeløs ambient musik i stadig forandring</a></li>
+              <li><a href="#sound" data-i18n="nav.sound">Musik</a></li>
               <li><a href="#decks" data-i18n="nav.decks">Kortspil</a></li>
               <li><a href="#app" data-i18n="nav.app">Hvorfor appen</a></li>
               <li><a href="#author" data-i18n="nav.author">Kunstneren</a></li>
@@ -195,7 +195,7 @@
             <span class="lang-btn-code" aria-hidden="true">EN</span>
             <span class="caret" aria-hidden="true">▾</span>
           </button>
-          <div class="lang-menu" id="lang-menu" role="listbox" data-i18n-aria="a11y.selectLanguage" aria-label="Select language"></div>
+          <div class="lang-menu" id="lang-menu" role="listbox" data-i18n-aria="a11y.selectLanguage" aria-label="Vælg sprog"></div>
         </div>
       </div>
     </header>
@@ -205,14 +205,12 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div>
-            <span class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">EN INTERAKTIV KUNSTNER-TAROT
-3D-PARALLAKSEKORT MED
-ENDELØS AMBIENT MUSIK I STADIG FORANDRING</span>
+            <span class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">EN INTERAKTIV KUNSTNER-TAROT</span>
             <h1 data-i18n="hero.title">Tecno Tarot</h1>
-            <p class="hero-lead" data-i18n="hero.lead">Tecno Tarot: en kunstners tarot til telefon og computer af computerkunstpioneren Alexandre Rangel. Gratis app uden reklamer og abonnement. Kortene får 3D-dybde, når du bevæger telefonen. Hvert kortspil har sin egen endeløse ambient musik i stadig forandring. Kommer snart til iOS, Android, Mac og Windows (01.01.2027)!</p>
+            <p class="hero-lead" data-i18n="hero.lead">Bevæg et kort, og det åbner sig i 3D-lag. Hvert kortspil spiller sin egen endeløse ambient musik i stadig forandring. En app af pioneren inden for computerkunst Alexandre Rangel, med tre komplette kortspil à 78 kort inkluderet.</p>
             <!-- Download panel: 4 platforms always visible. At launch, set each href to its store URL (or data/stores.json). -->
             <div class="dl-panel" id="download">
-              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">Download appen</span><span class="dl-head-line dl-head-date">Kommer 1. januar 2027</span></span></p>
+              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">Kommer 1. januar 2027</span><span class="dl-head-line dl-head-date">Gratis på telefon og computer</span></span></p>
               <div class="dl-grid" role="group" aria-labelledby="dl-panel-title">
                 <a class="dl-platform" href="#waitlist" data-open-waitlist data-platform="ios" aria-describedby="app-coming-note">
                   <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="1.8" width="11" height="20.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 4.4h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="19.6" r=".75" fill="currentColor"/></svg></span>
@@ -232,28 +230,28 @@ ENDELØS AMBIENT MUSIK I STADIG FORANDRING</span>
                 </a>
               </div>
             </div>
-            <ul class="hero-trust" data-i18n-aria="a11y.appHighlights" aria-label="App highlights">
+            <ul class="hero-trust" data-i18n-aria="a11y.appHighlights" aria-label="Appens højdepunkter">
               <li data-i18n="hero.badgeFree">Gratis app</li>
               <li data-i18n="hero.badgeNoAds">Ingen reklamer</li>
               <li data-i18n="hero.badgeNoSub">Intet abonnement</li>
             </ul>
             <!-- Waitlist / newsletter (Brevo, Lista #3): native form, submitted via js/waitlist.js. -->
             <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
-              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron waitlist-mail" aria-hidden="true"><svg viewBox="0 0 20 16" width="17" height="14" focusable="false"><rect x="1.2" y="1.6" width="17.6" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 3.1 10 9.1l7.8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.title">Tilmeld dig for at få besked ved lanceringen og når nye decks kommer</span></button></h2>
+              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron waitlist-mail" aria-hidden="true"><svg viewBox="0 0 20 16" width="17" height="14" focusable="false"><rect x="1.2" y="1.6" width="17.6" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 3.1 10 9.1l7.8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.title">Send mig en e-mail på lanceringsdagen</span></button></h2>
               <div class="waitlist-body" id="waitlist-body">
               <div class="waitlist-body-inner">
               <form class="waitlist-form" id="waitlist-form" action="https://65cb22f2.sibforms.com/serve/MUIFAH8GGxCokwI3TRAaB6E0MezBOXkl7VlU48_cj8u7FXrI8ATPy5O_6Yh2sej19r3iJaMkoPkd2Fp6nSvUua__tWpDE_ECwri4ALABk6RDBgpDVNegW7tSvHMfGpIRtWOgImctgqWbhNOJwuKuAocXpnuc7HBJJuZ64zhNvdHwlph1jEDDBN482osKOrRHhBjhr6ObFi0qHGNs6Q==" method="POST" novalidate>
                 <div class="waitlist-grid">
                   <div class="waitlist-field waitlist-field-email">
-                    <label class="waitlist-label" for="waitlist-email" data-i18n="waitlist.emailLabel">Your email</label>
-                    <input class="waitlist-input" id="waitlist-email" type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="Your email" data-i18n-placeholder="waitlist.emailLabel" aria-describedby="waitlist-error">
+                    <label class="waitlist-label" for="waitlist-email" data-i18n="waitlist.emailLabel">Din e-mail</label>
+                    <input class="waitlist-input" id="waitlist-email" type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="Din e-mail" data-i18n-placeholder="waitlist.emailLabel" aria-describedby="waitlist-error">
                   </div>
                   <div class="waitlist-field waitlist-field-name">
-                    <label class="waitlist-label" for="waitlist-name" data-i18n="waitlist.nameLabel">First name (optional)</label>
-                    <input class="waitlist-input" id="waitlist-name" type="text" name="FIRSTNAME" autocomplete="given-name" placeholder="First name (optional)" data-i18n-placeholder="waitlist.nameLabel">
+                    <label class="waitlist-label" for="waitlist-name" data-i18n="waitlist.nameLabel">Dit navn (valgfrit)</label>
+                    <input class="waitlist-input" id="waitlist-name" type="text" name="FIRSTNAME" autocomplete="given-name" placeholder="Dit navn (valgfrit)" data-i18n-placeholder="waitlist.nameLabel">
                   </div>
                   <div class="waitlist-field waitlist-field-lang">
-                    <label class="waitlist-label" for="waitlist-lang" data-i18n="waitlist.langLabel">Email language</label>
+                    <label class="waitlist-label" for="waitlist-lang" data-i18n="waitlist.langLabel">Sprog for e-mails</label>
                     <select class="waitlist-input waitlist-select" id="waitlist-lang" name="LANGUAGE">
                 <option value="en">English</option>
                 <option value="pt-BR">Português (Brasil)</option>
@@ -287,7 +285,7 @@ ENDELØS AMBIENT MUSIK I STADIG FORANDRING</span>
                 <option value="vi">Tiếng Việt</option>
                     </select>
                   </div>
-                  <button class="btn btn-primary waitlist-submit" type="submit"><span data-i18n="waitlist.submit">Join the list</span></button>
+                  <button class="btn btn-primary waitlist-submit" type="submit"><span data-i18n="waitlist.submit">Kom på listen</span></button>
                 </div>
                 <!-- Brevo required hidden fields -->
                 <div class="waitlist-hp" aria-hidden="true">
@@ -297,9 +295,9 @@ ENDELØS AMBIENT MUSIK I STADIG FORANDRING</span>
                 <input type="hidden" name="locale" value="da">
                 <input type="hidden" name="html_type" value="simple">
               </form>
-              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Please enter a valid email address.</p>
+              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Indtast en gyldig e-mailadresse.</p>
               <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite" hidden></p>
-              <p class="waitlist-note"><span data-i18n="waitlist.consent">Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.</span> <a href="/privacy/" data-i18n="footer.privacy">Privatlivspolitik</a></p>
+              <p class="waitlist-note"><span data-i18n="waitlist.consent">Modtag besked om lanceringen 1. januar og nyt, når nye Tecno Tarot-kortspil kommer. Ingen spam, afmeld med 1 klik.</span> <a href="/privacy/" data-i18n="footer.privacy">Privatlivspolitik</a></p>
               </div>
               </div>
               <noscript><style>.waitlist-body{max-height:none !important;-webkit-mask-image:none !important;mask-image:none !important;cursor:auto !important}.waitlist-body-inner{visibility:visible !important}.waitlist-chevron{display:none !important}</style></noscript>
@@ -339,8 +337,8 @@ ENDELØS AMBIENT MUSIK I STADIG FORANDRING</span>
       <section class="section" id="showcase">
         <div class="container">
           <div class="section-header centered">
-            <h2 data-i18n="showcase.title">3D-kort med endeløs ambient musik i stadig forandring</h2>
-            <p class="section-subtitle" data-i18n="showcase.subtitle">Bevæg markøren, tryk eller klik for at forskyde dybdeplanerne i hvert kort. Hvert kort er komponeret i separate visuelle lag med dynamiske, lokaliserede læsninger på 30 sprog.</p>
+            <h2 data-i18n="showcase.title">Hvert kort har dybde</h2>
+            <p class="section-subtitle" data-i18n="showcase.subtitle">Hvert kort er bygget af separate lag. Bevæg markøren eller fingeren hen over det, og se dybden træde frem. Læsninger på 30 sprog.</p>
           </div>
 
           <div class="showcase-toolbar">
@@ -352,7 +350,7 @@ ENDELØS AMBIENT MUSIK I STADIG FORANDRING</span>
           <div class="showcase-grid">
             <!-- 1. Bauhaus Showcase Card (00 The Fool) -->
             <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="Bauhaus Deck 3D parallax card">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="3D-parallaksekort fra Bauhaus-kortspillet">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.068" data-overscan="1.18" src="/assets/showcase/bauhaus/l0.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="0.015" data-overscan="1.18" src="/assets/showcase/bauhaus/l1.webp" alt="" decoding="async">
@@ -367,13 +365,13 @@ ENDELØS AMBIENT MUSIK I STADIG FORANDRING</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Geometrisk komposition i flere planer fra Bauhaus-kortspillet (Inkluderet kortspil)</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Bauhaus-kortspillet · Inkluderet i appen</p>
               </div>
             </div>
 
             <!-- 2. Nature Goddesses Showcase Card (03 The Empress) -->
             <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="Nature Goddesses 3D parallax card">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="3D-parallaksekort fra Naturgudinder">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.045" data-overscan="1.14" src="/assets/showcase/gaia/bg.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="-0.018" data-overscan="1.14" src="/assets/showcase/gaia/mid.webp" alt="" decoding="async">
@@ -389,7 +387,7 @@ ENDELØS AMBIENT MUSIK I STADIG FORANDRING</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Lysende botanisk dybde fra Naturgudinder (Inkluderet kortspil)</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Naturgudinder-kortspillet · Inkluderet i appen</p>
               </div>
             </div>
 
@@ -424,10 +422,9 @@ ENDELØS AMBIENT MUSIK I STADIG FORANDRING</span>
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">WEBSMAGSPRØVE
-HELE BAUHAUS-KORTSPILLET</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">PRØV NU</span>
             <h2 data-i18n="daily.title">Træk dagens kort</h2>
-            <p class="section-subtitle" data-i18n="daily.subtitle">Oplev hele Bauhaus-kortspillet med 78 kort direkte på bordet, med 3D-parallakselag og titler, der opdateres live på alle 30 sprog. På nettet kan du trække ét kort om dagen.</p>
+            <p class="section-subtitle" data-i18n="daily.subtitle">Alle 78 kort i Bauhaus-kortspillet ligger på bordet. Træk et, og læs det lige her.</p>
           </div>
 
           <div class="table-surface">
@@ -436,7 +433,7 @@ HELE BAUHAUS-KORTSPILLET</span>
               <!-- Card slot -->
               <div class="daily-card-slot">
                 <div id="daily-back-wrap">
-                  <button type="button" class="deck-back-btn deck-stack" id="daily-deck-btn" data-i18n-aria="a11y.dailyDeck" aria-label="Draw your daily Bauhaus tarot card">
+                  <button type="button" class="deck-back-btn deck-stack" id="daily-deck-btn" data-i18n-aria="a11y.dailyDeck" aria-label="Træk dit daglige kort fra Bauhaus-kortspillet">
                     <span class="deck-stack-card deck-stack-card--3" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--2" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--1" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
@@ -447,7 +444,7 @@ HELE BAUHAUS-KORTSPILLET</span>
                 </div>
 
                 <div id="daily-reveal-wrap" class="hidden">
-                  <div class="parallax-card" id="daily-parallax-card" role="img" data-i18n-aria="a11y.dailyDrawn" aria-label="Your drawn Bauhaus 3D parallax card">
+                  <div class="parallax-card" id="daily-parallax-card" role="img" data-i18n-aria="a11y.dailyDrawn" aria-label="Dit trukne 3D-parallaksekort fra Bauhaus-kortspillet">
                     <div class="parallax-tilt"></div>
                   </div>
                   <p class="hint-text" style="text-align:center;margin:0.75rem 0 0;" data-i18n="daily.tiltHint">Bevæg markøren, tryk eller klik for at udforske 3D-lagene</p>
@@ -464,12 +461,12 @@ HELE BAUHAUS-KORTSPILLET</span>
                 <div id="daily-panel-idle" aria-hidden="true"></div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <article class="ficha-paper" id="daily-ficha" data-i18n-aria="a11y.cardReading" aria-label="Card reading"></article>
+                  <article class="ficha-paper" id="daily-ficha" data-i18n-aria="a11y.cardReading" aria-label="Kortlæsning"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Du har trukket dagens webkort.</div>
 
                   <div class="daily-cta-box daily-cta-discreet">
-                    <p data-i18n="daily.teaserCtaBody">Download den komplette gratis app for at få adgang til eksklusive decks, endeløs ambientmusik i stadig forandring, trækhistorik og meget mere!</p>
+                    <p data-i18n="daily.teaserCtaBody">Fortsæt i appen: den fulde læsning af hvert kort, ubegrænsede træk og en historik over alt, hvad du trækker.</p>
                     <div>
                       <a class="btn btn-primary" id="daily-download-cta" href="#waitlist" data-open-waitlist data-i18n="daily.teaserCtaButton">Download den komplette app</a>
                     </div>
@@ -491,14 +488,14 @@ HELE BAUHAUS-KORTSPILLET</span>
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus-kortspillet ambient musik</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Endeløs ambient musik i stadig forandring, komponeret live af Alexandre Rangel til Bauhaus-kortspillet, et stadigt skiftende atmosfærisk lydlandskab, der aldrig gentager sig og reagerer på kortspillet og øjeblikkets stemning.</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Lyt til Bauhaus-kortspillet</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Minimalistisk og tolvtonet, live i din browser.</p>
 
               <div class="audio-controls-row">
-                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Start endeløs ambient musik i stadig forandring</span></button>
+                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Afspil musikken</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Ever-changing infinite ambient music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Lydstyrke for den endeløse ambient musik i stadig forandring">
                 </label>
               </div>
             </div>
@@ -517,8 +514,8 @@ HELE BAUHAUS-KORTSPILLET</span>
         <div class="container">
           <div class="section-header">
             <span class="eyebrow" data-i18n="decks.eyebrow">SAMLING DER VOKSER</span>
-            <h2 data-i18n="decks.title">Tre inkluderede kortspil... og nye verdener at samle</h2>
-            <p class="section-subtitle" data-i18n="decks.subtitle">Appen er gratis og leveres med tre komplette kortspil á 78 kort. Støt uafhængig computerkunst ved at samle valgfrie kortspil skabt af kunstneren direkte i appen — engangskøb, intet abonnement.</p>
+            <h2 data-i18n="decks.title">Tre kortspil inkluderet. Nye verdener at samle på.</h2>
+            <p class="section-subtitle" data-i18n="decks.subtitle">Start med tre komplette kortspil. Når du vil have en anden verden, køber du kun det kortspil, der kalder på dig, i appen.</p>
           </div>
 
           <div id="decks-catalog-root" aria-live="polite"></div>
@@ -529,22 +526,22 @@ HELE BAUHAUS-KORTSPILLET</span>
       <section class="section" id="app">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="advantages.eyebrow">GRATIS APP</span>
-            <h2 id="app-heading" tabindex="-1" data-i18n="advantages.title">Hvorfor hente Tecno Tarot-appen?</h2>
-            <p class="section-subtitle" data-i18n="advantages.subtitle">Hjemmesiden tilbyder ét Bauhaus-kort om dagen som et vindue ind i projektet. Den gratis app bringer hele det kontemplative bord i lommen og på computeren.</p>
+            <span class="eyebrow" data-i18n="advantages.eyebrow">HVORFOR DOWNLOADE</span>
+            <h2 id="app-heading" tabindex="-1" data-i18n="advantages.title">Her ét kort. I appen hele bordet.</h2>
+            <p class="section-subtitle" data-i18n="advantages.subtitle">Ubegrænsede træk, fulde læsninger og hele din samling, også offline.</p>
           </div>
 
           <article class="adv-card adv-algo" id="adv-algorithm">
             <h3 data-i18n="advantages.algorithmTitle">Eksklusiv algoritme til valg af kort</h3>
-            <p data-i18n="advantages.algorithmText">Trækningsalgoritmen er udviklet eksklusivt til Tecno Tarot-appen og kombinerer oplysninger som din fødselsdato, månens fase, det præcise tidspunkt på dagen og aflæsninger fra telefonens gyroskop for at skabe eksklusive, informerede trækninger, der behandles lokalt på din enhed.</p>
+            <p data-i18n="advantages.algorithmText">Et træk knyttet til dit øjeblik. Tecno Tarots eksklusive algoritme kombinerer signaler som din fødselsdato, månens fase, det præcise klokkeslæt og telefonens gyroskop. Alt behandles på din enhed.</p>
           </article>
           <div class="adv-grid" id="adv-grid">
             <article class="adv-card"><h3>Ubegrænsede daglige træk</h3><p>Træk lige så mange kort, du vil, hver dag, på tværs af alle dine decks – uden daglig grænse.</p></article>
             <article class="adv-card"><h3>Flere tarotlægninger</h3><p>Enkeltkort, trekortslægninger, tematiske lægninger og en historik over hvert kort, du trækker.</p></article>
-            <article class="adv-card"><h3>Ægte 3D med telefonens gyroskop</h3><p>Telefonens indbyggede bevægelsessensorer får hvert malede lag til at glide ubesværet, når du vipper telefonen.</p></article>
+            <article class="adv-card"><h3>Ægte 3D med telefonens gyroskop</h3><p>Telefonens indbyggede bevægelsessensorer får hvert lag til at glide ubesværet, når du vipper telefonen.</p></article>
             <article class="adv-card"><h3>Komplette decks og fulde læsninger</h3><p>Læs den komplette fortolkning på flere niveauer for alle 78 kort på 30 sprog.</p></article>
             <article class="adv-card"><h3>100 % offline og privat</h3><p>Virker i fly og langt fra nettet. Ingen reklamer, ingen sporing, ingen abonnementer.</p></article>
-            <article class="adv-card"><h3>Fyldige, endeløse lydlandskaber</h3><p>Hvert deck spiller sin egen endeløse ambientmusik i stadig forandring med rumlig højttalergengivelse.</p></article>
+            <article class="adv-card"><h3>Kortspil at samle på</h3><p>Tilføj nye kortspil med et engangskøb, direkte i appen.</p></article>
           </div>
           <a class="coming-banner" id="app-coming-note" href="#waitlist" data-open-waitlist data-i18n="advantages.comingSoonBanner">1. januar 2027 til
 iOS, Android, Mac og Windows.</a>
@@ -557,7 +554,7 @@ iOS, Android, Mac og Windows.</a>
           <div class="author-card">
             <div>
               <h2 data-i18n="author.title">Alexandre Rangel</h2>
-              <p class="section-subtitle" style="margin-bottom:1rem;" data-i18n="author.bio1">Tecno Tarot, udtænkt og skabt af computerkunstpioner og softwareopfinder Alexandre Rangel.</p>
+              <p class="section-subtitle" style="margin-bottom:1rem;" data-i18n="author.bio1">Pioner inden for computerkunst, softwareopfinder og skaber af Tecno Tarot.</p>
               <p class="section-subtitle" data-i18n="author.bio2">Udviklet i Brasília af Quase-Cinema Lab, et uafhængigt studie dedikeret til poetiske grænseflader, audiovisuelle instrumenter og interaktiv software.</p>
             </div>
 
@@ -586,7 +583,7 @@ iOS, Android, Mac og Windows.</a>
               <path d="M2.3 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
               <path d="M11.7 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
             </svg>
-            <span class="world-globe-label" data-i18n="footer.whosUsing">Users</span>
+            <span class="world-globe-label" data-i18n="footer.whosUsing">Verden over</span>
           </button>
           </div>
         </div>
@@ -601,7 +598,7 @@ iOS, Android, Mac og Windows.</a>
             <a href="/support/" data-i18n="footer.support">Support &amp; presse</a>
             <a href="/privacy/" data-i18n="footer.privacy">Privatlivspolitik</a>
           </div>
-          <p class="footer-meta footer-note" data-i18n="footer.note">Tecno Tarot — Gratis app til iOS, Android, Mac og Windows. Kommer snart.</p>
+          <p class="footer-meta footer-note" data-i18n="footer.note">Gratis app til iOS, Android, Mac og Windows.</p>
         </div>
         <div class="footer-meta footer-rights">
           <span data-i18n="footer.rights">© Quase-Cinema Lab LTDA</span>
@@ -644,7 +641,7 @@ iOS, Android, Mac og Windows.</a>
   <script src="/js/daily-draw.js?v=20261222-mys72" defer></script>
   <script src="/js/reading-typography.js?v=20261221-mys37j" defer></script>
   <script src="/js/audio.js?v=20261222-mys72" defer></script>
-  <script src="/js/decks-catalog.js?v=20261222-mys72" defer></script>
+  <script src="/js/decks-catalog.js?v=20261223-mys73" defer></script>
   <script src="/js/world-map.js?v=20261222-mys57" defer></script>
   <script src="/js/langs-popup.js?v=20261221-mys43b" defer></script>
   <script src="/js/waitlist.js?v=20261222-mys72" defer></script>

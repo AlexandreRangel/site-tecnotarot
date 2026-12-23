@@ -154,16 +154,16 @@
     <!-- Sticky Navigation + 30-Language Dropdown -->
     <header class="topbar">
       <div class="container topbar-inner">
-        <a class="brand-mark" href="#top" data-i18n-aria="a11y.home" aria-label="Tecno Tarot home">
+        <a class="brand-mark" href="#top" data-i18n-aria="a11y.home" aria-label="Tecno Tarot 首頁">
           <img src="/assets/favicon.png" alt="" width="34" height="34">
           <span>Tecno Tarot</span>
         </a>
 
-        <nav aria-label="Primary" class="nav-desktop" data-i18n-aria="a11y.primaryNav">
+        <nav aria-label="主導覽" class="nav-desktop" data-i18n-aria="a11y.primaryNav">
           <ul class="nav-links">
             <li><a href="#showcase" data-i18n="nav.showcase">3D 視差</a></li>
             <li><a href="#daily-draw" data-i18n="nav.dailyDraw">每日一牌</a></li>
-            <li><a href="#sound" data-i18n="nav.sound">不斷變化的無盡環境音樂</a></li>
+            <li><a href="#sound" data-i18n="nav.sound">音樂</a></li>
             <li><a href="#decks" data-i18n="nav.decks">牌組</a></li>
             <li><a href="#app" data-i18n="nav.app">為何下載 App</a></li>
             <li><a href="#author" data-i18n="nav.author">藝術家</a></li>
@@ -180,7 +180,7 @@
             <ul>
               <li><a href="#showcase" data-i18n="nav.showcase">3D 視差</a></li>
               <li><a href="#daily-draw" data-i18n="nav.dailyDraw">每日一牌</a></li>
-              <li><a href="#sound" data-i18n="nav.sound">不斷變化的無盡環境音樂</a></li>
+              <li><a href="#sound" data-i18n="nav.sound">音樂</a></li>
               <li><a href="#decks" data-i18n="nav.decks">牌組</a></li>
               <li><a href="#app" data-i18n="nav.app">為何下載 App</a></li>
               <li><a href="#author" data-i18n="nav.author">藝術家</a></li>
@@ -195,7 +195,7 @@
             <span class="lang-btn-code" aria-hidden="true">EN</span>
             <span class="caret" aria-hidden="true">▾</span>
           </button>
-          <div class="lang-menu" id="lang-menu" role="listbox" data-i18n-aria="a11y.selectLanguage" aria-label="Select language"></div>
+          <div class="lang-menu" id="lang-menu" role="listbox" data-i18n-aria="a11y.selectLanguage" aria-label="選擇語言"></div>
         </div>
       </div>
     </header>
@@ -205,14 +205,12 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div>
-            <span class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">互動式藝術家塔羅
-3D 視差牌卡與
-不斷變化的無盡環境音樂</span>
+            <span class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">互動式藝術家塔羅</span>
             <h1 data-i18n="hero.title">Tecno Tarot</h1>
-            <p class="hero-lead" data-i18n="hero.lead">Tecno Tarot：由運算藝術先驅 Alexandre Rangel 創作的藝術家塔羅，適用於手機與電腦。免費 App，無廣告、免訂閱。移動手機時，牌卡會浮現 3D 景深。每套牌組都有各自的不斷變化的無盡環境音樂。即將登上 iOS、Android、Mac 與 Windows（2027 年 1 月 1 日）！</p>
+            <p class="hero-lead" data-i18n="hero.lead">移動一張牌卡，它便在 3D 圖層中展開。每套牌組都播放各自的不斷變化的無盡環境音樂。這是運算藝術先驅 Alexandre Rangel 打造的 App，內含三套完整的 78 張牌組。</p>
             <!-- Download panel: 4 platforms always visible. At launch, set each href to its store URL (or data/stores.json). -->
             <div class="dl-panel" id="download">
-              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">下載應用程式</span><span class="dl-head-line dl-head-date">2027 年 1 月 1 日推出</span></span></p>
+              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">2027 年 1 月 1 日推出</span><span class="dl-head-line dl-head-date">手機和電腦免費使用</span></span></p>
               <div class="dl-grid" role="group" aria-labelledby="dl-panel-title">
                 <a class="dl-platform" href="#waitlist" data-open-waitlist data-platform="ios" aria-describedby="app-coming-note">
                   <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="1.8" width="11" height="20.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 4.4h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="19.6" r=".75" fill="currentColor"/></svg></span>
@@ -232,28 +230,28 @@
                 </a>
               </div>
             </div>
-            <ul class="hero-trust" data-i18n-aria="a11y.appHighlights" aria-label="App highlights">
+            <ul class="hero-trust" data-i18n-aria="a11y.appHighlights" aria-label="App 亮點">
               <li data-i18n="hero.badgeFree">免費 App</li>
               <li data-i18n="hero.badgeNoAds">無廣告</li>
               <li data-i18n="hero.badgeNoSub">免訂閱</li>
             </ul>
             <!-- Waitlist / newsletter (Brevo, Lista #3): native form, submitted via js/waitlist.js. -->
             <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
-              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron waitlist-mail" aria-hidden="true"><svg viewBox="0 0 20 16" width="17" height="14" focusable="false"><rect x="1.2" y="1.6" width="17.6" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 3.1 10 9.1l7.8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.title">訂閱以在發布時和新牌組推出時收到通知</span></button></h2>
+              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron waitlist-mail" aria-hidden="true"><svg viewBox="0 0 20 16" width="17" height="14" focusable="false"><rect x="1.2" y="1.6" width="17.6" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 3.1 10 9.1l7.8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.title">推出當天用電子郵件通知我</span></button></h2>
               <div class="waitlist-body" id="waitlist-body">
               <div class="waitlist-body-inner">
               <form class="waitlist-form" id="waitlist-form" action="https://65cb22f2.sibforms.com/serve/MUIFAH8GGxCokwI3TRAaB6E0MezBOXkl7VlU48_cj8u7FXrI8ATPy5O_6Yh2sej19r3iJaMkoPkd2Fp6nSvUua__tWpDE_ECwri4ALABk6RDBgpDVNegW7tSvHMfGpIRtWOgImctgqWbhNOJwuKuAocXpnuc7HBJJuZ64zhNvdHwlph1jEDDBN482osKOrRHhBjhr6ObFi0qHGNs6Q==" method="POST" novalidate>
                 <div class="waitlist-grid">
                   <div class="waitlist-field waitlist-field-email">
-                    <label class="waitlist-label" for="waitlist-email" data-i18n="waitlist.emailLabel">Your email</label>
-                    <input class="waitlist-input" id="waitlist-email" type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="Your email" data-i18n-placeholder="waitlist.emailLabel" aria-describedby="waitlist-error">
+                    <label class="waitlist-label" for="waitlist-email" data-i18n="waitlist.emailLabel">您的電子郵件</label>
+                    <input class="waitlist-input" id="waitlist-email" type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="您的電子郵件" data-i18n-placeholder="waitlist.emailLabel" aria-describedby="waitlist-error">
                   </div>
                   <div class="waitlist-field waitlist-field-name">
-                    <label class="waitlist-label" for="waitlist-name" data-i18n="waitlist.nameLabel">First name (optional)</label>
-                    <input class="waitlist-input" id="waitlist-name" type="text" name="FIRSTNAME" autocomplete="given-name" placeholder="First name (optional)" data-i18n-placeholder="waitlist.nameLabel">
+                    <label class="waitlist-label" for="waitlist-name" data-i18n="waitlist.nameLabel">您的名字（選填）</label>
+                    <input class="waitlist-input" id="waitlist-name" type="text" name="FIRSTNAME" autocomplete="given-name" placeholder="您的名字（選填）" data-i18n-placeholder="waitlist.nameLabel">
                   </div>
                   <div class="waitlist-field waitlist-field-lang">
-                    <label class="waitlist-label" for="waitlist-lang" data-i18n="waitlist.langLabel">Email language</label>
+                    <label class="waitlist-label" for="waitlist-lang" data-i18n="waitlist.langLabel">電子郵件語言</label>
                     <select class="waitlist-input waitlist-select" id="waitlist-lang" name="LANGUAGE">
                 <option value="en">English</option>
                 <option value="pt-BR">Português (Brasil)</option>
@@ -287,7 +285,7 @@
                 <option value="vi">Tiếng Việt</option>
                     </select>
                   </div>
-                  <button class="btn btn-primary waitlist-submit" type="submit"><span data-i18n="waitlist.submit">Join the list</span></button>
+                  <button class="btn btn-primary waitlist-submit" type="submit"><span data-i18n="waitlist.submit">加入名單</span></button>
                 </div>
                 <!-- Brevo required hidden fields -->
                 <div class="waitlist-hp" aria-hidden="true">
@@ -297,9 +295,9 @@
                 <input type="hidden" name="locale" value="zh-Hant">
                 <input type="hidden" name="html_type" value="simple">
               </form>
-              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Please enter a valid email address.</p>
+              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">請輸入有效的電子郵件地址。</p>
               <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite" hidden></p>
-              <p class="waitlist-note"><span data-i18n="waitlist.consent">Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.</span> <a href="/privacy/" data-i18n="footer.privacy">隱私權政策</a></p>
+              <p class="waitlist-note"><span data-i18n="waitlist.consent">接收 1 月 1 日推出提醒，以及 Tecno Tarot 新牌組推出時的消息。沒有垃圾郵件，一鍵即可取消訂閱。</span> <a href="/privacy/" data-i18n="footer.privacy">隱私權政策</a></p>
               </div>
               </div>
               <noscript><style>.waitlist-body{max-height:none !important;-webkit-mask-image:none !important;mask-image:none !important;cursor:auto !important}.waitlist-body-inner{visibility:visible !important}.waitlist-chevron{display:none !important}</style></noscript>
@@ -339,8 +337,8 @@
       <section class="section" id="showcase">
         <div class="container">
           <div class="section-header centered">
-            <h2 data-i18n="showcase.title">3D 牌卡搭配不斷變化的無盡環境音樂</h2>
-            <p class="section-subtitle" data-i18n="showcase.subtitle">移動游標、輕點或點擊，即可讓每張牌卡內的景深層次隨之位移。每張牌卡皆由多個分離的視覺圖層構成，並配有以 30 種語言在地化的動態解讀。</p>
+            <h2 data-i18n="showcase.title">每張牌卡都有景深</h2>
+            <p class="section-subtitle" data-i18n="showcase.subtitle">每張牌卡都由分離的圖層構成。在牌卡上移動游標或手指，看景深逐漸浮現。提供 30 種語言的解讀。</p>
           </div>
 
           <div class="showcase-toolbar">
@@ -352,7 +350,7 @@
           <div class="showcase-grid">
             <!-- 1. Bauhaus Showcase Card (00 The Fool) -->
             <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="Bauhaus Deck 3D parallax card">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="Bauhaus 牌組 3D 視差牌卡">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.068" data-overscan="1.18" src="/assets/showcase/bauhaus/l0.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="0.015" data-overscan="1.18" src="/assets/showcase/bauhaus/l1.webp" alt="" decoding="async">
@@ -367,13 +365,13 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">來自 Bauhaus 牌組的多層次幾何構圖（內含牌組）</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Bauhaus 牌組 · App 內含</p>
               </div>
             </div>
 
             <!-- 2. Nature Goddesses Showcase Card (03 The Empress) -->
             <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="Nature Goddesses 3D parallax card">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="自然女神牌組 3D 視差牌卡">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.045" data-overscan="1.14" src="/assets/showcase/gaia/bg.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="-0.018" data-overscan="1.14" src="/assets/showcase/gaia/mid.webp" alt="" decoding="async">
@@ -389,7 +387,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">來自「自然女神」牌組的明亮植物景深（內含牌組）</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">自然女神牌組 · App 內含</p>
               </div>
             </div>
 
@@ -424,10 +422,9 @@
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">網頁體驗版
-完整 Bauhaus 牌組</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">立即體驗</span>
             <h2 data-i18n="daily.title">抽出你的今日之牌</h2>
-            <p class="section-subtitle" data-i18n="daily.subtitle">就在這張牌桌上體驗完整的 78 張 Bauhaus 牌組，具備 3D 視差圖層，標題更會以全部 30 種語言即時更新。在網頁上，每天可抽一張牌。</p>
+            <p class="section-subtitle" data-i18n="daily.subtitle">Bauhaus 牌組的 78 張牌都在牌桌上。抽一張，就在這裡解讀。</p>
           </div>
 
           <div class="table-surface">
@@ -436,7 +433,7 @@
               <!-- Card slot -->
               <div class="daily-card-slot">
                 <div id="daily-back-wrap">
-                  <button type="button" class="deck-back-btn deck-stack" id="daily-deck-btn" data-i18n-aria="a11y.dailyDeck" aria-label="Draw your daily Bauhaus tarot card">
+                  <button type="button" class="deck-back-btn deck-stack" id="daily-deck-btn" data-i18n-aria="a11y.dailyDeck" aria-label="從 Bauhaus 牌組抽取今日牌">
                     <span class="deck-stack-card deck-stack-card--3" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--2" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--1" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
@@ -447,7 +444,7 @@
                 </div>
 
                 <div id="daily-reveal-wrap" class="hidden">
-                  <div class="parallax-card" id="daily-parallax-card" role="img" data-i18n-aria="a11y.dailyDrawn" aria-label="Your drawn Bauhaus 3D parallax card">
+                  <div class="parallax-card" id="daily-parallax-card" role="img" data-i18n-aria="a11y.dailyDrawn" aria-label="您從 Bauhaus 牌組抽到的 3D 視差牌卡">
                     <div class="parallax-tilt"></div>
                   </div>
                   <p class="hint-text" style="text-align:center;margin:0.75rem 0 0;" data-i18n="daily.tiltHint">移動指標、輕點或點擊，探索 3D 圖層</p>
@@ -464,12 +461,12 @@
                 <div id="daily-panel-idle" aria-hidden="true"></div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <article class="ficha-paper" id="daily-ficha" data-i18n-aria="a11y.cardReading" aria-label="Card reading"></article>
+                  <article class="ficha-paper" id="daily-ficha" data-i18n-aria="a11y.cardReading" aria-label="牌卡解讀"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">你已抽過今天的網頁牌卡。</div>
 
                   <div class="daily-cta-box daily-cta-discreet">
-                    <p data-i18n="daily.teaserCtaBody">下載完整版免費 App，即可使用完整版限定牌組、不斷變化的無盡氛圍音樂、抽牌紀錄等更多功能！</p>
+                    <p data-i18n="daily.teaserCtaBody">在 App 中繼續：每張牌的完整解讀、不限次數的抽牌，以及所有抽牌紀錄。</p>
                     <div>
                       <a class="btn btn-primary" id="daily-download-cta" href="#waitlist" data-open-waitlist data-i18n="daily.teaserCtaButton">下載完整版 App</a>
                     </div>
@@ -491,14 +488,14 @@
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus 牌組 氛圍音樂</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">由 Alexandre Rangel 為 Bauhaus 牌組即時創作的不斷變化的無盡氛圍音樂，一片不斷變化的氛圍聲景，永不重複，並隨著牌組與當下的心境而變化。</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">聆聽 Bauhaus 牌組</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">極簡而十二音，在瀏覽器中即時演奏。</p>
 
               <div class="audio-controls-row">
-                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">開始播放不斷變化的無盡氛圍音樂</span></button>
+                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">播放音樂</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Ever-changing infinite ambient music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="不斷變化的無盡環境音樂音量">
                 </label>
               </div>
             </div>
@@ -517,8 +514,8 @@
         <div class="container">
           <div class="section-header">
             <span class="eyebrow" data-i18n="decks.eyebrow">可擴充的收藏</span>
-            <h2 data-i18n="decks.title">三套內含牌組... 還有更多新世界等你收藏</h2>
-            <p class="section-subtitle" data-i18n="decks.subtitle">App 完全免費，並內含三套完整的 78 張牌組。在 App 內收藏藝術家精心打造的選購牌組，支持獨立運算藝術——一次購買，無需訂閱。</p>
+            <h2 data-i18n="decks.title">三套牌組內含。更多新世界等你收藏。</h2>
+            <p class="section-subtitle" data-i18n="decks.subtitle">從三套完整牌組開始。想要另一個世界時，只需在 App 內購買那套吸引你的牌組。</p>
           </div>
 
           <div id="decks-catalog-root" aria-live="polite"></div>
@@ -529,22 +526,22 @@
       <section class="section" id="app">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="advantages.eyebrow">免費 App</span>
-            <h2 id="app-heading" tabindex="-1" data-i18n="advantages.title">為什麼要下載 Tecno Tarot App？</h2>
-            <p class="section-subtitle" data-i18n="advantages.subtitle">網站每天提供一張 Bauhaus 牌卡，作為認識這項計畫的窗口。免費 App 則將完整的沉思牌桌帶進你的口袋與電腦桌面。</p>
+            <span class="eyebrow" data-i18n="advantages.eyebrow">為什麼下載</span>
+            <h2 id="app-heading" tabindex="-1" data-i18n="advantages.title">這裡，一張牌。App 裡，整張牌桌。</h2>
+            <p class="section-subtitle" data-i18n="advantages.subtitle">不限次數的抽牌、完整解讀和你的全部收藏，離線也能使用。</p>
           </div>
 
           <article class="adv-card adv-algo" id="adv-algorithm">
             <h3 data-i18n="advantages.algorithmTitle">專屬選牌演算法</h3>
-            <p data-i18n="advantages.algorithmText">專為 Tecno Tarot 應用程式開發的抽牌演算法結合出生日期、月相、當天的準確時刻以及手機陀螺儀讀數等資訊，得出專屬且有依據的抽牌結果，所有處理均在您的裝置本機完成。</p>
+            <p data-i18n="advantages.algorithmText">與你當下時刻相連的抽牌。Tecno Tarot 的專屬演算法結合出生日期、月相、準確時刻和手機陀螺儀等資訊。所有處理均在您的裝置上完成。</p>
           </article>
           <div class="adv-grid" id="adv-grid">
             <article class="adv-card"><h3>每日無限抽牌</h3><p>每天想抽幾張就抽幾張，你擁有的所有牌組都能使用，沒有每日次數限制。</p></article>
             <article class="adv-card"><h3>多種塔羅牌陣</h3><p>單張牌、三張牌陣、主題牌陣，並完整保留你每一次抽牌的紀錄。</p></article>
-            <article class="adv-card"><h3>真實手機陀螺儀 3D</h3><p>原生硬體動作感測器會隨手機傾斜，讓每一層繪製的圖層流暢位移。</p></article>
+            <article class="adv-card"><h3>真實手機陀螺儀 3D</h3><p>原生硬體動作感測器會隨手機傾斜，讓每一層圖層流暢位移。</p></article>
             <article class="adv-card"><h3>完整牌組與全面解讀</h3><p>以 30 種語言閱讀 78 張牌的完整多層次解讀。</p></article>
             <article class="adv-card"><h3>100% 離線且保護隱私</h3><p>搭飛機或身處無訊號的地方也能使用。無廣告、無追蹤、無訂閱。</p></article>
-            <article class="adv-card"><h3>完整無盡音景</h3><p>每個牌組都有自己不斷變化的無盡氛圍音樂，並以空間音訊方式呈現。</p></article>
+            <article class="adv-card"><h3>可收藏的牌組</h3><p>在 App 內一次購買，新增牌組。</p></article>
           </div>
           <a class="coming-banner" id="app-coming-note" href="#waitlist" data-open-waitlist data-i18n="advantages.comingSoonBanner">2027 年 1 月 1 日登上
 iOS、Android、Mac 與 Windows。</a>
@@ -557,7 +554,7 @@ iOS、Android、Mac 與 Windows。</a>
           <div class="author-card">
             <div>
               <h2 data-i18n="author.title">Alexandre Rangel</h2>
-              <p class="section-subtitle" style="margin-bottom:1rem;" data-i18n="author.bio1">Tecno Tarot，由運算藝術先驅、軟體發明家 Alexandre Rangel 構思並創作。</p>
+              <p class="section-subtitle" style="margin-bottom:1rem;" data-i18n="author.bio1">運算藝術先驅、軟體發明家、Tecno Tarot 的創作者。</p>
               <p class="section-subtitle" data-i18n="author.bio2">由 Quase-Cinema Lab 於巴西利亞開發，一間專注於詩意介面、視聽樂器與互動軟體的獨立工作室。</p>
             </div>
 
@@ -586,7 +583,7 @@ iOS、Android、Mac 與 Windows。</a>
               <path d="M2.3 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
               <path d="M11.7 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
             </svg>
-            <span class="world-globe-label" data-i18n="footer.whosUsing">Users</span>
+            <span class="world-globe-label" data-i18n="footer.whosUsing">世界各地</span>
           </button>
           </div>
         </div>
@@ -601,7 +598,7 @@ iOS、Android、Mac 與 Windows。</a>
             <a href="/support/" data-i18n="footer.support">支援與媒體</a>
             <a href="/privacy/" data-i18n="footer.privacy">隱私權政策</a>
           </div>
-          <p class="footer-meta footer-note" data-i18n="footer.note">Tecno Tarot——適用於 iOS、Android、Mac 與 Windows 的免費 App。即將推出。</p>
+          <p class="footer-meta footer-note" data-i18n="footer.note">適用於 iOS、Android、Mac 與 Windows 的免費 App。</p>
         </div>
         <div class="footer-meta footer-rights">
           <span data-i18n="footer.rights">© Quase-Cinema Lab LTDA</span>
@@ -644,7 +641,7 @@ iOS、Android、Mac 與 Windows。</a>
   <script src="/js/daily-draw.js?v=20261222-mys72" defer></script>
   <script src="/js/reading-typography.js?v=20261221-mys37j" defer></script>
   <script src="/js/audio.js?v=20261222-mys72" defer></script>
-  <script src="/js/decks-catalog.js?v=20261222-mys72" defer></script>
+  <script src="/js/decks-catalog.js?v=20261223-mys73" defer></script>
   <script src="/js/world-map.js?v=20261222-mys57" defer></script>
   <script src="/js/langs-popup.js?v=20261221-mys43b" defer></script>
   <script src="/js/waitlist.js?v=20261222-mys72" defer></script>

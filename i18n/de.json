@@ -13,7 +13,7 @@
   "nav": {
     "showcase": "3D-Parallax",
     "dailyDraw": "Tageskarte",
-    "sound": "Endlose Ambient-Musik im stetigen Wandel",
+    "sound": "Musik",
     "decks": "Decks",
     "app": "Warum die App",
     "author": "Der Künstler",
@@ -22,46 +22,46 @@
     "skip_to_content": "Zum Inhalt springen"
   },
   "hero": {
-    "eyebrow": "EIN INTERAKTIVES KÜNSTLER-TAROT\n3D-PARALLAX-KARTEN MIT\nENDLOSER AMBIENT-MUSIK IM STETIGEN WANDEL",
+    "eyebrow": "EIN INTERAKTIVES KÜNSTLER-TAROT",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: ein Künstler-Tarot für Smartphone und Desktop vom Pionier der Computerkunst Alexandre Rangel. Kostenlose App, ohne Werbung, ohne Abo. Die Karten gewinnen räumliche Tiefe, sobald du dein Smartphone bewegst. Jedes Deck hat seine eigene endlose Ambient-Musik im stetigen Wandel. Bald erhältlich für iOS, Android, Mac und Windows (1. Januar 2027)!",
+    "lead": "Bewege eine Karte, und sie öffnet sich in 3D-Ebenen. Jedes Deck spielt seine eigene endlose Ambient-Musik im stetigen Wandel. Eine App vom Pionier der Computerkunst Alexandre Rangel, mit drei vollständigen Decks zu je 78 Karten inklusive.",
     "ctaDownload": "App herunterladen",
     "ctaDraw": "Jetzt eine Karte ziehen",
     "ctaShowcase": "3D-Decks entdecken",
     "badgeFree": "Kostenlose App",
     "badgeNoAds": "Ohne Werbung",
     "badgeNoSub": "Ohne Abo",
-    "dlPanelTitle": "App herunterladen · Erscheint am 1. Januar 2027",
+    "dlPanelTitle": "Erscheint am 1. Januar 2027 · Kostenlos auf Handy und Computer",
     "logoPlay": "Animiertes Partikel-Logo abspielen",
     "logoPause": "Animiertes Partikel-Logo pausieren"
   },
   "showcase": {
     "eyebrow": "LIVE-ENGINE AUS DER APP",
-    "title": "3D-Karten mit endloser Ambient-Musik im stetigen Wandel",
-    "subtitle": "Bewege den Cursor, tippe oder klicke, um die Tiefenebenen in jeder Karte zu verschieben. Jede Karte ist aus separaten Bildebenen komponiert, mit dynamischen Deutungen, lokalisiert in 30 Sprachen.",
+    "title": "Jede Karte hat Tiefe",
+    "subtitle": "Jede Karte besteht aus separaten Ebenen. Bewege den Cursor oder Finger darüber und sieh, wie die Tiefe sichtbar wird. Deutungen in 30 Sprachen.",
     "gyroEnable": "Gyroskop des Smartphones aktivieren",
     "gyroActive": "Gyroskop aktiv – neige dein Smartphone",
     "gyroHint": "Fahre über eine Karte oder ziehe sie, um ihre Tiefenebenen zu spüren",
     "cardBauhausTag": "Enthaltenes Deck",
-    "cardBauhausDesc": "Geometrische Komposition auf mehreren Ebenen aus dem Bauhaus-Deck (Enthaltenes Deck)",
+    "cardBauhausDesc": "Bauhaus-Deck · In der App enthalten",
     "cardGaiaTag": "Enthaltenes Deck",
-    "cardGaiaDesc": "Leuchtende botanische Tiefe aus „Naturgöttinnen“ (Enthaltenes Deck)",
+    "cardGaiaDesc": "Deck Naturgöttinnen · In der App enthalten",
     "cardAlienTag": "Optionales Deck",
     "cardAlienDesc": "Exobotanische Ebenen aus dem Alien-Deck",
     "langsPhrase": "30 Sprachen",
     "langsColLanguage": "Sprache",
-    "langsColUsers": "Nutzer"
+    "langsColUsers": "Weltweit"
   },
   "daily": {
-    "eyebrow": "WEB-VORSCHAU\nVOLLSTÄNDIGES BAUHAUS-DECK",
+    "eyebrow": "JETZT AUSPROBIEREN",
     "title": "Ziehe deine Tageskarte",
-    "subtitle": "Erlebe das vollständige Bauhaus-Deck mit 78 Karten direkt auf dem Tisch – mit 3D-Parallax-Ebenen und Titeln, die sich live in allen 30 Sprachen aktualisieren. Im Web kannst du eine Karte pro Tag ziehen.",
+    "subtitle": "Alle 78 Karten des Bauhaus-Decks liegen auf dem Tisch. Zieh eine und lies sie gleich hier.",
     "backPrompt": "Tippe auf das Deck, um deine heutige Bauhaus-Karte aufzudecken",
     "drawButton": "Meine Tageskarte ziehen",
     "drawnBadge": "Karte des Tages",
     "limitNotice": "Du hast deine Web-Tageskarte bereits gezogen.",
     "teaserCtaTitle": "Möchtest du die ganze Deutung?",
-    "teaserCtaBody": "Lade die komplette kostenlose App herunter und erhalte Zugang zu exklusiven Decks, endloser Ambient-Musik im stetigen Wandel, dem Verlauf deiner Ziehungen und mehr!",
+    "teaserCtaBody": "Weiter geht's in der App: die vollständige Deutung jeder Karte, unbegrenzte Ziehungen und ein Verlauf aller gezogenen Karten.",
     "teaserCtaButton": "Komplette App herunterladen",
     "majorArcana": "Große Arkana",
     "minorArcana": "Kleine Arkana",
@@ -72,24 +72,24 @@
     "title": "Endlose Ambient-Musik im stetigen Wandel & räumlicher Klang",
     "subtitle": "Originalkomposition von Alexandre Rangel – endlose Ambient-Musik im stetigen Wandel, die sich nie wiederholt und in Echtzeit von jedem Deck und der Stimmung des Augenblicks geprägt wird. Der räumliche Klang entfaltet sich warm, auch über Smartphone- und Laptop-Lautsprecher, ganz ohne Kopfhörer.",
     "bauhausLiveBadge": "LIVE IN DEINEM BROWSER – WEB-AUDIO-ENGINE",
-    "bauhausLiveTitle": "Bauhaus-Deck Ambient-Musik",
-    "bauhausLiveDesc": "Endlose Ambient-Musik im stetigen Wandel, live komponiert von Alexandre Rangel für das Bauhaus-Deck, eine sich stetig wandelnde atmosphärische Klanglandschaft, die sich nie wiederholt und auf das Deck und die Stimmung des Augenblicks reagiert.",
-    "playLive": "Endlose Ambient-Musik im stetigen Wandel starten",
-    "stopLive": "Endlose Ambient-Musik im stetigen Wandel pausieren",
+    "bauhausLiveTitle": "Hör dir das Bauhaus-Deck an",
+    "bauhausLiveDesc": "Minimalistisch und zwölftönig, live in deinem Browser.",
+    "playLive": "Musik abspielen",
+    "stopLive": "Musik pausieren",
     "liveStatusIdle": "Bereit – klicke, um die Bauhaus-Klanglandschaft live zu erzeugen",
     "liveStatusPlaying": "Wird live in Web Audio erzeugt …",
     "spatialNote": "Räumliches Stereofeld – klingt klar über Lautsprecher, keine Kopfhörer nötig."
   },
   "decks": {
     "eyebrow": "ERWEITERBARE SAMMLUNG",
-    "title": "Drei enthaltene Decks... und neue Welten zum Sammeln",
-    "subtitle": "Die App ist kostenlos und enthält drei vollständige Decks mit je 78 Karten. Unterstütze unabhängige Computerkunst, indem du in der App optionale, vom Künstler gestaltete Decks sammelst – Einmalkauf, kein Abo.",
+    "title": "Drei Decks inklusive. Neue Welten zum Sammeln.",
+    "subtitle": "Beginne mit drei vollständigen Decks. Wenn du eine andere Welt möchtest, kauf nur das Deck, das dich ruft, direkt in der App.",
     "tierIncluded": "Kostenlose Decks in der App",
     "tierIncludedSub": "Sofort offline verfügbar, sobald du Tecno Tarot installierst.",
     "tierReleased": "Optionale Decks zum Kauf",
     "tierReleasedSub": "Originale Welten mit 78 Karten, eigener 3D-Parallax-Gestaltung und endlosen Ambient-Soundtracks.",
     "tierUpcoming": "Nächstes Deck",
-    "chineseRelease": "Veröffentlichung 1. Januar 2027",
+    "chineseRelease": "1. Januar 2027",
     "cardsCount": "78 Karten",
     "previewPlay": "Musik anhören",
     "previewPause": "Hörprobe pausieren",
@@ -97,9 +97,9 @@
     "appleUniversal": "Auf Apple-Geräten gilt der Kauf optionaler Decks universell für iPhone, iPad und Mac."
   },
   "advantages": {
-    "eyebrow": "KOSTENLOSE APP",
-    "title": "Warum die Tecno Tarot App herunterladen?",
-    "subtitle": "Die Website bietet eine Bauhaus-Karte pro Tag als Fenster in das Projekt. Die kostenlose App bringt den vollständigen kontemplativen Tisch in deine Tasche und auf deinen Desktop.",
+    "eyebrow": "WARUM HERUNTERLADEN",
+    "title": "Hier eine Karte. In der App der ganze Tisch.",
+    "subtitle": "Unbegrenzte Ziehungen, vollständige Deutungen und deine ganze Sammlung, auch offline.",
     "items": [
       {
         "title": "Unbegrenzt viele Tageskarten",
@@ -111,7 +111,7 @@
       },
       {
         "title": "3D mit echtem Gyroskop",
-        "body": "Die Bewegungssensoren deines Geräts verschieben jede gemalte Ebene mühelos, sobald du dein Smartphone neigst."
+        "body": "Die Bewegungssensoren deines Geräts verschieben jede Ebene mühelos, sobald du dein Smartphone neigst."
       },
       {
         "title": "Komplette Decks & vollständige Deutungen",
@@ -122,18 +122,18 @@
         "body": "Funktioniert im Flugzeug und abseits jedes Netzes. Keine Werbung, kein Tracking, keine Abos."
       },
       {
-        "title": "Endlose Ambient-Klanglandschaften",
-        "body": "Jedes Deck spielt seine eigene, endlose Ambient-Musik im stetigen Wandel mit räumlicher Lautsprecherwiedergabe."
+        "title": "Decks zum Sammeln",
+        "body": "Neue Decks per Einmalkauf hinzufügen, direkt in der App."
       }
     ],
     "comingSoonBanner": "1. Januar 2027 für\niOS, Android, Mac und Windows.",
     "algorithmTitle": "Exklusiver Algorithmus zur Kartenauswahl",
-    "algorithmText": "Der eigens für die Tecno Tarot App entwickelte Ziehungsalgorithmus kombiniert Informationen wie Geburtsdatum, Mondphase, genaue Tageszeit und die Werte des Gyroskops im Smartphone, um exklusive, fundierte Ziehungen zu erzeugen, die lokal auf Ihrem Gerät verarbeitet werden."
+    "algorithmText": "Eine Ziehung, verbunden mit deinem Moment. Der exklusive Algorithmus von Tecno Tarot kombiniert Signale wie dein Geburtsdatum, die Mondphase, die genaue Uhrzeit und das Gyroskop deines Handys. Alles wird auf deinem Gerät verarbeitet."
   },
   "author": {
     "eyebrow": "KÜNSTLERISCHE HANDSCHRIFT",
     "title": "Alexandre Rangel",
-    "bio1": "Tecno Tarot, konzipiert und geschaffen vom Pionier der Computerkunst und Software-Erfinder Alexandre Rangel.",
+    "bio1": "Pionier der Computerkunst, Software-Erfinder und Schöpfer von Tecno Tarot.",
     "bio2": "Entwickelt in Brasília von Quase-Cinema Lab, einem unabhängigen Studio für poetische Interfaces, audiovisuelle Instrumente und interaktive Software.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
@@ -143,8 +143,8 @@
     "support": "Support & Presse",
     "privacy": "Datenschutzerklärung",
     "rights": "© Quase-Cinema Lab LTDA",
-    "whosUsing": "Users",
-    "note": "Tecno Tarot – Kostenlose App für iOS, Android, Mac und Windows. Bald erhältlich."
+    "whosUsing": "Weltweit",
+    "note": "Kostenlose App für iOS, Android, Mac und Windows."
   },
   "world": {
     "openLabel": "Tecno Tarot weltweit · 30 Sprachen",
@@ -168,26 +168,26 @@
     "whatsNewMore": "+{n} weitere"
   },
   "waitlist": {
-    "title": "Abonnieren und zum Start sowie bei neuen Decks benachrichtigt werden",
-    "emailLabel": "Your email",
-    "nameLabel": "First name (optional)",
-    "langLabel": "Email language",
-    "submit": "Join the list",
-    "sending": "Sending...",
-    "consent": "Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.",
-    "success": "You're in! Check your email to confirm your subscription.",
-    "invalidEmail": "Please enter a valid email address."
+    "title": "Am Erscheinungstag per E-Mail Bescheid geben",
+    "emailLabel": "Deine E-Mail-Adresse",
+    "nameLabel": "Dein Name (optional)",
+    "langLabel": "Sprache der E-Mails",
+    "submit": "Auf die Liste setzen",
+    "sending": "Wird gesendet...",
+    "consent": "Erhalte die Benachrichtigung zum Erscheinen am 1. Januar und Neuigkeiten, wenn neue Tecno-Tarot-Decks kommen. Kein Spam, Abmeldung mit 1 Klick.",
+    "success": "Geschafft! Bitte bestätige deine Anmeldung in deinem E-Mail-Postfach.",
+    "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein."
   },
   "a11y": {
-    "home": "Tecno Tarot home",
-    "primaryNav": "Primary",
-    "selectLanguage": "Select language",
-    "appHighlights": "App highlights",
-    "showcaseBauhaus": "Bauhaus Deck 3D parallax card",
-    "showcaseGoddesses": "Nature Goddesses 3D parallax card",
-    "dailyDeck": "Draw your daily Bauhaus tarot card",
-    "dailyDrawn": "Your drawn Bauhaus 3D parallax card",
-    "cardReading": "Card reading",
-    "musicVolume": "Ever-changing infinite ambient music volume"
+    "home": "Tecno Tarot Startseite",
+    "primaryNav": "Hauptnavigation",
+    "selectLanguage": "Sprache wählen",
+    "appHighlights": "Highlights der App",
+    "showcaseBauhaus": "3D-Parallax-Karte aus dem Bauhaus-Deck",
+    "showcaseGoddesses": "3D-Parallax-Karte der Naturgöttinnen",
+    "dailyDeck": "Deine Tageskarte aus dem Bauhaus-Deck ziehen",
+    "dailyDrawn": "Deine gezogene 3D-Parallax-Karte aus dem Bauhaus-Deck",
+    "cardReading": "Kartendeutung",
+    "musicVolume": "Lautstärke der endlosen Ambient-Musik im stetigen Wandel"
   }
 }

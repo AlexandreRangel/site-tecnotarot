@@ -154,16 +154,16 @@
     <!-- Sticky Navigation + 30-Language Dropdown -->
     <header class="topbar">
       <div class="container topbar-inner">
-        <a class="brand-mark" href="#top" data-i18n-aria="a11y.home" aria-label="Tecno Tarot home">
+        <a class="brand-mark" href="#top" data-i18n-aria="a11y.home" aria-label="Tecno Tarot kezdőlap">
           <img src="/assets/favicon.png" alt="" width="34" height="34">
           <span>Tecno Tarot</span>
         </a>
 
-        <nav aria-label="Primary" class="nav-desktop" data-i18n-aria="a11y.primaryNav">
+        <nav aria-label="Fő navigáció" class="nav-desktop" data-i18n-aria="a11y.primaryNav">
           <ul class="nav-links">
             <li><a href="#showcase" data-i18n="nav.showcase">3D parallax</a></li>
             <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Napi lap</a></li>
-            <li><a href="#sound" data-i18n="nav.sound">Folyamatosan változó, végtelen ambient zene</a></li>
+            <li><a href="#sound" data-i18n="nav.sound">Zene</a></li>
             <li><a href="#decks" data-i18n="nav.decks">Paklik</a></li>
             <li><a href="#app" data-i18n="nav.app">Miért az app?</a></li>
             <li><a href="#author" data-i18n="nav.author">A művész</a></li>
@@ -180,7 +180,7 @@
             <ul>
               <li><a href="#showcase" data-i18n="nav.showcase">3D parallax</a></li>
               <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Napi lap</a></li>
-              <li><a href="#sound" data-i18n="nav.sound">Folyamatosan változó, végtelen ambient zene</a></li>
+              <li><a href="#sound" data-i18n="nav.sound">Zene</a></li>
               <li><a href="#decks" data-i18n="nav.decks">Paklik</a></li>
               <li><a href="#app" data-i18n="nav.app">Miért az app?</a></li>
               <li><a href="#author" data-i18n="nav.author">A művész</a></li>
@@ -195,7 +195,7 @@
             <span class="lang-btn-code" aria-hidden="true">EN</span>
             <span class="caret" aria-hidden="true">▾</span>
           </button>
-          <div class="lang-menu" id="lang-menu" role="listbox" data-i18n-aria="a11y.selectLanguage" aria-label="Select language"></div>
+          <div class="lang-menu" id="lang-menu" role="listbox" data-i18n-aria="a11y.selectLanguage" aria-label="Nyelv kiválasztása"></div>
         </div>
       </div>
     </header>
@@ -205,14 +205,12 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div>
-            <span class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">EGY MŰVÉSZ INTERAKTÍV TAROTJA
-3D PARALLAX LAPOK
-FOLYAMATOSAN VÁLTOZÓ, VÉGTELEN AMBIENT ZENÉVEL</span>
+            <span class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">EGY MŰVÉSZ INTERAKTÍV TAROTJA</span>
             <h1 data-i18n="hero.title">Tecno Tarot</h1>
-            <p class="hero-lead" data-i18n="hero.lead">Tecno Tarot: egy művész tarotja telefonra és számítógépre – Alexandre Rangel, a számítógépes művészet úttörőjének alkotása. Ingyenes app, reklámok és előfizetés nélkül. A lapok 3D mélységet kapnak, ahogy mozgatod a telefonod. Minden paklinak saját folyamatosan változó, végtelen ambient zenéje van. Hamarosan iOS-re, Androidra, Macre és Windowsra (2027. január 1.)!</p>
+            <p class="hero-lead" data-i18n="hero.lead">Mozgass meg egy lapot, és 3D rétegekben nyílik meg. Minden pakli a saját folyamatosan változó, végtelen ambient zenéjét játssza. Alexandre Rangel, a számítógépes művészet úttörőjének appja, három teljes, 78 lapos paklival.</p>
             <!-- Download panel: 4 platforms always visible. At launch, set each href to its store URL (or data/stores.json). -->
             <div class="dl-panel" id="download">
-              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">Töltsd le az appot</span><span class="dl-head-line dl-head-date">Érkezik 2027. január 1-jén</span></span></p>
+              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">Érkezik 2027. január 1-jén</span><span class="dl-head-line dl-head-date">Ingyenes telefonon és számítógépen</span></span></p>
               <div class="dl-grid" role="group" aria-labelledby="dl-panel-title">
                 <a class="dl-platform" href="#waitlist" data-open-waitlist data-platform="ios" aria-describedby="app-coming-note">
                   <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="1.8" width="11" height="20.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 4.4h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="19.6" r=".75" fill="currentColor"/></svg></span>
@@ -232,28 +230,28 @@ FOLYAMATOSAN VÁLTOZÓ, VÉGTELEN AMBIENT ZENÉVEL</span>
                 </a>
               </div>
             </div>
-            <ul class="hero-trust" data-i18n-aria="a11y.appHighlights" aria-label="App highlights">
+            <ul class="hero-trust" data-i18n-aria="a11y.appHighlights" aria-label="Az app kiemelt funkciói">
               <li data-i18n="hero.badgeFree">Ingyenes app</li>
               <li data-i18n="hero.badgeNoAds">Reklámok nélkül</li>
               <li data-i18n="hero.badgeNoSub">Előfizetés nélkül</li>
             </ul>
             <!-- Waitlist / newsletter (Brevo, Lista #3): native form, submitted via js/waitlist.js. -->
             <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
-              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron waitlist-mail" aria-hidden="true"><svg viewBox="0 0 20 16" width="17" height="14" focusable="false"><rect x="1.2" y="1.6" width="17.6" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 3.1 10 9.1l7.8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.title">Iratkozz fel, hogy értesülj az indulásról és az új deckekről</span></button></h2>
+              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron waitlist-mail" aria-hidden="true"><svg viewBox="0 0 20 16" width="17" height="14" focusable="false"><rect x="1.2" y="1.6" width="17.6" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 3.1 10 9.1l7.8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.title">Kérek e-mailt a megjelenés napján</span></button></h2>
               <div class="waitlist-body" id="waitlist-body">
               <div class="waitlist-body-inner">
               <form class="waitlist-form" id="waitlist-form" action="https://65cb22f2.sibforms.com/serve/MUIFAH8GGxCokwI3TRAaB6E0MezBOXkl7VlU48_cj8u7FXrI8ATPy5O_6Yh2sej19r3iJaMkoPkd2Fp6nSvUua__tWpDE_ECwri4ALABk6RDBgpDVNegW7tSvHMfGpIRtWOgImctgqWbhNOJwuKuAocXpnuc7HBJJuZ64zhNvdHwlph1jEDDBN482osKOrRHhBjhr6ObFi0qHGNs6Q==" method="POST" novalidate>
                 <div class="waitlist-grid">
                   <div class="waitlist-field waitlist-field-email">
-                    <label class="waitlist-label" for="waitlist-email" data-i18n="waitlist.emailLabel">Your email</label>
-                    <input class="waitlist-input" id="waitlist-email" type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="Your email" data-i18n-placeholder="waitlist.emailLabel" aria-describedby="waitlist-error">
+                    <label class="waitlist-label" for="waitlist-email" data-i18n="waitlist.emailLabel">Az e-mail-címed</label>
+                    <input class="waitlist-input" id="waitlist-email" type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="Az e-mail-címed" data-i18n-placeholder="waitlist.emailLabel" aria-describedby="waitlist-error">
                   </div>
                   <div class="waitlist-field waitlist-field-name">
-                    <label class="waitlist-label" for="waitlist-name" data-i18n="waitlist.nameLabel">First name (optional)</label>
-                    <input class="waitlist-input" id="waitlist-name" type="text" name="FIRSTNAME" autocomplete="given-name" placeholder="First name (optional)" data-i18n-placeholder="waitlist.nameLabel">
+                    <label class="waitlist-label" for="waitlist-name" data-i18n="waitlist.nameLabel">A neved (nem kötelező)</label>
+                    <input class="waitlist-input" id="waitlist-name" type="text" name="FIRSTNAME" autocomplete="given-name" placeholder="A neved (nem kötelező)" data-i18n-placeholder="waitlist.nameLabel">
                   </div>
                   <div class="waitlist-field waitlist-field-lang">
-                    <label class="waitlist-label" for="waitlist-lang" data-i18n="waitlist.langLabel">Email language</label>
+                    <label class="waitlist-label" for="waitlist-lang" data-i18n="waitlist.langLabel">Az e-mailek nyelve</label>
                     <select class="waitlist-input waitlist-select" id="waitlist-lang" name="LANGUAGE">
                 <option value="en">English</option>
                 <option value="pt-BR">Português (Brasil)</option>
@@ -287,7 +285,7 @@ FOLYAMATOSAN VÁLTOZÓ, VÉGTELEN AMBIENT ZENÉVEL</span>
                 <option value="vi">Tiếng Việt</option>
                     </select>
                   </div>
-                  <button class="btn btn-primary waitlist-submit" type="submit"><span data-i18n="waitlist.submit">Join the list</span></button>
+                  <button class="btn btn-primary waitlist-submit" type="submit"><span data-i18n="waitlist.submit">Feliratkozom a listára</span></button>
                 </div>
                 <!-- Brevo required hidden fields -->
                 <div class="waitlist-hp" aria-hidden="true">
@@ -297,9 +295,9 @@ FOLYAMATOSAN VÁLTOZÓ, VÉGTELEN AMBIENT ZENÉVEL</span>
                 <input type="hidden" name="locale" value="hu">
                 <input type="hidden" name="html_type" value="simple">
               </form>
-              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Please enter a valid email address.</p>
+              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Adj meg egy érvényes e-mail-címet.</p>
               <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite" hidden></p>
-              <p class="waitlist-note"><span data-i18n="waitlist.consent">Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.</span> <a href="/privacy/" data-i18n="footer.privacy">Adatvédelmi irányelvek</a></p>
+              <p class="waitlist-note"><span data-i18n="waitlist.consent">Kapj értesítést a január 1-jei megjelenésről és híreket, amikor új Tecno Tarot paklik érkeznek. Nincs spam, leiratkozás 1 kattintással.</span> <a href="/privacy/" data-i18n="footer.privacy">Adatvédelmi irányelvek</a></p>
               </div>
               </div>
               <noscript><style>.waitlist-body{max-height:none !important;-webkit-mask-image:none !important;mask-image:none !important;cursor:auto !important}.waitlist-body-inner{visibility:visible !important}.waitlist-chevron{display:none !important}</style></noscript>
@@ -339,8 +337,8 @@ FOLYAMATOSAN VÁLTOZÓ, VÉGTELEN AMBIENT ZENÉVEL</span>
       <section class="section" id="showcase">
         <div class="container">
           <div class="section-header centered">
-            <h2 data-i18n="showcase.title">3D lapok folyamatosan változó, végtelen ambient zenével</h2>
-            <p class="section-subtitle" data-i18n="showcase.subtitle">Mozgasd a kurzort, koppints vagy kattints, és a mélységi síkok elmozdulnak minden lapon belül. Minden lap külön vizuális rétegekből épül fel, dinamikus, lokalizált olvasatokkal 30 nyelven.</p>
+            <h2 data-i18n="showcase.title">Minden lapnak van mélysége</h2>
+            <p class="section-subtitle" data-i18n="showcase.subtitle">Minden lap külön rétegekből áll. Mozgasd fölötte a kurzort vagy az ujjad, és nézd, ahogy megjelenik a mélység. Olvasatok 30 nyelven.</p>
           </div>
 
           <div class="showcase-toolbar">
@@ -352,7 +350,7 @@ FOLYAMATOSAN VÁLTOZÓ, VÉGTELEN AMBIENT ZENÉVEL</span>
           <div class="showcase-grid">
             <!-- 1. Bauhaus Showcase Card (00 The Fool) -->
             <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="Bauhaus Deck 3D parallax card">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="A Bauhaus pakli 3D parallax lapja">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.068" data-overscan="1.18" src="/assets/showcase/bauhaus/l0.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="0.015" data-overscan="1.18" src="/assets/showcase/bauhaus/l1.webp" alt="" decoding="async">
@@ -367,13 +365,13 @@ FOLYAMATOSAN VÁLTOZÓ, VÉGTELEN AMBIENT ZENÉVEL</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Többsíkú geometrikus kompozíció a Bauhaus pakliból (Beépített pakli)</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Bauhaus pakli · Az app része</p>
               </div>
             </div>
 
             <!-- 2. Nature Goddesses Showcase Card (03 The Empress) -->
             <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="Nature Goddesses 3D parallax card">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="A Természet Istennői pakli 3D parallax lapja">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.045" data-overscan="1.14" src="/assets/showcase/gaia/bg.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="-0.018" data-overscan="1.14" src="/assets/showcase/gaia/mid.webp" alt="" decoding="async">
@@ -389,7 +387,7 @@ FOLYAMATOSAN VÁLTOZÓ, VÉGTELEN AMBIENT ZENÉVEL</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Fénylő botanikai mélység a Természet Istennői pakliból (Beépített pakli)</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Természet Istennői pakli · Az app része</p>
               </div>
             </div>
 
@@ -424,10 +422,9 @@ FOLYAMATOSAN VÁLTOZÓ, VÉGTELEN AMBIENT ZENÉVEL</span>
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">WEBES ELŐZETES
-TELJES BAUHAUS PAKLI</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">PRÓBÁLD KI MOST</span>
             <h2 data-i18n="daily.title">Húzd ki a nap lapját</h2>
-            <p class="section-subtitle" data-i18n="daily.subtitle">Tapasztald meg a teljes, 78 lapos Bauhaus paklit közvetlenül az asztalon, 3D parallax rétegekkel és mind a 30 nyelven élőben frissülő címekkel. A weben naponta egy lapot húzhatsz.</p>
+            <p class="section-subtitle" data-i18n="daily.subtitle">A Bauhaus pakli mind a 78 lapja az asztalon van. Húzz egyet, és olvasd el itt.</p>
           </div>
 
           <div class="table-surface">
@@ -436,7 +433,7 @@ TELJES BAUHAUS PAKLI</span>
               <!-- Card slot -->
               <div class="daily-card-slot">
                 <div id="daily-back-wrap">
-                  <button type="button" class="deck-back-btn deck-stack" id="daily-deck-btn" data-i18n-aria="a11y.dailyDeck" aria-label="Draw your daily Bauhaus tarot card">
+                  <button type="button" class="deck-back-btn deck-stack" id="daily-deck-btn" data-i18n-aria="a11y.dailyDeck" aria-label="Húzd ki a napi lapodat a Bauhaus pakliból">
                     <span class="deck-stack-card deck-stack-card--3" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--2" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--1" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
@@ -447,7 +444,7 @@ TELJES BAUHAUS PAKLI</span>
                 </div>
 
                 <div id="daily-reveal-wrap" class="hidden">
-                  <div class="parallax-card" id="daily-parallax-card" role="img" data-i18n-aria="a11y.dailyDrawn" aria-label="Your drawn Bauhaus 3D parallax card">
+                  <div class="parallax-card" id="daily-parallax-card" role="img" data-i18n-aria="a11y.dailyDrawn" aria-label="A Bauhaus pakliból kihúzott 3D parallax lapod">
                     <div class="parallax-tilt"></div>
                   </div>
                   <p class="hint-text" style="text-align:center;margin:0.75rem 0 0;" data-i18n="daily.tiltHint">Mozgasd a mutatót, koppints vagy kattints a 3D rétegek felfedezéséhez</p>
@@ -464,12 +461,12 @@ TELJES BAUHAUS PAKLI</span>
                 <div id="daily-panel-idle" aria-hidden="true"></div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <article class="ficha-paper" id="daily-ficha" data-i18n-aria="a11y.cardReading" aria-label="Card reading"></article>
+                  <article class="ficha-paper" id="daily-ficha" data-i18n-aria="a11y.cardReading" aria-label="A lap olvasata"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Ma már kihúztad a napi webes lapodat.</div>
 
                   <div class="daily-cta-box daily-cta-discreet">
-                    <p data-i18n="daily.teaserCtaBody">Töltsd le a teljes ingyenes alkalmazást, hogy hozzáférj az exkluzív paklikhoz, a folyamatosan változó, végtelen ambient zenéhez, a húzási előzményekhez és még sok máshoz!</p>
+                    <p data-i18n="daily.teaserCtaBody">Folytasd az appban: minden lap teljes olvasata, korlátlan húzás és az összes húzott lapod előzménye.</p>
                     <div>
                       <a class="btn btn-primary" id="daily-download-cta" href="#waitlist" data-open-waitlist data-i18n="daily.teaserCtaButton">Töltsd le a teljes alkalmazást</a>
                     </div>
@@ -491,14 +488,14 @@ TELJES BAUHAUS PAKLI</span>
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus pakli ambient zene</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Folyamatosan változó, végtelen ambient zene, amelyet Alexandre Rangel élőben komponált a Bauhaus paklihoz, folyton változó atmoszférikus hangtáj, amely soha nem ismétli önmagát, és reagál a paklira és a pillanat hangulatára.</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Hallgasd meg a Bauhaus paklit</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Minimalista és tizenkétfokú, élőben a böngésződben.</p>
 
               <div class="audio-controls-row">
-                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Folyamatosan változó, végtelen ambient zene indítása</span></button>
+                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Zene lejátszása</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Ever-changing infinite ambient music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="A folyamatosan változó, végtelen ambient zene hangereje">
                 </label>
               </div>
             </div>
@@ -517,8 +514,8 @@ TELJES BAUHAUS PAKLI</span>
         <div class="container">
           <div class="section-header">
             <span class="eyebrow" data-i18n="decks.eyebrow">BŐVÍTHETŐ GYŰJTEMÉNY</span>
-            <h2 data-i18n="decks.title">Három beépített pakli... és új világok, amelyeket gyűjthetsz</h2>
-            <p class="section-subtitle" data-i18n="decks.subtitle">Az app ingyenes, és három teljes, 78 lapos paklit tartalmaz. Támogasd a független számítógépes művészetet azzal, hogy az appon belül választható, a művész által megalkotott paklikat gyűjtesz – egyszeri vásárlás, előfizetés nélkül.</p>
+            <h2 data-i18n="decks.title">Három pakli jár hozzá. Új világok gyűjtésre.</h2>
+            <p class="section-subtitle" data-i18n="decks.subtitle">Kezdd három teljes paklival. Ha másik világra vágysz, csak azt a paklit vedd meg az appban, amelyik megszólít.</p>
           </div>
 
           <div id="decks-catalog-root" aria-live="polite"></div>
@@ -529,22 +526,22 @@ TELJES BAUHAUS PAKLI</span>
       <section class="section" id="app">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="advantages.eyebrow">INGYENES APP</span>
-            <h2 id="app-heading" tabindex="-1" data-i18n="advantages.title">Miért töltsd le a Tecno Tarot appot?</h2>
-            <p class="section-subtitle" data-i18n="advantages.subtitle">A weboldal naponta egy Bauhaus lapot kínál betekintésként a projektbe. Az ingyenes app a teljes, elmélyülésre hívó asztalt a zsebedbe és a számítógépedre hozza.</p>
+            <span class="eyebrow" data-i18n="advantages.eyebrow">MIÉRT TÖLTSD LE</span>
+            <h2 id="app-heading" tabindex="-1" data-i18n="advantages.title">Itt egy lap. Az appban az egész asztal.</h2>
+            <p class="section-subtitle" data-i18n="advantages.subtitle">Korlátlan húzás, teljes olvasatok és az egész gyűjteményed, offline is.</p>
           </div>
 
           <article class="adv-card adv-algo" id="adv-algorithm">
             <h3 data-i18n="advantages.algorithmTitle">Exkluzív algoritmus a kártyák kiválasztásához</h3>
-            <p data-i18n="advantages.algorithmText">A kifejezetten a Tecno Tarot apphoz fejlesztett sorsolási algoritmus olyan adatokat kombinál, mint a születési dátum, a holdfázis, a nap pontos időpontja és a telefon giroszkópjának jelei, hogy exkluzív, megalapozott húzásokat hozzon létre, amelyeket a készüléked helyben dolgoz fel.</p>
+            <p data-i18n="advantages.algorithmText">A pillanatodhoz kötött húzás. A Tecno Tarot exkluzív algoritmusa olyan adatokat kombinál, mint a születési dátumod, a holdfázis, a pontos idő és a telefon giroszkópja. Minden a készülékeden dolgozódik fel.</p>
           </article>
           <div class="adv-grid" id="adv-grid">
             <article class="adv-card"><h3>Korlátlan napi húzások</h3><p>Húzz annyi lapot naponta, amennyit csak szeretnél, bármelyik paklidból, napi korlát nélkül.</p></article>
             <article class="adv-card"><h3>Többféle tarotkirakás</h3><p>Egylapos és háromlapos kirakások, tematikus elrendezések, valamint előzmények minden húzott lapról.</p></article>
-            <article class="adv-card"><h3>Valódi telefonos giroszkópos 3D</h3><p>A beépített mozgásérzékelők minden festett réteget finoman elmozdítanak, ahogy döntöd a telefont.</p></article>
+            <article class="adv-card"><h3>Valódi telefonos giroszkópos 3D</h3><p>A beépített mozgásérzékelők minden réteget finoman elmozdítanak, ahogy döntöd a telefont.</p></article>
             <article class="adv-card"><h3>Teljes paklik és teljes értelmezések</h3><p>Olvasd el mind a 78 lap többszintű, teljes értelmezését 30 nyelven.</p></article>
             <article class="adv-card"><h3>100% offline és privát</h3><p>Repülőn és térerő nélkül is működik. Nulla hirdetés, nulla nyomkövetés, nulla előfizetés.</p></article>
-            <article class="adv-card"><h3>Teljes, végtelen hangtájak</h3><p>Minden paklihoz saját, folyamatosan változó, végtelen ambient zene szól, térhatású hangszórós megjelenítéssel.</p></article>
+            <article class="adv-card"><h3>Gyűjthető paklik</h3><p>Adj hozzá új paklikat egyszeri vásárlással, közvetlenül az appban.</p></article>
           </div>
           <a class="coming-banner" id="app-coming-note" href="#waitlist" data-open-waitlist data-i18n="advantages.comingSoonBanner">2027. január 1-jén
 iOS-re, Androidra, Macre és Windowsra.</a>
@@ -557,7 +554,7 @@ iOS-re, Androidra, Macre és Windowsra.</a>
           <div class="author-card">
             <div>
               <h2 data-i18n="author.title">Alexandre Rangel</h2>
-              <p class="section-subtitle" style="margin-bottom:1rem;" data-i18n="author.bio1">Tecno Tarot, amelyet a számítógépes művészet úttörője és szoftverfeltaláló Alexandre Rangel gondolt ki és alkotott meg.</p>
+              <p class="section-subtitle" style="margin-bottom:1rem;" data-i18n="author.bio1">A számítógépes művészet úttörője, szoftverfeltaláló és a Tecno Tarot alkotója.</p>
               <p class="section-subtitle" data-i18n="author.bio2">Brasíliában fejlesztette a Quase-Cinema Lab, független stúdió, amely költői felületeknek, audiovizuális hangszereknek és interaktív szoftvereknek szenteli munkáját.</p>
             </div>
 
@@ -586,7 +583,7 @@ iOS-re, Androidra, Macre és Windowsra.</a>
               <path d="M2.3 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
               <path d="M11.7 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
             </svg>
-            <span class="world-globe-label" data-i18n="footer.whosUsing">Users</span>
+            <span class="world-globe-label" data-i18n="footer.whosUsing">A világban</span>
           </button>
           </div>
         </div>
@@ -601,7 +598,7 @@ iOS-re, Androidra, Macre és Windowsra.</a>
             <a href="/support/" data-i18n="footer.support">Támogatás és sajtó</a>
             <a href="/privacy/" data-i18n="footer.privacy">Adatvédelmi irányelvek</a>
           </div>
-          <p class="footer-meta footer-note" data-i18n="footer.note">Tecno Tarot – Ingyenes app iOS-re, Androidra, Macre és Windowsra. Hamarosan.</p>
+          <p class="footer-meta footer-note" data-i18n="footer.note">Ingyenes app iOS-re, Androidra, Macre és Windowsra.</p>
         </div>
         <div class="footer-meta footer-rights">
           <span data-i18n="footer.rights">© Quase-Cinema Lab LTDA</span>
@@ -644,7 +641,7 @@ iOS-re, Androidra, Macre és Windowsra.</a>
   <script src="/js/daily-draw.js?v=20261222-mys72" defer></script>
   <script src="/js/reading-typography.js?v=20261221-mys37j" defer></script>
   <script src="/js/audio.js?v=20261222-mys72" defer></script>
-  <script src="/js/decks-catalog.js?v=20261222-mys72" defer></script>
+  <script src="/js/decks-catalog.js?v=20261223-mys73" defer></script>
   <script src="/js/world-map.js?v=20261222-mys57" defer></script>
   <script src="/js/langs-popup.js?v=20261221-mys43b" defer></script>
   <script src="/js/waitlist.js?v=20261222-mys72" defer></script>

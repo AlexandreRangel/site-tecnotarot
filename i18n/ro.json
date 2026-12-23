@@ -13,7 +13,7 @@
   "nav": {
     "showcase": "Paralaxă 3D",
     "dailyDraw": "Cartea zilei",
-    "sound": "Muzică ambientală infinită, în continuă transformare",
+    "sound": "Muzică",
     "decks": "Deck-uri",
     "app": "De ce aplicația",
     "author": "Artistul",
@@ -22,46 +22,46 @@
     "skip_to_content": "Sari la conținut"
   },
   "hero": {
-    "eyebrow": "UN TAROT DE ARTIST INTERACTIV\nCĂRȚI 3D ÎN PARALAXĂ CU\nMUZICĂ AMBIENTALĂ INFINITĂ, ÎN CONTINUĂ TRANSFORMARE",
+    "eyebrow": "UN TAROT DE ARTIST INTERACTIV",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: un tarot de artist pentru telefon și desktop, creat de Alexandre Rangel, pionier al artei computaționale. Aplicație gratuită, fără reclame, fără abonament. Cărțile capătă profunzime 3D pe măsură ce îți miști telefonul. Fiecare deck are propria muzică ambientală infinită, în continuă transformare. În curând pe iOS, Android, Mac și Windows (1 ianuarie 2027)!",
+    "lead": "Mișcă o carte și ea se deschide în straturi 3D. Fiecare deck își cântă propria muzică ambientală infinită, în continuă transformare. O aplicație a pionierului artei computaționale Alexandre Rangel, cu trei deck-uri complete de 78 de cărți incluse.",
     "ctaDownload": "Descarcă aplicația",
     "ctaDraw": "Trage o carte acum",
     "ctaShowcase": "Explorează deck-urile 3D",
     "badgeFree": "Aplicație gratuită",
     "badgeNoAds": "Fără reclame",
     "badgeNoSub": "Fără abonament",
-    "dlPanelTitle": "Descarcă aplicația · Disponibilă de la 1 ianuarie 2027",
+    "dlPanelTitle": "Sosește pe 1 ianuarie 2027 · Gratuit pe telefon și computer",
     "logoPlay": "Pornește logoul animat din particule",
     "logoPause": "Oprește logoul animat din particule"
   },
   "showcase": {
     "eyebrow": "MOTORUL LIVE AL APLICAȚIEI",
-    "title": "Cărți 3D cu muzică ambientală infinită, în continuă transformare",
-    "subtitle": "Mișcă cursorul, atinge sau dă clic pentru a deplasa planurile de profunzime din fiecare carte. Fiecare carte este compusă din straturi vizuale separate, cu lecturi dinamice localizate în 30 de limbi.",
+    "title": "Fiecare carte are profunzime",
+    "subtitle": "Fiecare carte este făcută din straturi separate. Mișcă cursorul sau degetul peste ea și privește cum apare profunzimea. Lecturi în 30 de limbi.",
     "gyroEnable": "Activează giroscopul telefonului",
     "gyroActive": "Giroscop activ — înclină telefonul",
     "gyroHint": "Treci cu cursorul sau trage orice carte pentru a-i simți planurile de profunzime",
     "cardBauhausTag": "Deck inclus",
-    "cardBauhausDesc": "Compoziție geometrică pe mai multe planuri din Deck-ul Bauhaus (Deck inclus)",
+    "cardBauhausDesc": "Deck-ul Bauhaus · Inclus în aplicație",
     "cardGaiaTag": "Deck inclus",
-    "cardGaiaDesc": "Profunzime botanică luminoasă din Zeițele Naturii (Deck inclus)",
+    "cardGaiaDesc": "Deck-ul Zeițele Naturii · Inclus în aplicație",
     "cardAlienTag": "Deck opțional",
     "cardAlienDesc": "Straturi exo-botanice din Deck-ul Alien",
     "langsPhrase": "30 de limbi",
     "langsColLanguage": "Limbă",
-    "langsColUsers": "Utilizatori"
+    "langsColUsers": "În lume"
   },
   "daily": {
-    "eyebrow": "PREVIZUALIZARE WEB\nDECK-UL BAUHAUS COMPLET",
+    "eyebrow": "ÎNCEARCĂ ACUM",
     "title": "Trage cartea zilei",
-    "subtitle": "Descoperă pe masă Deck-ul Bauhaus complet, de 78 de cărți, cu straturi 3D cu paralaxă și titluri care se actualizează live în toate cele 30 de limbi. Pe web poți trage o carte pe zi.",
+    "subtitle": "Toate cele 78 de cărți ale Deck-ului Bauhaus sunt pe masă. Trage una și citește-o chiar aici.",
     "backPrompt": "Atinge deck-ul pentru a dezvălui cartea Bauhaus de azi",
     "drawButton": "Trage cartea zilei",
     "drawnBadge": "Cartea de azi",
     "limitNotice": "Ți-ai tras cartea zilei pe web.",
     "teaserCtaTitle": "Vrei interpretarea completă?",
-    "teaserCtaBody": "Descarcă aplicația gratuită completă pentru a avea acces la deck-uri exclusive, muzică ambientală infinită, în continuă transformare, istoricul tragerilor și multe altele!",
+    "teaserCtaBody": "Continuă în aplicație: lectura completă a fiecărei cărți, trageri nelimitate și istoricul a tot ce tragi.",
     "teaserCtaButton": "Descarcă aplicația completă",
     "majorArcana": "Arcane Majore",
     "minorArcana": "Arcane Minore",
@@ -72,24 +72,24 @@
     "title": "Muzică ambientală infinită, în continuă transformare și audio spațial",
     "subtitle": "Compoziție originală de Alexandre Rangel — muzică ambientală infinită, în continuă transformare, care nu se repetă niciodată, creată în timp real pentru fiecare deck și pentru starea momentului. Sunetul spațial rămâne cald chiar și pe difuzoarele telefonului sau laptopului, fără căști.",
     "bauhausLiveBadge": "LIVE ÎN BROWSERUL TĂU — MOTOR WEB AUDIO",
-    "bauhausLiveTitle": "Deck-ul Bauhaus muzică ambientală",
-    "bauhausLiveDesc": "Muzică ambientală infinită, în continuă transformare, compusă live de Alexandre Rangel pentru Deck-ul Bauhaus, un peisaj sonor atmosferic în continuă schimbare care nu se repetă niciodată, răspunzând deck-ului și stării momentului.",
-    "playLive": "Pornește muzica ambientală infinită, în continuă transformare",
-    "stopLive": "Pune pauză muzicii ambientale infinite, în continuă transformare",
+    "bauhausLiveTitle": "Ascultă Deck-ul Bauhaus",
+    "bauhausLiveDesc": "Minimalistă și dodecafonică, live în browserul tău.",
+    "playLive": "Redă muzica",
+    "stopLive": "Pune muzica pe pauză",
     "liveStatusIdle": "Pregătit — apasă pentru a reda live peisajul sonor Bauhaus",
     "liveStatusPlaying": "Se redă live în Web Audio…",
     "spatialNote": "Câmp stereo spațial — se aude clar pe difuzoare, fără să fie nevoie de căști."
   },
   "decks": {
     "eyebrow": "COLECȚIE EXTENSIBILĂ",
-    "title": "Trei deck-uri incluse... și noi lumi de colecționat",
-    "subtitle": "Aplicația este gratuită și include trei deck-uri complete de 78 de cărți. Susține arta computațională independentă colecționând în aplicație deck-uri opționale create de artist — o singură plată, fără abonament.",
+    "title": "Trei deck-uri incluse. Lumi noi de colecționat.",
+    "subtitle": "Începe cu trei deck-uri complete. Când vrei o altă lume, cumpără doar deck-ul care te cheamă, în aplicație.",
     "tierIncluded": "Deck-uri gratuite incluse în aplicație",
     "tierIncludedSub": "Disponibile offline din clipa în care instalezi Tecno Tarot.",
     "tierReleased": "Deck-uri opționale de cumpărat",
     "tierReleasedSub": "Lumi originale de 78 de cărți, cu paralaxă 3D dedicată și coloane sonore infinite.",
     "tierUpcoming": "Următorul deck lansat",
-    "chineseRelease": "Lansare 1 ianuarie 2027",
+    "chineseRelease": "1 ianuarie 2027",
     "cardsCount": "78 de cărți",
     "previewPlay": "Ascultă muzica",
     "previewPause": "Pune pauză previzualizării",
@@ -97,9 +97,9 @@
     "appleUniversal": "Pe dispozitivele Apple, deck-urile opționale beneficiază de achiziție universală pe iPhone, iPad și Mac."
   },
   "advantages": {
-    "eyebrow": "APLICAȚIE GRATUITĂ",
-    "title": "De ce să descarci aplicația Tecno Tarot?",
-    "subtitle": "Site-ul oferă o carte Bauhaus pe zi, ca o fereastră spre proiect. Aplicația gratuită aduce întreaga masă contemplativă în buzunarul tău și pe desktop.",
+    "eyebrow": "DE CE SĂ O DESCARCI",
+    "title": "Aici, o carte. În aplicație, toată masa.",
+    "subtitle": "Trageri nelimitate, lecturi complete și întreaga ta colecție, chiar și offline.",
     "items": [
       {
         "title": "Trageri zilnice nelimitate",
@@ -111,7 +111,7 @@
       },
       {
         "title": "3D cu giroscopul real al telefonului",
-        "body": "Senzorii de mișcare nativi ai dispozitivului deplasează fiecare strat pictat cu fluiditate, pe măsură ce îți înclini telefonul."
+        "body": "Senzorii de mișcare nativi ai dispozitivului deplasează fiecare strat cu fluiditate, pe măsură ce îți înclini telefonul."
       },
       {
         "title": "Deck-uri complete și interpretări integrale",
@@ -122,18 +122,18 @@
         "body": "Funcționează în avion și departe de rețea. Zero reclame, zero urmărire, zero abonamente."
       },
       {
-        "title": "Peisaje sonore infinite complete",
-        "body": "Fiecare deck redă propria muzică ambientală infinită, în continuă transformare, cu randare spațială a sunetului."
+        "title": "Deck-uri de colecționat",
+        "body": "Adaugă deck-uri noi printr-o achiziție unică, direct în aplicație."
       }
     ],
     "comingSoonBanner": "1 ianuarie 2027 pe\niOS, Android, Mac și Windows.",
     "algorithmTitle": "Algoritm exclusiv de alegere a cărților",
-    "algorithmText": "Dezvoltat exclusiv pentru aplicația Tecno Tarot, algoritmul de extragere combină informații precum data nașterii, faza lunii, ora exactă a zilei și citirile giroscopului telefonului pentru a crea extrageri exclusive și informate, procesate local pe dispozitivul tău."
+    "algorithmText": "O tragere legată de momentul tău. Algoritmul exclusiv al Tecno Tarot combină informații precum data ta de naștere, faza lunii, ora exactă și giroscopul telefonului. Totul este procesat pe dispozitivul tău."
   },
   "author": {
     "eyebrow": "CREAȚIA",
     "title": "Alexandre Rangel",
-    "bio1": "Tecno Tarot, conceput și creat de pionierul artei computaționale și inventatorul de software Alexandre Rangel.",
+    "bio1": "Pionier al artei computaționale, inventator de software și creatorul Tecno Tarot.",
     "bio2": "Dezvoltat la Brasília de Quase-Cinema Lab, un studio independent dedicat interfețelor poetice, instrumentelor audiovizuale și software-ului interactiv.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
@@ -143,8 +143,8 @@
     "support": "Suport și presă",
     "privacy": "Politica de confidențialitate",
     "rights": "© Quase-Cinema Lab LTDA",
-    "whosUsing": "Users",
-    "note": "Tecno Tarot — Aplicație gratuită pentru iOS, Android, Mac și Windows. În curând."
+    "whosUsing": "În lume",
+    "note": "Aplicație gratuită pentru iOS, Android, Mac și Windows."
   },
   "world": {
     "openLabel": "Tecno Tarot în lume · 30 de limbi",
@@ -168,26 +168,26 @@
     "whatsNewMore": "+{n} în plus"
   },
   "waitlist": {
-    "title": "Abonează-te pentru a fi anunțat la lansare și la apariția deck-urilor noi",
-    "emailLabel": "Your email",
-    "nameLabel": "First name (optional)",
-    "langLabel": "Email language",
-    "submit": "Join the list",
-    "sending": "Sending...",
-    "consent": "Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.",
-    "success": "You're in! Check your email to confirm your subscription.",
-    "invalidEmail": "Please enter a valid email address."
+    "title": "Trimite-mi un e-mail în ziua lansării",
+    "emailLabel": "E-mailul tău",
+    "nameLabel": "Numele tău (opțional)",
+    "langLabel": "Limba e-mailurilor",
+    "submit": "Înscrie-mă pe listă",
+    "sending": "Se trimite...",
+    "consent": "Primește anunțul lansării din 1 ianuarie și noutăți când apar deck-uri Tecno Tarot noi. Fără spam, dezabonare dintr-un clic.",
+    "success": "Gata! Verifică-ți e-mailul pentru a confirma înscrierea.",
+    "invalidEmail": "Introdu o adresă de e-mail validă."
   },
   "a11y": {
-    "home": "Tecno Tarot home",
-    "primaryNav": "Primary",
-    "selectLanguage": "Select language",
-    "appHighlights": "App highlights",
-    "showcaseBauhaus": "Bauhaus Deck 3D parallax card",
-    "showcaseGoddesses": "Nature Goddesses 3D parallax card",
-    "dailyDeck": "Draw your daily Bauhaus tarot card",
-    "dailyDrawn": "Your drawn Bauhaus 3D parallax card",
-    "cardReading": "Card reading",
-    "musicVolume": "Ever-changing infinite ambient music volume"
+    "home": "Pagina principală Tecno Tarot",
+    "primaryNav": "Navigare principală",
+    "selectLanguage": "Alege limba",
+    "appHighlights": "Punctele forte ale aplicației",
+    "showcaseBauhaus": "Carte 3D în paralaxă din Deck-ul Bauhaus",
+    "showcaseGoddesses": "Carte 3D în paralaxă din Deck-ul Zeițele Naturii",
+    "dailyDeck": "Trage cartea zilei din Deck-ul Bauhaus",
+    "dailyDrawn": "Cartea ta 3D în paralaxă trasă din Deck-ul Bauhaus",
+    "cardReading": "Lectura cărții",
+    "musicVolume": "Volumul muzicii ambientale infinite, în continuă transformare"
   }
 }

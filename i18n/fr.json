@@ -13,7 +13,7 @@
   "nav": {
     "showcase": "Parallaxe 3D",
     "dailyDraw": "Carte du jour",
-    "sound": "Musique ambient infinie en constante transformation",
+    "sound": "Musique",
     "decks": "Jeux",
     "app": "Pourquoi l'application",
     "author": "L'artiste",
@@ -22,46 +22,46 @@
     "skip_to_content": "Aller au contenu"
   },
   "hero": {
-    "eyebrow": "UN TAROT D'ARTISTE INTERACTIF\nCARTES 3D EN PARALLAXE AVEC\nMUSIQUE AMBIENT INFINIE EN CONSTANTE TRANSFORMATION",
+    "eyebrow": "UN TAROT D'ARTISTE INTERACTIF",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot : un tarot d'artiste pour mobile et ordinateur, signé Alexandre Rangel, pionnier de l'art computationnel. Application gratuite, sans pub ni abonnement. Les cartes gagnent en profondeur 3D lorsque vous bougez votre téléphone. Chaque jeu possède sa propre musique ambient infinie en constante transformation. Bientôt disponible sur iOS, Android, Mac et Windows (le jour de l'An 2027) !",
+    "lead": "Déplacez une carte et elle s'ouvre en couches 3D. Chaque jeu joue sa propre musique ambient infinie en constante transformation. Une application signée Alexandre Rangel, pionnier de l'art computationnel, avec trois jeux complets de 78 cartes inclus.",
     "ctaDownload": "Télécharger l'application",
     "ctaDraw": "Tirer une carte maintenant",
     "ctaShowcase": "Explorer les jeux en 3D",
     "badgeFree": "Application gratuite",
     "badgeNoAds": "Sans publicité",
     "badgeNoSub": "Sans abonnement",
-    "dlPanelTitle": "Téléchargez l'application · Disponible le 1er janvier 2027",
+    "dlPanelTitle": "Arrive le 1er janvier 2027 · Gratuit sur téléphone et ordinateur",
     "logoPlay": "Lancer l'animation du logo en particules",
     "logoPause": "Mettre en pause l'animation du logo en particules"
   },
   "showcase": {
     "eyebrow": "MOTEUR EN DIRECT ISSU DE L'APPLICATION",
-    "title": "Cartes 3D avec musique ambient infinie en constante transformation",
-    "subtitle": "Déplacez votre curseur, touchez ou cliquez pour faire glisser les plans de profondeur à l'intérieur de chaque carte. Chaque carte est composée de couches visuelles distinctes, avec des lectures dynamiques localisées en 30 langues.",
+    "title": "Chaque carte a de la profondeur",
+    "subtitle": "Chaque carte est faite de couches distinctes. Déplacez le curseur ou le doigt dessus et regardez la profondeur apparaître. Lectures en 30 langues.",
     "gyroEnable": "Activer le gyroscope du téléphone",
     "gyroActive": "Gyroscope actif — inclinez votre téléphone",
     "gyroHint": "Survolez ou faites glisser une carte pour en ressentir les plans de profondeur",
     "cardBauhausTag": "Jeu inclus",
-    "cardBauhausDesc": "Composition géométrique multiplan du jeu Bauhaus (Jeu inclus)",
+    "cardBauhausDesc": "Jeu Bauhaus · Inclus dans l'application",
     "cardGaiaTag": "Jeu inclus",
-    "cardGaiaDesc": "Profondeur botanique et lumineuse du jeu Déesses de la Nature (Jeu inclus)",
+    "cardGaiaDesc": "Jeu Déesses de la Nature · Inclus dans l'application",
     "cardAlienTag": "Jeu optionnel",
     "cardAlienDesc": "Strates exobotaniques du jeu Alien",
     "langsPhrase": "30 langues",
     "langsColLanguage": "Langue",
-    "langsColUsers": "Utilisateurs"
+    "langsColUsers": "Dans le monde"
   },
   "daily": {
-    "eyebrow": "APERÇU WEB\nJEU BAUHAUS COMPLET",
+    "eyebrow": "ESSAYEZ MAINTENANT",
     "title": "Tirez votre carte du jour",
-    "subtitle": "Découvrez sur la table le jeu Bauhaus complet de 78 cartes, avec ses couches 3D en parallaxe et des titres qui s'actualisent en direct dans les 30 langues. Sur le web, vous pouvez tirer une carte par jour.",
+    "subtitle": "Les 78 cartes du jeu Bauhaus sont sur la table. Tirez-en une et lisez-la ici même.",
     "backPrompt": "Touchez le jeu pour révéler la carte Bauhaus du jour",
     "drawButton": "Tirer ma carte du jour",
     "drawnBadge": "Carte du jour",
     "limitNotice": "Vous avez tiré votre carte web du jour.",
     "teaserCtaTitle": "Envie de la lecture complète ?",
-    "teaserCtaBody": "Téléchargez l'application gratuite complète pour accéder à des decks exclusifs, à la musique d'ambiance infinie en constante transformation, à l'historique des tirages et bien plus encore !",
+    "teaserCtaBody": "Continuez dans l'application : la lecture complète de chaque carte, des tirages illimités et l'historique de tout ce que vous tirez.",
     "teaserCtaButton": "Télécharger l'application complète",
     "majorArcana": "Arcanes majeurs",
     "minorArcana": "Arcanes mineurs",
@@ -72,24 +72,24 @@
     "title": "Musique ambient infinie en constante transformation & audio spatial",
     "subtitle": "Composition originale d'Alexandre Rangel — une musique ambient infinie en constante transformation qui ne se répète jamais, créée en temps réel pour chaque jeu et selon l'humeur du moment. L'audio spatial sonne avec chaleur même sur les haut-parleurs d'un téléphone ou d'un ordinateur portable, sans casque.",
     "bauhausLiveBadge": "EN DIRECT DANS VOTRE NAVIGATEUR — MOTEUR WEB AUDIO",
-    "bauhausLiveTitle": "Jeu Bauhaus musique ambient",
-    "bauhausLiveDesc": "Musique ambient infinie en constante transformation en direct composée par Alexandre Rangel pour le jeu Bauhaus, un paysage sonore d'atmosphère en perpétuelle évolution qui ne se répète jamais, réagissant au jeu et à l'humeur du moment.",
-    "playLive": "Lancer la musique ambient infinie en constante transformation",
-    "stopLive": "Mettre en pause la musique ambient infinie en constante transformation",
+    "bauhausLiveTitle": "Écoutez le jeu Bauhaus",
+    "bauhausLiveDesc": "Minimaliste et dodécaphonique, en direct dans votre navigateur.",
+    "playLive": "Lancer la musique",
+    "stopLive": "Mettre la musique en pause",
     "liveStatusIdle": "Prêt — cliquez pour lancer en direct le paysage sonore Bauhaus",
     "liveStatusPlaying": "Lecture en direct via Web Audio…",
     "spatialNote": "Champ stéréo spatial — un son clair sur haut-parleurs, sans casque."
   },
   "decks": {
     "eyebrow": "COLLECTION ÉVOLUTIVE",
-    "title": "Trois jeux inclus... et de nouveaux mondes à collectionner",
-    "subtitle": "L'application est gratuite et comprend trois jeux complets de 78 cartes. Soutenez l'art computationnel indépendant en collectionnant, dans l'application, des jeux optionnels façonnés par l'artiste — paiement en une fois, sans abonnement.",
+    "title": "Trois jeux inclus. De nouveaux mondes à collectionner.",
+    "subtitle": "Commencez avec trois jeux complets. Quand vous voudrez un autre monde, achetez seulement le jeu qui vous appelle, dans l'application.",
     "tierIncluded": "Jeux gratuits inclus dans l'application",
     "tierIncludedSub": "Disponibles hors ligne dès l'installation de Tecno Tarot.",
     "tierReleased": "Jeux optionnels à l'achat",
     "tierReleasedSub": "Des mondes originaux de 78 cartes, avec leur propre parallaxe 3D et leurs bandes-son ambient sans fin.",
     "tierUpcoming": "Prochain jeu à paraître",
-    "chineseRelease": "Sortie 1er janvier 2027",
+    "chineseRelease": "1er janvier 2027",
     "cardsCount": "78 cartes",
     "previewPlay": "Écouter la musique",
     "previewPause": "Mettre l'extrait en pause",
@@ -97,9 +97,9 @@
     "appleUniversal": "Sur les appareils Apple, les jeux optionnels bénéficient de l'achat universel sur iPhone, iPad et Mac."
   },
   "advantages": {
-    "eyebrow": "APPLICATION GRATUITE",
-    "title": "Pourquoi télécharger l'application Tecno Tarot ?",
-    "subtitle": "Le site propose une carte Bauhaus par jour, comme une fenêtre ouverte sur le projet. L'application gratuite met toute la table contemplative dans votre poche et sur votre ordinateur.",
+    "eyebrow": "POURQUOI TÉLÉCHARGER",
+    "title": "Ici, une carte. Dans l'application, toute la table.",
+    "subtitle": "Tirages illimités, lectures complètes et toute votre collection, même hors ligne.",
     "items": [
       {
         "title": "Tirages quotidiens illimités",
@@ -111,7 +111,7 @@
       },
       {
         "title": "Gyroscope 3D réel du téléphone",
-        "body": "Les capteurs de mouvement natifs déplacent chaque couche peinte tout en douceur lorsque vous inclinez votre téléphone."
+        "body": "Les capteurs de mouvement natifs déplacent chaque couche tout en douceur lorsque vous inclinez votre téléphone."
       },
       {
         "title": "Decks complets et lectures intégrales",
@@ -122,18 +122,18 @@
         "body": "Fonctionne en avion et hors réseau. Zéro publicité, zéro suivi, zéro abonnement."
       },
       {
-        "title": "Paysages sonores ambient sans fin",
-        "body": "Chaque deck diffuse sa propre musique d'ambiance infinie en constante transformation, avec un rendu spatial sur les haut-parleurs."
+        "title": "Des jeux à collectionner",
+        "body": "Ajoutez de nouveaux jeux par achat en une seule fois, directement dans l'application."
       }
     ],
     "comingSoonBanner": "1er janvier 2027 sur\niOS, Android, Mac et Windows.",
     "algorithmTitle": "Algorithme exclusif de sélection des cartes",
-    "algorithmText": "Développé exclusivement pour l'application Tecno Tarot, l'algorithme de tirage combine des informations comme votre date de naissance, la phase de la lune, l'heure exacte de la journée et la lecture du gyroscope du téléphone pour créer des tirages exclusifs et éclairés, traités localement sur votre appareil."
+    "algorithmText": "Un tirage lié à votre moment. L'algorithme exclusif de Tecno Tarot combine des données comme votre date de naissance, la phase de la lune, l'heure exacte et le gyroscope du téléphone. Tout est traité sur votre appareil."
   },
   "author": {
     "eyebrow": "CRÉATION",
     "title": "Alexandre Rangel",
-    "bio1": "Tecno Tarot, conçu et créé par le pionnier de l'art computationnel et inventeur de logiciels Alexandre Rangel.",
+    "bio1": "Pionnier de l'art computationnel, inventeur de logiciels et créateur de Tecno Tarot.",
     "bio2": "Développé à Brasília par Quase-Cinema Lab, un studio indépendant consacré aux interfaces poétiques, aux instruments audiovisuels et aux logiciels interactifs.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
@@ -143,8 +143,8 @@
     "support": "Assistance & presse",
     "privacy": "Politique de confidentialité",
     "rights": "© Quase-Cinema Lab LTDA",
-    "whosUsing": "Users",
-    "note": "Tecno Tarot — Application gratuite pour iOS, Android, Mac et Windows. Bientôt disponible."
+    "whosUsing": "Dans le monde",
+    "note": "Application gratuite pour iOS, Android, Mac et Windows."
   },
   "world": {
     "openLabel": "Tecno Tarot dans le monde · 30 langues",
@@ -168,26 +168,26 @@
     "whatsNewMore": "+{n} de plus"
   },
   "waitlist": {
-    "title": "Abonnez-vous pour être averti au lancement et à l'arrivée de nouveaux decks",
-    "emailLabel": "Your email",
-    "nameLabel": "First name (optional)",
-    "langLabel": "Email language",
-    "submit": "Join the list",
-    "sending": "Sending...",
-    "consent": "Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.",
-    "success": "You're in! Check your email to confirm your subscription.",
-    "invalidEmail": "Please enter a valid email address."
+    "title": "Je veux être prévenu le jour de la sortie",
+    "emailLabel": "Votre e-mail",
+    "nameLabel": "Votre nom (facultatif)",
+    "langLabel": "Langue des e-mails",
+    "submit": "Rejoindre la liste",
+    "sending": "Envoi...",
+    "consent": "Recevez l'alerte de sortie du 1er janvier et les nouveautés à l'arrivée de nouveaux jeux Tecno Tarot. Pas de spam, désinscription en 1 clic.",
+    "success": "C'est fait ! Vérifiez votre e-mail pour confirmer votre inscription.",
+    "invalidEmail": "Veuillez saisir une adresse e-mail valide."
   },
   "a11y": {
-    "home": "Tecno Tarot home",
-    "primaryNav": "Primary",
-    "selectLanguage": "Select language",
-    "appHighlights": "App highlights",
-    "showcaseBauhaus": "Bauhaus Deck 3D parallax card",
-    "showcaseGoddesses": "Nature Goddesses 3D parallax card",
-    "dailyDeck": "Draw your daily Bauhaus tarot card",
-    "dailyDrawn": "Your drawn Bauhaus 3D parallax card",
-    "cardReading": "Card reading",
-    "musicVolume": "Ever-changing infinite ambient music volume"
+    "home": "Accueil Tecno Tarot",
+    "primaryNav": "Principale",
+    "selectLanguage": "Choisir la langue",
+    "appHighlights": "Points forts de l'application",
+    "showcaseBauhaus": "Carte 3D en parallaxe du jeu Bauhaus",
+    "showcaseGoddesses": "Carte 3D en parallaxe des Déesses de la Nature",
+    "dailyDeck": "Tirer votre carte du jour du jeu Bauhaus",
+    "dailyDrawn": "Votre carte 3D en parallaxe tirée du jeu Bauhaus",
+    "cardReading": "Lecture de la carte",
+    "musicVolume": "Volume de la musique ambient infinie en constante transformation"
   }
 }

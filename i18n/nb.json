@@ -13,7 +13,7 @@
   "nav": {
     "showcase": "3D-parallakse",
     "dailyDraw": "Dagens kort",
-    "sound": "Endeløs ambientmusikk i stadig endring",
+    "sound": "Musikk",
     "decks": "Kortstokker",
     "app": "Hvorfor appen",
     "author": "Kunstneren",
@@ -22,46 +22,46 @@
     "skip_to_content": "Hopp til innholdet"
   },
   "hero": {
-    "eyebrow": "EN INTERAKTIV KUNSTNER-TAROT\n3D-PARALLAKSEKORT MED\nENDELØS AMBIENTMUSIKK I STADIG ENDRING",
+    "eyebrow": "EN INTERAKTIV KUNSTNER-TAROT",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: en kunstners tarot for mobil og datamaskin, skapt av datakunstpioneren Alexandre Rangel. Gratis app, uten reklame og uten abonnement. Kortene får 3D-dybde når du beveger telefonen. Hver kortstokk har sin egen endeløse ambientmusikk i stadig endring. Kommer snart til iOS, Android, Mac og Windows (1. januar 2027)!",
+    "lead": "Beveg et kort, og det åpner seg i 3D-lag. Hver kortstokk spiller sin egen endeløse ambientmusikk i stadig endring. En app av datakunstpioneren Alexandre Rangel, med tre komplette kortstokker på 78 kort inkludert.",
     "ctaDownload": "Last ned appen",
     "ctaDraw": "Trekk ett kort nå",
     "ctaShowcase": "Utforsk 3D-kortstokkene",
     "badgeFree": "Gratis app",
     "badgeNoAds": "Ingen reklame",
     "badgeNoSub": "Uten abonnement",
-    "dlPanelTitle": "Last ned appen · Kommer 1. januar 2027",
+    "dlPanelTitle": "Kommer 1. januar 2027 · Gratis på mobil og datamaskin",
     "logoPlay": "Spill av den animerte partikkellogoen",
     "logoPause": "Sett den animerte partikkellogoen på pause"
   },
   "showcase": {
     "eyebrow": "SANNTIDSMOTOREN FRA APPEN",
-    "title": "3D-kort med endeløs ambientmusikk i stadig endring",
-    "subtitle": "Beveg markøren, trykk eller klikk for å forskyve dybdeplanene i hvert kort. Hvert kort er komponert i separate visuelle lag, med dynamiske, lokaliserte lesninger på 30 språk.",
+    "title": "Hvert kort har dybde",
+    "subtitle": "Hvert kort er bygget av separate lag. Beveg pekeren eller fingeren over det og se dybden tre frem. Lesninger på 30 språk.",
     "gyroEnable": "Aktiver telefonens gyroskop",
     "gyroActive": "Gyroskopet er aktivt — vipp telefonen",
     "gyroHint": "Hold pekeren over eller dra et kort for å kjenne dybdeplanene",
     "cardBauhausTag": "Inkludert kortstokk",
-    "cardBauhausDesc": "Geometrisk komposisjon i flere plan fra Bauhaus-kortstokken (Inkludert kortstokk)",
+    "cardBauhausDesc": "Bauhaus-kortstokken · Inkludert i appen",
     "cardGaiaTag": "Inkludert kortstokk",
-    "cardGaiaDesc": "Lysende botanisk dybde fra Naturgudinnene (Inkludert kortstokk)",
+    "cardGaiaDesc": "Naturgudinnene-kortstokken · Inkludert i appen",
     "cardAlienTag": "Valgfri kortstokk",
     "cardAlienDesc": "Eksobotaniske lag fra Alien-kortstokken",
     "langsPhrase": "30 språk",
     "langsColLanguage": "Språk",
-    "langsColUsers": "Brukere"
+    "langsColUsers": "Verden rundt"
   },
   "daily": {
-    "eyebrow": "SMAKEBIT PÅ NETTET\nHELE BAUHAUS-KORTSTOKKEN",
+    "eyebrow": "PRØV NÅ",
     "title": "Trekk dagens kort",
-    "subtitle": "Opplev hele Bauhaus-kortstokken med 78 kort rett på bordet, med 3D-parallakse i lag og titler som oppdateres umiddelbart på alle 30 språk. På nettet kan du trekke ett kort per dag.",
+    "subtitle": "Alle 78 kortene i Bauhaus-kortstokken ligger på bordet. Trekk ett og les det rett her.",
     "backPrompt": "Trykk på kortstokken for å avdekke dagens Bauhaus-kort",
     "drawButton": "Trekk dagens kort",
     "drawnBadge": "Dagens kort",
     "limitNotice": "Du har trukket dagens kort på nettet.",
     "teaserCtaTitle": "Vil du ha hele lesningen?",
-    "teaserCtaBody": "Last ned hele den gratis appen for å få tilgang til eksklusive decker, endeløs ambientmusikk i stadig endring, trekkhistorikk og mer!",
+    "teaserCtaBody": "Fortsett i appen: full lesning av hvert kort, ubegrensede trekk og en historikk over alt du trekker.",
     "teaserCtaButton": "Last ned hele appen",
     "majorArcana": "Store arkana",
     "minorArcana": "Små arkana",
@@ -72,24 +72,24 @@
     "title": "Endeløs ambientmusikk i stadig endring og romlig lyd",
     "subtitle": "Original komposisjon av Alexandre Rangel — endeløs ambientmusikk i stadig endring som aldri gjentar seg, formet i sanntid av hver kortstokk og stemningen i øyeblikket. Den romlige lyden klinger varmt selv gjennom telefon- og laptophøyttalere, uten hodetelefoner.",
     "bauhausLiveBadge": "LIVE I NETTLESEREN — WEB AUDIO-MOTOR",
-    "bauhausLiveTitle": "Bauhaus-kortstokken ambient musikk",
-    "bauhausLiveDesc": "Endeløs ambientmusikk i stadig endring, komponert live av Alexandre Rangel for Bauhaus-kortstokken, et stadig skiftende atmosfærisk lydlandskap som aldri gjentar seg og responderer på kortstokken og stemningen i øyeblikket.",
-    "playLive": "Start endeløs ambientmusikk i stadig endring",
-    "stopLive": "Sett endeløs ambientmusikk i stadig endring på pause",
+    "bauhausLiveTitle": "Lytt til Bauhaus-kortstokken",
+    "bauhausLiveDesc": "Minimalistisk og tolvtonet, direkte i nettleseren din.",
+    "playLive": "Spill av musikken",
+    "stopLive": "Sett musikken på pause",
     "liveStatusIdle": "Klar — klikk for å spille av et Bauhaus-lydlandskap i sanntid",
     "liveStatusPlaying": "Spilles i sanntid med Web Audio…",
     "spatialNote": "Romlig stereobilde — klinger tydelig gjennom høyttalere, uten behov for hodetelefoner."
   },
   "decks": {
     "eyebrow": "EN SAMLING SOM VOKSER",
-    "title": "Tre inkluderte kortstokker... og nye verdener å samle",
-    "subtitle": "Appen er gratis og leveres med tre komplette kortstokker på 78 kort. Støtt uavhengig datakunst ved å samle valgfrie kortstokker skapt av kunstneren, rett i appen — engangskjøp, uten abonnement.",
+    "title": "Tre kortstokker inkludert. Nye verdener å samle på.",
+    "subtitle": "Start med tre komplette kortstokker. Når du vil ha en annen verden, kjøper du bare den kortstokken som kaller på deg, i appen.",
     "tierIncluded": "Gratis kortstokker i appen",
     "tierIncludedSub": "Klar offline i det øyeblikket du installerer Tecno Tarot.",
     "tierReleased": "Valgfrie kortstokker til kjøp",
     "tierReleasedSub": "Originale verdener på 78 kort med egen 3D-parallakse og egne endeløse ambient-lydspor.",
     "tierUpcoming": "Neste kortstokk",
-    "chineseRelease": "Utgivelse 1. januar 2027",
+    "chineseRelease": "1. januar 2027",
     "cardsCount": "78 kort",
     "previewPlay": "Hør musikken",
     "previewPause": "Sett smakebiten på pause",
@@ -97,9 +97,9 @@
     "appleUniversal": "På Apple-enheter gjelder kjøp av valgfrie kortstokker universelt på iPhone, iPad og Mac."
   },
   "advantages": {
-    "eyebrow": "GRATIS APP",
-    "title": "Hvorfor laste ned Tecno Tarot-appen?",
-    "subtitle": "Nettstedet gir deg ett Bauhaus-kort om dagen som et vindu inn i prosjektet. Den gratis appen bringer hele det kontemplative bordet til lommen og skrivebordet ditt.",
+    "eyebrow": "HVORFOR LASTE NED",
+    "title": "Her ett kort. I appen hele bordet.",
+    "subtitle": "Ubegrensede trekk, fulle lesninger og hele samlingen din, også uten nett.",
     "items": [
       {
         "title": "Ubegrensede daglige trekk",
@@ -111,7 +111,7 @@
       },
       {
         "title": "3D med mobilens ekte gyroskop",
-        "body": "Mobilens innebygde bevegelsessensorer forskyver hvert malte lag sømløst når du vipper telefonen."
+        "body": "Mobilens innebygde bevegelsessensorer forskyver hvert lag sømløst når du vipper telefonen."
       },
       {
         "title": "Komplette decker og full tolkning",
@@ -122,18 +122,18 @@
         "body": "Fungerer på fly og uten nett. Ingen reklame, ingen sporing, ingen abonnement."
       },
       {
-        "title": "Fullstendige, endeløse lydlandskap",
-        "body": "Hvert deck spiller sin egen endeløse ambientmusikk i stadig endring med romlig lydgjengivelse."
+        "title": "Kortstokker å samle på",
+        "body": "Legg til nye kortstokker med et engangskjøp, rett i appen."
       }
     ],
     "comingSoonBanner": "1. januar 2027 for\niOS, Android, Mac og Windows.",
     "algorithmTitle": "Eksklusiv algoritme for valg av kort",
-    "algorithmText": "Trekningsalgoritmen er utviklet eksklusivt for Tecno Tarot-appen og kombinerer informasjon som fødselsdatoen din, månefasen, det nøyaktige tidspunktet på dagen og avlesninger fra telefonens gyroskop for å lage eksklusive, informerte trekninger som behandles lokalt på enheten din."
+    "algorithmText": "Et trekk knyttet til øyeblikket ditt. Tecno Tarots eksklusive algoritme kombinerer signaler som fødselsdatoen din, månefasen, det nøyaktige klokkeslettet og gyroskopet i telefonen. Alt behandles på enheten din."
   },
   "author": {
     "eyebrow": "OPPHAV",
     "title": "Alexandre Rangel",
-    "bio1": "Tecno Tarot, unnfanget og skapt av datakunstpioner og programvareoppfinner Alexandre Rangel.",
+    "bio1": "Datakunstpioner, programvareoppfinner og skaper av Tecno Tarot.",
     "bio2": "Utviklet i Brasília av Quase-Cinema Lab, et uavhengig studio viet poetiske grensesnitt, audiovisuelle instrumenter og interaktiv programvare.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
@@ -143,8 +143,8 @@
     "support": "Støtte og presse",
     "privacy": "Personvernerklæring",
     "rights": "© Quase-Cinema Lab LTDA",
-    "whosUsing": "Users",
-    "note": "Tecno Tarot — gratis app for iOS, Android, Mac og Windows. Kommer snart."
+    "whosUsing": "Verden rundt",
+    "note": "Gratis app for iOS, Android, Mac og Windows."
   },
   "world": {
     "openLabel": "Tecno Tarot verden rundt · 30 språk",
@@ -168,26 +168,26 @@
     "whatsNewMore": "+{n} til"
   },
   "waitlist": {
-    "title": "Abonner for å få beskjed ved lansering og når nye deck kommer",
-    "emailLabel": "Your email",
-    "nameLabel": "First name (optional)",
-    "langLabel": "Email language",
-    "submit": "Join the list",
-    "sending": "Sending...",
-    "consent": "Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.",
-    "success": "You're in! Check your email to confirm your subscription.",
-    "invalidEmail": "Please enter a valid email address."
+    "title": "Send meg en e-post på lanseringsdagen",
+    "emailLabel": "E-posten din",
+    "nameLabel": "Navnet ditt (valgfritt)",
+    "langLabel": "Språk for e-post",
+    "submit": "Bli med på listen",
+    "sending": "Sender...",
+    "consent": "Få varsel om lanseringen 1. januar og nyheter når nye Tecno Tarot-kortstokker kommer. Ingen spam, meld deg av med ett klikk.",
+    "success": "Du er med! Sjekk e-posten din for å bekrefte påmeldingen.",
+    "invalidEmail": "Skriv inn en gyldig e-postadresse."
   },
   "a11y": {
-    "home": "Tecno Tarot home",
-    "primaryNav": "Primary",
-    "selectLanguage": "Select language",
-    "appHighlights": "App highlights",
-    "showcaseBauhaus": "Bauhaus Deck 3D parallax card",
-    "showcaseGoddesses": "Nature Goddesses 3D parallax card",
-    "dailyDeck": "Draw your daily Bauhaus tarot card",
-    "dailyDrawn": "Your drawn Bauhaus 3D parallax card",
-    "cardReading": "Card reading",
-    "musicVolume": "Ever-changing infinite ambient music volume"
+    "home": "Tecno Tarot forside",
+    "primaryNav": "Hovednavigasjon",
+    "selectLanguage": "Velg språk",
+    "appHighlights": "Høydepunkter i appen",
+    "showcaseBauhaus": "3D-parallaksekort fra Bauhaus-kortstokken",
+    "showcaseGoddesses": "3D-parallaksekort fra Naturgudinnene",
+    "dailyDeck": "Trekk dagens kort fra Bauhaus-kortstokken",
+    "dailyDrawn": "Ditt trukne 3D-parallaksekort fra Bauhaus-kortstokken",
+    "cardReading": "Kortlesning",
+    "musicVolume": "Volum for den endeløse ambientmusikken i stadig endring"
   }
 }

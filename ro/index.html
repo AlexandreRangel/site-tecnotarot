@@ -154,16 +154,16 @@
     <!-- Sticky Navigation + 30-Language Dropdown -->
     <header class="topbar">
       <div class="container topbar-inner">
-        <a class="brand-mark" href="#top" data-i18n-aria="a11y.home" aria-label="Tecno Tarot home">
+        <a class="brand-mark" href="#top" data-i18n-aria="a11y.home" aria-label="Pagina principală Tecno Tarot">
           <img src="/assets/favicon.png" alt="" width="34" height="34">
           <span>Tecno Tarot</span>
         </a>
 
-        <nav aria-label="Primary" class="nav-desktop" data-i18n-aria="a11y.primaryNav">
+        <nav aria-label="Navigare principală" class="nav-desktop" data-i18n-aria="a11y.primaryNav">
           <ul class="nav-links">
             <li><a href="#showcase" data-i18n="nav.showcase">Paralaxă 3D</a></li>
             <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Cartea zilei</a></li>
-            <li><a href="#sound" data-i18n="nav.sound">Muzică ambientală infinită, în continuă transformare</a></li>
+            <li><a href="#sound" data-i18n="nav.sound">Muzică</a></li>
             <li><a href="#decks" data-i18n="nav.decks">Deck-uri</a></li>
             <li><a href="#app" data-i18n="nav.app">De ce aplicația</a></li>
             <li><a href="#author" data-i18n="nav.author">Artistul</a></li>
@@ -180,7 +180,7 @@
             <ul>
               <li><a href="#showcase" data-i18n="nav.showcase">Paralaxă 3D</a></li>
               <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Cartea zilei</a></li>
-              <li><a href="#sound" data-i18n="nav.sound">Muzică ambientală infinită, în continuă transformare</a></li>
+              <li><a href="#sound" data-i18n="nav.sound">Muzică</a></li>
               <li><a href="#decks" data-i18n="nav.decks">Deck-uri</a></li>
               <li><a href="#app" data-i18n="nav.app">De ce aplicația</a></li>
               <li><a href="#author" data-i18n="nav.author">Artistul</a></li>
@@ -195,7 +195,7 @@
             <span class="lang-btn-code" aria-hidden="true">EN</span>
             <span class="caret" aria-hidden="true">▾</span>
           </button>
-          <div class="lang-menu" id="lang-menu" role="listbox" data-i18n-aria="a11y.selectLanguage" aria-label="Select language"></div>
+          <div class="lang-menu" id="lang-menu" role="listbox" data-i18n-aria="a11y.selectLanguage" aria-label="Alege limba"></div>
         </div>
       </div>
     </header>
@@ -205,14 +205,12 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div>
-            <span class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">UN TAROT DE ARTIST INTERACTIV
-CĂRȚI 3D ÎN PARALAXĂ CU
-MUZICĂ AMBIENTALĂ INFINITĂ, ÎN CONTINUĂ TRANSFORMARE</span>
+            <span class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">UN TAROT DE ARTIST INTERACTIV</span>
             <h1 data-i18n="hero.title">Tecno Tarot</h1>
-            <p class="hero-lead" data-i18n="hero.lead">Tecno Tarot: un tarot de artist pentru telefon și desktop, creat de Alexandre Rangel, pionier al artei computaționale. Aplicație gratuită, fără reclame, fără abonament. Cărțile capătă profunzime 3D pe măsură ce îți miști telefonul. Fiecare deck are propria muzică ambientală infinită, în continuă transformare. În curând pe iOS, Android, Mac și Windows (1 ianuarie 2027)!</p>
+            <p class="hero-lead" data-i18n="hero.lead">Mișcă o carte și ea se deschide în straturi 3D. Fiecare deck își cântă propria muzică ambientală infinită, în continuă transformare. O aplicație a pionierului artei computaționale Alexandre Rangel, cu trei deck-uri complete de 78 de cărți incluse.</p>
             <!-- Download panel: 4 platforms always visible. At launch, set each href to its store URL (or data/stores.json). -->
             <div class="dl-panel" id="download">
-              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">Descarcă aplicația</span><span class="dl-head-line dl-head-date">Disponibilă de la 1 ianuarie 2027</span></span></p>
+              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">Sosește pe 1 ianuarie 2027</span><span class="dl-head-line dl-head-date">Gratuit pe telefon și computer</span></span></p>
               <div class="dl-grid" role="group" aria-labelledby="dl-panel-title">
                 <a class="dl-platform" href="#waitlist" data-open-waitlist data-platform="ios" aria-describedby="app-coming-note">
                   <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="1.8" width="11" height="20.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 4.4h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="19.6" r=".75" fill="currentColor"/></svg></span>
@@ -232,28 +230,28 @@ MUZICĂ AMBIENTALĂ INFINITĂ, ÎN CONTINUĂ TRANSFORMARE</span>
                 </a>
               </div>
             </div>
-            <ul class="hero-trust" data-i18n-aria="a11y.appHighlights" aria-label="App highlights">
+            <ul class="hero-trust" data-i18n-aria="a11y.appHighlights" aria-label="Punctele forte ale aplicației">
               <li data-i18n="hero.badgeFree">Aplicație gratuită</li>
               <li data-i18n="hero.badgeNoAds">Fără reclame</li>
               <li data-i18n="hero.badgeNoSub">Fără abonament</li>
             </ul>
             <!-- Waitlist / newsletter (Brevo, Lista #3): native form, submitted via js/waitlist.js. -->
             <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
-              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron waitlist-mail" aria-hidden="true"><svg viewBox="0 0 20 16" width="17" height="14" focusable="false"><rect x="1.2" y="1.6" width="17.6" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 3.1 10 9.1l7.8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.title">Abonează-te pentru a fi anunțat la lansare și la apariția deck-urilor noi</span></button></h2>
+              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron waitlist-mail" aria-hidden="true"><svg viewBox="0 0 20 16" width="17" height="14" focusable="false"><rect x="1.2" y="1.6" width="17.6" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 3.1 10 9.1l7.8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.title">Trimite-mi un e-mail în ziua lansării</span></button></h2>
               <div class="waitlist-body" id="waitlist-body">
               <div class="waitlist-body-inner">
               <form class="waitlist-form" id="waitlist-form" action="https://65cb22f2.sibforms.com/serve/MUIFAH8GGxCokwI3TRAaB6E0MezBOXkl7VlU48_cj8u7FXrI8ATPy5O_6Yh2sej19r3iJaMkoPkd2Fp6nSvUua__tWpDE_ECwri4ALABk6RDBgpDVNegW7tSvHMfGpIRtWOgImctgqWbhNOJwuKuAocXpnuc7HBJJuZ64zhNvdHwlph1jEDDBN482osKOrRHhBjhr6ObFi0qHGNs6Q==" method="POST" novalidate>
                 <div class="waitlist-grid">
                   <div class="waitlist-field waitlist-field-email">
-                    <label class="waitlist-label" for="waitlist-email" data-i18n="waitlist.emailLabel">Your email</label>
-                    <input class="waitlist-input" id="waitlist-email" type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="Your email" data-i18n-placeholder="waitlist.emailLabel" aria-describedby="waitlist-error">
+                    <label class="waitlist-label" for="waitlist-email" data-i18n="waitlist.emailLabel">E-mailul tău</label>
+                    <input class="waitlist-input" id="waitlist-email" type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="E-mailul tău" data-i18n-placeholder="waitlist.emailLabel" aria-describedby="waitlist-error">
                   </div>
                   <div class="waitlist-field waitlist-field-name">
-                    <label class="waitlist-label" for="waitlist-name" data-i18n="waitlist.nameLabel">First name (optional)</label>
-                    <input class="waitlist-input" id="waitlist-name" type="text" name="FIRSTNAME" autocomplete="given-name" placeholder="First name (optional)" data-i18n-placeholder="waitlist.nameLabel">
+                    <label class="waitlist-label" for="waitlist-name" data-i18n="waitlist.nameLabel">Numele tău (opțional)</label>
+                    <input class="waitlist-input" id="waitlist-name" type="text" name="FIRSTNAME" autocomplete="given-name" placeholder="Numele tău (opțional)" data-i18n-placeholder="waitlist.nameLabel">
                   </div>
                   <div class="waitlist-field waitlist-field-lang">
-                    <label class="waitlist-label" for="waitlist-lang" data-i18n="waitlist.langLabel">Email language</label>
+                    <label class="waitlist-label" for="waitlist-lang" data-i18n="waitlist.langLabel">Limba e-mailurilor</label>
                     <select class="waitlist-input waitlist-select" id="waitlist-lang" name="LANGUAGE">
                 <option value="en">English</option>
                 <option value="pt-BR">Português (Brasil)</option>
@@ -287,7 +285,7 @@ MUZICĂ AMBIENTALĂ INFINITĂ, ÎN CONTINUĂ TRANSFORMARE</span>
                 <option value="vi">Tiếng Việt</option>
                     </select>
                   </div>
-                  <button class="btn btn-primary waitlist-submit" type="submit"><span data-i18n="waitlist.submit">Join the list</span></button>
+                  <button class="btn btn-primary waitlist-submit" type="submit"><span data-i18n="waitlist.submit">Înscrie-mă pe listă</span></button>
                 </div>
                 <!-- Brevo required hidden fields -->
                 <div class="waitlist-hp" aria-hidden="true">
@@ -297,9 +295,9 @@ MUZICĂ AMBIENTALĂ INFINITĂ, ÎN CONTINUĂ TRANSFORMARE</span>
                 <input type="hidden" name="locale" value="ro">
                 <input type="hidden" name="html_type" value="simple">
               </form>
-              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Please enter a valid email address.</p>
+              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Introdu o adresă de e-mail validă.</p>
               <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite" hidden></p>
-              <p class="waitlist-note"><span data-i18n="waitlist.consent">Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.</span> <a href="/privacy/" data-i18n="footer.privacy">Politica de confidențialitate</a></p>
+              <p class="waitlist-note"><span data-i18n="waitlist.consent">Primește anunțul lansării din 1 ianuarie și noutăți când apar deck-uri Tecno Tarot noi. Fără spam, dezabonare dintr-un clic.</span> <a href="/privacy/" data-i18n="footer.privacy">Politica de confidențialitate</a></p>
               </div>
               </div>
               <noscript><style>.waitlist-body{max-height:none !important;-webkit-mask-image:none !important;mask-image:none !important;cursor:auto !important}.waitlist-body-inner{visibility:visible !important}.waitlist-chevron{display:none !important}</style></noscript>
@@ -339,8 +337,8 @@ MUZICĂ AMBIENTALĂ INFINITĂ, ÎN CONTINUĂ TRANSFORMARE</span>
       <section class="section" id="showcase">
         <div class="container">
           <div class="section-header centered">
-            <h2 data-i18n="showcase.title">Cărți 3D cu muzică ambientală infinită, în continuă transformare</h2>
-            <p class="section-subtitle" data-i18n="showcase.subtitle">Mișcă cursorul, atinge sau dă clic pentru a deplasa planurile de profunzime din fiecare carte. Fiecare carte este compusă din straturi vizuale separate, cu lecturi dinamice localizate în 30 de limbi.</p>
+            <h2 data-i18n="showcase.title">Fiecare carte are profunzime</h2>
+            <p class="section-subtitle" data-i18n="showcase.subtitle">Fiecare carte este făcută din straturi separate. Mișcă cursorul sau degetul peste ea și privește cum apare profunzimea. Lecturi în 30 de limbi.</p>
           </div>
 
           <div class="showcase-toolbar">
@@ -352,7 +350,7 @@ MUZICĂ AMBIENTALĂ INFINITĂ, ÎN CONTINUĂ TRANSFORMARE</span>
           <div class="showcase-grid">
             <!-- 1. Bauhaus Showcase Card (00 The Fool) -->
             <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="Bauhaus Deck 3D parallax card">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="Carte 3D în paralaxă din Deck-ul Bauhaus">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.068" data-overscan="1.18" src="/assets/showcase/bauhaus/l0.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="0.015" data-overscan="1.18" src="/assets/showcase/bauhaus/l1.webp" alt="" decoding="async">
@@ -367,13 +365,13 @@ MUZICĂ AMBIENTALĂ INFINITĂ, ÎN CONTINUĂ TRANSFORMARE</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Compoziție geometrică pe mai multe planuri din Deck-ul Bauhaus (Deck inclus)</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Deck-ul Bauhaus · Inclus în aplicație</p>
               </div>
             </div>
 
             <!-- 2. Nature Goddesses Showcase Card (03 The Empress) -->
             <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="Nature Goddesses 3D parallax card">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="Carte 3D în paralaxă din Deck-ul Zeițele Naturii">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.045" data-overscan="1.14" src="/assets/showcase/gaia/bg.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="-0.018" data-overscan="1.14" src="/assets/showcase/gaia/mid.webp" alt="" decoding="async">
@@ -389,7 +387,7 @@ MUZICĂ AMBIENTALĂ INFINITĂ, ÎN CONTINUĂ TRANSFORMARE</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Profunzime botanică luminoasă din Zeițele Naturii (Deck inclus)</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Deck-ul Zeițele Naturii · Inclus în aplicație</p>
               </div>
             </div>
 
@@ -424,10 +422,9 @@ MUZICĂ AMBIENTALĂ INFINITĂ, ÎN CONTINUĂ TRANSFORMARE</span>
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">PREVIZUALIZARE WEB
-DECK-UL BAUHAUS COMPLET</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">ÎNCEARCĂ ACUM</span>
             <h2 data-i18n="daily.title">Trage cartea zilei</h2>
-            <p class="section-subtitle" data-i18n="daily.subtitle">Descoperă pe masă Deck-ul Bauhaus complet, de 78 de cărți, cu straturi 3D cu paralaxă și titluri care se actualizează live în toate cele 30 de limbi. Pe web poți trage o carte pe zi.</p>
+            <p class="section-subtitle" data-i18n="daily.subtitle">Toate cele 78 de cărți ale Deck-ului Bauhaus sunt pe masă. Trage una și citește-o chiar aici.</p>
           </div>
 
           <div class="table-surface">
@@ -436,7 +433,7 @@ DECK-UL BAUHAUS COMPLET</span>
               <!-- Card slot -->
               <div class="daily-card-slot">
                 <div id="daily-back-wrap">
-                  <button type="button" class="deck-back-btn deck-stack" id="daily-deck-btn" data-i18n-aria="a11y.dailyDeck" aria-label="Draw your daily Bauhaus tarot card">
+                  <button type="button" class="deck-back-btn deck-stack" id="daily-deck-btn" data-i18n-aria="a11y.dailyDeck" aria-label="Trage cartea zilei din Deck-ul Bauhaus">
                     <span class="deck-stack-card deck-stack-card--3" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--2" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--1" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
@@ -447,7 +444,7 @@ DECK-UL BAUHAUS COMPLET</span>
                 </div>
 
                 <div id="daily-reveal-wrap" class="hidden">
-                  <div class="parallax-card" id="daily-parallax-card" role="img" data-i18n-aria="a11y.dailyDrawn" aria-label="Your drawn Bauhaus 3D parallax card">
+                  <div class="parallax-card" id="daily-parallax-card" role="img" data-i18n-aria="a11y.dailyDrawn" aria-label="Cartea ta 3D în paralaxă trasă din Deck-ul Bauhaus">
                     <div class="parallax-tilt"></div>
                   </div>
                   <p class="hint-text" style="text-align:center;margin:0.75rem 0 0;" data-i18n="daily.tiltHint">Mișcă cursorul, atinge sau dă clic pentru a explora straturile 3D</p>
@@ -464,12 +461,12 @@ DECK-UL BAUHAUS COMPLET</span>
                 <div id="daily-panel-idle" aria-hidden="true"></div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <article class="ficha-paper" id="daily-ficha" data-i18n-aria="a11y.cardReading" aria-label="Card reading"></article>
+                  <article class="ficha-paper" id="daily-ficha" data-i18n-aria="a11y.cardReading" aria-label="Lectura cărții"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Ți-ai tras cartea zilei pe web.</div>
 
                   <div class="daily-cta-box daily-cta-discreet">
-                    <p data-i18n="daily.teaserCtaBody">Descarcă aplicația gratuită completă pentru a avea acces la deck-uri exclusive, muzică ambientală infinită, în continuă transformare, istoricul tragerilor și multe altele!</p>
+                    <p data-i18n="daily.teaserCtaBody">Continuă în aplicație: lectura completă a fiecărei cărți, trageri nelimitate și istoricul a tot ce tragi.</p>
                     <div>
                       <a class="btn btn-primary" id="daily-download-cta" href="#waitlist" data-open-waitlist data-i18n="daily.teaserCtaButton">Descarcă aplicația completă</a>
                     </div>
@@ -491,14 +488,14 @@ DECK-UL BAUHAUS COMPLET</span>
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Deck-ul Bauhaus muzică ambientală</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Muzică ambientală infinită, în continuă transformare, compusă live de Alexandre Rangel pentru Deck-ul Bauhaus, un peisaj sonor atmosferic în continuă schimbare care nu se repetă niciodată, răspunzând deck-ului și stării momentului.</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Ascultă Deck-ul Bauhaus</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Minimalistă și dodecafonică, live în browserul tău.</p>
 
               <div class="audio-controls-row">
-                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Pornește muzica ambientală infinită, în continuă transformare</span></button>
+                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Redă muzica</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Ever-changing infinite ambient music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Volumul muzicii ambientale infinite, în continuă transformare">
                 </label>
               </div>
             </div>
@@ -517,8 +514,8 @@ DECK-UL BAUHAUS COMPLET</span>
         <div class="container">
           <div class="section-header">
             <span class="eyebrow" data-i18n="decks.eyebrow">COLECȚIE EXTENSIBILĂ</span>
-            <h2 data-i18n="decks.title">Trei deck-uri incluse... și noi lumi de colecționat</h2>
-            <p class="section-subtitle" data-i18n="decks.subtitle">Aplicația este gratuită și include trei deck-uri complete de 78 de cărți. Susține arta computațională independentă colecționând în aplicație deck-uri opționale create de artist — o singură plată, fără abonament.</p>
+            <h2 data-i18n="decks.title">Trei deck-uri incluse. Lumi noi de colecționat.</h2>
+            <p class="section-subtitle" data-i18n="decks.subtitle">Începe cu trei deck-uri complete. Când vrei o altă lume, cumpără doar deck-ul care te cheamă, în aplicație.</p>
           </div>
 
           <div id="decks-catalog-root" aria-live="polite"></div>
@@ -529,22 +526,22 @@ DECK-UL BAUHAUS COMPLET</span>
       <section class="section" id="app">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="advantages.eyebrow">APLICAȚIE GRATUITĂ</span>
-            <h2 id="app-heading" tabindex="-1" data-i18n="advantages.title">De ce să descarci aplicația Tecno Tarot?</h2>
-            <p class="section-subtitle" data-i18n="advantages.subtitle">Site-ul oferă o carte Bauhaus pe zi, ca o fereastră spre proiect. Aplicația gratuită aduce întreaga masă contemplativă în buzunarul tău și pe desktop.</p>
+            <span class="eyebrow" data-i18n="advantages.eyebrow">DE CE SĂ O DESCARCI</span>
+            <h2 id="app-heading" tabindex="-1" data-i18n="advantages.title">Aici, o carte. În aplicație, toată masa.</h2>
+            <p class="section-subtitle" data-i18n="advantages.subtitle">Trageri nelimitate, lecturi complete și întreaga ta colecție, chiar și offline.</p>
           </div>
 
           <article class="adv-card adv-algo" id="adv-algorithm">
             <h3 data-i18n="advantages.algorithmTitle">Algoritm exclusiv de alegere a cărților</h3>
-            <p data-i18n="advantages.algorithmText">Dezvoltat exclusiv pentru aplicația Tecno Tarot, algoritmul de extragere combină informații precum data nașterii, faza lunii, ora exactă a zilei și citirile giroscopului telefonului pentru a crea extrageri exclusive și informate, procesate local pe dispozitivul tău.</p>
+            <p data-i18n="advantages.algorithmText">O tragere legată de momentul tău. Algoritmul exclusiv al Tecno Tarot combină informații precum data ta de naștere, faza lunii, ora exactă și giroscopul telefonului. Totul este procesat pe dispozitivul tău.</p>
           </article>
           <div class="adv-grid" id="adv-grid">
             <article class="adv-card"><h3>Trageri zilnice nelimitate</h3><p>Trage câte cărți dorești în fiecare zi, din toate deck-urile pe care le deții, fără nicio limită zilnică.</p></article>
             <article class="adv-card"><h3>Mai multe etalări de tarot</h3><p>O singură carte, etalări de trei cărți, aranjamente tematice și un istoric al fiecărei cărți trase.</p></article>
-            <article class="adv-card"><h3>3D cu giroscopul real al telefonului</h3><p>Senzorii de mișcare nativi ai dispozitivului deplasează fiecare strat pictat cu fluiditate, pe măsură ce îți înclini telefonul.</p></article>
+            <article class="adv-card"><h3>3D cu giroscopul real al telefonului</h3><p>Senzorii de mișcare nativi ai dispozitivului deplasează fiecare strat cu fluiditate, pe măsură ce îți înclini telefonul.</p></article>
             <article class="adv-card"><h3>Deck-uri complete și interpretări integrale</h3><p>Citește interpretarea completă, pe mai multe niveluri, pentru toate cele 78 de cărți, în 30 de limbi.</p></article>
             <article class="adv-card"><h3>100% offline și privat</h3><p>Funcționează în avion și departe de rețea. Zero reclame, zero urmărire, zero abonamente.</p></article>
-            <article class="adv-card"><h3>Peisaje sonore infinite complete</h3><p>Fiecare deck redă propria muzică ambientală infinită, în continuă transformare, cu randare spațială a sunetului.</p></article>
+            <article class="adv-card"><h3>Deck-uri de colecționat</h3><p>Adaugă deck-uri noi printr-o achiziție unică, direct în aplicație.</p></article>
           </div>
           <a class="coming-banner" id="app-coming-note" href="#waitlist" data-open-waitlist data-i18n="advantages.comingSoonBanner">1 ianuarie 2027 pe
 iOS, Android, Mac și Windows.</a>
@@ -557,7 +554,7 @@ iOS, Android, Mac și Windows.</a>
           <div class="author-card">
             <div>
               <h2 data-i18n="author.title">Alexandre Rangel</h2>
-              <p class="section-subtitle" style="margin-bottom:1rem;" data-i18n="author.bio1">Tecno Tarot, conceput și creat de pionierul artei computaționale și inventatorul de software Alexandre Rangel.</p>
+              <p class="section-subtitle" style="margin-bottom:1rem;" data-i18n="author.bio1">Pionier al artei computaționale, inventator de software și creatorul Tecno Tarot.</p>
               <p class="section-subtitle" data-i18n="author.bio2">Dezvoltat la Brasília de Quase-Cinema Lab, un studio independent dedicat interfețelor poetice, instrumentelor audiovizuale și software-ului interactiv.</p>
             </div>
 
@@ -586,7 +583,7 @@ iOS, Android, Mac și Windows.</a>
               <path d="M2.3 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
               <path d="M11.7 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
             </svg>
-            <span class="world-globe-label" data-i18n="footer.whosUsing">Users</span>
+            <span class="world-globe-label" data-i18n="footer.whosUsing">În lume</span>
           </button>
           </div>
         </div>
@@ -601,7 +598,7 @@ iOS, Android, Mac și Windows.</a>
             <a href="/support/" data-i18n="footer.support">Suport și presă</a>
             <a href="/privacy/" data-i18n="footer.privacy">Politica de confidențialitate</a>
           </div>
-          <p class="footer-meta footer-note" data-i18n="footer.note">Tecno Tarot — Aplicație gratuită pentru iOS, Android, Mac și Windows. În curând.</p>
+          <p class="footer-meta footer-note" data-i18n="footer.note">Aplicație gratuită pentru iOS, Android, Mac și Windows.</p>
         </div>
         <div class="footer-meta footer-rights">
           <span data-i18n="footer.rights">© Quase-Cinema Lab LTDA</span>
@@ -644,7 +641,7 @@ iOS, Android, Mac și Windows.</a>
   <script src="/js/daily-draw.js?v=20261222-mys72" defer></script>
   <script src="/js/reading-typography.js?v=20261221-mys37j" defer></script>
   <script src="/js/audio.js?v=20261222-mys72" defer></script>
-  <script src="/js/decks-catalog.js?v=20261222-mys72" defer></script>
+  <script src="/js/decks-catalog.js?v=20261223-mys73" defer></script>
   <script src="/js/world-map.js?v=20261222-mys57" defer></script>
   <script src="/js/langs-popup.js?v=20261221-mys43b" defer></script>
   <script src="/js/waitlist.js?v=20261222-mys72" defer></script>

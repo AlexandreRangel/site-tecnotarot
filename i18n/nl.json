@@ -13,7 +13,7 @@
   "nav": {
     "showcase": "3D-parallax",
     "dailyDraw": "Dagkaart",
-    "sound": "Eindeloze, steeds veranderende ambient muziek",
+    "sound": "Muziek",
     "decks": "Decks",
     "app": "Waarom de app",
     "author": "De kunstenaar",
@@ -22,46 +22,46 @@
     "skip_to_content": "Ga naar de inhoud"
   },
   "hero": {
-    "eyebrow": "EEN INTERACTIEVE KUNSTENAARSTAROT\n3D-PARALLAXKAARTEN MET\nEINDELOZE, STEEDS VERANDERENDE AMBIENT MUZIEK",
+    "eyebrow": "EEN INTERACTIEVE KUNSTENAARSTAROT",
     "title": "Tecno Tarot",
-    "lead": "Tecno Tarot: een kunstenaarstarot voor telefoon en desktop van Alexandre Rangel, pionier van computationele kunst. Gratis app, geen advertenties, geen abonnement. De kaarten krijgen 3D-diepte terwijl je je telefoon beweegt. Elk deck heeft zijn eigen eindeloze, steeds veranderende ambient muziek. Binnenkort op iOS, Android, Mac en Windows (1 januari 2027)!",
+    "lead": "Beweeg een kaart en hij opent zich in 3D-lagen. Elk deck speelt zijn eigen eindeloze, steeds veranderende ambient muziek. Een app van pionier van computationele kunst Alexandre Rangel, met drie complete decks van 78 kaarten inbegrepen.",
     "ctaDownload": "Download de app",
     "ctaDraw": "Trek nu een kaart",
     "ctaShowcase": "Ontdek de 3D-decks",
     "badgeFree": "Gratis app",
     "badgeNoAds": "Geen advertenties",
     "badgeNoSub": "Geen abonnement",
-    "dlPanelTitle": "Download de app · Beschikbaar vanaf 1 januari 2027",
+    "dlPanelTitle": "Verschijnt op 1 januari 2027 · Gratis op telefoon en computer",
     "logoPlay": "Speel het geanimeerde deeltjeslogo af",
     "logoPause": "Pauzeer het geanimeerde deeltjeslogo"
   },
   "showcase": {
     "eyebrow": "LIVE ENGINE UIT DE APP",
-    "title": "3D-kaarten met eindeloze, steeds veranderende ambientmuziek",
-    "subtitle": "Beweeg je cursor, tik of klik om de dieptelagen in elke kaart te verschuiven. Elke kaart is opgebouwd uit afzonderlijke visuele lagen, met dynamische duidingen, gelokaliseerd in 30 talen.",
+    "title": "Elke kaart heeft diepte",
+    "subtitle": "Elke kaart is opgebouwd uit afzonderlijke lagen. Beweeg je cursor of vinger erover en zie de diepte verschijnen. Duidingen in 30 talen.",
     "gyroEnable": "Gyroscoop van je telefoon inschakelen",
     "gyroActive": "Gyroscoop actief — kantel je telefoon",
     "gyroHint": "Beweeg over een kaart of sleep eraan om de dieptelagen te voelen",
     "cardBauhausTag": "Inbegrepen deck",
-    "cardBauhausDesc": "Geometrische compositie in meerdere lagen uit het Bauhaus Deck (Inbegrepen deck)",
+    "cardBauhausDesc": "Bauhaus Deck · Inbegrepen in de app",
     "cardGaiaTag": "Inbegrepen deck",
-    "cardGaiaDesc": "Lichtende botanische diepte uit Nature Goddesses (Inbegrepen deck)",
+    "cardGaiaDesc": "Nature Goddesses Deck · Inbegrepen in de app",
     "cardAlienTag": "Optioneel deck",
     "cardAlienDesc": "Exobotanische lagen uit het Alien Deck",
     "langsPhrase": "30 talen",
     "langsColLanguage": "Taal",
-    "langsColUsers": "Gebruikers"
+    "langsColUsers": "Over de hele wereld"
   },
   "daily": {
-    "eyebrow": "WEBVOORPROEF\nVOLLEDIG BAUHAUS DECK",
+    "eyebrow": "PROBEER HET NU",
     "title": "Trek je kaart van de dag",
-    "subtitle": "Beleef het volledige Bauhaus Deck met 78 kaarten direct op tafel, compleet met 3D-parallaxlagen en titels die live meeveranderen in alle 30 talen. Op het web kun je één kaart per dag trekken.",
+    "subtitle": "Alle 78 kaarten van het Bauhaus Deck liggen op tafel. Trek er een en lees hem hier.",
     "backPrompt": "Tik op het deck om de Bauhaus-kaart van vandaag te onthullen",
     "drawButton": "Trek mijn dagkaart",
     "drawnBadge": "Kaart van vandaag",
     "limitNotice": "Je hebt je dagkaart op het web getrokken.",
     "teaserCtaTitle": "Wil je de volledige duiding?",
-    "teaserCtaBody": "Download de volledige gratis app voor toegang tot exclusieve decks, eindeloze, steeds veranderende ambientmuziek, trekgeschiedenis en meer!",
+    "teaserCtaBody": "Ga verder in de app: de volledige duiding van elke kaart, onbeperkt trekken en een geschiedenis van alles wat je trekt.",
     "teaserCtaButton": "Download de volledige app",
     "majorArcana": "Grote Arcana",
     "minorArcana": "Kleine Arcana",
@@ -72,24 +72,24 @@
     "title": "Eindeloze, steeds veranderende ambient muziek & ruimtelijke audio",
     "subtitle": "Originele compositie van Alexandre Rangel — eindeloze, steeds veranderende ambient muziek die nooit herhaalt en in realtime wordt gevormd door elk deck en de stemming van het moment. De ruimtelijke audio klinkt warm, zelfs via de speakers van je telefoon of laptop, zonder koptelefoon.",
     "bauhausLiveBadge": "LIVE IN JE BROWSER — WEB AUDIO-ENGINE",
-    "bauhausLiveTitle": "Bauhaus Deck ambient muziek",
-    "bauhausLiveDesc": "Eindeloze, steeds veranderende ambientmuziek, live gecomponeerd door Alexandre Rangel voor het Bauhaus Deck, een steeds veranderend atmosferisch klanklandschap dat zich nooit herhaalt en reageert op het deck en de stemming van het moment.",
-    "playLive": "Start eindeloze, steeds veranderende ambientmuziek",
-    "stopLive": "Pauzeer eindeloze, steeds veranderende ambientmuziek",
+    "bauhausLiveTitle": "Luister naar het Bauhaus Deck",
+    "bauhausLiveDesc": "Minimalistisch en twaalftoons, live in je browser.",
+    "playLive": "Muziek afspelen",
+    "stopLive": "Muziek pauzeren",
     "liveStatusIdle": "Klaar — klik om live een Bauhaus-klanklandschap af te spelen",
     "liveStatusPlaying": "Live afgespeeld in Web Audio…",
     "spatialNote": "Ruimtelijk stereobeeld — klinkt helder via speakers, geen koptelefoon nodig."
   },
   "decks": {
     "eyebrow": "UITBREIDBARE COLLECTIE",
-    "title": "Drie inbegrepen decks... en nieuwe werelden om te verzamelen",
-    "subtitle": "De app is gratis en bevat drie complete decks van 78 kaarten. Steun onafhankelijke computationele kunst door in de app optionele decks te verzamelen, gemaakt door de kunstenaar — eenmalige aankoop, geen abonnement.",
+    "title": "Drie decks inbegrepen. Nieuwe werelden om te verzamelen.",
+    "subtitle": "Begin met drie complete decks. Wil je een andere wereld, koop dan alleen het deck dat je roept, in de app.",
     "tierIncluded": "Gratis decks in de app",
     "tierIncludedSub": "Direct offline beschikbaar zodra je Tecno Tarot installeert.",
     "tierReleased": "Optionele decks te koop",
     "tierReleasedSub": "Originele werelden van 78 kaarten met eigen 3D-parallax en eindeloze ambient-soundtracks.",
     "tierUpcoming": "Volgende deckrelease",
-    "chineseRelease": "Release 1 januari 2027",
+    "chineseRelease": "1 januari 2027",
     "cardsCount": "78 kaarten",
     "previewPlay": "Muziek beluisteren",
     "previewPause": "Pauzeer fragment",
@@ -97,9 +97,9 @@
     "appleUniversal": "Op Apple-apparaten gelden optionele decks als universele aankoop voor iPhone, iPad en Mac."
   },
   "advantages": {
-    "eyebrow": "GRATIS APP",
-    "title": "Waarom de Tecno Tarot-app downloaden?",
-    "subtitle": "De website biedt één Bauhaus-kaart per dag als venster op het project. De gratis app brengt de volledige contemplatieve tafel naar je broekzak en je computer.",
+    "eyebrow": "WAAROM DOWNLOADEN",
+    "title": "Hier één kaart. In de app de hele tafel.",
+    "subtitle": "Onbeperkt trekken, volledige duidingen en je hele collectie, ook offline.",
     "items": [
       {
         "title": "Onbeperkt dagelijks kaarten trekken",
@@ -111,7 +111,7 @@
       },
       {
         "title": "Echte 3D met de gyroscoop van je telefoon",
-        "body": "Ingebouwde bewegingssensoren laten elke geschilderde laag moeiteloos meebewegen wanneer je je telefoon kantelt."
+        "body": "Ingebouwde bewegingssensoren laten elke laag moeiteloos meebewegen wanneer je je telefoon kantelt."
       },
       {
         "title": "Volledige decks & uitgebreide kaartduidingen",
@@ -122,18 +122,18 @@
         "body": "Werkt in het vliegtuig en ver van de bewoonde wereld. Geen advertenties, geen tracking, geen abonnementen."
       },
       {
-        "title": "Volledige, eindeloze soundscapes",
-        "body": "Elk deck heeft zijn eigen, eindeloze, steeds veranderende ambientmuziek, met ruimtelijke weergave via je speakers."
+        "title": "Decks om te verzamelen",
+        "body": "Voeg nieuwe decks toe met een eenmalige aankoop, direct in de app."
       }
     ],
     "comingSoonBanner": "1 januari 2027 op\niOS, Android, Mac en Windows.",
     "algorithmTitle": "Exclusief algoritme voor kaartselectie",
-    "algorithmText": "Speciaal voor de Tecno Tarot-app ontwikkeld, combineert het trekkingsalgoritme gegevens zoals je geboortedatum, de maanfase, het exacte tijdstip van de dag en de uitlezing van de gyroscoop van je telefoon om exclusieve, onderbouwde trekkingen te maken, die lokaal op je apparaat worden verwerkt."
+    "algorithmText": "Een trekking die verbonden is met jouw moment. Het exclusieve algoritme van Tecno Tarot combineert gegevens zoals je geboortedatum, de maanfase, het exacte tijdstip en de gyroscoop van je telefoon. Alles wordt op je apparaat verwerkt."
   },
   "author": {
     "eyebrow": "DE MAKER",
     "title": "Alexandre Rangel",
-    "bio1": "Tecno Tarot, bedacht en gemaakt door pionier van de computationele kunst en software-uitvinder Alexandre Rangel.",
+    "bio1": "Pionier van computationele kunst, software-uitvinder en maker van Tecno Tarot.",
     "bio2": "Ontwikkeld in Brasília door Quase-Cinema Lab, een onafhankelijke studio gewijd aan poëtische interfaces, audiovisuele instrumenten en interactieve software.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
@@ -143,8 +143,8 @@
     "support": "Ondersteuning & pers",
     "privacy": "Privacybeleid",
     "rights": "© Quase-Cinema Lab LTDA",
-    "whosUsing": "Users",
-    "note": "Tecno Tarot — Gratis app voor iOS, Android, Mac en Windows. Binnenkort beschikbaar."
+    "whosUsing": "Over de hele wereld",
+    "note": "Gratis app voor iOS, Android, Mac en Windows."
   },
   "world": {
     "openLabel": "Tecno Tarot over de hele wereld · 30 talen",
@@ -168,26 +168,26 @@
     "whatsNewMore": "+{n} meer"
   },
   "waitlist": {
-    "title": "Schrijf je in voor een melding bij de lancering en bij nieuwe decks",
-    "emailLabel": "Your email",
-    "nameLabel": "First name (optional)",
-    "langLabel": "Email language",
-    "submit": "Join the list",
-    "sending": "Sending...",
-    "consent": "Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.",
-    "success": "You're in! Check your email to confirm your subscription.",
-    "invalidEmail": "Please enter a valid email address."
+    "title": "Mail me op de lanceringsdag",
+    "emailLabel": "Je e-mailadres",
+    "nameLabel": "Je naam (optioneel)",
+    "langLabel": "Taal van de e-mails",
+    "submit": "Op de lijst zetten",
+    "sending": "Verzenden...",
+    "consent": "Ontvang de melding van de lancering op 1 januari en nieuws wanneer er nieuwe Tecno Tarot-decks verschijnen. Geen spam, afmelden met 1 klik.",
+    "success": "Gelukt! Controleer je e-mail om je inschrijving te bevestigen.",
+    "invalidEmail": "Vul een geldig e-mailadres in."
   },
   "a11y": {
-    "home": "Tecno Tarot home",
-    "primaryNav": "Primary",
-    "selectLanguage": "Select language",
-    "appHighlights": "App highlights",
-    "showcaseBauhaus": "Bauhaus Deck 3D parallax card",
-    "showcaseGoddesses": "Nature Goddesses 3D parallax card",
-    "dailyDeck": "Draw your daily Bauhaus tarot card",
-    "dailyDrawn": "Your drawn Bauhaus 3D parallax card",
-    "cardReading": "Card reading",
-    "musicVolume": "Ever-changing infinite ambient music volume"
+    "home": "Tecno Tarot startpagina",
+    "primaryNav": "Hoofdnavigatie",
+    "selectLanguage": "Taal kiezen",
+    "appHighlights": "Hoogtepunten van de app",
+    "showcaseBauhaus": "3D-parallaxkaart uit het Bauhaus Deck",
+    "showcaseGoddesses": "3D-parallaxkaart van Nature Goddesses",
+    "dailyDeck": "Trek je dagkaart uit het Bauhaus Deck",
+    "dailyDrawn": "Je getrokken 3D-parallaxkaart uit het Bauhaus Deck",
+    "cardReading": "Kaartduiding",
+    "musicVolume": "Volume van de eindeloze, steeds veranderende ambient muziek"
   }
 }

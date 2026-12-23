@@ -154,16 +154,16 @@
     <!-- Sticky Navigation + 30-Language Dropdown -->
     <header class="topbar">
       <div class="container topbar-inner">
-        <a class="brand-mark" href="#top" data-i18n-aria="a11y.home" aria-label="Tecno Tarot home">
+        <a class="brand-mark" href="#top" data-i18n-aria="a11y.home" aria-label="Strona główna Tecno Tarot">
           <img src="/assets/favicon.png" alt="" width="34" height="34">
           <span>Tecno Tarot</span>
         </a>
 
-        <nav aria-label="Primary" class="nav-desktop" data-i18n-aria="a11y.primaryNav">
+        <nav aria-label="Główna nawigacja" class="nav-desktop" data-i18n-aria="a11y.primaryNav">
           <ul class="nav-links">
             <li><a href="#showcase" data-i18n="nav.showcase">Paralaksa 3D</a></li>
             <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Karta dnia</a></li>
-            <li><a href="#sound" data-i18n="nav.sound">Niekończąca się, stale zmieniająca się muzyka ambient</a></li>
+            <li><a href="#sound" data-i18n="nav.sound">Muzyka</a></li>
             <li><a href="#decks" data-i18n="nav.decks">Talie</a></li>
             <li><a href="#app" data-i18n="nav.app">Dlaczego aplikacja</a></li>
             <li><a href="#author" data-i18n="nav.author">Artysta</a></li>
@@ -180,7 +180,7 @@
             <ul>
               <li><a href="#showcase" data-i18n="nav.showcase">Paralaksa 3D</a></li>
               <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Karta dnia</a></li>
-              <li><a href="#sound" data-i18n="nav.sound">Niekończąca się, stale zmieniająca się muzyka ambient</a></li>
+              <li><a href="#sound" data-i18n="nav.sound">Muzyka</a></li>
               <li><a href="#decks" data-i18n="nav.decks">Talie</a></li>
               <li><a href="#app" data-i18n="nav.app">Dlaczego aplikacja</a></li>
               <li><a href="#author" data-i18n="nav.author">Artysta</a></li>
@@ -195,7 +195,7 @@
             <span class="lang-btn-code" aria-hidden="true">EN</span>
             <span class="caret" aria-hidden="true">▾</span>
           </button>
-          <div class="lang-menu" id="lang-menu" role="listbox" data-i18n-aria="a11y.selectLanguage" aria-label="Select language"></div>
+          <div class="lang-menu" id="lang-menu" role="listbox" data-i18n-aria="a11y.selectLanguage" aria-label="Wybierz język"></div>
         </div>
       </div>
     </header>
@@ -205,14 +205,12 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div>
-            <span class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">INTERAKTYWNY TAROT ARTYSTY
-KARTY 3D W PARALAKSIE Z
-NIEKOŃCZĄCĄ SIĘ, STALE ZMIENIAJĄCĄ SIĘ MUZYKĄ AMBIENT</span>
+            <span class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">INTERAKTYWNY TAROT ARTYSTY</span>
             <h1 data-i18n="hero.title">Tecno Tarot</h1>
-            <p class="hero-lead" data-i18n="hero.lead">Tecno Tarot: tarot artysty na telefon i komputer. Twórca: Alexandre Rangel, pionier sztuki obliczeniowej. Darmowa aplikacja, bez reklam i subskrypcji. Karty nabierają trójwymiarowej głębi, gdy poruszasz telefonem. Każda talia ma własną niekończącą się, stale zmieniającą się muzykę ambient. Już wkrótce na iOS, Androida, Maca i Windows (1 stycznia 2027)!</p>
+            <p class="hero-lead" data-i18n="hero.lead">Porusz kartą, a otworzy się w warstwach 3D. Każda talia gra własną niekończącą się, stale zmieniającą się muzykę ambient. Aplikacja pioniera sztuki obliczeniowej Alexandre'a Rangela, z trzema kompletnymi taliami po 78 kart w zestawie.</p>
             <!-- Download panel: 4 platforms always visible. At launch, set each href to its store URL (or data/stores.json). -->
             <div class="dl-panel" id="download">
-              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">Pobierz aplikację</span><span class="dl-head-line dl-head-date">Premiera 1 stycznia 2027</span></span></p>
+              <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle" data-i18n-split><span class="dl-head-line">Premiera 1 stycznia 2027</span><span class="dl-head-line dl-head-date">Za darmo na telefonie i komputerze</span></span></p>
               <div class="dl-grid" role="group" aria-labelledby="dl-panel-title">
                 <a class="dl-platform" href="#waitlist" data-open-waitlist data-platform="ios" aria-describedby="app-coming-note">
                   <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="1.8" width="11" height="20.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 4.4h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="19.6" r=".75" fill="currentColor"/></svg></span>
@@ -232,28 +230,28 @@ NIEKOŃCZĄCĄ SIĘ, STALE ZMIENIAJĄCĄ SIĘ MUZYKĄ AMBIENT</span>
                 </a>
               </div>
             </div>
-            <ul class="hero-trust" data-i18n-aria="a11y.appHighlights" aria-label="App highlights">
+            <ul class="hero-trust" data-i18n-aria="a11y.appHighlights" aria-label="Najważniejsze funkcje aplikacji">
               <li data-i18n="hero.badgeFree">Darmowa aplikacja</li>
               <li data-i18n="hero.badgeNoAds">Bez reklam</li>
               <li data-i18n="hero.badgeNoSub">Bez subskrypcji</li>
             </ul>
             <!-- Waitlist / newsletter (Brevo, Lista #3): native form, submitted via js/waitlist.js. -->
             <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
-              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron waitlist-mail" aria-hidden="true"><svg viewBox="0 0 20 16" width="17" height="14" focusable="false"><rect x="1.2" y="1.6" width="17.6" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 3.1 10 9.1l7.8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.title">Zapisz się, aby otrzymać powiadomienie o premierze i nowych taliach</span></button></h2>
+              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron waitlist-mail" aria-hidden="true"><svg viewBox="0 0 20 16" width="17" height="14" focusable="false"><rect x="1.2" y="1.6" width="17.6" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 3.1 10 9.1l7.8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.title">Chcę dostać e-mail w dniu premiery</span></button></h2>
               <div class="waitlist-body" id="waitlist-body">
               <div class="waitlist-body-inner">
               <form class="waitlist-form" id="waitlist-form" action="https://65cb22f2.sibforms.com/serve/MUIFAH8GGxCokwI3TRAaB6E0MezBOXkl7VlU48_cj8u7FXrI8ATPy5O_6Yh2sej19r3iJaMkoPkd2Fp6nSvUua__tWpDE_ECwri4ALABk6RDBgpDVNegW7tSvHMfGpIRtWOgImctgqWbhNOJwuKuAocXpnuc7HBJJuZ64zhNvdHwlph1jEDDBN482osKOrRHhBjhr6ObFi0qHGNs6Q==" method="POST" novalidate>
                 <div class="waitlist-grid">
                   <div class="waitlist-field waitlist-field-email">
-                    <label class="waitlist-label" for="waitlist-email" data-i18n="waitlist.emailLabel">Your email</label>
-                    <input class="waitlist-input" id="waitlist-email" type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="Your email" data-i18n-placeholder="waitlist.emailLabel" aria-describedby="waitlist-error">
+                    <label class="waitlist-label" for="waitlist-email" data-i18n="waitlist.emailLabel">Twój e-mail</label>
+                    <input class="waitlist-input" id="waitlist-email" type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="Twój e-mail" data-i18n-placeholder="waitlist.emailLabel" aria-describedby="waitlist-error">
                   </div>
                   <div class="waitlist-field waitlist-field-name">
-                    <label class="waitlist-label" for="waitlist-name" data-i18n="waitlist.nameLabel">First name (optional)</label>
-                    <input class="waitlist-input" id="waitlist-name" type="text" name="FIRSTNAME" autocomplete="given-name" placeholder="First name (optional)" data-i18n-placeholder="waitlist.nameLabel">
+                    <label class="waitlist-label" for="waitlist-name" data-i18n="waitlist.nameLabel">Twoje imię (opcjonalnie)</label>
+                    <input class="waitlist-input" id="waitlist-name" type="text" name="FIRSTNAME" autocomplete="given-name" placeholder="Twoje imię (opcjonalnie)" data-i18n-placeholder="waitlist.nameLabel">
                   </div>
                   <div class="waitlist-field waitlist-field-lang">
-                    <label class="waitlist-label" for="waitlist-lang" data-i18n="waitlist.langLabel">Email language</label>
+                    <label class="waitlist-label" for="waitlist-lang" data-i18n="waitlist.langLabel">Język e-maili</label>
                     <select class="waitlist-input waitlist-select" id="waitlist-lang" name="LANGUAGE">
                 <option value="en">English</option>
                 <option value="pt-BR">Português (Brasil)</option>
@@ -287,7 +285,7 @@ NIEKOŃCZĄCĄ SIĘ, STALE ZMIENIAJĄCĄ SIĘ MUZYKĄ AMBIENT</span>
                 <option value="vi">Tiếng Việt</option>
                     </select>
                   </div>
-                  <button class="btn btn-primary waitlist-submit" type="submit"><span data-i18n="waitlist.submit">Join the list</span></button>
+                  <button class="btn btn-primary waitlist-submit" type="submit"><span data-i18n="waitlist.submit">Dołącz do listy</span></button>
                 </div>
                 <!-- Brevo required hidden fields -->
                 <div class="waitlist-hp" aria-hidden="true">
@@ -297,9 +295,9 @@ NIEKOŃCZĄCĄ SIĘ, STALE ZMIENIAJĄCĄ SIĘ MUZYKĄ AMBIENT</span>
                 <input type="hidden" name="locale" value="pl">
                 <input type="hidden" name="html_type" value="simple">
               </form>
-              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Please enter a valid email address.</p>
+              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Podaj prawidłowy adres e-mail.</p>
               <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite" hidden></p>
-              <p class="waitlist-note"><span data-i18n="waitlist.consent">Receive the January 1st launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.</span> <a href="/privacy/" data-i18n="footer.privacy">Polityka prywatności</a></p>
+              <p class="waitlist-note"><span data-i18n="waitlist.consent">Otrzymuj powiadomienie o premierze 1 stycznia i nowości o nowych taliach Tecno Tarot. Bez spamu, wypisanie jednym kliknięciem.</span> <a href="/privacy/" data-i18n="footer.privacy">Polityka prywatności</a></p>
               </div>
               </div>
               <noscript><style>.waitlist-body{max-height:none !important;-webkit-mask-image:none !important;mask-image:none !important;cursor:auto !important}.waitlist-body-inner{visibility:visible !important}.waitlist-chevron{display:none !important}</style></noscript>
@@ -339,8 +337,8 @@ NIEKOŃCZĄCĄ SIĘ, STALE ZMIENIAJĄCĄ SIĘ MUZYKĄ AMBIENT</span>
       <section class="section" id="showcase">
         <div class="container">
           <div class="section-header centered">
-            <h2 data-i18n="showcase.title">Karty 3D z niekończącą się, stale zmieniającą się muzyką ambient</h2>
-            <p class="section-subtitle" data-i18n="showcase.subtitle">Poruszaj kursorem, dotknij lub kliknij, aby przesuwać plany głębi w każdej karcie. Każda karta składa się z osobnych warstw wizualnych z dynamicznymi, zlokalizowanymi odczytami w 30 językach.</p>
+            <h2 data-i18n="showcase.title">Każda karta ma głębię</h2>
+            <p class="section-subtitle" data-i18n="showcase.subtitle">Każda karta składa się z osobnych warstw. Przesuń po niej kursor lub palec i zobacz, jak pojawia się głębia. Odczyty w 30 językach.</p>
           </div>
 
           <div class="showcase-toolbar">
@@ -352,7 +350,7 @@ NIEKOŃCZĄCĄ SIĘ, STALE ZMIENIAJĄCĄ SIĘ MUZYKĄ AMBIENT</span>
           <div class="showcase-grid">
             <!-- 1. Bauhaus Showcase Card (00 The Fool) -->
             <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="Bauhaus Deck 3D parallax card">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="Karta 3D w paralaksie z talii Bauhaus">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.068" data-overscan="1.18" src="/assets/showcase/bauhaus/l0.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="0.015" data-overscan="1.18" src="/assets/showcase/bauhaus/l1.webp" alt="" decoding="async">
@@ -367,13 +365,13 @@ NIEKOŃCZĄCĄ SIĘ, STALE ZMIENIAJĄCĄ SIĘ MUZYKĄ AMBIENT</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Wielowarstwowa kompozycja geometryczna z talii Bauhaus (Talia w zestawie)</p>
+                <p class="showcase-desc" data-i18n="showcase.cardBauhausDesc">Talia Bauhaus · W zestawie z aplikacją</p>
               </div>
             </div>
 
             <!-- 2. Nature Goddesses Showcase Card (03 The Empress) -->
             <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="Nature Goddesses 3D parallax card">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="Karta 3D w paralaksie z talii Boginie Natury">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.045" data-overscan="1.14" src="/assets/showcase/gaia/bg.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="-0.018" data-overscan="1.14" src="/assets/showcase/gaia/mid.webp" alt="" decoding="async">
@@ -389,7 +387,7 @@ NIEKOŃCZĄCĄ SIĘ, STALE ZMIENIAJĄCĄ SIĘ MUZYKĄ AMBIENT</span>
                 </div>
               </div>
               <div class="showcase-meta">
-                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Świetlista botaniczna głębia z talii Boginie Natury (Talia w zestawie)</p>
+                <p class="showcase-desc" data-i18n="showcase.cardGaiaDesc">Talia Boginie Natury · W zestawie z aplikacją</p>
               </div>
             </div>
 
@@ -424,10 +422,9 @@ NIEKOŃCZĄCĄ SIĘ, STALE ZMIENIAJĄCĄ SIĘ MUZYKĄ AMBIENT</span>
       <section class="section" id="daily-draw">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">PRZEDSMAK W PRZEGLĄDARCE
-PEŁNA TALIA BAUHAUS</span>
+            <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">WYPRÓBUJ TERAZ</span>
             <h2 data-i18n="daily.title">Wyciągnij swoją kartę dnia</h2>
-            <p class="section-subtitle" data-i18n="daily.subtitle">Poznaj pełną, 78-kartową talię Bauhaus prosto na stole — z warstwami paralaksy 3D i tytułami, które zmieniają się na żywo we wszystkich 30 językach. W wersji internetowej możesz wyciągnąć jedną kartę dziennie.</p>
+            <p class="section-subtitle" data-i18n="daily.subtitle">Wszystkie 78 kart talii Bauhaus leży na stole. Wyciągnij jedną i przeczytaj ją właśnie tutaj.</p>
           </div>
 
           <div class="table-surface">
@@ -436,7 +433,7 @@ PEŁNA TALIA BAUHAUS</span>
               <!-- Card slot -->
               <div class="daily-card-slot">
                 <div id="daily-back-wrap">
-                  <button type="button" class="deck-back-btn deck-stack" id="daily-deck-btn" data-i18n-aria="a11y.dailyDeck" aria-label="Draw your daily Bauhaus tarot card">
+                  <button type="button" class="deck-back-btn deck-stack" id="daily-deck-btn" data-i18n-aria="a11y.dailyDeck" aria-label="Wyciągnij swoją kartę dnia z talii Bauhaus">
                     <span class="deck-stack-card deck-stack-card--3" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--2" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--1" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
@@ -447,7 +444,7 @@ PEŁNA TALIA BAUHAUS</span>
                 </div>
 
                 <div id="daily-reveal-wrap" class="hidden">
-                  <div class="parallax-card" id="daily-parallax-card" role="img" data-i18n-aria="a11y.dailyDrawn" aria-label="Your drawn Bauhaus 3D parallax card">
+                  <div class="parallax-card" id="daily-parallax-card" role="img" data-i18n-aria="a11y.dailyDrawn" aria-label="Twoja wyciągnięta karta 3D w paralaksie z talii Bauhaus">
                     <div class="parallax-tilt"></div>
                   </div>
                   <p class="hint-text" style="text-align:center;margin:0.75rem 0 0;" data-i18n="daily.tiltHint">Porusz kursorem, dotknij lub kliknij, by odkryć warstwy 3D</p>
@@ -464,12 +461,12 @@ PEŁNA TALIA BAUHAUS</span>
                 <div id="daily-panel-idle" aria-hidden="true"></div>
 
                 <div id="daily-panel-drawn" class="hidden">
-                  <article class="ficha-paper" id="daily-ficha" data-i18n-aria="a11y.cardReading" aria-label="Card reading"></article>
+                  <article class="ficha-paper" id="daily-ficha" data-i18n-aria="a11y.cardReading" aria-label="Odczyt karty"></article>
 
                   <div class="daily-limit-box" data-i18n="daily.limitNotice">Twoja karta dnia w przeglądarce została już wyciągnięta.</div>
 
                   <div class="daily-cta-box daily-cta-discreet">
-                    <p data-i18n="daily.teaserCtaBody">Pobierz pełną darmową aplikację, aby uzyskać dostęp do ekskluzywnych talii, niekończącej się, stale zmieniającej się muzyki ambient, historii losowań i nie tylko!</p>
+                    <p data-i18n="daily.teaserCtaBody">Kontynuuj w aplikacji: pełny odczyt każdej karty, nieograniczone losowania i historia wszystkich wyciągniętych kart.</p>
                     <div>
                       <a class="btn btn-primary" id="daily-download-cta" href="#waitlist" data-open-waitlist data-i18n="daily.teaserCtaButton">Pobierz pełną aplikację</a>
                     </div>
@@ -491,14 +488,14 @@ PEŁNA TALIA BAUHAUS</span>
 
           <div class="sound-card">
             <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Talia Bauhaus muzyka ambient</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Niekończąca się, stale zmieniająca się muzyka ambient, skomponowana na żywo przez Alexandre’a Rangela do talii Bauhaus, nieustannie zmieniający się atmosferyczny pejzaż dźwiękowy, który nigdy się nie powtarza i reaguje na talię oraz nastrój chwili.</p>
+              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Posłuchaj talii Bauhaus</h3>
+              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Minimalistyczna i dodekafoniczna, na żywo w Twojej przeglądarce.</p>
 
               <div class="audio-controls-row">
-                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Włącz niekończącą się, stale zmieniającą się muzykę ambient</span></button>
+                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Odtwórz muzykę</span></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Ever-changing infinite ambient music volume">
+                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Głośność niekończącej się, stale zmieniającej się muzyki ambient">
                 </label>
               </div>
             </div>
@@ -517,8 +514,8 @@ PEŁNA TALIA BAUHAUS</span>
         <div class="container">
           <div class="section-header">
             <span class="eyebrow" data-i18n="decks.eyebrow">KOLEKCJA DO ROZBUDOWY</span>
-            <h2 data-i18n="decks.title">Trzy talie w zestawie... i nowe światy do kolekcjonowania</h2>
-            <p class="section-subtitle" data-i18n="decks.subtitle">Aplikacja jest darmowa i zawiera trzy kompletne talie po 78 kart. Wesprzyj niezależną sztukę obliczeniową, kolekcjonując w aplikacji opcjonalne talie tworzone przez artystę — jednorazowy zakup, bez subskrypcji.</p>
+            <h2 data-i18n="decks.title">Trzy talie w zestawie. Nowe światy do kolekcjonowania.</h2>
+            <p class="section-subtitle" data-i18n="decks.subtitle">Zacznij od trzech kompletnych talii. Gdy zapragniesz innego świata, kup tylko tę talię, która Cię zawoła, w aplikacji.</p>
           </div>
 
           <div id="decks-catalog-root" aria-live="polite"></div>
@@ -529,22 +526,22 @@ PEŁNA TALIA BAUHAUS</span>
       <section class="section" id="app">
         <div class="container">
           <div class="section-header centered">
-            <span class="eyebrow" data-i18n="advantages.eyebrow">DARMOWA APLIKACJA</span>
-            <h2 id="app-heading" tabindex="-1" data-i18n="advantages.title">Dlaczego warto pobrać aplikację Tecno Tarot?</h2>
-            <p class="section-subtitle" data-i18n="advantages.subtitle">Strona oferuje jedną kartę Bauhaus dziennie jako okno na projekt. Darmowa aplikacja przenosi pełny, kontemplacyjny stół do Twojej kieszeni i na komputer.</p>
+            <span class="eyebrow" data-i18n="advantages.eyebrow">DLACZEGO WARTO POBRAĆ</span>
+            <h2 id="app-heading" tabindex="-1" data-i18n="advantages.title">Tutaj jedna karta. W aplikacji cały stół.</h2>
+            <p class="section-subtitle" data-i18n="advantages.subtitle">Nieograniczone losowania, pełne odczyty i cała Twoja kolekcja, nawet offline.</p>
           </div>
 
           <article class="adv-card adv-algo" id="adv-algorithm">
             <h3 data-i18n="advantages.algorithmTitle">Ekskluzywny algorytm wyboru kart</h3>
-            <p data-i18n="advantages.algorithmText">Algorytm losowania, opracowany wyłącznie na potrzeby aplikacji Tecno Tarot, łączy informacje takie jak data urodzenia, faza księżyca, dokładna pora dnia i odczyty żyroskopu telefonu, aby tworzyć ekskluzywne, przemyślane losowania, przetwarzane lokalnie na Twoim urządzeniu.</p>
+            <p data-i18n="advantages.algorithmText">Losowanie związane z Twoją chwilą. Ekskluzywny algorytm Tecno Tarot łączy informacje takie jak Twoja data urodzenia, faza księżyca, dokładna godzina i żyroskop telefonu. Wszystko jest przetwarzane na Twoim urządzeniu.</p>
           </article>
           <div class="adv-grid" id="adv-grid">
             <article class="adv-card"><h3>Nieograniczone codzienne losowania</h3><p>Losuj tyle kart dziennie, ile chcesz, z każdej posiadanej talii, bez dziennego limitu.</p></article>
             <article class="adv-card"><h3>Różne układy tarota</h3><p>Pojedyncza karta, układy trzech kart, układy tematyczne oraz historia każdej wylosowanej karty.</p></article>
-            <article class="adv-card"><h3>Prawdziwy żyroskop telefonu w 3D</h3><p>Natywne czujniki ruchu płynnie przesuwają każdą malowaną warstwę, gdy przechylasz telefon.</p></article>
+            <article class="adv-card"><h3>Prawdziwy żyroskop telefonu w 3D</h3><p>Natywne czujniki ruchu płynnie przesuwają każdą warstwę, gdy przechylasz telefon.</p></article>
             <article class="adv-card"><h3>Kompletne talie i pełne interpretacje</h3><p>Czytaj pełną, wielopoziomową interpretację wszystkich 78 kart w 30 językach.</p></article>
             <article class="adv-card"><h3>W 100% offline i prywatnie</h3><p>Działa w samolocie i z dala od sieci. Zero reklam, zero śledzenia, zero subskrypcji.</p></article>
-            <article class="adv-card"><h3>Pełne, niekończące się pejzaże dźwiękowe</h3><p>Każda talia gra własną, niekończącą się, stale zmieniającą się muzykę ambient z przestrzennym renderowaniem dźwięku.</p></article>
+            <article class="adv-card"><h3>Talie do kolekcjonowania</h3><p>Dodawaj nowe talie jednorazowym zakupem, bezpośrednio w aplikacji.</p></article>
           </div>
           <a class="coming-banner" id="app-coming-note" href="#waitlist" data-open-waitlist data-i18n="advantages.comingSoonBanner">1 stycznia 2027 na
 iOS, Androida, Maca i Windows.</a>
@@ -557,7 +554,7 @@ iOS, Androida, Maca i Windows.</a>
           <div class="author-card">
             <div>
               <h2 data-i18n="author.title">Alexandre Rangel</h2>
-              <p class="section-subtitle" style="margin-bottom:1rem;" data-i18n="author.bio1">Tecno Tarot, wymyślony i stworzony przez pioniera sztuki obliczeniowej i wynalazcę oprogramowania Alexandre Rangel.</p>
+              <p class="section-subtitle" style="margin-bottom:1rem;" data-i18n="author.bio1">Pionier sztuki obliczeniowej, wynalazca oprogramowania i twórca Tecno Tarot.</p>
               <p class="section-subtitle" data-i18n="author.bio2">Projekt powstał w Brasílii, w Quase-Cinema Lab, niezależnym studiu poświęconym poetyckim interfejsom, instrumentom audiowizualnym i oprogramowaniu interaktywnemu.</p>
             </div>
 
@@ -586,7 +583,7 @@ iOS, Androida, Maca i Windows.</a>
               <path d="M2.3 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
               <path d="M11.7 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
             </svg>
-            <span class="world-globe-label" data-i18n="footer.whosUsing">Users</span>
+            <span class="world-globe-label" data-i18n="footer.whosUsing">Na świecie</span>
           </button>
           </div>
         </div>
@@ -601,7 +598,7 @@ iOS, Androida, Maca i Windows.</a>
             <a href="/support/" data-i18n="footer.support">Wsparcie i media</a>
             <a href="/privacy/" data-i18n="footer.privacy">Polityka prywatności</a>
           </div>
-          <p class="footer-meta footer-note" data-i18n="footer.note">Tecno Tarot — darmowa aplikacja na iOS, Androida, Maca i Windows. Już wkrótce.</p>
+          <p class="footer-meta footer-note" data-i18n="footer.note">Darmowa aplikacja na iOS, Androida, Maca i Windows.</p>
         </div>
         <div class="footer-meta footer-rights">
           <span data-i18n="footer.rights">© Quase-Cinema Lab LTDA</span>
@@ -644,7 +641,7 @@ iOS, Androida, Maca i Windows.</a>
   <script src="/js/daily-draw.js?v=20261222-mys72" defer></script>
   <script src="/js/reading-typography.js?v=20261221-mys37j" defer></script>
   <script src="/js/audio.js?v=20261222-mys72" defer></script>
-  <script src="/js/decks-catalog.js?v=20261222-mys72" defer></script>
+  <script src="/js/decks-catalog.js?v=20261223-mys73" defer></script>
   <script src="/js/world-map.js?v=20261222-mys57" defer></script>
   <script src="/js/langs-popup.js?v=20261221-mys43b" defer></script>
   <script src="/js/waitlist.js?v=20261222-mys72" defer></script>
