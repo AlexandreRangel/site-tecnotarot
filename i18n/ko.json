@@ -4,7 +4,8 @@
     "description": "광고도 구독도 없는 무료 타로 앱. 3D 패럴랙스 카드로 오늘의 타로 카드를 뽑고, 끊임없이 변화하는 끝없는 앰비언트 음악과 함께 차분히 나를 돌아보세요. 아티스트가 만든 명상 타로.",
     "keywords": "타로 앱, 무료 타로 앱, 오프라인 타로, 오늘의 타로, 타로카드 앱, 타로 리딩 앱, 3D 타로, 명상 타로, Bauhaus 타로, 끊임없이 변화하는 끝없는 앰비언트 음악, Tecno Tarot, Alexandre Rangel",
     "ogTitle": "Tecno Tarot — 무료 3D 패럴랙스 타로 앱 & 끊임없이 변화하는 끝없는 앰비언트 음악",
-    "ogDescription": "iOS, Android, Mac, Windows를 위한 아티스트의 타로. 광고도 구독도 없는 무료 앱 — 3D 패럴랙스 카드와 끊임없이 변화하는 끝없는 앰비언트 음악."
+    "ogDescription": "iOS, Android, Mac, Windows를 위한 아티스트의 타로. 광고도 구독도 없는 무료 앱 — 3D 패럴랙스 카드와 끊임없이 변화하는 끝없는 앰비언트 음악.",
+    "ogImageAlt": "Tecno Tarot — 3D 패럴랙스 타로 카드: Bauhaus, 가이아의 여신, 에일리언 덱"
   },
   "meta": {
     "title": "Tecno Tarot — 3D 패럴랙스와 끊임없이 변화하는 끝없는 앰비언트 음악을 담은 아티스트의 타로",
@@ -188,6 +189,7 @@
     "dailyDeck": "Bauhaus 덱에서 오늘의 카드 뽑기",
     "dailyDrawn": "Bauhaus 덱에서 뽑은 나의 3D 패럴랙스 카드",
     "cardReading": "카드 리딩",
-    "musicVolume": "끊임없이 변화하는 끝없는 앰비언트 음악 음량"
+    "musicVolume": "끊임없이 변화하는 끝없는 앰비언트 음악 음량",
+    "cardBack": "Bauhaus 덱 카드 뒷면"
   }
 }

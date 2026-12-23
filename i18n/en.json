@@ -4,7 +4,8 @@
     "description": "Free tarot app with 3D parallax cards, daily tarot card reading, and ever-changing infinite ambient music. An artist's tarot — no ads, no subscription.",
     "keywords": "tarot app, free tarot app, offline tarot, daily tarot card, 3D tarot, tarot reading app, Bauhaus tarot, ever-changing infinite ambient music, artist tarot, Tecno Tarot, Alexandre Rangel, Techno Tarot, tarot app download, free tarot app for android, free tarot app for iphone, offline tarot app",
     "ogTitle": "Tecno Tarot — Free 3D Parallax Tarot App & Ever-Changing Infinite Ambient Music",
-    "ogDescription": "An artist's tarot for iOS, Android, Mac and Windows. Free app, no ads, no subscription — 3D parallax cards and ever-changing infinite ambient music."
+    "ogDescription": "An artist's tarot for iOS, Android, Mac and Windows. Free app, no ads, no subscription — 3D parallax cards and ever-changing infinite ambient music.",
+    "ogImageAlt": "Tecno Tarot — Bauhaus, Nature Goddesses, and Alien 3D parallax tarot cards"
   },
   "meta": {
     "title": "Tecno Tarot — An Artist's Tarot with 3D Parallax & Ever-Changing Infinite Ambient Music",
@@ -188,6 +189,7 @@
     "dailyDeck": "Draw your daily Bauhaus tarot card",
     "dailyDrawn": "Your drawn Bauhaus 3D parallax card",
     "cardReading": "Card reading",
-    "musicVolume": "Ever-changing infinite ambient music volume"
+    "musicVolume": "Ever-changing infinite ambient music volume",
+    "cardBack": "Bauhaus Deck card back"
   }
 }

@@ -4,7 +4,8 @@
     "description": "Ingyenes tarot alkalmazás 3D parallaxos lapokkal, napi tarot kártyahúzással és folyamatosan változó, végtelen ambient zenével. Művészi tarot – reklám és előfizetés nélkül.",
     "keywords": "tarot app, ingyenes tarot alkalmazás, ingyenes tarot kártya, offline tarot, napi tarot kártya, 3D tarot pakli, tarot kártyavetés app, Bauhaus tarot, meditatív tarot, folyamatosan változó, végtelen ambient zene, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot – Ingyenes 3D parallax tarot app és folyamatosan változó, végtelen ambient zene",
-    "ogDescription": "Egy művész tarotja iOS-re, Androidra, Macre és Windowsra. Ingyenes app reklámok és előfizetés nélkül – 3D parallax lapok és folyamatosan változó, végtelen ambient zene."
+    "ogDescription": "Egy művész tarotja iOS-re, Androidra, Macre és Windowsra. Ingyenes app reklámok és előfizetés nélkül – 3D parallax lapok és folyamatosan változó, végtelen ambient zene.",
+    "ogImageAlt": "Tecno Tarot — 3D parallax tarotlapok: Bauhaus, Gaia istennői és Alien pakli"
   },
   "meta": {
     "title": "Tecno Tarot – Egy művész tarotja 3D parallaxszal és folyamatosan változó, végtelen ambient zenével",
@@ -188,6 +189,7 @@
     "dailyDeck": "Húzd ki a napi lapodat a Bauhaus pakliból",
     "dailyDrawn": "A Bauhaus pakliból kihúzott 3D parallax lapod",
     "cardReading": "A lap olvasata",
-    "musicVolume": "A folyamatosan változó, végtelen ambient zene hangereje"
+    "musicVolume": "A folyamatosan változó, végtelen ambient zene hangereje",
+    "cardBack": "A Bauhaus pakli egyik lapjának hátoldala"
   }
 }

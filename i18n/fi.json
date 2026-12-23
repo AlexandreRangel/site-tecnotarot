@@ -4,7 +4,8 @@
     "description": "Ilmainen tarot-sovellus: 3D-parallaksikortit, päivän tarotkortti ja alati muuttuva, loputon ambient-musiikki. Taiteilijan tarot – ei mainoksia, ei tilausta.",
     "keywords": "tarot-sovellus, ilmainen tarot-sovellus, tarot offline, päivän tarotkortti, päivän tarot, 3D-tarot, tarotkortin nosto, tarot-tulkinta, Bauhaus-tarot, meditatiivinen tarot, alati muuttuva, loputon ambient-musiikki, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot — ilmainen 3D-tarot-sovellus ja alati muuttuva, loputon ambient-musiikki",
-    "ogDescription": "Taiteilijan tarot iOS:lle, Androidille, Macille ja Windowsille. Ilmainen sovellus ilman mainoksia ja tilausta – 3D-parallaksikortit ja alati muuttuva, loputon ambient-musiikki."
+    "ogDescription": "Taiteilijan tarot iOS:lle, Androidille, Macille ja Windowsille. Ilmainen sovellus ilman mainoksia ja tilausta – 3D-parallaksikortit ja alati muuttuva, loputon ambient-musiikki.",
+    "ogImageAlt": "Tecno Tarot — 3D-parallaksitarotkortit: Bauhaus, Gaian jumalattaret ja Alien-pakka"
   },
   "meta": {
     "title": "Tecno Tarot — taiteilijan tarot, 3D-parallaksi ja alati muuttuva, loputon ambient-musiikki",
@@ -188,6 +189,7 @@
     "dailyDeck": "Nosta päivän korttisi Bauhaus-pakasta",
     "dailyDrawn": "Nostamasi Bauhaus-pakan 3D-parallaksikortti",
     "cardReading": "Kortin tulkinta",
-    "musicVolume": "Alati muuttuvan, loputtoman ambient-musiikin äänenvoimakkuus"
+    "musicVolume": "Alati muuttuvan, loputtoman ambient-musiikin äänenvoimakkuus",
+    "cardBack": "Bauhaus-pakan kortin kääntöpuoli"
   }
 }

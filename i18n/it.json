@@ -4,7 +4,8 @@
     "description": "App di tarocchi gratis con carte 3D in parallasse, carta del giorno e musica ambient infinita in continua trasformazione. Tarocchi d'artista, senza pubblicità né abbonamenti.",
     "keywords": "app tarocchi gratis, tarocchi gratis, tarocchi offline, carta del giorno tarocchi, tarocchi 3D, app lettura tarocchi, tarocchi Bauhaus, musica ambient infinita in continua trasformazione, tarocchi d'artista, tarocchi meditativi, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot — App Tarocchi Gratis con Carte 3D e Musica Ambient Infinita in Continua Trasformazione",
-    "ogDescription": "Tarocchi d'artista per iOS, Android, Mac e Windows. App gratuita, senza pubblicità né abbonamenti: carte 3D in parallasse e musica ambient infinita in continua trasformazione."
+    "ogDescription": "Tarocchi d'artista per iOS, Android, Mac e Windows. App gratuita, senza pubblicità né abbonamenti: carte 3D in parallasse e musica ambient infinita in continua trasformazione.",
+    "ogImageAlt": "Tecno Tarot — carte dei tarocchi 3D in parallasse: Bauhaus, Dee di Gaia e Alieno"
   },
   "meta": {
     "title": "Tecno Tarot — Tarocchi d'Artista con Parallasse 3D e Musica Ambient Infinita in Continua Trasformazione",
@@ -188,6 +189,7 @@
     "dailyDeck": "Pesca la tua carta del giorno dal Mazzo Bauhaus",
     "dailyDrawn": "La tua carta 3D in parallasse pescata dal Mazzo Bauhaus",
     "cardReading": "Lettura della carta",
-    "musicVolume": "Volume della musica ambient infinita in continua trasformazione"
+    "musicVolume": "Volume della musica ambient infinita in continua trasformazione",
+    "cardBack": "Retro della carta del Mazzo Bauhaus"
   }
 }

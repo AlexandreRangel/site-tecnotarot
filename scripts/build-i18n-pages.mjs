@@ -249,6 +249,26 @@ function renderForLang(lang) {
       return tag.replace(/>$/, ` aria-label="${escapeAttr(val)}">`);
     }
   );
+  // 7a. Pre-render [data-i18n-alt="..."] (image alt texts) and [data-i18n-content="..."] (meta contents, e.g. og:image:alt)
+  html = html.replace(
+    /(<[a-zA-Z0-9-]+\b[^>]*\bdata-i18n-alt="([^"]+)"[^>]*>)/g,
+    (tag, _full, key) => {
+      const val = t(key);
+      if (typeof val !== "string") return tag;
+      if (/\salt="[^"]*"/.test(tag)) return tag.replace(/(\s)alt="[^"]*"/, `$1alt="${escapeAttr(val)}"`);
+      return tag.replace(/\s*\/?>$/, (end) => ` alt="${escapeAttr(val)}"${end}`);
+    }
+  );
+  html = html.replace(
+    /(<meta\b[^>]*\bdata-i18n-content="([^"]+)"[^>]*>)/g,
+    (tag, _full, key) => {
+      const val = t(key);
+      if (typeof val !== "string") return tag;
+      if (/\scontent="[^"]*"/.test(tag)) return tag.replace(/(\s)content="[^"]*"/, `$1content="${escapeAttr(val)}"`);
+      return tag.replace(/\s*\/?>$/, (end) => ` content="${escapeAttr(val)}"${end}`);
+    }
+  );
+
   // 7b. Pre-render [data-i18n-placeholder="..."] (waitlist form inputs)
   html = html.replace(
     /(<[a-zA-Z0-9-]+\b[^>]*\bdata-i18n-placeholder="([^"]+)"[^>]*>)/g,

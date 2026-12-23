@@ -4,7 +4,8 @@
     "description": "Gratis tarotapp met 3D-parallaxkaarten, je tarotkaart van de dag en eindeloze, steeds veranderende ambient muziek. Kunstenaarstarot zonder advertenties of abonnement.",
     "keywords": "tarot app, gratis tarot app, tarot offline, tarotkaart van de dag, dagkaart tarot, 3D tarot, tarotkaarten trekken, Bauhaus tarot, eindeloze, steeds veranderende ambient muziek, kunstenaarstarot, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot — Gratis 3D-parallax tarotapp & eindeloze, steeds veranderende ambientmuziek",
-    "ogDescription": "Een kunstenaarstarot voor iOS, Android, Mac en Windows. Gratis app zonder advertenties of abonnement — 3D-parallaxkaarten en eindeloze, steeds veranderende ambient muziek."
+    "ogDescription": "Een kunstenaarstarot voor iOS, Android, Mac en Windows. Gratis app zonder advertenties of abonnement — 3D-parallaxkaarten en eindeloze, steeds veranderende ambient muziek.",
+    "ogImageAlt": "Tecno Tarot — 3D-parallax tarotkaarten: Bauhaus, Godinnen van Gaia en Alien"
   },
   "meta": {
     "title": "Tecno Tarot — Een kunstenaarstarot met 3D-parallax & eindeloze, steeds veranderende ambientmuziek",
@@ -188,6 +189,7 @@
     "dailyDeck": "Trek je dagkaart uit het Bauhaus Deck",
     "dailyDrawn": "Je getrokken 3D-parallaxkaart uit het Bauhaus Deck",
     "cardReading": "Kaartduiding",
-    "musicVolume": "Volume van de eindeloze, steeds veranderende ambient muziek"
+    "musicVolume": "Volume van de eindeloze, steeds veranderende ambient muziek",
+    "cardBack": "Achterkant van een kaart uit het Bauhaus-deck"
   }
 }

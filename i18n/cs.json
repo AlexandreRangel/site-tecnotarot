@@ -4,7 +4,8 @@
     "description": "Tarot aplikace zdarma: 3D karty s paralaxou, tarotová karta dne a nekonečná, neustále se proměňující ambientní hudba. Tarot umělce — bez reklam a bez předplatného.",
     "keywords": "tarot aplikace, tarot zdarma, výklad karet zdarma, tarot offline, karta dne, tarotová karta dne, 3D tarot, výklad tarotu aplikace, Bauhaus tarot, meditační ambientní hudba, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot — 3D tarot aplikace zdarma a nekonečná, neustále se proměňující ambientní hudba",
-    "ogDescription": "Tarot umělce pro iOS, Android, Mac a Windows. Aplikace zdarma, bez reklam a předplatného — 3D karty s paralaxou a nekonečná, neustále se proměňující ambientní hudba."
+    "ogDescription": "Tarot umělce pro iOS, Android, Mac a Windows. Aplikace zdarma, bez reklam a předplatného — 3D karty s paralaxou a nekonečná, neustále se proměňující ambientní hudba.",
+    "ogImageAlt": "Tecno Tarot — 3D tarotové karty s paralaxou: Bauhaus, Bohyně Gaii a Mimozemská sada"
   },
   "meta": {
     "title": "Tecno Tarot — tarot umělce s 3D paralaxou a nekonečnou, neustále se proměňující ambientní hudbou",
@@ -188,6 +189,7 @@
     "dailyDeck": "Vytáhnout kartu dne ze sady Bauhaus",
     "dailyDrawn": "Vaše vytažená 3D karta s paralaxou ze sady Bauhaus",
     "cardReading": "Výklad karty",
-    "musicVolume": "Hlasitost nekonečné, neustále se proměňující ambientní hudby"
+    "musicVolume": "Hlasitost nekonečné, neustále se proměňující ambientní hudby",
+    "cardBack": "Rub karty ze sady Bauhaus"
   }
 }

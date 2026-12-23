@@ -4,7 +4,8 @@
     "description": "Aplikasi tarot gratis: kartu 3D paralaks, kartu tarot harian, dan musik ambient tanpa akhir yang terus berubah. Tarot karya seniman, tanpa iklan dan langganan.",
     "keywords": "aplikasi tarot, aplikasi tarot gratis, tarot offline, kartu tarot harian, tarot hari ini, baca kartu tarot, tarot 3D, dek tarot Bauhaus, tarot meditasi, musik ambient tanpa akhir yang terus berubah, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot — Aplikasi Tarot 3D Paralaks Gratis & Musik Ambient Tanpa Akhir yang Terus Berubah",
-    "ogDescription": "Tarot karya seniman untuk iOS, Android, Mac, dan Windows. Aplikasi gratis, tanpa iklan, tanpa langganan — kartu 3D paralaks dan musik ambient tanpa akhir yang terus berubah."
+    "ogDescription": "Tarot karya seniman untuk iOS, Android, Mac, dan Windows. Aplikasi gratis, tanpa iklan, tanpa langganan — kartu 3D paralaks dan musik ambient tanpa akhir yang terus berubah.",
+    "ogImageAlt": "Tecno Tarot — kartu tarot paralaks 3D: Bauhaus, Dewi-Dewi Gaia, dan Dek Alien"
   },
   "meta": {
     "title": "Tecno Tarot — Tarot Karya Seniman dengan 3D Paralaks & Musik Ambient Tanpa Akhir yang Terus Berubah",
@@ -188,6 +189,7 @@
     "dailyDeck": "Tarik kartu harian Anda dari Dek Bauhaus",
     "dailyDrawn": "Kartu paralaks 3D yang Anda tarik dari Dek Bauhaus",
     "cardReading": "Pembacaan kartu",
-    "musicVolume": "Volume musik ambient tanpa akhir yang terus berubah"
+    "musicVolume": "Volume musik ambient tanpa akhir yang terus berubah",
+    "cardBack": "Sisi belakang kartu Dek Bauhaus"
   }
 }

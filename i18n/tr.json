@@ -4,7 +4,8 @@
     "description": "Ücretsiz tarot uygulaması: 3D paralaks kartlar, günlük tarot kartı ve sürekli değişen, sonsuz ambient müzik. Bir sanatçı tarotu — reklamsız, abonelik yok.",
     "keywords": "tarot uygulaması, ücretsiz tarot uygulaması, internetsiz tarot, günlük tarot kartı, 3D tarot, tarot okuma uygulaması, tarot kartı çek, Bauhaus tarot, meditatif tarot, ambient müzik, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot — Ücretsiz 3D Paralaks Tarot Uygulaması ve Sürekli Değişen, Sonsuz Ambient Müzik",
-    "ogDescription": "iOS, Android, Mac ve Windows için bir sanatçı tarotu. Ücretsiz, reklamsız ve aboneliksiz — 3D paralaks kartlar ve sürekli değişen, sonsuz ambient müzik."
+    "ogDescription": "iOS, Android, Mac ve Windows için bir sanatçı tarotu. Ücretsiz, reklamsız ve aboneliksiz — 3D paralaks kartlar ve sürekli değişen, sonsuz ambient müzik.",
+    "ogImageAlt": "Tecno Tarot — 3D paralaks tarot kartları: Bauhaus, Gaia Tanrıçaları ve Uzaylı Destesi"
   },
   "meta": {
     "title": "Tecno Tarot — 3D Paralaks ve Sürekli Değişen, Sonsuz Ambient Müzikle Bir Sanatçı Tarotu",
@@ -188,6 +189,7 @@
     "dailyDeck": "Bauhaus Destesi'nden günün kartını çekin",
     "dailyDrawn": "Bauhaus Destesi'nden çektiğiniz 3D paralaks kartı",
     "cardReading": "Kart okuması",
-    "musicVolume": "Sürekli değişen, sonsuz ambient müzik ses düzeyi"
+    "musicVolume": "Sürekli değişen, sonsuz ambient müzik ses düzeyi",
+    "cardBack": "Bauhaus Destesi kart arkası"
   }
 }

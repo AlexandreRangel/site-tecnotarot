@@ -4,7 +4,8 @@
     "description": "Darmowa aplikacja z tarotem: karty 3D z efektem paralaksy, karta dnia i niekończąca się, stale zmieniająca się muzyka ambient. Tarot artysty — bez reklam i subskrypcji.",
     "keywords": "aplikacja tarot, darmowy tarot, darmowa aplikacja do tarota, tarot offline, karta dnia tarot, tarot 3D, tarot Bauhaus, medytacyjny tarot, niekończąca się, stale zmieniająca się muzyka ambient, tarot artysty, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot — darmowy tarot 3D z paralaksą i niekończącą się, stale zmieniającą się muzyką ambient",
-    "ogDescription": "Tarot artysty na iOS, Androida, Maca i Windows. Darmowa aplikacja bez reklam i subskrypcji — karty 3D z paralaksą i niekończąca się, stale zmieniająca się muzyka ambient."
+    "ogDescription": "Tarot artysty na iOS, Androida, Maca i Windows. Darmowa aplikacja bez reklam i subskrypcji — karty 3D z paralaksą i niekończąca się, stale zmieniająca się muzyka ambient.",
+    "ogImageAlt": "Tecno Tarot — karty tarota 3D w paralaksie: Bauhaus, Boginie Gai i talia Alien"
   },
   "meta": {
     "title": "Tecno Tarot — tarot artysty z paralaksą 3D i niekończącą się, stale zmieniającą się muzyką ambient",
@@ -188,6 +189,7 @@
     "dailyDeck": "Wyciągnij swoją kartę dnia z talii Bauhaus",
     "dailyDrawn": "Twoja wyciągnięta karta 3D w paralaksie z talii Bauhaus",
     "cardReading": "Odczyt karty",
-    "musicVolume": "Głośność niekończącej się, stale zmieniającej się muzyki ambient"
+    "musicVolume": "Głośność niekończącej się, stale zmieniającej się muzyki ambient",
+    "cardBack": "Rewers karty z talii Bauhaus"
   }
 }

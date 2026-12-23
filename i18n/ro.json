@@ -4,7 +4,8 @@
     "description": "Aplicație de tarot gratuită: cărți 3D cu paralaxă, tarotul zilei și muzică ambientală infinită, în continuă transformare. Tarot de artist, fără reclame, fără abonament.",
     "keywords": "aplicație tarot, tarot gratuit, aplicație tarot gratuită, tarot offline, tarotul zilei, carte de tarot zilnică, interpretare tarot, tarot 3D, tarot Bauhaus, muzică ambientală infinită, în continuă transformare, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot — Aplicație Tarot 3D Gratuită și Muzică Ambientală Infinită, în Continuă Transformare",
-    "ogDescription": "Un tarot de artist pentru iOS, Android, Mac și Windows. Aplicație gratuită, fără reclame și fără abonament — cărți 3D cu paralaxă și muzică ambientală infinită, în continuă transformare."
+    "ogDescription": "Un tarot de artist pentru iOS, Android, Mac și Windows. Aplicație gratuită, fără reclame și fără abonament — cărți 3D cu paralaxă și muzică ambientală infinită, în continuă transformare.",
+    "ogImageAlt": "Tecno Tarot — cărți de tarot 3D în paralaxă: Bauhaus, Zeițele Gaiei și Deck-ul Alien"
   },
   "meta": {
     "title": "Tecno Tarot — Un tarot de artist cu paralaxă 3D și muzică ambientală infinită, în continuă transformare",
@@ -188,6 +189,7 @@
     "dailyDeck": "Trage cartea zilei din Deck-ul Bauhaus",
     "dailyDrawn": "Cartea ta 3D în paralaxă trasă din Deck-ul Bauhaus",
     "cardReading": "Lectura cărții",
-    "musicVolume": "Volumul muzicii ambientale infinite, în continuă transformare"
+    "musicVolume": "Volumul muzicii ambientale infinite, în continuă transformare",
+    "cardBack": "Spatele unei cărți din Deck-ul Bauhaus"
   }
 }

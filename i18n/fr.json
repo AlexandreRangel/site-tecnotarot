@@ -4,7 +4,8 @@
     "description": "Application de tarot gratuite : cartes 3D en parallaxe, tirage de la carte du jour et musique ambient infinie en constante transformation. Sans pub, sans abonnement.",
     "keywords": "application tarot gratuite, tirage tarot gratuit, carte du jour tarot, tirage du jour, tarot hors ligne, tarot 3D, jeu de tarot, tarot Bauhaus, tarot méditatif, musique ambient infinie en constante transformation, Tecno Tarot, Alexandre Rangel, application tarot en ligne gratuit, Techno Tarot",
     "ogTitle": "Tecno Tarot — Tarot 3D en parallaxe gratuit & musique ambient infinie en constante transformation",
-    "ogDescription": "Un tarot d'artiste pour iOS, Android, Mac et Windows. Application gratuite, sans pub ni abonnement — cartes 3D en parallaxe et musique ambient infinie en constante transformation."
+    "ogDescription": "Un tarot d'artiste pour iOS, Android, Mac et Windows. Application gratuite, sans pub ni abonnement — cartes 3D en parallaxe et musique ambient infinie en constante transformation.",
+    "ogImageAlt": "Tecno Tarot — cartes de tarot 3D en parallaxe : Bauhaus, Déesses de Gaïa et Alien"
   },
   "meta": {
     "title": "Tecno Tarot — Un tarot d'artiste en 3D parallaxe & musique ambient infinie en constante transformation",
@@ -188,6 +189,7 @@
     "dailyDeck": "Tirer votre carte du jour du jeu Bauhaus",
     "dailyDrawn": "Votre carte 3D en parallaxe tirée du jeu Bauhaus",
     "cardReading": "Lecture de la carte",
-    "musicVolume": "Volume de la musique ambient infinie en constante transformation"
+    "musicVolume": "Volume de la musique ambient infinie en constante transformation",
+    "cardBack": "Dos de carte du jeu Bauhaus"
   }
 }

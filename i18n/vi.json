@@ -4,7 +4,8 @@
     "description": "App tarot miễn phí: lá bài 3D parallax, rút bài tarot mỗi ngày và nhạc ambient bất tận luôn biến đổi. Tarot của nghệ sĩ — không quảng cáo, không thuê bao.",
     "keywords": "ứng dụng tarot, app tarot miễn phí, tarot offline, rút bài tarot hằng ngày, lá bài tarot mỗi ngày, tarot 3D, xem tarot, trải bài tarot, tarot thiền định, nhạc ambient thư giãn, Tecno Tarot, Alexandre Rangel, Techno Tarot",
     "ogTitle": "Tecno Tarot — App Tarot 3D Parallax Miễn Phí & Nhạc Ambient Bất Tận Luôn Biến Đổi",
-    "ogDescription": "Tarot của nghệ sĩ cho iOS, Android, Mac và Windows. App miễn phí, không quảng cáo, không thuê bao — lá bài 3D parallax và nhạc ambient bất tận luôn biến đổi."
+    "ogDescription": "Tarot của nghệ sĩ cho iOS, Android, Mac và Windows. App miễn phí, không quảng cáo, không thuê bao — lá bài 3D parallax và nhạc ambient bất tận luôn biến đổi.",
+    "ogImageAlt": "Tecno Tarot — lá bài tarot parallax 3D: Bauhaus, Các Nữ Thần Gaia và Bộ bài Alien"
   },
   "meta": {
     "title": "Tecno Tarot — Tarot của Nghệ Sĩ với 3D Parallax & Nhạc Ambient Bất Tận Luôn Biến Đổi",
@@ -188,6 +189,7 @@
     "dailyDeck": "Rút lá bài hằng ngày của bạn từ Bộ bài Bauhaus",
     "dailyDrawn": "Lá bài parallax 3D bạn đã rút từ Bộ bài Bauhaus",
     "cardReading": "Diễn giải lá bài",
-    "musicVolume": "Âm lượng nhạc ambient bất tận luôn biến đổi"
+    "musicVolume": "Âm lượng nhạc ambient bất tận luôn biến đổi",
+    "cardBack": "Mặt sau lá bài của Bộ bài Bauhaus"
   }
 }

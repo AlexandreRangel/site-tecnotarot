@@ -89,6 +89,15 @@ window.TecnoI18n = (() => {
       const val = t(key);
       if (typeof val === "string") el.setAttribute("aria-label", val);
     });
+    // data-i18n-alt: localized image alt text; data-i18n-content: localized meta content (e.g. og:image:alt)
+    document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+      const val = t(el.getAttribute("data-i18n-alt"));
+      if (typeof val === "string") el.setAttribute("alt", val);
+    });
+    document.querySelectorAll("[data-i18n-content]").forEach((el) => {
+      const val = t(el.getAttribute("data-i18n-content"));
+      if (typeof val === "string") el.setAttribute("content", val);
+    });
     const advGrid = document.getElementById("adv-grid");
     const items = t("advantages.items");
     if (advGrid && Array.isArray(items)) {

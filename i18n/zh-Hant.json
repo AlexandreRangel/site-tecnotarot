@@ -4,7 +4,8 @@
     "description": "免費塔羅牌 App：3D 視差立體牌卡、每日塔羅抽牌，搭配不斷變化的無盡環境音樂。藝術家親手創作的塔羅牌，無廣告、免訂閱，即將登上 iOS、Android、Mac 與 Windows。",
     "keywords": "Tecno Tarot, Alexandre Rangel, 塔羅牌 App, 免費塔羅牌 App, 離線塔羅牌, 每日塔羅, 每日一牌, 線上抽塔羅牌, 3D 塔羅牌, Bauhaus 塔羅牌, 冥想塔羅, 不斷變化的無盡環境音樂",
     "ogTitle": "Tecno Tarot｜免費 3D 視差塔羅牌 App・不斷變化的無盡氛圍音樂",
-    "ogDescription": "藝術家創作的塔羅牌，支援 iOS、Android、Mac 與 Windows。免費 App，無廣告、免訂閱——3D 視差牌卡與不斷變化的無盡環境音樂。"
+    "ogDescription": "藝術家創作的塔羅牌，支援 iOS、Android、Mac 與 Windows。免費 App，無廣告、免訂閱——3D 視差牌卡與不斷變化的無盡環境音樂。",
+    "ogImageAlt": "Tecno Tarot — 3D 視差塔羅牌：Bauhaus、蓋亞女神與異星牌組"
   },
   "meta": {
     "title": "Tecno Tarot — 藝術家的塔羅：3D 視差與不斷變化的無盡氛圍音樂",
@@ -188,6 +189,7 @@
     "dailyDeck": "從 Bauhaus 牌組抽取今日牌",
     "dailyDrawn": "您從 Bauhaus 牌組抽到的 3D 視差牌卡",
     "cardReading": "牌卡解讀",
-    "musicVolume": "不斷變化的無盡環境音樂音量"
+    "musicVolume": "不斷變化的無盡環境音樂音量",
+    "cardBack": "Bauhaus 牌組牌卡背面"
   }
 }
