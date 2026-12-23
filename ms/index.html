@@ -70,7 +70,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261223-mys74f">
+  <link rel="stylesheet" href="/css/style.css?v=20261223-mys76">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -486,18 +486,13 @@
             <p class="section-subtitle" data-i18n="sound.subtitle">Gubahan asli oleh Alexandre Rangel — muzik ambien tanpa penghujung yang sentiasa berubah, tidak pernah berulang, dan dibentuk secara masa nyata mengikut setiap dek dan suasana ketika itu. Audio ruang kedengaran hangat walaupun melalui pembesar suara telefon dan komputer riba, tanpa fon kepala.</p>
           </div>
 
-          <div class="sound-card">
-            <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Dengar Dek Bauhaus</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Minimalis dan dua belas nada, secara langsung dalam pelayar anda.</p>
-
-              <div class="audio-controls-row">
-                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Mainkan muzik</span></button>
-                <label class="volume-wrap">
-                  <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Kelantangan muzik ambien tanpa penghujung yang sentiasa berubah">
-                </label>
-              </div>
+          <div class="sound-player">
+            <div class="audio-controls-row">
+              <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Dengar muzik Dek Bauhaus</span></button>
+              <label class="volume-wrap">
+                <span aria-hidden="true">🔊</span>
+                <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Kelantangan muzik ambien tanpa penghujung yang sentiasa berubah">
+              </label>
             </div>
 
             <!-- Music visualizer (spectrogram) hidden by request (20/12/2026); kept here to restore later:

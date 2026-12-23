@@ -72,11 +72,8 @@
     "eyebrow": "EINDELOZE AMBIENT-SOUNDTRACK",
     "title": "Eindeloze, steeds veranderende ambient muziek & ruimtelijke audio",
     "subtitle": "Originele compositie van Alexandre Rangel — eindeloze, steeds veranderende ambient muziek die nooit herhaalt en in realtime wordt gevormd door elk deck en de stemming van het moment. De ruimtelijke audio klinkt warm, zelfs via de speakers van je telefoon of laptop, zonder koptelefoon.",
-    "bauhausLiveBadge": "LIVE IN JE BROWSER — WEB AUDIO-ENGINE",
-    "bauhausLiveTitle": "Luister naar het Bauhaus Deck",
-    "bauhausLiveDesc": "Minimalistisch en twaalftoons, live in je browser.",
-    "playLive": "Muziek afspelen",
-    "stopLive": "Muziek pauzeren",
+    "playLive": "Luister naar de muziek van het Bauhaus Deck",
+    "stopLive": "Pauzeer de muziek van het Bauhaus Deck",
     "liveStatusIdle": "Klaar — klik om live een Bauhaus-klanklandschap af te spelen",
     "liveStatusPlaying": "Live afgespeeld in Web Audio…",
     "spatialNote": "Ruimtelijk stereobeeld — klinkt helder via speakers, geen koptelefoon nodig."

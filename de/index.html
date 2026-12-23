@@ -70,7 +70,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261223-mys74f">
+  <link rel="stylesheet" href="/css/style.css?v=20261223-mys76">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -486,18 +486,13 @@
             <p class="section-subtitle" data-i18n="sound.subtitle">Originalkomposition von Alexandre Rangel – endlose Ambient-Musik im stetigen Wandel, die sich nie wiederholt und in Echtzeit von jedem Deck und der Stimmung des Augenblicks geprägt wird. Der räumliche Klang entfaltet sich warm, auch über Smartphone- und Laptop-Lautsprecher, ganz ohne Kopfhörer.</p>
           </div>
 
-          <div class="sound-card">
-            <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Hör dir das Bauhaus-Deck an</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Minimalistisch und zwölftönig, live in deinem Browser.</p>
-
-              <div class="audio-controls-row">
-                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Musik abspielen</span></button>
-                <label class="volume-wrap">
-                  <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Lautstärke der endlosen Ambient-Musik im stetigen Wandel">
-                </label>
-              </div>
+          <div class="sound-player">
+            <div class="audio-controls-row">
+              <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Musik des Bauhaus-Decks anhören</span></button>
+              <label class="volume-wrap">
+                <span aria-hidden="true">🔊</span>
+                <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Lautstärke der endlosen Ambient-Musik im stetigen Wandel">
+              </label>
             </div>
 
             <!-- Music visualizer (spectrogram) hidden by request (20/12/2026); kept here to restore later:

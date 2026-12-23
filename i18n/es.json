@@ -72,11 +72,8 @@
     "eyebrow": "BANDA SONORA INFINITA",
     "title": "Música ambiental infinita en constante transformación y audio espacial",
     "subtitle": "Composición original de Alexandre Rangel — música ambiental infinita en constante transformación que nunca se repite, creada en tiempo real para cada baraja y para el clima del momento. El audio espacial suena cálido incluso en los altavoces del teléfono o del portátil, sin auriculares.",
-    "bauhausLiveBadge": "EN VIVO EN TU NAVEGADOR — MOTOR WEB AUDIO",
-    "bauhausLiveTitle": "Escucha la Baraja Bauhaus",
-    "bauhausLiveDesc": "Minimalista y dodecafónica, en vivo en tu navegador.",
-    "playLive": "Reproducir la música",
-    "stopLive": "Pausar la música",
+    "playLive": "Escuchar la música de la baraja Bauhaus",
+    "stopLive": "Pausar la música de la baraja Bauhaus",
     "liveStatusIdle": "Listo: haz clic para reproducir en vivo el paisaje sonoro Bauhaus",
     "liveStatusPlaying": "Reproduciendo en vivo con Web Audio…",
     "spatialNote": "Campo estéreo espacial: suena con claridad en altavoces, sin necesidad de auriculares."

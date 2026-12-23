@@ -72,11 +72,8 @@
     "eyebrow": "ENDLOSER AMBIENT-SOUNDTRACK",
     "title": "Endlose Ambient-Musik im stetigen Wandel & räumlicher Klang",
     "subtitle": "Originalkomposition von Alexandre Rangel – endlose Ambient-Musik im stetigen Wandel, die sich nie wiederholt und in Echtzeit von jedem Deck und der Stimmung des Augenblicks geprägt wird. Der räumliche Klang entfaltet sich warm, auch über Smartphone- und Laptop-Lautsprecher, ganz ohne Kopfhörer.",
-    "bauhausLiveBadge": "LIVE IN DEINEM BROWSER – WEB-AUDIO-ENGINE",
-    "bauhausLiveTitle": "Hör dir das Bauhaus-Deck an",
-    "bauhausLiveDesc": "Minimalistisch und zwölftönig, live in deinem Browser.",
-    "playLive": "Musik abspielen",
-    "stopLive": "Musik pausieren",
+    "playLive": "Musik des Bauhaus-Decks anhören",
+    "stopLive": "Musik des Bauhaus-Decks pausieren",
     "liveStatusIdle": "Bereit – klicke, um die Bauhaus-Klanglandschaft live zu erzeugen",
     "liveStatusPlaying": "Wird live in Web Audio erzeugt …",
     "spatialNote": "Räumliches Stereofeld – klingt klar über Lautsprecher, keine Kopfhörer nötig."

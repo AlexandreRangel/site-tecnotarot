@@ -72,11 +72,8 @@
     "eyebrow": "NIEKOŃCZĄCA SIĘ ŚCIEŻKA DŹWIĘKOWA",
     "title": "Niekończąca się, stale zmieniająca się muzyka ambient i dźwięk przestrzenny",
     "subtitle": "Oryginalna kompozycja Alexandre'a Rangela — niekończąca się, stale zmieniająca się muzyka ambient, która nigdy się nie powtarza i powstaje w czasie rzeczywistym dla każdej talii i nastroju chwili. Dźwięk przestrzenny brzmi ciepło nawet z głośników telefonu i laptopa, bez słuchawek.",
-    "bauhausLiveBadge": "NA ŻYWO W TWOJEJ PRZEGLĄDARCE — SILNIK WEB AUDIO",
-    "bauhausLiveTitle": "Posłuchaj talii Bauhaus",
-    "bauhausLiveDesc": "Minimalistyczna i dodekafoniczna, na żywo w Twojej przeglądarce.",
-    "playLive": "Odtwórz muzykę",
-    "stopLive": "Wstrzymaj muzykę",
+    "playLive": "Posłuchaj muzyki talii Bauhaus",
+    "stopLive": "Wstrzymaj muzykę talii Bauhaus",
     "liveStatusIdle": "Gotowe — kliknij, by odtworzyć na żywo pejzaż dźwiękowy Bauhaus",
     "liveStatusPlaying": "Odtwarzanie na żywo w Web Audio…",
     "spatialNote": "Przestrzenne pole stereo — brzmi wyraźnie z głośników, bez słuchawek."

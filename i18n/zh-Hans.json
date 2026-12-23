@@ -72,11 +72,8 @@
     "eyebrow": "无尽氛围配乐",
     "title": "不断变化的无尽氛围音乐与空间音频",
     "subtitle": "Alexandre Rangel 的原创作品——不断变化的无尽氛围音乐，永不重复，并随每副牌组与当下的心境实时变化。空间音频即使通过手机或笔记本扬声器播放，无需耳机，也温润动听。",
-    "bauhausLiveBadge": "在浏览器中实时演奏——WEB AUDIO 引擎",
-    "bauhausLiveTitle": "聆听 Bauhaus 牌组",
-    "bauhausLiveDesc": "极简而十二音，在浏览器中实时演奏。",
-    "playLive": "播放音乐",
-    "stopLive": "暂停音乐",
+    "playLive": "聆听 Bauhaus 牌组的音乐",
+    "stopLive": "暂停 Bauhaus 牌组的音乐",
     "liveStatusIdle": "准备就绪——点击即可实时播放 Bauhaus 声景",
     "liveStatusPlaying": "正在通过 Web Audio 实时演奏…",
     "spatialNote": "空间立体声场——扬声器即可清晰播放，无需耳机。"

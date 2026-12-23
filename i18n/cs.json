@@ -72,11 +72,8 @@
     "eyebrow": "NEKONEČNÝ AMBIENTNÍ SOUNDTRACK",
     "title": "Nekonečná, neustále se proměňující ambientní hudba a prostorový zvuk",
     "subtitle": "Originální kompozice Alexandra Rangela — nekonečná, neustále se proměňující ambientní hudba, která se nikdy neopakuje a vzniká v reálném čase podle každé sady karet a nálady okamžiku. Prostorový zvuk zní vřele i z reproduktorů telefonu a notebooku, bez sluchátek.",
-    "bauhausLiveBadge": "ŽIVĚ VE VAŠEM PROHLÍŽEČI — WEB AUDIO ENGINE",
-    "bauhausLiveTitle": "Poslechněte si sadu Bauhaus",
-    "bauhausLiveDesc": "Minimalistická a dodekafonická, živě ve vašem prohlížeči.",
-    "playLive": "Přehrát hudbu",
-    "stopLive": "Pozastavit hudbu",
+    "playLive": "Poslechnout si hudbu sady Bauhaus",
+    "stopLive": "Pozastavit hudbu sady Bauhaus",
     "liveStatusIdle": "Připraveno — klikněte a vytvořte živou zvukovou krajinu Bauhaus",
     "liveStatusPlaying": "Živě přehráváno ve Web Audio…",
     "spatialNote": "Prostorové stereo pole — zní zřetelně i z reproduktorů, sluchátka nejsou potřeba."

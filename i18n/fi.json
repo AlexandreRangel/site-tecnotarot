@@ -72,11 +72,8 @@
     "eyebrow": "LOPUTON AMBIENT-ÄÄNIRAITA",
     "title": "Alati muuttuva, loputon ambient-musiikki ja tilaääni",
     "subtitle": "Alexandre Rangelin alkuperäinen sävellys – alati muuttuva, loputon ambient-musiikki, joka ei koskaan toistu ja muotoutuu reaaliajassa kunkin pakan ja hetken tunnelman mukaan. Tilaääni soi lämpimästi myös puhelimen ja kannettavan kaiuttimista ilman kuulokkeita.",
-    "bauhausLiveBadge": "LIVENÄ SELAIMESSASI — WEB AUDIO -MOOTTORI",
-    "bauhausLiveTitle": "Kuuntele Bauhaus-pakkaa",
-    "bauhausLiveDesc": "Minimalistista ja kaksitoistasävelistä, livenä selaimessasi.",
-    "playLive": "Soita musiikki",
-    "stopLive": "Keskeytä musiikki",
+    "playLive": "Kuuntele Bauhaus-pakan musiikkia",
+    "stopLive": "Keskeytä Bauhaus-pakan musiikki",
     "liveStatusIdle": "Valmis – klikkaa ja luo Bauhaus-äänimaisema livenä",
     "liveStatusPlaying": "Luodaan livenä Web Audiolla…",
     "spatialNote": "Tilallinen stereokenttä – soi selkeästi kaiuttimista, kuulokkeita ei tarvita."

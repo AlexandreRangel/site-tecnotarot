@@ -70,7 +70,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261223-mys74f">
+  <link rel="stylesheet" href="/css/style.css?v=20261223-mys76">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -486,18 +486,13 @@
             <p class="section-subtitle" data-i18n="sound.subtitle">Alexandre Rangel의 오리지널 작품 — 결코 반복되지 않고 각 덱과 그 순간의 분위기에 맞춰 실시간으로 만들어지는, 끊임없이 변화하는 끝없는 앰비언트 음악. 공간 음향은 헤드폰 없이 휴대폰과 노트북 스피커에서도 따뜻하게 울립니다.</p>
           </div>
 
-          <div class="sound-card">
-            <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus 덱 들어보기</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">미니멀하고 12음적인, 브라우저에서 실시간으로.</p>
-
-              <div class="audio-controls-row">
-                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">음악 재생</span></button>
-                <label class="volume-wrap">
-                  <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="끊임없이 변화하는 끝없는 앰비언트 음악 음량">
-                </label>
-              </div>
+          <div class="sound-player">
+            <div class="audio-controls-row">
+              <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Bauhaus 덱 음악 듣기</span></button>
+              <label class="volume-wrap">
+                <span aria-hidden="true">🔊</span>
+                <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="끊임없이 변화하는 끝없는 앰비언트 음악 음량">
+              </label>
             </div>
 
             <!-- Music visualizer (spectrogram) hidden by request (20/12/2026); kept here to restore later:

@@ -72,11 +72,8 @@
     "eyebrow": "NHẠC NỀN AMBIENT BẤT TẬN",
     "title": "Nhạc ambient bất tận luôn biến đổi & âm thanh không gian",
     "subtitle": "Sáng tác nguyên bản của Alexandre Rangel — nhạc ambient bất tận luôn biến đổi, không bao giờ lặp lại, được tạo theo thời gian thực cho từng bộ bài và tâm trạng của khoảnh khắc. Âm thanh không gian vẫn ấm áp ngay cả trên loa điện thoại và laptop, không cần tai nghe.",
-    "bauhausLiveBadge": "PHÁT TRỰC TIẾP TRÊN TRÌNH DUYỆT — ENGINE WEB AUDIO",
-    "bauhausLiveTitle": "Nghe Bộ bài Bauhaus",
-    "bauhausLiveDesc": "Tối giản và mười hai âm, trực tiếp trên trình duyệt của bạn.",
-    "playLive": "Phát nhạc",
-    "stopLive": "Tạm dừng nhạc",
+    "playLive": "Nghe nhạc của Bộ bài Bauhaus",
+    "stopLive": "Tạm dừng nhạc của Bộ bài Bauhaus",
     "liveStatusIdle": "Sẵn sàng — nhấn để tạo không gian âm thanh Bauhaus trực tiếp",
     "liveStatusPlaying": "Đang tạo trực tiếp bằng Web Audio…",
     "spatialNote": "Trường âm stereo không gian — nghe rõ trên loa, không cần tai nghe."

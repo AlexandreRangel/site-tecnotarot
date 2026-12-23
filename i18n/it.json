@@ -72,11 +72,8 @@
     "eyebrow": "COLONNA SONORA INFINITA",
     "title": "Musica ambient infinita in continua trasformazione e audio spaziale",
     "subtitle": "Composizione originale di Alexandre Rangel — musica ambient infinita in continua trasformazione che non si ripete mai, creata in tempo reale per ogni mazzo e per il clima del momento. L'audio spaziale suona caldo anche dagli altoparlanti di telefono e laptop, senza cuffie.",
-    "bauhausLiveBadge": "DAL VIVO NEL TUO BROWSER — MOTORE WEB AUDIO",
-    "bauhausLiveTitle": "Ascolta il Mazzo Bauhaus",
-    "bauhausLiveDesc": "Minimalista e dodecafonica, dal vivo nel tuo browser.",
-    "playLive": "Riproduci la musica",
-    "stopLive": "Metti in pausa la musica",
+    "playLive": "Ascoltare la musica del mazzo Bauhaus",
+    "stopLive": "Mettere in pausa la musica del mazzo Bauhaus",
     "liveStatusIdle": "Pronto — clicca per riprodurre dal vivo il paesaggio sonoro Bauhaus",
     "liveStatusPlaying": "Riproduzione dal vivo in Web Audio…",
     "spatialNote": "Campo stereo spaziale — suona nitido dagli altoparlanti, senza bisogno di cuffie."

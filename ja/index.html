@@ -70,7 +70,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261223-mys74f">
+  <link rel="stylesheet" href="/css/style.css?v=20261223-mys76">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -486,18 +486,13 @@
             <p class="section-subtitle" data-i18n="sound.subtitle">Alexandre Rangel によるオリジナル作品——決して繰り返すことなく、それぞれのデッキとその瞬間のムードに合わせてリアルタイムに形づくられる、絶えず変化し続ける終わりのないアンビエント音楽。空間オーディオは、ヘッドホンなしでもスマートフォンやノートパソコンのスピーカーで温かく響きます。</p>
           </div>
 
-          <div class="sound-card">
-            <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Bauhaus デッキを聴く</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">ミニマルで十二音的、ブラウザでライブ再生。</p>
-
-              <div class="audio-controls-row">
-                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">音楽を再生</span></button>
-                <label class="volume-wrap">
-                  <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="絶えず変化し続ける終わりのないアンビエント音楽の音量">
-                </label>
-              </div>
+          <div class="sound-player">
+            <div class="audio-controls-row">
+              <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Bauhaus デッキの音楽を聴く</span></button>
+              <label class="volume-wrap">
+                <span aria-hidden="true">🔊</span>
+                <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="絶えず変化し続ける終わりのないアンビエント音楽の音量">
+              </label>
             </div>
 
             <!-- Music visualizer (spectrogram) hidden by request (20/12/2026); kept here to restore later:

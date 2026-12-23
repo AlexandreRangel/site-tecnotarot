@@ -70,7 +70,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261223-mys74f">
+  <link rel="stylesheet" href="/css/style.css?v=20261223-mys76">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -486,18 +486,13 @@
             <p class="section-subtitle" data-i18n="sound.subtitle">Composição original de Alexandre Rangel — música ambiente infinita em constante transformação que nunca se repete, criada em tempo real para cada deck e para o clima do momento. O áudio espacial envolve o ambiente mesmo nos alto-falantes do celular ou computador, sem precisar de fones.</p>
           </div>
 
-          <div class="sound-card">
-            <div>
-              <h3 style="margin-top:0;font-size:1.45rem;" data-i18n="sound.bauhausLiveTitle">Ouça o Baralho Bauhaus</h3>
-              <p class="section-subtitle" data-i18n="sound.bauhausLiveDesc">Minimalista e dodecafônica, ao vivo no seu navegador.</p>
-
-              <div class="audio-controls-row">
-                <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Tocar a música</span></button>
-                <label class="volume-wrap">
-                  <span aria-hidden="true">🔊</span>
-                  <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Volume da música ambiente infinita em constante transformação">
-                </label>
-              </div>
+          <div class="sound-player">
+            <div class="audio-controls-row">
+              <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Ouvir a música do baralho Bauhaus</span></button>
+              <label class="volume-wrap">
+                <span aria-hidden="true">🔊</span>
+                <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Volume da música ambiente infinita em constante transformação">
+              </label>
             </div>
 
             <!-- Music visualizer (spectrogram) hidden by request (20/12/2026); kept here to restore later:

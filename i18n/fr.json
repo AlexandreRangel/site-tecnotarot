@@ -72,11 +72,8 @@
     "eyebrow": "BANDE-SON AMBIENT SANS FIN",
     "title": "Musique ambient infinie en constante transformation & audio spatial",
     "subtitle": "Composition originale d'Alexandre Rangel — une musique ambient infinie en constante transformation qui ne se répète jamais, créée en temps réel pour chaque jeu et selon l'humeur du moment. L'audio spatial sonne avec chaleur même sur les haut-parleurs d'un téléphone ou d'un ordinateur portable, sans casque.",
-    "bauhausLiveBadge": "EN DIRECT DANS VOTRE NAVIGATEUR — MOTEUR WEB AUDIO",
-    "bauhausLiveTitle": "Écoutez le jeu Bauhaus",
-    "bauhausLiveDesc": "Minimaliste et dodécaphonique, en direct dans votre navigateur.",
-    "playLive": "Lancer la musique",
-    "stopLive": "Mettre la musique en pause",
+    "playLive": "Écouter la musique du jeu Bauhaus",
+    "stopLive": "Mettre en pause la musique du jeu Bauhaus",
     "liveStatusIdle": "Prêt — cliquez pour lancer en direct le paysage sonore Bauhaus",
     "liveStatusPlaying": "Lecture en direct via Web Audio…",
     "spatialNote": "Champ stéréo spatial — un son clair sur haut-parleurs, sans casque."

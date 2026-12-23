@@ -72,11 +72,8 @@
     "eyebrow": "TRILHA SONORA INFINITA",
     "title": "Música ambiente infinita em constante transformação e áudio espacial",
     "subtitle": "Composição original de Alexandre Rangel — música ambiente infinita em constante transformação que nunca se repete, criada em tempo real para cada deck e para o clima do momento. O áudio espacial envolve o ambiente mesmo nos alto-falantes do celular ou computador, sem precisar de fones.",
-    "bauhausLiveBadge": "AO VIVO NO NAVEGADOR — MOTOR WEB AUDIO",
-    "bauhausLiveTitle": "Ouça o Baralho Bauhaus",
-    "bauhausLiveDesc": "Minimalista e dodecafônica, ao vivo no seu navegador.",
-    "playLive": "Tocar a música",
-    "stopLive": "Pausar a música",
+    "playLive": "Ouvir a música do baralho Bauhaus",
+    "stopLive": "Pausar a música do baralho Bauhaus",
     "liveStatusIdle": "Pronto — clique para tocar a paisagem sonora Bauhaus ao vivo",
     "liveStatusPlaying": "Tocando ao vivo em Web Audio…",
     "spatialNote": "Campo estéreo espacial — toca com clareza nos alto-falantes, sem precisar de fone."

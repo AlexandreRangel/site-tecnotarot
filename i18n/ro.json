@@ -72,11 +72,8 @@
     "eyebrow": "COLOANĂ SONORĂ INFINITĂ",
     "title": "Muzică ambientală infinită, în continuă transformare și audio spațial",
     "subtitle": "Compoziție originală de Alexandre Rangel — muzică ambientală infinită, în continuă transformare, care nu se repetă niciodată, creată în timp real pentru fiecare deck și pentru starea momentului. Sunetul spațial rămâne cald chiar și pe difuzoarele telefonului sau laptopului, fără căști.",
-    "bauhausLiveBadge": "LIVE ÎN BROWSERUL TĂU — MOTOR WEB AUDIO",
-    "bauhausLiveTitle": "Ascultă Deck-ul Bauhaus",
-    "bauhausLiveDesc": "Minimalistă și dodecafonică, live în browserul tău.",
-    "playLive": "Redă muzica",
-    "stopLive": "Pune muzica pe pauză",
+    "playLive": "Ascultă muzica deck-ului Bauhaus",
+    "stopLive": "Pune pe pauză muzica deck-ului Bauhaus",
     "liveStatusIdle": "Pregătit — apasă pentru a reda live peisajul sonor Bauhaus",
     "liveStatusPlaying": "Se redă live în Web Audio…",
     "spatialNote": "Câmp stereo spațial — se aude clar pe difuzoare, fără să fie nevoie de căști."

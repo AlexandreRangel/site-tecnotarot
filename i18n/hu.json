@@ -72,11 +72,8 @@
     "eyebrow": "VÉGTELEN AMBIENT HANGSÁV",
     "title": "Folyamatosan változó, végtelen ambient zene és térhatású hang",
     "subtitle": "Alexandre Rangel eredeti szerzeménye – folyamatosan változó, végtelen ambient zene, amely soha nem ismétlődik, és valós időben alakul minden paklihoz és a pillanat hangulatához. A térhatású hang meleg tónusban szól telefon és laptop hangszóróin is, fejhallgató nélkül.",
-    "bauhausLiveBadge": "ÉLŐBEN A BÖNGÉSZŐDBEN – WEB AUDIO MOTOR",
-    "bauhausLiveTitle": "Hallgasd meg a Bauhaus paklit",
-    "bauhausLiveDesc": "Minimalista és tizenkétfokú, élőben a böngésződben.",
-    "playLive": "Zene lejátszása",
-    "stopLive": "Zene szüneteltetése",
+    "playLive": "A Bauhaus pakli zenéjének meghallgatása",
+    "stopLive": "A Bauhaus pakli zenéjének szüneteltetése",
     "liveStatusIdle": "Kész – kattints az élő Bauhaus hangtér elindításához",
     "liveStatusPlaying": "Élő lejátszás Web Audióban…",
     "spatialNote": "Térhatású sztereó hangtér – hangszórón is tisztán szól, fejhallgató nem szükséges."

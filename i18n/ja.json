@@ -72,11 +72,8 @@
     "eyebrow": "終わりなく続くアンビエント・サウンドトラック",
     "title": "絶えず変化し続ける終わりのないアンビエント音楽と空間オーディオ",
     "subtitle": "Alexandre Rangel によるオリジナル作品——決して繰り返すことなく、それぞれのデッキとその瞬間のムードに合わせてリアルタイムに形づくられる、絶えず変化し続ける終わりのないアンビエント音楽。空間オーディオは、ヘッドホンなしでもスマートフォンやノートパソコンのスピーカーで温かく響きます。",
-    "bauhausLiveBadge": "ブラウザでライブ再生 — WEB AUDIO エンジン",
-    "bauhausLiveTitle": "Bauhaus デッキを聴く",
-    "bauhausLiveDesc": "ミニマルで十二音的、ブラウザでライブ再生。",
-    "playLive": "音楽を再生",
-    "stopLive": "音楽を一時停止",
+    "playLive": "Bauhaus デッキの音楽を聴く",
+    "stopLive": "Bauhaus デッキの音楽を一時停止",
     "liveStatusIdle": "準備完了 — クリックして Bauhaus のサウンドスケープをライブ再生",
     "liveStatusPlaying": "Web Audio でライブ再生中…",
     "spatialNote": "空間的なステレオ音場 — スピーカーでもクリアに響き、ヘッドホンは不要です。"

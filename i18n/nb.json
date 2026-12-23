@@ -72,11 +72,8 @@
     "eyebrow": "ENDELØST AMBIENT-LYDSPOR",
     "title": "Endeløs ambientmusikk i stadig endring og romlig lyd",
     "subtitle": "Original komposisjon av Alexandre Rangel — endeløs ambientmusikk i stadig endring som aldri gjentar seg, formet i sanntid av hver kortstokk og stemningen i øyeblikket. Den romlige lyden klinger varmt selv gjennom telefon- og laptophøyttalere, uten hodetelefoner.",
-    "bauhausLiveBadge": "LIVE I NETTLESEREN — WEB AUDIO-MOTOR",
-    "bauhausLiveTitle": "Lytt til Bauhaus-kortstokken",
-    "bauhausLiveDesc": "Minimalistisk og tolvtonet, direkte i nettleseren din.",
-    "playLive": "Spill av musikken",
-    "stopLive": "Sett musikken på pause",
+    "playLive": "Hør musikken til Bauhaus-kortstokken",
+    "stopLive": "Sett musikken til Bauhaus-kortstokken på pause",
     "liveStatusIdle": "Klar — klikk for å spille av et Bauhaus-lydlandskap i sanntid",
     "liveStatusPlaying": "Spilles i sanntid med Web Audio…",
     "spatialNote": "Romlig stereobilde — klinger tydelig gjennom høyttalere, uten behov for hodetelefoner."

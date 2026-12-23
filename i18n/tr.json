@@ -72,11 +72,8 @@
     "eyebrow": "SÜREKLİ DEĞİŞEN, SONSUZ AMBİENT MÜZİK",
     "title": "Sürekli değişen, sonsuz ambient müzik ve uzamsal ses",
     "subtitle": "Alexandre Rangel'in özgün bestesi — asla tekrarlamayan, sürekli değişen, sonsuz ambient müzik; her desteye ve o anın ruh hâline göre gerçek zamanlı olarak şekillenir. Uzamsal ses, kulaklık olmadan telefon ve dizüstü bilgisayar hoparlörlerinde bile sıcak bir şekilde duyulur.",
-    "bauhausLiveBadge": "TARAYICINIZDA CANLI — WEB AUDIO MOTORU",
-    "bauhausLiveTitle": "Bauhaus Destesi'ni dinleyin",
-    "bauhausLiveDesc": "Minimalist ve on iki tonlu, tarayıcınızda canlı.",
-    "playLive": "Müziği çal",
-    "stopLive": "Müziği duraklat",
+    "playLive": "Bauhaus Destesi'nin müziğini dinleyin",
+    "stopLive": "Bauhaus Destesi'nin müziğini duraklatın",
     "liveStatusIdle": "Hazır — canlı Bauhaus ses manzarası üretmek için tıklayın",
     "liveStatusPlaying": "Web Audio'da canlı üretiliyor…",
     "spatialNote": "Uzamsal stereo alan — hoparlörlerde net duyulur, kulaklık gerekmez."

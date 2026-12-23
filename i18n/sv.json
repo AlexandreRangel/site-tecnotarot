@@ -72,11 +72,8 @@
     "eyebrow": "OÄNDLIGT AMBIENT-SOUNDTRACK",
     "title": "Ständigt föränderlig, oändlig ambient musik och rumsligt ljud",
     "subtitle": "Originalkomposition av Alexandre Rangel – ständigt föränderlig, oändlig ambient musik som aldrig upprepar sig och formas i realtid av varje kortlek och stundens stämning. Det rumsliga ljudet låter varmt även i telefonens och datorns högtalare, utan hörlurar.",
-    "bauhausLiveBadge": "LIVE I DIN WEBBLÄSARE — WEB AUDIO-MOTOR",
-    "bauhausLiveTitle": "Lyssna på Bauhaus-kortleken",
-    "bauhausLiveDesc": "Minimalistisk och tolvtonig, live i din webbläsare.",
-    "playLive": "Spela musiken",
-    "stopLive": "Pausa musiken",
+    "playLive": "Hör musiken från Bauhaus-kortleken",
+    "stopLive": "Pausa musiken från Bauhaus-kortleken",
     "liveStatusIdle": "Redo – klicka för att skapa ett levande Bauhaus-ljudlandskap",
     "liveStatusPlaying": "Spelas live i Web Audio…",
     "spatialNote": "Rumsligt stereofält – låter tydligt i högtalare, inga hörlurar behövs."
