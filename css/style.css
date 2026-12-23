@@ -5202,3 +5202,25 @@ a.coming-banner { display: block; cursor: pointer; }
 .legal-card h2 {
   overflow-wrap: break-word;
 }
+
+/* --- World map modal: map ~10% taller inside the same modal, tighter vertical spacing around it (23/12/2026, Alexandre) ---
+   Desktop/tablet: the map is height-capped (37vh on screens up to 960px tall); raise the cap by 10% and win the
+   extra height back by compacting the panel padding, title/counter gaps and the hint row margins, so the modal
+   stays the same height or slightly shorter. Phones: the map already fills the full width, so it keeps its size
+   (making it taller would crop or distort it); spacing is only tightened a little. */
+@media (min-width: 641px) {
+  .world-modal-panel {
+    padding-top: clamp(0.9rem, 1.9vw, 1.5rem);
+    padding-bottom: clamp(0.9rem, 1.9vw, 1.5rem);
+  }
+  .world-modal-head { margin-bottom: 0.55rem; }
+  .world-stats-row { margin-bottom: 0.5rem; }
+  .world-hint-row { margin-top: 0.4rem; margin-bottom: 0.35rem; }
+}
+@media (min-width: 641px) and (max-height: 960px) {
+  .world-map-wrap svg { max-height: 40.7vh; }
+}
+@media (max-width: 640px) {
+  .world-modal-head { margin-bottom: 0.7rem; }
+  .world-stats-row { margin-bottom: 0.65rem; }
+}

@@ -1066,7 +1066,8 @@ window.TecnoWorldMap = (() => {
   // date being played shown in the hint line. At the end (or when the modal closes) the current live data returns.
   const LOG_URL = "https://stats.tecnotarot.com/world-stats-log.json";
   const DAY_MS = 86400000;
-  const MIN_PLAY_MS = 2500;          // comfortable minimum when the log spans less than ~2.5 days
+  const MS_PER_DAY = 2000;           // playback speed: 2 seconds per day (23/12/2026, Alexandre: "dois segundos pra cada dia")
+  const MIN_PLAY_MS = 4000;          // comfortable minimum when the log spans less than ~2.5 days
   const END_HOLD_MS = 900;           // hold the last played frame briefly before restoring the live data
   let playBtn = null;
   let logCache = null;               // in-memory cache after the first successful fetch
@@ -1210,7 +1211,7 @@ window.TecnoWorldMap = (() => {
     let frame;
     if (s.reduced) {
       // reduced motion: discrete steps, one per day, no interpolation
-      const dayIdx = Math.floor(elapsed / 1000);
+      const dayIdx = Math.floor(elapsed / MS_PER_DAY);
       vt = Math.min(s.t1, s.t0 + dayIdx * DAY_MS);
       dateMs = vt;
       frame = snapshotAt(s.entries, vt);
@@ -1275,7 +1276,7 @@ window.TecnoWorldMap = (() => {
     const t1 = entries[entries.length - 1].t;
     const days = Math.max(0, (t1 - t0) / DAY_MS);
     const reduced = reduceMotion();
-    const duration = reduced ? Math.max(MIN_PLAY_MS, (Math.floor(days) + 1) * 1000) : Math.max(MIN_PLAY_MS, days * 1000);
+    const duration = reduced ? Math.max(MIN_PLAY_MS, (Math.floor(days) + 1) * MS_PER_DAY) : Math.max(MIN_PLAY_MS, days * MS_PER_DAY);
     let maxFinal = 0;
     const lastC = entries[entries.length - 1].stats.countries;
     Object.keys(lastC).forEach((iso) => { maxFinal = Math.max(maxFinal, visitsOf(entries[entries.length - 1].stats, iso)); });
