@@ -166,7 +166,9 @@
     "countriesLabelOne": "个国家",
     "visitsLabelOne": "次访问",
     "whatsNewPrefix": "最新:",
-    "whatsNewMore": "另有 +{n}"
+    "whatsNewMore": "另有 +{n}",
+    "playLabel": "播放时间线",
+    "pauseLabel": "暂停时间线"
   },
   "waitlist": {
     "title": "上线当天用邮件通知我",

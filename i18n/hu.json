@@ -166,7 +166,9 @@
     "countriesLabelOne": "ország",
     "visitsLabelOne": "látogatás",
     "whatsNewPrefix": "Újdonság:",
-    "whatsNewMore": "+{n} további"
+    "whatsNewMore": "+{n} további",
+    "playLabel": "Idővonal lejátszása",
+    "pauseLabel": "Idővonal szüneteltetése"
   },
   "waitlist": {
     "title": "Kérek e-mailt a megjelenés napján",

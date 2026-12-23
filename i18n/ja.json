@@ -166,7 +166,9 @@
     "countriesLabelOne": "か国",
     "visitsLabelOne": "訪問",
     "whatsNewPrefix": "新着:",
-    "whatsNewMore": "他 +{n}"
+    "whatsNewMore": "他 +{n}",
+    "playLabel": "タイムラインを再生",
+    "pauseLabel": "タイムラインを一時停止"
   },
   "waitlist": {
     "title": "公開日にメールで知らせてほしい",

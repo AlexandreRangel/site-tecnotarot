@@ -166,7 +166,9 @@
     "countriesLabelOne": "land",
     "visitsLabelOne": "besøg",
     "whatsNewPrefix": "Nyt nu:",
-    "whatsNewMore": "+{n} mere"
+    "whatsNewMore": "+{n} mere",
+    "playLabel": "Afspil tidslinjen",
+    "pauseLabel": "Sæt tidslinjen på pause"
   },
   "waitlist": {
     "title": "Send mig en e-mail på lanceringsdagen",

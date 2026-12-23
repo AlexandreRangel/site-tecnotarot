@@ -166,7 +166,9 @@
     "countriesLabelOne": "země",
     "visitsLabelOne": "návštěva",
     "whatsNewPrefix": "Novinka:",
-    "whatsNewMore": "+{n} další"
+    "whatsNewMore": "+{n} další",
+    "playLabel": "Přehrát časovou osu",
+    "pauseLabel": "Pozastavit časovou osu"
   },
   "waitlist": {
     "title": "Chci e-mail v den vydání",

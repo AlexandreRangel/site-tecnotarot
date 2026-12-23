@@ -166,7 +166,9 @@
     "countriesLabelOne": "個國家",
     "visitsLabelOne": "次造訪",
     "whatsNewPrefix": "最新:",
-    "whatsNewMore": "另有 +{n}"
+    "whatsNewMore": "另有 +{n}",
+    "playLabel": "播放時間軸",
+    "pauseLabel": "暫停時間軸"
   },
   "waitlist": {
     "title": "推出當天用電子郵件通知我",

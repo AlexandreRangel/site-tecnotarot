@@ -166,7 +166,9 @@
     "countriesLabelOne": "quốc gia",
     "visitsLabelOne": "lượt truy cập",
     "whatsNewPrefix": "Mới lúc này:",
-    "whatsNewMore": "+{n} nữa"
+    "whatsNewMore": "+{n} nữa",
+    "playLabel": "Phát dòng thời gian",
+    "pauseLabel": "Tạm dừng dòng thời gian"
   },
   "waitlist": {
     "title": "Gửi email cho tôi vào ngày ra mắt",

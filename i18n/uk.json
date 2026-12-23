@@ -166,7 +166,9 @@
     "countriesLabelOne": "країна",
     "visitsLabelOne": "відвідування",
     "whatsNewPrefix": "Нове зараз:",
-    "whatsNewMore": "ще +{n}"
+    "whatsNewMore": "ще +{n}",
+    "playLabel": "Відтворити хронологію",
+    "pauseLabel": "Призупинити хронологію"
   },
   "waitlist": {
     "title": "Хочу отримати лист у день запуску",

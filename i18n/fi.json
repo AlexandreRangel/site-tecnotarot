@@ -166,7 +166,9 @@
     "countriesLabelOne": "maa",
     "visitsLabelOne": "käynti",
     "whatsNewPrefix": "Uutta nyt:",
-    "whatsNewMore": "+{n} lisää"
+    "whatsNewMore": "+{n} lisää",
+    "playLabel": "Toista aikajana",
+    "pauseLabel": "Keskeytä aikajana"
   },
   "waitlist": {
     "title": "Lähetä minulle sähköpostia julkaisupäivänä",

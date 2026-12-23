@@ -166,7 +166,9 @@
     "countriesLabelOne": "land",
     "visitsLabelOne": "bezoek",
     "whatsNewPrefix": "Nieuw nu:",
-    "whatsNewMore": "+{n} meer"
+    "whatsNewMore": "+{n} meer",
+    "playLabel": "Tijdlijn afspelen",
+    "pauseLabel": "Tijdlijn pauzeren"
   },
   "waitlist": {
     "title": "Mail me op de lanceringsdag",

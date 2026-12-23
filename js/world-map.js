@@ -45,6 +45,7 @@ window.TecnoWorldMap = (() => {
   let modal, panel, openBtn, mapWrap, detail, langsBox, statsRow;
   let languages = [];
   let stats = null;
+  let heatRefOverride = null;        // colour-scale reference while the timeline plays (23/12/2026)
   let svgLoaded = false;
   let lastFocus = null;
   let activeLang = null;
@@ -252,7 +253,7 @@ window.TecnoWorldMap = (() => {
 
   // Fetch fresh live stats and, only if something changed, re-render in place keeping the user's selection.
   async function refreshStats() {
-    if (refreshInFlight || !modal || modal.hidden) return false;
+    if (refreshInFlight || !modal || modal.hidden || tl) return false;   // no live refresh while the timeline plays
     refreshInFlight = true;
     try {
       const d = await fetchStatsJson(STATS_LIVE_URL);
@@ -269,6 +270,7 @@ window.TecnoWorldMap = (() => {
   }
 
   function applyStatsUpdate(prev, next) {
+    if (tl) return;   // timeline playback owns the view until it ends
     const pinned = detail.dataset.pinned || "";
     const tipWasOpen = !!statsRow.querySelector(".world-stat-countries.is-open");
     // What grew compared with the previous snapshot (only when there was a previous snapshot).
@@ -481,7 +483,7 @@ window.TecnoWorldMap = (() => {
     const paths = Array.from(svg.querySelectorAll(".world-countries path"));
     let max = 0;
     paths.forEach((p) => { max = Math.max(max, countryVisits(p.getAttribute("data-iso"))); });
-    const ref = Math.log1p(Math.max(max, 100));
+    const ref = Math.log1p(Math.max(heatRefOverride != null ? heatRefOverride : max, 100));
     paths.forEach((p) => {
       const v = countryVisits(p.getAttribute("data-iso"));
       if (v > 0) {
@@ -987,6 +989,7 @@ window.TecnoWorldMap = (() => {
     clearRefreshTimers();   // zero background requests while the modal is closed
     pendingPulses.splice(0).forEach((fn) => fn());
     endWhatsNew();
+    stopTimeline(true);   // closing the modal ends the playback cleanly and restores the live data
     modal.hidden = true;
     document.body.classList.remove("world-modal-open");
     if (isMapHash() && window.history && typeof window.history.replaceState === "function") {
@@ -1006,6 +1009,8 @@ window.TecnoWorldMap = (() => {
     statsRow = document.getElementById("world-stats-row");
 
     openBtn.addEventListener("click", open);
+    playBtn = document.getElementById("world-play-btn");
+    if (playBtn) playBtn.addEventListener("click", onPlayClick);
     const infoHost = document.getElementById("world-info");
     const infoBtn = document.getElementById("world-info-btn");
     if (infoHost && infoBtn) bindTip(infoHost, infoBtn);
@@ -1045,12 +1050,239 @@ window.TecnoWorldMap = (() => {
       renderStats();
       renderLangPills();
       setActive(activeLang, !!detail.dataset.pinned);
+      if (tl && !tl.loading) { setPlayState(playBtn ? playBtn.dataset.state : "idle"); showPlayDate(tl.shownDate || tl.t0); }
     });
     window.addEventListener("hashchange", () => {
       if (isMapHash()) open();
       else if (!modal.hidden) close();
     });
     if (isMapHash()) open();
+  }
+
+
+  // --- Chronological timeline playback (23/12/2026, Alexandre) ---
+  // Play button next to the (i): replays the hourly cumulative log from its first record to the latest,
+  // at about 1 day per second, updating map colours, counters, countries and language pills, with the
+  // date being played shown in the hint line. At the end (or when the modal closes) the current live data returns.
+  const LOG_URL = "https://stats.tecnotarot.com/world-stats-log.json";
+  const DAY_MS = 86400000;
+  const MIN_PLAY_MS = 2500;          // comfortable minimum when the log spans less than ~2.5 days
+  const END_HOLD_MS = 900;           // hold the last played frame briefly before restoring the live data
+  let playBtn = null;
+  let logCache = null;               // in-memory cache after the first successful fetch
+  let logPromise = null;
+  let tl = null;                     // active playback state, null when idle
+
+  function fetchLog() {
+    if (logCache) return Promise.resolve(logCache);
+    if (logPromise) return logPromise;
+    logPromise = fetch(LOG_URL, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        logPromise = null;
+        if (!d || !Array.isArray(d.entries)) return null;
+        const entries = d.entries
+          .filter((e) => e && typeof e.ts === "string" && !Number.isNaN(Date.parse(e.ts)) && e.countries && typeof e.countries === "object")
+          .map((e) => ({ t: Date.parse(e.ts), ts: e.ts, stats: { totalVisits: num(e.total), countries: e.countries, languages: e.langs && typeof e.langs === "object" ? e.langs : {} } }))
+          .sort((a, b) => a.t - b.t);
+        if (entries.length < 2) return null;
+        logCache = entries;
+        return entries;
+      })
+      .catch(() => { logPromise = null; return null; });
+    return logPromise;
+  }
+
+  function setPlayState(state) {
+    if (!playBtn) return;
+    playBtn.dataset.state = state;
+    const playing = state === "playing" || state === "loading";
+    const key = playing ? "world.pauseLabel" : "world.playLabel";
+    const label = t(key);
+    playBtn.setAttribute("aria-pressed", String(playing));
+    if (typeof label === "string" && label !== key) {
+      playBtn.setAttribute("aria-label", label);
+      playBtn.setAttribute("title", label);
+    }
+    playBtn.setAttribute("data-i18n-aria", key);
+    playBtn.setAttribute("data-i18n-title", key);
+  }
+
+  function formatPlayDate(ms) {
+    try {
+      return new Intl.DateTimeFormat(uiLang(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(ms));
+    } catch {
+      return new Date(ms).toISOString().slice(0, 10);
+    }
+  }
+
+  function showPlayDate(ms) {
+    detail.classList.remove("world-lang-prompt-new");
+    detail.classList.add("world-timeline-date");
+    const txt = formatPlayDate(ms);
+    if (detail.textContent !== txt) detail.textContent = txt;
+  }
+
+  // Frame between two hourly snapshots: counts interpolated linearly and rounded, so counters and colours move smoothly.
+  function frameAt(entries, vt) {
+    let i = 0;
+    while (i < entries.length - 2 && entries[i + 1].t <= vt) i++;
+    const a = entries[i];
+    const b = entries[Math.min(i + 1, entries.length - 1)];
+    const span = b.t - a.t;
+    const k = span > 0 ? Math.max(0, Math.min(1, (vt - a.t) / span)) : 1;
+    const mix = (ma, mb) => {
+      const out = {};
+      new Set([...Object.keys(ma || {}), ...Object.keys(mb || {})]).forEach((key) => {
+        const va = ma && ma[key] !== undefined ? num(typeof ma[key] === "object" ? ma[key].visits : ma[key]) : 0;
+        const vb = mb && mb[key] !== undefined ? num(typeof mb[key] === "object" ? mb[key].visits : mb[key]) : 0;
+        const v = Math.round(va + (vb - va) * k);
+        if (v > 0) out[key] = v;
+      });
+      return out;
+    };
+    return {
+      totalVisits: Math.round(totalOf(a.stats) + (totalOf(b.stats) - totalOf(a.stats)) * k),
+      countries: mix(a.stats.countries, b.stats.countries),
+      languages: mix(a.stats.languages, b.stats.languages)
+    };
+  }
+
+  // Last snapshot at or before vt (used for reduced motion: one discrete step per day).
+  function snapshotAt(entries, vt) {
+    let i = 0;
+    while (i < entries.length - 1 && entries[i + 1].t <= vt) i++;
+    return entries[i].stats;
+  }
+
+  function renderTimelineFrame(frame, dateMs) {
+    if (tl) tl.shownDate = dateMs;
+    stats = frame;
+    applyHeatmap();
+    renderStats();
+    // Update pill counts in place (keeps the layout steady); rebuild only if the counts row appears/disappears.
+    const wantCounts = totalVisits() > 0;
+    if (langsBox.classList.contains("has-counts") !== wantCounts || !langsBox.querySelector(".world-lang-pill")) {
+      renderLangPills();
+    } else {
+      langsBox.querySelectorAll(".world-lang-pill").forEach((p) => {
+        const c = p.querySelector(".wl-count");
+        if (c) c.textContent = fmt(langVisits(p.getAttribute("data-lang")));
+      });
+    }
+    showPlayDate(dateMs);
+  }
+
+  function restoreLiveAfterTimeline() {
+    heatRefOverride = null;
+    detail.classList.remove("world-timeline-date");
+    detail.setAttribute("aria-live", "polite");
+    const live = tl && tl.liveStats;
+    tl = null;
+    if (live) stats = live;
+    setPlayState("idle");
+    if (!modal || modal.hidden) return;
+    applyHeatmap();
+    renderStats();
+    renderLangPills();
+    delete detail.dataset.pinned;
+    setActive(null);
+  }
+
+  function stopTimeline(restore) {
+    if (!tl) return;
+    if (tl.raf) cancelAnimationFrame(tl.raf);
+    if (tl.timer) clearTimeout(tl.timer);
+    tl.raf = null;
+    tl.timer = null;
+    if (restore) restoreLiveAfterTimeline();
+    else tl = null;
+  }
+
+  function timelineTick(now) {
+    if (!tl || tl.paused || !modal || modal.hidden) return;
+    const s = tl;
+    s.raf = null;
+    const elapsed = s.elapsed + (now - s.lastNow);
+    const frac = Math.min(1, elapsed / s.duration);
+    let vt = s.t0 + (s.t1 - s.t0) * frac;
+    let dateMs = vt;
+    let frame;
+    if (s.reduced) {
+      // reduced motion: discrete steps, one per day, no interpolation
+      const dayIdx = Math.floor(elapsed / 1000);
+      vt = Math.min(s.t1, s.t0 + dayIdx * DAY_MS);
+      dateMs = vt;
+      frame = snapshotAt(s.entries, vt);
+    } else {
+      frame = frameAt(s.entries, vt);
+    }
+    const key = JSON.stringify(frame) + "|" + formatPlayDate(dateMs);
+    if (key !== s.lastKey) {
+      s.lastKey = key;
+      renderTimelineFrame(frame, dateMs);
+    }
+    if (frac >= 1) {
+      s.finished = true;
+      s.timer = setTimeout(() => { if (tl === s) restoreLiveAfterTimeline(); }, END_HOLD_MS);
+      return;
+    }
+    s.raf = requestAnimationFrame(timelineTick);
+  }
+
+  function startTimelineLoop() {
+    if (!tl) return;
+    tl.paused = false;
+    tl.lastNow = performance.now();
+    setPlayState("playing");
+    tl.raf = requestAnimationFrame(timelineTick);
+  }
+
+  function pauseTimeline() {
+    if (!tl || tl.paused) return;
+    tl.elapsed += performance.now() - tl.lastNow;
+    tl.paused = true;
+    if (tl.raf) cancelAnimationFrame(tl.raf);
+    tl.raf = null;
+    setPlayState("paused");
+  }
+
+  async function onPlayClick() {
+    if (!playBtn || !modal || modal.hidden) return;
+    if (tl) {
+      if (tl.loading) return;
+      if (tl.finished) { stopTimeline(true); return; }   // click during the end hold: back to live right away
+      if (tl.paused) startTimelineLoop(); else pauseTimeline();
+      return;
+    }
+    const seq = openSeq;
+    tl = { loading: true, liveStats: stats };
+    setPlayState("loading");
+    const entries = await fetchLog();
+    if (!tl || !tl.loading) return;
+    if (seq !== openSeq || !modal || modal.hidden) { tl = null; setPlayState("idle"); return; }
+    if (!entries) {
+      // graceful fallback: the live view stays exactly as it is
+      tl = null;
+      setPlayState("idle");
+      return;
+    }
+    endWhatsNew();
+    closeTips(null);
+    delete detail.dataset.pinned;
+    detail.setAttribute("aria-live", "off");
+    const t0 = entries[0].t;
+    const t1 = entries[entries.length - 1].t;
+    const days = Math.max(0, (t1 - t0) / DAY_MS);
+    const reduced = reduceMotion();
+    const duration = reduced ? Math.max(MIN_PLAY_MS, (Math.floor(days) + 1) * 1000) : Math.max(MIN_PLAY_MS, days * 1000);
+    let maxFinal = 0;
+    const lastC = entries[entries.length - 1].stats.countries;
+    Object.keys(lastC).forEach((iso) => { maxFinal = Math.max(maxFinal, visitsOf(entries[entries.length - 1].stats, iso)); });
+    if (stats && stats.countries) Object.keys(stats.countries).forEach((iso) => { maxFinal = Math.max(maxFinal, visitsOf(stats, iso)); });
+    heatRefOverride = maxFinal;
+    tl = { loading: false, liveStats: tl.liveStats, entries, t0, t1, duration, reduced, elapsed: 0, lastNow: 0, paused: false, finished: false, raf: null, timer: null, lastKey: "" };
+    startTimelineLoop();
   }
 
   // Safe test hook (console / headless checks only, never called by the page): simulates an hourly update

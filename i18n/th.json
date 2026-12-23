@@ -166,7 +166,9 @@
     "countriesLabelOne": "ประเทศ",
     "visitsLabelOne": "การเข้าชม",
     "whatsNewPrefix": "ใหม่ตอนนี้:",
-    "whatsNewMore": "อีก +{n}"
+    "whatsNewMore": "อีก +{n}",
+    "playLabel": "เล่นไทม์ไลน์",
+    "pauseLabel": "หยุดไทม์ไลน์ชั่วคราว"
   },
   "waitlist": {
     "title": "ส่งอีเมลถึงฉันในวันเปิดตัว",

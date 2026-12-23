@@ -166,7 +166,9 @@
     "countriesLabelOne": "국가",
     "visitsLabelOne": "방문",
     "whatsNewPrefix": "새 소식:",
-    "whatsNewMore": "+{n}개 더"
+    "whatsNewMore": "+{n}개 더",
+    "playLabel": "타임라인 재생",
+    "pauseLabel": "타임라인 일시정지"
   },
   "waitlist": {
     "title": "출시일에 이메일로 소식 받기",

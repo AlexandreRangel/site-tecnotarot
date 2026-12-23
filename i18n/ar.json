@@ -166,7 +166,9 @@
     "countriesLabelOne": "دولة",
     "visitsLabelOne": "زيارة",
     "whatsNewPrefix": "جديد الآن:",
-    "whatsNewMore": "+{n} أخرى"
+    "whatsNewMore": "+{n} أخرى",
+    "playLabel": "تشغيل التسلسل الزمني",
+    "pauseLabel": "إيقاف التسلسل الزمني مؤقتًا"
   },
   "waitlist": {
     "title": "أرسلوا لي بريدًا يوم الإطلاق",

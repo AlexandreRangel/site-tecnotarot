@@ -166,7 +166,9 @@
     "countriesLabelOne": "kraj",
     "visitsLabelOne": "wizyta",
     "whatsNewPrefix": "Nowość:",
-    "whatsNewMore": "+{n} więcej"
+    "whatsNewMore": "+{n} więcej",
+    "playLabel": "Odtwórz oś czasu",
+    "pauseLabel": "Wstrzymaj oś czasu"
   },
   "waitlist": {
     "title": "Chcę dostać e-mail w dniu premiery",

@@ -166,7 +166,9 @@
     "countriesLabelOne": "țară",
     "visitsLabelOne": "vizită",
     "whatsNewPrefix": "Nou acum:",
-    "whatsNewMore": "+{n} în plus"
+    "whatsNewMore": "+{n} în plus",
+    "playLabel": "Redă cronologia",
+    "pauseLabel": "Pune cronologia pe pauză"
   },
   "waitlist": {
     "title": "Trimite-mi un e-mail în ziua lansării",

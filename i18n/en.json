@@ -166,7 +166,9 @@
     "countriesLabelOne": "country",
     "visitsLabelOne": "visit",
     "whatsNewPrefix": "New now:",
-    "whatsNewMore": "+{n} more"
+    "whatsNewMore": "+{n} more",
+    "playLabel": "Play the timeline",
+    "pauseLabel": "Pause the timeline"
   },
   "waitlist": {
     "title": "Email me on launch day",

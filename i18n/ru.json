@@ -166,7 +166,9 @@
     "countriesLabelOne": "страна",
     "visitsLabelOne": "посещение",
     "whatsNewPrefix": "Новое сейчас:",
-    "whatsNewMore": "ещё +{n}"
+    "whatsNewMore": "ещё +{n}",
+    "playLabel": "Воспроизвести хронологию",
+    "pauseLabel": "Приостановить хронологию"
   },
   "waitlist": {
     "title": "Хочу получить письмо в день запуска",

@@ -166,7 +166,9 @@
     "countriesLabelOne": "χώρα",
     "visitsLabelOne": "επίσκεψη",
     "whatsNewPrefix": "Νέο τώρα:",
-    "whatsNewMore": "+{n} ακόμη"
+    "whatsNewMore": "+{n} ακόμη",
+    "playLabel": "Αναπαραγωγή της χρονολογικής εξέλιξης",
+    "pauseLabel": "Παύση της χρονολογικής εξέλιξης"
   },
   "waitlist": {
     "title": "Θέλω email την ημέρα της κυκλοφορίας",

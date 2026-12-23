@@ -166,7 +166,9 @@
     "countriesLabelOne": "negara",
     "visitsLabelOne": "kunjungan",
     "whatsNewPrefix": "Baru sekarang:",
-    "whatsNewMore": "+{n} lagi"
+    "whatsNewMore": "+{n} lagi",
+    "playLabel": "Putar linimasa",
+    "pauseLabel": "Jeda linimasa"
   },
   "waitlist": {
     "title": "Kirimi saya email pada hari peluncuran",

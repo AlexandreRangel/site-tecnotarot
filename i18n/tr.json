@@ -166,7 +166,9 @@
     "countriesLabelOne": "ülke",
     "visitsLabelOne": "ziyaret",
     "whatsNewPrefix": "Şimdi yeni:",
-    "whatsNewMore": "+{n} daha"
+    "whatsNewMore": "+{n} daha",
+    "playLabel": "Zaman çizelgesini oynat",
+    "pauseLabel": "Zaman çizelgesini duraklat"
   },
   "waitlist": {
     "title": "Çıkış günü bana e-posta gönderin",

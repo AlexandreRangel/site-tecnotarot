@@ -166,7 +166,9 @@
     "countriesLabelOne": "מדינה",
     "visitsLabelOne": "ביקור",
     "whatsNewPrefix": "חדש עכשיו:",
-    "whatsNewMore": "+{n} נוספים"
+    "whatsNewMore": "+{n} נוספים",
+    "playLabel": "הפעלת ציר הזמן",
+    "pauseLabel": "השהיית ציר הזמן"
   },
   "waitlist": {
     "title": "שלחו לי אימייל ביום ההשקה",

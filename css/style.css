@@ -5122,3 +5122,71 @@ h2, h3 { text-wrap: balance; }
 @media (min-width: 961px) and (max-height: 860px) { .hero-visual, .logo-stage { max-width: 340px; } }
 /* B2: the final launch banner is a link to the email signup until launch. */
 a.coming-banner { display: block; cursor: pointer; }
+
+/* --- World map: play button for the chronological timeline, next to the (i) (23/12/2026, Alexandre) ---
+   Same 17px circle, border and colours as .world-info-btn; inline SVG play triangle (optically centred)
+   that swaps to a pause icon while the timeline is playing or paused mid-way. */
+.world-play-btn {
+  position: relative;
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 193, 77, 0.6);
+  background: rgba(255, 193, 77, 0.08);
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.world-play-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+.world-play-btn:hover,
+.world-play-btn[data-state="playing"],
+.world-play-btn[data-state="paused"] {
+  background: var(--gold);
+  color: var(--on-gold, #1a1240);
+}
+.world-play-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.world-play-btn[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+.world-play-icon {
+  display: block;
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+  overflow: visible;
+}
+/* optical centring: the triangle's visual centre sits left of its bounding box */
+.world-play-icon .wpi-play { transform: translateX(0.6px); }
+.world-play-icon .wpi-pause { display: none; }
+.world-play-btn[data-state="playing"] .wpi-play { display: none; }
+.world-play-btn[data-state="playing"] .wpi-pause { display: inline; }
+.world-hint-row .world-play-btn + .world-info {
+  margin-inline-start: 0.15rem;
+}
+/* Date being played, shown in the reserved hint line under the map */
+.world-detail.world-timeline-date {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.world-hint-actions {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}

@@ -166,7 +166,9 @@
     "countriesLabelOne": "देश",
     "visitsLabelOne": "विज़िट",
     "whatsNewPrefix": "अभी नया:",
-    "whatsNewMore": "+{n} और"
+    "whatsNewMore": "+{n} और",
+    "playLabel": "समयरेखा चलाएँ",
+    "pauseLabel": "समयरेखा रोकें"
   },
   "waitlist": {
     "title": "लॉन्च के दिन मुझे ईमेल भेजें",
