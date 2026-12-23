@@ -662,16 +662,13 @@ window.TecnoWorldMap = (() => {
   }
 
   // Near-tie bands + long/short mixing (21/12/2026).
-  // "sorted" is already ordered by visits (countryScore, then langScore). Languages whose visit scores are
-  // equal or very close (scores <= 3 visits and within 1 of the first language of the band)
-  // form a band; bands stay in descending visit order, so the most visited languages never move down.
+  // "sorted" is already ordered by visits (displayed language visits, descending). Languages whose visit
+  // counts are exactly equal form a band; bands stay in descending visit order.
   // Inside a band the languages may be reordered so that each visual row of 3 mixes long and short names.
   // Rows are filled left to right; for each row the subset of the current band that brings the row's total
   // label width closest to an even share of all remaining labels is chosen, which pairs long names with
   // short ones and keeps every row's total similar. Ties keep the original visit/alphabetical order.
   function arrangeBands(sorted, scoreOf, widthOf) {
-    const NEAR_MAX = 3;
-    const NEAR_DIFF = 1;
     const PER_ROW = 3;
     const bands = [];
     for (const item of sorted) {
@@ -680,11 +677,9 @@ window.TecnoWorldMap = (() => {
       if (band) {
         const a = band.score;
         const exact = s.cs === a.cs && s.ls === a.ls;
-        // Zero-visit languages never mix with languages that have visits.
-        const near = a.cs <= NEAR_MAX && s.cs <= NEAR_MAX && (a.cs - s.cs) <= NEAR_DIFF &&
-          (a.cs === 0) === (s.cs === 0) &&
-          (s.cs < a.cs || (a.ls - s.ls) <= NEAR_DIFF);
-        if (exact || near) { band.items.push(item); continue; }
+        // Only exact ties share a band (23/12/2026): near-equal counts are no longer mixed, so a language with
+        // fewer visits never appears before one with more visits.
+        if (exact) { band.items.push(item); continue; }
       }
       bands.push({ score: s, items: [item] });
     }
@@ -754,26 +749,20 @@ window.TecnoWorldMap = (() => {
     langsBox.innerHTML = "";
     const total = totalVisits();
     langsBox.classList.toggle("has-counts", total > 0);
-    // Order by most visits first (21/12/2026): sum of visits in the countries where the language is mainly spoken,
-    // then visits by language (stats.languages), then localized name alphabetically so 0-visit languages stay tidy.
-    // Rows hold 3 pills each; within equal/near-equal visit bands, long and short names are mixed (see arrangeBands).
-    const countryScore = (code) => {
-      const geo = LANG_GEO[code];
-      return geo ? geo.iso.reduce((acc, iso) => acc + countryVisits(iso), 0) : 0;
-    };
-    const langScore = (code) => {
-      const v = stats && stats.languages ? stats.languages[code] : undefined;
-      if (v === undefined || v === null) return 0;
-      return typeof v === "object" ? num(v.visits) : num(v);
-    };
+    // Order by most visits first (23/12/2026, Alexandre): primary key is ALWAYS the visit count shown on the pill
+    // (langVisits, stats.languages), descending, on every page language (the page language is never pinned first).
+    // Ties (including 0-visit languages) keep a deterministic order: localized name alphabetically.
+    // Rows hold 3 pills each; only languages with exactly equal counts may swap places to mix long and short
+    // names (see arrangeBands), so the displayed counts always read strictly descending.
+    const langScore = (code) => langVisits(code);
     const ui = uiLang();
     const byVisits = languages.slice().sort((a, b) =>
-      (countryScore(b.code) - countryScore(a.code)) ||
       (langScore(b.code) - langScore(a.code)) ||
-      langName(a.code).localeCompare(langName(b.code), ui, { sensitivity: "base" }));
+      langName(a.code).localeCompare(langName(b.code), ui, { sensitivity: "base" }) ||
+      a.code.localeCompare(b.code));
     const measure = makePillMeasurer();
     const ordered = arrangeBands(byVisits,
-      (l) => ({ cs: countryScore(l.code), ls: langScore(l.code) }),
+      (l) => ({ cs: langScore(l.code), ls: langScore(l.code) }),
       (l) => measure(pillLangName(l.code)));
     let row = null;
     ordered.forEach((l, idx) => {
@@ -1352,7 +1341,16 @@ window.TecnoWorldMap = (() => {
     renderStats();
     // Update pill counts in place (keeps the layout steady); rebuild only if the counts row appears/disappears.
     const wantCounts = totalVisits() > 0;
-    if (langsBox.classList.contains("has-counts") !== wantCounts || !langsBox.querySelector(".world-lang-pill")) {
+    // Rebuild when the visit order of the pills no longer matches this day's counts (23/12/2026), so the
+    // chronological animation also reads strictly descending by visits.
+    const pillOrderStale = () => {
+      const pills = Array.from(langsBox.querySelectorAll(".world-lang-pill"));
+      for (let i = 1; i < pills.length; i++) {
+        if (langVisits(pills[i].getAttribute("data-lang")) > langVisits(pills[i - 1].getAttribute("data-lang"))) return true;
+      }
+      return false;
+    };
+    if (langsBox.classList.contains("has-counts") !== wantCounts || !langsBox.querySelector(".world-lang-pill") || pillOrderStale()) {
       renderLangPills();
     } else {
       langsBox.querySelectorAll(".world-lang-pill").forEach((p) => {
