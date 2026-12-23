@@ -865,6 +865,14 @@ window.TecnoWorldMap = (() => {
     renderCountriesStat(visited);
     // "Updated" stamp lives inside the (i) privacy popover, on its own line (21/12/2026).
     renderPrivacyUpdated(total);
+    // Date always visible in the counters line (23/12/2026, Alexandre): day being played during playback,
+    // otherwise the date + time of the last update.
+    const dEl = document.createElement("span");
+    dEl.className = "world-stat-date";
+    dEl.textContent = currentDateText();
+    if (dEl.textContent) statsRow.appendChild(dEl);
+    applyStatsSlots();
+    fitIdleStamp();
   }
 
   function regionName(iso) {
@@ -968,10 +976,13 @@ window.TecnoWorldMap = (() => {
     await loadData();
     if (seq !== openSeq || modal.hidden) return;   // closed while loading: don't render or start timers
     prepareMap();
+    idleCompact = false;
+    slotWidths = null;
     renderStats();
     renderLangPills();
     delete detail.dataset.pinned;
     setActive(null);
+    fetchLog().then(() => { if (seq !== openSeq || modal.hidden || tl) return; lockIdleSlots(); fitIdleStamp(); });
     const closeBtn = panel.querySelector(".world-modal-close");
     (closeBtn || panel).focus();
     if (typeof gtag === "function") gtag("event", "world_map_open");
@@ -1047,9 +1058,12 @@ window.TecnoWorldMap = (() => {
     });
     window.addEventListener("tecnotarot:langchange", () => {
       if (modal.hidden) return;
+      idleCompact = false;
+      slotWidths = null;
       renderStats();
       renderLangPills();
       setActive(activeLang, !!detail.dataset.pinned);
+      if (!tl) { lockIdleSlots(); fitIdleStamp(); }
       if (tl && !tl.loading) {
         setPlayState(playBtn ? playBtn.dataset.state : "idle");
         lockStatsSlots(tl.entries, tl.liveStats);
@@ -1071,7 +1085,7 @@ window.TecnoWorldMap = (() => {
   // date being played shown in the hint line. At the end (or when the modal closes) the current live data returns.
   const LOG_URL = "https://stats.tecnotarot.com/world-stats-log.json";
   const DAY_MS = 86400000;
-  const MS_PER_DAY = 2000;           // playback speed: 2 seconds per day (23/12/2026, Alexandre: "dois segundos pra cada dia")
+  const MS_PER_DAY = 1000;           // playback speed: 2 seconds per day (23/12/2026, Alexandre: "dois segundos pra cada dia")
   const MIN_PLAY_MS = 4000;          // comfortable minimum when the log spans less than ~2.5 days
   const END_HOLD_MS = 900;           // hold the last played frame briefly before restoring the live data
   let playBtn = null;
@@ -1120,8 +1134,43 @@ window.TecnoWorldMap = (() => {
     playBtn.setAttribute("data-i18n-title", key);
   }
 
+  // Idle stamp (23/12/2026, Alexandre): outside playback the counters line shows the date + HH:MM of the
+  // last update (world-stats.json updatedAtIso), in the page language and the visitor's local time.
+  let idleCompact = false;
+  function liveUpdatedDate() {
+    const iso = stats && typeof stats.updatedAtIso === "string" ? stats.updatedAtIso : "";
+    if (/\dT\d{2}:\d{2}/.test(iso)) {
+      const d = new Date(iso);
+      if (!Number.isNaN(d.getTime())) return d;
+    }
+    const raw = String((stats && stats.updatedAt) || "");
+    const m = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? { dateOnly: true, y: +m[1], mo: +m[2], d: +m[3] } : null;
+  }
+  function formatIdleStamp(compact) {
+    const d = liveUpdatedDate();
+    if (!d) return "";
+    try {
+      if (d.dateOnly) {
+        const dt = new Date(Date.UTC(d.y, d.mo - 1, d.d));
+        return new Intl.DateTimeFormat(uiLang(), { day: compact ? "2-digit" : "numeric", month: compact ? "2-digit" : "short", year: "numeric", timeZone: "UTC" }).format(dt);
+      }
+      const opts = compact
+        ? { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }
+        : { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" };
+      return new Intl.DateTimeFormat(uiLang(), opts).format(d);
+    } catch {
+      return d.dateOnly ? `${d.y}-${d.mo}-${d.d}` : d.toISOString().slice(0, 16).replace("T", " ");
+    }
+  }
+  function currentDateText() {
+    if (tl && !tl.loading && tl.shownDate) return formatPlayDate(tl.shownDate);
+    return formatIdleStamp(idleCompact);
+  }
+
   function formatPlayDate(ms) {
     try {
+      if (idleCompact) return new Intl.DateTimeFormat(uiLang(), { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).format(new Date(ms));
       return new Intl.DateTimeFormat(uiLang(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(ms));
     } catch {
       return new Date(ms).toISOString().slice(0, 10);
@@ -1188,13 +1237,31 @@ window.TecnoWorldMap = (() => {
     statsRow.appendChild(dateProbe);
     let wD = 0;
     frames.forEach((f) => { const sp = document.createElement("span"); sp.textContent = formatPlayDate(f.t); wD = Math.max(wD, measureWidth(sp, dateProbe)); });
+    { const txt = formatIdleStamp(idleCompact); if (txt) { const sp = document.createElement("span"); sp.textContent = txt; wD = Math.max(wD, measureWidth(sp, dateProbe)); } }
     dateProbe.remove();
     // small safety margin: cloned measurements can be a few px short of the live rendering
-    slotWidths = { total: Math.ceil(wT) + 3, countries: Math.ceil(wC) + 4, date: Math.ceil(wD) + 3 };
+    const next = { total: Math.ceil(wT) + 3, countries: Math.ceil(wC) + 4, date: Math.ceil(wD) + 3 };
+    // Never shrink a slot already reserved in this modal session (idle <-> playback must not move anything).
+    if (slotWidths) {
+      next.total = Math.max(next.total, slotWidths.total);
+      next.countries = Math.max(next.countries, slotWidths.countries);
+      next.date = Math.max(next.date, slotWidths.date);
+    }
+    slotWidths = next;
     applyStatsSlots();
+    // Then make sure every reserved slot is at least as wide as what is really rendered right now.
+    const grow = (sel, key) => {
+      const el = statsRow.querySelector(sel);
+      if (!el) return;
+      const w = Math.ceil(el.getBoundingClientRect().width);
+      if (w > slotWidths[key]) { slotWidths[key] = w; el.style.minWidth = w + "px"; }
+    };
+    grow(".world-stat-total", "total");
+    grow(".world-stat-countries", "countries");
+    grow(".world-stat-date", "date");
   }
   function applyStatsSlots() {
-    if (!slotWidths || !tl) return;
+    if (!slotWidths) return;
     statsRow.classList.add("world-stats-locked");
     const totalEl = statsRow.querySelector(".world-stat-total");
     const cWrap = statsRow.querySelector(".world-stat-countries");
@@ -1206,6 +1273,33 @@ window.TecnoWorldMap = (() => {
   function unlockStatsSlots() {
     slotWidths = null;
     if (statsRow) statsRow.classList.remove("world-stats-locked");
+  }
+  // Keep the fixed slots in the idle view too, so entering or leaving playback never moves visits, countries or date.
+  function lockIdleSlots() {
+    if (!statsRow || tl) return;
+    lockStatsSlots(logCache || [], stats);
+  }
+  // Narrow phones: if the counters line wraps (date + time pushed to a second line) or overflows,
+  // switch the date to a compact numeric form, in the idle view and during playback alike.
+  function statsRowWrapped() {
+    const tEl = statsRow.querySelector(".world-stat-total");
+    const d = statsRow.querySelector(".world-stat-date");
+    if (!tEl || !d) return false;
+    const tr = tEl.getBoundingClientRect();
+    const dr = d.getBoundingClientRect();
+    const rr = statsRow.getBoundingClientRect();
+    const mid = (r) => r.top + r.height / 2;
+    return Math.abs(mid(dr) - mid(tr)) > 8 || dr.right > rr.right + 0.5 || dr.left < rr.left - 0.5 || statsRow.scrollWidth > statsRow.clientWidth + 1;
+  }
+  function fitIdleStamp() {
+    if (!statsRow || idleCompact) return;
+    const d = statsRow.querySelector(".world-stat-date");
+    if (!d || !statsRowWrapped()) return;
+    idleCompact = true;
+    slotWidths = null;
+    d.textContent = currentDateText();
+    if (tl) lockStatsSlots(tl.entries || [], tl.liveStats);
+    else lockIdleSlots();
   }
 
   function showPlayDate(ms) {
@@ -1268,11 +1362,11 @@ window.TecnoWorldMap = (() => {
     }
     showPlayDate(dateMs);
     applyStatsSlots();
+    fitIdleStamp();
   }
 
   function restoreLiveAfterTimeline() {
     heatRefOverride = null;
-    unlockStatsSlots();
     detail.setAttribute("aria-live", "polite");
     const live = tl && tl.liveStats;
     tl = null;
@@ -1282,6 +1376,8 @@ window.TecnoWorldMap = (() => {
     applyHeatmap();
     renderStats();
     renderLangPills();
+    lockIdleSlots();
+    fitIdleStamp();
     delete detail.dataset.pinned;
     setActive(null);
   }

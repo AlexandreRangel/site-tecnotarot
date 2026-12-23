@@ -5436,3 +5436,37 @@ html[dir="rtl"] .world-head-actions .world-modal-close { left: auto; right: auto
   /* keep the title on one line beside the three round buttons */
   .world-modal-head h2 { font-size: 1.2rem; }
 }
+
+/* --- World map modal, per Alexandre (23/12/2026): narrow phones keep the title on one line beside the
+   three 32px buttons; Play and (i) share the exact circle style, colours and hover of the close button. --- */
+@media (max-width: 380px) {
+  .world-modal-head h2 { font-size: 1.0625rem; }
+}
+@media (max-width: 350px) {
+  .world-modal-head h2 { font-size: 0.9375rem; }
+}
+.world-head-actions .world-play-btn,
+.world-head-actions .world-info-btn {
+  border: 1px solid rgba(255, 193, 77, 0.3);
+  background: rgba(18, 14, 48, 0.7);
+  color: var(--gold);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.world-head-actions .world-play-btn:hover,
+.world-head-actions .world-play-btn[data-state="playing"],
+.world-head-actions .world-play-btn[data-state="paused"],
+.world-head-actions .world-info-btn:hover,
+.world-head-actions .world-info.is-open .world-info-btn {
+  border-color: var(--gold);
+  background: rgba(255, 193, 77, 0.12);
+  color: var(--gold);
+}
+.world-head-actions .world-play-btn:focus-visible,
+.world-head-actions .world-info-btn:focus-visible {
+  outline: revert;
+  outline-offset: 0;
+}
+.world-head-actions .world-modal-close {
+  font-size: calc(1.2rem + 0.5pt);
+}
