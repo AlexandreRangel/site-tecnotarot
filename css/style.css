@@ -5534,3 +5534,19 @@ html[dir="rtl"] .world-head-actions .world-modal-close { left: auto; right: auto
   .world-pulse-num-7,
   .world-countries path.world-pulse-country-7 { animation: none; }
 }
+
+/* --- World map modal on foldables/short tablets, per Alexandre (23/12/2026): the counters line sits closer to
+   the "Around the World" title (title -> counters gap 0.15rem -> 0), and the desktop/tablet map height cap
+   (44.77dvh) also applies without the max-height: 960px media condition, so on screens where that condition does
+   not hold (Motorola Razr Fold open in Chrome: the map rendered full width, ~304px tall instead of ~265px) the
+   6th language row is no longer clipped. On viewports up to 960px tall nothing else changes; taller viewports keep
+   the map at its natural size unless 44.77dvh is smaller. Language pills keep 21.35px. --- */
+@media (min-width: 641px) {
+  .world-modal-head { margin-bottom: 0; }
+  .world-map-wrap svg {
+    max-height: 44.77dvh;
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}
