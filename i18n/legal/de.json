@@ -20,9 +20,9 @@
     "hAnalytics": "Website-Statistiken",
     "analytics": "Die Website tecnotarot.com nutzt Google Analytics mit datenschutzfreundlichen Einstellungen: Google Signals und die Personalisierung von Werbung sind deaktiviert. Sie dient ausschließlich dazu, zusammengefasste Statistiken wie Besuche, Länder und Sprachen zu verstehen. Die kleine Weltkugel in der Fußzeile öffnet eine Weltkarte, die nur zusammengefasste Summen nach Land und Sprache zeigt, ohne personenbezogene Daten und ohne IP-Adressen. Google Analytics verwendet Cookies, um Besuche zu unterscheiden; du kannst sie in deinen Browsereinstellungen blockieren oder löschen.</p>\n        <p>Die Website tecnotarot.com verwendet außerdem das Reddit Pixel, um Besuche zu messen und wiederkehrende Besucher von den Werbekampagnen von Tecno Tarot auf Reddit auszuschließen. Das Reddit Pixel kann Cookies oder ähnliche Technologien in deinem Browser verwenden; du kannst sie in deinen Browsereinstellungen blockieren oder löschen. Die App Tecno Tarot verwendet das Reddit Pixel nicht und bleibt ohne Werbung und ohne Tracking.",
     "hWaitlist": "Warteliste & Newsletter",
-    "waitlist": "Wenn du dich auf dieser Website in die Warteliste von Tecno Tarot einträgst, verwendet Quase-Cinema Lab LTDA die von dir angegebene E-Mail-Adresse, zusammen mit deinem Namen und deiner bevorzugten Sprache, falls du sie angibst, ausschließlich, um die Benachrichtigung zum Erscheinen von Tecno Tarot und Neuigkeiten zu senden, wenn neue Decks kommen. Diese Daten werden über Brevo, unseren E-Mail-Dienstleister, im Einklang mit der LGPD (Brasilien) und der DSGVO verarbeitet. Du kannst dich mit 1 Klick über den Link in jeder E-Mail abmelden oder die Löschung deiner Daten beantragen, indem du an <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a> schreibst.",
+    "waitlist": "Wenn du dich auf dieser Website in die Warteliste von Tecno Tarot einträgst, verwendet Quase-Cinema Lab LTDA die von dir angegebene E-Mail-Adresse, zusammen mit deinem Namen und deiner bevorzugten Sprache, falls du sie angibst, ausschließlich, um die Benachrichtigung zum Erscheinen von Tecno Tarot und Neuigkeiten zu senden, wenn neue Decks kommen. Diese Daten werden über Brevo, unseren E-Mail-Dienstleister, im Einklang mit der LGPD (Brasilien) und der DSGVO verarbeitet. Du kannst dich mit 1 Klick über den Link in jeder E-Mail abmelden oder die Löschung deiner Daten beantragen, indem du an <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> schreibst.",
     "hContact": "Kontakt",
-    "contact": "Fragen zum Datenschutz? Schreib an <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a>.",
+    "contact": "Fragen zum Datenschutz? Schreib an <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a>.",
     "back": "← Zurück zu Tecno Tarot"
   },
   "support": {
@@ -32,9 +32,9 @@
     "h1": "Support & Pressekontakt",
     "intro": "Brauchst du Hilfe mit Tecno Tarot auf iOS, Android, Mac oder Windows oder suchst du Pressematerial und Interviews mit dem Pionier der Computerkunst <a href=\"https://alexandrerangel.art.br/\" target=\"_blank\" rel=\"noopener noreferrer\">Alexandre Rangel</a>?",
     "hApp": "App-Support",
-    "app": "Schreib an <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> und gib dein Gerätemodell, die Version des Betriebssystems und eine kurze Beschreibung deiner Frage an. Käufe optionaler Decks sind mit deinem Store-Konto verknüpft und können direkt in der App über „Käufe wiederherstellen“ wiederhergestellt werden.",
+    "app": "Schreib an <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> und gib dein Gerätemodell, die Version des Betriebssystems und eine kurze Beschreibung deiner Frage an. Käufe optionaler Decks sind mit deinem Store-Konto verknüpft und können direkt in der App über „Käufe wiederherstellen“ wiederhergestellt werden.",
     "hPress": "Presse & kuratorische Anfragen",
-    "press": "Für Pressemitteilungen, hochauflösende Bilder, Ausstellungsanfragen oder Interviews schreib an <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> oder besuche <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
+    "press": "Für Pressemitteilungen, hochauflösende Bilder, Ausstellungsanfragen oder Interviews schreib an <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> oder besuche <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
     "back": "← Zurück zu Tecno Tarot"
   }
 }

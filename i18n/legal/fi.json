@@ -20,9 +20,9 @@
     "hAnalytics": "Sivuston tilastot",
     "analytics": "tecnotarot.com-sivusto käyttää Google Analyticsia yksityisyyttä kunnioittavilla asetuksilla: Google Signals ja mainosten personointi on poistettu käytöstä. Sitä käytetään vain koostetilastojen, kuten käyntien, maiden ja kielten, ymmärtämiseen. Alatunnisteen pieni maapallo avaa maailmankartan, joka näyttää vain koostetut summat maittain ja kielittäin, ilman henkilötietoja ja ilman IP-osoitteita. Google Analytics käyttää evästeitä käyntien erottamiseen; voit estää tai poistaa ne selaimen asetuksista.</p>\n        <p>tecnotarot.com-sivusto käyttää myös Reddit Pixeliä käyntien mittaamiseen ja palaavien kävijöiden sulkemiseen pois Tecno Tarotin mainoskampanjoista Redditissä. Reddit Pixel saattaa käyttää evästeitä tai vastaavia tekniikoita selaimessasi; voit estää tai poistaa ne selaimen asetuksista. Tecno Tarot -sovellus ei käytä Reddit Pixeliä, ja se toimii edelleen ilman mainoksia ja ilman seurantaa.",
     "hWaitlist": "Jonotuslista ja uutiskirje",
-    "waitlist": "Jos liityt Tecno Tarotin jonotuslistalle tällä sivustolla, Quase-Cinema Lab LTDA käyttää antamaasi sähköpostiosoitetta sekä nimeäsi ja kielitoivettasi, jos ilmoitat ne, ainoastaan Tecno Tarotin julkaisuilmoituksen ja uusien pakkojen saapuessa lähetettävien uutisten lähettämiseen. Näitä tietoja käsitellään sähköpostipalveluntarjoajamme Brevon kautta LGPD:n (Brasilia) ja GDPR:n mukaisesti. Voit peruuttaa tilauksen yhdellä napsautuksella jokaisessa viestissä olevan linkin kautta tai pyytää tietojesi poistamista kirjoittamalla osoitteeseen <a href=\"mailto:rangel@quasecinema.org\">rangel@quasecinema.org</a>.",
+    "waitlist": "Jos liityt Tecno Tarotin jonotuslistalle tällä sivustolla, Quase-Cinema Lab LTDA käyttää antamaasi sähköpostiosoitetta sekä nimeäsi ja kielitoivettasi, jos ilmoitat ne, ainoastaan Tecno Tarotin julkaisuilmoituksen ja uusien pakkojen saapuessa lähetettävien uutisten lähettämiseen. Näitä tietoja käsitellään sähköpostipalveluntarjoajamme Brevon kautta LGPD:n (Brasilia) ja GDPR:n mukaisesti. Voit peruuttaa tilauksen yhdellä napsautuksella jokaisessa viestissä olevan linkin kautta tai pyytää tietojesi poistamista kirjoittamalla osoitteeseen <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a>.",
     "hContact": "Yhteystiedot",
-    "contact": "Kysyttävää tietosuojasta? Kirjoita osoitteeseen <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a>.",
+    "contact": "Kysyttävää tietosuojasta? Kirjoita osoitteeseen <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a>.",
     "back": "← Takaisin Tecno Tarotiin"
   },
   "support": {
@@ -32,9 +32,9 @@
     "h1": "Tuki ja lehdistöyhteydet",
     "intro": "Tarvitsetko apua Tecno Tarotin kanssa iOS:llä, Androidilla, Macilla tai Windowsilla, tai etsitkö lehdistömateriaalia ja haastatteluja laskennallisen taiteen edelläkävijän <a href=\"https://alexandrerangel.art.br/\" target=\"_blank\" rel=\"noopener noreferrer\">Alexandre Rangelin</a> kanssa?",
     "hApp": "Sovellustuki",
-    "app": "Kirjoita osoitteeseen <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> ja kerro laitteesi malli, käyttöjärjestelmän versio ja lyhyt kuvaus kysymyksestäsi. Valinnaisten pakkojen ostot on sidottu kauppatiliisi, ja ne voi palauttaa suoraan sovelluksessa kohdasta \"Palauta ostot\".",
+    "app": "Kirjoita osoitteeseen <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> ja kerro laitteesi malli, käyttöjärjestelmän versio ja lyhyt kuvaus kysymyksestäsi. Valinnaisten pakkojen ostot on sidottu kauppatiliisi, ja ne voi palauttaa suoraan sovelluksessa kohdasta \"Palauta ostot\".",
     "hPress": "Lehdistö ja kuratointikyselyt",
-    "press": "Lehdistötiedotteita, korkearesoluutioisia kuvia, näyttelykyselyjä tai haastatteluja varten ota yhteyttä osoitteeseen <a href=\"mailto:contato@quasecinema.org\">contato@quasecinema.org</a> tai käy osoitteessa <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
+    "press": "Lehdistötiedotteita, korkearesoluutioisia kuvia, näyttelykyselyjä tai haastatteluja varten ota yhteyttä osoitteeseen <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> tai käy osoitteessa <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
     "back": "← Takaisin Tecno Tarotiin"
   }
 }
