@@ -276,6 +276,18 @@ a:hover {
 .lang-option:hover {
   background: rgba(255, 193, 77, 0.14);
 }
+/* Language options are <a href> links (crawlable); keep the exact look of the former <button> options. */
+a.lang-option,
+a.lang-option:hover,
+a.lang-option:visited {
+  color: var(--cream);
+  text-decoration: none;
+  line-height: normal;
+}
+a.lang-option[aria-selected="true"],
+a.lang-option[aria-selected="true"]:hover {
+  color: var(--gold);
+}
 
 .lang-option[aria-selected="true"] {
   background: rgba(255, 193, 77, 0.22);

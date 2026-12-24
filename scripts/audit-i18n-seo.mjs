@@ -156,6 +156,88 @@ for (const lang of languages) {
   }
 }
 
+// ---- MYS-85 checks: crawlable language links, single <h1>, OpenGraph/Twitter, pure language on legal pages, sitemap lastmod ----
+const OG_LOCALES_AUDIT = { en: "en_US", "pt-BR": "pt_BR", es: "es_ES", fr: "fr_FR", de: "de_DE", it: "it_IT", nl: "nl_NL", ru: "ru_RU", ja: "ja_JP", ko: "ko_KR", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW", ar: "ar_SA", tr: "tr_TR", pl: "pl_PL", cs: "cs_CZ", da: "da_DK", el: "el_GR", fi: "fi_FI", he: "he_IL", hi: "hi_IN", hu: "hu_HU", id: "id_ID", ms: "ms_MY", nb: "nb_NO", ro: "ro_RO", sv: "sv_SE", th: "th_TH", uk: "uk_UA", vi: "vi_VN" };
+const homeHref = (code) => (code === "en" ? "/" : `/${legalSlug(code)}/`);
+const homeFile = (code) => (code === "en" ? resolve(ROOT, "index.html") : resolve(ROOT, legalSlug(code), "index.html"));
+const legalFile = (code, kind) => resolve(ROOT, "." + legalPath(code, kind), "index.html");
+const countH1 = (html) => (html.match(/<h1[\s>]/g) || []).length;
+const REQUIRED_SOCIAL = [
+  ["og:type", /<meta property="og:type" content="[^"]+">/g],
+  ["og:site_name", /<meta property="og:site_name" content="[^"]+">/g],
+  ["og:title", /<meta property="og:title" content="[^"]+">/g],
+  ["og:description", /<meta property="og:description" content="[^"]+">/g],
+  ["og:url", /<meta property="og:url" content="[^"]+">/g],
+  ["og:image", /<meta property="og:image" content="[^"]+">/g],
+  ["og:locale", /<meta property="og:locale" content="[^"]+">/g],
+  ["twitter:card", /<meta name="twitter:card" content="[^"]+">/g],
+  ["twitter:title", /<meta name="twitter:title" content="[^"]+">/g],
+  ["twitter:description", /<meta name="twitter:description" content="[^"]+">/g],
+  ["twitter:image", /<meta name="twitter:image" content="[^"]+">/g]
+];
+function checkSocial(html, label, code, expectedUrl) {
+  for (const [name, re] of REQUIRED_SOCIAL) {
+    const n = (html.match(re) || []).length;
+    if (n !== 1) errors.push(`[${label}] Expected exactly 1 ${name} tag, got ${n}`);
+  }
+  const ogUrl = (html.match(/<meta property="og:url" content="([^"]+)">/) || [])[1];
+  if (ogUrl && ogUrl !== expectedUrl) errors.push(`[${label}] og:url ${ogUrl} != canonical ${expectedUrl}`);
+  const ogLoc = (html.match(/<meta property="og:locale" content="([^"]+)">/) || [])[1];
+  if (ogLoc && ogLoc !== OG_LOCALES_AUDIT[code]) errors.push(`[${label}] og:locale ${ogLoc} != ${OG_LOCALES_AUDIT[code]}`);
+}
+const PT_MARKERS = /Política de Privacidade|Suporte e (Imprensa|Contato)|Voltar ao Tecno Tarot|Vigência|id="content-pt"|>PT-BR<\/button>/i;
+const EN_MARKERS = /Privacy Policy|Support &amp; Press Contact|Back to Tecno Tarot|Effective date|id="content-en"/i;
+
+for (const lang of languages) {
+  const html = readFileSync(homeFile(lang.code), "utf8");
+  const label = `home ${lang.code}`;
+  if (countH1(html) !== 1) errors.push(`[${label}] Expected exactly 1 <h1>, got ${countH1(html)}`);
+  checkSocial(html, label, lang.code, `https://tecnotarot.com${homeHref(lang.code)}`);
+  const menu = (html.match(/<div class="lang-menu" id="lang-menu"[^>]*>([\s\S]*?)<\/div>/) || [])[1] || "";
+  const anchors = [...menu.matchAll(/<a\b[^>]*class="lang-option"[^>]*>/g)].map((m) => m[0]);
+  if (/<button\b/.test(menu)) errors.push(`[${label}] Language menu still contains <button> options`);
+  for (const other of languages) {
+    const href = homeHref(other.code);
+    const hit = anchors.filter((a) => a.includes(` href="${href}"`) && a.includes(`hreflang="${other.code}"`));
+    if (hit.length !== 1) errors.push(`[${label}] Expected 1 static <a href="${href}" hreflang="${other.code}"> in #lang-menu, got ${hit.length}`);
+    else if (other.code === lang.code && !hit[0].includes('aria-current="page"')) errors.push(`[${label}] Active language link lacks aria-current="page"`);
+  }
+  if (anchors.length !== languages.length) errors.push(`[${label}] #lang-menu has ${anchors.length} <a> options, expected ${languages.length}`);
+}
+
+for (const kind of ["privacy", "support"]) {
+  for (const lang of languages) {
+    const fp = legalFile(lang.code, kind);
+    if (!existsSync(fp)) continue;
+    const html = readFileSync(fp, "utf8");
+    const label = `${lang.code}/${kind}`;
+    if (countH1(html) !== 1) errors.push(`[${label}] Expected exactly 1 <h1>, got ${countH1(html)}`);
+    checkSocial(html, label, lang.code, `https://tecnotarot.com${legalPath(lang.code, kind)}`);
+    const body = html.slice(html.indexOf("<body")).replace(/<script[\s\S]*?<\/script>/g, " ");
+    const text = body.replace(/<[^>]+>/g, " ");
+    if (lang.code === "en" && PT_MARKERS.test(body)) errors.push(`[${label}] Portuguese text/markup mixed into the English page`);
+    if (lang.code === "pt-BR" && EN_MARKERS.test(text)) errors.push(`[${label}] English text mixed into the PT-BR page`);
+    if (lang.code !== "en" && lang.code !== "pt-BR" && (PT_MARKERS.test(body) || EN_MARKERS.test(text))) errors.push(`[${label}] English/Portuguese leftovers`);
+    if (/<button\b/.test(body)) errors.push(`[${label}] Language switch uses <button> instead of <a href>`);
+    for (const [code, href] of [["en", legalPath("en", kind)], ["pt-BR", legalPath("pt-BR", kind)]]) {
+      if (!new RegExp(`<a\\b[^>]*href="${href}"[^>]*hreflang="${code}"`).test(body)) errors.push(`[${label}] Missing <a href="${href}"> language link (${code})`);
+    }
+    const home = homeHref(lang.code);
+    if (!body.includes(`href="${home}"`)) errors.push(`[${label}] No link back to ${home}`);
+    if (!html.includes("mailto:hello@tecnotarot.com")) errors.push(`[${label}] Missing hello@tecnotarot.com`);
+    if (/@quasecinema\.org/.test(html)) errors.push(`[${label}] Old quasecinema.org email present`);
+  }
+}
+
+// sitemap lastmod: valid YYYY-MM-DD, not in the future
+const todayStr = new Date().toISOString().slice(0, 10);
+for (const block of urlBlocks) {
+  const loc = (block.match(/<loc>([^<]+)<\/loc>/) || [])[1];
+  const lm = (block.match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1];
+  if (!lm || !/^\d{4}-\d{2}-\d{2}$/.test(lm) || Number.isNaN(Date.parse(lm))) errors.push(`sitemap.xml: invalid lastmod for ${loc}: ${lm}`);
+  else if (lm > todayStr) errors.push(`sitemap.xml: lastmod in the future for ${loc}: ${lm}`);
+}
+
 console.log(`Audited ${languages.length} locales, ${languages.length} HTML pages, ${legalPages} privacy/support pages, and sitemap.xml (${urlBlocks.length} URLs).`);
 if (errors.length > 0) {
   console.error(`FAILED with ${errors.length} error(s):`);

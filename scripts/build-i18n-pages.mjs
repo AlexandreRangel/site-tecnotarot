@@ -124,6 +124,34 @@ function loadShowcaseTitles(code) {
   }
 }
 
+// Language selector options: one <a href> per language (keep in sync with renderPicker in js/i18n.js)
+function flagImgHtml(emoji) {
+  let cc = "";
+  for (const ch of String(emoji || "")) {
+    const cp = ch.codePointAt(0);
+    if (cp >= 0x1f1e6 && cp <= 0x1f1ff) cc += String.fromCharCode(cp - 0x1f1e6 + 97);
+  }
+  if (!cc) return emoji || "";
+  return `<img class="wl-flag" src="/assets/flags/${cc}.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true">`;
+}
+function langMenuLinks(currentCode) {
+  return languages
+    .map((l) => {
+      const active = l.code === currentCode;
+      const href = l.code === "en" ? "/" : `/${langSlug(l.code)}/`;
+      return (
+        `            <a class="lang-option" role="option" tabindex="-1" data-lang="${l.code}" href="${href}" hreflang="${l.code}" lang="${l.code}" aria-selected="${active}"${active ? ' aria-current="page"' : ''}>\n` +
+        `              <span class="lang-option-left">\n` +
+        `                <span class="lang-flag" aria-hidden="true">${flagImgHtml(l.flag)}</span>\n` +
+        `                <span>${escapeHtml(l.nativeName)}</span>\n` +
+        `              </span>\n` +
+        `              <span class="lang-code">${l.code}</span>\n` +
+        `            </a>`
+      );
+    })
+    .join("\n");
+}
+
 function renderForLang(lang) {
   const dict = loadDict(lang.code);
   const t = (key) => {
@@ -318,6 +346,12 @@ function renderForLang(lang) {
   html = html.replace(
     /<span class="lang-btn-name">[^<]*<\/span>/,
     `<span class="lang-btn-name">${escapeHtml(lang.nativeName)}</span>`
+  );
+
+  // 8b. Pre-render the 30 language options as real <a href> links (crawlable without JS; same markup as js/i18n.js renderPicker)
+  html = html.replace(
+    /(<div class="lang-menu" id="lang-menu"[^>]*>)[\s\S]*?(<\/div>)/,
+    (_m, open, close) => `${open}\n${langMenuLinks(lang.code)}\n          ${close}`
   );
 
   // 9. Pre-render #adv-grid (advantages.items) so crawlers index all 6 advantage cards

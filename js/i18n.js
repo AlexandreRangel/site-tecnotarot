@@ -141,13 +141,13 @@ window.TecnoI18n = (() => {
     if (!menu || !btn || !picker) return;
 
     menu.innerHTML = languages.map((l) => `
-      <button type="button" class="lang-option" role="option" tabindex="-1" data-lang="${l.code}" aria-selected="${l.code === currentLang}">
+      <a class="lang-option" role="option" tabindex="-1" data-lang="${l.code}" href="${langUrl(l.code)}" hreflang="${l.code}" lang="${l.code}" aria-selected="${l.code === currentLang}"${l.code === currentLang ? ' aria-current="page"' : ""}>
         <span class="lang-option-left">
           <span class="lang-flag" aria-hidden="true">${flagImgHtml(l.flag)}</span>
           <span>${escapeHtml(l.nativeName)}</span>
         </span>
         <span class="lang-code">${l.code}</span>
-      </button>
+      </a>
     `).join("");
 
     const active = languages.find((l) => l.code === currentLang) || languages[0];
@@ -159,16 +159,23 @@ window.TecnoI18n = (() => {
     }
 
     menu.querySelectorAll(".lang-option").forEach((opt) => {
-      opt.addEventListener("click", () => {
+      opt.addEventListener("click", (e) => {
         const next = opt.getAttribute("data-lang");
         closeLangMenu(false);
-        if (!next || next === currentLang) return;
-        localStorage.setItem(STORAGE_KEY, next);
+        if (!next) return;
+        // Real <a href> links: keep the saved preference + analytics, keep the current #hash,
+        // and let modified clicks (new tab/window) use the native link behaviour.
+        try { localStorage.setItem(STORAGE_KEY, next); } catch {}
+        if (next === currentLang) { e.preventDefault(); return; }
         if (typeof gtag === "function") {
           gtag("event", "language_change", { language: next });
         }
-        const target = langUrl(next) + (window.location.hash || "");
-        window.location.assign(target);
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const hash = window.location.hash || "";
+        if (hash) {
+          e.preventDefault();
+          window.location.assign(langUrl(next) + hash);
+        }
       });
     });
   }

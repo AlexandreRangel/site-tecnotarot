@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Build localized Privacy + Support pages (MYS-75, 23/12/2026).
- * - /privacy/ and /support/ stay the EN pages (with the existing EN/PT-BR toggle); only hreflang links are added.
- * - PT-BR gets /pt-br/privacy/ and /pt-br/support/, built verbatim from the PT-BR blocks of the EN pages.
+ * - /privacy/ and /support/ are the EN pages (English only, EN/PT-BR links to the matching pages); only hreflang links are added.
+ * - PT-BR gets /pt-br/privacy/ and /pt-br/support/, built verbatim from i18n/legal/pt-BR.<kind>.html.
  * - The other 28 locales get /<lang>/privacy/ and /<lang>/support/ from i18n/legal/<lang>.json.
  * Idempotent. Called by scripts/build-i18n-pages.mjs.
  */
@@ -34,9 +34,10 @@ const KINDS = ["privacy", "support"];
 const sources = Object.fromEntries(KINDS.map((k) => [k, readFileSync(resolve(ROOT, `${k}/index.html`), "utf8")]));
 
 function ptBlock(kind) {
-  const m = sources[kind].match(/<article class="legal-card hidden" id="content-pt" lang="pt-BR">([\s\S]*?)<\/article>/);
-  if (!m) throw new Error(`PT-BR block not found in ${kind}`);
-  return m[1];
+  // PT-BR source text lives in i18n/legal/pt-BR.<kind>.html (moved out of the EN pages on 24/12/2026 so /privacy/ and /support/ are English-only).
+  const fp = resolve(ROOT, `i18n/legal/pt-BR.${kind}.html`);
+  if (!existsSync(fp)) throw new Error(`PT-BR source not found: ${fp}`);
+  return readFileSync(fp, "utf8");
 }
 
 function renderArticle(kind, code, L, dict) {
@@ -116,6 +117,7 @@ function renderPage(kind, lang) {
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(description)}">`)
     .replace(/\n\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g, "")
     .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">\n${hreflangBlock(kind)}`)
+    .replace(/\n  <meta (?:property="og:|name="twitter:)[^>]*>/g, "")
     .replace(/href="\.\.\/(assets|css)\//g, 'href="/$1/')
     .replace('href="/css/style.css"', 'href="/css/style.css?v=20261223-mys75"')
     .replace(/<\/head>/, `  <meta property="og:type" content="website">
