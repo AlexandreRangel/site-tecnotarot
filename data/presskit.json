@@ -34,5 +34,8 @@
     "uk",
     "vi"
   ],
-  "mediaZipLangs": []
+  "mediaZipLangs": [
+    "en",
+    "it"
+  ]
 }
