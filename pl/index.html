@@ -70,7 +70,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261225-mys86">
+  <link rel="stylesheet" href="/css/style.css?v=20261225-mys86b">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -847,7 +847,16 @@ iOS, Androida, Maca i Windows.</a>
         <span class="presskit-current-label" data-i18n="presskit.currentLabel">PDF zestawu prasowego w tym języku</span>
         <span class="presskit-current-name"><img class="wl-flag" id="presskit-current-flag" src="/assets/flags/pl.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"><span id="presskit-current-lang" lang="pl">Polski</span><span class="presskit-fallback" id="presskit-current-fallback" lang="en" hidden>(English)</span><span class="presskit-ext" aria-hidden="true">PDF</span></span>
       </a>
-      <!-- Full media zips per language (press-kit-tecno-tarot-<lang>.zip): add slugs to data/presskit.json "mediaZipLangs" and rebuild. -->
+      <!-- presskit-media:start -- full media zips per language (press-kit-tecno-tarot-<lang>.zip), rendered by scripts/build-i18n-pages.mjs from data/presskit.json "mediaZipLangs" -->
+      <div class="presskit-media" id="presskit-media">
+        <h3 class="presskit-langs-title" id="presskit-media-title" data-i18n="presskit.mediaTitle">Pełny zestaw prasowy według języka</h3>
+        <p class="presskit-media-desc" data-i18n="presskit.mediaDesc">PDF + 3 pionowe filmy 9:16 z dźwiękiem · ~233 MB</p>
+        <ul class="presskit-langs-grid presskit-media-grid" aria-labelledby="presskit-media-title">
+          <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/zips/press-kit-tecno-tarot-en.zip" target="_blank" rel="noopener" hreflang="en" lang="en" data-presskit-media="en"><img class="wl-flag" src="/assets/flags/us.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>English</span><span class="presskit-ext" aria-hidden="true">ZIP</span></a></li>
+          <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/zips/press-kit-tecno-tarot-it.zip" target="_blank" rel="noopener" hreflang="it" lang="it" data-presskit-media="it"><img class="wl-flag" src="/assets/flags/it.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Italiano</span><span class="presskit-ext" aria-hidden="true">ZIP</span></a></li>
+        </ul>
+      </div>
+      <!-- presskit-media:end -->
       <h3 class="presskit-langs-title" id="presskit-langs-title" data-i18n="presskit.langsTitle">PDF zestawu prasowego według języka</h3>
       <ul class="presskit-langs-grid" aria-labelledby="presskit-langs-title">
         <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-en.pdf" target="_blank" rel="noopener" hreflang="en" lang="en" data-presskit-lang="en"><img class="wl-flag" src="/assets/flags/us.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>English</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
