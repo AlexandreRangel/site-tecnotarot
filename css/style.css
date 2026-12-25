@@ -5574,6 +5574,8 @@ html[dir="rtl"] .world-head-actions .world-modal-close { left: auto; right: auto
 .author-world-row .presskit-btn .world-globe-label {
   letter-spacing: 0.03em;
 }
+/* PressKit left, Around the world right, also on RTL pages (ar, he) - Alexandre 25/12/2026 */
+[dir="rtl"] .author-world-row { flex-direction: row-reverse; }
 
 .presskit-panel {
   width: min(640px, 100%);
