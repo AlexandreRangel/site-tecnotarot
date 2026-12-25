@@ -198,6 +198,9 @@
     "zipLabel": "Download den komplette .zip",
     "zipMeta": "Pressemappe-PDF'er på 30 sprog · ~3,2 MB",
     "currentLabel": "Pressemappe-PDF på dette sprog",
-    "langsTitle": "Pressemappe-PDF efter sprog"
+    "langsTitle": "Pressemappe-PDF efter sprog",
+    "mediaCurrentLabel": "Komplet pressemappe på dette sprog",
+    "mediaTitle": "Komplet pressemappe efter sprog",
+    "mediaDesc": "PDF + 3 lodrette 9:16-videoer med lyd · ~233 MB"
   }
 }

@@ -198,6 +198,9 @@
     "zipLabel": "Download the complete .zip",
     "zipMeta": "Press Kit PDFs in 30 languages · ~3.2 MB",
     "currentLabel": "Press Kit PDF in this language",
-    "langsTitle": "Press Kit PDF by language"
+    "langsTitle": "Press Kit PDF by language",
+    "mediaCurrentLabel": "Full media kit in this language",
+    "mediaTitle": "Full media kit by language",
+    "mediaDesc": "PDF + 3 vertical 9:16 videos with sound · ~233 MB"
   }
 }

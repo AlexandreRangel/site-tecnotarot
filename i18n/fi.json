@@ -198,6 +198,9 @@
     "zipLabel": "Lataa koko .zip-tiedosto",
     "zipMeta": "Lehdistöpaketin PDF-tiedostot 30 kielellä · ~3,2 Mt",
     "currentLabel": "Lehdistöpaketin PDF tällä kielellä",
-    "langsTitle": "Lehdistöpaketin PDF kielittäin"
+    "langsTitle": "Lehdistöpaketin PDF kielittäin",
+    "mediaCurrentLabel": "Koko lehdistöpaketti tällä kielellä",
+    "mediaTitle": "Koko lehdistöpaketti kielittäin",
+    "mediaDesc": "PDF + 3 pystysuuntaista 9:16-videota äänellä · ~233 Mt"
   }
 }

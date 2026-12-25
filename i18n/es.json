@@ -198,6 +198,9 @@
     "zipLabel": "Descargar el .zip completo",
     "zipMeta": "PDF del Press Kit en 30 idiomas · ~3,2 MB",
     "currentLabel": "PDF del Press Kit en este idioma",
-    "langsTitle": "PDF del Press Kit por idioma"
+    "langsTitle": "PDF del Press Kit por idioma",
+    "mediaCurrentLabel": "Kit de prensa completo en este idioma",
+    "mediaTitle": "Kit de prensa completo por idioma",
+    "mediaDesc": "PDF + 3 vídeos verticales 9:16 con sonido · ~233 MB"
   }
 }

@@ -198,6 +198,9 @@
     "zipLabel": "Pobierz pełny plik .zip",
     "zipMeta": "Pliki PDF zestawu prasowego w 30 językach · ~3,2 MB",
     "currentLabel": "PDF zestawu prasowego w tym języku",
-    "langsTitle": "PDF zestawu prasowego według języka"
+    "langsTitle": "PDF zestawu prasowego według języka",
+    "mediaCurrentLabel": "Pełny zestaw prasowy w tym języku",
+    "mediaTitle": "Pełny zestaw prasowy według języka",
+    "mediaDesc": "PDF + 3 pionowe filmy 9:16 z dźwiękiem · ~233 MB"
   }
 }

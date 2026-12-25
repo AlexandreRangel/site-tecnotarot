@@ -198,6 +198,9 @@
     "zipLabel": "A teljes .zip letöltése",
     "zipMeta": "Sajtócsomag PDF-ek 30 nyelven · ~3,2 MB",
     "currentLabel": "Sajtócsomag PDF ezen a nyelven",
-    "langsTitle": "Sajtócsomag PDF nyelvek szerint"
+    "langsTitle": "Sajtócsomag PDF nyelvek szerint",
+    "mediaCurrentLabel": "Teljes sajtócsomag ezen a nyelven",
+    "mediaTitle": "Teljes sajtócsomag nyelvek szerint",
+    "mediaDesc": "PDF + 3 függőleges 9:16-os videó hanggal · ~233 MB"
   }
 }

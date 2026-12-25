@@ -198,6 +198,9 @@
     "zipLabel": "Das komplette .zip herunterladen",
     "zipMeta": "Pressemappe-PDFs in 30 Sprachen · ~3,2 MB",
     "currentLabel": "Pressemappe-PDF in dieser Sprache",
-    "langsTitle": "Pressemappe-PDF nach Sprache"
+    "langsTitle": "Pressemappe-PDF nach Sprache",
+    "mediaCurrentLabel": "Vollständige Pressemappe in dieser Sprache",
+    "mediaTitle": "Vollständige Pressemappe nach Sprache",
+    "mediaDesc": "PDF + 3 vertikale 9:16-Videos mit Ton · ~233 MB"
   }
 }

@@ -198,6 +198,9 @@
     "zipLabel": "전체 .zip 내려받기",
     "zipMeta": "30개 언어의 프레스 키트 PDF · 약 3.2 MB",
     "currentLabel": "이 언어의 프레스 키트 PDF",
-    "langsTitle": "언어별 프레스 키트 PDF"
+    "langsTitle": "언어별 프레스 키트 PDF",
+    "mediaCurrentLabel": "이 언어의 전체 프레스 키트",
+    "mediaTitle": "언어별 전체 프레스 키트",
+    "mediaDesc": "PDF + 소리 포함 세로형 9:16 영상 3개 · 약 233 MB"
   }
 }

@@ -198,6 +198,9 @@
     "zipLabel": "下载完整的 .zip",
     "zipMeta": "30 种语言的新闻资料包 PDF · 约 3.2 MB",
     "currentLabel": "本语言的新闻资料包 PDF",
-    "langsTitle": "按语言查看新闻资料包 PDF"
+    "langsTitle": "按语言查看新闻资料包 PDF",
+    "mediaCurrentLabel": "本语言的完整新闻资料包",
+    "mediaTitle": "按语言查看完整新闻资料包",
+    "mediaDesc": "PDF + 3 个带声音的竖版 9:16 视频 · 约 233 MB"
   }
 }

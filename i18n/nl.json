@@ -198,6 +198,9 @@
     "zipLabel": "Download het volledige .zip-bestand",
     "zipMeta": "Perskit-pdf's in 30 talen · ~3,2 MB",
     "currentLabel": "Perskit-pdf in deze taal",
-    "langsTitle": "Perskit-pdf per taal"
+    "langsTitle": "Perskit-pdf per taal",
+    "mediaCurrentLabel": "Volledige perskit in deze taal",
+    "mediaTitle": "Volledige perskit per taal",
+    "mediaDesc": "PDF + 3 verticale 9:16-video's met geluid · ~233 MB"
   }
 }

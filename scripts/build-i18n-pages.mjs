@@ -407,6 +407,63 @@ function renderForLang(lang) {
     html = html.replace(/(<a class="presskit-lang"[^>]*data-presskit-lang="([^"]+)")( aria-current="true")?/g, (_m, start, s) => start + (s === wanted ? ' aria-current="true"' : ""));
   }
 
+  // 12. PressKit modal: full media zips per language (PDF + 3 vertical 9:16 videos with sound), from data/presskit.json "mediaZipLangs".
+  //     Rendered between the <!-- presskit-media:start --> / <!-- presskit-media:end --> markers, so rebuilding is idempotent.
+  //     - highlight card for the full media zip of this page's language, only when that language is in mediaZipLangs;
+  //     - compact pill list of every language whose full media zip is available, on all 30 pages (hidden when the list is empty).
+  {
+    const presskitCfg = JSON.parse(readFileSync(resolve(ROOT, "data/presskit.json"), "utf8"));
+    const mediaBase = presskitCfg.mediaZipBase || "https://media.tecnotarot.com/press-kit/zips/press-kit-tecno-tarot-";
+    const mediaSet = new Set(presskitCfg.mediaZipLangs || []);
+    const mediaLangs = languages
+      .map((l) => ({ lang: l, slug: langSlug(l.code) || "en" }))
+      .filter((x) => mediaSet.has(x.slug));
+    const wanted = langSlug(lang.code) || "en";
+    const flagCc = (l) => {
+      let cc = "";
+      for (const ch of String(l.flag || "")) {
+        const cp = ch.codePointAt(0);
+        if (cp >= 0x1f1e6 && cp <= 0x1f1ff) cc += String.fromCharCode(cp - 0x1f1e6 + 97);
+      }
+      return cc;
+    };
+    const flagImg = (l, lazy) => `<img class="wl-flag" src="/assets/flags/${flagCc(l)}.svg" alt="" width="16" height="12" decoding="async"${lazy ? ' loading="lazy"' : ""} aria-hidden="true">`;
+    const desc = escapeHtml(t("presskit.mediaDesc"));
+    const lines = [];
+    const current = mediaLangs.find((x) => x.slug === wanted);
+    if (current) {
+      const l = current.lang;
+      lines.push(
+        `      <a class="presskit-current presskit-media-current" id="presskit-media-current" href="${mediaBase}${current.slug}.zip" target="_blank" rel="noopener" hreflang="${l.code}" data-presskit-slug="${current.slug}">`,
+        `        <span class="presskit-current-label" data-i18n="presskit.mediaCurrentLabel">${escapeHtml(t("presskit.mediaCurrentLabel"))}</span>`,
+        `        <span class="presskit-current-name">${flagImg(l, false)}<span lang="${l.code}">${escapeHtml(l.nativeName)}</span><span class="presskit-ext" aria-hidden="true">ZIP</span></span>`,
+        `        <span class="presskit-media-desc" data-i18n="presskit.mediaDesc">${desc}</span>`,
+        `      </a>`
+      );
+    }
+    if (mediaLangs.length > 0) {
+      lines.push(
+        `      <div class="presskit-media" id="presskit-media">`,
+        `        <h3 class="presskit-langs-title" id="presskit-media-title" data-i18n="presskit.mediaTitle">${escapeHtml(t("presskit.mediaTitle"))}</h3>`,
+        `        <p class="presskit-media-desc" data-i18n="presskit.mediaDesc">${desc}</p>`,
+        `        <ul class="presskit-langs-grid presskit-media-grid" aria-labelledby="presskit-media-title">`
+      );
+      for (const { lang: l, slug } of mediaLangs) {
+        const cur = slug === wanted ? ' aria-current="true"' : "";
+        lines.push(
+          `          <li><a class="presskit-lang" href="${mediaBase}${slug}.zip" target="_blank" rel="noopener" hreflang="${l.code}" lang="${l.code}" data-presskit-media="${slug}"${cur}>${flagImg(l, true)}<span>${escapeHtml(l.nativeName)}</span><span class="presskit-ext" aria-hidden="true">ZIP</span></a></li>`
+        );
+      }
+      lines.push(`        </ul>`, `      </div>`);
+    }
+    const NL = String.fromCharCode(10);
+    const block = lines.length ? NL + lines.join(NL) + NL + "      " : NL + "      ";
+    html = html.replace(
+      /(<!-- presskit-media:start[\s\S]*?-->)[\s\S]*?(<!-- presskit-media:end -->)/,
+      (_m, a, b) => `${a}${block}${b}`
+    );
+  }
+
   return html;
 }
 

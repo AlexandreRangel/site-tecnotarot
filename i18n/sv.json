@@ -198,6 +198,9 @@
     "zipLabel": "Ladda ned hela .zip-filen",
     "zipMeta": "Presskit-PDF:er på 30 språk · ~3,2 MB",
     "currentLabel": "Presskit-PDF på detta språk",
-    "langsTitle": "Presskit-PDF efter språk"
+    "langsTitle": "Presskit-PDF efter språk",
+    "mediaCurrentLabel": "Komplett presskit på detta språk",
+    "mediaTitle": "Komplett presskit efter språk",
+    "mediaDesc": "PDF + 3 vertikala 9:16-videor med ljud · ~233 MB"
   }
 }

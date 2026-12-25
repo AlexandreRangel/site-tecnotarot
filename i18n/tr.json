@@ -198,6 +198,9 @@
     "zipLabel": "Eksiksiz .zip dosyasını indir",
     "zipMeta": "30 dilde basın kiti PDF'leri · ~3,2 MB",
     "currentLabel": "Bu dildeki basın kiti PDF'si",
-    "langsTitle": "Dile göre basın kiti PDF'si"
+    "langsTitle": "Dile göre basın kiti PDF'si",
+    "mediaCurrentLabel": "Bu dildeki eksiksiz basın kiti",
+    "mediaTitle": "Dile göre eksiksiz basın kiti",
+    "mediaDesc": "PDF + sesli 3 dikey 9:16 video · ~233 MB"
   }
 }

@@ -198,6 +198,9 @@
     "zipLabel": "下載完整的 .zip",
     "zipMeta": "30 種語言的新聞資料包 PDF · 約 3.2 MB",
     "currentLabel": "本語言的新聞資料包 PDF",
-    "langsTitle": "按語言查看新聞資料包 PDF"
+    "langsTitle": "按語言查看新聞資料包 PDF",
+    "mediaCurrentLabel": "本語言的完整新聞資料包",
+    "mediaTitle": "按語言查看完整新聞資料包",
+    "mediaDesc": "PDF + 3 部有聲音的直式 9:16 影片 · 約 233 MB"
   }
 }

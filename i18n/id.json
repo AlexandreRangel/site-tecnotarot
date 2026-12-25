@@ -198,6 +198,9 @@
     "zipLabel": "Unduh berkas .zip lengkap",
     "zipMeta": "PDF kit pers dalam 30 bahasa · ~3,2 MB",
     "currentLabel": "PDF kit pers dalam bahasa ini",
-    "langsTitle": "PDF kit pers menurut bahasa"
+    "langsTitle": "PDF kit pers menurut bahasa",
+    "mediaCurrentLabel": "Kit pers lengkap dalam bahasa ini",
+    "mediaTitle": "Kit pers lengkap menurut bahasa",
+    "mediaDesc": "PDF + 3 video vertikal 9:16 dengan suara · ~233 MB"
   }
 }

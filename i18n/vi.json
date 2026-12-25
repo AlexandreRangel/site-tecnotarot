@@ -198,6 +198,9 @@
     "zipLabel": "Tải xuống tệp .zip đầy đủ",
     "zipMeta": "PDF bộ tài liệu báo chí bằng 30 ngôn ngữ · ~3,2 MB",
     "currentLabel": "PDF bộ tài liệu báo chí bằng ngôn ngữ này",
-    "langsTitle": "PDF bộ tài liệu báo chí theo ngôn ngữ"
+    "langsTitle": "PDF bộ tài liệu báo chí theo ngôn ngữ",
+    "mediaCurrentLabel": "Bộ tài liệu báo chí đầy đủ bằng ngôn ngữ này",
+    "mediaTitle": "Bộ tài liệu báo chí đầy đủ theo ngôn ngữ",
+    "mediaDesc": "PDF + 3 video dọc 9:16 có âm thanh · ~233 MB"
   }
 }

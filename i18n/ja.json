@@ -198,6 +198,9 @@
     "zipLabel": "完全な.zipをダウンロード",
     "zipMeta": "30言語のプレスキットPDF · 約3.2 MB",
     "currentLabel": "この言語のプレスキットPDF",
-    "langsTitle": "言語別プレスキットPDF"
+    "langsTitle": "言語別プレスキットPDF",
+    "mediaCurrentLabel": "この言語の完全なプレスキット",
+    "mediaTitle": "言語別の完全なプレスキット",
+    "mediaDesc": "PDF + 音声付き縦型9:16動画3本 · 約233 MB"
   }
 }

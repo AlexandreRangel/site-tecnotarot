@@ -198,6 +198,9 @@
     "zipLabel": "Muat turun fail .zip lengkap",
     "zipMeta": "PDF kit akhbar dalam 30 bahasa · ~3,2 MB",
     "currentLabel": "PDF kit akhbar dalam bahasa ini",
-    "langsTitle": "PDF kit akhbar mengikut bahasa"
+    "langsTitle": "PDF kit akhbar mengikut bahasa",
+    "mediaCurrentLabel": "Kit akhbar lengkap dalam bahasa ini",
+    "mediaTitle": "Kit akhbar lengkap mengikut bahasa",
+    "mediaDesc": "PDF + 3 video menegak 9:16 dengan bunyi · ~233 MB"
   }
 }
