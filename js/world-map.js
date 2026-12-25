@@ -1029,6 +1029,8 @@ window.TecnoWorldMap = (() => {
     openBtn.addEventListener("click", open);
     playBtn = document.getElementById("world-play-btn");
     if (playBtn) playBtn.addEventListener("click", onPlayClick);
+    // double click is handled through the two click events above; only stop text selection side effects
+    if (playBtn) playBtn.addEventListener("dblclick", (e) => e.preventDefault());
     // Visits counter hotspot (23/12/2026, Alexandre)
     statsRow.addEventListener("click", (e) => {
       if (e.target.closest(".world-stat-total")) onVisitsHotspot();
@@ -1110,6 +1112,7 @@ window.TecnoWorldMap = (() => {
   const END_HOLD_MS = 900;           // hold the last played frame briefly before restoring the live data
   let playBtn = null;
   let logCache = null;               // in-memory cache after the first successful fetch
+  let logHourly = null;              // all hourly records (fast mode: one hourly update per frame)
   let logPromise = null;
   let tl = null;                     // active playback state, null when idle
 
@@ -1123,9 +1126,10 @@ window.TecnoWorldMap = (() => {
         if (!d || !Array.isArray(d.entries)) return null;
         const entries = d.entries
           .filter((e) => e && typeof e.ts === "string" && !Number.isNaN(Date.parse(e.ts)) && e.countries && typeof e.countries === "object")
-          .map((e) => ({ t: Date.parse(e.ts), ts: e.ts, stats: { totalVisits: num(e.total), countries: e.countries, languages: e.langs && typeof e.langs === "object" ? e.langs : {} } }))
+          .map((e) => ({ t: Date.parse(e.ts), ts: e.ts, deltaCountries: e.deltaCountries && typeof e.deltaCountries === "object" ? e.deltaCountries : null, stats: { totalVisits: num(e.total), countries: e.countries, languages: e.langs && typeof e.langs === "object" ? e.langs : {} } }))
           .sort((a, b) => a.t - b.t);
         if (entries.length < 2) return null;
+        logHourly = entries;   // every hourly record, used by the 24 fps fast mode (25/12/2026)
         // One frame per day (23/12/2026, Alexandre): keep only the last record of each UTC day,
         // so playback jumps from day to day with no intermediate hourly values.
         const byDay = new Map();
@@ -1395,6 +1399,7 @@ window.TecnoWorldMap = (() => {
   }
 
   function restoreLiveAfterTimeline() {
+    clearFastFlashes();
     heatRefOverride = null;
     detail.setAttribute("aria-live", "polite");
     const live = tl && tl.liveStats;
@@ -1457,15 +1462,141 @@ window.TecnoWorldMap = (() => {
     setPlayState("paused");
   }
 
+
+  // --- Fast mode: 24 fps, one hourly update per frame (25/12/2026, Alexandre via Tarot Marketing) ---
+  // Double click / double tap on the play icon: replays every hourly record of the log at 24 frames per
+  // second (24 hours per second = 1 day per second). Visits and countries counters are written straight
+  // to the DOM on every frame, and the countries that gained visits in that hour flash briefly.
+  // A single click keeps the normal day-by-day playback exactly as before.
+  const FAST_FPS = 24;
+  const FAST_FRAME_MS = 1000 / FAST_FPS;
+  const DBL_CLICK_MS = 380;          // 2nd click within this window after the normal start = fast mode
+  let lastPlayStartAt = -Infinity;   // when the latest single click started the normal playback
+  let wantFast = false;              // 2nd click arrived while the log was still loading
+
+  function grewIsos(entries, i) {
+    const cur = entries[i];
+    if (cur.deltaCountries) return Object.keys(cur.deltaCountries).filter((iso) => num(cur.deltaCountries[iso]) > 0);
+    const prev = i > 0 ? entries[i - 1].stats : null;
+    return Object.keys(cur.stats.countries || {}).filter((iso) => visitsOf(cur.stats, iso) > (prev ? visitsOf(prev, iso) : 0));
+  }
+
+  function flashFast(isos) {
+    const svg = svgEl();
+    if (!svg || reduceMotion()) return;
+    isos.forEach((iso) => {
+      const el = svg.querySelector(`.world-countries path[data-iso="${iso}"]`);
+      if (!el) return;
+      // alternate two identical animations so a country that grows on consecutive hours restarts cleanly
+      const on = el.classList.contains("world-flash-fast-a") ? "b" : "a";
+      el.classList.remove("world-flash-fast-a", "world-flash-fast-b");
+      el.classList.add("world-flash-fast-" + on);
+    });
+  }
+
+  function clearFastFlashes() {
+    const svg = svgEl();
+    if (svg) svg.querySelectorAll(".world-flash-fast-a, .world-flash-fast-b").forEach((el) => el.classList.remove("world-flash-fast-a", "world-flash-fast-b"));
+    if (modal) modal.classList.remove("world-fast-mode");
+  }
+
+  // Fast frame: writes the visits and countries counters (and the date) straight into the existing DOM nodes,
+  // with no rebuild of the counters row, no pill re-layout and no layout measurement, so every hourly frame
+  // is painted on time at 24 fps (25/12/2026).
+  function setText(node, txt) { if (node && node.nodeValue !== txt) node.nodeValue = txt; }
+  function renderFastFrame(frame, dateMs) {
+    if (tl) tl.shownDate = dateMs;
+    stats = frame;
+    applyHeatmap();
+    const total = totalVisits();
+    const tStrong = statsRow.querySelector(".world-stat-total strong");
+    const cBtn = statsRow.querySelector(".world-countries-btn");
+    const cStrong = cBtn ? cBtn.querySelector("strong") : null;
+    if (!tStrong || !cStrong) { renderTimelineFrame(frame, dateMs); return; }
+    setText(tStrong.firstChild, fmt(total));
+    const tLabel = tStrong.nextSibling;
+    if (tLabel && tLabel.nodeType === 3) setText(tLabel, unit(total, "totalVisits"));
+    const visited = stats && stats.countries ? Object.keys(stats.countries).filter((k) => countryVisits(k) > 0).length : 0;
+    setText(cStrong.firstChild, fmt(visited));
+    const cLabel = cStrong.nextSibling;
+    if (cLabel && cLabel.nodeType === 3) setText(cLabel, unit(visited, "countriesLabel"));
+    const wantCounts = total > 0;
+    if (langsBox.classList.contains("has-counts") !== wantCounts || !langsBox.querySelector(".world-lang-pill")) {
+      renderLangPills();
+    } else {
+      langsBox.querySelectorAll(".world-lang-pill").forEach((p) => {
+        const c = p.querySelector(".wl-count");
+        if (c) { const txt = fmt(langVisits(p.getAttribute("data-lang"))); if (c.textContent !== txt) c.textContent = txt; }
+      });
+    }
+    const dEl = statsRow.querySelector(".world-stat-date");
+    if (dEl) { const txt = formatPlayDate(dateMs); if (dEl.textContent !== txt) dEl.textContent = txt; }
+    else showPlayDate(dateMs);
+  }
+
+  function showFastFrame(i) {
+    const s = tl;
+    const e = s.entries[i];
+    s.idx = i;
+    renderFastFrame(e.stats, e.t);
+    flashFast(grewIsos(s.entries, i));
+  }
+
+  function fastTick(now) {
+    if (!tl || !tl.fast || !modal || modal.hidden) return;
+    const s = tl;
+    s.raf = null;
+    const frames = s.entries;
+    // accumulator: how many 1/24 s frames are due since the start; catches up one hourly record at a time,
+    // never skipping an hourly record
+    const due = Math.min(frames.length - 1, Math.floor((now - s.startAt) / FAST_FRAME_MS));
+    if (due > s.idx) showFastFrame(s.idx + 1);
+    if (s.idx >= frames.length - 1 && now - s.startAt >= frames.length * FAST_FRAME_MS) {
+      restoreLiveAfterTimeline();   // last hour shown for one frame: back to the live view
+      return;
+    }
+    s.raf = requestAnimationFrame(fastTick);
+  }
+
+  function startFastMode() {
+    const hourly = logHourly && logHourly.length >= 2 ? logHourly : null;
+    if (!tl || !hourly) return false;
+    if (tl.raf) cancelAnimationFrame(tl.raf);
+    if (tl.timer) clearTimeout(tl.timer);
+    tl.raf = null;
+    tl.timer = null;
+    tl.fast = true;
+    tl.entries = hourly;
+    tl.paused = false;
+    tl.finished = false;
+    tl.idx = -1;
+    lockStatsSlots(hourly, tl.liveStats);
+    if (modal) modal.classList.add("world-fast-mode");
+    setPlayState("playing");
+    showFastFrame(0);
+    tl.startAt = performance.now();
+    tl.raf = requestAnimationFrame(fastTick);
+    return true;
+  }
+
   async function onPlayClick() {
     if (!playBtn || !modal || modal.hidden) return;
+    const clickAt = performance.now();
     if (tl) {
-      if (tl.loading) return;
+      if (tl.loading) {
+        // 2nd click while the log loads: start straight in fast mode once it arrives
+        if (clickAt - lastPlayStartAt <= DBL_CLICK_MS) wantFast = true;
+        return;
+      }
+      if (tl.fast) { stopTimeline(true); return; }   // single click during fast mode: stop and restore live
+      if (!tl.finished && !tl.paused && clickAt - lastPlayStartAt <= DBL_CLICK_MS && startFastMode()) return;
       if (tl.finished) { stopTimeline(true); return; }   // click during the end hold: back to live right away
       if (tl.paused) startTimelineLoop(); else pauseTimeline();
       return;
     }
     const seq = openSeq;
+    lastPlayStartAt = clickAt;
+    wantFast = false;
     tl = { loading: true, liveStats: stats };
     setPlayState("loading");
     const entries = await fetchLog();
@@ -1491,6 +1622,8 @@ window.TecnoWorldMap = (() => {
     heatRefOverride = maxFinal;
     lockStatsSlots(entries, tl.liveStats);
     tl = { loading: false, liveStats: tl.liveStats, entries, t0, t1, reduced, idx: -1, elapsed: 0, lastNow: 0, paused: false, finished: false, raf: null, timer: null, lastKey: "" };
+    if (wantFast && startFastMode()) { wantFast = false; return; }
+    wantFast = false;
     startTimelineLoop();
   }
 

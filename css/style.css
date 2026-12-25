@@ -5689,3 +5689,25 @@ html[dir="rtl"] .presskit-lang-select,
   font-size: 0.84rem;
   color: var(--cream-muted);
 }
+
+/* --- World map fast mode: double click / double tap on play = 24 fps, one hourly update per frame (25/12/2026, Alexandre) ---
+   No new visual element: the play button looks the same; touch-action only prevents double-tap zoom on it.
+   Countries that gained visits in the hour flash briefly (~140 ms) so the blinks stay crisp at 24 fps. */
+.world-play-btn { touch-action: manipulation; }
+.world-modal.world-fast-mode .world-countries path { transition: none; }
+.world-countries path.world-flash-fast-a,
+.world-countries path.has-visits.world-flash-fast-a { animation: world-flash-fast 140ms linear; }
+.world-countries path.world-flash-fast-b,
+.world-countries path.has-visits.world-flash-fast-b { animation: world-flash-fast-2 140ms linear; }
+@keyframes world-flash-fast {
+  0% { stroke: #fff1c2; stroke-width: 2.2; stroke-opacity: 1; filter: brightness(1.7) drop-shadow(0 0 5px rgba(255, 206, 96, 0.95)); }
+  100% { stroke-opacity: 1; filter: brightness(1) drop-shadow(0 0 0 rgba(255, 200, 90, 0)); }
+}
+@keyframes world-flash-fast-2 {
+  0% { stroke: #fff1c2; stroke-width: 2.2; stroke-opacity: 1; filter: brightness(1.7) drop-shadow(0 0 5px rgba(255, 206, 96, 0.95)); }
+  100% { stroke-opacity: 1; filter: brightness(1) drop-shadow(0 0 0 rgba(255, 200, 90, 0)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-countries path.world-flash-fast-a,
+  .world-countries path.world-flash-fast-b { animation: none; }
+}
