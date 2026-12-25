@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot lehdistömateriaali",
     "title": "Lehdistöpaketti",
-    "subtitle": "Tecno Tarot -lehdistömateriaalit ladattavaksi.",
-    "zipLabel": "Lataa koko .zip",
-    "zipMeta": "Lehdistöpaketin PDF:t 30 kielellä · ~3,2 Mt",
-    "currentLabel": "Lehdistöpaketin PDF tällä kielellä",
-    "langsTitle": "Lehdistöpaketin PDF kielittäin",
-    "mediaCurrentLabel": "Koko mediapaketti tällä kielellä",
-    "mediaTitle": "Koko mediapaketti kielittäin",
-    "mediaDesc": "PDF + 3 pystysuuntaista 9:16-videota äänellä · ~233 Mt"
+    "langLabel": "Lehdistöpaketin kieli",
+    "pdfLabel": "Lehdistöpaketin PDF",
+    "completeLabel": "Koko lehdistöpaketti.zip",
+    "completeDesc": "PDF, videot ja kuvat"
   }
 }

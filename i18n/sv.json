@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot presskit",
     "title": "Presskit",
-    "subtitle": "Pressmaterial för Tecno Tarot, redo att laddas ner.",
-    "zipLabel": "Ladda ner hela .zip-filen",
-    "zipMeta": "Presskit-PDF:er på 30 språk · ~3,2 MB",
-    "currentLabel": "Presskit-PDF på detta språk",
-    "langsTitle": "Presskit-PDF per språk",
-    "mediaCurrentLabel": "Fullständigt mediakit på detta språk",
-    "mediaTitle": "Fullständigt mediakit per språk",
-    "mediaDesc": "PDF + 3 vertikala 9:16-videor med ljud · ~233 MB"
+    "langLabel": "Presskitets språk",
+    "pdfLabel": "Presskit-PDF",
+    "completeLabel": "Fullständigt presskit.zip",
+    "completeDesc": "PDF, videor och bilder"
   }
 }

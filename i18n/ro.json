@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · kit de presă Tecno Tarot",
     "title": "Kit de presă",
-    "subtitle": "Materiale de presă Tecno Tarot, gata de descărcat.",
-    "zipLabel": "Descarcă arhiva .zip completă",
-    "zipMeta": "PDF-uri ale kitului de presă în 30 de limbi · ~3,2 MB",
-    "currentLabel": "PDF-ul kitului de presă în această limbă",
-    "langsTitle": "PDF-ul kitului de presă pe limbi",
-    "mediaCurrentLabel": "Kit media complet în această limbă",
-    "mediaTitle": "Kit media complet pe limbi",
-    "mediaDesc": "PDF + 3 videoclipuri verticale 9:16 cu sunet · ~233 MB"
+    "langLabel": "Limba kitului de presă",
+    "pdfLabel": "PDF kit de presă",
+    "completeLabel": "Kit de presă complet.zip",
+    "completeDesc": "PDF, videoclipuri și imagini"
   }
 }

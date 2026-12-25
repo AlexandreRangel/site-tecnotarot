@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · bộ tài liệu báo chí Tecno Tarot",
     "title": "Bộ tài liệu báo chí",
-    "subtitle": "Tài liệu báo chí Tecno Tarot, sẵn sàng để tải xuống.",
-    "zipLabel": "Tải tệp .zip đầy đủ",
-    "zipMeta": "PDF bộ tài liệu báo chí bằng 30 ngôn ngữ · ~3,2 MB",
-    "currentLabel": "PDF bộ tài liệu báo chí bằng ngôn ngữ này",
-    "langsTitle": "PDF bộ tài liệu báo chí theo ngôn ngữ",
-    "mediaCurrentLabel": "Bộ tài liệu truyền thông đầy đủ bằng ngôn ngữ này",
-    "mediaTitle": "Bộ tài liệu truyền thông đầy đủ theo ngôn ngữ",
-    "mediaDesc": "PDF + 3 video dọc 9:16 có âm thanh · ~233 MB"
+    "langLabel": "Ngôn ngữ bộ tài liệu báo chí",
+    "pdfLabel": "PDF bộ tài liệu báo chí",
+    "completeLabel": "Bộ tài liệu báo chí đầy đủ.zip",
+    "completeDesc": "PDF, video và hình ảnh"
   }
 }

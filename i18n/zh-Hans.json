@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot 媒体资料包",
     "title": "媒体资料包",
-    "subtitle": "Tecno Tarot 媒体资料，随时下载。",
-    "zipLabel": "下载完整 .zip",
-    "zipMeta": "30种语言的媒体资料 PDF · 约3.2 MB",
-    "currentLabel": "本语言的媒体资料 PDF",
-    "langsTitle": "按语言查看媒体资料 PDF",
-    "mediaCurrentLabel": "本语言的完整媒体资料包",
-    "mediaTitle": "按语言查看完整媒体资料包",
-    "mediaDesc": "PDF + 3个带声音的竖版9:16视频 · 约233 MB"
+    "langLabel": "媒体资料包语言",
+    "pdfLabel": "媒体资料包 PDF",
+    "completeLabel": "完整媒体资料包.zip",
+    "completeDesc": "PDF、视频和图片"
   }
 }

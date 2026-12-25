@@ -1,6 +1,7 @@
-// PressKit button + modal (25/12/2026): press kit PDFs in the 30 languages, hosted on media.tecnotarot.com (Cloudflare R2).
-// The links are pre-rendered in the static HTML of each language (scripts/build-i18n-pages.mjs + data/presskit.json),
-// so the popup works without JavaScript-generated content; this file only handles open/close, focus and Esc.
+// PressKit button + modal (25/12/2026): Press Kit PDF and complete press kit .zip per language, hosted on media.tecnotarot.com (Cloudflare R2).
+// The language dropdown (30 languages, pre-selected with the page language) and both links are pre-rendered in the static HTML
+// of each language (scripts/build-i18n-pages.mjs + data/presskit.json), so the popup works without JavaScript.
+// This file handles open/close, focus and Esc, and points both links at the language chosen in the dropdown.
 (() => {
   const modal = document.getElementById("presskit-modal");
   const openBtn = document.getElementById("presskit-btn");
@@ -8,8 +9,36 @@
   const panel = modal.querySelector(".presskit-panel");
   let lastFocus = null;
 
+  const PDF_BASE = "https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-";
+  const ZIP_BASE = "https://media.tecnotarot.com/press-kit/zips/press-kit-tecno-tarot-";
+  const select = modal.querySelector("#presskit-lang-select");
+  const pdfLink = modal.querySelector("#presskit-pdf");
+  const zipLink = modal.querySelector("#presskit-complete");
+
+  function syncLinks() {
+    if (!select) return;
+    const opt = select.options[select.selectedIndex];
+    const slug = select.value;
+    if (!slug) return;
+    const code = (opt && opt.getAttribute("lang")) || slug;
+    if (pdfLink) {
+      pdfLink.href = PDF_BASE + slug + ".pdf";
+      pdfLink.setAttribute("hreflang", code);
+      pdfLink.setAttribute("data-presskit-slug", slug);
+    }
+    if (zipLink) {
+      zipLink.href = ZIP_BASE + slug + ".zip";
+      zipLink.setAttribute("hreflang", code);
+      zipLink.setAttribute("data-presskit-slug", slug);
+    }
+  }
+  if (select) {
+    select.addEventListener("change", syncLinks);
+    syncLinks();
+  }
+
   function focusables() {
-    return Array.from(panel.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])')).filter(
+    return Array.from(panel.querySelectorAll('button, select, [href], [tabindex]:not([tabindex="-1"])')).filter(
       (el) => !el.disabled && el.offsetParent !== null
     );
   }

@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · υλικό τύπου για το Tecno Tarot",
     "title": "Υλικό Τύπου",
-    "subtitle": "Υλικό τύπου για το Tecno Tarot, έτοιμο για λήψη.",
-    "zipLabel": "Λήψη πλήρους .zip",
-    "zipMeta": "PDF υλικού τύπου σε 30 γλώσσες · ~3,2 MB",
-    "currentLabel": "PDF υλικού τύπου σε αυτή τη γλώσσα",
-    "langsTitle": "PDF υλικού τύπου ανά γλώσσα",
-    "mediaCurrentLabel": "Πλήρες υλικό τύπου σε αυτή τη γλώσσα",
-    "mediaTitle": "Πλήρες υλικό τύπου ανά γλώσσα",
-    "mediaDesc": "PDF + 3 κάθετα βίντεο 9:16 με ήχο · ~233 MB"
+    "langLabel": "Γλώσσα του υλικού τύπου",
+    "pdfLabel": "PDF υλικού τύπου",
+    "completeLabel": "Πλήρες υλικό τύπου.zip",
+    "completeDesc": "PDF, βίντεο και εικόνες"
   }
 }

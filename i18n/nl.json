@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot perskit",
     "title": "Perskit",
-    "subtitle": "Persmateriaal van Tecno Tarot, klaar om te downloaden.",
-    "zipLabel": "Download het volledige .zip-bestand",
-    "zipMeta": "Perskit-pdf's in 30 talen · ~3,2 MB",
-    "currentLabel": "Perskit-pdf in deze taal",
-    "langsTitle": "Perskit-pdf per taal",
-    "mediaCurrentLabel": "Volledige mediakit in deze taal",
-    "mediaTitle": "Volledige mediakit per taal",
-    "mediaDesc": "PDF + 3 verticale 9:16-video's met geluid · ~233 MB"
+    "langLabel": "Taal van de perskit",
+    "pdfLabel": "Perskit-pdf",
+    "completeLabel": "Volledige perskit.zip",
+    "completeDesc": "PDF, video's en afbeeldingen"
   }
 }

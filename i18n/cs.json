@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · tiskové materiály Tecno Tarot",
     "title": "Tisková sada",
-    "subtitle": "Tiskové materiály Tecno Tarot ke stažení.",
-    "zipLabel": "Stáhnout kompletní .zip",
-    "zipMeta": "PDF tiskové sady ve 30 jazycích · ~3,2 MB",
-    "currentLabel": "PDF tiskové sady v tomto jazyce",
-    "langsTitle": "PDF tiskové sady podle jazyka",
-    "mediaCurrentLabel": "Kompletní tisková sada v tomto jazyce",
-    "mediaTitle": "Kompletní tisková sada podle jazyka",
-    "mediaDesc": "PDF + 3 vertikální videa 9:16 se zvukem · ~233 MB"
+    "langLabel": "Jazyk tiskové sady",
+    "pdfLabel": "PDF tiskové sady",
+    "completeLabel": "Kompletní tisková sada.zip",
+    "completeDesc": "PDF, videa a obrázky"
   }
 }

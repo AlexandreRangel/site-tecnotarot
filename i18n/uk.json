@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · прес-матеріали Tecno Tarot",
     "title": "Прес-кит",
-    "subtitle": "Прес-матеріали Tecno Tarot, готові до завантаження.",
-    "zipLabel": "Завантажити повний .zip",
-    "zipMeta": "PDF прес-кита 30 мовами · ~3,2 МБ",
-    "currentLabel": "PDF прес-кита цією мовою",
-    "langsTitle": "PDF прес-кита за мовами",
-    "mediaCurrentLabel": "Повний медіа-кит цією мовою",
-    "mediaTitle": "Повний медіа-кит за мовами",
-    "mediaDesc": "PDF + 3 вертикальні відео 9:16 зі звуком · ~233 МБ"
+    "langLabel": "Мова прес-кита",
+    "pdfLabel": "PDF прес-кита",
+    "completeLabel": "Повний прес-кит.zip",
+    "completeDesc": "PDF, відео та зображення"
   }
 }

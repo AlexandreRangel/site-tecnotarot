@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · kit pers Tecno Tarot",
     "title": "Kit Pers",
-    "subtitle": "Materi pers Tecno Tarot, siap diunduh.",
-    "zipLabel": "Unduh .zip lengkap",
-    "zipMeta": "PDF Kit Pers dalam 30 bahasa · ~3,2 MB",
-    "currentLabel": "PDF Kit Pers dalam bahasa ini",
-    "langsTitle": "PDF Kit Pers per bahasa",
-    "mediaCurrentLabel": "Kit media lengkap dalam bahasa ini",
-    "mediaTitle": "Kit media lengkap per bahasa",
-    "mediaDesc": "PDF + 3 video vertikal 9:16 dengan suara · ~233 MB"
+    "langLabel": "Bahasa Kit Pers",
+    "pdfLabel": "PDF Kit Pers",
+    "completeLabel": "Kit Pers lengkap.zip",
+    "completeDesc": "PDF, video, dan gambar"
   }
 }

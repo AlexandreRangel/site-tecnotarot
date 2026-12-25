@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · kit akhbar Tecno Tarot",
     "title": "Kit Akhbar",
-    "subtitle": "Bahan akhbar Tecno Tarot, sedia untuk dimuat turun.",
-    "zipLabel": "Muat turun .zip lengkap",
-    "zipMeta": "PDF Kit Akhbar dalam 30 bahasa · ~3.2 MB",
-    "currentLabel": "PDF Kit Akhbar dalam bahasa ini",
-    "langsTitle": "PDF Kit Akhbar mengikut bahasa",
-    "mediaCurrentLabel": "Kit media penuh dalam bahasa ini",
-    "mediaTitle": "Kit media penuh mengikut bahasa",
-    "mediaDesc": "PDF + 3 video menegak 9:16 dengan bunyi · ~233 MB"
+    "langLabel": "Bahasa Kit Akhbar",
+    "pdfLabel": "PDF Kit Akhbar",
+    "completeLabel": "Kit Akhbar penuh.zip",
+    "completeDesc": "PDF, video dan imej"
   }
 }

@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · ชุดสื่อ Tecno Tarot",
     "title": "ชุดสื่อประชาสัมพันธ์",
-    "subtitle": "สื่อประชาสัมพันธ์ Tecno Tarot พร้อมดาวน์โหลด",
-    "zipLabel": "ดาวน์โหลด .zip ฉบับเต็ม",
-    "zipMeta": "PDF ชุดสื่อประชาสัมพันธ์ 30 ภาษา · ~3.2 MB",
-    "currentLabel": "PDF ชุดสื่อประชาสัมพันธ์ในภาษานี้",
-    "langsTitle": "PDF ชุดสื่อประชาสัมพันธ์แยกตามภาษา",
-    "mediaCurrentLabel": "ชุดสื่อฉบับเต็มในภาษานี้",
-    "mediaTitle": "ชุดสื่อฉบับเต็มแยกตามภาษา",
-    "mediaDesc": "PDF + วิดีโอแนวตั้ง 9:16 พร้อมเสียง 3 คลิป · ~233 MB"
+    "langLabel": "ภาษาของชุดสื่อประชาสัมพันธ์",
+    "pdfLabel": "PDF ชุดสื่อประชาสัมพันธ์",
+    "completeLabel": "ชุดสื่อประชาสัมพันธ์ฉบับเต็ม.zip",
+    "completeDesc": "PDF วิดีโอ และรูปภาพ"
   }
 }

@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot sajtócsomag",
     "title": "Sajtócsomag",
-    "subtitle": "A Tecno Tarot sajtóanyagai letöltésre készen.",
-    "zipLabel": "A teljes .zip letöltése",
-    "zipMeta": "Sajtócsomag PDF-ek 30 nyelven · ~3,2 MB",
-    "currentLabel": "Sajtócsomag PDF ezen a nyelven",
-    "langsTitle": "Sajtócsomag PDF nyelvenként",
-    "mediaCurrentLabel": "Teljes sajtócsomag ezen a nyelven",
-    "mediaTitle": "Teljes sajtócsomag nyelvenként",
-    "mediaDesc": "PDF + 3 függőleges 9:16-os videó hanggal · ~233 MB"
+    "langLabel": "A sajtócsomag nyelve",
+    "pdfLabel": "Sajtócsomag PDF",
+    "completeLabel": "Teljes sajtócsomag.zip",
+    "completeDesc": "PDF, videók és képek"
   }
 }

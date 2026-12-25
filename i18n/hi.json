@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot की प्रेस किट",
     "title": "प्रेस किट",
-    "subtitle": "Tecno Tarot की प्रेस सामग्री, डाउनलोड के लिए तैयार।",
-    "zipLabel": "पूरी .zip डाउनलोड करें",
-    "zipMeta": "30 भाषाओं में प्रेस किट PDF · लगभग 3.2 MB",
-    "currentLabel": "इस भाषा में प्रेस किट PDF",
-    "langsTitle": "भाषा अनुसार प्रेस किट PDF",
-    "mediaCurrentLabel": "इस भाषा में पूरी मीडिया किट",
-    "mediaTitle": "भाषा अनुसार पूरी मीडिया किट",
-    "mediaDesc": "PDF + ध्वनि सहित 3 वर्टिकल 9:16 वीडियो · लगभग 233 MB"
+    "langLabel": "प्रेस किट की भाषा",
+    "pdfLabel": "प्रेस किट PDF",
+    "completeLabel": "पूरी प्रेस किट.zip",
+    "completeDesc": "PDF, वीडियो और चित्र"
   }
 }

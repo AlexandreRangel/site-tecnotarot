@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · ערכת עיתונות של Tecno Tarot",
     "title": "ערכת עיתונות",
-    "subtitle": "חומרי עיתונות של Tecno Tarot, מוכנים להורדה.",
-    "zipLabel": "הורדת קובץ ה-.zip המלא",
-    "zipMeta": "קובצי PDF של ערכת העיתונות ב־30 שפות · כ־3.2 MB",
-    "currentLabel": "PDF של ערכת העיתונות בשפה זו",
-    "langsTitle": "PDF של ערכת העיתונות לפי שפה",
-    "mediaCurrentLabel": "ערכת מדיה מלאה בשפה זו",
-    "mediaTitle": "ערכת מדיה מלאה לפי שפה",
-    "mediaDesc": "PDF + 3 סרטונים אנכיים 9:16 עם קול · כ־233 MB"
+    "langLabel": "שפת ערכת העיתונות",
+    "pdfLabel": "PDF של ערכת העיתונות",
+    "completeLabel": "ערכת עיתונות מלאה.zip",
+    "completeDesc": "PDF, סרטונים ותמונות"
   }
 }

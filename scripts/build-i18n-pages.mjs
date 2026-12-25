@@ -55,6 +55,8 @@ const DL_SPLIT_RE =
   /(<span\b[^>]*\bdata-i18n="hero\.dlPanelTitle"[^>]*>)\s*<span class="dl-head-line">([^<]*)<\/span>\s*<span class="dl-head-line dl-head-date">([^<]*)<\/span>\s*(<\/span>)/g;
 const DL_FLAT_RE = /(<span\b[^>]*\bdata-i18n="hero\.dlPanelTitle"[^>]*>)([^<]*)(<\/span>)/g;
 
+const pdfIcon = "<svg class=\"presskit-dl-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7.5z\"/><path d=\"M14 3v4.5h4.5\"/><path d=\"M12 11v6\"/><path d=\"M9.5 14.5 12 17l2.5-2.5\"/></svg>";
+const zipIcon = "<svg class=\"presskit-dl-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z\"/><path d=\"M3.5 7.5 12 11.5l8.5-4\"/><path d=\"M12 11.5v9\"/><path d=\"M7.75 5.5l8.5 4\"/></svg>";
 const languages = JSON.parse(readFileSync(resolve(ROOT, "i18n/languages.json"), "utf8"));
 const enDict = JSON.parse(readFileSync(resolve(ROOT, "i18n/en.json"), "utf8"));
 const baseHtmlRaw = readFileSync(resolve(ROOT, "index.html"), "utf8").replace(DL_SPLIT_RE, (_m, open, a, b, close) => `${open}${a} · ${b}${close}`);
@@ -382,85 +384,47 @@ function renderForLang(lang) {
     );
   }
 
-  // 11. PressKit modal: highlight the PDF of this page's language (fallback to English when that PDF is not on media.tecnotarot.com)
+  // 11. PressKit modal (simplified 25/12/2026, Alexandre via Tarot Marketing): language dropdown with the 30 languages of
+  //     data/presskit.json "pdfLangs" (native names from i18n/languages.json), pre-selected with this page's language,
+  //     then the "Press Kit PDF" link and the "Complete Press Kit.zip" link of that language. Rendered between the
+  //     <!-- presskit-body:start --> / <!-- presskit-body:end --> markers, so rebuilding is idempotent.
+  //     js/presskit.js updates both hrefs when the visitor changes the dropdown.
   {
     const presskitCfg = JSON.parse(readFileSync(resolve(ROOT, "data/presskit.json"), "utf8"));
-    const available = new Set(presskitCfg.pdfLangs || []);
-    const wanted = langSlug(lang.code) || "en";
-    const useSlug = available.has(wanted) ? wanted : "en";
-    const target = languages.find((l) => (langSlug(l.code) || "en") === useSlug) || languages[0];
-    let cc = "";
-    for (const ch of String(target.flag || "")) {
-      const cp = ch.codePointAt(0);
-      if (cp >= 0x1f1e6 && cp <= 0x1f1ff) cc += String.fromCharCode(cp - 0x1f1e6 + 97);
-    }
-    html = html.replace(
-      /<a class="presskit-current" id="presskit-current" href="[^"]*"([^>]*?)hreflang="[^"]*" data-presskit-slug="[^"]*">/,
-      (_m, mid) => `<a class="presskit-current" id="presskit-current" href="${presskitCfg.pdfBase}${useSlug}.pdf"${mid}hreflang="${target.code}" data-presskit-slug="${useSlug}">`
-    );
-    html = html.replace(/<img class="wl-flag" id="presskit-current-flag" src="[^"]*"/, `<img class="wl-flag" id="presskit-current-flag" src="/assets/flags/${cc}.svg"`);
-    html = html.replace(/<span id="presskit-current-lang" lang="[^"]*">[^<]*<\/span>/, `<span id="presskit-current-lang" lang="${target.code}">${escapeHtml(target.nativeName)}</span>`);
-    html = html.replace(
-      /<span class="presskit-fallback" id="presskit-current-fallback" lang="en"( hidden)?>(English)<\/span>/,
-      `<span class="presskit-fallback" id="presskit-current-fallback" lang="en"${useSlug === wanted ? " hidden" : ""}>(English)</span>`
-    );
-    html = html.replace(/(<a class="presskit-lang"[^>]*data-presskit-lang="([^"]+)")( aria-current="true")?/g, (_m, start, s) => start + (s === wanted ? ' aria-current="true"' : ""));
-  }
-
-  // 12. PressKit modal: full media zips per language (PDF + 3 vertical 9:16 videos with sound), from data/presskit.json "mediaZipLangs".
-  //     Rendered between the <!-- presskit-media:start --> / <!-- presskit-media:end --> markers, so rebuilding is idempotent.
-  //     - highlight card for the full media zip of this page's language, only when that language is in mediaZipLangs;
-  //     - compact pill list of every language whose full media zip is available, on all 30 pages (hidden when the list is empty).
-  {
-    const presskitCfg = JSON.parse(readFileSync(resolve(ROOT, "data/presskit.json"), "utf8"));
+    const pdfBase = presskitCfg.pdfBase || "https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-";
     const mediaBase = presskitCfg.mediaZipBase || "https://media.tecnotarot.com/press-kit/zips/press-kit-tecno-tarot-";
-    const mediaSet = new Set(presskitCfg.mediaZipLangs || []);
-    const mediaLangs = languages
+    const pdfSet = new Set(presskitCfg.pdfLangs || []);
+    const zipSet = new Set(presskitCfg.mediaZipLangs || []);
+    const optionLangs = languages
       .map((l) => ({ lang: l, slug: langSlug(l.code) || "en" }))
-      .filter((x) => mediaSet.has(x.slug));
+      .filter((x) => pdfSet.has(x.slug) && zipSet.has(x.slug));
     const wanted = langSlug(lang.code) || "en";
-    const flagCc = (l) => {
-      let cc = "";
-      for (const ch of String(l.flag || "")) {
-        const cp = ch.codePointAt(0);
-        if (cp >= 0x1f1e6 && cp <= 0x1f1ff) cc += String.fromCharCode(cp - 0x1f1e6 + 97);
-      }
-      return cc;
-    };
-    const flagImg = (l, lazy) => `<img class="wl-flag" src="/assets/flags/${flagCc(l)}.svg" alt="" width="16" height="12" decoding="async"${lazy ? ' loading="lazy"' : ""} aria-hidden="true">`;
-    const desc = escapeHtml(t("presskit.mediaDesc"));
-    const lines = [];
-    const current = mediaLangs.find((x) => x.slug === wanted);
-    if (current) {
-      const l = current.lang;
-      lines.push(
-        `      <a class="presskit-current presskit-media-current" id="presskit-media-current" href="${mediaBase}${current.slug}.zip" target="_blank" rel="noopener" hreflang="${l.code}" data-presskit-slug="${current.slug}">`,
-        `        <span class="presskit-current-label" data-i18n="presskit.mediaCurrentLabel">${escapeHtml(t("presskit.mediaCurrentLabel"))}</span>`,
-        `        <span class="presskit-current-name">${flagImg(l, false)}<span lang="${l.code}">${escapeHtml(l.nativeName)}</span><span class="presskit-ext" aria-hidden="true">ZIP</span></span>`,
-        `        <span class="presskit-media-desc" data-i18n="presskit.mediaDesc">${desc}</span>`,
-        `      </a>`
-      );
+    const sel = optionLangs.find((x) => x.slug === wanted) || optionLangs.find((x) => x.slug === "en");
+    const lines = [
+      `      <div class="presskit-lang-field">`,
+      `        <select class="presskit-lang-select" id="presskit-lang-select" data-i18n-aria="presskit.langLabel" aria-label="${escapeAttr(t("presskit.langLabel"))}">`
+    ];
+    for (const { lang: l, slug } of optionLangs) {
+      const isSel = sel && slug === sel.slug ? " selected" : "";
+      lines.push(`          <option value="${slug}" lang="${l.code}"${isSel}>${escapeHtml(l.nativeName)}</option>`);
     }
-    if (mediaLangs.length > 0) {
-      lines.push(
-        `      <div class="presskit-media" id="presskit-media">`,
-        `        <h3 class="presskit-langs-title" id="presskit-media-title" data-i18n="presskit.mediaTitle">${escapeHtml(t("presskit.mediaTitle"))}</h3>`,
-        `        <p class="presskit-media-desc" data-i18n="presskit.mediaDesc">${desc}</p>`,
-        `        <ul class="presskit-langs-grid presskit-media-grid" aria-labelledby="presskit-media-title">`
-      );
-      for (const { lang: l, slug } of mediaLangs) {
-        const cur = slug === wanted ? ' aria-current="true"' : "";
-        lines.push(
-          `          <li><a class="presskit-lang" href="${mediaBase}${slug}.zip" target="_blank" rel="noopener" hreflang="${l.code}" lang="${l.code}" data-presskit-media="${slug}"${cur}>${flagImg(l, true)}<span>${escapeHtml(l.nativeName)}</span><span class="presskit-ext" aria-hidden="true">ZIP</span></a></li>`
-        );
-      }
-      lines.push(`        </ul>`, `      </div>`);
-    }
+    lines.push(
+      `        </select>`,
+      `      </div>`,
+      `      <a class="presskit-dl" id="presskit-pdf" href="${pdfBase}${sel.slug}.pdf" target="_blank" rel="noopener" hreflang="${sel.lang.code}" data-presskit-slug="${sel.slug}">`,
+      `        ${pdfIcon}`,
+      `        <span class="presskit-dl-label" data-i18n="presskit.pdfLabel">${escapeHtml(t("presskit.pdfLabel"))}</span>`,
+      `      </a>`,
+      `      <a class="presskit-dl presskit-dl-complete" id="presskit-complete" href="${mediaBase}${sel.slug}.zip" target="_blank" rel="noopener" hreflang="${sel.lang.code}" data-presskit-slug="${sel.slug}">`,
+      `        ${zipIcon}`,
+      `        <span class="presskit-dl-label" data-i18n="presskit.completeLabel">${escapeHtml(t("presskit.completeLabel"))}</span>`,
+      `      </a>`,
+      `      <p class="presskit-complete-desc" data-i18n="presskit.completeDesc">${escapeHtml(t("presskit.completeDesc"))}</p>`
+    );
     const NL = String.fromCharCode(10);
-    const block = lines.length ? NL + lines.join(NL) + NL + "      " : NL + "      ";
     html = html.replace(
-      /(<!-- presskit-media:start[\s\S]*?-->)[\s\S]*?(<!-- presskit-media:end -->)/,
-      (_m, a, b) => `${a}${block}${b}`
+      /(<!-- presskit-body:start[\s\S]*?-->)[\s\S]*?(<!-- presskit-body:end -->)/,
+      (_m, a, b2) => `${a}${NL}${lines.join(NL)}${NL}      ${b2}`
     );
   }
 

@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · materiały prasowe Tecno Tarot",
     "title": "Zestaw prasowy",
-    "subtitle": "Materiały prasowe Tecno Tarot, gotowe do pobrania.",
-    "zipLabel": "Pobierz pełny plik .zip",
-    "zipMeta": "Pliki PDF zestawu prasowego w 30 językach · ~3,2 MB",
-    "currentLabel": "PDF zestawu prasowego w tym języku",
-    "langsTitle": "PDF zestawu prasowego według języka",
-    "mediaCurrentLabel": "Pełny zestaw prasowy w tym języku",
-    "mediaTitle": "Pełny zestaw prasowy według języka",
-    "mediaDesc": "PDF + 3 pionowe filmy 9:16 z dźwiękiem · ~233 MB"
+    "langLabel": "Język zestawu prasowego",
+    "pdfLabel": "PDF zestawu prasowego",
+    "completeLabel": "Pełny zestaw prasowy.zip",
+    "completeDesc": "PDF, filmy i obrazy"
   }
 }

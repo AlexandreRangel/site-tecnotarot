@@ -194,13 +194,9 @@
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot報道用資料",
     "title": "プレスキット",
-    "subtitle": "Tecno Tarotの報道用資料をダウンロードできます。",
-    "zipLabel": "完全な.zipをダウンロード",
-    "zipMeta": "30言語のプレスキットPDF · 約3.2MB",
-    "currentLabel": "この言語のプレスキットPDF",
-    "langsTitle": "言語別プレスキットPDF",
-    "mediaCurrentLabel": "この言語の完全なメディアキット",
-    "mediaTitle": "言語別の完全なメディアキット",
-    "mediaDesc": "PDF＋音声付き縦型9:16動画3本 · 約233MB"
+    "langLabel": "プレスキットの言語",
+    "pdfLabel": "プレスキットPDF",
+    "completeLabel": "完全版プレスキット.zip",
+    "completeDesc": "PDF、動画、画像"
   }
 }
