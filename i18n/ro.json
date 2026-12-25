@@ -190,5 +190,14 @@
     "cardReading": "Lectura cărții",
     "musicVolume": "Volumul muzicii ambientale infinite, în continuă transformare",
     "cardBack": "Spatele unei cărți din Deck-ul Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · materiale de presă Tecno Tarot",
+    "title": "Kit de presă",
+    "subtitle": "Materiale de presă Tecno Tarot, gata de descărcat.",
+    "zipLabel": "Descarcă arhiva .zip completă",
+    "zipMeta": "PDF-uri ale kitului de presă în 30 de limbi · ~3,2 MB",
+    "currentLabel": "PDF-ul kitului de presă în această limbă",
+    "langsTitle": "PDF-ul kitului de presă pe limbi"
   }
 }

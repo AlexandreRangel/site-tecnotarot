@@ -190,5 +190,14 @@
     "cardReading": "قراءة البطاقة",
     "musicVolume": "مستوى صوت الموسيقى المحيطية التي لا تنتهي والمتغيرة باستمرار",
     "cardBack": "ظهر بطاقة من مجموعة Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · مواد صحفية عن Tecno Tarot",
+    "title": "الملف الصحفي",
+    "subtitle": "مواد صحفية عن Tecno Tarot جاهزة للتنزيل.",
+    "zipLabel": "تنزيل ملف .zip الكامل",
+    "zipMeta": "ملفات PDF للملف الصحفي بـ 30 لغة · نحو 3.2 ميغابايت",
+    "currentLabel": "ملف PDF الصحفي بهذه اللغة",
+    "langsTitle": "ملف PDF الصحفي حسب اللغة"
   }
 }

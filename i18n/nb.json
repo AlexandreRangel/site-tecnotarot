@@ -190,5 +190,14 @@
     "cardReading": "Kortlesning",
     "musicVolume": "Volum for den endeløse ambientmusikken i stadig endring",
     "cardBack": "Baksiden av et kort fra Bauhaus-kortstokken"
+  },
+  "presskit": {
+    "openLabel": "PressKit · pressemateriell om Tecno Tarot",
+    "title": "Pressemappe",
+    "subtitle": "Pressemateriell om Tecno Tarot, klart til nedlasting.",
+    "zipLabel": "Last ned den komplette .zip-filen",
+    "zipMeta": "Pressemappe-PDF-er på 30 språk · ~3,2 MB",
+    "currentLabel": "Pressemappe-PDF på dette språket",
+    "langsTitle": "Pressemappe-PDF etter språk"
   }
 }

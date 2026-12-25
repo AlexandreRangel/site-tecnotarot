@@ -190,5 +190,14 @@
     "cardReading": "Ανάγνωση κάρτας",
     "musicVolume": "Ένταση της ατέρμονης ambient μουσικής που διαρκώς μεταβάλλεται",
     "cardBack": "Πίσω όψη κάρτας από την Τράπουλα Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · υλικό τύπου για το Tecno Tarot",
+    "title": "Υλικό Τύπου",
+    "subtitle": "Υλικό για τον Τύπο σχετικά με το Tecno Tarot, έτοιμο για λήψη.",
+    "zipLabel": "Λήψη του πλήρους αρχείου .zip",
+    "zipMeta": "PDF υλικού τύπου σε 30 γλώσσες · ~3,2 MB",
+    "currentLabel": "PDF υλικού τύπου σε αυτή τη γλώσσα",
+    "langsTitle": "PDF υλικού τύπου ανά γλώσσα"
   }
 }

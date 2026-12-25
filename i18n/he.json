@@ -190,5 +190,14 @@
     "cardReading": "קריאת הקלף",
     "musicVolume": "עוצמת הקול של מוזיקת האמביינט האינסופית המשתנה תמיד",
     "cardBack": "גב הקלף של חפיסת Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · חומרי עיתונות של Tecno Tarot",
+    "title": "ערכת עיתונות",
+    "subtitle": "חומרי עיתונות של Tecno Tarot, מוכנים להורדה.",
+    "zipLabel": "הורדת קובץ ה־.zip המלא",
+    "zipMeta": "קובצי PDF של ערכת העיתונות ב־30 שפות · כ־3.2 MB",
+    "currentLabel": "PDF של ערכת העיתונות בשפה זו",
+    "langsTitle": "PDF של ערכת העיתונות לפי שפה"
   }
 }

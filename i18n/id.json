@@ -190,5 +190,14 @@
     "cardReading": "Pembacaan kartu",
     "musicVolume": "Volume musik ambient tanpa akhir yang terus berubah",
     "cardBack": "Sisi belakang kartu Dek Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · materi pers Tecno Tarot",
+    "title": "Kit pers",
+    "subtitle": "Materi pers Tecno Tarot, siap diunduh.",
+    "zipLabel": "Unduh berkas .zip lengkap",
+    "zipMeta": "PDF kit pers dalam 30 bahasa · ~3,2 MB",
+    "currentLabel": "PDF kit pers dalam bahasa ini",
+    "langsTitle": "PDF kit pers menurut bahasa"
   }
 }

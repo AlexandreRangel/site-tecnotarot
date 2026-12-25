@@ -190,5 +190,14 @@
     "cardReading": "Card reading",
     "musicVolume": "Ever-changing infinite ambient music volume",
     "cardBack": "Bauhaus Deck card back"
+  },
+  "presskit": {
+    "openLabel": "PressKit · Tecno Tarot press kit",
+    "title": "Press Kit",
+    "subtitle": "Press materials for Tecno Tarot, ready to download.",
+    "zipLabel": "Download the complete .zip",
+    "zipMeta": "Press Kit PDFs in 30 languages · ~3.2 MB",
+    "currentLabel": "Press Kit PDF in this language",
+    "langsTitle": "Press Kit PDF by language"
   }
 }

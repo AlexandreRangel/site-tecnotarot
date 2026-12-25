@@ -190,5 +190,14 @@
     "cardReading": "Diễn giải lá bài",
     "musicVolume": "Âm lượng nhạc ambient bất tận luôn biến đổi",
     "cardBack": "Mặt sau lá bài của Bộ bài Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · tài liệu báo chí về Tecno Tarot",
+    "title": "Bộ tài liệu báo chí",
+    "subtitle": "Tài liệu báo chí về Tecno Tarot, sẵn sàng để tải xuống.",
+    "zipLabel": "Tải xuống tệp .zip đầy đủ",
+    "zipMeta": "PDF bộ tài liệu báo chí bằng 30 ngôn ngữ · ~3,2 MB",
+    "currentLabel": "PDF bộ tài liệu báo chí bằng ngôn ngữ này",
+    "langsTitle": "PDF bộ tài liệu báo chí theo ngôn ngữ"
   }
 }

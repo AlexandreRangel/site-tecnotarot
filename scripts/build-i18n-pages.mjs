@@ -382,6 +382,31 @@ function renderForLang(lang) {
     );
   }
 
+  // 11. PressKit modal: highlight the PDF of this page's language (fallback to English when that PDF is not on media.tecnotarot.com)
+  {
+    const presskitCfg = JSON.parse(readFileSync(resolve(ROOT, "data/presskit.json"), "utf8"));
+    const available = new Set(presskitCfg.pdfLangs || []);
+    const wanted = langSlug(lang.code) || "en";
+    const useSlug = available.has(wanted) ? wanted : "en";
+    const target = languages.find((l) => (langSlug(l.code) || "en") === useSlug) || languages[0];
+    let cc = "";
+    for (const ch of String(target.flag || "")) {
+      const cp = ch.codePointAt(0);
+      if (cp >= 0x1f1e6 && cp <= 0x1f1ff) cc += String.fromCharCode(cp - 0x1f1e6 + 97);
+    }
+    html = html.replace(
+      /<a class="presskit-current" id="presskit-current" href="[^"]*"([^>]*?)hreflang="[^"]*" data-presskit-slug="[^"]*">/,
+      (_m, mid) => `<a class="presskit-current" id="presskit-current" href="${presskitCfg.pdfBase}${useSlug}.pdf"${mid}hreflang="${target.code}" data-presskit-slug="${useSlug}">`
+    );
+    html = html.replace(/<img class="wl-flag" id="presskit-current-flag" src="[^"]*"/, `<img class="wl-flag" id="presskit-current-flag" src="/assets/flags/${cc}.svg"`);
+    html = html.replace(/<span id="presskit-current-lang" lang="[^"]*">[^<]*<\/span>/, `<span id="presskit-current-lang" lang="${target.code}">${escapeHtml(target.nativeName)}</span>`);
+    html = html.replace(
+      /<span class="presskit-fallback" id="presskit-current-fallback" lang="en"( hidden)?>(English)<\/span>/,
+      `<span class="presskit-fallback" id="presskit-current-fallback" lang="en"${useSlug === wanted ? " hidden" : ""}>(English)</span>`
+    );
+    html = html.replace(/(<a class="presskit-lang"[^>]*data-presskit-lang="([^"]+)")( aria-current="true")?/g, (_m, start, s) => start + (s === wanted ? ' aria-current="true"' : ""));
+  }
+
   return html;
 }
 

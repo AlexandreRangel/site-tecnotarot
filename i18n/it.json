@@ -190,5 +190,14 @@
     "cardReading": "Lettura della carta",
     "musicVolume": "Volume della musica ambient infinita in continua trasformazione",
     "cardBack": "Retro della carta del Mazzo Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · materiali stampa di Tecno Tarot",
+    "title": "Press kit",
+    "subtitle": "Materiali stampa di Tecno Tarot, pronti da scaricare.",
+    "zipLabel": "Scarica lo .zip completo",
+    "zipMeta": "PDF del press kit in 30 lingue · ~3,2 MB",
+    "currentLabel": "PDF del press kit in questa lingua",
+    "langsTitle": "PDF del press kit per lingua"
   }
 }

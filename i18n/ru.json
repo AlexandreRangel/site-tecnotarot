@@ -190,5 +190,14 @@
     "cardReading": "Толкование карты",
     "musicVolume": "Громкость бесконечной, постоянно меняющейся эмбиент-музыки",
     "cardBack": "Рубашка карты колоды Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · материалы для прессы Tecno Tarot",
+    "title": "Пресс-кит",
+    "subtitle": "Материалы для прессы о Tecno Tarot, готовые к скачиванию.",
+    "zipLabel": "Скачать полный архив .zip",
+    "zipMeta": "PDF пресс-кита на 30 языках · ~3,2 МБ",
+    "currentLabel": "PDF пресс-кита на этом языке",
+    "langsTitle": "PDF пресс-кита по языкам"
   }
 }

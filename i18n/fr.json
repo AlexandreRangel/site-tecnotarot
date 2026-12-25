@@ -190,5 +190,14 @@
     "cardReading": "Lecture de la carte",
     "musicVolume": "Volume de la musique ambient infinie en constante transformation",
     "cardBack": "Dos de carte du jeu Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · dossier de presse Tecno Tarot",
+    "title": "Dossier de presse",
+    "subtitle": "Supports de presse de Tecno Tarot, prêts à télécharger.",
+    "zipLabel": "Télécharger le .zip complet",
+    "zipMeta": "PDF du dossier de presse en 30 langues · ~3,2 Mo",
+    "currentLabel": "PDF du dossier de presse dans cette langue",
+    "langsTitle": "PDF du dossier de presse par langue"
   }
 }

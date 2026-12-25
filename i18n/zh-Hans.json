@@ -190,5 +190,14 @@
     "cardReading": "卡牌解读",
     "musicVolume": "不断变化的无尽氛围音乐音量",
     "cardBack": "Bauhaus 牌组卡牌背面"
+  },
+  "presskit": {
+    "openLabel": "PressKit · Tecno Tarot 媒体资料",
+    "title": "新闻资料包",
+    "subtitle": "Tecno Tarot 的媒体资料，可供下载。",
+    "zipLabel": "下载完整的 .zip",
+    "zipMeta": "30 种语言的新闻资料包 PDF · 约 3.2 MB",
+    "currentLabel": "本语言的新闻资料包 PDF",
+    "langsTitle": "按语言查看新闻资料包 PDF"
   }
 }

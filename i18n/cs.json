@@ -190,5 +190,14 @@
     "cardReading": "Výklad karty",
     "musicVolume": "Hlasitost nekonečné, neustále se proměňující ambientní hudby",
     "cardBack": "Rub karty ze sady Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · tiskové materiály Tecno Tarot",
+    "title": "Tisková sada",
+    "subtitle": "Tiskové materiály Tecno Tarot ke stažení.",
+    "zipLabel": "Stáhnout kompletní .zip",
+    "zipMeta": "PDF tiskové sady ve 30 jazycích · ~3,2 MB",
+    "currentLabel": "PDF tiskové sady v tomto jazyce",
+    "langsTitle": "PDF tiskové sady podle jazyka"
   }
 }

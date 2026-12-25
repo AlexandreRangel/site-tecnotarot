@@ -190,5 +190,14 @@
     "cardReading": "Kortin tulkinta",
     "musicVolume": "Alati muuttuvan, loputtoman ambient-musiikin äänenvoimakkuus",
     "cardBack": "Bauhaus-pakan kortin kääntöpuoli"
+  },
+  "presskit": {
+    "openLabel": "PressKit · Tecno Tarotin lehdistömateriaalit",
+    "title": "Lehdistöpaketti",
+    "subtitle": "Tecno Tarotin lehdistömateriaalit ladattavaksi.",
+    "zipLabel": "Lataa koko .zip-tiedosto",
+    "zipMeta": "Lehdistöpaketin PDF-tiedostot 30 kielellä · ~3,2 Mt",
+    "currentLabel": "Lehdistöpaketin PDF tällä kielellä",
+    "langsTitle": "Lehdistöpaketin PDF kielittäin"
   }
 }

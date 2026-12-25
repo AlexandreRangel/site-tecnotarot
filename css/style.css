@@ -5562,3 +5562,200 @@ html[dir="rtl"] .world-head-actions .world-modal-close { left: auto; right: auto
     margin-inline: auto;
   }
 }
+
+/* ==========================================================================
+   PressKit button (beside "Around the world") + PressKit modal — 25/12/2026
+   ========================================================================== */
+.author-world-row {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.author-world-row .presskit-btn .world-globe-label {
+  letter-spacing: 0.03em;
+}
+
+.presskit-panel {
+  width: min(640px, 100%);
+  padding: clamp(1.1rem, 3vw, 1.8rem);
+}
+.presskit-head {
+  margin-bottom: 0.35rem;
+}
+.presskit-close {
+  position: relative;
+  top: auto;
+  inset-inline-end: auto;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.presskit-subtitle {
+  margin: 0 0 1rem;
+  color: var(--cream-muted);
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+}
+.presskit-zip {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 193, 77, 0.55);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 193, 77, 0.16), transparent 60%),
+    rgba(28, 22, 68, 0.85);
+  color: var(--cream);
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.presskit-zip:hover,
+.presskit-zip:focus-visible {
+  border-color: var(--gold);
+  box-shadow: 0 0 18px rgba(255, 193, 77, 0.25);
+}
+.presskit-dl-icon {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  color: var(--gold);
+}
+.presskit-zip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.presskit-zip-label {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--gold);
+}
+.presskit-zip-meta {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--cream-muted);
+}
+.presskit-current {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  margin-top: 0.7rem;
+  padding: 0.65rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 193, 77, 0.28);
+  background: rgba(28, 22, 68, 0.6);
+  color: var(--cream);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.presskit-current:hover,
+.presskit-current:focus-visible {
+  border-color: var(--gold);
+  background: rgba(255, 193, 77, 0.1);
+}
+.presskit-current-label {
+  font-size: 0.9rem;
+  color: var(--cream);
+}
+.presskit-current-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.presskit-fallback {
+  font-weight: 400;
+  color: var(--cream-muted);
+}
+.presskit-ext {
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.05rem 0.35rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 193, 77, 0.35);
+  color: rgba(255, 193, 77, 0.85);
+}
+.presskit-langs-title {
+  margin: 1.1rem 0 0.55rem;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--cream-muted);
+}
+.presskit-langs-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.presskit-lang {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 34px;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 193, 77, 0.22);
+  background: rgba(28, 22, 68, 0.7);
+  color: var(--cream-muted);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.presskit-lang > span:first-of-type {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.presskit-lang .presskit-ext {
+  margin-inline-start: auto;
+}
+.presskit-lang:hover,
+.presskit-lang:focus-visible {
+  border-color: var(--gold);
+  color: var(--cream);
+  background: rgba(255, 193, 77, 0.12);
+}
+.presskit-lang[aria-current="true"] {
+  border-color: rgba(255, 193, 77, 0.7);
+  color: var(--cream);
+}
+.presskit-media {
+  margin-top: 0.9rem;
+}
+@media (max-width: 640px) {
+  .presskit-langs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 360px) {
+  .presskit-lang {
+    padding: 0.3rem 0.45rem;
+    font-size: 0.76rem;
+  }
+  .presskit-lang .presskit-ext {
+    display: none;
+  }
+}

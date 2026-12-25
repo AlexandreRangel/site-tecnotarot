@@ -190,5 +190,14 @@
     "cardReading": "कार्ड रीडिंग",
     "musicVolume": "निरंतर बदलते अनंत एम्बिएंट संगीत का वॉल्यूम",
     "cardBack": "Bauhaus डेक के कार्ड का पिछला भाग"
+  },
+  "presskit": {
+    "openLabel": "PressKit · Tecno Tarot की प्रेस सामग्री",
+    "title": "प्रेस किट",
+    "subtitle": "Tecno Tarot की प्रेस सामग्री, डाउनलोड के लिए तैयार।",
+    "zipLabel": "पूरी .zip फ़ाइल डाउनलोड करें",
+    "zipMeta": "30 भाषाओं में प्रेस किट PDF · लगभग 3.2 MB",
+    "currentLabel": "इस भाषा में प्रेस किट PDF",
+    "langsTitle": "भाषा के अनुसार प्रेस किट PDF"
   }
 }

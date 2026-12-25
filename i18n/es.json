@@ -190,5 +190,14 @@
     "cardReading": "Lectura de la carta",
     "musicVolume": "Volumen de la música ambiental infinita en constante transformación",
     "cardBack": "Reverso de carta de la Baraja Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · kit de prensa de Tecno Tarot",
+    "title": "Press Kit",
+    "subtitle": "Materiales de prensa de Tecno Tarot, listos para descargar.",
+    "zipLabel": "Descargar el .zip completo",
+    "zipMeta": "PDF del Press Kit en 30 idiomas · ~3,2 MB",
+    "currentLabel": "PDF del Press Kit en este idioma",
+    "langsTitle": "PDF del Press Kit por idioma"
   }
 }

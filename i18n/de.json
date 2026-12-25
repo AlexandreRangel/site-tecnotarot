@@ -190,5 +190,14 @@
     "cardReading": "Kartendeutung",
     "musicVolume": "Lautstärke der endlosen Ambient-Musik im stetigen Wandel",
     "cardBack": "Kartenrückseite des Bauhaus-Decks"
+  },
+  "presskit": {
+    "openLabel": "PressKit · Pressemappe von Tecno Tarot",
+    "title": "Pressemappe",
+    "subtitle": "Pressematerial zu Tecno Tarot zum Herunterladen.",
+    "zipLabel": "Das komplette .zip herunterladen",
+    "zipMeta": "Pressemappe-PDFs in 30 Sprachen · ~3,2 MB",
+    "currentLabel": "Pressemappe-PDF in dieser Sprache",
+    "langsTitle": "Pressemappe-PDF nach Sprache"
   }
 }

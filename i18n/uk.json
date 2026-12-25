@@ -190,5 +190,14 @@
     "cardReading": "Тлумачення карти",
     "musicVolume": "Гучність нескінченної ембієнт-музики, що постійно змінюється",
     "cardBack": "Зворот карти з колоди Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · матеріали для преси Tecno Tarot",
+    "title": "Прес-кит",
+    "subtitle": "Матеріали для преси про Tecno Tarot, готові до завантаження.",
+    "zipLabel": "Завантажити повний архів .zip",
+    "zipMeta": "PDF прес-кита 30 мовами · ~3,2 МБ",
+    "currentLabel": "PDF прес-кита цією мовою",
+    "langsTitle": "PDF прес-кита за мовами"
   }
 }

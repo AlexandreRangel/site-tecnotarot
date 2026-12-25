@@ -190,5 +190,14 @@
     "cardReading": "Odczyt karty",
     "musicVolume": "Głośność niekończącej się, stale zmieniającej się muzyki ambient",
     "cardBack": "Rewers karty z talii Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · materiały prasowe Tecno Tarot",
+    "title": "Zestaw prasowy",
+    "subtitle": "Materiały prasowe Tecno Tarot, gotowe do pobrania.",
+    "zipLabel": "Pobierz pełny plik .zip",
+    "zipMeta": "Pliki PDF zestawu prasowego w 30 językach · ~3,2 MB",
+    "currentLabel": "PDF zestawu prasowego w tym języku",
+    "langsTitle": "PDF zestawu prasowego według języka"
   }
 }

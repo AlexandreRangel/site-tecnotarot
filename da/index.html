@@ -70,7 +70,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261224-mys85">
+  <link rel="stylesheet" href="/css/style.css?v=20261225-mys86">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -797,6 +797,16 @@ iOS, Android, Mac og Windows.</a>
             </svg>
             <span class="world-globe-label" data-i18n="footer.whosUsing">Verden over</span>
           </button>
+          <button type="button" class="world-globe-btn presskit-btn" id="presskit-btn" aria-haspopup="dialog" aria-controls="presskit-modal"
+                  data-i18n-aria="presskit.openLabel" aria-label="PressKit · pressemateriale om Tecno Tarot"
+                  data-i18n-title="presskit.openLabel" title="PressKit · pressemateriale om Tecno Tarot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H15l5 5v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/>
+              <path d="M14.5 4v5.5H20"/>
+              <path d="M8 13h8M8 16.5h5"/>
+            </svg>
+            <span class="world-globe-label" lang="en" dir="ltr">PressKit</span>
+          </button>
           </div>
         </div>
       </section>
@@ -819,6 +829,60 @@ iOS, Android, Mac og Windows.</a>
     </footer>
   </div>
 
+
+  <!-- PressKit modal: press kit PDFs (30 languages) on media.tecnotarot.com (Cloudflare R2), 25/12/2026 -->
+  <div class="world-modal presskit-modal" id="presskit-modal" hidden>
+    <div class="world-modal-backdrop" data-presskit-close></div>
+    <div class="world-modal-panel presskit-panel" role="dialog" aria-modal="true" aria-labelledby="presskit-modal-title" tabindex="-1">
+      <div class="world-modal-head presskit-head">
+        <h2 id="presskit-modal-title" data-i18n="presskit.title">Pressemappe</h2>
+        <button type="button" class="world-modal-close presskit-close" id="presskit-close-btn" data-presskit-close data-i18n-aria="world.close" aria-label="Luk">&times;</button>
+      </div>
+      <p class="presskit-subtitle" data-i18n="presskit.subtitle">Pressemateriale om Tecno Tarot, klar til download.</p>
+      <a class="presskit-zip" id="presskit-zip" href="https://media.tecnotarot.com/press-kit/zips/press-kit-tecno-tarot-30-idiomas-pdfs.zip" target="_blank" rel="noopener">
+        <svg class="presskit-dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/></svg>
+        <span class="presskit-zip-text"><span class="presskit-zip-label" data-i18n="presskit.zipLabel">Download den komplette .zip</span><span class="presskit-zip-meta"><span data-i18n="presskit.zipMeta">Pressemappe-PDF'er på 30 sprog · ~3,2 MB</span> <span class="presskit-ext" aria-hidden="true">ZIP</span></span></span>
+      </a>
+      <a class="presskit-current" id="presskit-current" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-da.pdf" target="_blank" rel="noopener" hreflang="da" data-presskit-slug="da">
+        <span class="presskit-current-label" data-i18n="presskit.currentLabel">Pressemappe-PDF på dette sprog</span>
+        <span class="presskit-current-name"><img class="wl-flag" id="presskit-current-flag" src="/assets/flags/dk.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"><span id="presskit-current-lang" lang="da">Dansk</span><span class="presskit-fallback" id="presskit-current-fallback" lang="en" hidden>(English)</span><span class="presskit-ext" aria-hidden="true">PDF</span></span>
+      </a>
+      <!-- Full media zips per language (press-kit-tecno-tarot-<lang>.zip): add slugs to data/presskit.json "mediaZipLangs" and rebuild. -->
+      <h3 class="presskit-langs-title" id="presskit-langs-title" data-i18n="presskit.langsTitle">Pressemappe-PDF efter sprog</h3>
+      <ul class="presskit-langs-grid" aria-labelledby="presskit-langs-title">
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-en.pdf" target="_blank" rel="noopener" hreflang="en" lang="en" data-presskit-lang="en"><img class="wl-flag" src="/assets/flags/us.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>English</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-pt-br.pdf" target="_blank" rel="noopener" hreflang="pt-BR" lang="pt-BR" data-presskit-lang="pt-br"><img class="wl-flag" src="/assets/flags/br.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Português (Brasil)</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-es.pdf" target="_blank" rel="noopener" hreflang="es" lang="es" data-presskit-lang="es"><img class="wl-flag" src="/assets/flags/es.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Español</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-fr.pdf" target="_blank" rel="noopener" hreflang="fr" lang="fr" data-presskit-lang="fr"><img class="wl-flag" src="/assets/flags/fr.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Français</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-de.pdf" target="_blank" rel="noopener" hreflang="de" lang="de" data-presskit-lang="de"><img class="wl-flag" src="/assets/flags/de.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Deutsch</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-it.pdf" target="_blank" rel="noopener" hreflang="it" lang="it" data-presskit-lang="it"><img class="wl-flag" src="/assets/flags/it.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Italiano</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-nl.pdf" target="_blank" rel="noopener" hreflang="nl" lang="nl" data-presskit-lang="nl"><img class="wl-flag" src="/assets/flags/nl.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Nederlands</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-ru.pdf" target="_blank" rel="noopener" hreflang="ru" lang="ru" data-presskit-lang="ru"><img class="wl-flag" src="/assets/flags/ru.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Русский</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-ja.pdf" target="_blank" rel="noopener" hreflang="ja" lang="ja" data-presskit-lang="ja"><img class="wl-flag" src="/assets/flags/jp.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>日本語</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-ko.pdf" target="_blank" rel="noopener" hreflang="ko" lang="ko" data-presskit-lang="ko"><img class="wl-flag" src="/assets/flags/kr.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>한국어</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-zh-hans.pdf" target="_blank" rel="noopener" hreflang="zh-Hans" lang="zh-Hans" data-presskit-lang="zh-hans"><img class="wl-flag" src="/assets/flags/cn.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>简体中文</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-zh-hant.pdf" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant" data-presskit-lang="zh-hant"><img class="wl-flag" src="/assets/flags/tw.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>繁體中文</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-ar.pdf" target="_blank" rel="noopener" hreflang="ar" lang="ar" data-presskit-lang="ar"><img class="wl-flag" src="/assets/flags/sa.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>العربية</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-tr.pdf" target="_blank" rel="noopener" hreflang="tr" lang="tr" data-presskit-lang="tr"><img class="wl-flag" src="/assets/flags/tr.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Türkçe</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-pl.pdf" target="_blank" rel="noopener" hreflang="pl" lang="pl" data-presskit-lang="pl"><img class="wl-flag" src="/assets/flags/pl.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Polski</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-cs.pdf" target="_blank" rel="noopener" hreflang="cs" lang="cs" data-presskit-lang="cs"><img class="wl-flag" src="/assets/flags/cz.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Čeština</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-da.pdf" target="_blank" rel="noopener" hreflang="da" lang="da" data-presskit-lang="da" aria-current="true"><img class="wl-flag" src="/assets/flags/dk.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Dansk</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-el.pdf" target="_blank" rel="noopener" hreflang="el" lang="el" data-presskit-lang="el"><img class="wl-flag" src="/assets/flags/gr.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Ελληνικά</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-fi.pdf" target="_blank" rel="noopener" hreflang="fi" lang="fi" data-presskit-lang="fi"><img class="wl-flag" src="/assets/flags/fi.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Suomi</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-he.pdf" target="_blank" rel="noopener" hreflang="he" lang="he" data-presskit-lang="he"><img class="wl-flag" src="/assets/flags/il.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>עברית</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-hi.pdf" target="_blank" rel="noopener" hreflang="hi" lang="hi" data-presskit-lang="hi"><img class="wl-flag" src="/assets/flags/in.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>हिन्दी</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-hu.pdf" target="_blank" rel="noopener" hreflang="hu" lang="hu" data-presskit-lang="hu"><img class="wl-flag" src="/assets/flags/hu.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Magyar</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-id.pdf" target="_blank" rel="noopener" hreflang="id" lang="id" data-presskit-lang="id"><img class="wl-flag" src="/assets/flags/id.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Bahasa Indonesia</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-ms.pdf" target="_blank" rel="noopener" hreflang="ms" lang="ms" data-presskit-lang="ms"><img class="wl-flag" src="/assets/flags/my.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Bahasa Melayu</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-nb.pdf" target="_blank" rel="noopener" hreflang="nb" lang="nb" data-presskit-lang="nb"><img class="wl-flag" src="/assets/flags/no.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Norsk bokmål</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-ro.pdf" target="_blank" rel="noopener" hreflang="ro" lang="ro" data-presskit-lang="ro"><img class="wl-flag" src="/assets/flags/ro.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Română</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-sv.pdf" target="_blank" rel="noopener" hreflang="sv" lang="sv" data-presskit-lang="sv"><img class="wl-flag" src="/assets/flags/se.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Svenska</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-th.pdf" target="_blank" rel="noopener" hreflang="th" lang="th" data-presskit-lang="th"><img class="wl-flag" src="/assets/flags/th.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>ไทย</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-uk.pdf" target="_blank" rel="noopener" hreflang="uk" lang="uk" data-presskit-lang="uk"><img class="wl-flag" src="/assets/flags/ua.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Українська</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+        <li><a class="presskit-lang" href="https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-vi.pdf" target="_blank" rel="noopener" hreflang="vi" lang="vi" data-presskit-lang="vi"><img class="wl-flag" src="/assets/flags/vn.svg" alt="" width="16" height="12" decoding="async" loading="lazy" aria-hidden="true"><span>Tiếng Việt</span><span class="presskit-ext" aria-hidden="true">PDF</span></a></li>
+      </ul>
+    </div>
+  </div>
 
   <!-- World map modal: aggregated visits by country across the 30 languages -->
   <div class="world-modal" id="world-modal" hidden>
@@ -856,7 +920,7 @@ iOS, Android, Mac og Windows.</a>
 
   <script src="/js/starfield.js" defer></script>
   <script src="/js/daily-starfield.js" defer></script>
-  <script src="/js/i18n.js?v=20261224-mys85" defer></script>
+  <script src="/js/i18n.js?v=20261225-mys86" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js" defer></script>
   <script src="/js/daily-draw.js?v=20261222-mys72" defer></script>
@@ -864,6 +928,7 @@ iOS, Android, Mac og Windows.</a>
   <script src="/js/audio.js?v=20261222-mys72" defer></script>
   <script src="/js/decks-catalog.js?v=20261223-mys73b" defer></script>
   <script src="/js/world-map.js?v=20261223-mys82" defer></script>
+  <script src="/js/presskit.js?v=20261225-mys86" defer></script>
   <script src="/js/langs-popup.js?v=20261221-mys43b" defer></script>
   <script src="/js/waitlist.js?v=20261222-mys72" defer></script>
   <script src="/js/main.js?v=20261222-mys72" defer></script>

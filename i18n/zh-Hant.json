@@ -190,5 +190,14 @@
     "cardReading": "牌卡解讀",
     "musicVolume": "不斷變化的無盡環境音樂音量",
     "cardBack": "Bauhaus 牌組牌卡背面"
+  },
+  "presskit": {
+    "openLabel": "PressKit · Tecno Tarot 媒體資料",
+    "title": "新聞資料包",
+    "subtitle": "Tecno Tarot 的媒體資料，可供下載。",
+    "zipLabel": "下載完整的 .zip",
+    "zipMeta": "30 種語言的新聞資料包 PDF · 約 3.2 MB",
+    "currentLabel": "本語言的新聞資料包 PDF",
+    "langsTitle": "按語言查看新聞資料包 PDF"
   }
 }

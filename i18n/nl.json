@@ -190,5 +190,14 @@
     "cardReading": "Kaartduiding",
     "musicVolume": "Volume van de eindeloze, steeds veranderende ambient muziek",
     "cardBack": "Achterkant van een kaart uit het Bauhaus-deck"
+  },
+  "presskit": {
+    "openLabel": "PressKit · persmateriaal van Tecno Tarot",
+    "title": "Perskit",
+    "subtitle": "Persmateriaal van Tecno Tarot, klaar om te downloaden.",
+    "zipLabel": "Download het volledige .zip-bestand",
+    "zipMeta": "Perskit-pdf's in 30 talen · ~3,2 MB",
+    "currentLabel": "Perskit-pdf in deze taal",
+    "langsTitle": "Perskit-pdf per taal"
   }
 }

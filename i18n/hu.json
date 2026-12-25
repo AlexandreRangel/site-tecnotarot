@@ -190,5 +190,14 @@
     "cardReading": "A lap olvasata",
     "musicVolume": "A folyamatosan változó, végtelen ambient zene hangereje",
     "cardBack": "A Bauhaus pakli egyik lapjának hátoldala"
+  },
+  "presskit": {
+    "openLabel": "PressKit · a Tecno Tarot sajtóanyagai",
+    "title": "Sajtócsomag",
+    "subtitle": "A Tecno Tarot sajtóanyagai, letöltésre készen.",
+    "zipLabel": "A teljes .zip letöltése",
+    "zipMeta": "Sajtócsomag PDF-ek 30 nyelven · ~3,2 MB",
+    "currentLabel": "Sajtócsomag PDF ezen a nyelven",
+    "langsTitle": "Sajtócsomag PDF nyelvek szerint"
   }
 }

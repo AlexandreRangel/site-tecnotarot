@@ -190,5 +190,14 @@
     "cardReading": "Leitura da carta",
     "musicVolume": "Volume da música ambiente infinita em constante transformação",
     "cardBack": "Verso da carta do Baralho Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · kit de imprensa do Tecno Tarot",
+    "title": "Press Kit",
+    "subtitle": "Materiais de imprensa do Tecno Tarot, prontos para baixar.",
+    "zipLabel": "Baixar o .zip completo",
+    "zipMeta": "PDFs do Press Kit em 30 idiomas · ~3,2 MB",
+    "currentLabel": "PDF do Press Kit neste idioma",
+    "langsTitle": "PDF do Press Kit por idioma"
   }
 }

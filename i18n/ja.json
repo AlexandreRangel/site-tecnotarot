@@ -190,5 +190,14 @@
     "cardReading": "カードのリーディング",
     "musicVolume": "絶えず変化し続ける終わりのないアンビエント音楽の音量",
     "cardBack": "Bauhaus デッキのカードの裏面"
+  },
+  "presskit": {
+    "openLabel": "PressKit · Tecno Tarotの報道用資料",
+    "title": "プレスキット",
+    "subtitle": "Tecno Tarotの報道用資料をダウンロードできます。",
+    "zipLabel": "完全な.zipをダウンロード",
+    "zipMeta": "30言語のプレスキットPDF · 約3.2 MB",
+    "currentLabel": "この言語のプレスキットPDF",
+    "langsTitle": "言語別プレスキットPDF"
   }
 }

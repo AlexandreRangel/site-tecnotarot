@@ -190,5 +190,14 @@
     "cardReading": "Bacaan kad",
     "musicVolume": "Kelantangan muzik ambien tanpa penghujung yang sentiasa berubah",
     "cardBack": "Belakang kad Dek Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · bahan akhbar Tecno Tarot",
+    "title": "Kit akhbar",
+    "subtitle": "Bahan akhbar Tecno Tarot, sedia untuk dimuat turun.",
+    "zipLabel": "Muat turun fail .zip lengkap",
+    "zipMeta": "PDF kit akhbar dalam 30 bahasa · ~3,2 MB",
+    "currentLabel": "PDF kit akhbar dalam bahasa ini",
+    "langsTitle": "PDF kit akhbar mengikut bahasa"
   }
 }

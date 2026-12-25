@@ -190,5 +190,14 @@
     "cardReading": "Kart okuması",
     "musicVolume": "Sürekli değişen, sonsuz ambient müzik ses düzeyi",
     "cardBack": "Bauhaus Destesi kart arkası"
+  },
+  "presskit": {
+    "openLabel": "PressKit · Tecno Tarot basın materyalleri",
+    "title": "Basın kiti",
+    "subtitle": "Tecno Tarot basın materyalleri, indirmeye hazır.",
+    "zipLabel": "Eksiksiz .zip dosyasını indir",
+    "zipMeta": "30 dilde basın kiti PDF'leri · ~3,2 MB",
+    "currentLabel": "Bu dildeki basın kiti PDF'si",
+    "langsTitle": "Dile göre basın kiti PDF'si"
   }
 }
