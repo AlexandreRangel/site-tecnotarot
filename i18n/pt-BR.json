@@ -1,14 +1,14 @@
 {
   "seo": {
-    "title": "Tecno Tarot — App de Tarô Grátis 3D e Carta do Dia",
-    "description": "Aplicativo de tarô gratuito com cartas 3D em paralaxe, carta do dia e música ambiente infinita em constante transformação. Um tarô de artista — sem anúncios e sem assinatura.",
+    "title": "Tecno Tarot: App de Tarô Grátis 3D e Carta do Dia",
+    "description": "Aplicativo de tarô gratuito com cartas 3D em paralaxe, carta do dia e música ambiente infinita em constante transformação. Um tarô de artista, sem anúncios e sem assinatura.",
     "keywords": "app de tarô, aplicativo de tarô grátis, tarô offline, carta do dia tarô, leitura de tarô, tarô 3D, tarô Bauhaus, música ambiente infinita em constante transformação, tarô de artista, Tecno Tarot, Alexandre Rangel, aplicativo de tarot grátis, app de tarot, Techno Tarot",
-    "ogTitle": "Tecno Tarot — App de Tarô 3D e Música Ambiente Infinita em Constante Transformação",
-    "ogDescription": "Um tarô de artista para iOS, Android, Mac e Windows. App gratuito, sem anúncios e sem assinatura — cartas 3D em paralaxe e música ambiente infinita em constante transformação.",
-    "ogImageAlt": "Tecno Tarot — cartas de tarô 3D em paralaxe: Bauhaus, Deusas de Gaia e Alien"
+    "ogTitle": "Tecno Tarot: App de Tarô 3D e Música Ambiente Infinita em Constante Transformação",
+    "ogDescription": "Um tarô de artista para iOS, Android, Mac e Windows. App gratuito, sem anúncios e sem assinatura, com cartas 3D em paralaxe e música ambiente infinita em constante transformação.",
+    "ogImageAlt": "Tecno Tarot: cartas de tarô 3D em paralaxe (Bauhaus, Deusas de Gaia e Alien)"
   },
   "meta": {
-    "title": "Tecno Tarot — Um tarô de artista com paralaxe 3D e música ambiente infinita em constante transformação",
+    "title": "Tecno Tarot: Um tarô de artista com paralaxe 3D e música ambiente infinita em constante transformação",
     "description": "Tecno Tarot: um tarô de artista para celular e desktop pelo pioneiro da arte computacional Alexandre Rangel. App gratuito, sem anúncios e sem assinatura. Cartas em parallax 3D e música ambiente infinita em constante transformação."
   },
   "nav": {
@@ -41,7 +41,7 @@
     "title": "Toda carta tem profundidade",
     "subtitle": "Cada carta é feita de camadas separadas. Mova o cursor ou o dedo sobre ela e veja a profundidade aparecer. Leituras em 30 idiomas.",
     "gyroEnable": "Ativar giroscópio do celular",
-    "gyroActive": "Giroscópio ativo — incline o celular",
+    "gyroActive": "Giroscópio ativo: incline o celular",
     "gyroHint": "Passe o cursor ou arraste qualquer carta para sentir a profundidade",
     "cardBauhausTag": "Baralho incluso",
     "cardBauhausDesc": "Baralho Bauhaus · Incluso no app",
@@ -71,12 +71,12 @@
   "sound": {
     "eyebrow": "TRILHA SONORA INFINITA",
     "title": "Música ambiente infinita em constante transformação e áudio espacial",
-    "subtitle": "Composição original de Alexandre Rangel — música ambiente infinita em constante transformação que nunca se repete, criada em tempo real para cada deck e para o clima do momento. O áudio espacial envolve o ambiente mesmo nos alto-falantes do celular ou computador, sem precisar de fones.",
+    "subtitle": "Composição original de Alexandre Rangel: música ambiente infinita em constante transformação que nunca se repete, criada em tempo real para cada deck e para o clima do momento. O áudio espacial envolve o ambiente mesmo nos alto-falantes do celular ou computador, sem precisar de fones.",
     "playLive": "Ouvir a música do baralho Bauhaus",
     "stopLive": "Pausar a música do baralho Bauhaus",
-    "liveStatusIdle": "Pronto — clique para tocar a paisagem sonora Bauhaus ao vivo",
+    "liveStatusIdle": "Pronto: clique para tocar a paisagem sonora Bauhaus ao vivo",
     "liveStatusPlaying": "Tocando ao vivo em Web Audio…",
-    "spatialNote": "Campo estéreo espacial — toca com clareza nos alto-falantes, sem precisar de fone."
+    "spatialNote": "Campo estéreo espacial: toca com clareza nos alto-falantes, sem precisar de fone."
   },
   "decks": {
     "eyebrow": "COLEÇÃO EXPANSÍVEL",
@@ -148,7 +148,7 @@
     "openLabel": "Tecno Tarot pelo mundo · 30 idiomas",
     "close": "Fechar",
     "title": "Ao Redor do Mundo",
-    "launchNote": "Recém-lançado — as visitas agregadas por país e pelos nossos 30 idiomas vão aparecer aqui conforme os leitores chegarem.",
+    "launchNote": "Recém-lançado: as visitas agregadas por país e pelos nossos 30 idiomas vão aparecer aqui conforme os leitores chegarem.",
     "hint": "Escolha um idioma para destacar países",
     "langsLabel": "Idiomas",
     "privacyNote": "Mostrando apenas totais agregados por país e idioma, nenhum dado pessoal, nenhum endereço IP.",
@@ -184,7 +184,7 @@
     "selectLanguage": "Selecionar idioma",
     "appHighlights": "Destaques do aplicativo",
     "showcaseBauhaus": "Carta 3D em paralaxe do Baralho Bauhaus",
-    "showcaseGoddesses": "Carta 3D em paralaxe de Deusas da Natureza",
+    "showcaseGoddesses": "Carta 3D em paralaxe do Baralho Deusas de Gaia",
     "dailyDeck": "Tirar sua carta do dia do Baralho Bauhaus",
     "dailyDrawn": "Sua carta 3D em paralaxe tirada do Baralho Bauhaus",
     "cardReading": "Leitura da carta",

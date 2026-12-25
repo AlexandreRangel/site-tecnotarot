@@ -1,15 +1,15 @@
 {
   "seo": {
-    "title": "Tecno Tarot — ilmainen 3D-tarot-sovellus ja päivän tarotkortti",
-    "description": "Ilmainen tarot-sovellus: 3D-parallaksikortit, päivän tarotkortti ja alati muuttuva, loputon ambient-musiikki. Taiteilijan tarot – ei mainoksia, ei tilausta.",
-    "keywords": "tarot-sovellus, ilmainen tarot-sovellus, tarot offline, päivän tarotkortti, päivän tarot, 3D-tarot, tarotkortin nosto, tarot-tulkinta, Bauhaus-tarot, meditatiivinen tarot, alati muuttuva, loputon ambient-musiikki, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot — ilmainen 3D-tarot-sovellus ja alati muuttuva, loputon ambient-musiikki",
-    "ogDescription": "Taiteilijan tarot iOS:lle, Androidille, Macille ja Windowsille. Ilmainen sovellus ilman mainoksia ja tilausta – 3D-parallaksikortit ja alati muuttuva, loputon ambient-musiikki.",
-    "ogImageAlt": "Tecno Tarot — 3D-parallaksitarotkortit: Bauhaus, Gaian jumalattaret ja Alien-pakka"
+    "title": "Tecno Tarot — Ilmainen 3D-tarot-sovellus, Päivän Kortti & Musiikki",
+    "description": "Ilmainen tarot-sovellus, jossa on 3D-parallaksikortit, päivän tarotkortti ja alati muuttuva, loputon ambient-musiikki. Taiteilijan tarot — ei mainoksia, ei tilausta.",
+    "keywords": "tarot-sovellus, ilmainen tarot-sovellus, offline-tarot, päivän tarotkortti, 3D-tarot, tarot-sovellus, Bauhaus-tarot, alati muuttuva loputon ambient-musiikki, taiteilijan tarot, Tecno Tarot, Alexandre Rangel, Techno Tarot, tarot-sovellus lataus, ilmainen tarot-sovellus androidille, ilmainen tarot-sovellus iphonelle, offline-tarot-sovellus",
+    "ogTitle": "Tecno Tarot — Ilmainen 3D-parallaksi-tarot & Alati Muuttuva Loputon Ambient-musiikki",
+    "ogDescription": "Taiteilijan tarot iOS:lle, Androidille, Macille ja Windowsille. Ilmainen sovellus, ei mainoksia, ei tilausta — 3D-parallaksikortit ja alati muuttuva loputon ambient-musiikki.",
+    "ogImageAlt": "Tecno Tarot — Bauhaus, luonnon jumalattaret ja Alien 3D-parallaksikortit"
   },
   "meta": {
-    "title": "Tecno Tarot — taiteilijan tarot, 3D-parallaksi ja alati muuttuva, loputon ambient-musiikki",
-    "description": "Tecno Tarot: taiteilijan tarot puhelimelle ja tietokoneelle, tekijänä laskennallisen taiteen edelläkävijä Alexandre Rangel. Ilmainen sovellus, ei mainoksia, ei tilausta. 3D-parallaksikortit ja alati muuttuva, loputon ambient-musiikki."
+    "title": "Tecno Tarot — Taiteilijan tarot 3D-parallaksilla & alati muuttuvalla loputtomalla ambient-musiikilla",
+    "description": "Tecno Tarot: taiteilijan tarot puhelimelle ja tietokoneelle, tekijänä laskennallisen taiteen pioneeri Alexandre Rangel. Ilmainen sovellus, ei mainoksia, ei tilausta. 3D-parallaksikortit ja alati muuttuva loputon ambient-musiikki."
   },
   "nav": {
     "showcase": "3D-parallaksi",
@@ -25,31 +25,31 @@
   "hero": {
     "eyebrow": "INTERAKTIIVINEN TAITEILIJAN TAROT",
     "title": "Tecno Tarot",
-    "lead": "Liikuta korttia, niin se avautuu 3D-kerroksiksi. Jokainen pakka soittaa omaa alati muuttuvaa, loputonta ambient-musiikkiaan. Tietokonetaiteen pioneerin Alexandre Rangelin sovellus, johon sisältyy kolme täyttä 78 kortin pakkaa.",
+    "lead": "Liikuta korttia ja se avautuu 3D-kerroksiksi. Jokaisella pakalla on oma alati muuttuva loputon ambient-musiikkinsa. Sovellus laskennallisen taiteen pioneeri Alexandre Rangelilta — mukana kolme täyttä 78 kortin pakkaa.",
     "ctaDownload": "Lataa sovellus",
     "ctaDraw": "Nosta kortti nyt",
     "ctaShowcase": "Tutustu 3D-pakkoihin",
     "badgeFree": "Ilmainen sovellus",
     "badgeNoAds": "Ei mainoksia",
     "badgeNoSub": "Ei tilausta",
-    "dlPanelTitle": "Saapuu 1. tammikuuta 2027 · Ilmainen puhelimella ja tietokoneella",
+    "dlPanelTitle": "Saatavilla 1. tammikuuta 2027 · Ilmainen puhelimella ja tietokoneella",
     "logoPlay": "Toista animoitu hiukkaslogo",
     "logoPause": "Keskeytä animoitu hiukkaslogo"
   },
   "showcase": {
-    "eyebrow": "SOVELLUKSEN MOOTTORI LIVENÄ",
-    "title": "Jokaisella kortilla on syvyyttä",
-    "subtitle": "Jokainen kortti on rakennettu erillisistä kerroksista. Liikuta kohdistinta tai sormea sen päällä ja katso, kuinka syvyys tulee esiin. Tulkinnat 30 kielelle.",
+    "eyebrow": "SOVELLUKSEN LIVE-MOOTTORI",
+    "title": "Jokaisella kortilla on syvyys",
+    "subtitle": "Jokainen kortti rakentuu erillisistä kerroksista. Liikuta osoitinta tai sormea kortin päällä ja syvyys avautuu. Tulkinnat 30 kielellä.",
     "gyroEnable": "Ota puhelimen gyroskooppi käyttöön",
-    "gyroActive": "Gyroskooppi päällä – kallista puhelinta",
-    "gyroHint": "Vie osoitin kortin päälle tai vedä sitä, niin tunnet sen syvyystasot",
-    "cardBauhausTag": "Sisältyy sovellukseen",
+    "gyroActive": "Gyroskooppi käytössä — kallista puhelinta",
+    "gyroHint": "Vie osoitin tai vedä korttia, niin tunnet sen syvyystasot",
+    "cardBauhausTag": "Sisältyvä pakka",
     "cardBauhausDesc": "Bauhaus-pakka · Sisältyy sovellukseen",
-    "cardGaiaTag": "Sisältyy sovellukseen",
+    "cardGaiaTag": "Sisältyvä pakka",
     "cardGaiaDesc": "Luonnon jumalattaret -pakka · Sisältyy sovellukseen",
     "cardAlienTag": "Lisäpakka",
     "cardAlienDesc": "Eksobotaanisia kerroksia Alien-pakasta",
-    "langsPhrase": "30 kielelle",
+    "langsPhrase": "30 kielellä",
     "langsColLanguage": "Kieli",
     "langsColUsers": "Maailmalla"
   },
@@ -57,88 +57,88 @@
     "eyebrow": "KOKEILE NYT",
     "title": "Nosta päivän korttisi",
     "subtitle": "Kaikki Bauhaus-pakan 78 korttia ovat pöydällä. Nosta yksi ja lue se tässä.",
-    "backPrompt": "Napauta pakkaa, niin päivän Bauhaus-kortti paljastuu",
+    "backPrompt": "Napauta pakkaa paljastaaksesi tämän päivän Bauhaus-kortin",
     "drawButton": "Nosta päivän korttini",
     "drawnBadge": "Päivän kortti",
     "limitNotice": "Olet jo nostanut päivän verkkokorttisi.",
     "teaserCtaTitle": "Haluatko koko tulkinnan?",
-    "teaserCtaBody": "Jatka sovelluksessa: jokaisen kortin täysi tulkinta, rajattomat nostot ja historia kaikista nostamistasi korteista.",
+    "teaserCtaBody": "Jatka sovelluksessa: täysi tulkinta jokaiselle kortille, rajattomat nostot ja historia kaikista nostamistasi korteista.",
     "teaserCtaButton": "Lataa koko sovellus",
     "majorArcana": "Suuret arkaanat",
     "minorArcana": "Pienet arkaanat",
     "tiltHint": "Liikuta osoitinta, napauta tai klikkaa ja tutki 3D-kerroksia"
   },
   "sound": {
-    "eyebrow": "LOPUTON AMBIENT-ÄÄNIRAITA",
-    "title": "Alati muuttuva, loputon ambient-musiikki ja tilaääni",
-    "subtitle": "Alexandre Rangelin alkuperäinen sävellys – alati muuttuva, loputon ambient-musiikki, joka ei koskaan toistu ja muotoutuu reaaliajassa kunkin pakan ja hetken tunnelman mukaan. Tilaääni soi lämpimästi myös puhelimen ja kannettavan kaiuttimista ilman kuulokkeita.",
+    "eyebrow": "LOPUTON AMBIENT-ÄÄNIMAISEMA",
+    "title": "Alati muuttuva loputon ambient-musiikki & tilaääni",
+    "subtitle": "Alexandre Rangelin alkuperäissävellys — alati muuttuva loputon ambient-musiikki, joka ei koskaan toistu, muotoutuu reaaliajassa jokaisen pakan ja hetken tunnelman mukaan. Tilallinen ääni täyttää tilan lämpimästi myös puhelimen ja kannettavan kaiuttimista ilman kuulokkeita.",
     "playLive": "Kuuntele Bauhaus-pakan musiikkia",
     "stopLive": "Keskeytä Bauhaus-pakan musiikki",
-    "liveStatusIdle": "Valmis – klikkaa ja luo Bauhaus-äänimaisema livenä",
-    "liveStatusPlaying": "Luodaan livenä Web Audiolla…",
-    "spatialNote": "Tilallinen stereokenttä – soi selkeästi kaiuttimista, kuulokkeita ei tarvita."
+    "liveStatusIdle": "Valmis — klikkaa soittaaksesi Bauhaus-äänimaiseman livenä",
+    "liveStatusPlaying": "Toistetaan livenä Web Audiolla…",
+    "spatialNote": "Tilallinen stereokenttä — soi selkeästi kaiuttimista, kuulokkeita ei tarvita."
   },
   "decks": {
-    "eyebrow": "LAAJENEVA KOKOELMA",
+    "eyebrow": "LAAJENNETTAVA KOKOELMA",
     "title": "Kolme pakkaa sisältyy. Uusia maailmoja kerättäväksi.",
-    "subtitle": "Aloita kolmella täydellä pakalla. Kun haluat toisen maailman, osta vain se pakka, joka kutsuu sinua, sovelluksessa.",
+    "subtitle": "Aloita kolmella täydellä pakalla. Kun haluat uuden maailman, osta vain se pakka, joka kutsuu sinua, suoraan sovelluksessa.",
     "tierIncluded": "Ilmaiset pakat sovelluksessa",
-    "tierIncludedSub": "Käytettävissä offline heti, kun asennat Tecno Tarot -sovelluksen.",
+    "tierIncludedSub": "Käytettävissä offline heti, kun asennat Tecno Tarotin.",
     "tierReleased": "Ostettavat lisäpakat",
-    "tierReleasedSub": "Alkuperäisiä 78 kortin maailmoja omalla 3D-parallaksillaan ja loputtomilla ambient-ääniraidoillaan.",
+    "tierReleasedSub": "Alkuperäisiä 78 kortin maailmoja omalla 3D-parallaksilla ja loputtomalla ambient-ääniraidalla.",
     "tierUpcoming": "Seuraava pakkajulkaisu",
     "chineseRelease": "1. tammikuuta 2027",
     "cardsCount": "78 korttia",
-    "previewPlay": "Kuuntele musiikkia",
+    "previewPlay": "Kuuntele musiikkinäyte",
     "previewPause": "Keskeytä näyte",
     "liveEngineTag": "Web Audio livenä yllä",
-    "appleUniversal": "Apple-laitteilla lisäpakkojen osto on universaali: sama ostos toimii iPhonessa, iPadissa ja Macissa."
+    "appleUniversal": "Apple-laitteilla lisäpakkojen ostot ovat universaaleja iPhonelle, iPadille ja Macille."
   },
   "advantages": {
-    "eyebrow": "MIKSI LATAA",
+    "eyebrow": "MIKSI LADATA",
     "title": "Täällä yksi kortti. Sovelluksessa koko pöytä.",
-    "subtitle": "Rajattomat nostot, täydet tulkinnat ja koko kokoelmasi, myös offline-tilassa.",
+    "subtitle": "Rajattomat nostot, täydet tulkinnat ja koko kokoelmasi — myös ilman verkkoyhteyttä.",
     "items": [
       {
-        "title": "Rajattomat päivittäiset vedot",
-        "body": "Vedä päivittäin niin monta korttia kuin haluat kaikista omistamistasi pakoista ilman päivärajaa."
+        "title": "Rajattomat päivittäiset nostot",
+        "body": "Nosta niin monta korttia kuin haluat joka päivä kaikista omistamistasi pakoista, ilman päivärajaa."
       },
       {
         "title": "Useita tarotlevityksiä",
-        "body": "Yksi kortti, kolmen kortin levitykset, teemalevitykset ja historia jokaisesta vetämästäsi kortista."
+        "body": "Yksi kortti, kolmen kortin levitykset, teemalliset asetelmat ja historia jokaisesta nostamastasi kortista."
       },
       {
-        "title": "Puhelimen oma gyroskooppi 3D:nä",
-        "body": "Laitteen omat liikeanturit siirtävät jokaista kerrosta sulavasti, kun kallistat puhelinta."
+        "title": "Aito puhelimen gyroskooppi 3D:ssä",
+        "body": "Laitteen liikeanturit liikuttavat jokaista kerrosta sulavasti, kun kallistat puhelinta."
       },
       {
-        "title": "Täydelliset pakat ja täydet tulkinnat",
+        "title": "Täydet pakat & koko tulkinta",
         "body": "Lue monitasoinen tulkinta kaikille 78 kortille 30 kielellä."
       },
       {
-        "title": "100 % offline ja yksityinen",
-        "body": "Toimii lentokoneessa ja verkon ulkopuolella. Ei mainoksia, ei seurantaa, ei tilausmaksuja."
+        "title": "100 % offline & yksityinen",
+        "body": "Toimii lentokoneessa ja ilman verkkoa. Ei mainoksia, ei seurantaa, ei tilausta."
       },
       {
-        "title": "Pakkoja kerättäväksi",
+        "title": "Pakat kerättäväksi",
         "body": "Lisää uusia pakkoja kertamaksulla suoraan sovelluksessa."
       }
     ],
     "comingSoonBanner": "1. tammikuuta 2027\niOS:lle, Androidille, Macille ja Windowsille.",
-    "algorithmTitle": "Eksklusiivinen korttien valinta-algoritmi",
-    "algorithmText": "Nosto, joka liittyy hetkeesi. Tecno Tarotin yksinomainen algoritmi yhdistää tietoja, kuten syntymäaikasi, kuun vaiheen, tarkan kellonajan ja puhelimen gyroskoopin. Kaikki käsitellään laitteellasi."
+    "algorithmTitle": "Eksklusiivinen korttivalinta-algoritmi",
+    "algorithmText": "Nosto, joka liittyy hetkeesi. Tecno Tarotin oma algoritmi yhdistää signaaleja, kuten syntymäaikasi, kuun vaiheen, tarkan ajan ja puhelimen gyroskoopin. Kaikki käsitellään laitteellasi."
   },
   "author": {
-    "eyebrow": "TEKIJÄ",
+    "eyebrow": "TEKIJYYS",
     "title": "Alexandre Rangel",
-    "bio1": "Tietokonetaiteen pioneeri, ohjelmistokeksijä ja Tecno Tarotin luoja.",
-    "bio2": "Kehittänyt Brasíliassa Quase-Cinema Lab, itsenäinen studio, joka on omistautunut runollisille käyttöliittymille, audiovisuaalisille soittimille ja interaktiivisille ohjelmistoille.",
+    "bio1": "Laskennallisen taiteen pioneeri, ohjelmistokeksijä ja Tecno Tarotin luoja.",
+    "bio2": "Kehitetty Brasíliassa Quase-Cinema Labissa, itsenäisessä studiossa, joka on omistautunut runollisille käyttöliittymille, audiovisuaalisille instrumenteille ja interaktiivisille ohjelmistoille.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
-    "followTitle": "Seuraa Tecno Tarot -projektia"
+    "followTitle": "Seuraa Tecno Tarotia"
   },
   "footer": {
-    "support": "Tuki ja media",
+    "support": "Tuki & Media",
     "privacy": "Tietosuojakäytäntö",
     "rights": "© Quase-Cinema Lab LTDA",
     "whosUsing": "Maailmalla",
@@ -148,10 +148,10 @@
     "openLabel": "Tecno Tarot maailmalla · 30 kieltä",
     "close": "Sulje",
     "title": "Ympäri maailmaa",
-    "launchNote": "Juuri julkaistu – maakohtaiset yhteenlasketut käynnit kaikilla 30 kielellämme näkyvät täällä, kun lukijoita saapuu.",
-    "hint": "Valitse kieli korostaaksesi sen maat",
+    "launchNote": "Juuri julkaistu — maakohtaiset ja kielikohtaiset yhteenlasketut käynnit näkyvät täällä, kun lukijoita saapuu.",
+    "hint": "Valitse kieli korostaaksesi maat",
     "langsLabel": "Kielet",
-    "privacyNote": "Näyttäen vain maiden ja kielten yhteenlasketut määrät, ei henkilötietoja, ei IP-osoitteita.",
+    "privacyNote": "Näytetään vain maiden ja kielten yhteenlasketut määrät, ei henkilötietoja, ei IP-osoitteita.",
     "totalVisits": "käyntiä",
     "countriesReached": "maata mukana",
     "languagesCount": "kieltä",
@@ -162,45 +162,45 @@
     "countriesReachedOne": "maa mukana",
     "countriesLabelOne": "maa",
     "visitsLabelOne": "käynti",
-    "whatsNewPrefix": "Uudet:",
+    "whatsNewPrefix": "Uutta:",
     "whatsNewMore": "+{n} lisää",
     "playLabel": "Toista aikajana",
     "pauseLabel": "Keskeytä aikajana"
   },
   "waitlist": {
-    "title": "Lähetä minulle sähköpostia julkaisupäivänä",
+    "title": "Lähetä minulle sähköposti julkaisupäivänä",
     "emailLabel": "Sähköpostiosoitteesi",
     "nameLabel": "Nimesi (valinnainen)",
-    "langLabel": "Sähköpostien kieli",
+    "langLabel": "Sähköpostin kieli",
     "submit": "Liity listalle",
     "sending": "Lähetetään...",
-    "consent": "Saat ilmoituksen 1. tammikuuta julkaisusta ja uutisia, kun uusia Tecno Tarot -pakkoja tulee. Ei roskapostia, peruutus yhdellä napsautuksella.",
-    "success": "Valmista! Vahvista tilauksesi sähköpostistasi.",
+    "consent": "Saat ilmoituksen 1. tammikuuta julkaisusta ja uutisia uusista Tecno Tarot -pakoista. Ei roskapostia, peruutus yhdellä klikkauksella.",
+    "success": "Olet mukana! Tarkista sähköpostisi ja vahvista tilaus.",
     "invalidEmail": "Anna kelvollinen sähköpostiosoite."
   },
   "a11y": {
     "home": "Tecno Tarot -etusivu",
-    "primaryNav": "Päänavigointi",
+    "primaryNav": "Päänavigaatio",
     "selectLanguage": "Valitse kieli",
     "appHighlights": "Sovelluksen kohokohdat",
     "showcaseBauhaus": "Bauhaus-pakan 3D-parallaksikortti",
     "showcaseGoddesses": "Luonnon jumalattaret -pakan 3D-parallaksikortti",
-    "dailyDeck": "Nosta päivän korttisi Bauhaus-pakasta",
+    "dailyDeck": "Nosta päivän Bauhaus-tarotkorttisi",
     "dailyDrawn": "Nostamasi Bauhaus-pakan 3D-parallaksikortti",
     "cardReading": "Kortin tulkinta",
-    "musicVolume": "Alati muuttuvan, loputtoman ambient-musiikin äänenvoimakkuus",
-    "cardBack": "Bauhaus-pakan kortin kääntöpuoli"
+    "musicVolume": "Alati muuttuvan loputtoman ambient-musiikin äänenvoimakkuus",
+    "cardBack": "Bauhaus-pakan kortin tausta"
   },
   "presskit": {
-    "openLabel": "PressKit · Tecno Tarotin lehdistömateriaalit",
+    "openLabel": "PressKit · Tecno Tarot lehdistömateriaali",
     "title": "Lehdistöpaketti",
-    "subtitle": "Tecno Tarotin lehdistömateriaalit ladattavaksi.",
-    "zipLabel": "Lataa koko .zip-tiedosto",
-    "zipMeta": "Lehdistöpaketin PDF-tiedostot 30 kielellä · ~3,2 Mt",
+    "subtitle": "Tecno Tarot -lehdistömateriaalit ladattavaksi.",
+    "zipLabel": "Lataa koko .zip",
+    "zipMeta": "Lehdistöpaketin PDF:t 30 kielellä · ~3,2 Mt",
     "currentLabel": "Lehdistöpaketin PDF tällä kielellä",
     "langsTitle": "Lehdistöpaketin PDF kielittäin",
-    "mediaCurrentLabel": "Koko lehdistöpaketti tällä kielellä",
-    "mediaTitle": "Koko lehdistöpaketti kielittäin",
+    "mediaCurrentLabel": "Koko mediapaketti tällä kielellä",
+    "mediaTitle": "Koko mediapaketti kielittäin",
     "mediaDesc": "PDF + 3 pystysuuntaista 9:16-videota äänellä · ~233 Mt"
   }
 }

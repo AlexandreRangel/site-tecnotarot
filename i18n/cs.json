@@ -1,15 +1,15 @@
 {
   "seo": {
-    "title": "Tecno Tarot — 3D tarot zdarma, karta dne a ambientní hudba",
-    "description": "Tarot aplikace zdarma: 3D karty s paralaxou, tarotová karta dne a nekonečná, neustále se proměňující ambientní hudba. Tarot umělce — bez reklam a bez předplatného.",
-    "keywords": "tarot aplikace, tarot zdarma, výklad karet zdarma, tarot offline, karta dne, tarotová karta dne, 3D tarot, výklad tarotu aplikace, Bauhaus tarot, meditační ambientní hudba, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot — 3D tarot aplikace zdarma a nekonečná, neustále se proměňující ambientní hudba",
-    "ogDescription": "Tarot umělce pro iOS, Android, Mac a Windows. Aplikace zdarma, bez reklam a předplatného — 3D karty s paralaxou a nekonečná, neustále se proměňující ambientní hudba.",
-    "ogImageAlt": "Tecno Tarot — 3D tarotové karty s paralaxou: Bauhaus, Bohyně Gaii a Mimozemská sada"
+    "title": "Tecno Tarot — Bezplatná 3D tarotová aplikace, karta dne a proměnlivá ambientní hudba",
+    "description": "Bezplatná tarotová aplikace s 3D kartami v paralaxe, kartou dne a nekonečnou, stále se proměňující ambientní hudbou. Tarot pro rozjímání — bez reklam, bez předplatného.",
+    "keywords": "tarotová aplikace, tarot zdarma, offline tarot, karta dne, 3D tarot, tarotový výklad, Bauhaus tarot, nekonečná proměnlivá ambientní hudba, umělecký tarot, Tecno Tarot, Alexandre Rangel, Techno Tarot, stažení tarotové aplikace, tarot zdarma pro android, tarot zdarma pro iphone, offline tarotová aplikace",
+    "ogTitle": "Tecno Tarot — Bezplatná 3D tarotová aplikace s paralaxou a nekonečnou proměnlivou ambientní hudbou",
+    "ogDescription": "Umělecký tarot pro iOS, Android, Mac a Windows. Zdarma, bez reklam, bez předplatného — 3D karty v paralaxe a nekonečná, stále se proměňující ambientní hudba.",
+    "ogImageAlt": "Tecno Tarot — Bauhaus, Bohyně přírody a Mimozemské 3D tarotové karty v paralaxe"
   },
   "meta": {
-    "title": "Tecno Tarot — tarot umělce s 3D paralaxou a nekonečnou, neustále se proměňující ambientní hudbou",
-    "description": "Tecno Tarot: tarot umělce pro telefon i počítač, který vytvořil Alexandre Rangel, průkopník počítačového umění. Aplikace zdarma, bez reklam a předplatného. 3D karty s paralaxou a nekonečná, neustále se proměňující ambientní hudba."
+    "title": "Tecno Tarot — Umělecký tarot s 3D paralaxou a nekonečnou proměnlivou ambientní hudbou",
+    "description": "Tecno Tarot: umělecký tarot pro mobil i počítač od průkopníka počítačového umění Alexandre Rangela. Zdarma, bez reklam, bez předplatného. 3D karty v paralaxe a nekonečná, stále se proměňující ambientní hudba."
   },
   "nav": {
     "showcase": "3D paralaxa",
@@ -23,101 +23,101 @@
     "skip_to_content": "Přeskočit na obsah"
   },
   "hero": {
-    "eyebrow": "INTERAKTIVNÍ TAROT UMĚLCE",
+    "eyebrow": "INTERAKTIVNÍ UMĚLECKÝ TAROT",
     "title": "Tecno Tarot",
-    "lead": "Pohněte kartou a ona se otevře do 3D vrstev. Každá sada hraje vlastní nekonečnou, neustále se proměňující ambientní hudbu. Aplikace od průkopníka počítačového umění Alexandre Rangela se třemi kompletními sadami po 78 kartách v ceně.",
+    "lead": "Pohybem karty se otevřou její 3D vrstvy. Každá sada přináší svou vlastní nekonečnou, stále se proměňující ambientní hudbu. Aplikace od průkopníka počítačového umění Alexandre Rangela, obsahuje tři kompletní sady po 78 kartách.",
     "ctaDownload": "Stáhnout aplikaci",
-    "ctaDraw": "Vytáhnout kartu hned teď",
-    "ctaShowcase": "Prozkoumat 3D sady karet",
+    "ctaDraw": "Vytáhnout kartu nyní",
+    "ctaShowcase": "Prozkoumat 3D sady",
     "badgeFree": "Aplikace zdarma",
     "badgeNoAds": "Bez reklam",
     "badgeNoSub": "Bez předplatného",
-    "dlPanelTitle": "Vychází 1. ledna 2027 · Zdarma v telefonu i počítači",
-    "logoPlay": "Spustit animované částicové logo",
+    "dlPanelTitle": "Vychází 1. ledna 2027 · Zdarma pro mobil i počítač",
+    "logoPlay": "Přehrát animované částicové logo",
     "logoPause": "Pozastavit animované částicové logo"
   },
   "showcase": {
-    "eyebrow": "ŽIVÝ ENGINE PŘÍMO Z APLIKACE",
+    "eyebrow": "ŽIVÉ JÁDRO APLIKACE",
     "title": "Každá karta má hloubku",
-    "subtitle": "Každá karta je složena z oddělených vrstev. Přejeďte po ní kurzorem nebo prstem a sledujte, jak se hloubka objevuje. Výklady ve 30 jazycích.",
+    "subtitle": "Každá karta je tvořena oddělenými vrstvami. Pohybujte kurzorem nebo prstem a sledujte, jak se hloubka odhaluje. Výklady ve 30 jazycích.",
     "gyroEnable": "Zapnout gyroskop telefonu",
-    "gyroActive": "Gyroskop je aktivní — nakloňte telefon",
-    "gyroHint": "Najeďte na kartu nebo ji táhněte a vnímejte její hloubkové plány",
+    "gyroActive": "Gyroskop aktivní — nakloňte telefon",
+    "gyroHint": "Přejeďte nebo táhněte kartou a vnímejte její prostorové vrstvy",
     "cardBauhausTag": "Sada v aplikaci",
     "cardBauhausDesc": "Sada Bauhaus · Součást aplikace",
     "cardGaiaTag": "Sada v aplikaci",
     "cardGaiaDesc": "Sada Bohyně přírody · Součást aplikace",
     "cardAlienTag": "Volitelná sada",
     "cardAlienDesc": "Exobotanické vrstvy z Mimozemské sady",
-    "langsPhrase": "30 jazycích",
+    "langsPhrase": "30 jazyků",
     "langsColLanguage": "Jazyk",
-    "langsColUsers": "Ve světě"
+    "langsColUsers": "Po celém světě"
   },
   "daily": {
-    "eyebrow": "VYZKOUŠEJTE HNED",
+    "eyebrow": "VYZKOUŠEJTE NYNÍ",
     "title": "Vytáhněte si kartu dne",
-    "subtitle": "Všech 78 karet sady Bauhaus leží na stole. Vytáhněte jednu a přečtěte si ji přímo zde.",
+    "subtitle": "Všech 78 karet sady Bauhaus je na stole. Vytáhněte jednu a přečtěte si ji přímo zde.",
     "backPrompt": "Klepněte na sadu a odhalte dnešní kartu Bauhaus",
     "drawButton": "Vytáhnout kartu dne",
     "drawnBadge": "Dnešní karta",
-    "limitNotice": "Dnešní webovou kartu už máte.",
-    "teaserCtaTitle": "Chcete celý výklad?",
-    "teaserCtaBody": "Pokračujte v aplikaci: úplný výklad každé karty, neomezené tahy a historie všeho, co vytáhnete.",
-    "teaserCtaButton": "Stáhnout kompletní aplikaci",
+    "limitNotice": "Dnešní webovou kartu jste již vytáhli.",
+    "teaserCtaTitle": "Chcete úplný výklad?",
+    "teaserCtaBody": "Pokračujte v aplikaci: kompletní výklad ke každé kartě, neomezené tahy a historie všeho, co vytáhnete.",
+    "teaserCtaButton": "Stáhnout celou aplikaci",
     "majorArcana": "Velká arkána",
     "minorArcana": "Malá arkána",
-    "tiltHint": "Pohněte kurzorem, klepněte nebo klikněte a prozkoumejte 3D vrstvy"
+    "tiltHint": "Pohybujte kurzorem, klepněte nebo klikněte a prozkoumejte 3D vrstvy"
   },
   "sound": {
-    "eyebrow": "NEKONEČNÝ AMBIENTNÍ SOUNDTRACK",
-    "title": "Nekonečná, neustále se proměňující ambientní hudba a prostorový zvuk",
-    "subtitle": "Originální kompozice Alexandra Rangela — nekonečná, neustále se proměňující ambientní hudba, která se nikdy neopakuje a vzniká v reálném čase podle každé sady karet a nálady okamžiku. Prostorový zvuk zní vřele i z reproduktorů telefonu a notebooku, bez sluchátek.",
-    "playLive": "Poslechnout si hudbu sady Bauhaus",
+    "eyebrow": "NEKONEČNÁ AMBIENTNÍ HUDBA",
+    "title": "Nekonečná, stále se proměňující ambientní hudba a prostorový zvuk",
+    "subtitle": "Originální skladba od Alexandre Rangela — nekonečná, stále se proměňující ambientní hudba, která se nikdy neopakuje, vzniká v reálném čase podle sady a nálady okamžiku. Prostorový zvuk naplní místnost i z reproduktorů telefonu nebo notebooku, bez sluchátek.",
+    "playLive": "Poslechnout hudbu sady Bauhaus",
     "stopLive": "Pozastavit hudbu sady Bauhaus",
-    "liveStatusIdle": "Připraveno — klikněte a vytvořte živou zvukovou krajinu Bauhaus",
-    "liveStatusPlaying": "Živě přehráváno ve Web Audio…",
-    "spatialNote": "Prostorové stereo pole — zní zřetelně i z reproduktorů, sluchátka nejsou potřeba."
+    "liveStatusIdle": "Připraveno — klikněte pro živou zvukovou krajinu Bauhaus",
+    "liveStatusPlaying": "Přehrává se živě ve Web Audio…",
+    "spatialNote": "Prostorové stereo — zní jasně i z reproduktorů, sluchátka nejsou potřeba."
   },
   "decks": {
     "eyebrow": "ROZŠIŘITELNÁ KOLEKCE",
-    "title": "Tři sady v ceně. Nové světy ke sbírání.",
-    "subtitle": "Začněte se třemi kompletními sadami. Až budete chtít jiný svět, kupte si jen tu sadu, která vás zavolá, přímo v aplikaci.",
+    "title": "Tři sady v aplikaci. Nové světy ke sbírání.",
+    "subtitle": "Začněte se třemi kompletními sadami. Kdykoli zatoužíte po novém světě, pořiďte si jen tu sadu, která vás osloví, přímo v aplikaci.",
     "tierIncluded": "Bezplatné sady v aplikaci",
-    "tierIncludedSub": "Připravené offline hned po instalaci Tecno Tarot.",
-    "tierReleased": "Volitelné sady ke koupi",
-    "tierReleasedSub": "Originální světy o 78 kartách s vlastní 3D paralaxou a nekonečnými ambientními soundtracky.",
-    "tierUpcoming": "Další vydání sady",
+    "tierIncludedSub": "Okamžitě dostupné offline po instalaci Tecno Tarot.",
+    "tierReleased": "Volitelné sady k zakoupení",
+    "tierReleasedSub": "Originální světy po 78 kartách s vlastní 3D paralaxou a nekonečnou ambientní hudbou.",
+    "tierUpcoming": "Příští vydání sady",
     "chineseRelease": "1. ledna 2027",
     "cardsCount": "78 karet",
     "previewPlay": "Ukázka hudby",
     "previewPause": "Pozastavit ukázku",
     "liveEngineTag": "Živé Web Audio výše",
-    "appleUniversal": "Na zařízeních Apple zahrnují volitelné sady univerzální nákup pro iPhone, iPad i Mac."
+    "appleUniversal": "Na zařízeních Apple mají volitelné sady univerzální nákup pro iPhone, iPad i Mac."
   },
   "advantages": {
-    "eyebrow": "PROČ SI JI STÁHNOUT",
-    "title": "Tady jedna karta. V aplikaci celý stůl.",
-    "subtitle": "Neomezené tahy, úplné výklady a celá vaše sbírka, i offline.",
+    "eyebrow": "PROČ STÁHNOUT",
+    "title": "Zde jedna karta. V aplikaci celý stůl.",
+    "subtitle": "Neomezené tahy, kompletní výklady a celá vaše sbírka, i offline.",
     "items": [
       {
-        "title": "Neomezené denní tahy karet",
-        "body": "Táhněte si každý den tolik karet, kolik chcete, napříč všemi svými balíčky, bez denního limitu."
+        "title": "Neomezené denní tahy",
+        "body": "Vytahujte si každý den libovolný počet karet ze všech svých sad, bez denního omezení."
       },
       {
-        "title": "Více tarotových rozkladů",
-        "body": "Jedna karta, rozklad o třech kartách, tematická rozložení a historie každé karty, kterou jste si vytáhli."
+        "title": "Různé tarotové rozklady",
+        "body": "Jedna karta, tříkaretní rozklad, tematická schémata a historie všech vašich tahů."
       },
       {
         "title": "Skutečné 3D s gyroskopem telefonu",
-        "body": "Nativní pohybové senzory plynule posouvají každou vrstvu, jakmile telefon nakloníte."
+        "body": "Nativní pohybové senzory plynule posouvají každou vrstvu podle náklonu telefonu."
       },
       {
-        "title": "Kompletní balíčky a celé výklady",
-        "body": "Čtěte úplný víceúrovňový výklad všech 78 karet ve 30 jazycích."
+        "title": "Kompletní sady a celé výklady",
+        "body": "Čtěte kompletní víceúrovňové výklady všech 78 karet ve 30 jazycích."
       },
       {
         "title": "100% offline a soukromé",
-        "body": "Funguje v letadle i mimo civilizaci. Žádné reklamy, žádné sledování, žádné předplatné."
+        "body": "Funguje v letadle i mimo síť. Žádné reklamy, žádné sledování, žádné předplatné."
       },
       {
         "title": "Sady ke sbírání",
@@ -126,13 +126,13 @@
     ],
     "comingSoonBanner": "1. ledna 2027 pro\niOS, Android, Mac a Windows.",
     "algorithmTitle": "Exkluzivní algoritmus výběru karet",
-    "algorithmText": "Tah spojený s vaším okamžikem. Exkluzivní algoritmus Tecno Tarot kombinuje údaje, jako je vaše datum narození, fáze měsíce, přesný čas a gyroskop telefonu. Vše se zpracovává ve vašem zařízení."
+    "algorithmText": "Tah propojený s vaším okamžikem. Exkluzivní algoritmus Tecno Tarot kombinuje signály jako vaše datum narození, fázi měsíce, přesný čas a gyroskop telefonu. Vše se zpracovává přímo ve vašem zařízení."
   },
   "author": {
-    "eyebrow": "TVŮRCE",
+    "eyebrow": "AUTORSTVÍ",
     "title": "Alexandre Rangel",
     "bio1": "Průkopník počítačového umění, vynálezce softwaru a tvůrce Tecno Tarot.",
-    "bio2": "Vzniká v Brasílii ve studiu Quase-Cinema Lab, nezávislém studiu, které se věnuje poetickým rozhraním, audiovizuálním nástrojům a interaktivnímu softwaru.",
+    "bio2": "Vytvořeno v Brasílii studiem Quase-Cinema Lab, nezávislým ateliérem věnovaným poetickým rozhraním, audiovizuálním nástrojům a interaktivnímu softwaru.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "Sledujte Tecno Tarot"
@@ -141,17 +141,17 @@
     "support": "Podpora a média",
     "privacy": "Zásady ochrany osobních údajů",
     "rights": "© Quase-Cinema Lab LTDA",
-    "whosUsing": "Ve světě",
+    "whosUsing": "Po celém světě",
     "note": "Aplikace zdarma pro iOS, Android, Mac a Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot ve světě · 30 jazyků",
+    "openLabel": "Tecno Tarot po celém světě · 30 jazyků",
     "close": "Zavřít",
-    "title": "Kolem světa",
+    "title": "Po celém světě",
     "launchNote": "Právě spuštěno — souhrnné návštěvy podle zemí a ve všech 30 jazycích se zde objeví, jakmile začnou přicházet čtenáři.",
-    "hint": "Vyberte jazyk pro zvýraznění jeho zemí",
+    "hint": "Vyberte jazyk pro zvýraznění zemí",
     "langsLabel": "Jazyky",
-    "privacyNote": "Zobrazujíce pouze souhrnné počty podle zemí a jazyků, žádné osobní údaje, žádné IP adresy.",
+    "privacyNote": "Zobrazujeme pouze souhrnné počty podle zemí a jazyků, žádná osobní data, žádné IP adresy.",
     "totalVisits": "návštěv",
     "countriesReached": "zapojených zemí",
     "languagesCount": "jazyků",
@@ -168,14 +168,14 @@
     "pauseLabel": "Pozastavit časovou osu"
   },
   "waitlist": {
-    "title": "Chci e-mail v den vydání",
+    "title": "Chci e-mail v den spuštění",
     "emailLabel": "Váš e-mail",
     "nameLabel": "Vaše jméno (nepovinné)",
-    "langLabel": "Jazyk e-mailů",
+    "langLabel": "Jazyk e-mailu",
     "submit": "Přidat se na seznam",
     "sending": "Odesílání...",
-    "consent": "Dostávejte upozornění na vydání 1. ledna a novinky, až přijdou nové sady Tecno Tarot. Žádný spam, odhlášení jedním kliknutím.",
-    "success": "Hotovo! Zkontrolujte svůj e-mail a potvrďte odběr.",
+    "consent": "Dostanete upozornění na spuštění 1. ledna a novinky, až dorazí nové sady Tecno Tarot. Žádný spam, odhlášení jedním kliknutím.",
+    "success": "Hotovo! Zkontrolujte svůj e-mail a potvrďte přihlášení.",
     "invalidEmail": "Zadejte platnou e-mailovou adresu."
   },
   "a11y": {
@@ -183,12 +183,12 @@
     "primaryNav": "Hlavní navigace",
     "selectLanguage": "Vybrat jazyk",
     "appHighlights": "Hlavní přednosti aplikace",
-    "showcaseBauhaus": "3D karta s paralaxou ze sady Bauhaus",
-    "showcaseGoddesses": "3D karta s paralaxou ze sady Bohyně přírody",
+    "showcaseBauhaus": "3D karta v paralaxe ze sady Bauhaus",
+    "showcaseGoddesses": "3D karta v paralaxe ze sady Bohyně přírody",
     "dailyDeck": "Vytáhnout kartu dne ze sady Bauhaus",
-    "dailyDrawn": "Vaše vytažená 3D karta s paralaxou ze sady Bauhaus",
+    "dailyDrawn": "Vaše vytažená 3D karta v paralaxe ze sady Bauhaus",
     "cardReading": "Výklad karty",
-    "musicVolume": "Hlasitost nekonečné, neustále se proměňující ambientní hudby",
+    "musicVolume": "Hlasitost nekonečné proměnlivé ambientní hudby",
     "cardBack": "Rub karty ze sady Bauhaus"
   },
   "presskit": {
@@ -201,6 +201,6 @@
     "langsTitle": "PDF tiskové sady podle jazyka",
     "mediaCurrentLabel": "Kompletní tisková sada v tomto jazyce",
     "mediaTitle": "Kompletní tisková sada podle jazyka",
-    "mediaDesc": "PDF + 3 svislá videa 9:16 se zvukem · ~233 MB"
+    "mediaDesc": "PDF + 3 vertikální videa 9:16 se zvukem · ~233 MB"
   }
 }

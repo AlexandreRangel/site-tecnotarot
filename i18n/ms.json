@@ -1,15 +1,15 @@
 {
   "seo": {
-    "title": "Tecno Tarot — Aplikasi Tarot 3D Percuma & Bacaan Kad Harian",
-    "description": "Aplikasi tarot percuma dengan kad 3D paralaks, bacaan kad tarot harian dan muzik ambien tanpa penghujung yang sentiasa berubah. Tarot seniman — tanpa iklan, tanpa langganan.",
-    "keywords": "aplikasi tarot, aplikasi tarot percuma, tarot luar talian, aplikasi tarot offline, kad tarot harian, bacaan tarot harian, tarot 3D, dek tarot Bauhaus, tarot meditasi, muzik ambien tanpa penghujung yang sentiasa berubah, Tecno Tarot, Alexandre Rangel, Techno Tarot",
+    "title": "Tecno Tarot — Aplikasi Tarot 3D Percuma, Kad Harian & Muzik",
+    "description": "Aplikasi tarot percuma dengan kad 3D paralaks, kad tarot harian, dan muzik ambien tanpa penghujung yang sentiasa berubah. Tarot ciptaan seniman — tiada iklan, tiada langganan.",
+    "keywords": "aplikasi tarot, aplikasi tarot percuma, tarot luar talian, kad tarot harian, tarot 3D, aplikasi bacaan tarot, tarot Bauhaus, muzik ambien tanpa penghujung yang sentiasa berubah, tarot seniman, Tecno Tarot, Alexandre Rangel, Techno Tarot, muat turun aplikasi tarot, aplikasi tarot percuma untuk android, aplikasi tarot percuma untuk iphone, aplikasi tarot luar talian",
     "ogTitle": "Tecno Tarot — Aplikasi Tarot 3D Paralaks Percuma & Muzik Ambien Tanpa Penghujung yang Sentiasa Berubah",
-    "ogDescription": "Tarot ciptaan seniman untuk iOS, Android, Mac dan Windows. Aplikasi percuma, tanpa iklan, tanpa langganan — kad 3D paralaks dan muzik ambien tanpa penghujung yang sentiasa berubah.",
-    "ogImageAlt": "Tecno Tarot — kad tarot paralaks 3D: Bauhaus, Dewi-Dewi Gaia dan Dek Alien"
+    "ogDescription": "Tarot ciptaan seniman untuk iOS, Android, Mac dan Windows. Aplikasi percuma, tiada iklan, tiada langganan — kad 3D paralaks dan muzik ambien tanpa penghujung yang sentiasa berubah.",
+    "ogImageAlt": "Tecno Tarot — Bauhaus, Dewi Alam, dan kad tarot 3D paralaks Alien"
   },
   "meta": {
-    "title": "Tecno Tarot — Tarot Ciptaan Seniman dengan 3D Paralaks & Muzik Ambien Tanpa Penghujung yang Sentiasa Berubah",
-    "description": "Tecno Tarot: tarot ciptaan seniman untuk telefon dan komputer oleh perintis seni komputasi Alexandre Rangel. Aplikasi percuma, tanpa iklan, tanpa langganan. Kad 3D paralaks dan muzik ambien tanpa penghujung yang sentiasa berubah."
+    "title": "Tecno Tarot — Tarot Seniman dengan 3D Paralaks & Muzik Ambien Tanpa Penghujung yang Sentiasa Berubah",
+    "description": "Tecno Tarot: tarot ciptaan seniman untuk telefon dan komputer oleh perintis seni komputasi Alexandre Rangel. Aplikasi percuma, tiada iklan, tiada langganan. Kad 3D paralaks dan muzik ambien tanpa penghujung yang sentiasa berubah."
   },
   "nav": {
     "showcase": "3D Paralaks",
@@ -23,101 +23,101 @@
     "skip_to_content": "Langkau ke kandungan"
   },
   "hero": {
-    "eyebrow": "TAROT INTERAKTIF CIPTAAN SENIMAN",
+    "eyebrow": "TAROT INTERAKTIF SENIMAN",
     "title": "Tecno Tarot",
-    "lead": "Gerakkan sekeping kad dan ia terbuka dalam lapisan 3D. Setiap dek memainkan muzik ambien tanpa penghujung yang sentiasa berubah tersendiri. Aplikasi daripada perintis seni komputasi Alexandre Rangel, disertakan dengan tiga dek lengkap 78 kad.",
+    "lead": "Gerakkan sekeping kad dan ia terbuka dalam lapisan 3D. Setiap dek memainkan muzik ambien tanpa penghujung yang sentiasa berubah. Aplikasi oleh perintis seni komputasi Alexandre Rangel, dengan tiga dek lengkap 78 kad disertakan.",
     "ctaDownload": "Muat turun aplikasi",
     "ctaDraw": "Tarik satu kad sekarang",
     "ctaShowcase": "Terokai dek 3D",
     "badgeFree": "Aplikasi percuma",
-    "badgeNoAds": "Tanpa iklan",
-    "badgeNoSub": "Tanpa langganan",
-    "dlPanelTitle": "Hadir pada 1 Januari 2027 · Percuma di telefon dan komputer",
-    "logoPlay": "Mainkan logo zarah beranimasi",
-    "logoPause": "Jeda logo zarah beranimasi"
+    "badgeNoAds": "Tiada iklan",
+    "badgeNoSub": "Tiada langganan",
+    "dlPanelTitle": "Akan tiba 1 Januari 2027 · Percuma di telefon dan komputer",
+    "logoPlay": "Mainkan logo partikel animasi",
+    "logoPause": "Jeda logo partikel animasi"
   },
   "showcase": {
-    "eyebrow": "ENJIN LANGSUNG DARIPADA APLIKASI",
-    "title": "Setiap kad mempunyai kedalaman",
+    "eyebrow": "ENJIN LANGSUNG DARI APLIKASI",
+    "title": "Setiap kad ada kedalaman",
     "subtitle": "Setiap kad dibina daripada lapisan berasingan. Gerakkan kursor atau jari di atasnya dan lihat kedalaman muncul. Bacaan dalam 30 bahasa.",
     "gyroEnable": "Aktifkan giroskop telefon",
     "gyroActive": "Giroskop aktif — condongkan telefon anda",
-    "gyroHint": "Halakan kursor atau seret mana-mana kad untuk merasai satah kedalamannya",
+    "gyroHint": "Arahkan kursor atau seret mana-mana kad untuk merasai lapisan kedalamannya",
     "cardBauhausTag": "Dek Disertakan",
     "cardBauhausDesc": "Dek Bauhaus · Disertakan dalam aplikasi",
     "cardGaiaTag": "Dek Disertakan",
-    "cardGaiaDesc": "Dek Dewi-Dewi Alam · Disertakan dalam aplikasi",
+    "cardGaiaDesc": "Dek Dewi Alam · Disertakan dalam aplikasi",
     "cardAlienTag": "Dek Pilihan",
-    "cardAlienDesc": "Lapisan ekso-botani daripada Dek Alien",
+    "cardAlienDesc": "Lapisan eksobotani dari Dek Alien",
     "langsPhrase": "30 bahasa",
     "langsColLanguage": "Bahasa",
-    "langsColUsers": "Di seluruh dunia"
+    "langsColUsers": "Seluruh dunia"
   },
   "daily": {
     "eyebrow": "CUBA SEKARANG",
-    "title": "Tarik kad anda untuk hari ini",
-    "subtitle": "Kesemua 78 kad Dek Bauhaus berada di atas meja. Tarik satu dan baca di sini.",
+    "title": "Tarik kad harian anda",
+    "subtitle": "Semua 78 kad Dek Bauhaus tersedia di atas meja. Tarik satu dan baca di sini.",
     "backPrompt": "Ketik dek untuk mendedahkan kad Bauhaus hari ini",
     "drawButton": "Tarik kad harian saya",
     "drawnBadge": "Kad hari ini",
-    "limitNotice": "Anda telah menarik kad web harian anda.",
-    "teaserCtaTitle": "Mahukan bacaan yang lengkap?",
-    "teaserCtaBody": "Teruskan dalam aplikasi: bacaan penuh setiap kad, tarikan tanpa had dan sejarah semua kad yang anda tarik.",
-    "teaserCtaButton": "Muat turun aplikasi lengkap",
+    "limitNotice": "Anda telah menarik kad harian web anda.",
+    "teaserCtaTitle": "Mahukan bacaan penuh?",
+    "teaserCtaBody": "Teruskan dalam aplikasi: bacaan penuh setiap kad, cabutan tanpa had dan sejarah semua kad yang anda tarik.",
+    "teaserCtaButton": "Muat turun aplikasi penuh",
     "majorArcana": "Arkana Major",
     "minorArcana": "Arkana Minor",
-    "tiltHint": "Gerakkan penuding, ketik atau klik untuk meneroka lapisan 3D"
+    "tiltHint": "Gerakkan penuding, ketik atau klik untuk teroka lapisan 3D"
   },
   "sound": {
     "eyebrow": "RUNUT BUNYI AMBIEN TANPA PENGHUJUNG",
     "title": "Muzik ambien tanpa penghujung yang sentiasa berubah & audio ruang",
-    "subtitle": "Gubahan asli oleh Alexandre Rangel — muzik ambien tanpa penghujung yang sentiasa berubah, tidak pernah berulang, dan dibentuk secara masa nyata mengikut setiap dek dan suasana ketika itu. Audio ruang kedengaran hangat walaupun melalui pembesar suara telefon dan komputer riba, tanpa fon kepala.",
+    "subtitle": "Gubahan asli oleh Alexandre Rangel — muzik ambien tanpa penghujung yang sentiasa berubah, tidak pernah berulang, dibentuk masa nyata oleh setiap dek dan suasana ketika itu. Audio ruang memenuhi ruang walaupun pada pembesar suara telefon dan komputer riba, tanpa fon kepala.",
     "playLive": "Dengar muzik Dek Bauhaus",
     "stopLive": "Jeda muzik Dek Bauhaus",
-    "liveStatusIdle": "Sedia — klik untuk memainkan landskap bunyi Bauhaus secara langsung",
-    "liveStatusPlaying": "Dimainkan secara langsung dalam Web Audio…",
-    "spatialNote": "Medan stereo ruang — kedengaran jelas melalui pembesar suara, tanpa memerlukan fon kepala."
+    "liveStatusIdle": "Sedia — klik untuk mainkan landskap bunyi Bauhaus secara langsung",
+    "liveStatusPlaying": "Sedang dimainkan secara langsung dalam Web Audio…",
+    "spatialNote": "Medan stereo ruang — jelas di pembesar suara, fon kepala tidak diperlukan."
   },
   "decks": {
     "eyebrow": "KOLEKSI BOLEH DIPERLUAS",
     "title": "Tiga dek disertakan. Dunia baharu untuk dikumpul.",
-    "subtitle": "Mulakan dengan tiga dek lengkap. Apabila anda mahukan dunia lain, beli sahaja dek yang memanggil anda, dalam aplikasi.",
-    "tierIncluded": "Dek percuma dalam aplikasi",
-    "tierIncludedSub": "Sedia digunakan luar talian sebaik sahaja anda memasang Tecno Tarot.",
+    "subtitle": "Mulakan dengan tiga dek lengkap. Bila anda mahukan dunia lain, beli sahaja dek yang menarik anda, dalam aplikasi.",
+    "tierIncluded": "Dek percuma disertakan dalam aplikasi",
+    "tierIncludedSub": "Sedia luar talian sebaik sahaja anda memasang Tecno Tarot.",
     "tierReleased": "Dek pilihan untuk dibeli",
-    "tierReleasedSub": "Dunia 78 kad yang asli dengan 3D paralaks dan runut bunyi ambien tanpa penghujung tersendiri.",
+    "tierReleasedSub": "Dunia 78 kad asli dengan 3D paralaks dan runut bunyi ambien tanpa penghujung tersendiri.",
     "tierUpcoming": "Keluaran dek seterusnya",
     "chineseRelease": "1 Januari 2027",
     "cardsCount": "78 kad",
     "previewPlay": "Dengar muzik",
     "previewPause": "Jeda pratonton",
     "liveEngineTag": "Web Audio langsung di atas",
-    "appleUniversal": "Pada peranti Apple, dek pilihan disertakan dengan pembelian universal merentas iPhone, iPad dan Mac."
+    "appleUniversal": "Pada peranti Apple, dek pilihan termasuk pembelian universal merentas iPhone, iPad dan Mac."
   },
   "advantages": {
     "eyebrow": "MENGAPA MUAT TURUN",
     "title": "Di sini, satu kad. Dalam aplikasi, seluruh meja.",
-    "subtitle": "Tarikan tanpa had, bacaan penuh dan seluruh koleksi anda, walaupun di luar talian.",
+    "subtitle": "Cabutan tanpa had, bacaan penuh dan koleksi anda, walaupun luar talian.",
     "items": [
       {
         "title": "Cabutan harian tanpa had",
-        "body": "Cabut seberapa banyak kad yang anda mahu setiap hari, merentasi setiap dek yang anda miliki, tanpa had harian."
+        "body": "Tarik seberapa banyak kad yang anda mahu setiap hari, merentasi setiap dek yang anda miliki, tanpa had harian."
       },
       {
         "title": "Pelbagai susunan tarot",
-        "body": "Satu kad, susunan tiga kad, susunan bertema, serta sejarah setiap kad yang anda cabut."
+        "body": "Satu kad, susunan tiga kad, susunan bertema, dan sejarah setiap kad yang anda tarik."
       },
       {
         "title": "3D giroskop telefon sebenar",
-        "body": "Penderia gerakan perkakasan asli menggerakkan setiap lapisan dengan lancar apabila anda mencondongkan telefon."
+        "body": "Penderia gerakan asli menggerakkan setiap lapisan dengan lancar apabila anda mencondongkan telefon."
       },
       {
         "title": "Dek lengkap & bacaan penuh",
-        "body": "Baca tafsiran berbilang peringkat yang lengkap untuk kesemua 78 kad dalam 30 bahasa."
+        "body": "Baca tafsiran pelbagai lapisan untuk semua 78 kad dalam 30 bahasa."
       },
       {
         "title": "100% luar talian & peribadi",
-        "body": "Berfungsi di dalam kapal terbang dan di kawasan terpencil. Tiada iklan, tiada penjejakan, tiada langganan."
+        "body": "Berfungsi di dalam kapal terbang dan di luar rangkaian. Tiada iklan, tiada penjejakan, tiada langganan."
       },
       {
         "title": "Dek untuk dikumpul",
@@ -126,13 +126,13 @@
     ],
     "comingSoonBanner": "1 Januari 2027 untuk\niOS, Android, Mac dan Windows.",
     "algorithmTitle": "Algoritma eksklusif pemilihan kad",
-    "algorithmText": "Tarikan yang terikat dengan detik anda. Algoritma eksklusif Tecno Tarot menggabungkan maklumat seperti tarikh lahir anda, fasa bulan, masa yang tepat dan giroskop telefon. Semuanya diproses pada peranti anda."
+    "algorithmText": "Cabutan yang berkait dengan detik anda. Algoritma eksklusif Tecno Tarot menggabungkan isyarat seperti tarikh lahir anda, fasa bulan, masa tepat dan giroskop telefon anda. Semuanya diproses pada peranti anda."
   },
   "author": {
     "eyebrow": "PENCIPTA",
     "title": "Alexandre Rangel",
     "bio1": "Perintis seni komputasi, pencipta perisian dan pencipta Tecno Tarot.",
-    "bio2": "Dibangunkan di Brasília oleh Quase-Cinema Lab, sebuah studio bebas yang menumpukan pada antara muka puitis, instrumen audiovisual dan perisian interaktif.",
+    "bio2": "Dibangunkan di Brasília oleh Quase-Cinema Lab, studio bebas yang didedikasikan untuk antara muka puitis, instrumen audiovisual, dan perisian interaktif.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "Ikuti Tecno Tarot"
@@ -141,17 +141,17 @@
     "support": "Sokongan & Media",
     "privacy": "Dasar Privasi",
     "rights": "© Quase-Cinema Lab LTDA",
-    "whosUsing": "Di seluruh dunia",
+    "whosUsing": "Seluruh dunia",
     "note": "Aplikasi percuma untuk iOS, Android, Mac dan Windows."
   },
   "world": {
     "openLabel": "Tecno Tarot di seluruh dunia · 30 bahasa",
     "close": "Tutup",
-    "title": "Di seluruh dunia",
-    "launchNote": "Baru dilancarkan — jumlah lawatan terkumpul mengikut negara dan merentas 30 bahasa kami akan dipaparkan di sini apabila pembaca mula tiba.",
-    "hint": "Pilih bahasa untuk menyerlahkan negaranya",
+    "title": "Seluruh Dunia",
+    "launchNote": "Baru dilancarkan — jumlah lawatan terkumpul mengikut negara dan 30 bahasa kami akan dipaparkan di sini apabila pembaca tiba.",
+    "hint": "Pilih bahasa untuk sorot negara",
     "langsLabel": "Bahasa",
-    "privacyNote": "Memaparkan hanya jumlah terkumpul mengikut negara dan bahasa, tiada data peribadi, tiada alamat IP.",
+    "privacyNote": "Hanya jumlah terkumpul mengikut negara dan bahasa dipaparkan, tiada data peribadi, tiada alamat IP.",
     "totalVisits": "lawatan",
     "countriesReached": "negara menyertai",
     "languagesCount": "bahasa",
@@ -174,8 +174,8 @@
     "langLabel": "Bahasa e-mel",
     "submit": "Sertai senarai",
     "sending": "Menghantar...",
-    "consent": "Terima makluman pelancaran 1 Januari dan berita apabila dek Tecno Tarot baharu tiba. Tiada spam, nyahlanggan dengan 1 klik.",
-    "success": "Berjaya! Semak e-mel anda untuk mengesahkan langganan.",
+    "consent": "Terima makluman pelancaran 1 Januari dan kemas kini apabila dek Tecno Tarot baharu tiba. Tiada spam, nyahlanggan 1 klik.",
+    "success": "Anda telah disenarai! Sila semak e-mel anda untuk pengesahan langganan.",
     "invalidEmail": "Sila masukkan alamat e-mel yang sah."
   },
   "a11y": {
@@ -183,24 +183,24 @@
     "primaryNav": "Navigasi utama",
     "selectLanguage": "Pilih bahasa",
     "appHighlights": "Sorotan aplikasi",
-    "showcaseBauhaus": "Kad paralaks 3D Dek Bauhaus",
-    "showcaseGoddesses": "Kad paralaks 3D Dewi-Dewi Alam",
-    "dailyDeck": "Tarik kad harian anda daripada Dek Bauhaus",
-    "dailyDrawn": "Kad paralaks 3D yang anda tarik daripada Dek Bauhaus",
+    "showcaseBauhaus": "Kad 3D paralaks Dek Bauhaus",
+    "showcaseGoddesses": "Kad 3D paralaks Dek Dewi Alam",
+    "dailyDeck": "Tarik kad harian anda dari Dek Bauhaus",
+    "dailyDrawn": "Kad 3D paralaks yang anda tarik dari Dek Bauhaus",
     "cardReading": "Bacaan kad",
     "musicVolume": "Kelantangan muzik ambien tanpa penghujung yang sentiasa berubah",
     "cardBack": "Belakang kad Dek Bauhaus"
   },
   "presskit": {
-    "openLabel": "PressKit · bahan akhbar Tecno Tarot",
-    "title": "Kit akhbar",
+    "openLabel": "PressKit · kit akhbar Tecno Tarot",
+    "title": "Kit Akhbar",
     "subtitle": "Bahan akhbar Tecno Tarot, sedia untuk dimuat turun.",
-    "zipLabel": "Muat turun fail .zip lengkap",
-    "zipMeta": "PDF kit akhbar dalam 30 bahasa · ~3,2 MB",
-    "currentLabel": "PDF kit akhbar dalam bahasa ini",
-    "langsTitle": "PDF kit akhbar mengikut bahasa",
-    "mediaCurrentLabel": "Kit akhbar lengkap dalam bahasa ini",
-    "mediaTitle": "Kit akhbar lengkap mengikut bahasa",
+    "zipLabel": "Muat turun .zip lengkap",
+    "zipMeta": "PDF Kit Akhbar dalam 30 bahasa · ~3.2 MB",
+    "currentLabel": "PDF Kit Akhbar dalam bahasa ini",
+    "langsTitle": "PDF Kit Akhbar mengikut bahasa",
+    "mediaCurrentLabel": "Kit media penuh dalam bahasa ini",
+    "mediaTitle": "Kit media penuh mengikut bahasa",
     "mediaDesc": "PDF + 3 video menegak 9:16 dengan bunyi · ~233 MB"
   }
 }

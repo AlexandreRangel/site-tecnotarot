@@ -1,52 +1,52 @@
 {
   "seo": {
-    "title": "Tecno Tarot – Ingyenes 3D tarot app, napi lap és ambient zene",
-    "description": "Ingyenes tarot alkalmazás 3D parallaxos lapokkal, napi tarot kártyahúzással és folyamatosan változó, végtelen ambient zenével. Művészi tarot – reklám és előfizetés nélkül.",
-    "keywords": "tarot app, ingyenes tarot alkalmazás, ingyenes tarot kártya, offline tarot, napi tarot kártya, 3D tarot pakli, tarot kártyavetés app, Bauhaus tarot, meditatív tarot, folyamatosan változó, végtelen ambient zene, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot – Ingyenes 3D parallax tarot app és folyamatosan változó, végtelen ambient zene",
-    "ogDescription": "Egy művész tarotja iOS-re, Androidra, Macre és Windowsra. Ingyenes app reklámok és előfizetés nélkül – 3D parallax lapok és folyamatosan változó, végtelen ambient zene.",
-    "ogImageAlt": "Tecno Tarot — 3D parallax tarotlapok: Bauhaus, Gaia istennői és Alien pakli"
+    "title": "Tecno Tarot — Ingyenes 3D Tarot Alkalmazás, Napi Lap és Végtelen Ambient Zene",
+    "description": "Ingyenes tarot alkalmazás 3D parallax lapokkal, napi tarot húzással és folyamatosan változó, végtelen ambient zenével. Egy művész tarotja — reklám és előfizetés nélkül.",
+    "keywords": "tarot alkalmazás, ingyenes tarot app, offline tarot, napi tarot lap, 3D tarot, tarot olvasás app, Bauhaus tarot, folyamatosan változó végtelen ambient zene, művész tarot, Tecno Tarot, Alexandre Rangel, Techno Tarot, tarot app letöltés, ingyenes tarot app androidra, ingyenes tarot app iphone-ra, offline tarot app",
+    "ogTitle": "Tecno Tarot — Ingyenes 3D Parallax Tarot App & Folyamatosan Változó Végtelen Ambient Zene",
+    "ogDescription": "Egy művész tarotja iOS-re, Androidra, Macre és Windowsra. Ingyenes alkalmazás, reklámok és előfizetés nélkül — 3D parallax lapok és folyamatosan változó, végtelen ambient zene.",
+    "ogImageAlt": "Tecno Tarot — Bauhaus, Természet Istennői és Alien 3D parallax tarotlapok"
   },
   "meta": {
-    "title": "Tecno Tarot – Egy művész tarotja 3D parallaxszal és folyamatosan változó, végtelen ambient zenével",
-    "description": "Tecno Tarot: egy művész tarotja telefonra és számítógépre – Alexandre Rangel, a számítógépes művészet úttörőjének alkotása. Ingyenes app, reklámok és előfizetés nélkül. 3D parallax lapok és folyamatosan változó, végtelen ambient zene."
+    "title": "Tecno Tarot — Egy művész tarotja 3D parallaxszal és folyamatosan változó, végtelen ambient zenével",
+    "description": "Tecno Tarot: egy művész tarotja telefonra és számítógépre Alexandre Rangel, a számítógépes művészet úttörőjétől. Ingyenes alkalmazás, reklámok és előfizetés nélkül. 3D parallax lapok és folyamatosan változó, végtelen ambient zene."
   },
   "nav": {
     "showcase": "3D parallax",
     "dailyDraw": "Napi lap",
     "sound": "Zene",
     "decks": "Paklik",
-    "app": "Miért az app?",
+    "app": "Miért az alkalmazás",
     "author": "A művész",
     "langLabel": "Nyelv",
     "menu_label": "Menü",
     "skip_to_content": "Ugrás a tartalomhoz"
   },
   "hero": {
-    "eyebrow": "EGY MŰVÉSZ INTERAKTÍV TAROTJA",
+    "eyebrow": "EGY INTERAKTÍV MŰVÉSZI TAROT",
     "title": "Tecno Tarot",
-    "lead": "Mozgass meg egy lapot, és 3D rétegekben nyílik meg. Minden pakli a saját folyamatosan változó, végtelen ambient zenéjét játssza. Alexandre Rangel, a számítógépes művészet úttörőjének appja, három teljes, 78 lapos paklival.",
-    "ctaDownload": "Töltsd le az appot",
+    "lead": "Mozgass meg egy lapot, és 3D rétegekre nyílik. Minden pakli a saját folyamatosan változó, végtelen ambient zenéjét játssza. Alexandre Rangel, a számítógépes művészet úttörőjének alkalmazása, három teljes, 78 lapos paklival.",
+    "ctaDownload": "Alkalmazás letöltése",
     "ctaDraw": "Húzz most egy lapot",
     "ctaShowcase": "Fedezd fel a 3D paklikat",
-    "badgeFree": "Ingyenes app",
-    "badgeNoAds": "Reklámok nélkül",
-    "badgeNoSub": "Előfizetés nélkül",
+    "badgeFree": "Ingyenes alkalmazás",
+    "badgeNoAds": "Nincs reklám",
+    "badgeNoSub": "Nincs előfizetés",
     "dlPanelTitle": "Érkezik 2027. január 1-jén · Ingyenes telefonon és számítógépen",
-    "logoPlay": "Az animált részecskelogó lejátszása",
-    "logoPause": "Az animált részecskelogó szüneteltetése"
+    "logoPlay": "Animált részecskelogó lejátszása",
+    "logoPause": "Animált részecskelogó szüneteltetése"
   },
   "showcase": {
     "eyebrow": "ÉLŐ MOTOR AZ ALKALMAZÁSBÓL",
     "title": "Minden lapnak van mélysége",
-    "subtitle": "Minden lap külön rétegekből áll. Mozgasd fölötte a kurzort vagy az ujjad, és nézd, ahogy megjelenik a mélység. Olvasatok 30 nyelven.",
+    "subtitle": "Minden lap külön rétegekből épül fel. Mozgasd fölötte a kurzort vagy az ujjad, és figyeld, ahogy megjelenik a mélység. Olvasatok 30 nyelven.",
     "gyroEnable": "Telefon giroszkópjának bekapcsolása",
-    "gyroActive": "Giroszkóp aktív – döntsd meg a telefonod",
-    "gyroHint": "Vidd fölé a kurzort, vagy húzd meg bármelyik lapot, és érezd a mélységi síkjait",
+    "gyroActive": "Giroszkóp aktív — döntsd meg a telefonod",
+    "gyroHint": "Vidd fölé a kurzort, vagy húzd meg bármelyik lapot, hogy érezd a mélységi síkokat",
     "cardBauhausTag": "Beépített pakli",
-    "cardBauhausDesc": "Bauhaus pakli · Az app része",
+    "cardBauhausDesc": "Bauhaus pakli · Az alkalmazás része",
     "cardGaiaTag": "Beépített pakli",
-    "cardGaiaDesc": "Természet Istennői pakli · Az app része",
+    "cardGaiaDesc": "Természet Istennői pakli · Az alkalmazás része",
     "cardAlienTag": "Választható pakli",
     "cardAlienDesc": "Exobotanikai rétegek az Alien pakliból",
     "langsPhrase": "30 nyelven",
@@ -57,36 +57,36 @@
     "eyebrow": "PRÓBÁLD KI MOST",
     "title": "Húzd ki a nap lapját",
     "subtitle": "A Bauhaus pakli mind a 78 lapja az asztalon van. Húzz egyet, és olvasd el itt.",
-    "backPrompt": "Koppints a paklira, és fedd fel a mai Bauhaus lapot",
+    "backPrompt": "Koppints a paklira, hogy felfedd a mai Bauhaus lapot",
     "drawButton": "Kihúzom a napi lapom",
     "drawnBadge": "A mai lap",
-    "limitNotice": "Ma már kihúztad a napi webes lapodat.",
-    "teaserCtaTitle": "Szeretnéd a teljes értelmezést?",
-    "teaserCtaBody": "Folytasd az appban: minden lap teljes olvasata, korlátlan húzás és az összes húzott lapod előzménye.",
+    "limitNotice": "Már kihúztad a napi webes lapodat.",
+    "teaserCtaTitle": "Szeretnéd a teljes olvasatot?",
+    "teaserCtaBody": "Folytasd az alkalmazásban: minden lap teljes értelmezése, korlátlan húzás és az összes húzott lapod előzménye.",
     "teaserCtaButton": "Töltsd le a teljes alkalmazást",
     "majorArcana": "Nagy Arkánum",
     "minorArcana": "Kis Arkánum",
     "tiltHint": "Mozgasd a mutatót, koppints vagy kattints a 3D rétegek felfedezéséhez"
   },
   "sound": {
-    "eyebrow": "VÉGTELEN AMBIENT HANGSÁV",
-    "title": "Folyamatosan változó, végtelen ambient zene és térhatású hang",
-    "subtitle": "Alexandre Rangel eredeti szerzeménye – folyamatosan változó, végtelen ambient zene, amely soha nem ismétlődik, és valós időben alakul minden paklihoz és a pillanat hangulatához. A térhatású hang meleg tónusban szól telefon és laptop hangszóróin is, fejhallgató nélkül.",
-    "playLive": "A Bauhaus pakli zenéjének meghallgatása",
+    "eyebrow": "VÉGTELEN AMBIENT HANGTÁJ",
+    "title": "Folyamatosan változó, végtelen ambient zene és térbeli hangzás",
+    "subtitle": "Alexandre Rangel eredeti szerzeménye — folyamatosan változó, végtelen ambient zene, amely soha nem ismétlődik, minden paklihoz és a pillanat hangulatához igazodik valós időben. A térbeli hangzás melegen tölti be a teret telefon és laptop hangszóróin is, fejhallgató nélkül.",
+    "playLive": "Hallgasd meg a Bauhaus pakli zenéjét",
     "stopLive": "A Bauhaus pakli zenéjének szüneteltetése",
-    "liveStatusIdle": "Kész – kattints az élő Bauhaus hangtér elindításához",
+    "liveStatusIdle": "Kész — kattints az élő Bauhaus hangtáj elindításához",
     "liveStatusPlaying": "Élő lejátszás Web Audióban…",
-    "spatialNote": "Térhatású sztereó hangtér – hangszórón is tisztán szól, fejhallgató nem szükséges."
+    "spatialNote": "Térbeli sztereó hangtér — hangszórón is tisztán szól, fejhallgató nem szükséges."
   },
   "decks": {
     "eyebrow": "BŐVÍTHETŐ GYŰJTEMÉNY",
     "title": "Három pakli jár hozzá. Új világok gyűjtésre.",
-    "subtitle": "Kezdd három teljes paklival. Ha másik világra vágysz, csak azt a paklit vedd meg az appban, amelyik megszólít.",
+    "subtitle": "Kezdd három teljes paklival. Ha másik világra vágysz, csak azt a paklit vásárold meg az alkalmazáson belül, amelyik megszólít.",
     "tierIncluded": "Ingyenes paklik az alkalmazásban",
-    "tierIncludedSub": "Offline használható, amint telepíted a Tecno Tarot appot.",
-    "tierReleased": "Megvásárolható, választható paklik",
-    "tierReleasedSub": "Eredeti, 78 lapos világok saját 3D parallaxszal és végtelen ambient hangsávokkal.",
-    "tierUpcoming": "Következő pakli",
+    "tierIncludedSub": "Azonnal offline használható, amint telepíted a Tecno Tarot-ot.",
+    "tierReleased": "Választható, megvásárolható paklik",
+    "tierReleasedSub": "Eredeti, 78 lapos világok saját 3D parallaxszal és végtelen ambient hangsávval.",
+    "tierUpcoming": "Következő pakli megjelenése",
     "chineseRelease": "2027. január 1.",
     "cardsCount": "78 lap",
     "previewPlay": "Zenei előzetes",
@@ -96,62 +96,62 @@
   },
   "advantages": {
     "eyebrow": "MIÉRT TÖLTSD LE",
-    "title": "Itt egy lap. Az appban az egész asztal.",
-    "subtitle": "Korlátlan húzás, teljes olvasatok és az egész gyűjteményed, offline is.",
+    "title": "Itt egy lap. Az alkalmazásban az egész asztal.",
+    "subtitle": "Korlátlan húzás, teljes olvasatok és a teljes gyűjteményed, akár offline is.",
     "items": [
       {
         "title": "Korlátlan napi húzások",
         "body": "Húzz annyi lapot naponta, amennyit csak szeretnél, bármelyik paklidból, napi korlát nélkül."
       },
       {
-        "title": "Többféle tarotkirakás",
-        "body": "Egylapos és háromlapos kirakások, tematikus elrendezések, valamint előzmények minden húzott lapról."
+        "title": "Többféle tarot kirakás",
+        "body": "Egylapos, háromlapos kirakások, tematikus elrendezések és minden húzott lapod előzménye."
       },
       {
         "title": "Valódi telefonos giroszkópos 3D",
         "body": "A beépített mozgásérzékelők minden réteget finoman elmozdítanak, ahogy döntöd a telefont."
       },
       {
-        "title": "Teljes paklik és teljes értelmezések",
+        "title": "Teljes paklik és teljes olvasatok",
         "body": "Olvasd el mind a 78 lap többszintű, teljes értelmezését 30 nyelven."
       },
       {
         "title": "100% offline és privát",
-        "body": "Repülőn és térerő nélkül is működik. Nulla hirdetés, nulla nyomkövetés, nulla előfizetés."
+        "body": "Repülőn és térerő nélkül is működik. Nulla reklám, nulla követés, nulla előfizetés."
       },
       {
         "title": "Gyűjthető paklik",
-        "body": "Adj hozzá új paklikat egyszeri vásárlással, közvetlenül az appban."
+        "body": "Új paklik hozzáadása egyszeri vásárlással, közvetlenül az alkalmazásban."
       }
     ],
     "comingSoonBanner": "2027. január 1-jén\niOS-re, Androidra, Macre és Windowsra.",
-    "algorithmTitle": "Exkluzív algoritmus a kártyák kiválasztásához",
-    "algorithmText": "A pillanatodhoz kötött húzás. A Tecno Tarot exkluzív algoritmusa olyan adatokat kombinál, mint a születési dátumod, a holdfázis, a pontos idő és a telefon giroszkópja. Minden a készülékeden dolgozódik fel."
+    "algorithmTitle": "Exkluzív kártyaválasztó algoritmus",
+    "algorithmText": "A húzás a pillanatodhoz kapcsolódik. A Tecno Tarot exkluzív algoritmusa olyan jeleket kombinál, mint a születési dátumod, a holdfázis, a pontos idő és a telefonod giroszkópja. Minden a készülékeden történik."
   },
   "author": {
-    "eyebrow": "AZ ALKOTÓ",
+    "eyebrow": "ALKOTÓ",
     "title": "Alexandre Rangel",
     "bio1": "A számítógépes művészet úttörője, szoftverfeltaláló és a Tecno Tarot alkotója.",
-    "bio2": "Brasíliában fejlesztette a Quase-Cinema Lab, független stúdió, amely költői felületeknek, audiovizuális hangszereknek és interaktív szoftvereknek szenteli munkáját.",
+    "bio2": "Brasíliában fejlesztette a Quase-Cinema Lab, egy független stúdió, amely költői felületeknek, audiovizuális hangszereknek és interaktív szoftvereknek szenteli munkáját.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
-    "followTitle": "Kövesd a Tecno Tarot híreit"
+    "followTitle": "Kövesd a Tecno Tarot-ot"
   },
   "footer": {
     "support": "Támogatás és sajtó",
     "privacy": "Adatvédelmi irányelvek",
     "rights": "© Quase-Cinema Lab LTDA",
     "whosUsing": "A világban",
-    "note": "Ingyenes app iOS-re, Androidra, Macre és Windowsra."
+    "note": "Ingyenes alkalmazás iOS-re, Androidra, Macre és Windowsra."
   },
   "world": {
     "openLabel": "Tecno Tarot a világban · 30 nyelv",
     "close": "Bezárás",
     "title": "A világ körül",
-    "launchNote": "Most indultunk – az országonként és mind a 30 nyelvünkre összesített látogatások itt jelennek meg, ahogy megérkeznek az olvasók.",
-    "hint": "Válassz egy nyelvet az országai kiemeléséhez",
+    "launchNote": "Most indult — az országonként és mind a 30 nyelven összesített látogatások itt jelennek meg, ahogy érkeznek az olvasók.",
+    "hint": "Válassz egy nyelvet az országok kiemeléséhez",
     "langsLabel": "Nyelvek",
-    "privacyNote": "Csak összesített ország- és nyelvi adatokat megjelenítve, személyes adatok és IP-címek nélkül.",
+    "privacyNote": "Csak összesített ország- és nyelvi adatokat mutatunk, személyes adatok és IP-címek nélkül.",
     "totalVisits": "látogatás",
     "countriesReached": "részt vevő ország",
     "languagesCount": "nyelv",
@@ -174,33 +174,33 @@
     "langLabel": "Az e-mailek nyelve",
     "submit": "Feliratkozom a listára",
     "sending": "Küldés...",
-    "consent": "Kapj értesítést a január 1-jei megjelenésről és híreket, amikor új Tecno Tarot paklik érkeznek. Nincs spam, leiratkozás 1 kattintással.",
-    "success": "Kész! Nézd meg az e-mailjeidet a feliratkozás megerősítéséhez.",
-    "invalidEmail": "Adj meg egy érvényes e-mail-címet."
+    "consent": "Értesítést kapsz a január 1-jei megjelenésről és híreket, amikor új Tecno Tarot paklik érkeznek. Nincs spam, egy kattintással leiratkozhatsz.",
+    "success": "Sikeres feliratkozás! Nézd meg az e-mailjeidet a megerősítéshez.",
+    "invalidEmail": "Adj meg érvényes e-mail-címet."
   },
   "a11y": {
     "home": "Tecno Tarot kezdőlap",
     "primaryNav": "Fő navigáció",
     "selectLanguage": "Nyelv kiválasztása",
-    "appHighlights": "Az app kiemelt funkciói",
+    "appHighlights": "Az alkalmazás kiemelt funkciói",
     "showcaseBauhaus": "A Bauhaus pakli 3D parallax lapja",
     "showcaseGoddesses": "A Természet Istennői pakli 3D parallax lapja",
-    "dailyDeck": "Húzd ki a napi lapodat a Bauhaus pakliból",
-    "dailyDrawn": "A Bauhaus pakliból kihúzott 3D parallax lapod",
-    "cardReading": "A lap olvasata",
-    "musicVolume": "A folyamatosan változó, végtelen ambient zene hangereje",
-    "cardBack": "A Bauhaus pakli egyik lapjának hátoldala"
+    "dailyDeck": "Húzd ki a napi Bauhaus tarot lapodat",
+    "dailyDrawn": "A kihúzott Bauhaus 3D parallax lapod",
+    "cardReading": "Lap olvasata",
+    "musicVolume": "Folyamatosan változó, végtelen ambient zene hangereje",
+    "cardBack": "A Bauhaus pakli lapjának hátoldala"
   },
   "presskit": {
-    "openLabel": "PressKit · a Tecno Tarot sajtóanyagai",
+    "openLabel": "PressKit · Tecno Tarot sajtócsomag",
     "title": "Sajtócsomag",
-    "subtitle": "A Tecno Tarot sajtóanyagai, letöltésre készen.",
+    "subtitle": "A Tecno Tarot sajtóanyagai letöltésre készen.",
     "zipLabel": "A teljes .zip letöltése",
     "zipMeta": "Sajtócsomag PDF-ek 30 nyelven · ~3,2 MB",
     "currentLabel": "Sajtócsomag PDF ezen a nyelven",
-    "langsTitle": "Sajtócsomag PDF nyelvek szerint",
+    "langsTitle": "Sajtócsomag PDF nyelvenként",
     "mediaCurrentLabel": "Teljes sajtócsomag ezen a nyelven",
-    "mediaTitle": "Teljes sajtócsomag nyelvek szerint",
+    "mediaTitle": "Teljes sajtócsomag nyelvenként",
     "mediaDesc": "PDF + 3 függőleges 9:16-os videó hanggal · ~233 MB"
   }
 }

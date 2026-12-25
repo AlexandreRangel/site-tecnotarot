@@ -98,7 +98,7 @@ function renderPage(kind, lang) {
   const other = kind === "privacy" ? "support" : "privacy";
   const src = sources[kind];
   const title = code === "pt-BR"
-    ? (kind === "privacy" ? "Política de Privacidade — Tecno Tarot" : "Suporte e Imprensa — Tecno Tarot")
+    ? (kind === "privacy" ? "Política de Privacidade · Tecno Tarot" : "Suporte e Imprensa · Tecno Tarot")
     : L[kind].title;
   let description;
   if (code === "pt-BR") {

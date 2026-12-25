@@ -6,7 +6,7 @@
     "eyebrow": "개인정보 처리방침",
     "h1": "개인정보 처리방침",
     "effective": "<strong>시행일:</strong> 2026년 12월",
-    "intro": "Tecno Tarot은 iOS, Android, Mac, Windows를 위한 비공개 100% 오프라인 아티스트 타로 애플리케이션으로 처음부터 설계되었습니다.",
+    "intro": "Tecno Tarot은 iOS, Android, Mac, Windows를 위한 사적인 100% 오프라인 아티스트 타로 애플리케이션으로 처음부터 설계되었습니다.",
     "hApp": "Tecno Tarot 앱: 데이터 수집 없음",
     "appItems": [
       "당사는 개인 데이터, 리딩 기록 또는 사용 통계를 수집, 저장, 판매하거나 공유하지 않습니다.",
@@ -14,13 +14,13 @@
       "리딩, 환경 설정, 저널 메모는 오직 사용자의 기기에만 저장됩니다."
     ],
     "hPurchases": "스토어에서의 선택적 구매",
-    "purchases": "선택적 덱 구매는 Apple App Store, Google Play 또는 Microsoft Store에서만 처리됩니다. Quase-Cinema Lab은 사용자의 결제 정보를 절대 받지 않습니다.",
+    "purchases": "선택적 덱 구매는 Apple App Store, Google Play 또는 Microsoft Store에서만 처리됩니다. Quase-Cinema Lab은 결제 정보를 절대 받지 않습니다.",
     "hStorage": "웹사이트의 로컬 저장소",
     "storage": "tecnotarot.com 웹사이트는 브라우저의 localStorage에 개인 정보가 아닌 두 가지 값만 저장합니다. 선택한 언어와 Bauhaus 웹 티저에서 매일 뽑은 카드의 날짜/카드 번호입니다.",
     "hAnalytics": "웹사이트 통계",
-    "analytics": "tecnotarot.com 웹사이트는 개인정보를 존중하는 설정으로 Google 애널리틱스를 사용합니다. Google 신호와 광고 개인 최적화는 비활성화되어 있습니다. 방문 수, 국가, 언어와 같은 집계 통계를 파악하는 데에만 사용됩니다. 푸터의 작은 지구본을 누르면 국가별·언어별 집계 합계만 보여 주는 세계 지도가 열리며, 개인 데이터나 IP 주소는 포함되지 않습니다. Google 애널리틱스는 방문을 구분하기 위해 쿠키를 사용하며, 브라우저 설정에서 차단하거나 삭제할 수 있습니다.</p>\n        <p>tecnotarot.com 웹사이트는 방문을 측정하고 Reddit에서 진행하는 Tecno Tarot 광고 캠페인에서 재방문자를 제외하기 위해 Reddit Pixel도 사용합니다. Reddit Pixel은 브라우저에서 쿠키나 유사한 기술을 사용할 수 있으며, 브라우저 설정에서 차단하거나 삭제할 수 있습니다. Tecno Tarot 앱은 Reddit Pixel을 사용하지 않으며 광고와 추적 없이 그대로 유지됩니다.",
+    "analytics": "tecnotarot.com 웹사이트는 개인정보를 존중하는 설정으로 Google 애널리틱스를 사용합니다. Google Signals와 광고 개인화는 비활성화되어 있습니다. 방문 수, 국가, 언어와 같은 집계 통계를 파악하는 데에만 사용됩니다. 푸터의 작은 지구본을 클릭하면 국가별·언어별 집계 합계만 보여 주는 세계 지도가 열리며, 개인 데이터나 IP 주소는 포함되지 않습니다. Google 애널리틱스는 방문을 구분하기 위해 쿠키를 사용하며, 브라우저 설정에서 차단하거나 삭제할 수 있습니다.</p>\n        <p>tecnotarot.com 웹사이트는 방문을 측정하고 Reddit에서 진행하는 Tecno Tarot 광고 캠페인에서 재방문자를 제외하기 위해 Reddit Pixel도 사용합니다. Reddit Pixel은 브라우저에서 쿠키나 유사한 기술을 사용할 수 있으며, 브라우저 설정에서 차단하거나 삭제할 수 있습니다. Tecno Tarot 앱은 Reddit Pixel을 사용하지 않으며 광고와 추적 없이 그대로 유지됩니다.",
     "hWaitlist": "대기자 명단 및 뉴스레터",
-    "waitlist": "이 웹사이트에서 Tecno Tarot 대기자 명단에 등록하면, Quase-Cinema Lab LTDA는 입력한 이메일 주소와 함께 입력한 경우 이름 및 선호 언어를 Tecno Tarot 출시 알림과 새 덱이 나올 때의 소식을 보내는 데에만 사용합니다. 이 데이터는 브라질의 LGPD 및 GDPR을 준수하여 이메일 서비스 제공업체인 Brevo를 통해 처리됩니다. 모든 이메일에 포함된 링크를 통해 클릭 한 번으로 수신을 거부할 수 있으며, <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a>로 연락하여 데이터 삭제를 요청할 수도 있습니다.",
+    "waitlist": "이 웹사이트에서 Tecno Tarot 대기자 명단에 등록하면, Quase-Cinema Lab LTDA는 입력한 이메일 주소와 함께 입력한 경우 이름 및 선호 언어를 Tecno Tarot 출시 알림과 새 덱 소식을 보내는 데에만 사용합니다. 이 데이터는 브라질의 LGPD 및 GDPR을 준수하여 이메일 서비스 제공업체인 Brevo를 통해 처리됩니다. 모든 이메일에 포함된 링크를 통해 클릭 한 번으로 수신을 거부할 수 있으며, <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a>로 연락하여 데이터 삭제를 요청할 수도 있습니다.",
     "hContact": "문의",
     "contact": "개인정보에 대해 궁금한 점이 있으신가요? <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a>로 문의해 주세요.",
     "back": "← Tecno Tarot으로 돌아가기"

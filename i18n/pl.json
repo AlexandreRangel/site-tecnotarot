@@ -1,15 +1,15 @@
 {
   "seo": {
     "title": "Tecno Tarot — darmowa aplikacja tarot 3D, karta dnia i muzyka",
-    "description": "Darmowa aplikacja z tarotem: karty 3D z efektem paralaksy, karta dnia i niekończąca się, stale zmieniająca się muzyka ambient. Tarot artysty — bez reklam i subskrypcji.",
-    "keywords": "aplikacja tarot, darmowy tarot, darmowa aplikacja do tarota, tarot offline, karta dnia tarot, tarot 3D, tarot Bauhaus, medytacyjny tarot, niekończąca się, stale zmieniająca się muzyka ambient, tarot artysty, Tecno Tarot, Alexandre Rangel, Techno Tarot",
-    "ogTitle": "Tecno Tarot — darmowy tarot 3D z paralaksą i niekończącą się, stale zmieniającą się muzyką ambient",
-    "ogDescription": "Tarot artysty na iOS, Androida, Maca i Windows. Darmowa aplikacja bez reklam i subskrypcji — karty 3D z paralaksą i niekończąca się, stale zmieniająca się muzyka ambient.",
-    "ogImageAlt": "Tecno Tarot — karty tarota 3D w paralaksie: Bauhaus, Boginie Gai i talia Alien"
+    "description": "Darmowa aplikacja tarotowa z kartami 3D w paralaksie, codzienną kartą i niekończącą się, stale zmieniającą się muzyką ambient. Tarot artysty — bez reklam, bez subskrypcji.",
+    "keywords": "aplikacja tarot, darmowa aplikacja tarot, tarot offline, karta dnia tarot, tarot 3D, aplikacja do tarota, tarot Bauhaus, niekończąca się muzyka ambient, stale zmieniająca się muzyka ambient, tarot artysty, Tecno Tarot, Alexandre Rangel, Techno Tarot, pobierz tarot, darmowa aplikacja tarot na androida, darmowa aplikacja tarot na iphone, tarot offline",
+    "ogTitle": "Tecno Tarot — darmowa aplikacja tarot 3D z paralaksą i niekończącą się muzyką ambient",
+    "ogDescription": "Tarot artysty na iOS, Androida, Maca i Windows. Darmowa aplikacja, bez reklam, bez subskrypcji — karty 3D w paralaksie i niekończąca się, stale zmieniająca się muzyka ambient.",
+    "ogImageAlt": "Tecno Tarot — karty tarota 3D w paralaksie: Bauhaus, Boginie Natury i talia Alien"
   },
   "meta": {
     "title": "Tecno Tarot — tarot artysty z paralaksą 3D i niekończącą się, stale zmieniającą się muzyką ambient",
-    "description": "Tecno Tarot: tarot artysty na telefon i komputer. Twórca: Alexandre Rangel, pionier sztuki obliczeniowej. Darmowa aplikacja, bez reklam i subskrypcji. Karty 3D z paralaksą i niekończąca się, stale zmieniająca się muzyka ambient."
+    "description": "Tecno Tarot: tarot artysty na telefon i komputer autorstwa pioniera sztuki obliczeniowej Alexandre'a Rangela. Darmowa aplikacja, bez reklam i subskrypcji. Karty 3D w paralaksie i niekończąca się, stale zmieniająca się muzyka ambient."
   },
   "nav": {
     "showcase": "Paralaksa 3D",
@@ -39,24 +39,24 @@
   "showcase": {
     "eyebrow": "SILNIK APLIKACJI NA ŻYWO",
     "title": "Każda karta ma głębię",
-    "subtitle": "Każda karta składa się z osobnych warstw. Przesuń po niej kursor lub palec i zobacz, jak pojawia się głębia. Odczyty w 30 językach.",
+    "subtitle": "Każda karta zbudowana jest z oddzielnych warstw. Przesuń po niej kursorem lub palcem i zobacz, jak pojawia się głębia. Odczyty w 30 językach.",
     "gyroEnable": "Włącz żyroskop telefonu",
     "gyroActive": "Żyroskop aktywny — przechyl telefon",
-    "gyroHint": "Najedź na dowolną kartę lub ją przeciągnij, aby poczuć jej plany głębi",
+    "gyroHint": "Najedź lub przeciągnij dowolną kartę, by poczuć jej plany głębi",
     "cardBauhausTag": "Talia w zestawie",
     "cardBauhausDesc": "Talia Bauhaus · W zestawie z aplikacją",
     "cardGaiaTag": "Talia w zestawie",
     "cardGaiaDesc": "Talia Boginie Natury · W zestawie z aplikacją",
     "cardAlienTag": "Talia opcjonalna",
     "cardAlienDesc": "Egzobotaniczne warstwy z talii Alien",
-    "langsPhrase": "30 językach",
+    "langsPhrase": "30 języków",
     "langsColLanguage": "Język",
     "langsColUsers": "Na świecie"
   },
   "daily": {
     "eyebrow": "WYPRÓBUJ TERAZ",
     "title": "Wyciągnij swoją kartę dnia",
-    "subtitle": "Wszystkie 78 kart talii Bauhaus leży na stole. Wyciągnij jedną i przeczytaj ją właśnie tutaj.",
+    "subtitle": "Wszystkie 78 kart talii Bauhaus leży na stole. Wyciągnij jedną i przeczytaj ją tutaj.",
     "backPrompt": "Dotknij talii, aby odsłonić dzisiejszą kartę Bauhaus",
     "drawButton": "Wyciągnij moją kartę dnia",
     "drawnBadge": "Dzisiejsza karta",
@@ -71,7 +71,7 @@
   "sound": {
     "eyebrow": "NIEKOŃCZĄCA SIĘ ŚCIEŻKA DŹWIĘKOWA",
     "title": "Niekończąca się, stale zmieniająca się muzyka ambient i dźwięk przestrzenny",
-    "subtitle": "Oryginalna kompozycja Alexandre'a Rangela — niekończąca się, stale zmieniająca się muzyka ambient, która nigdy się nie powtarza i powstaje w czasie rzeczywistym dla każdej talii i nastroju chwili. Dźwięk przestrzenny brzmi ciepło nawet z głośników telefonu i laptopa, bez słuchawek.",
+    "subtitle": "Oryginalna kompozycja Alexandre'a Rangela — niekończąca się, stale zmieniająca się muzyka ambient, która nigdy się nie powtarza, kształtowana na żywo przez każdą talię i nastrój chwili. Dźwięk przestrzenny wypełnia przestrzeń nawet z głośników telefonu i laptopa, bez słuchawek.",
     "playLive": "Posłuchaj muzyki talii Bauhaus",
     "stopLive": "Wstrzymaj muzykę talii Bauhaus",
     "liveStatusIdle": "Gotowe — kliknij, by odtworzyć na żywo pejzaż dźwiękowy Bauhaus",
@@ -81,11 +81,11 @@
   "decks": {
     "eyebrow": "KOLEKCJA DO ROZBUDOWY",
     "title": "Trzy talie w zestawie. Nowe światy do kolekcjonowania.",
-    "subtitle": "Zacznij od trzech kompletnych talii. Gdy zapragniesz innego świata, kup tylko tę talię, która Cię zawoła, w aplikacji.",
+    "subtitle": "Zacznij od trzech kompletnych talii. Gdy zapragniesz innego świata, kup tylko tę talię, która Cię zawoła — w aplikacji.",
     "tierIncluded": "Darmowe talie w aplikacji",
     "tierIncludedSub": "Dostępne offline od chwili instalacji Tecno Tarot.",
     "tierReleased": "Opcjonalne talie do kupienia",
-    "tierReleasedSub": "Oryginalne światy po 78 kart z dedykowaną paralaksą 3D i niekończącymi się ścieżkami dźwiękowymi.",
+    "tierReleasedSub": "Oryginalne światy po 78 kart z dedykowaną paralaksą 3D i niekończącymi się ścieżkami ambient.",
     "tierUpcoming": "Następna talia",
     "chineseRelease": "1 stycznia 2027",
     "cardsCount": "78 kart",
@@ -125,14 +125,14 @@
       }
     ],
     "comingSoonBanner": "1 stycznia 2027 na\niOS, Androida, Maca i Windows.",
-    "algorithmTitle": "Ekskluzywny algorytm wyboru kart",
-    "algorithmText": "Losowanie związane z Twoją chwilą. Ekskluzywny algorytm Tecno Tarot łączy informacje takie jak Twoja data urodzenia, faza księżyca, dokładna godzina i żyroskop telefonu. Wszystko jest przetwarzane na Twoim urządzeniu."
+    "algorithmTitle": "Wyjątkowy algorytm wyboru kart",
+    "algorithmText": "Losowanie powiązane z Twoją chwilą. Wyjątkowy algorytm Tecno Tarot łączy sygnały takie jak data urodzenia, faza księżyca, dokładny czas i żyroskop telefonu. Wszystko przetwarzane jest na Twoim urządzeniu."
   },
   "author": {
     "eyebrow": "O ARTYŚCIE",
     "title": "Alexandre Rangel",
     "bio1": "Pionier sztuki obliczeniowej, wynalazca oprogramowania i twórca Tecno Tarot.",
-    "bio2": "Projekt powstał w Brasílii, w Quase-Cinema Lab, niezależnym studiu poświęconym poetyckim interfejsom, instrumentom audiowizualnym i oprogramowaniu interaktywnemu.",
+    "bio2": "Stworzone w Brasílii przez Quase-Cinema Lab, niezależne studio poświęcone poetyckim interfejsom, instrumentom audiowizualnym i interaktywnemu oprogramowaniu.",
     "linkArtist": "alexandrerangel.art.br",
     "linkStudio": "quasecinema.org",
     "followTitle": "Obserwuj Tecno Tarot"
@@ -148,10 +148,10 @@
     "openLabel": "Tecno Tarot na świecie · 30 języków",
     "close": "Zamknij",
     "title": "Dookoła świata",
-    "launchNote": "Dopiero wystartowaliśmy — zbiorcze dane o wizytach według krajów i we wszystkich 30 językach pojawią się tutaj wraz z kolejnymi czytelnikami.",
-    "hint": "Wybierz język, aby podświetlić jego kraje",
+    "launchNote": "Dopiero wystartowaliśmy — zbiorcze wizyty według krajów i w naszych 30 językach pojawią się tutaj, gdy czytelnicy zaczną przychodzić.",
+    "hint": "Wybierz język, aby podświetlić kraje",
     "langsLabel": "Języki",
-    "privacyNote": "Pokazując wyłącznie zbiorcze sumy według krajów i języków, bez danych osobowych i adresów IP.",
+    "privacyNote": "Pokazujemy wyłącznie zbiorcze sumy według krajów i języków, bez danych osobowych i adresów IP.",
     "totalVisits": "wizyt",
     "countriesReached": "uczestniczących krajów",
     "languagesCount": "języków",
@@ -168,13 +168,13 @@
     "pauseLabel": "Wstrzymaj oś czasu"
   },
   "waitlist": {
-    "title": "Chcę dostać e-mail w dniu premiery",
+    "title": "Chcę otrzymać e-mail w dniu premiery",
     "emailLabel": "Twój e-mail",
     "nameLabel": "Twoje imię (opcjonalnie)",
-    "langLabel": "Język e-maili",
+    "langLabel": "Język e-maila",
     "submit": "Dołącz do listy",
     "sending": "Wysyłanie...",
-    "consent": "Otrzymuj powiadomienie o premierze 1 stycznia i nowości o nowych taliach Tecno Tarot. Bez spamu, wypisanie jednym kliknięciem.",
+    "consent": "Otrzymuj powiadomienie o premierze 1 stycznia oraz informacje o nowych taliach Tecno Tarot. Bez spamu, wypisanie jednym kliknięciem.",
     "success": "Gotowe! Sprawdź swoją skrzynkę e-mail, aby potwierdzić zapis.",
     "invalidEmail": "Podaj prawidłowy adres e-mail."
   },
