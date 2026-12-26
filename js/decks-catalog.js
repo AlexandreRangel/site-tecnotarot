@@ -3,10 +3,14 @@ window.TecnoDecks = (() => {
   let catalog = null;
 
   // Non-interactive infinite carousel of the 22 Major Arcana (00–21) in the image slot
-  // of the free deck cards and the Chinese deck card (21 Dec 2026).
-  // Initial load shows only the existing cover (= card 00); the next card is fetched
-  // on demand right before each slide, so the carousel adds 0 KB to the initial load.
+  // of the free deck cards and the Chinese deck card (26 Dec 2026: baked per-language WebPs on R2).
   const CAROUSEL_DECKS = { bauhaus: "bauhaus", gaia: "gaia", classic: "classic", chinese: "chinese" };
+  const CAROUSEL_BASE = "https://media.tecnotarot.com/carousel/v20261226";
+  const CAROUSEL_LANGS = new Set([
+    "ar", "cs", "da", "de", "el", "en", "es", "fi", "fr", "he",
+    "hi", "hu", "id", "it", "ja", "ko", "ms", "nb", "nl", "pl",
+    "pt-br", "ro", "ru", "sv", "th", "tr", "uk", "vi", "zh-hans", "zh-hant"
+  ]);
   const CAROUSEL_COUNT = 22;
   const CAROUSEL_PAUSE_MS = 3000;
   const CAROUSEL_SLIDE_MS = 900;
@@ -26,8 +30,15 @@ window.TecnoDecks = (() => {
     return p && !p.startsWith("/") && !/^https?:/.test(p) ? "/" + p : p;
   }
 
-  function carouselSrc(deckId, i) {
-    return `/assets/decks/carousel/${CAROUSEL_DECKS[deckId]}/${String(i).padStart(2, "0")}.webp`;
+  function carouselLang(lang) {
+    const k = String(lang || "en").toLowerCase();
+    if (CAROUSEL_LANGS.has(k)) return k;
+    if (k === "pt") return "pt-br";
+    return "en";
+  }
+
+  function carouselSrc(deckId, i, lang) {
+    return `${CAROUSEL_BASE}/${carouselLang(lang)}/${CAROUSEL_DECKS[deckId]}/${String(i).padStart(2, "0")}.webp`;
   }
 
   function cardMarkup(deck, tier, lang, t) {
@@ -42,12 +53,14 @@ window.TecnoDecks = (() => {
     const badgeLabel = tier === "included"
       ? (includedBadge || name)
       : (releaseText || t("decks.cardsCount"));
-    const carousel = CAROUSEL_DECKS[deck.id] ? ` deck-carousel" data-carousel-deck="${esc(deck.id)}` : "";
+    const isCarousel = Boolean(CAROUSEL_DECKS[deck.id]);
+    const carousel = isCarousel ? ` deck-carousel" data-carousel-deck="${esc(deck.id)}" data-carousel-lang="${esc(carouselLang(lang))}` : "";
+    const initialSrc = isCarousel ? carouselSrc(deck.id, 0, lang) : assetUrl(deck.thumb);
 
     return `
       <article class="deck-card tier-${tier}">
         <div class="deck-thumb-wrap${carousel}">
-          <img class="deck-slide is-current" src="${esc(assetUrl(deck.thumb))}" alt="${esc(name)}" loading="lazy" decoding="async">
+          <img class="deck-slide is-current" src="${esc(initialSrc)}" alt="${esc(name)}" loading="lazy" decoding="async">
         </div>
         <div class="deck-body">
           <div class="deck-title-row">
@@ -88,15 +101,19 @@ window.TecnoDecks = (() => {
 
     const schedule = (delay) => {
       clearTimeout(timer);
+      if (!wrap.isConnected) return;
       if (!visible || document.hidden || (reduceMotion && reduceMotion.matches)) return;
       timer = setTimeout(step, delay);
     };
 
     async function step() {
-      if (busy) return;
+      if (busy || !wrap.isConnected) return;
       busy = true;
       const next = (index + 1) % CAROUSEL_COUNT;
-      const loaded = await preload(carouselSrc(deckId, next));
+      const lang = (window.TecnoI18n && window.TecnoI18n.getLang && window.TecnoI18n.getLang())
+        || wrap.getAttribute("data-carousel-lang") || "en";
+      const loaded = await preload(carouselSrc(deckId, next, lang));
+      if (!wrap.isConnected) { busy = false; return; }
       if (!loaded) { busy = false; schedule(CAROUSEL_PAUSE_MS); return; }
       const incoming = document.createElement("img");
       incoming.className = "deck-slide is-incoming";
@@ -113,7 +130,7 @@ window.TecnoDecks = (() => {
       const finish = () => {
         if (done) return;
         done = true;
-        outgoing.remove();
+        if (outgoing && outgoing.parentNode) outgoing.remove();
         incoming.classList.remove("is-incoming");
         incoming.classList.add("is-current");
         wrap.classList.remove("is-sliding");
@@ -127,20 +144,26 @@ window.TecnoDecks = (() => {
       setTimeout(finish, CAROUSEL_SLIDE_MS + 400);
       requestAnimationFrame(() => {
         incoming.classList.add("is-in");
-        outgoing.classList.add("is-out");
+        if (outgoing) outgoing.classList.add("is-out");
       });
     }
 
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
+      const io = new IntersectionObserver((entries) => {
+        if (!wrap.isConnected) { io.disconnect(); clearTimeout(timer); return; }
         visible = entries.some((e) => e.isIntersecting);
         schedule(CAROUSEL_PAUSE_MS);
-      }, { threshold: 0.2 }).observe(wrap);
+      }, { threshold: 0.2 });
+      io.observe(wrap);
     } else {
       visible = true;
       schedule(CAROUSEL_PAUSE_MS);
     }
-    document.addEventListener("visibilitychange", () => schedule(CAROUSEL_PAUSE_MS));
+    const onVis = () => {
+      if (!wrap.isConnected) { document.removeEventListener("visibilitychange", onVis); return; }
+      schedule(CAROUSEL_PAUSE_MS);
+    };
+    document.addEventListener("visibilitychange", onVis);
     if (reduceMotion && reduceMotion.addEventListener) {
       reduceMotion.addEventListener("change", () => schedule(CAROUSEL_PAUSE_MS));
     }
