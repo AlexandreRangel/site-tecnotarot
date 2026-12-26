@@ -4,7 +4,7 @@
 // - /world/ shell: network-first (newest code when online), cache fallback only when offline.
 // - Other same-origin GET assets used by the map (shared JS/CSS/SVG/i18n/fonts): network-first too,
 //   cached only so the app can still open offline.
-const CACHE = "tecno-world-pwa-v2-mys91b";
+const CACHE = "tecno-world-pwa-v3-mys92";
 const SHELL = [
   "/world/",
   "/world/index.html",
