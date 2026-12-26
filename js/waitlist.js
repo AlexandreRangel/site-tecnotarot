@@ -82,7 +82,7 @@
 
   function loadDict(code) {
     if (dictCache[code]) return Promise.resolve(dictCache[code]);
-    return fetchJson("/i18n/" + encodeURIComponent(code) + ".json")
+    return fetchJson("/i18n/" + encodeURIComponent(code) + ".json?v=20261226-mys96")
       .then(function (d) { dictCache[code] = d || {}; return dictCache[code]; })
       .catch(function () { dictCache[code] = {}; return dictCache[code]; });
   }
@@ -177,7 +177,7 @@
     setSending(false);
     if (emailInput) emailInput.value = "";
     if (nameInput) nameInput.value = "";
-    showStatus(t("success", "You're in! Check your email to confirm your subscription."));
+    showStatus(t("success", "You're in! Your subscription is confirmed."));
     form.classList.add("is-sent");
   }
 

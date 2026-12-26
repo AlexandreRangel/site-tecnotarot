@@ -177,7 +177,7 @@
     "submit": "Listeye katıl",
     "sending": "Gönderiliyor...",
     "consent": "1 Ocak’ta çıkış bildirimi ve yeni Tecno Tarot desteleri geldiğinde güncellemeler alın. Spam yok, tek tıkla abonelikten çıkış.",
-    "success": "Kaydınız tamam! Aboneliğinizi onaylamak için e-postanızı kontrol edin.",
+    "success": "Kaydınız tamam! Kaydınız onaylandı.",
     "invalidEmail": "Lütfen geçerli bir e-posta adresi girin."
   },
   "a11y": {

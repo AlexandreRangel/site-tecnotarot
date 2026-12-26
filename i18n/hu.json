@@ -177,7 +177,7 @@
     "submit": "Feliratkozom a listára",
     "sending": "Küldés...",
     "consent": "Értesítést kapsz a január 1-jei megjelenésről és híreket, amikor új Tecno Tarot paklik érkeznek. Nincs spam, egy kattintással leiratkozhatsz.",
-    "success": "Sikeres feliratkozás! Nézd meg az e-mailjeidet a megerősítéshez.",
+    "success": "Sikeres feliratkozás! A feliratkozásodat megerősítettük.",
     "invalidEmail": "Adj meg érvényes e-mail-címet."
   },
   "a11y": {
