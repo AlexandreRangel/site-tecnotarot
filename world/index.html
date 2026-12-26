@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tecno Tarot · Around the World</title>
+  <!-- Personal shortcut / standalone map app (26/12/2026, Alexandre): not indexed, not in sitemap.xml -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- PWA: Android / Chrome (incl. Motorola Razr Fold) -->
+  <link rel="manifest" href="/world/manifest.webmanifest">
+  <meta name="theme-color" content="#120e30">
+  <meta name="mobile-web-app-capable" content="yes">
+  <!-- PWA: iOS Safari "Add to Home Screen" -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tecno Tarot World">
+  <link rel="apple-touch-icon" sizes="180x180" href="/world/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/world/icon-192.png">
+
+  <script>
+    // Initial language (26/12/2026): ?lang= wins (handled by /js/i18n.js); otherwise follow the browser
+    // languages, mapped onto the 30 site languages, by adding ?lang= before i18n.js reads the URL.
+    // Only this /world/ page does browser detection; the 30 homes keep their URL-based language.
+    (function () {
+      try {
+        var supported = ["en","pt-BR","es","fr","de","it","nl","ru","ja","ko","zh-Hans","zh-Hant","ar","tr","pl","cs","da","el","fi","he","hi","hu","id","ms","nb","ro","sv","th","uk","vi"];
+        var params = new URLSearchParams(location.search);
+        var q = (params.get("lang") || "").toLowerCase();
+        if (q && supported.some(function (c) { return c.toLowerCase() === q; })) return;
+        var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+        var pick = null;
+        for (var i = 0; i < prefs.length && !pick; i++) {
+          var tag = String(prefs[i] || "").toLowerCase();
+          if (!tag) continue;
+          var exact = supported.find(function (c) { return c.toLowerCase() === tag; });
+          if (exact) { pick = exact; break; }
+          var base = tag.split("-")[0];
+          if (base === "pt") pick = "pt-BR";
+          else if (base === "zh") pick = /hant|tw|hk|mo/.test(tag) ? "zh-Hant" : "zh-Hans";
+          else if (base === "no" || base === "nn") pick = "nb";
+          else if (base === "iw") pick = "he";
+          else if (base === "in") pick = "id";
+          else pick = supported.find(function (c) { return c.toLowerCase() === base; }) || null;
+        }
+        if (pick && pick !== "en") {
+          params.set("lang", pick);
+          history.replaceState(null, "", location.pathname + "?" + params.toString() + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts matching the site (Cinzel + Ubuntu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/league-spartan-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="/css/style.css?v=20261225-mys90">
+  <link rel="stylesheet" href="/world/world-pwa.css?v=20261226-mys91">
+  <!-- No GA4 / Reddit Pixel here on purpose: personal shortcut, must not count as site visits. -->
+</head>
+<body class="world-pwa">
+  <!-- Same markup as the "Around the World" modal on the home pages; behaviour from /js/world-map.js -->
+    <div class="world-modal" id="world-modal" hidden>
+      <div class="world-modal-backdrop" data-world-close></div>
+      <div class="world-modal-panel" role="dialog" aria-modal="true" aria-labelledby="world-modal-title" tabindex="-1">
+        <div class="world-modal-head">
+          <h2 id="world-modal-title" data-i18n="world.title">Around the World</h2>
+          <div class="world-head-actions">
+              <span class="world-hint-actions world-stats-actions">
+                <button type="button" class="world-play-btn" id="world-play-btn" aria-pressed="false" data-state="idle"
+                    data-i18n-aria="world.playLabel" aria-label="Play the timeline"
+                    data-i18n-title="world.playLabel" title="Play the timeline"><svg class="world-play-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="wpi-play" d="M5.6 3.9v8.2a.6.6 0 0 0 .92.5l6.3-4.1a.6.6 0 0 0 0-1L6.52 3.4a.6.6 0 0 0-.92.5z"/><path class="wpi-pause" d="M4.9 3.8h2.1v8.4H4.9zM9 3.8h2.1v8.4H9z"/></svg></button>
+              <span class="world-info" id="world-info">
+                <button type="button" class="world-info-btn" id="world-info-btn" aria-expanded="false" aria-controls="world-privacy-tip" data-i18n-aria="world.privacyNote" aria-label="Showing only aggregated country and language totals, no personal data, no IP addresses."><span aria-hidden="true">i</span></button>
+              </span>
+              </span>
+            <button type="button" class="world-modal-close" id="world-close-btn" data-world-close data-i18n-aria="world.close" aria-label="Close">&times;</button>
+          </div>
+              <span class="world-tip world-privacy-tip" id="world-privacy-tip" role="tooltip"><span class="world-privacy-text" data-i18n="world.privacyNote">Showing only aggregated country and language totals, no personal data, no IP addresses.</span><span class="world-privacy-updated" id="world-privacy-updated" hidden></span></span>
+        </div>
+        <div class="world-stats-bar" id="world-stats-bar">
+        <div class="world-stats-row" id="world-stats-row"></div>
+        </div>
+        <div class="world-map-wrap" id="world-map-wrap">
+        </div>
+        <div class="world-hint-row">
+          <p class="world-detail" id="world-detail" aria-live="polite" data-i18n="world.hint">Choose a language to highlight countries</p>
+        </div>
+        <div class="world-langs" id="world-langs" role="group" data-i18n-aria="world.langsLabel" aria-label="Languages"></div>
+        <!-- Privacy footnote moved into the (i) tooltip next to the hint (20/12/2026):
+        <p class="world-privacy-note" data-i18n="world.privacyNote">Showing only aggregated country and language totals, no personal data, no IP addresses.</p>
+        -->
+      </div>
+    </div>
+
+  <!-- Hidden opener: /js/world-map.js wires itself only when #world-globe-btn exists (kept unchanged for the 30 homes) -->
+  <button type="button" id="world-globe-btn" class="world-pwa-opener" hidden tabindex="-1" aria-hidden="true"></button>
+
+  <script src="/js/i18n.js?v=20261225-mys86" defer></script>
+  <script src="/js/world-map.js?v=20261225-mys89" defer></script>
+  <script src="/world/world-pwa.js?v=20261226-mys91" defer></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+/* /world/ — standalone "Around the World" map app (PWA), 26/12/2026, Alexandre.
+   Reuses the home modal markup + /css/style.css; this file only turns the modal into a full-screen page. */
+
+html.world-pwa-root,
+body.world-pwa {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background-color: #120e30;
+}
+
+body.world-pwa .world-pwa-opener { display: none !important; }
+
+/* The modal becomes the page itself */
+body.world-pwa .world-modal {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  align-items: stretch;
+  justify-content: stretch;
+}
+body.world-pwa .world-modal-backdrop { display: none; }
+
+body.world-pwa .world-modal-panel {
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding-top: calc(clamp(0.6rem, 1.6vh, 1.2rem) + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(clamp(0.5rem, 1.4vh, 1rem) + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(clamp(0.6rem, 2vw, 1.6rem) + env(safe-area-inset-left, 0px));
+  padding-right: calc(clamp(0.6rem, 2vw, 1.6rem) + env(safe-area-inset-right, 0px));
+}
+
+/* No close button in the standalone app (nothing to close back to) */
+body.world-pwa .world-modal-close { display: none !important; }
+
+body.world-pwa .world-modal-head,
+body.world-pwa .world-stats-bar,
+body.world-pwa .world-hint-row,
+body.world-pwa .world-langs { flex: 0 0 auto; }
+
+/* Map area takes whatever height is left; the SVG keeps its aspect ratio, centred */
+body.world-pwa .world-map-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0;
+  margin-right: 0;
+}
+body.world-pwa .world-map-wrap svg {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin-inline: auto;
+}
+
+/* Language chips: scroll internally only if a very short screen cannot fit them */
+body.world-pwa .world-langs {
+  max-height: 60dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Phones: let the map bleed to the screen edges, as in the home modal */
+@media (max-width: 640px) {
+  body.world-pwa .world-modal { padding: 0; }
+  body.world-pwa .world-modal-panel {
+    padding-left: calc(0.35rem + env(safe-area-inset-left, 0px));
+    padding-right: calc(0.35rem + env(safe-area-inset-right, 0px));
+    border-radius: 0;
+  }
+  body.world-pwa .world-map-wrap {
+    margin-left: calc(-0.35rem - env(safe-area-inset-left, 0px));
+    margin-right: calc(-0.35rem - env(safe-area-inset-right, 0px));
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
+  body.world-pwa .world-map-wrap svg { width: 100%; max-height: 100%; }
+}
+
+/* Wide screens: keep the content comfortably centred instead of stretching edge to edge */
+@media (min-width: 1100px) {
+  body.world-pwa .world-modal-panel {
+    padding-left: max(calc((100vw - 1320px) / 2), 1.6rem);
+    padding-right: max(calc((100vw - 1320px) / 2), 1.6rem);
+  }
+}
