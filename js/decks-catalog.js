@@ -12,7 +12,8 @@ window.TecnoDecks = (() => {
     "pt-br", "ro", "ru", "sv", "th", "tr", "uk", "vi", "zh-hans", "zh-hant"
   ]);
   const CAROUSEL_COUNT = 22;
-  const CAROUSEL_PAUSE_MS = 3000;
+  const CAROUSEL_FIRST_PAUSE_MS = 2000;
+  const CAROUSEL_PAUSE_MS = 5000;
   const CAROUSEL_SLIDE_MS = 900;
   const reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
@@ -89,89 +90,193 @@ window.TecnoDecks = (() => {
     });
   }
 
-  function setupCarousel(wrap) {
-    if (wrap.dataset.carouselReady) return;
-    wrap.dataset.carouselReady = "1";
-    const deckId = wrap.getAttribute("data-carousel-deck");
-    let current = wrap.querySelector("img");
+  // Rhythm (26 Dec 2026, per Alexandre): the first slide starts 1 s earlier than before (2 s after the
+  // carousel is seen instead of 3 s); afterwards every card stays still 2 s longer (5 s instead of 3 s).
+  const CAROUSEL_RETRY_MS = 1500;
+
+  // Active carousel controllers of the current render; torn down before every re-render (language change).
+  let carouselControllers = [];
+
+  function destroyCarouselControllers() {
+    carouselControllers.forEach((c) => c.destroy());
+    carouselControllers = [];
+  }
+
+  // One controller drives one or more carousel wraps from a single shared state
+  // (index, hasStarted, visible, busy, timer). The 3 included decks (classic, bauhaus, gaia) share one
+  // controller so they always change card on the same frame and show the same Major Arcana side by side;
+  // the Chinese deck keeps its own controller with the same rhythm.
+  function createCarouselController(wraps, observeTargets) {
+    const members = wraps.map((wrap) => ({
+      wrap,
+      deckId: wrap.getAttribute("data-carousel-deck"),
+      current: wrap.querySelector("img")
+    }));
     let index = 0;
+    let hasStarted = false;
     let visible = false;
     let busy = false;
     let timer = null;
+    let destroyed = false;
+    let io = null;
+    // Preloaded next cards: { next, lang, promise } — started as soon as the pause begins.
+    let pending = null;
+
+    const connected = () => !destroyed && members.every((m) => m.wrap.isConnected);
+    const motionOk = () => !(reduceMotion && reduceMotion.matches);
+    const canRun = () => connected() && visible && !document.hidden && motionOk();
+    const pauseFor = () => (hasStarted ? CAROUSEL_PAUSE_MS : CAROUSEL_FIRST_PAUSE_MS);
+
+    const currentLang = () => (window.TecnoI18n && window.TecnoI18n.getLang && window.TecnoI18n.getLang())
+      || members[0].wrap.getAttribute("data-carousel-lang") || "en";
+
+    function warmNext() {
+      const next = (index + 1) % CAROUSEL_COUNT;
+      const lang = currentLang();
+      if (pending && pending.next === next && pending.lang === lang) return pending;
+      const entry = { next, lang, ok: false, promise: null };
+      entry.promise = Promise.all(members.map((m) => preload(carouselSrc(m.deckId, next, lang)))).then((images) => {
+        entry.ok = images.every(Boolean);
+        // A failed load is not kept, so the retry really tries again.
+        if (!entry.ok && pending === entry) pending = null;
+        return images;
+      });
+      pending = entry;
+      return entry;
+    }
 
     const schedule = (delay) => {
       clearTimeout(timer);
-      if (!wrap.isConnected) return;
-      if (!visible || document.hidden || (reduceMotion && reduceMotion.matches)) return;
+      timer = null;
+      if (!connected()) { destroy(); return; }
+      if (!visible || document.hidden || !motionOk() || busy) return;
+      warmNext(); // load the next card(s) while the current one pauses
       timer = setTimeout(step, delay);
     };
 
     async function step() {
-      if (busy || !wrap.isConnected) return;
+      timer = null;
+      if (busy || !canRun()) return;
       busy = true;
-      const next = (index + 1) % CAROUSEL_COUNT;
-      const lang = (window.TecnoI18n && window.TecnoI18n.getLang && window.TecnoI18n.getLang())
-        || wrap.getAttribute("data-carousel-lang") || "en";
-      const loaded = await preload(carouselSrc(deckId, next, lang));
-      if (!wrap.isConnected) { busy = false; return; }
-      if (!loaded) { busy = false; schedule(CAROUSEL_PAUSE_MS); return; }
-      const incoming = document.createElement("img");
-      incoming.className = "deck-slide is-incoming";
-      incoming.src = loaded.src;
-      incoming.alt = "";
-      incoming.setAttribute("aria-hidden", "true");
-      incoming.decoding = "async";
-      wrap.appendChild(incoming);
-      // force layout so the slide transition starts from the right edge
-      void incoming.offsetWidth;
-      wrap.classList.add("is-sliding");
-      const outgoing = current;
-      let done = false;
-      const finish = () => {
-        if (done) return;
-        done = true;
-        if (outgoing && outgoing.parentNode) outgoing.remove();
-        incoming.classList.remove("is-incoming");
-        incoming.classList.add("is-current");
-        wrap.classList.remove("is-sliding");
-        current = incoming;
-        index = next;
+      const entry = warmNext();
+      const next = entry.next;
+      const images = await entry.promise;
+      if (!connected()) { busy = false; destroy(); return; }
+      if (!visible || document.hidden || !motionOk()) { busy = false; return; }
+      if (!images.every(Boolean)) {
+        // Some image failed: retry later, keeping every wrap of the group on the same index.
         busy = false;
-        // warm the following card while this one pauses
+        schedule(CAROUSEL_RETRY_MS);
+        return;
+      }
+
+      // Prepare the incoming slides of every wrap first…
+      const slides = members.map((m, i) => {
+        const incoming = document.createElement("img");
+        incoming.className = "deck-slide is-incoming";
+        incoming.src = images[i].src;
+        incoming.alt = "";
+        incoming.setAttribute("aria-hidden", "true");
+        incoming.decoding = "async";
+        m.wrap.appendChild(incoming);
+        return { member: m, incoming, outgoing: m.current };
+      });
+      // …force layout so every transition starts from the edge…
+      slides.forEach((s) => { void s.incoming.offsetWidth; });
+      slides.forEach((s) => s.member.wrap.classList.add("is-sliding"));
+
+      let remaining = slides.length;
+      const finishOne = (s) => {
+        if (s.done) return;
+        s.done = true;
+        if (s.outgoing && s.outgoing.parentNode) s.outgoing.remove();
+        s.incoming.classList.remove("is-incoming");
+        s.incoming.classList.add("is-current");
+        s.member.wrap.classList.remove("is-sliding");
+        s.member.current = s.incoming;
+        remaining -= 1;
+        if (remaining > 0) return;
+        index = next;
+        pending = null;
+        hasStarted = true;
+        busy = false;
         schedule(CAROUSEL_PAUSE_MS);
       };
-      incoming.addEventListener("transitionend", finish, { once: true });
-      setTimeout(finish, CAROUSEL_SLIDE_MS + 400);
+      slides.forEach((s) => {
+        s.incoming.addEventListener("transitionend", (ev) => {
+          if (ev.target === s.incoming && ev.propertyName === "transform") finishOne(s);
+        });
+        setTimeout(() => finishOne(s), CAROUSEL_SLIDE_MS + 400);
+      });
+
+      // …and start every transition of the group in the same animation frame.
       requestAnimationFrame(() => {
-        incoming.classList.add("is-in");
-        if (outgoing) outgoing.classList.add("is-out");
+        if (destroyed) return;
+        slides.forEach((s) => {
+          s.incoming.classList.add("is-in");
+          if (s.outgoing) s.outgoing.classList.add("is-out");
+        });
       });
     }
 
+    const onVisibility = () => {
+      if (!connected()) { destroy(); return; }
+      if (document.hidden) { clearTimeout(timer); timer = null; return; }
+      schedule(pauseFor());
+    };
+    const onMotionChange = () => {
+      if (!connected()) { destroy(); return; }
+      schedule(pauseFor());
+    };
+
+    function destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      clearTimeout(timer);
+      timer = null;
+      if (io) { io.disconnect(); io = null; }
+      document.removeEventListener("visibilitychange", onVisibility);
+      if (reduceMotion && reduceMotion.removeEventListener) reduceMotion.removeEventListener("change", onMotionChange);
+    }
+
     if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
-        if (!wrap.isConnected) { io.disconnect(); clearTimeout(timer); return; }
-        visible = entries.some((e) => e.isIntersecting);
-        schedule(CAROUSEL_PAUSE_MS);
+      const seen = new Map();
+      io = new IntersectionObserver((entries) => {
+        if (!connected()) { destroy(); return; }
+        entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+        const nowVisible = Array.from(seen.values()).some(Boolean);
+        if (nowVisible === visible) return;
+        visible = nowVisible;
+        if (visible) schedule(pauseFor());
+        else { clearTimeout(timer); timer = null; }
       }, { threshold: 0.2 });
-      io.observe(wrap);
+      observeTargets.forEach((t) => io.observe(t));
     } else {
       visible = true;
-      schedule(CAROUSEL_PAUSE_MS);
+      schedule(pauseFor());
     }
-    const onVis = () => {
-      if (!wrap.isConnected) { document.removeEventListener("visibilitychange", onVis); return; }
-      schedule(CAROUSEL_PAUSE_MS);
-    };
-    document.addEventListener("visibilitychange", onVis);
-    if (reduceMotion && reduceMotion.addEventListener) {
-      reduceMotion.addEventListener("change", () => schedule(CAROUSEL_PAUSE_MS));
+    document.addEventListener("visibilitychange", onVisibility);
+    if (reduceMotion && reduceMotion.addEventListener) reduceMotion.addEventListener("change", onMotionChange);
+
+    return { destroy };
+  }
+
+  function setupCarousels(root) {
+    destroyCarouselControllers();
+    const wraps = Array.from(root.querySelectorAll(".deck-thumb-wrap[data-carousel-deck]"));
+    const included = wraps.filter((w) => w.closest(".tier-included"));
+    const others = wraps.filter((w) => !w.closest(".tier-included"));
+    if (included.length) {
+      // Observe the 3 wraps: the group is "visible" when any of them is on screen.
+      carouselControllers.push(createCarouselController(included, included));
     }
+    others.forEach((w) => carouselControllers.push(createCarouselController([w], [w])));
   }
 
   function render() {
     const root = document.getElementById("decks-catalog-root");
     if (!root || !catalog || !window.TecnoI18n) return;
+    destroyCarouselControllers();
     const lang = window.TecnoI18n.getLang();
     const t = window.TecnoI18n.t;
     const tiers = catalog.tiers || {};
@@ -218,7 +323,7 @@ window.TecnoDecks = (() => {
       });
     });
 
-    root.querySelectorAll(".deck-thumb-wrap[data-carousel-deck]").forEach(setupCarousel);
+    setupCarousels(root);
   }
 
   async function init() {
