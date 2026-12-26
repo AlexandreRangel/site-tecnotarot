@@ -27,6 +27,23 @@ window.TecnoDailyDraw = (() => {
     return String(n).padStart(2, "0");
   }
 
+  // The draw Worker identifies cards by the Marseille index (8 = Justice, 11 = Strength),
+  // but the Bauhaus art folders on the site follow the Rider-Waite-Smith order
+  // (bauhaus/08 = Strength, bauhaus/11 = Justice). Swap only the art/thumb folder.
+  const BAUHAUS_ART_FOLDER_BY_ID = { 8: 11, 11: 8 };
+  // Number printed on the Bauhaus card (RWS order): Justice XI, Strength VIII.
+  const BAUHAUS_PRINTED_NUMBER = { 8: 11, 11: 8 };
+
+  function bauhausFolder(id) {
+    const mapped = BAUHAUS_ART_FOLDER_BY_ID[id];
+    return pad2(mapped === undefined ? id : mapped);
+  }
+
+  function bauhausPrintedNumber(id) {
+    const mapped = BAUHAUS_PRINTED_NUMBER[id];
+    return mapped === undefined ? id : mapped;
+  }
+
   function escapeHtml(s) {
     return String(s || "").replace(/[&<>"']/g, (m) => ({
       "&": "&amp;",
@@ -40,7 +57,7 @@ window.TecnoDailyDraw = (() => {
   async function loadFichaUi() {
     if (fichaUiCache) return fichaUiCache;
     if (!fichaUiPromise) {
-      fichaUiPromise = fetch("/data/ficha-ui.json")
+      fichaUiPromise = fetch("/data/ficha-ui.json?v=20261226-mys97")
         .then((r) => (r.ok ? r.json() : {}))
         .then((data) => {
           fichaUiCache = data || {};
@@ -90,10 +107,21 @@ window.TecnoDailyDraw = (() => {
 
     if (isMajor) {
       const n = typeof card.numero === "number" ? card.numero : card.id;
+      // Bauhaus prints Justice as XI and Strength as VIII; show the printed number
+      // followed by the Marseille number, as the app does.
+      const swapped = card.id === 8 || card.id === 11;
+      const printed = swapped ? bauhausPrintedNumber(card.id) : n;
+      let value = ROMAN_MAJORS[printed] ?? String(printed);
+      if (swapped && printed !== card.id) {
+        const template = ui.marseilleParenthetical;
+        if (template) {
+          value += " " + template.replace("{roman}", ROMAN_MAJORS[card.id] ?? String(card.id));
+        }
+      }
       out.push({
         id: "number",
         label: f.number || "Number",
-        value: ROMAN_MAJORS[n] ?? String(n),
+        value,
       });
     } else if (typeof card.numero === "number" && card.numero >= 1 && card.numero <= 10) {
       out.push({
@@ -128,7 +156,7 @@ window.TecnoDailyDraw = (() => {
     const noTrack = NO_TRACK_LOCALES.has(locale);
     root.classList.toggle("ficha-no-track", noTrack);
 
-    const folder = pad2(card.id);
+    const folder = bauhausFolder(card.id);
     const thumbSrc = `/assets/bauhaus/thumbs/${folder}.webp`;
     const kicker = ui.kicker || "Single card";
     const keywords = Array.isArray(card.keywords) ? card.keywords : [];
@@ -323,7 +351,7 @@ window.TecnoDailyDraw = (() => {
     const drawnPanel = document.getElementById("daily-panel-drawn");
     if (!backWrap || !revealWrap || !drawnPanel) return;
 
-    const folder = pad2(cardId);
+    const folder = bauhausFolder(cardId);
     const layerUrls = [
       `/assets/bauhaus/${folder}/l0.webp`,
       `/assets/bauhaus/${folder}/l1.webp`,
@@ -393,7 +421,7 @@ window.TecnoDailyDraw = (() => {
     const ribbonEl = document.getElementById("daily-card-ribbon");
     if (ribbonEl) ribbonEl.textContent = card.name;
     const numEl = document.getElementById("daily-card-num");
-    if (numEl) numEl.textContent = window.TecnoCardTitles ? window.TecnoCardTitles.numberFor(drawnCardId) : "";
+    if (numEl) numEl.textContent = window.TecnoCardTitles ? window.TecnoCardTitles.numberFor(bauhausPrintedNumber(drawnCardId)) : "";
     if (window.TecnoCardTitles) window.TecnoCardTitles.fitAll();
 
     renderFicha(card, ui, locale, { fullInApp: drawnCard.fullInApp });
@@ -471,7 +499,7 @@ window.TecnoDailyDraw = (() => {
     const drawRequest = requestDraw(locale, excludeId).then(
       async (result) => {
         // Start decoding the card layers as soon as the draw arrives, during the shuffle
-        const folder = pad2(result.card.id);
+        const folder = bauhausFolder(result.card.id);
         preloadImages([
           "/assets/bauhaus/" + folder + "/l0.webp",
           "/assets/bauhaus/" + folder + "/l1.webp",
@@ -519,7 +547,7 @@ window.TecnoDailyDraw = (() => {
 
     drawnCard = outcome.result;
     const picked = drawnCard.card.id;
-    const folder = pad2(picked);
+    const folder = bauhausFolder(picked);
     await preloadImages([
       "/assets/bauhaus/" + folder + "/l0.webp",
       "/assets/bauhaus/" + folder + "/l1.webp",
