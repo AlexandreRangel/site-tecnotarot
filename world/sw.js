@@ -14,7 +14,7 @@ const SHELL = [
   "/world/icon-180.png?v=20261226-mys91b",
   "/world/icon-192.png?v=20261226-mys91b",
   "/world/icon-512.png?v=20261226-mys91b",
-  "/world/icon-maskable-512.png"
+  "/world/icon-maskable-512.png?v=20261226-mys91b"
 ];
 
 self.addEventListener("install", (event) => {
