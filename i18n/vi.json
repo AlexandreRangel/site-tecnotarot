@@ -32,7 +32,7 @@
     "badgeFree": "Miễn phí",
     "badgeNoAds": "Không quảng cáo",
     "badgeNoSub": "Không thuê bao",
-    "dlPanelTitle": "Ra mắt ngày 1 tháng 1 năm 2027 · Miễn phí trên điện thoại và máy tính",
+    "dlPanelTitle": "Tải xuống từ ngày 1 tháng 1 năm 2027 · iOS, Android, Mac và Windows",
     "logoPlay": "Phát logo hạt động",
     "logoPause": "Tạm dừng logo hạt động"
   },
@@ -66,7 +66,9 @@
     "teaserCtaButton": "Tải ứng dụng đầy đủ",
     "majorArcana": "Ẩn Chính",
     "minorArcana": "Ẩn Phụ",
-    "tiltHint": "Di chuyển con trỏ, chạm hoặc nhấp để khám phá các lớp 3D"
+    "tiltHint": "Di chuyển con trỏ, chạm hoặc nhấp để khám phá các lớp 3D",
+    "signupCtaBody": "Tải xuống bắt đầu vào ngày 1 tháng 1 năm 2027. Để lại email và chúng tôi sẽ báo cho bạn vào ngày ra mắt.",
+    "signupCtaButton": "Gửi email cho tôi vào ngày ra mắt"
   },
   "sound": {
     "eyebrow": "NHẠC NỀN BẤT TẬN",

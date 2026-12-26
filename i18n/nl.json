@@ -32,7 +32,7 @@
     "badgeFree": "Gratis app",
     "badgeNoAds": "Geen advertenties",
     "badgeNoSub": "Geen abonnement",
-    "dlPanelTitle": "Beschikbaar vanaf 1 januari 2027 · Gratis op telefoon en computer",
+    "dlPanelTitle": "Downloads beschikbaar vanaf 1 januari 2027 · iOS, Android, Mac en Windows",
     "logoPlay": "Speel het geanimeerde deeltjeslogo af",
     "logoPause": "Pauzeer het geanimeerde deeltjeslogo"
   },
@@ -66,7 +66,9 @@
     "teaserCtaButton": "Download de volledige app",
     "majorArcana": "Grote Arcana",
     "minorArcana": "Kleine Arcana",
-    "tiltHint": "Beweeg, tik of klik om de 3D-lagen te verkennen"
+    "tiltHint": "Beweeg, tik of klik om de 3D-lagen te verkennen",
+    "signupCtaBody": "Downloads starten op 1 januari 2027. Laat je e-mail achter en we laten het je weten op de lanceringsdag.",
+    "signupCtaButton": "Mail mij op de lanceringsdag"
   },
   "sound": {
     "eyebrow": "ONEINDIGE AMBIENT-SOUNDTRACK",

@@ -32,7 +32,7 @@
     "badgeFree": "Application gratuite",
     "badgeNoAds": "Sans publicité",
     "badgeNoSub": "Sans abonnement",
-    "dlPanelTitle": "Arrive le 1er janvier 2027 · Gratuit sur téléphone et ordinateur",
+    "dlPanelTitle": "Téléchargements disponibles à partir du 1er janvier 2027 · iOS, Android, Mac et Windows",
     "logoPlay": "Lire l’animation du logo en particules",
     "logoPause": "Mettre en pause l’animation du logo en particules"
   },
@@ -66,7 +66,9 @@
     "teaserCtaButton": "Télécharger l’application complète",
     "majorArcana": "Arcanes majeurs",
     "minorArcana": "Arcanes mineurs",
-    "tiltHint": "Bougez le pointeur, touchez ou cliquez pour explorer les couches 3D"
+    "tiltHint": "Bougez le pointeur, touchez ou cliquez pour explorer les couches 3D",
+    "signupCtaBody": "Les téléchargements commencent le 1er janvier 2027. Laissez votre e-mail et nous vous préviendrons le jour du lancement.",
+    "signupCtaButton": "Prévenez-moi le jour du lancement"
   },
   "sound": {
     "eyebrow": "BANDE-SON AMBIENT INFINIE",

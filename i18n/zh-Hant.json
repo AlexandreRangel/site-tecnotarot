@@ -32,7 +32,7 @@
     "badgeFree": "免費 App",
     "badgeNoAds": "無廣告",
     "badgeNoSub": "免訂閱",
-    "dlPanelTitle": "2027 年 1 月 1 日登場 · 手機與電腦免費下載",
+    "dlPanelTitle": "下載將於 2027 年 1 月 1 日開放 · iOS、Android、Mac 和 Windows",
     "logoPlay": "播放動態粒子標誌",
     "logoPause": "暫停動態粒子標誌"
   },
@@ -66,7 +66,9 @@
     "teaserCtaButton": "下載完整 App",
     "majorArcana": "大阿爾克那",
     "minorArcana": "小阿爾克那",
-    "tiltHint": "移動指標、點擊或輕觸，探索 3D 圖層"
+    "tiltHint": "移動指標、點擊或輕觸，探索 3D 圖層",
+    "signupCtaBody": "下載將於 2027 年 1 月 1 日開始。留下你的電子郵件，我們會在上線當天通知你。",
+    "signupCtaButton": "推出當天以電子郵件通知我"
   },
   "sound": {
     "eyebrow": "無盡氛圍配樂",

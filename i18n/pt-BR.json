@@ -32,7 +32,7 @@
     "badgeFree": "App gratuito",
     "badgeNoAds": "Sem anúncios",
     "badgeNoSub": "Sem assinatura",
-    "dlPanelTitle": "Chega em 1º de janeiro de 2027 · Grátis no celular e no computador",
+    "dlPanelTitle": "Downloads disponíveis a partir de 1º de janeiro de 2027 · iOS, Android, Mac e Windows",
     "logoPlay": "Reproduzir o logo animado em partículas",
     "logoPause": "Pausar o logo animado em partículas"
   },
@@ -66,7 +66,9 @@
     "teaserCtaButton": "Baixar o aplicativo completo",
     "majorArcana": "Arcano Maior",
     "minorArcana": "Arcano Menor",
-    "tiltHint": "Mova o cursor, toque ou clique para explorar as camadas 3D"
+    "tiltHint": "Mova o cursor, toque ou clique para explorar as camadas 3D",
+    "signupCtaBody": "Os downloads começam em 1º de janeiro de 2027. Deixe seu e-mail e avisaremos no dia do lançamento.",
+    "signupCtaButton": "Quero o aviso no dia do lançamento"
   },
   "sound": {
     "eyebrow": "TRILHA SONORA INFINITA",

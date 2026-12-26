@@ -32,7 +32,7 @@
     "badgeFree": "Aplicație gratuită",
     "badgeNoAds": "Fără reclame",
     "badgeNoSub": "Fără abonament",
-    "dlPanelTitle": "Disponibilă din 1 ianuarie 2027 · Gratuit pe telefon și computer",
+    "dlPanelTitle": "Descărcările vor fi disponibile din 1 ianuarie 2027 · iOS, Android, Mac și Windows",
     "logoPlay": "Redă logoul animat cu particule",
     "logoPause": "Pune pe pauză logoul animat cu particule"
   },
@@ -66,7 +66,9 @@
     "teaserCtaButton": "Descarcă aplicația completă",
     "majorArcana": "Arcane Majore",
     "minorArcana": "Arcane Minore",
-    "tiltHint": "Mișcă cursorul, atinge sau apasă pentru a explora straturile 3D"
+    "tiltHint": "Mișcă cursorul, atinge sau apasă pentru a explora straturile 3D",
+    "signupCtaBody": "Descărcările încep pe 1 ianuarie 2027. Lasă-ți adresa de e-mail și te anunțăm în ziua lansării.",
+    "signupCtaButton": "Trimite-mi e-mail în ziua lansării"
   },
   "sound": {
     "eyebrow": "COLONĂ SONORĂ FĂRĂ SFÂRȘIT",

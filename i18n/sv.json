@@ -32,7 +32,7 @@
     "badgeFree": "Gratis app",
     "badgeNoAds": "Ingen reklam",
     "badgeNoSub": "Ingen prenumeration",
-    "dlPanelTitle": "Kommer 1 januari 2027 · Gratis på mobil och dator",
+    "dlPanelTitle": "Nedladdningar tillgängliga från 1 januari 2027 · iOS, Android, Mac och Windows",
     "logoPlay": "Spela upp den animerade partikellogotypen",
     "logoPause": "Pausa den animerade partikellogotypen"
   },
@@ -66,7 +66,9 @@
     "teaserCtaButton": "Ladda ner hela appen",
     "majorArcana": "Stora arkanan",
     "minorArcana": "Lilla arkanan",
-    "tiltHint": "Flytta pekaren, tryck eller klicka för att utforska 3D-lagren"
+    "tiltHint": "Flytta pekaren, tryck eller klicka för att utforska 3D-lagren",
+    "signupCtaBody": "Nedladdningarna börjar 1 januari 2027. Lämna din e-post så hör vi av oss på lanseringsdagen.",
+    "signupCtaButton": "Mejla mig på lanseringsdagen"
   },
   "sound": {
     "eyebrow": "OÄNDLIGT AMBIENT-SOUNDTRACK",

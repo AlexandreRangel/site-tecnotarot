@@ -263,6 +263,7 @@ window.TecnoDailyDraw = (() => {
         <p>${escapeHtml(text)}</p>
       </div>`;
     drawnPanel.classList.remove("hidden");
+    placePostDrawCta();
     drawnPanel.classList.add("ficha-message-only");
     drawnPanel.classList.remove("ficha-fade-in");
     void drawnPanel.offsetWidth;
@@ -338,7 +339,9 @@ window.TecnoDailyDraw = (() => {
     backWrap.classList.add("hidden");
     revealWrap.classList.remove("hidden");
     drawnPanel.classList.remove("hidden");
+    placePostDrawCta();
     drawnPanel.classList.remove("ficha-message-only");
+    placePostDrawCta();
     setDrawButtonHidden(true);
     drawnPanel.classList.remove("ficha-fade-in");
     void drawnPanel.offsetWidth;
@@ -449,6 +452,7 @@ window.TecnoDailyDraw = (() => {
     drawnCardId = null;
     drawnCard = null;
     setDrawButtonHidden(false);
+    placePostDrawCta();
     const msgPanel = document.getElementById("daily-panel-drawn");
     if (msgPanel) msgPanel.classList.remove("ficha-message-only");
     const live = document.getElementById("daily-live");
@@ -531,6 +535,27 @@ window.TecnoDailyDraw = (() => {
     }
   }
 
+  // On phones and tablets the reading is long, so the post-draw call sits right
+  // under the drawn card instead of after the whole reading. Desktop keeps it
+  // at the end of the reading column.
+  const ctaMobileQuery = window.matchMedia("(max-width: 960px)");
+
+  function placePostDrawCta() {
+    const box = document.querySelector(".daily-cta-box");
+    const slot = document.querySelector(".daily-card-slot");
+    const drawnPanel = document.getElementById("daily-panel-drawn");
+    const reveal = document.getElementById("daily-reveal-wrap");
+    if (!box || !slot || !drawnPanel || !reveal) return;
+    const drawn = drawnCardId !== null && !drawnPanel.classList.contains("ficha-message-only");
+    if (ctaMobileQuery.matches) {
+      if (reveal.nextElementSibling !== box) reveal.after(box);
+      box.classList.toggle("hidden", !drawn);
+    } else {
+      if (box.parentElement !== drawnPanel) drawnPanel.appendChild(box);
+      box.classList.remove("hidden");
+    }
+  }
+
   function bindDownloadCta() {
     const cta = document.getElementById("daily-download-cta");
     if (!cta) return;
@@ -551,6 +576,9 @@ window.TecnoDailyDraw = (() => {
     if (backBtn) backBtn.addEventListener("click", triggerDraw);
     if (drawBtn) drawBtn.addEventListener("click", triggerDraw);
     bindDownloadCta();
+    placePostDrawCta();
+    if (ctaMobileQuery.addEventListener) ctaMobileQuery.addEventListener("change", placePostDrawCta);
+    else if (ctaMobileQuery.addListener) ctaMobileQuery.addListener(placePostDrawCta);
 
     // Always start face-down, like the app: forget any card saved by the old
     // "one card per day" behaviour so a returning visitor never lands on a drawn card.

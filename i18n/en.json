@@ -32,7 +32,7 @@
     "badgeFree": "Free app",
     "badgeNoAds": "No ads",
     "badgeNoSub": "No subscription",
-    "dlPanelTitle": "Arrives January 1st, 2027 · Free on phone and computer",
+    "dlPanelTitle": "Downloads available from January 1st, 2027 · iOS, Android, Mac and Windows",
     "logoPlay": "Play the animated particle logo",
     "logoPause": "Pause the animated particle logo"
   },
@@ -66,7 +66,9 @@
     "teaserCtaButton": "Download the complete app",
     "majorArcana": "Major Arcana",
     "minorArcana": "Minor Arcana",
-    "tiltHint": "Move pointer, tap or click to explore 3D layers"
+    "tiltHint": "Move pointer, tap or click to explore 3D layers",
+    "signupCtaBody": "Downloads start on January 1st, 2027. Leave your email and we will let you know on launch day.",
+    "signupCtaButton": "Email me on launch day"
   },
   "sound": {
     "eyebrow": "ENDLESS AMBIENT SOUNDTRACK",

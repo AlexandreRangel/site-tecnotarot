@@ -32,7 +32,7 @@
     "badgeFree": "Ilmainen sovellus",
     "badgeNoAds": "Ei mainoksia",
     "badgeNoSub": "Ei tilausta",
-    "dlPanelTitle": "Saatavilla 1. tammikuuta 2027 · Ilmainen puhelimella ja tietokoneella",
+    "dlPanelTitle": "Lataukset saatavilla 1. tammikuuta 2027 alkaen · iOS, Android, Mac ja Windows",
     "logoPlay": "Toista animoitu hiukkaslogo",
     "logoPause": "Keskeytä animoitu hiukkaslogo"
   },
@@ -66,7 +66,9 @@
     "teaserCtaButton": "Lataa koko sovellus",
     "majorArcana": "Suuret arkaanat",
     "minorArcana": "Pienet arkaanat",
-    "tiltHint": "Liikuta osoitinta, napauta tai klikkaa ja tutki 3D-kerroksia"
+    "tiltHint": "Liikuta osoitinta, napauta tai klikkaa ja tutki 3D-kerroksia",
+    "signupCtaBody": "Lataukset alkavat 1. tammikuuta 2027. Jätä sähköpostisi, niin ilmoitamme julkaisupäivänä.",
+    "signupCtaButton": "Lähetä minulle sähköposti julkaisupäivänä"
   },
   "sound": {
     "eyebrow": "LOPUTON AMBIENT-ÄÄNIMAISEMA",

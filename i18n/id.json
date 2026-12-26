@@ -32,7 +32,7 @@
     "badgeFree": "Aplikasi gratis",
     "badgeNoAds": "Tanpa iklan",
     "badgeNoSub": "Tanpa langganan",
-    "dlPanelTitle": "Hadir 1 Januari 2027 · Gratis di ponsel dan komputer",
+    "dlPanelTitle": "Unduhan tersedia mulai 1 Januari 2027 · iOS, Android, Mac, dan Windows",
     "logoPlay": "Putar logo partikel animasi",
     "logoPause": "Jeda logo partikel animasi"
   },
@@ -66,7 +66,9 @@
     "teaserCtaButton": "Unduh aplikasi lengkap",
     "majorArcana": "Arkana Mayor",
     "minorArcana": "Arkana Minor",
-    "tiltHint": "Gerakkan penunjuk, ketuk, atau klik untuk menjelajahi lapisan 3D"
+    "tiltHint": "Gerakkan penunjuk, ketuk, atau klik untuk menjelajahi lapisan 3D",
+    "signupCtaBody": "Unduhan dimulai pada 1 Januari 2027. Tinggalkan email Anda dan kami akan memberi tahu pada hari peluncuran.",
+    "signupCtaButton": "Kirimkan email pada hari peluncuran"
   },
   "sound": {
     "eyebrow": "MUSIK AMBIENT TANPA AKHIR",

@@ -5711,3 +5711,12 @@ html[dir="rtl"] .presskit-lang-select,
   .world-countries path.world-flash-fast-a,
   .world-countries path.world-flash-fast-b { animation: none; }
 }
+
+
+/* MYS-90 (25/12/2026): post-draw call placed under the drawn card on phones and tablets */
+@media (max-width: 960px) {
+  .daily-card-slot > .daily-cta-box {
+    width: min(100%, 440px);
+    margin-top: 0.35rem;
+  }
+}

@@ -32,7 +32,7 @@
     "badgeFree": "Ücretsiz uygulama",
     "badgeNoAds": "Reklam yok",
     "badgeNoSub": "Abonelik yok",
-    "dlPanelTitle": "1 Ocak 2027’de geliyor · Telefonda ve bilgisayarda ücretsiz",
+    "dlPanelTitle": "İndirmeler 1 Ocak 2027’den itibaren açılacak · iOS, Android, Mac ve Windows",
     "logoPlay": "Animasyonlu parçacık logosunu oynat",
     "logoPause": "Animasyonlu parçacık logosunu duraklat"
   },
@@ -66,7 +66,9 @@
     "teaserCtaButton": "Tam uygulamayı indirin",
     "majorArcana": "Büyük Arkana",
     "minorArcana": "Küçük Arkana",
-    "tiltHint": "3D katmanları keşfetmek için imleci hareket ettirin, dokunun veya tıklayın"
+    "tiltHint": "3D katmanları keşfetmek için imleci hareket ettirin, dokunun veya tıklayın",
+    "signupCtaBody": "İndirmeler 1 Ocak 2027’de başlayacak. E-postanızı bırakın, çıkış gününde size haber verelim.",
+    "signupCtaButton": "Çıkış günü bana e-posta gönderin"
   },
   "sound": {
     "eyebrow": "SONSUZ AMBİENT MÜZİK",

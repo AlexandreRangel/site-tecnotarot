@@ -12,6 +12,66 @@ document.addEventListener("DOMContentLoaded", async () => {
     return typeof v === "string" && v !== key ? v : fallback;
   };
 
+  // Launch moment: January 1st, 2027, 00:00 UTC. Before it, download buttons and the
+  // post-draw call lead to the email signup; from it, they lead to the app download.
+  const LAUNCH_AT = Date.UTC(2027, 0, 1, 0, 0, 0);
+  const beforeLaunch = () => Date.now() < LAUNCH_AT;
+
+  const setLaunchText = (el, key) => {
+    if (!el) return;
+    el.setAttribute("data-i18n", key);
+    const v = window.TecnoI18n ? window.TecnoI18n.t(key) : null;
+    if (typeof v === "string" && v !== key) el.textContent = v;
+  };
+
+  const applyLaunchMode = () => {
+    const before = beforeLaunch();
+    document.documentElement.classList.toggle("is-before-launch", before);
+    document.documentElement.classList.toggle("is-launched", !before);
+    document.querySelectorAll(".dl-platform[data-platform]").forEach((btn) => {
+      if (before) {
+        btn.setAttribute("href", "#waitlist");
+        btn.setAttribute("data-open-waitlist", "");
+      } else {
+        btn.removeAttribute("data-open-waitlist");
+        // Store URLs are filled in at launch. Until a badge has its store link,
+        // keep the visitor on the download panel instead of the signup.
+        if ((btn.getAttribute("href") || "") === "#waitlist") btn.setAttribute("href", "#download");
+      }
+    });
+    const cta = document.getElementById("daily-download-cta");
+    const body = document.querySelector(".daily-cta-box p");
+    if (cta) {
+      if (before) {
+        cta.setAttribute("href", "#waitlist");
+        cta.setAttribute("data-open-waitlist", "");
+        setLaunchText(cta, "daily.signupCtaButton");
+      } else {
+        cta.removeAttribute("data-open-waitlist");
+        cta.setAttribute("href", "#download");
+        setLaunchText(cta, "daily.teaserCtaButton");
+      }
+    }
+    setLaunchText(body, before ? "daily.signupCtaBody" : "daily.teaserCtaBody");
+    document.querySelectorAll(".ficha-app-note-link").forEach((link) => {
+      link.setAttribute("href", before ? "#waitlist" : "#download");
+    });
+  };
+
+  applyLaunchMode();
+  window.addEventListener("tecnotarot:langchange", applyLaunchMode);
+  // The reading note is rebuilt after each draw and after a language change.
+  const fichaRoot = document.getElementById("daily-ficha");
+  if (fichaRoot && window.MutationObserver) {
+    new MutationObserver(() => {
+      const before = beforeLaunch();
+      fichaRoot.querySelectorAll(".ficha-app-note-link").forEach((link) => {
+        const want = before ? "#waitlist" : "#download";
+        if (link.getAttribute("href") !== want) link.setAttribute("href", want);
+      });
+    }).observe(fichaRoot, { childList: true, subtree: true });
+  }
+
   // Hero download panel: highlight the visitor's platform and track platform clicks (no personal data)
   const dlButtons = Array.from(document.querySelectorAll(".dl-platform[data-platform]"));
   if (dlButtons.length) {
@@ -167,15 +227,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 });
 
-// B2 (until launch on January 1st, 2027): store badges, the final banner and the
-// post-draw button link to #waitlist. A click opens the email signup panel and
-// focuses the email field (js/waitlist.js exposes window.TecnoWaitlist.open).
-document.addEventListener("click", (e) => {
-  const link = e.target instanceof Element ? e.target.closest('a[data-open-waitlist][href="#waitlist"]') : null;
-  if (!link) return;
+function scrollToSignup() {
   const section = document.getElementById("waitlist");
   if (!section) return;
-  e.preventDefault();
   if (window.TecnoWaitlist && typeof window.TecnoWaitlist.open === "function") {
     window.TecnoWaitlist.open(true);
   } else {
@@ -186,5 +240,49 @@ document.addEventListener("click", (e) => {
   }
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   section.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  // Focus again after the panel finishes opening, so mobile keyboards land on the email field.
+  const email = document.getElementById("waitlist-email");
+  if (email) {
+    const focusEmail = () => { try { email.focus({ preventScroll: true }); } catch (err) { email.focus(); } };
+    focusEmail();
+    setTimeout(focusEmail, 380);
+  }
   if (history.replaceState) history.replaceState(null, "", "#waitlist");
+}
+
+function scrollToDownloadPanel() {
+  const target = document.getElementById("download");
+  if (!target) return;
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  const first = target.querySelector("a, button");
+  if (first) setTimeout(() => first.focus({ preventScroll: true }), reduce ? 0 : 450);
+}
+
+// B2 (until launch on January 1st, 2027): store badges, the final banner and the
+// post-draw button link to #waitlist. A click opens the email signup panel and
+// focuses the email field (js/waitlist.js exposes window.TecnoWaitlist.open).
+document.addEventListener("click", (e) => {
+  const link = e.target instanceof Element ? e.target.closest('a[data-open-waitlist][href="#waitlist"]') : null;
+  if (!link) return;
+  if (Date.now() >= Date.UTC(2027, 0, 1, 0, 0, 0) && (link.classList.contains("dl-platform") || link.id === "daily-download-cta")) {
+    e.preventDefault();
+    scrollToDownloadPanel();
+    return;
+  }
+  const section = document.getElementById("waitlist");
+  if (!section) return;
+  e.preventDefault();
+  scrollToSignup();
+});
+
+// From launch day, the post-draw call and the reading note scroll to the download panel.
+document.addEventListener("click", (e) => {
+  if (Date.now() < Date.UTC(2027, 0, 1, 0, 0, 0)) return;
+  const link = e.target instanceof Element ? e.target.closest("#daily-download-cta, .ficha-app-note-link") : null;
+  if (!link || link.hasAttribute("data-open-waitlist")) return;
+  const href = link.getAttribute("href") || "";
+  if (href !== "#download") return;
+  e.preventDefault();
+  scrollToDownloadPanel();
 });

@@ -32,7 +32,7 @@
     "badgeFree": "無料アプリ",
     "badgeNoAds": "広告なし",
     "badgeNoSub": "サブスクなし",
-    "dlPanelTitle": "2027年1月1日公開 · スマートフォンとパソコンで無料",
+    "dlPanelTitle": "ダウンロードは2027年1月1日から · iOS、Android、Mac、Windows",
     "logoPlay": "アニメーションするパーティクルロゴを再生",
     "logoPause": "アニメーションするパーティクルロゴを一時停止"
   },
@@ -66,7 +66,9 @@
     "teaserCtaButton": "アプリ完全版をダウンロード",
     "majorArcana": "大アルカナ",
     "minorArcana": "小アルカナ",
-    "tiltHint": "ポインターを動かす・タップ・クリックで3Dレイヤーを体験"
+    "tiltHint": "ポインターを動かす・タップ・クリックで3Dレイヤーを体験",
+    "signupCtaBody": "ダウンロードは2027年1月1日に始まります。メールアドレスを登録すると、公開日にお知らせします。",
+    "signupCtaButton": "公開日にメールで知らせてほしい"
   },
   "sound": {
     "eyebrow": "終わりのないアンビエントサウンドトラック",

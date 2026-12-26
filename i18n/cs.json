@@ -32,7 +32,7 @@
     "badgeFree": "Aplikace zdarma",
     "badgeNoAds": "Bez reklam",
     "badgeNoSub": "Bez předplatného",
-    "dlPanelTitle": "Vychází 1. ledna 2027 · Zdarma pro mobil i počítač",
+    "dlPanelTitle": "Stahování bude dostupné od 1. ledna 2027 · iOS, Android, Mac a Windows",
     "logoPlay": "Přehrát animované částicové logo",
     "logoPause": "Pozastavit animované částicové logo"
   },
@@ -66,7 +66,9 @@
     "teaserCtaButton": "Stáhnout celou aplikaci",
     "majorArcana": "Velká arkána",
     "minorArcana": "Malá arkána",
-    "tiltHint": "Pohybujte kurzorem, klepněte nebo klikněte a prozkoumejte 3D vrstvy"
+    "tiltHint": "Pohybujte kurzorem, klepněte nebo klikněte a prozkoumejte 3D vrstvy",
+    "signupCtaBody": "Stahování začne 1. ledna 2027. Nechte nám svůj e-mail a dáme vám vědět v den vydání.",
+    "signupCtaButton": "Chci e-mail v den spuštění"
   },
   "sound": {
     "eyebrow": "NEKONEČNÁ AMBIENTNÍ HUDBA",

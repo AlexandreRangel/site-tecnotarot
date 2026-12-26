@@ -32,7 +32,7 @@
     "badgeFree": "免费应用",
     "badgeNoAds": "无广告",
     "badgeNoSub": "无订阅",
-    "dlPanelTitle": "2027年1月1日上线 · 手机与电脑免费使用",
+    "dlPanelTitle": "下载将于2027年1月1日开放 · iOS、Android、Mac 和 Windows",
     "logoPlay": "播放动态粒子标志",
     "logoPause": "暂停动态粒子标志"
   },
@@ -66,7 +66,9 @@
     "teaserCtaButton": "下载完整应用",
     "majorArcana": "大阿卡纳",
     "minorArcana": "小阿卡纳",
-    "tiltHint": "移动指针、轻点或点击，探索3D图层"
+    "tiltHint": "移动指针、轻点或点击，探索3D图层",
+    "signupCtaBody": "下载将于2027年1月1日开始。留下你的邮箱，我们会在上线当天通知你。",
+    "signupCtaButton": "上线当天邮件通知我"
   },
   "sound": {
     "eyebrow": "无尽氛围配乐",

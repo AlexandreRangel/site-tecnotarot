@@ -32,7 +32,7 @@
     "badgeFree": "Kostenlose App",
     "badgeNoAds": "Keine Werbung",
     "badgeNoSub": "Kein Abo",
-    "dlPanelTitle": "Ab 1. Januar 2027 · Kostenlos für Handy und Computer",
+    "dlPanelTitle": "Downloads verfügbar ab 1. Januar 2027 · iOS, Android, Mac und Windows",
     "logoPlay": "Animiertes Partikel-Logo abspielen",
     "logoPause": "Animiertes Partikel-Logo pausieren"
   },
@@ -66,7 +66,9 @@
     "teaserCtaButton": "Komplette App herunterladen",
     "majorArcana": "Große Arkana",
     "minorArcana": "Kleine Arkana",
-    "tiltHint": "Zeiger bewegen, tippen oder klicken, um die 3D-Ebenen zu erkunden"
+    "tiltHint": "Zeiger bewegen, tippen oder klicken, um die 3D-Ebenen zu erkunden",
+    "signupCtaBody": "Die Downloads starten am 1. Januar 2027. Hinterlasse deine E-Mail und wir benachrichtigen dich am Starttag.",
+    "signupCtaButton": "Am Erscheinungstag per E-Mail benachrichtigen"
   },
   "sound": {
     "eyebrow": "ENDLOSER AMBIENT-SOUNDTRACK",
