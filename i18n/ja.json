@@ -5,7 +5,7 @@
     "keywords": "タロットアプリ, 無料タロットアプリ, オフラインタロット, 今日の一枚, 3Dタロット, タロットリーディングアプリ, Bauhausタロット, 絶えず変化し続ける終わりのないアンビエント音楽, アーティストタロット, Tecno Tarot, Alexandre Rangel, Techno Tarot, タロットアプリ ダウンロード, 無料タロットアプリ android, 無料タロットアプリ iphone, オフラインタロットアプリ",
     "ogTitle": "Tecno Tarot — 無料3Dパララックスタロットアプリ＆絶えず変化し続ける終わりのないアンビエント音楽",
     "ogDescription": "iOS・Android・Mac・Windows対応のアーティストタロット。無料アプリ、広告なし、サブスクなし — 3Dパララックスカードと絶えず変化し続ける終わりのないアンビエント音楽。",
-    "ogImageAlt": "Tecno Tarot — Bauhaus、自然の女神、エイリアンの3Dパララックスタロットカード"
+    "ogImageAlt": "Tecno Tarot — Bauhaus、ガイアの女神、エイリアンの3Dパララックスタロットカード"
   },
   "meta": {
     "title": "Tecno Tarot — 3Dパララックス＆絶えず変化し続ける終わりのないアンビエント音楽で味わうアーティストのタロット",
@@ -46,7 +46,7 @@
     "cardBauhausTag": "収録デッキ",
     "cardBauhausDesc": "Bauhausデッキ · アプリに収録",
     "cardGaiaTag": "収録デッキ",
-    "cardGaiaDesc": "自然の女神デッキ · アプリに収録",
+    "cardGaiaDesc": "ガイアの女神デッキ · アプリに収録",
     "cardAlienTag": "追加デッキ",
     "cardAlienDesc": "エイリアンデッキより、異星植物のレイヤー",
     "langsPhrase": "30言語",
@@ -186,7 +186,7 @@
     "selectLanguage": "言語を選択",
     "appHighlights": "アプリの特徴",
     "showcaseBauhaus": "Bauhausデッキの3Dパララックスカード",
-    "showcaseGoddesses": "自然の女神デッキの3Dパララックスカード",
+    "showcaseGoddesses": "ガイアの女神デッキの3Dパララックスカード",
     "dailyDeck": "Bauhausデッキから今日のカードを引く",
     "dailyDrawn": "あなたが引いたBauhausデッキの3Dパララックスカード",
     "cardReading": "カードのリーディング",

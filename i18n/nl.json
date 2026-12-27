@@ -5,7 +5,7 @@
     "keywords": "tarot app, gratis tarot app, tarot offline, tarot dagkaart, 3D tarot, tarot lezen app, Bauhaus tarot, steeds veranderende oneindige ambient muziek, kunstenaarstarot, Tecno Tarot, Alexandre Rangel, Techno Tarot, tarot app downloaden, gratis tarot app voor android, gratis tarot app voor iphone, offline tarot app",
     "ogTitle": "Tecno Tarot — Gratis 3D-parallax tarotapp & steeds veranderende oneindige ambient muziek",
     "ogDescription": "Een kunstenaarstarot voor iOS, Android, Mac en Windows. Gratis app, geen advertenties, geen abonnement — 3D-parallaxkaarten en steeds veranderende oneindige ambient muziek.",
-    "ogImageAlt": "Tecno Tarot — Bauhaus, Natuur Godinnen en Alien 3D-parallax tarotkaarten"
+    "ogImageAlt": "Tecno Tarot — Bauhaus, Godinnen van Gaia en Alien 3D-parallax tarotkaarten"
   },
   "meta": {
     "title": "Tecno Tarot — Een kunstenaarstarot met 3D-parallax & steeds veranderende oneindige ambient muziek",
@@ -46,7 +46,7 @@
     "cardBauhausTag": "Inbegrepen set",
     "cardBauhausDesc": "Bauhaus-set · Inbegrepen in de app",
     "cardGaiaTag": "Inbegrepen set",
-    "cardGaiaDesc": "Natuur Godinnen-set · Inbegrepen in de app",
+    "cardGaiaDesc": "Godinnen van Gaia-deck · Inbegrepen in de app",
     "cardAlienTag": "Optionele set",
     "cardAlienDesc": "Exobotanische lagen uit de Alien-set",
     "langsPhrase": "30 talen",
@@ -186,7 +186,7 @@
     "selectLanguage": "Taal kiezen",
     "appHighlights": "Hoogtepunten van de app",
     "showcaseBauhaus": "3D-parallaxkaart uit de Bauhaus-set",
-    "showcaseGoddesses": "3D-parallaxkaart uit de Natuur Godinnen-set",
+    "showcaseGoddesses": "3D-parallaxkaart uit het Godinnen van Gaia-deck",
     "dailyDeck": "Trek je dagkaart uit de Bauhaus-set",
     "dailyDrawn": "Je getrokken 3D-parallaxkaart uit de Bauhaus-set",
     "cardReading": "Kaartuitleg",

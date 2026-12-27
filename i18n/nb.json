@@ -5,7 +5,7 @@
     "keywords": "tarotapp, gratis tarotapp, tarot offline, dagens tarotkort, 3D tarot, tarotlesningsapp, Bauhaus tarot, uendelig ambientmusikk i stadig endring, kunstnertarot, Tecno Tarot, Alexandre Rangel, Techno Tarot, tarotapp nedlasting, gratis tarotapp for android, gratis tarotapp for iphone, offline tarotapp",
     "ogTitle": "Tecno Tarot — Gratis 3D-parallakse-tarotapp og uendelig ambientmusikk i stadig endring",
     "ogDescription": "En kunstners tarot for iOS, Android, Mac og Windows. Gratis app, ingen reklame, ingen abonnement — 3D-parallaksekort og uendelig ambientmusikk i stadig endring.",
-    "ogImageAlt": "Tecno Tarot — Bauhaus, naturgudinner og Alien 3D-parallaksekort"
+    "ogImageAlt": "Tecno Tarot — Bauhaus, Gaias gudinner og Alien 3D-parallaksekort"
   },
   "meta": {
     "title": "Tecno Tarot — En kunstners tarot med 3D-parallakse og uendelig ambientmusikk i stadig endring",
@@ -46,7 +46,7 @@
     "cardBauhausTag": "Inkludert kortstokk",
     "cardBauhausDesc": "Bauhaus-kortstokken · Inkludert i appen",
     "cardGaiaTag": "Inkludert kortstokk",
-    "cardGaiaDesc": "Naturgudinner-kortstokken · Inkludert i appen",
+    "cardGaiaDesc": "Gaias gudinner-kortstokk · Inkludert i appen",
     "cardAlienTag": "Valgfri kortstokk",
     "cardAlienDesc": "Eksobotaniske lag fra Alien-kortstokken",
     "langsPhrase": "30 språk",
@@ -186,7 +186,7 @@
     "selectLanguage": "Velg språk",
     "appHighlights": "Appens høydepunkter",
     "showcaseBauhaus": "3D-parallaksekort fra Bauhaus-kortstokken",
-    "showcaseGoddesses": "3D-parallaksekort fra Naturgudinner-kortstokken",
+    "showcaseGoddesses": "3D-parallaksekort fra Gaias gudinner-kortstokken",
     "dailyDeck": "Trekk dagens Bauhaus-tarotkort",
     "dailyDrawn": "Ditt trukne Bauhaus 3D-parallaksekort",
     "cardReading": "Korttolkning",

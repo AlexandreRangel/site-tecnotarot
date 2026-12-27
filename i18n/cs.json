@@ -5,7 +5,7 @@
     "keywords": "tarotová aplikace, tarot zdarma, offline tarot, karta dne, 3D tarot, tarotový výklad, Bauhaus tarot, nekonečná proměnlivá ambientní hudba, umělecký tarot, Tecno Tarot, Alexandre Rangel, Techno Tarot, stažení tarotové aplikace, tarot zdarma pro android, tarot zdarma pro iphone, offline tarotová aplikace",
     "ogTitle": "Tecno Tarot — Bezplatná 3D tarotová aplikace s paralaxou a nekonečnou proměnlivou ambientní hudbou",
     "ogDescription": "Umělecký tarot pro iOS, Android, Mac a Windows. Zdarma, bez reklam, bez předplatného — 3D karty v paralaxe a nekonečná, stále se proměňující ambientní hudba.",
-    "ogImageAlt": "Tecno Tarot — Bauhaus, Bohyně přírody a Mimozemské 3D tarotové karty v paralaxe"
+    "ogImageAlt": "Tecno Tarot — Bauhaus, Bohyně Gaii a Mimozemské 3D tarotové karty v paralaxe"
   },
   "meta": {
     "title": "Tecno Tarot — Umělecký tarot s 3D paralaxou a nekonečnou proměnlivou ambientní hudbou",
@@ -46,7 +46,7 @@
     "cardBauhausTag": "Sada v aplikaci",
     "cardBauhausDesc": "Sada Bauhaus · Součást aplikace",
     "cardGaiaTag": "Sada v aplikaci",
-    "cardGaiaDesc": "Sada Bohyně přírody · Součást aplikace",
+    "cardGaiaDesc": "Sada Bohyně Gaii · Součást aplikace",
     "cardAlienTag": "Volitelná sada",
     "cardAlienDesc": "Exobotanické vrstvy z Mimozemské sady",
     "langsPhrase": "30 jazyků",
@@ -186,7 +186,7 @@
     "selectLanguage": "Vybrat jazyk",
     "appHighlights": "Hlavní přednosti aplikace",
     "showcaseBauhaus": "3D karta v paralaxe ze sady Bauhaus",
-    "showcaseGoddesses": "3D karta v paralaxe ze sady Bohyně přírody",
+    "showcaseGoddesses": "3D karta v paralaxe ze sady Bohyně Gaii",
     "dailyDeck": "Vytáhnout kartu dne ze sady Bauhaus",
     "dailyDrawn": "Vaše vytažená 3D karta v paralaxe ze sady Bauhaus",
     "cardReading": "Výklad karty",

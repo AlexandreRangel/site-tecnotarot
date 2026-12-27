@@ -5,7 +5,7 @@
     "keywords": "aplicație tarot, tarot gratuit, tarot offline, carte de tarot zilnică, tarot 3D, aplicație tarot, tarot Bauhaus, muzică ambientală infinită mereu în schimbare, tarot de artist, Tecno Tarot, Alexandre Rangel, Techno Tarot, descarcă aplicație tarot, aplicație tarot gratuită android, aplicație tarot gratuită iphone, tarot offline",
     "ogTitle": "Tecno Tarot — Aplicație Tarot 3D cu Paralaxă & Muzică Ambientală Infinită Mereu în Schimbare",
     "ogDescription": "Un tarot de artist pentru iOS, Android, Mac și Windows. Aplicație gratuită, fără reclame, fără abonament — cărți 3D în paralaxă și muzică ambientală infinită mereu în schimbare.",
-    "ogImageAlt": "Tecno Tarot — cărți de tarot 3D în paralaxă: Bauhaus, Zeițe ale Naturii și Alien"
+    "ogImageAlt": "Tecno Tarot — cărți de tarot 3D în paralaxă: Bauhaus, Zeițele Gaiei și Alien"
   },
   "meta": {
     "title": "Tecno Tarot — Tarot de artist cu paralaxă 3D & muzică ambientală infinită mereu în schimbare",
@@ -46,7 +46,7 @@
     "cardBauhausTag": "Set inclus",
     "cardBauhausDesc": "Setul Bauhaus · Inclus în aplicație",
     "cardGaiaTag": "Set inclus",
-    "cardGaiaDesc": "Setul Zeițelor Naturii · Inclus în aplicație",
+    "cardGaiaDesc": "Deck-ul Zeițele Gaiei · Inclus în aplicație",
     "cardAlienTag": "Set opțional",
     "cardAlienDesc": "Straturi exo-botanice din setul Alien",
     "langsPhrase": "30 de limbi",
@@ -186,7 +186,7 @@
     "selectLanguage": "Selectează limba",
     "appHighlights": "Reperele aplicației",
     "showcaseBauhaus": "Carte 3D în paralaxă din setul Bauhaus",
-    "showcaseGoddesses": "Carte 3D în paralaxă din setul Zeițelor Naturii",
+    "showcaseGoddesses": "Carte 3D în paralaxă din Deck-ul Zeițele Gaiei",
     "dailyDeck": "Extrage cartea zilei din setul Bauhaus",
     "dailyDrawn": "Cartea ta 3D în paralaxă extrasă din setul Bauhaus",
     "cardReading": "Lectura cărții",

@@ -108,7 +108,7 @@
       {
         "id": "gaia",
         "name": {
-          "en": "Nature Goddesses Deck",
+          "en": "Gaia Goddesses Deck",
           "pt-BR": "Baralho Deusas de Gaia",
           "es": "Baraja Diosas de Gaia",
           "fr": "Jeu Déesses de Gaïa",
@@ -175,7 +175,7 @@
         "audioPreview": "assets/audio/previews/gaia.m4a",
         "cards": 78,
         "badge": {
-          "en": "Nature Goddesses Deck",
+          "en": "Gaia Goddesses Deck",
           "pt-BR": "Baralho Deusas de Gaia",
           "es": "Baraja Diosas de Gaia",
           "fr": "Jeu Déesses de Gaïa",
@@ -861,5 +861,5 @@
       "cards": 78
     }
   ],
-  "_optionalReserveNote": "21 Dec 2026: Alexandre changed the free launch offer from 4 to 3 decks (Classic/Marseille, Bauhaus, Nature Goddesses). The Japanese deck was removed from tiers.included and kept here, hidden, with its assets and metadata preserved. The optional 'released' tier is currently hidden in js/decks-catalog.js."
+  "_optionalReserveNote": "21 Dec 2026: Alexandre changed the free launch offer from 4 to 3 decks (Classic/Marseille, Bauhaus, Gaia Goddesses). The Japanese deck was removed from tiers.included and kept here, hidden, with its assets and metadata preserved. The optional 'released' tier is currently hidden in js/decks-catalog.js."
 }

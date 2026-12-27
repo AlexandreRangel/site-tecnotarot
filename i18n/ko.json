@@ -5,7 +5,7 @@
     "keywords": "타로 앱, 무료 타로 앱, 오프라인 타로, 오늘의 타로 카드, 3D 타로, 타로 카드 앱, Bauhaus 타로, 끊임없이 변화하는 무한 앰비언트 음악, 아티스트 타로, Tecno Tarot, Alexandre Rangel, Techno Tarot, 타로 앱 다운로드, 안드로이드용 무료 타로 앱, 아이폰용 무료 타로 앱, 오프라인 타로 앱",
     "ogTitle": "Tecno Tarot — 무료 3D 패럴랙스 타로 앱 & 끊임없이 변화하는 무한 앰비언트 음악",
     "ogDescription": "iOS, Android, Mac, Windows를 위한 아티스트의 타로. 광고와 구독 없이 무료 — 3D 패럴랙스 카드와 끊임없이 변화하는 무한 앰비언트 음악.",
-    "ogImageAlt": "Tecno Tarot — Bauhaus, 자연의 여신, 에일리언 3D 패럴랙스 타로 카드"
+    "ogImageAlt": "Tecno Tarot — Bauhaus, 가이아의 여신, 에일리언 3D 패럴랙스 타로 카드"
   },
   "meta": {
     "title": "Tecno Tarot — 3D 패럴랙스와 끊임없이 변화하는 무한 앰비언트 음악의 아티스트 타로",
@@ -46,7 +46,7 @@
     "cardBauhausTag": "포함 덱",
     "cardBauhausDesc": "Bauhaus 덱 · 앱에 포함",
     "cardGaiaTag": "포함 덱",
-    "cardGaiaDesc": "자연의 여신들 덱 · 앱에 포함",
+    "cardGaiaDesc": "가이아의 여신 덱 · 앱에 포함",
     "cardAlienTag": "선택 덱",
     "cardAlienDesc": "에일리언 덱의 외계 식물 레이어",
     "langsPhrase": "30개 언어",
@@ -186,7 +186,7 @@
     "selectLanguage": "언어 선택",
     "appHighlights": "앱 주요 기능",
     "showcaseBauhaus": "Bauhaus 덱 3D 패럴랙스 카드",
-    "showcaseGoddesses": "자연의 여신들 덱 3D 패럴랙스 카드",
+    "showcaseGoddesses": "가이아의 여신 덱 3D 패럴랙스 카드",
     "dailyDeck": "Bauhaus 덱에서 오늘의 카드 뽑기",
     "dailyDrawn": "Bauhaus 덱에서 뽑은 나의 3D 패럴랙스 카드",
     "cardReading": "카드 해석",
