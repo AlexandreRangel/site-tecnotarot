@@ -32,7 +32,10 @@
     "badgeFree": "Aplicație gratuită",
     "badgeNoAds": "Fără reclame",
     "badgeNoSub": "Fără abonament",
-    "dlPanelTitle": "Descărcările vor fi disponibile din 1 ianuarie 2027 · iOS, Android, Mac și Windows",
+    "dlPanelTitle": "Descărcări ale aplicației",
+    "directDownload": "Descărcare directă",
+    "comingSoon": "În curând",
+    "availableNow": "Disponibil acum!",
     "logoPlay": "Redă logoul animat cu particule",
     "logoPause": "Pune pe pauză logoul animat cu particule"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Câmp stereo spațial — se aude clar pe difuzoare, fără căști."
   },
   "decks": {
-    "eyebrow": "COLECȚIE EXTENSIBILĂ",
+    "eyebrow": "COLECȚIE EXTENSIBILĂ DE SETURI DE CĂRȚI",
     "title": "Trei seturi incluse. Lumi noi de explorat.",
     "subtitle": "Începi cu trei seturi complete. Când vrei o altă lume, cumperi doar setul care te atrage, direct din aplicație.",
     "tierIncluded": "Seturi gratuite incluse în aplicație",

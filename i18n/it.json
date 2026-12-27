@@ -32,7 +32,10 @@
     "badgeFree": "App gratuita",
     "badgeNoAds": "Senza pubblicità",
     "badgeNoSub": "Senza abbonamento",
-    "dlPanelTitle": "Download disponibili dal 1° gennaio 2027 · iOS, Android, Mac e Windows",
+    "dlPanelTitle": "Download dell’app",
+    "directDownload": "Download diretto",
+    "comingSoon": "Prossimamente",
+    "availableNow": "Disponibile ora!",
     "logoPlay": "Riproduci il logo animato di particelle",
     "logoPause": "Metti in pausa il logo animato di particelle"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Campo stereo spaziale — suona nitido dagli altoparlanti, senza cuffie."
   },
   "decks": {
-    "eyebrow": "COLLEZIONE ESPANDIBILE",
+    "eyebrow": "COLLEZIONE ESPANDIBILE DI MAZZI",
     "title": "Tre mazzi inclusi. Nuovi mondi da collezionare.",
     "subtitle": "Inizia con tre mazzi completi. Quando desideri un altro mondo, acquista solo il mazzo che ti ispira, direttamente nell'app.",
     "tierIncluded": "Mazzi gratuiti inclusi nell'app",

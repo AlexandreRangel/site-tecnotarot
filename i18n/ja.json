@@ -32,7 +32,10 @@
     "badgeFree": "無料アプリ",
     "badgeNoAds": "広告なし",
     "badgeNoSub": "サブスクなし",
-    "dlPanelTitle": "ダウンロードは2027年1月1日から · iOS、Android、Mac、Windows",
+    "dlPanelTitle": "アプリのダウンロード",
+    "directDownload": "直接ダウンロード",
+    "comingSoon": "近日公開",
+    "availableNow": "今すぐ利用できます！",
     "logoPlay": "アニメーションするパーティクルロゴを再生",
     "logoPause": "アニメーションするパーティクルロゴを一時停止"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "空間的なステレオ音場 — スピーカーでもクリアに響き、ヘッドホン不要。"
   },
   "decks": {
-    "eyebrow": "広がるコレクション",
+    "eyebrow": "広がるデッキコレクション",
     "title": "3つのデッキを収録。新しい世界を集めていく。",
     "subtitle": "まずは3つの完全なデッキから。別の世界が欲しくなったら、心惹かれるデッキだけをアプリ内で購入できます。",
     "tierIncluded": "アプリに無料で収録されたデッキ",

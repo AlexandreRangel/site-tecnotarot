@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }).observe(fichaRoot, { childList: true, subtree: true });
   }
 
-  // Hero download panel: highlight the visitor's platform and track platform clicks (no personal data)
+  // Hero download panel: detect the visitor's platform without highlighting it; track platform clicks (no personal data)
   const dlButtons = Array.from(document.querySelectorAll(".dl-platform[data-platform]"));
   if (dlButtons.length) {
     const detectPlatform = () => {
@@ -83,16 +83,32 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (/Android/i.test(ua) || /Android/i.test(hint)) return "android";
       if (/Win/i.test(hint) || /Windows/i.test(ua)) return "windows";
       if (/macOS/i.test(hint) || /Macintosh|Mac OS X/i.test(ua)) return "macos";
-      return null; // Linux or unknown: no highlight
+      return null; // Linux or unknown
     };
     const detected = detectPlatform();
     if (detected) {
+      const panel = document.getElementById("download");
+      if (panel) panel.dataset.detectedPlatform = detected;
+    }
+
+    // To announce macOS, change its anchor to data-status="available-now" in index.html
+    // and rebuild the 30 localized pages. Keep "coming-soon" until Alexandre approves.
+    const applyDownloadStatus = () => {
       dlButtons.forEach((btn) => {
-        if (btn.dataset.platform === detected) {
-          btn.classList.add("is-detected");
-          btn.setAttribute("aria-current", "true");
-        }
+        const status = btn.querySelector(".dl-status");
+        if (!status) return;
+        const available = btn.dataset.status === "available-now";
+        const key = available ? "hero.availableNow" : "hero.comingSoon";
+        status.classList.toggle("is-available-now", available);
+        status.setAttribute("data-i18n", key);
+        status.textContent = tr(key, available ? "Available now!" : "Coming soon");
       });
+    };
+    applyDownloadStatus();
+    window.addEventListener("tecnotarot:langchange", applyDownloadStatus);
+    if (window.MutationObserver) {
+      const statusObserver = new MutationObserver(applyDownloadStatus);
+      dlButtons.forEach((btn) => statusObserver.observe(btn, { attributes: true, attributeFilter: ["data-status"] }));
     }
     const storeMap = {
       ios: "app_store",

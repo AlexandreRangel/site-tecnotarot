@@ -32,7 +32,10 @@
     "badgeFree": "Miễn phí",
     "badgeNoAds": "Không quảng cáo",
     "badgeNoSub": "Không thuê bao",
-    "dlPanelTitle": "Tải xuống từ ngày 1 tháng 1 năm 2027 · iOS, Android, Mac và Windows",
+    "dlPanelTitle": "Tải ứng dụng",
+    "directDownload": "Tải trực tiếp",
+    "comingSoon": "Sắp ra mắt",
+    "availableNow": "Có sẵn ngay bây giờ!",
     "logoPlay": "Phát logo hạt động",
     "logoPause": "Tạm dừng logo hạt động"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Trường âm stereo không gian — nghe rõ trên loa, không cần tai nghe."
   },
   "decks": {
-    "eyebrow": "BỘ SƯU TẬP MỞ RỘNG",
+    "eyebrow": "BỘ SƯU TẬP BỘ BÀI CÓ THỂ MỞ RỘNG",
     "title": "Ba bộ bài kèm theo. Thế giới mới để sưu tầm.",
     "subtitle": "Bắt đầu với ba bộ bài đầy đủ. Khi muốn khám phá thế giới khác, chỉ cần mua bộ bài bạn chọn ngay trong ứng dụng.",
     "tierIncluded": "Bộ bài miễn phí kèm trong ứng dụng",

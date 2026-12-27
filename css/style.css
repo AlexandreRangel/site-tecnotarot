@@ -2387,20 +2387,6 @@ body.world-modal-open {
 .dl-platform:active {
   transform: translateY(1px);
 }
-.dl-platform.is-detected,
-.dl-platform.is-detected:hover {
-  background: linear-gradient(150deg, var(--gold) 0%, var(--gold-deep) 100%);
-  color: var(--on-gold);
-  border-color: rgba(255, 236, 190, 0.75);
-  box-shadow: 0 10px 30px rgba(255, 193, 77, 0.4), 0 0 0 4px rgba(255, 193, 77, 0.14), 0 0 0 1px rgba(255, 236, 190, 0.6) inset;
-}
-.dl-platform.is-detected .dl-ico {
-  color: var(--on-gold);
-}
-.dl-platform.is-detected .dl-store {
-  color: rgba(26, 18, 4, 0.72);
-}
-
 /* Two secondary hero buttons below the panel */
 .hero-actions .btn-hero {
   flex: 1 1 0;
@@ -3005,7 +2991,7 @@ html[dir="rtl"] .parallax-card {
   white-space: normal;
   overflow: visible;
   text-overflow: clip;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .ficha-fact-value {
   font-size: 1em;
@@ -4525,7 +4511,8 @@ html[dir="rtl"] .waitlist-select {
 .hero-grid {
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  gap: clamp(1.4rem, 3vw, 2.2rem);
+  --hero-gap: clamp(1.4rem, 3vw, 2.2rem);
+  gap: var(--hero-gap);
 }
 .hero-grid > div:first-child {
   display: contents; /* lets the logo, title and subtitle be ordered as one stack */
@@ -4856,7 +4843,7 @@ html[dir="rtl"] .waitlist-select {
   text-align: start;
 }
 .langs-pop .lp-name {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .langs-pop .lp-users {
   text-align: end;
@@ -5730,5 +5717,142 @@ html[dir="rtl"] .presskit-lang-select,
   .daily-card-slot > .daily-cta-box {
     width: min(100%, 440px);
     margin-top: 0.35rem;
+  }
+}
+
+/* MYS-101 (27/12/2026): download statuses and tighter spacing */
+.dl-platform .dl-tx {
+  min-width: 0;
+  max-width: 100%;
+}
+.dl-platform .dl-store {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.dl-status {
+  display: block;
+  max-width: 100%;
+  margin-top: 0.12rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--cream-muted);
+  overflow-wrap: break-word;
+}
+@media (min-width: 521px) {
+  .dl-platform .dl-store,
+  .dl-status {
+    text-align: center;
+  }
+}
+
+/* Prepared macOS launch state; inactive while data-status="coming-soon". */
+.dl-status.is-available-now,
+.dl-status.download-status--available-now {
+  color: var(--accent-aquamarine, #7FFFD4);
+  font-weight: 700;
+  animation: dl-available-glow 3.6s ease-in-out infinite;
+}
+.dl-status.is-available-now::after,
+.dl-status.download-status--available-now::after {
+  content: "✦";
+  content: "✦" / "";
+  display: inline-block;
+  margin-inline-start: 0.25em;
+  font-size: 0.72em;
+  vertical-align: 0.12em;
+  color: var(--accent-aquamarine, #7FFFD4);
+  animation: dl-available-sparkle 3.6s ease-in-out infinite;
+}
+@keyframes dl-available-glow {
+  0%, 100% { text-shadow: 0 0 0 rgba(127, 255, 212, 0); }
+  50% { text-shadow: 0 0 7px rgba(127, 255, 212, 0.55); }
+}
+@keyframes dl-available-sparkle {
+  0%, 100% { opacity: 0.55; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dl-status.is-available-now,
+  .dl-status.download-status--available-now,
+  .dl-status.is-available-now::after,
+  .dl-status.download-status--available-now::after {
+    animation: none;
+  }
+}
+
+/* Offset the hero grid gap so the highlights sit close to the download panel. */
+.hero-grid .dl-panel {
+  margin-bottom: 0;
+}
+.hero .hero-grid .hero-trust {
+  margin-top: calc(0.75rem - var(--hero-gap));
+  margin-bottom: calc((var(--hero-gap) + 2rem) * 0.5 - var(--hero-gap));
+}
+
+/* Large sections: two thirds of the previous vertical spacing. */
+.section {
+  padding-top: calc(clamp(2.73rem, 5.46vw, 4.84rem) * 2 / 3);
+  padding-bottom: calc(clamp(2.73rem, 5.46vw, 4.84rem) * 2 / 3);
+}
+.hero {
+  padding-top: calc(clamp(1.92rem, 4vw, 3.52rem) * 2 / 3);
+  padding-bottom: calc(clamp(1.75rem, 3.43vw, 2.75rem) * 2 / 3);
+}
+#showcase,
+#sound {
+  padding-top: calc(clamp(2.18rem, 4.37vw, 3.87rem) * 2 / 3);
+}
+#daily-draw {
+  padding-bottom: calc(clamp(2.18rem, 4.37vw, 3.87rem) * 2 / 3);
+}
+#author {
+  padding-bottom: calc(clamp(1.1rem, 2.4vw, 1.8rem) * 2 / 3);
+}
+.site-footer {
+  margin-top: calc(0.5rem * 2 / 3);
+  padding-top: 0.6rem;
+}
+@media (max-width: 640px) {
+  .site-footer {
+    padding-top: 0.4rem;
+  }
+}
+.legal-main {
+  padding-top: calc(clamp(2.2rem, 5vw, 4rem) * 2 / 3);
+  padding-bottom: calc(clamp(3rem, 6vw, 4.5rem) * 2 / 3);
+}
+
+.dl-panel-head > span {
+  flex: 0 1 auto;
+}
+@media (max-width: 520px) {
+  .dl-panel .dl-platform {
+    gap: 0.45rem;
+    padding-inline: 0.5rem;
+  }
+  .dl-panel .dl-platform .dl-ico {
+    width: 24px;
+    height: 24px;
+  }
+  .dl-panel .dl-platform .dl-store {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 330px) {
+  .dl-panel .dl-platform {
+    gap: 0.3rem;
+    padding-inline: 0.35rem;
+  }
+  .dl-panel .dl-platform .dl-ico {
+    width: 20px;
+    height: 20px;
+  }
+  .dl-panel .dl-platform .dl-store {
+    font-size: 0.7rem;
   }
 }

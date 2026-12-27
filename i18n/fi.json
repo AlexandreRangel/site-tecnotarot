@@ -32,7 +32,10 @@
     "badgeFree": "Ilmainen sovellus",
     "badgeNoAds": "Ei mainoksia",
     "badgeNoSub": "Ei tilausta",
-    "dlPanelTitle": "Lataukset saatavilla 1. tammikuuta 2027 alkaen · iOS, Android, Mac ja Windows",
+    "dlPanelTitle": "Sovelluksen lataukset",
+    "directDownload": "Suora lataus",
+    "comingSoon": "Tulossa pian",
+    "availableNow": "Saatavilla nyt!",
     "logoPlay": "Toista animoitu hiukkaslogo",
     "logoPause": "Keskeytä animoitu hiukkaslogo"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Tilallinen stereokenttä — soi selkeästi kaiuttimista, kuulokkeita ei tarvita."
   },
   "decks": {
-    "eyebrow": "LAAJENNETTAVA KOKOELMA",
+    "eyebrow": "LAAJENNETTAVA KORTTIPAKKOJEN KOKOELMA",
     "title": "Kolme pakkaa sisältyy. Uusia maailmoja kerättäväksi.",
     "subtitle": "Aloita kolmella täydellä pakalla. Kun haluat uuden maailman, osta vain se pakka, joka kutsuu sinua, suoraan sovelluksessa.",
     "tierIncluded": "Ilmaiset pakat sovelluksessa",

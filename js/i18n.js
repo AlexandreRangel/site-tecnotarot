@@ -28,7 +28,7 @@ window.TecnoI18n = (() => {
   async function loadDict(code) {
     if (dictCache.has(code)) return dictCache.get(code);
     try {
-      const data = await fetchJson(`/i18n/${code}.json`);
+      const data = await fetchJson(`/i18n/${code}.json?v=20261227-mys101`);
       const usable = data && data.hero ? data : enDict;
       dictCache.set(code, usable);
       return usable;
@@ -58,20 +58,12 @@ window.TecnoI18n = (() => {
     return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
 
-  // data-i18n-split: one translated string "A · B" shown as two stacked lines (A / B).
-  function setSplitLines(el, val) {
-    const parts = String(val).split(/\s*[·・]\s*/);
-    if (parts.length < 2) { el.textContent = val; return; }
-    el.innerHTML = `<span class="dl-head-line">${escapeHtml(parts[0])}</span><span class="dl-head-line dl-head-date">${escapeHtml(parts.slice(1).join(" · "))}</span>`;
-  }
-
   function applyDomTranslations() {
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       const val = t(key);
       if (typeof val === "string") {
-        if (el.hasAttribute("data-i18n-split")) setSplitLines(el, val);
-        else el.textContent = val;
+        el.textContent = val;
       }
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
@@ -333,7 +325,7 @@ window.TecnoI18n = (() => {
 
   async function init() {
     languages = await fetchJson("/i18n/languages.json");
-    enDict = await fetchJson("/i18n/en.json");
+    enDict = await fetchJson("/i18n/en.json?v=20261227-mys101");
     dictCache.set("en", enDict);
 
     const picker = document.getElementById("lang-picker");

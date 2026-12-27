@@ -32,7 +32,10 @@
     "badgeFree": "Gratis app",
     "badgeNoAds": "Ingen reklamer",
     "badgeNoSub": "Intet abonnement",
-    "dlPanelTitle": "Downloads tilgængelige fra 1. januar 2027 · iOS, Android, Mac og Windows",
+    "dlPanelTitle": "Downloads af appen",
+    "directDownload": "Direkte download",
+    "comingSoon": "Kommer snart",
+    "availableNow": "Tilgængelig nu!",
     "logoPlay": "Afspil det animerede partikellogo",
     "logoPause": "Sæt det animerede partikellogo på pause"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Rumligt stereofelt — lyder klart på højttalere, ingen hovedtelefoner nødvendige."
   },
   "decks": {
-    "eyebrow": "UDVIDELIG SAMLING",
+    "eyebrow": "UDVIDELIG SAMLING AF KORTSPIL",
     "title": "Tre kortspil inkluderet. Nye verdener at samle.",
     "subtitle": "Start med tre komplette kortspil. Når du ønsker en ny verden, kan du købe det kortspil, der kalder på dig, direkte i appen.",
     "tierIncluded": "Gratis kortspil inkluderet i appen",

@@ -32,7 +32,10 @@
     "badgeFree": "Ingyenes alkalmazás",
     "badgeNoAds": "Nincs reklám",
     "badgeNoSub": "Nincs előfizetés",
-    "dlPanelTitle": "A letöltések 2027. január 1-jétől érhetők el · iOS, Android, Mac és Windows",
+    "dlPanelTitle": "Alkalmazásletöltések",
+    "directDownload": "Közvetlen letöltés",
+    "comingSoon": "Hamarosan",
+    "availableNow": "Már elérhető!",
     "logoPlay": "Animált részecskelogó lejátszása",
     "logoPause": "Animált részecskelogó szüneteltetése"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Térbeli sztereó hangtér — hangszórón is tisztán szól, fejhallgató nem szükséges."
   },
   "decks": {
-    "eyebrow": "BŐVÍTHETŐ GYŰJTEMÉNY",
+    "eyebrow": "BŐVÍTHETŐ PAKLIGYŰJTEMÉNY",
     "title": "Három pakli jár hozzá. Új világok gyűjtésre.",
     "subtitle": "Kezdd három teljes paklival. Ha másik világra vágysz, csak azt a paklit vásárold meg az alkalmazáson belül, amelyik megszólít.",
     "tierIncluded": "Ingyenes paklik az alkalmazásban",

@@ -32,7 +32,10 @@
     "badgeFree": "App gratuito",
     "badgeNoAds": "Sem anúncios",
     "badgeNoSub": "Sem assinatura",
-    "dlPanelTitle": "Downloads disponíveis a partir de 1º de janeiro de 2027 · iOS, Android, Mac e Windows",
+    "dlPanelTitle": "Downloads do App",
+    "directDownload": "Download direto",
+    "comingSoon": "Em breve",
+    "availableNow": "Disponível agora!",
     "logoPlay": "Reproduzir o logo animado em partículas",
     "logoPause": "Pausar o logo animado em partículas"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Campo estéreo espacial: toca com clareza nos alto-falantes, sem precisar de fone."
   },
   "decks": {
-    "eyebrow": "COLEÇÃO EXPANSÍVEL",
+    "eyebrow": "COLEÇÃO EXPANSÍVEL DE BARALHOS",
     "title": "Três baralhos inclusos. Novos mundos para colecionar.",
     "subtitle": "Comece com três baralhos completos. Quando quiser outro mundo, compre só o baralho que te chamar, dentro do app.",
     "tierIncluded": "Baralhos gratuitos inclusos no app",

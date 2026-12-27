@@ -32,7 +32,10 @@
     "badgeFree": "App gratis",
     "badgeNoAds": "Sin anuncios",
     "badgeNoSub": "Sin suscripción",
-    "dlPanelTitle": "Descargas disponibles a partir del 1 de enero de 2027 · iOS, Android, Mac y Windows",
+    "dlPanelTitle": "Descargas de la aplicación",
+    "directDownload": "Descarga directa",
+    "comingSoon": "Próximamente",
+    "availableNow": "¡Disponible ahora!",
     "logoPlay": "Reproducir el logotipo animado de partículas",
     "logoPause": "Pausar el logotipo animado de partículas"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Campo estéreo espacial — suena claro en altavoces, sin necesidad de auriculares."
   },
   "decks": {
-    "eyebrow": "COLECCIÓN EXPANDIBLE",
+    "eyebrow": "COLECCIÓN EXPANDIBLE DE BARAJAS",
     "title": "Tres barajas incluidas. Nuevos mundos para coleccionar.",
     "subtitle": "Empieza con tres barajas completas. Cuando quieras otro mundo, compra solo la baraja que te llame, dentro de la app.",
     "tierIncluded": "Barajas gratuitas incluidas en la app",

@@ -32,7 +32,10 @@
     "badgeFree": "免費 App",
     "badgeNoAds": "無廣告",
     "badgeNoSub": "免訂閱",
-    "dlPanelTitle": "下載將於 2027 年 1 月 1 日開放 · iOS、Android、Mac 和 Windows",
+    "dlPanelTitle": "應用程式下載",
+    "directDownload": "直接下載",
+    "comingSoon": "即將推出",
+    "availableNow": "現已推出！",
     "logoPlay": "播放動態粒子標誌",
     "logoPause": "暫停動態粒子標誌"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "空間立體聲場——喇叭清晰播放，無需耳機。"
   },
   "decks": {
-    "eyebrow": "可擴充收藏",
+    "eyebrow": "可擴充牌組收藏",
     "title": "三套牌組內含。新世界等你收藏。",
     "subtitle": "起步即擁有三套完整牌組。想探索新世界時，只需在 App 內購買吸引你的牌組。",
     "tierIncluded": "App 內建免費牌組",

@@ -32,7 +32,10 @@
     "badgeFree": "Application gratuite",
     "badgeNoAds": "Sans publicité",
     "badgeNoSub": "Sans abonnement",
-    "dlPanelTitle": "Téléchargements disponibles à partir du 1er janvier 2027 · iOS, Android, Mac et Windows",
+    "dlPanelTitle": "Téléchargements de l’application",
+    "directDownload": "Téléchargement direct",
+    "comingSoon": "Bientôt disponible",
+    "availableNow": "Disponible dès maintenant !",
     "logoPlay": "Lire l’animation du logo en particules",
     "logoPause": "Mettre en pause l’animation du logo en particules"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Champ stéréo spatial — son clair sur haut-parleurs, sans casque."
   },
   "decks": {
-    "eyebrow": "COLLECTION ÉVOLUTIVE",
+    "eyebrow": "COLLECTION ÉVOLUTIVE DE JEUX DE CARTES",
     "title": "Trois jeux inclus. De nouveaux mondes à collectionner.",
     "subtitle": "Commencez avec trois jeux complets. Quand vous souhaitez explorer un autre monde, achetez simplement le jeu qui vous appelle, dans l’application.",
     "tierIncluded": "Jeux gratuits inclus dans l’application",

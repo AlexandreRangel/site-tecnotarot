@@ -50,16 +50,11 @@ const OG_LOCALES = {
   vi: "vi_VN"
 };
 
-// Download panel title "A · B": show as two stacked lines (normalized back to one line before rendering, so rebuilds are idempotent).
-const DL_SPLIT_RE =
-  /(<span\b[^>]*\bdata-i18n="hero\.dlPanelTitle"[^>]*>)\s*<span class="dl-head-line">([^<]*)<\/span>\s*<span class="dl-head-line dl-head-date">([^<]*)<\/span>\s*(<\/span>)/g;
-const DL_FLAT_RE = /(<span\b[^>]*\bdata-i18n="hero\.dlPanelTitle"[^>]*>)([^<]*)(<\/span>)/g;
-
 const pdfIcon = "<svg class=\"presskit-dl-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7.5z\"/><path d=\"M14 3v4.5h4.5\"/><path d=\"M12 11v6\"/><path d=\"M9.5 14.5 12 17l2.5-2.5\"/></svg>";
 const zipIcon = "<svg class=\"presskit-dl-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z\"/><path d=\"M3.5 7.5 12 11.5l8.5-4\"/><path d=\"M12 11.5v9\"/><path d=\"M7.75 5.5l8.5 4\"/></svg>";
 const languages = JSON.parse(readFileSync(resolve(ROOT, "i18n/languages.json"), "utf8"));
 const enDict = JSON.parse(readFileSync(resolve(ROOT, "i18n/en.json"), "utf8"));
-const baseHtmlRaw = readFileSync(resolve(ROOT, "index.html"), "utf8").replace(DL_SPLIT_RE, (_m, open, a, b, close) => `${open}${a} · ${b}${close}`);
+const baseHtmlRaw = readFileSync(resolve(ROOT, "index.html"), "utf8");
 
 function getNested(obj, path) {
   return path.split(".").reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), obj);
@@ -260,11 +255,14 @@ function renderForLang(lang) {
     }
   );
 
-  // 6b. Download panel title: break the line after "Download the app" (split at the " · " separator)
-  html = html.replace(DL_FLAT_RE, (match, openTag, inner, closeTag) => {
-    const parts = inner.split(/\s*(?:·|・)\s*/);
-    if (parts.length < 2) return match;
-    return `${openTag}<span class="dl-head-line">${parts[0]}</span><span class="dl-head-line dl-head-date">${parts.slice(1).join(" · ")}</span>${closeTag}`;
+  // 6b. Download status, controlled by data-status on the macOS anchor.
+  html = html.replace(/<a\b[^>]*\bclass="dl-platform"[^>]*>[\s\S]*?<\/a>/g, (block) => {
+    const open = block.slice(0, block.indexOf(">") + 1);
+    const available = /\bdata-status="available-now"/.test(open);
+    const key = available ? "hero.availableNow" : "hero.comingSoon";
+    const cls = available ? "dl-status is-available-now" : "dl-status";
+    return block.replace(/<span class="dl-status[^"]*"[^>]*>[^<]*<\/span>/,
+      () => '<span class="' + cls + '" data-i18n="' + key + '">' + escapeHtml(t(key)) + '</span>');
   });
 
   // 7. Pre-render [data-i18n-aria="..."] and [data-i18n-title="..."]

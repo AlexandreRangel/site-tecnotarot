@@ -32,7 +32,10 @@
     "badgeFree": "Ücretsiz uygulama",
     "badgeNoAds": "Reklam yok",
     "badgeNoSub": "Abonelik yok",
-    "dlPanelTitle": "İndirmeler 1 Ocak 2027’den itibaren açılacak · iOS, Android, Mac ve Windows",
+    "dlPanelTitle": "Uygulama indirmeleri",
+    "directDownload": "Doğrudan indirme",
+    "comingSoon": "Çok yakında",
+    "availableNow": "Şimdi kullanılabilir!",
     "logoPlay": "Animasyonlu parçacık logosunu oynat",
     "logoPause": "Animasyonlu parçacık logosunu duraklat"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Uzamsal stereo alan — hoparlörlerde net, kulaklık gerekmez."
   },
   "decks": {
-    "eyebrow": "GENİŞLEYEBİLİR KOLEKSİYON",
+    "eyebrow": "GENİŞLEYEBİLİR DESTE KOLEKSİYONU",
     "title": "Üç deste dahil. Koleksiyon için yeni dünyalar.",
     "subtitle": "Üç tam deste ile başlayın. Başka bir dünya istediğinizde, yalnızca sizi çağıran desteyi uygulama içinden alın.",
     "tierIncluded": "Uygulamada dahil ücretsiz desteler",

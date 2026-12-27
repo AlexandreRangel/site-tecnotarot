@@ -32,7 +32,10 @@
     "badgeFree": "Darmowa aplikacja",
     "badgeNoAds": "Bez reklam",
     "badgeNoSub": "Bez subskrypcji",
-    "dlPanelTitle": "Pobieranie dostępne od 1 stycznia 2027 · iOS, Android, Mac i Windows",
+    "dlPanelTitle": "Pobieranie aplikacji",
+    "directDownload": "Pobieranie bezpośrednie",
+    "comingSoon": "Wkrótce",
+    "availableNow": "Dostępne już teraz!",
     "logoPlay": "Odtwórz animowane logo z cząsteczek",
     "logoPause": "Wstrzymaj animowane logo z cząsteczek"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Przestrzenne pole stereo — brzmi wyraźnie z głośników, bez słuchawek."
   },
   "decks": {
-    "eyebrow": "KOLEKCJA DO ROZBUDOWY",
+    "eyebrow": "KOLEKCJA TALII DO ROZBUDOWY",
     "title": "Trzy talie w zestawie. Nowe światy do kolekcjonowania.",
     "subtitle": "Zacznij od trzech kompletnych talii. Gdy zapragniesz innego świata, kup tylko tę talię, która Cię zawoła — w aplikacji.",
     "tierIncluded": "Darmowe talie w aplikacji",

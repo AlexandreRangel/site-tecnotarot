@@ -32,7 +32,10 @@
     "badgeFree": "Kostenlose App",
     "badgeNoAds": "Keine Werbung",
     "badgeNoSub": "Kein Abo",
-    "dlPanelTitle": "Downloads verfügbar ab 1. Januar 2027 · iOS, Android, Mac und Windows",
+    "dlPanelTitle": "Downloads der App",
+    "directDownload": "Direkter Download",
+    "comingSoon": "Demnächst verfügbar",
+    "availableNow": "Jetzt verfügbar!",
     "logoPlay": "Animiertes Partikel-Logo abspielen",
     "logoPause": "Animiertes Partikel-Logo pausieren"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Räumliches Stereofeld – klingt klar über Lautsprecher, keine Kopfhörer nötig."
   },
   "decks": {
-    "eyebrow": "ERWEITERBARE SAMMLUNG",
+    "eyebrow": "ERWEITERBARE DECK-SAMMLUNG",
     "title": "Drei Decks enthalten. Neue Welten zum Sammeln.",
     "subtitle": "Beginne mit drei vollständigen Decks. Wenn du eine andere Welt möchtest, kaufe nur das Deck, das dich anspricht – direkt in der App.",
     "tierIncluded": "Kostenlose Decks in der App",

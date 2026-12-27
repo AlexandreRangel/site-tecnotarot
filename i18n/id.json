@@ -32,7 +32,10 @@
     "badgeFree": "Aplikasi gratis",
     "badgeNoAds": "Tanpa iklan",
     "badgeNoSub": "Tanpa langganan",
-    "dlPanelTitle": "Unduhan tersedia mulai 1 Januari 2027 · iOS, Android, Mac, dan Windows",
+    "dlPanelTitle": "Unduhan aplikasi",
+    "directDownload": "Unduhan langsung",
+    "comingSoon": "Segera hadir",
+    "availableNow": "Tersedia sekarang!",
     "logoPlay": "Putar logo partikel animasi",
     "logoPause": "Jeda logo partikel animasi"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Medan stereo spasial — terdengar jelas di speaker, tanpa perlu headphone."
   },
   "decks": {
-    "eyebrow": "KOLEKSI YANG BISA DITAMBAH",
+    "eyebrow": "KOLEKSI DEK YANG BISA DITAMBAH",
     "title": "Tiga dek termasuk. Dunia baru untuk dikoleksi.",
     "subtitle": "Mulai dengan tiga dek lengkap. Jika ingin dunia lain, beli saja dek yang menarik bagi Anda, langsung di aplikasi.",
     "tierIncluded": "Dek gratis di dalam aplikasi",

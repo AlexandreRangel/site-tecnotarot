@@ -32,7 +32,10 @@
     "badgeFree": "Gratis app",
     "badgeNoAds": "Ingen reklame",
     "badgeNoSub": "Ingen abonnement",
-    "dlPanelTitle": "Nedlastinger tilgjengelige fra 1. januar 2027 · iOS, Android, Mac og Windows",
+    "dlPanelTitle": "Nedlastinger av appen",
+    "directDownload": "Direkte nedlasting",
+    "comingSoon": "Kommer snart",
+    "availableNow": "Tilgjengelig nå!",
     "logoPlay": "Spill av den animerte partikkellogoen",
     "logoPause": "Pause den animerte partikkellogoen"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Romlig stereobilde — tydelig på høyttalere, ingen hodetelefoner nødvendig."
   },
   "decks": {
-    "eyebrow": "UTVIDBAR SAMLING",
+    "eyebrow": "UTVIDBAR SAMLING AV KORTSTOKKER",
     "title": "Tre kortstokker inkludert. Nye verdener å samle.",
     "subtitle": "Start med tre komplette kortstokker. Når du ønsker en ny verden, kjøper du bare den kortstokken som tiltaler deg, i appen.",
     "tierIncluded": "Gratis kortstokker inkludert i appen",

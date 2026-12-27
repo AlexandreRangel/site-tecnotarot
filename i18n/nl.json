@@ -32,7 +32,10 @@
     "badgeFree": "Gratis app",
     "badgeNoAds": "Geen advertenties",
     "badgeNoSub": "Geen abonnement",
-    "dlPanelTitle": "Downloads beschikbaar vanaf 1 januari 2027 · iOS, Android, Mac en Windows",
+    "dlPanelTitle": "Downloads van de app",
+    "directDownload": "Directe download",
+    "comingSoon": "Binnenkort beschikbaar",
+    "availableNow": "Nu beschikbaar!",
     "logoPlay": "Speel het geanimeerde deeltjeslogo af",
     "logoPause": "Pauzeer het geanimeerde deeltjeslogo"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Ruimtelijk stereobeeld — klinkt helder via speakers, geen hoofdtelefoon nodig."
   },
   "decks": {
-    "eyebrow": "UITBREIDBARE COLLECTIE",
+    "eyebrow": "UITBREIDBARE COLLECTIE KAARTSETS",
     "title": "Drie sets inbegrepen. Nieuwe werelden om te verzamelen.",
     "subtitle": "Begin met drie volledige sets. Wil je een andere wereld, koop dan alleen de set die je aanspreekt, direct in de app.",
     "tierIncluded": "Gratis sets inbegrepen in de app",

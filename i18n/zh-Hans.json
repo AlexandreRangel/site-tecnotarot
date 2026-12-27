@@ -32,7 +32,10 @@
     "badgeFree": "免费应用",
     "badgeNoAds": "无广告",
     "badgeNoSub": "无订阅",
-    "dlPanelTitle": "下载将于2027年1月1日开放 · iOS、Android、Mac 和 Windows",
+    "dlPanelTitle": "应用下载",
+    "directDownload": "直接下载",
+    "comingSoon": "即将推出",
+    "availableNow": "现已推出！",
     "logoPlay": "播放动态粒子标志",
     "logoPause": "暂停动态粒子标志"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "空间立体声场——扬声器即可清晰播放，无需耳机。"
   },
   "decks": {
-    "eyebrow": "可扩展收藏",
+    "eyebrow": "可扩展牌组收藏",
     "title": "三副牌组内置。新世界等你收藏。",
     "subtitle": "从三副完整牌组开始。想探索新世界时，只需在应用内购买吸引你的牌组。",
     "tierIncluded": "应用内免费牌组",

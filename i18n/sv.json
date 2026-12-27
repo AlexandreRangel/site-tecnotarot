@@ -32,7 +32,10 @@
     "badgeFree": "Gratis app",
     "badgeNoAds": "Ingen reklam",
     "badgeNoSub": "Ingen prenumeration",
-    "dlPanelTitle": "Nedladdningar tillgängliga från 1 januari 2027 · iOS, Android, Mac och Windows",
+    "dlPanelTitle": "Nedladdningar av appen",
+    "directDownload": "Direkt nedladdning",
+    "comingSoon": "Kommer snart",
+    "availableNow": "Tillgänglig nu!",
     "logoPlay": "Spela upp den animerade partikellogotypen",
     "logoPause": "Pausa den animerade partikellogotypen"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Rumsligt stereofält — låter tydligt i högtalare, inga hörlurar behövs."
   },
   "decks": {
-    "eyebrow": "EXPANDERBAR SAMLING",
+    "eyebrow": "EXPANDERBAR SAMLING AV KORTLEKAR",
     "title": "Tre kortlekar ingår. Nya världar att samla.",
     "subtitle": "Börja med tre kompletta kortlekar. När du vill ha en annan värld köper du bara den kortlek som tilltalar dig, direkt i appen.",
     "tierIncluded": "Gratis kortlekar i appen",

@@ -32,7 +32,10 @@
     "badgeFree": "Free app",
     "badgeNoAds": "No ads",
     "badgeNoSub": "No subscription",
-    "dlPanelTitle": "Downloads available from January 1st, 2027 · iOS, Android, Mac and Windows",
+    "dlPanelTitle": "App Downloads",
+    "directDownload": "Direct Download",
+    "comingSoon": "Coming soon",
+    "availableNow": "Available now!",
     "logoPlay": "Play the animated particle logo",
     "logoPause": "Pause the animated particle logo"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Spatial stereo field — plays clearly on speakers, no headphones required."
   },
   "decks": {
-    "eyebrow": "EXPANDABLE COLLECTION",
+    "eyebrow": "EXPANDABLE DECKS COLLECTION",
     "title": "Three decks included. New worlds to collect.",
     "subtitle": "Start with three complete decks. When you want another world, buy just the deck that calls you, inside the app.",
     "tierIncluded": "Free decks included in the app",

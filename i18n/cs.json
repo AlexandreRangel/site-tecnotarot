@@ -32,7 +32,10 @@
     "badgeFree": "Aplikace zdarma",
     "badgeNoAds": "Bez reklam",
     "badgeNoSub": "Bez předplatného",
-    "dlPanelTitle": "Stahování bude dostupné od 1. ledna 2027 · iOS, Android, Mac a Windows",
+    "dlPanelTitle": "Stažení aplikace",
+    "directDownload": "Přímé stažení",
+    "comingSoon": "Již brzy",
+    "availableNow": "Dostupné nyní!",
     "logoPlay": "Přehrát animované částicové logo",
     "logoPause": "Pozastavit animované částicové logo"
   },
@@ -81,7 +84,7 @@
     "spatialNote": "Prostorové stereo — zní jasně i z reproduktorů, sluchátka nejsou potřeba."
   },
   "decks": {
-    "eyebrow": "ROZŠIŘITELNÁ KOLEKCE",
+    "eyebrow": "ROZŠIŘITELNÁ KOLEKCE KARETNÍCH SAD",
     "title": "Tři sady v aplikaci. Nové světy ke sbírání.",
     "subtitle": "Začněte se třemi kompletními sadami. Kdykoli zatoužíte po novém světě, pořiďte si jen tu sadu, která vás osloví, přímo v aplikaci.",
     "tierIncluded": "Bezplatné sady v aplikaci",
