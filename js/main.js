@@ -109,7 +109,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         const svg = document.createElementNS(ns, "svg");
         svg.setAttribute("viewBox", "0 0 12 12");
         svg.setAttribute("focusable", "false");
-        svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1));
+        // MYS-105: interleave aquamarine, blue-leaning and green-leaning sparkles around the text.
+        const tone = ["aqua", "blue", "green", "aqua", "green", "blue", "blue", "aqua"][i];
+        svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + tone);
         const path = document.createElementNS(ns, "path");
         path.setAttribute("d", "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z");
         path.setAttribute("fill", "currentColor");
