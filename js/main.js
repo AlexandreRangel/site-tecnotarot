@@ -332,14 +332,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function position(item) {
     const { card, tip } = item;
     const margin = 8;
-    const gap = 6;
+    const gap = 10;
     const vw = document.documentElement.clientWidth || window.innerWidth;
-    const vv = window.visualViewport;
-    const topLimit = vv ? vv.offsetTop : 0;
-    const bottomLimit = vv ? vv.offsetTop + vv.height : window.innerHeight;
-    const header = document.querySelector(".topbar");
-    const headerBottom = header ? clamp(header.getBoundingClientRect().bottom, topLimit, bottomLimit) : topLimit;
-    const minTop = Math.max(topLimit, headerBottom) + margin;
 
     tip.style.maxWidth = Math.max(0, Math.min(280, vw - margin * 2)) + "px";
     tip.style.left = "0px";
@@ -347,27 +341,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const origin = tip.getBoundingClientRect();
     const rect = card.getBoundingClientRect();
     const w = origin.width;
-    const h = origin.height;
+    const center = rect.left + rect.width / 2;
 
-    const left = clamp(rect.left + rect.width / 2 - w / 2, margin, Math.max(margin, vw - margin - w));
-    // Keep the panel heading readable when the tooltip opens above the top row.
-    const panel = card.closest(".dl-panel");
-    const heading = panel ? panel.querySelector(".dl-panel-head") : null;
-    let anchorTop = rect.top;
-    if (heading) {
-      const hr = heading.getBoundingClientRect();
-      if (rect.top - hr.bottom < 40) anchorTop = Math.min(anchorTop, panel.getBoundingClientRect().top);
-    }
-    let top = anchorTop - gap - h;
-    if (top < minTop) {
-      const below = rect.bottom + gap;
-      if (below + h <= bottomLimit - margin) top = below;
-      else if (rect.top - minTop < bottomLimit - rect.bottom) top = below;
-    }
-    top = clamp(top, minTop, Math.max(minTop, bottomLimit - margin - h));
+    const left = clamp(center - w / 2, margin, Math.max(margin, vw - margin - w));
+    const top = rect.bottom + gap;
+    const arrow = clamp(center - left, 16, Math.max(16, w - 16));
 
     tip.style.left = (left - origin.left) + "px";
     tip.style.top = (top - origin.top) + "px";
+    tip.style.setProperty("--dl-arrow-x", arrow + "px");
   }
 
   function cancelClose() {

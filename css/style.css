@@ -2320,12 +2320,6 @@ body.world-modal-open {
   color: var(--gold);
   text-transform: uppercase;
 }
-.dl-panel-head::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(255, 193, 77, 0.45), rgba(255, 193, 77, 0));
-}
 .dl-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2589,10 +2583,6 @@ body.world-modal-open {
 html[dir="rtl"] .lang-menu {
   inset-inline-end: 0;
   inset-inline-start: auto;
-}
-
-html[dir="rtl"] .dl-panel-head::after {
-  background: linear-gradient(270deg, rgba(255, 193, 77, 0.45), rgba(255, 193, 77, 0));
 }
 
 html[dir="rtl"] .world-modal-close {
@@ -5070,11 +5060,8 @@ h2, h3 { text-wrap: balance; }
 .section-subtitle, .hero-lead { text-wrap: pretty; }
 /* A10: more opaque sticky top bar so scrolled text does not show through */
 .topbar { background: rgba(18, 14, 48, 0.93); }
-/* A11: download panel date in UI font; hide the trailing gold line on phones */
+/* A11: download panel date in UI font */
 .dl-head-date { font-family: var(--font-ui); letter-spacing: 0.06em; }
-@media (max-width: 520px) {
-  .dl-panel-head::after { display: none; }
-}
 /* A14: music preview buttons 28px tall on desktop, 40px on phones/tablets */
 .deck-audio-btn,
 .decks-grid .deck-audio-btn,
@@ -5857,7 +5844,7 @@ html[dir="rtl"] .presskit-lang-select,
   }
 }
 
-/* Download explanations: discrete info buttons and viewport-aware tooltips */
+/* Download explanations: info buttons and tooltips directly below each card */
 .dl-card {
   position: relative;
   display: grid;
@@ -5873,37 +5860,47 @@ html[dir="rtl"] .presskit-lang-select,
 }
 .dl-info-btn {
   position: absolute;
-  top: 5px;
-  inset-inline-end: 5px;
+  top: 8px;
+  inset-inline-end: 8px;
   z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   min-width: 0;
   margin: 0;
   padding: 0;
-  border: 1px solid rgba(244, 232, 200, 0.38);
+  border: 0;
   border-radius: 50%;
-  background: rgba(18, 14, 48, 0.55);
-  color: var(--cream-muted, rgba(244, 232, 200, 0.76));
-  font: italic 600 11px/1 Georgia, serif;
+  background: radial-gradient(circle, rgba(42, 33, 96, 0.92), rgba(18, 14, 48, 0.88));
+  color: rgba(255, 226, 160, 0.88);
+  line-height: 0;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  box-shadow: 0 0 0 2px rgba(255, 193, 77, 0.06);
+  transition: color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.dl-info-btn svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  pointer-events: none;
 }
 .dl-info-btn::after {
   content: "";
   position: absolute;
-  inset: -4px;
+  inset: -6px;
   border-radius: 50%;
 }
+.dl-card:hover .dl-info-btn,
 .dl-info-btn:hover,
 .dl-info-btn[aria-expanded="true"] {
-  color: var(--gold, #ffc14d);
-  border-color: rgba(255, 193, 77, 0.7);
+  color: #ffd77e;
+  background: #30265f;
+  box-shadow: 0 0 0 2px rgba(255, 193, 77, 0.14), 0 0 10px rgba(255, 193, 77, 0.28);
 }
 .dl-info-btn:focus-visible {
   outline: 2px solid var(--gold, #ffc14d);
@@ -5917,14 +5914,14 @@ html[dir="rtl"] .presskit-lang-select,
   z-index: 150;
   display: block;
   width: max-content;
-  max-width: calc(100vw - 16px);
+  max-width: min(280px, calc(100vw - 16px));
   margin: 0;
-  padding: 0.65rem 0.85rem;
-  border: 1px solid rgba(255, 193, 77, 0.5);
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(255, 193, 77, 0.48);
   border-radius: 12px;
-  background: var(--navy-raised, #1c1644);
+  background: #211a50;
   color: var(--cream, #f4e8c8);
-  box-shadow: 0 12px 32px rgba(6, 4, 18, 0.62);
+  box-shadow: 0 16px 38px rgba(4, 2, 14, 0.78), 0 3px 10px rgba(4, 2, 14, 0.45), inset 0 1px 0 rgba(255, 235, 190, 0.06);
   font-family: var(--font-ui);
   font-size: 0.875rem;
   font-weight: 400;
@@ -5933,6 +5930,7 @@ html[dir="rtl"] .presskit-lang-select,
   text-align: start;
   text-transform: none;
   white-space: normal;
+  overflow: visible;
   overflow-wrap: anywhere;
   animation: dl-tooltip-in 0.16s ease-out;
 }
@@ -5942,15 +5940,22 @@ html[dir="rtl"] .presskit-lang-select,
 .dl-tooltip::before {
   content: "";
   position: absolute;
-  inset: -7px 0;
+  inset: -10px 0 0;
   z-index: -1;
 }
-@media (min-width: 521px) {
-  .dl-tooltip { max-width: min(290px, calc(100vw - 16px)); }
-}
-@media (max-width: 520px) {
-  .dl-tooltip { max-width: min(280px, calc(100vw - 16px)); }
-  .dl-info-btn { top: 4px; inset-inline-end: 4px; }
+.dl-tooltip::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: var(--dl-arrow-x, 50%);
+  width: 10px;
+  height: 10px;
+  background: #211a50;
+  border-top: 1px solid rgba(255, 193, 77, 0.48);
+  border-left: 1px solid rgba(255, 193, 77, 0.48);
+  border-radius: 2px 0 0 0;
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
 }
 @keyframes dl-tooltip-in {
   from { opacity: 0; }
@@ -5958,5 +5963,21 @@ html[dir="rtl"] .presskit-lang-select,
 }
 @media (prefers-reduced-motion: reduce) {
   .dl-tooltip { animation: none; }
-  .dl-info-btn { transition: none; }
+  .dl-card:hover .dl-info-btn,
+  .dl-info-btn,
+  .dl-info-btn:hover,
+  .dl-info-btn[aria-expanded="true"] { transition: none; }
+}
+
+/* Hero refinements: centered highlights and a closer title and subtitle */
+.hero .hero-grid .hero-trust {
+  justify-content: center;
+  text-align: center;
+}
+.hero-grid h1 {
+  margin-bottom: calc((var(--hero-gap) + 0.55rem) / 2 - var(--hero-gap));
+}
+
+@media (max-width: 359px) {
+  .dl-panel .dl-platform .dl-name { font-size: 0.9rem; }
 }

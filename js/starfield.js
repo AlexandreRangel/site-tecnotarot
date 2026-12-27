@@ -31,11 +31,22 @@
   function draw(t) {
     ctx.clearRect(0, 0, w, h);
     for (const s of stars) {
-      const alpha = reduced ? s.a : s.a * (0.65 + 0.35 * Math.sin(t * s.sp + s.ph));
-      ctx.globalAlpha = alpha;
+      const base = 0.22 + (s.a - 0.12) * 1.4;
+      const alpha = reduced ? base : base * (0.75 + 0.25 * Math.sin(t * s.sp + s.ph));
       ctx.fillStyle = s.col;
+      if (s.r >= 0.9) {
+        ctx.globalAlpha = alpha * 0.10;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = alpha * 0.16;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r * 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = alpha;
       ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.arc(s.x, s.y, s.r * 1.12, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.globalAlpha = 1;
