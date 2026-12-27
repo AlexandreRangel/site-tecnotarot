@@ -1103,7 +1103,7 @@ window.TecnoWorldMap = (() => {
 
   // --- Chronological timeline playback (23/12/2026, Alexandre) ---
   // Play button next to the (i): replays the hourly cumulative log from its first record to the latest,
-  // at about 1 day per second, updating map colours, counters, countries and language pills, with the
+  // at 24 fps on a single click, or one day per second on a double click, updating map colours, counters, countries and language pills, with the
   // date being played shown in the hint line. At the end (or when the modal closes) the current live data returns.
   const LOG_URL = "https://stats.tecnotarot.com/world-stats-log.json";
   const DAY_MS = 86400000;
@@ -1179,10 +1179,7 @@ window.TecnoWorldMap = (() => {
         const dt = new Date(Date.UTC(d.y, d.mo - 1, d.d));
         return new Intl.DateTimeFormat(uiLang(), { day: compact ? "2-digit" : "numeric", month: compact ? "2-digit" : "short", year: "numeric", timeZone: "UTC" }).format(dt);
       }
-      const opts = compact
-        ? { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }
-        : { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" };
-      return new Intl.DateTimeFormat(uiLang(), opts).format(d);
+      return formatStamp(d, compact);
     } catch {
       return d.dateOnly ? `${d.y}-${d.mo}-${d.d}` : d.toISOString().slice(0, 16).replace("T", " ");
     }
@@ -1208,8 +1205,29 @@ window.TecnoWorldMap = (() => {
   }
   function stampOptions(compact, withTime) {
     const o = { day: compact ? "2-digit" : "numeric", month: compact ? "2-digit" : "short", year: "numeric" };
-    if (withTime) { o.hour = "2-digit"; o.minute = "2-digit"; }
+    if (withTime) { o.hour = "2-digit"; o.minute = "2-digit"; o.hourCycle = "h23"; }
     return o;
+  }
+  // 24-hour time in every language (27/12/2026, Alexandre): 00:00–23:59, never AM/PM or 24:00.
+  // Live view, both playback modes and the date-slot measurement all use this same formatter.
+  const stampFormatters = new Map();
+  function formatStamp(d, compact) {
+    const lang = uiLang();
+    const key = lang + (compact ? "|compact" : "|full");
+    let f = stampFormatters.get(key);
+    if (!f) {
+      f = new Intl.DateTimeFormat(lang, stampOptions(compact, true));
+      stampFormatters.set(key, f);
+    }
+    const parts = f.formatToParts(d);
+    const h = parts.findIndex((x) => x.type === "hour");
+    const m = parts.findIndex((x) => x.type === "minute");
+    const p2 = (n) => String(n).padStart(2, "0");
+    const time = p2(d.getHours()) + ":" + p2(d.getMinutes());
+    if (h < 0 || m < 0) return f.format(d);
+    const first = Math.min(h, m), last = Math.max(h, m);
+    return parts.slice(0, first).filter((x) => x.type !== "dayPeriod").map((x) => x.value).join("") + time +
+      parts.slice(last + 1).filter((x) => x.type !== "dayPeriod").map((x) => x.value).join("");
   }
   function slowPlayDate(ms) {
     const u = new Date(ms);
@@ -1222,8 +1240,8 @@ window.TecnoWorldMap = (() => {
   }
   function formatPlayDate(ms) {
     try {
-      if (tl && tl.fast) return new Intl.DateTimeFormat(uiLang(), stampOptions(idleCompact, true)).format(fastPlayDate(ms));
-      return new Intl.DateTimeFormat(uiLang(), stampOptions(idleCompact, true)).format(slowPlayDate(ms));
+      if (tl && tl.fast) return formatStamp(fastPlayDate(ms), idleCompact);
+      return formatStamp(slowPlayDate(ms), idleCompact);
     } catch {
       return new Date(ms).toISOString().slice(0, 10);
     }
@@ -1292,8 +1310,8 @@ window.TecnoWorldMap = (() => {
     const hourlyForWidth = logHourly && logHourly.length ? logHourly : [];
     frames.concat(hourlyForWidth).forEach((f) => {
       try {
-        dateLabels.add(new Intl.DateTimeFormat(uiLang(), stampOptions(idleCompact, true)).format(slowPlayDate(f.t)));
-        dateLabels.add(new Intl.DateTimeFormat(uiLang(), stampOptions(idleCompact, true)).format(fastPlayDate(f.t)));
+        dateLabels.add(formatStamp(slowPlayDate(f.t), idleCompact));
+        dateLabels.add(formatStamp(fastPlayDate(f.t), idleCompact));
       } catch { dateLabels.add(formatPlayDate(f.t)); }
     });
     dateLabels.forEach((txt) => { const sp = document.createElement("span"); sp.textContent = txt; wD = Math.max(wD, measureWidth(sp, dateProbe)); });
@@ -1466,7 +1484,7 @@ window.TecnoWorldMap = (() => {
     if (!tl || tl.paused || !modal || modal.hidden) return;
     const s = tl;
     s.raf = null;
-    const elapsed = s.elapsed + (now - s.lastNow);
+    const elapsed = s.elapsed + Math.max(0, now - s.lastNow);
     const frames = s.entries;
     const idx = Math.min(frames.length - 1, Math.floor(elapsed / MS_PER_DAY));
     if (idx !== s.idx) {
@@ -1491,7 +1509,8 @@ window.TecnoWorldMap = (() => {
 
   function pauseTimeline() {
     if (!tl || tl.paused) return;
-    tl.elapsed += performance.now() - tl.lastNow;
+    if (tl.fast) tl.fastPausedAt = performance.now();
+    else tl.elapsed += performance.now() - tl.lastNow;
     tl.paused = true;
     if (tl.raf) cancelAnimationFrame(tl.raf);
     tl.raf = null;
@@ -1500,15 +1519,15 @@ window.TecnoWorldMap = (() => {
 
 
   // --- Fast mode: 24 fps, one hourly update per frame (25/12/2026, Alexandre via Tarot Marketing) ---
-  // Double click / double tap on the play icon: replays every hourly record of the log at 24 frames per
+  // Single click / single tap on the play icon (27/12/2026, Alexandre): replays every hourly record of the log at 24 frames per
   // second (24 hours per second = 1 day per second). Visits and countries counters are written straight
   // to the DOM on every frame, and the countries that gained visits in that hour flash briefly.
-  // A single click keeps the normal day-by-day playback exactly as before.
+  // A double click / double tap starts the slow day-by-day playback (one day per second).
   const FAST_FPS = 24;
   const FAST_FRAME_MS = 1000 / FAST_FPS;
-  const DBL_CLICK_MS = 380;          // 2nd click within this window after the normal start = fast mode
-  let lastPlayStartAt = -Infinity;   // when the latest single click started the normal playback
-  let wantFast = false;              // 2nd click arrived while the log was still loading
+  const DBL_CLICK_MS = 380;          // 2nd click within this window = slow mode
+  let lastPlayStartAt = -Infinity;   // when the latest single click started the fast playback
+  let wantSlow = false;              // 2nd click arrived while the log was still loading
 
   function grewIsos(entries, i) {
     const cur = entries[i];
@@ -1579,7 +1598,7 @@ window.TecnoWorldMap = (() => {
   }
 
   function fastTick(now) {
-    if (!tl || !tl.fast || !modal || modal.hidden) return;
+    if (!tl || !tl.fast || tl.paused || !modal || modal.hidden) return;
     const s = tl;
     s.raf = null;
     const frames = s.entries;
@@ -1594,33 +1613,43 @@ window.TecnoWorldMap = (() => {
     s.raf = requestAnimationFrame(fastTick);
   }
 
-  // Hourly index to continue from when fast mode starts mid-playback (26/12/2026, Alexandre):
-  // - slow mode (playing or paused) on day D: the hourly record shown for that day (last record of UTC day D);
-  // - fast mode paused on an hourly record: that same record;
-  // - already on the last day / last record: start again from the first record.
-  function fastStartIndexFromHere() {
-    const hourly = logHourly || [];
-    if (!tl || !hourly.length) return 0;
-    let i = 0;
-    if (tl.fast) {
-      i = Math.max(0, tl.idx);
-    } else {
-      const di = Math.max(0, tl.idx);
-      const day = tl.entries && tl.entries[di] ? tl.entries[di] : null;
-      if (!day) return 0;
-      if (di >= tl.entries.length - 1) return 0;
-      // the daily frame is itself an hourly record (last record of that UTC day): continue from it
-      i = hourly.findIndex((e) => e.t === day.t);
-      const key = new Date(day.t).toISOString().slice(0, 10);
-      if (i < 0) i = hourly.findIndex((e) => new Date(e.t).toISOString().slice(0, 10) === key);
-      if (i < 0) {
-        i = 0;
-        let best = Infinity;
-        hourly.forEach((e, k) => { const d = Math.abs(e.t - day.t); if (d < best) { best = d; i = k; } });
-      }
+  // Daily index to continue from when slow mode starts mid-playback (27/12/2026, Alexandre):
+  // the UTC day of the current record; already on the last day / last record: start again from the first day.
+  function slowStartIndexFromHere() {
+    const daily = logCache || [];
+    if (!tl || !daily.length) return 0;
+    const current = tl.entries && tl.entries[Math.max(0, tl.idx)];
+    if (!current) return 0;
+    const key = new Date(current.t).toISOString().slice(0, 10);
+    let i = daily.findIndex((e) => new Date(e.t).toISOString().slice(0, 10) === key);
+    if (i < 0) {
+      i = 0;
+      let best = Infinity;
+      daily.forEach((e, k) => { const d = Math.abs(e.t - current.t); if (d < best) { best = d; i = k; } });
     }
-    if (i >= hourly.length - 1) return 0;
+    if (i >= daily.length - 1) return 0;
     return i;
+  }
+
+  function startSlowMode(fromIdx) {
+    const daily = logCache && logCache.length >= 2 ? logCache : null;
+    if (!tl || !daily) return false;
+    const base = Math.max(0, Math.min(daily.length - 1, fromIdx || 0));
+    if (tl.raf) cancelAnimationFrame(tl.raf);
+    if (tl.timer) clearTimeout(tl.timer);
+    tl.raf = null;
+    tl.timer = null;
+    tl.fast = false;
+    tl.entries = daily;
+    tl.paused = false;
+    tl.finished = false;
+    tl.idx = base;
+    tl.elapsed = base * MS_PER_DAY;
+    clearFastFlashes();
+    lockStatsSlots(daily, tl.liveStats);
+    renderTimelineFrame(daily[base].stats, daily[base].t);
+    startTimelineLoop();
+    return true;
   }
 
   function startFastMode(fromIdx) {
@@ -1646,7 +1675,7 @@ window.TecnoWorldMap = (() => {
     return true;
   }
 
-  // Double click / double tap anywhere in the playback (26/12/2026, Alexandre): always goes to 24 fps.
+  // Double click / double tap anywhere in the playback (27/12/2026, Alexandre): always goes to slow mode.
   // Any two clicks on the play button within DBL_CLICK_MS count as a double click, in any state.
   let lastPlayClickAt = -Infinity;
 
@@ -1657,29 +1686,35 @@ window.TecnoWorldMap = (() => {
     lastPlayClickAt = clickAt;
     if (tl) {
       if (tl.loading) {
-        // 2nd click while the log loads: start straight in fast mode once it arrives
-        if (isDouble) wantFast = true;
-        return;
-      }
-      if (tl.fast) {
-        if (tl.paused && isDouble) { startFastMode(fastStartIndexFromHere()); return; }
-        // single click during fast mode: stop and restore live
-        stopTimeline(true);
+        // 2nd click while the log loads: start straight in slow mode once it arrives
+        if (isDouble) wantSlow = true;
         return;
       }
       if (tl.finished) { stopTimeline(true); return; }   // click during the end hold: back to live right away
-      // 2nd click while playing slow (the 1st one paused it) or while paused: 24 fps from this day
+      // 2nd click while playing (the 1st one paused it) or while paused: one day per second from this day
       if (isDouble) {
-        // 2nd click right after the start from idle: 24 fps from the first hourly record
+        // 2nd click right after the start from idle: slow mode from the first day
         const fromStart = clickAt - lastPlayStartAt <= DBL_CLICK_MS;
-        if (startFastMode(fromStart ? 0 : fastStartIndexFromHere())) return;
+        if (startSlowMode(fromStart ? 0 : slowStartIndexFromHere())) return;
       }
-      if (tl.paused) startTimelineLoop(); else pauseTimeline();
+      if (tl.paused) {
+        if (tl.fast) {
+          // resume 24 fps from the same hourly record, excluding the time spent paused
+          tl.startAt += performance.now() - tl.fastPausedAt;
+          tl.paused = false;
+          setPlayState("playing");
+          tl.raf = requestAnimationFrame(fastTick);
+        } else {
+          startTimelineLoop();
+        }
+      } else {
+        pauseTimeline();
+      }
       return;
     }
     const seq = openSeq;
     lastPlayStartAt = clickAt;
-    wantFast = false;
+    wantSlow = false;
     tl = { loading: true, liveStats: stats };
     setPlayState("loading");
     const entries = await fetchLog();
@@ -1705,8 +1740,9 @@ window.TecnoWorldMap = (() => {
     heatRefOverride = maxFinal;
     lockStatsSlots(entries, tl.liveStats);
     tl = { loading: false, liveStats: tl.liveStats, entries, t0, t1, reduced, idx: -1, elapsed: 0, lastNow: 0, paused: false, finished: false, raf: null, timer: null, lastKey: "" };
-    if (wantFast && startFastMode()) { wantFast = false; return; }
-    wantFast = false;
+    const slow = wantSlow;
+    wantSlow = false;
+    if (!slow && startFastMode(0)) return;
     startTimelineLoop();
   }
 
