@@ -343,6 +343,42 @@ window.TecnoDailyDraw = (() => {
     };
   }
 
+  // Only the top card of the deck is animated. The three cards underneath keep
+  // the static Bauhaus back, which also remains as the fallback for the top card.
+  let backAnimation = null;
+
+  function stopBackAnimation() {
+    if (!backAnimation) return;
+    backAnimation.stop();
+    backAnimation = null;
+  }
+
+  function startBackAnimation() {
+    const backWrap = document.getElementById("daily-back-wrap");
+    if (!backWrap || backWrap.classList.contains("hidden")) {
+      stopBackAnimation();
+      return;
+    }
+    if (backAnimation) return;
+    const top = backWrap.querySelector(".deck-stack-card--0");
+    if (!top || !window.BauhausCardBack || typeof window.BauhausCardBack.start !== "function") return;
+    if (typeof window.ResizeObserver !== "function" || typeof window.IntersectionObserver !== "function" || typeof window.BigInt !== "function") return;
+
+    let canvas = top.querySelector(".daily-back-canvas");
+    try {
+      if (!canvas) {
+        canvas = document.createElement("canvas");
+        canvas.className = "daily-back-canvas";
+        canvas.setAttribute("aria-hidden", "true");
+        top.appendChild(canvas);
+      }
+      backAnimation = window.BauhausCardBack.start(canvas);
+    } catch {
+      backAnimation = null;
+      if (canvas) canvas.remove();
+    }
+  }
+
   async function renderDrawnCard(cardId, animate = false) {
     drawnCardId = cardId;
     lastDrawnId = cardId;
@@ -365,6 +401,7 @@ window.TecnoDailyDraw = (() => {
     await Promise.all([preloadImages(layerUrls), loadFichaUi()]);
 
     backWrap.classList.add("hidden");
+    stopBackAnimation();
     revealWrap.classList.remove("hidden");
     drawnPanel.classList.remove("hidden");
     placePostDrawCta();
@@ -485,6 +522,7 @@ window.TecnoDailyDraw = (() => {
     if (msgPanel) msgPanel.classList.remove("ficha-message-only");
     const live = document.getElementById("daily-live");
     if (live) live.textContent = "";
+    startBackAnimation();
   }
 
   async function triggerDraw() {

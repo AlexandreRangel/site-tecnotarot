@@ -3170,6 +3170,18 @@ html[dir="rtl"] .parallax-card {
   user-select: none;
 }
 
+#daily-deck-btn .deck-stack-card--0 .daily-back-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  /* The engine sets an inline auto height; fill the existing card exactly. */
+  height: 100% !important;
+  border-radius: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+
 .deck-stack-card--3 { transform: translate(3.4%, 2.4%) rotate(2.4deg);  z-index: 1; filter: brightness(0.8) saturate(0.92); }
 .deck-stack-card--2 { transform: translate(2.3%, 1.6%) rotate(1.6deg); z-index: 2; filter: brightness(0.87) saturate(0.96); }
 .deck-stack-card--1 { transform: translate(1.2%, 0.8%) rotate(0.8deg);  z-index: 3; filter: brightness(0.94); }
