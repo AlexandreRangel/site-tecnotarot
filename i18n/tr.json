@@ -5,7 +5,7 @@
     "keywords": "tarot uygulaması, ücretsiz tarot uygulaması, çevrimdışı tarot, günlük tarot kartı, 3D tarot, tarot okuma uygulaması, Bauhaus tarot, sürekli değişen sonsuz ambient müzik, sanatçı tarotu, Tecno Tarot, Alexandre Rangel, Techno Tarot, tarot uygulaması indir, android için ücretsiz tarot uygulaması, iphone için ücretsiz tarot uygulaması, çevrimdışı tarot uygulaması",
     "ogTitle": "Tecno Tarot — Ücretsiz 3D Paralaks Tarot Uygulaması & Sürekli Değişen Sonsuz Ambient Müzik",
     "ogDescription": "iOS, Android, Mac ve Windows için bir sanatçı tarotu. Ücretsiz uygulama, reklam yok, abonelik yok — 3D paralaks kartlar ve sürekli değişen sonsuz ambient müzik.",
-    "ogImageAlt": "Tecno Tarot — Bauhaus, Doğa Tanrıçaları ve Uzaylı 3D paralaks tarot kartları"
+    "ogImageAlt": "Tecno Tarot — Bauhaus, Gaia Tanrıçaları ve Uzaylı 3D paralaks tarot kartları"
   },
   "meta": {
     "title": "Tecno Tarot — 3D Paralaks ve Sürekli Değişen Sonsuz Ambient Müzikle Bir Sanatçı Tarotu",
@@ -46,7 +46,7 @@
     "cardBauhausTag": "Dahil Deste",
     "cardBauhausDesc": "Bauhaus Destesi · Uygulamaya dahil",
     "cardGaiaTag": "Dahil Deste",
-    "cardGaiaDesc": "Doğa Tanrıçaları Destesi · Uygulamaya dahil",
+    "cardGaiaDesc": "Gaia Tanrıçaları Destesi · Uygulamaya dahil",
     "cardAlienTag": "İsteğe Bağlı Deste",
     "cardAlienDesc": "Uzaylı Destesi’nden ekzobotanik katmanlar",
     "langsPhrase": "30 dil",
@@ -186,7 +186,7 @@
     "selectLanguage": "Dil seçin",
     "appHighlights": "Uygulama öne çıkanları",
     "showcaseBauhaus": "Bauhaus Destesi 3D paralaks kartı",
-    "showcaseGoddesses": "Doğa Tanrıçaları 3D paralaks kartı",
+    "showcaseGoddesses": "Gaia Tanrıçaları 3D paralaks kartı",
     "dailyDeck": "Bauhaus Destesi’nden günün kartını çekin",
     "dailyDrawn": "Çektiğiniz Bauhaus 3D paralaks kartı",
     "cardReading": "Kart yorumu",

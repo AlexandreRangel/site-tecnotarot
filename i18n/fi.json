@@ -5,7 +5,7 @@
     "keywords": "tarot-sovellus, ilmainen tarot-sovellus, offline-tarot, päivän tarotkortti, 3D-tarot, tarot-sovellus, Bauhaus-tarot, alati muuttuva loputon ambient-musiikki, taiteilijan tarot, Tecno Tarot, Alexandre Rangel, Techno Tarot, tarot-sovellus lataus, ilmainen tarot-sovellus androidille, ilmainen tarot-sovellus iphonelle, offline-tarot-sovellus",
     "ogTitle": "Tecno Tarot — Ilmainen 3D-parallaksi-tarot & Alati Muuttuva Loputon Ambient-musiikki",
     "ogDescription": "Taiteilijan tarot iOS:lle, Androidille, Macille ja Windowsille. Ilmainen sovellus, ei mainoksia, ei tilausta — 3D-parallaksikortit ja alati muuttuva loputon ambient-musiikki.",
-    "ogImageAlt": "Tecno Tarot — Bauhaus, luonnon jumalattaret ja Alien 3D-parallaksikortit"
+    "ogImageAlt": "Tecno Tarot — Bauhaus, Gaian jumalattaret ja Alien 3D-parallaksikortit"
   },
   "meta": {
     "title": "Tecno Tarot — Taiteilijan tarot 3D-parallaksilla & alati muuttuvalla loputtomalla ambient-musiikilla",
@@ -46,7 +46,7 @@
     "cardBauhausTag": "Sisältyvä pakka",
     "cardBauhausDesc": "Bauhaus-pakka · Sisältyy sovellukseen",
     "cardGaiaTag": "Sisältyvä pakka",
-    "cardGaiaDesc": "Luonnon jumalattaret -pakka · Sisältyy sovellukseen",
+    "cardGaiaDesc": "Gaian jumalattaret -pakka · Sisältyy sovellukseen",
     "cardAlienTag": "Lisäpakka",
     "cardAlienDesc": "Eksobotaanisia kerroksia Alien-pakasta",
     "langsPhrase": "30 kielellä",
@@ -186,7 +186,7 @@
     "selectLanguage": "Valitse kieli",
     "appHighlights": "Sovelluksen kohokohdat",
     "showcaseBauhaus": "Bauhaus-pakan 3D-parallaksikortti",
-    "showcaseGoddesses": "Luonnon jumalattaret -pakan 3D-parallaksikortti",
+    "showcaseGoddesses": "Gaian jumalattaret -pakan 3D-parallaksikortti",
     "dailyDeck": "Nosta päivän Bauhaus-tarotkorttisi",
     "dailyDrawn": "Nostamasi Bauhaus-pakan 3D-parallaksikortti",
     "cardReading": "Kortin tulkinta",

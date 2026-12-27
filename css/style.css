@@ -551,7 +551,7 @@ h3 {
 
 .showcase-grid {
   display: grid;
-  /* 2 cards (Bauhaus + Nature Goddesses), centered and balanced */
+  /* 2 cards (Bauhaus + Gaia Goddesses), centered and balanced */
   grid-template-columns: repeat(2, minmax(0, 320px));
   justify-content: center;
   gap: clamp(1.3rem, 2.8vw, 2.2rem);
@@ -1264,7 +1264,7 @@ h3 {
 
 .decks-grid {
   display: grid;
-  /* 21 Dec 2026: 3 free included decks (Bauhaus, Nature Goddesses, Classic) — 3 balanced columns on desktop. */
+  /* 21 Dec 2026: 3 free included decks (Bauhaus, Gaia Goddesses, Classic) — 3 balanced columns on desktop. */
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.9rem, 2vw, 1.5rem);
 }
@@ -4438,7 +4438,7 @@ html[dir="rtl"] .waitlist-select {
 /* ==========================================================================
    Simplification pass (Alexandre, 21/12/2026)
    ========================================================================== */
-/* 1. Depth hint sits snug just above the Bauhaus / Nature Goddesses cards */
+/* 1. Depth hint sits snug just above the Bauhaus / Gaia Goddesses cards */
 .showcase-toolbar {
   margin-bottom: 0.55rem;
 }
