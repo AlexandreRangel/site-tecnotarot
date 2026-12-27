@@ -302,3 +302,185 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   scrollToDownloadPanel();
 });
+
+// Download explanations and regional Android store.
+document.addEventListener("DOMContentLoaded", () => {
+  const cards = Array.from(document.querySelectorAll(".dl-card"));
+  if (!cards.length) return;
+
+  const syncStore = () => {
+    if (window.TecnoI18n && typeof window.TecnoI18n.applyAndroidStore === "function") {
+      window.TecnoI18n.applyAndroidStore();
+    }
+  };
+  syncStore();
+
+  let active = null;
+  let pinned = false;
+  let closeTimer = null;
+  let dismissedHover = null;
+  let frame = 0;
+
+  const items = cards.map((card) => ({
+    card,
+    button: card.querySelector(".dl-info-btn"),
+    tip: card.querySelector(".dl-tooltip")
+  })).filter((item) => item.button && item.tip);
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(v, max));
+
+  function position(item) {
+    const { card, tip } = item;
+    const margin = 8;
+    const gap = 6;
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const vv = window.visualViewport;
+    const topLimit = vv ? vv.offsetTop : 0;
+    const bottomLimit = vv ? vv.offsetTop + vv.height : window.innerHeight;
+    const header = document.querySelector(".topbar");
+    const headerBottom = header ? clamp(header.getBoundingClientRect().bottom, topLimit, bottomLimit) : topLimit;
+    const minTop = Math.max(topLimit, headerBottom) + margin;
+
+    tip.style.maxWidth = Math.max(0, Math.min(280, vw - margin * 2)) + "px";
+    tip.style.left = "0px";
+    tip.style.top = "0px";
+    const origin = tip.getBoundingClientRect();
+    const rect = card.getBoundingClientRect();
+    const w = origin.width;
+    const h = origin.height;
+
+    const left = clamp(rect.left + rect.width / 2 - w / 2, margin, Math.max(margin, vw - margin - w));
+    // Keep the panel heading readable when the tooltip opens above the top row.
+    const panel = card.closest(".dl-panel");
+    const heading = panel ? panel.querySelector(".dl-panel-head") : null;
+    let anchorTop = rect.top;
+    if (heading) {
+      const hr = heading.getBoundingClientRect();
+      if (rect.top - hr.bottom < 40) anchorTop = Math.min(anchorTop, panel.getBoundingClientRect().top);
+    }
+    let top = anchorTop - gap - h;
+    if (top < minTop) {
+      const below = rect.bottom + gap;
+      if (below + h <= bottomLimit - margin) top = below;
+      else if (rect.top - minTop < bottomLimit - rect.bottom) top = below;
+    }
+    top = clamp(top, minTop, Math.max(minTop, bottomLimit - margin - h));
+
+    tip.style.left = (left - origin.left) + "px";
+    tip.style.top = (top - origin.top) + "px";
+  }
+
+  function cancelClose() {
+    if (closeTimer) clearTimeout(closeTimer);
+    closeTimer = null;
+  }
+
+  function close() {
+    cancelClose();
+    if (active) {
+      active.tip.hidden = true;
+      active.button.setAttribute("aria-expanded", "false");
+      active.card.classList.remove("dl-card--tip-open");
+    }
+    active = null;
+    pinned = false;
+  }
+
+  function open(item, pin) {
+    cancelClose();
+    if (active !== item) {
+      close();
+      active = item;
+      item.tip.hidden = false;
+      item.button.setAttribute("aria-expanded", "true");
+      item.card.classList.add("dl-card--tip-open");
+    }
+    pinned = !!pin || pinned;
+    position(item);
+  }
+
+  items.forEach((item) => {
+    const { card, button, tip } = item;
+    card.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      cancelClose();
+      if (dismissedHover === item) return;
+      if (pinned && active !== item) return;
+      open(item, false);
+    });
+    card.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || dismissedHover === item) return;
+      if (active !== item && !pinned) open(item, false);
+    });
+    card.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      if (dismissedHover === item) dismissedHover = null;
+      cancelClose();
+      closeTimer = setTimeout(() => {
+        closeTimer = null;
+        if (active === item && !pinned && document.activeElement !== button) close();
+      }, 120);
+    });
+    button.addEventListener("focus", () => {
+      let keyboard = true;
+      try { keyboard = button.matches(":focus-visible"); } catch {}
+      if (keyboard) open(item, false);
+    });
+    card.addEventListener("focusout", (e) => {
+      if (active === item && !card.contains(e.relatedTarget)) {
+        if (!pinned || e.relatedTarget) close();
+      }
+    });
+    button.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (active === item && pinned) {
+        dismissedHover = item;
+        close();
+      } else if (active === item && e.detail > 0 && e.pointerType === "mouse") {
+        // The pointer already opened it by hovering; a click keeps it open until toggled again.
+        open(item, true);
+      } else {
+        dismissedHover = null;
+        open(item, true);
+      }
+    });
+    tip.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!active) return;
+    const target = e.target;
+    if (target instanceof Node && (active.button.contains(target) || active.tip.contains(target))) return;
+    if (active.card.contains(target)) dismissedHover = active;
+    close();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && active) {
+      dismissedHover = active;
+      close();
+    }
+  });
+
+  const reposition = () => {
+    if (!active || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (!active) return;
+      const rect = active.card.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) close();
+      else position(active);
+    });
+  };
+  window.addEventListener("scroll", reposition, { passive: true, capture: true });
+  window.addEventListener("resize", reposition);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", reposition);
+
+  window.addEventListener("tecnotarot:langchange", () => {
+    syncStore();
+    if (active) position(active);
+  });
+});

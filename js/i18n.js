@@ -28,7 +28,7 @@ window.TecnoI18n = (() => {
   async function loadDict(code) {
     if (dictCache.has(code)) return dictCache.get(code);
     try {
-      const data = await fetchJson(`/i18n/${code}.json?v=20261227-mys101`);
+      const data = await fetchJson(`/i18n/${code}.json?v=20261227-mys102`);
       const usable = data && data.hero ? data : enDict;
       dictCache.set(code, usable);
       return usable;
@@ -58,7 +58,43 @@ window.TecnoI18n = (() => {
     return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
 
+  const RUSSIAN_TIME_ZONES = new Set([
+    "Europe/Moscow", "Europe/Kaliningrad", "Europe/Samara", "Europe/Volgograd",
+    "Europe/Astrakhan", "Europe/Saratov", "Europe/Ulyanovsk", "Europe/Kirov",
+    "Asia/Yekaterinburg", "Asia/Omsk", "Asia/Novosibirsk", "Asia/Barnaul",
+    "Asia/Tomsk", "Asia/Novokuznetsk", "Asia/Krasnoyarsk", "Asia/Irkutsk",
+    "Asia/Chita", "Asia/Yakutsk", "Asia/Khandyga", "Asia/Vladivostok",
+    "Asia/Ust-Nera", "Asia/Magadan", "Asia/Sakhalin", "Asia/Srednekolymsk",
+    "Asia/Kamchatka", "Asia/Anadyr"
+  ]);
+
+  function applyAndroidStore() {
+    const android = document.querySelector('.dl-platform[data-platform="android"]');
+    if (!android) return;
+    const lang = currentLang || document.documentElement.lang || "en";
+    const browserLangs = navigator.languages && navigator.languages.length
+      ? Array.from(navigator.languages)
+      : [navigator.language || ""];
+    let timeZone = "";
+    try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
+    const useRuStore = /^ru(?:-|$)/i.test(lang)
+      || browserLangs.some((l) => typeof l === "string" && /^ru(?:-|$)/i.test(l))
+      || RUSSIAN_TIME_ZONES.has(timeZone);
+    const store = android.querySelector(".dl-store");
+    if (store) store.textContent = useRuStore ? "RuStore" : "Google Play";
+    if (useRuStore) android.setAttribute("data-store", "rustore");
+    else android.removeAttribute("data-store");
+    const tip = document.getElementById("dl-tip-android");
+    if (tip) {
+      const key = useRuStore ? "hero.dlTip_androidRuStore" : "hero.dlTip_android";
+      const value = t(key);
+      tip.setAttribute("data-i18n", key);
+      if (typeof value === "string" && value !== key) tip.textContent = value;
+    }
+  }
+
   function applyDomTranslations() {
+    applyAndroidStore();
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       const val = t(key);
@@ -325,7 +361,7 @@ window.TecnoI18n = (() => {
 
   async function init() {
     languages = await fetchJson("/i18n/languages.json");
-    enDict = await fetchJson("/i18n/en.json?v=20261227-mys101");
+    enDict = await fetchJson("/i18n/en.json?v=20261227-mys102");
     dictCache.set("en", enDict);
 
     const picker = document.getElementById("lang-picker");
@@ -342,6 +378,7 @@ window.TecnoI18n = (() => {
     t,
     setLanguage,
     langUrl,
+    applyAndroidStore,
     getLang: () => currentLang,
   };
 })();

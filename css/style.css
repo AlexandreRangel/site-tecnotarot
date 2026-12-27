@@ -5856,3 +5856,107 @@ html[dir="rtl"] .presskit-lang-select,
     font-size: 0.7rem;
   }
 }
+
+/* Download explanations: discrete info buttons and viewport-aware tooltips */
+.dl-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.dl-card > .dl-platform {
+  width: 100%;
+  height: 100%;
+}
+.dl-card--tip-open {
+  z-index: 70;
+}
+.dl-info-btn {
+  position: absolute;
+  top: 5px;
+  inset-inline-end: 5px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(244, 232, 200, 0.38);
+  border-radius: 50%;
+  background: rgba(18, 14, 48, 0.55);
+  color: var(--cream-muted, rgba(244, 232, 200, 0.76));
+  font: italic 600 11px/1 Georgia, serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+.dl-info-btn::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+}
+.dl-info-btn:hover,
+.dl-info-btn[aria-expanded="true"] {
+  color: var(--gold, #ffc14d);
+  border-color: rgba(255, 193, 77, 0.7);
+}
+.dl-info-btn:focus-visible {
+  outline: 2px solid var(--gold, #ffc14d);
+  outline-offset: 2px;
+}
+.dl-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: auto;
+  z-index: 150;
+  display: block;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(255, 193, 77, 0.5);
+  border-radius: 12px;
+  background: var(--navy-raised, #1c1644);
+  color: var(--cream, #f4e8c8);
+  box-shadow: 0 12px 32px rgba(6, 4, 18, 0.62);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-align: start;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  animation: dl-tooltip-in 0.16s ease-out;
+}
+.dl-tooltip[hidden] {
+  display: none !important;
+}
+.dl-tooltip::before {
+  content: "";
+  position: absolute;
+  inset: -7px 0;
+  z-index: -1;
+}
+@media (min-width: 521px) {
+  .dl-tooltip { max-width: min(290px, calc(100vw - 16px)); }
+}
+@media (max-width: 520px) {
+  .dl-tooltip { max-width: min(280px, calc(100vw - 16px)); }
+  .dl-info-btn { top: 4px; inset-inline-end: 4px; }
+}
+@keyframes dl-tooltip-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dl-tooltip { animation: none; }
+  .dl-info-btn { transition: none; }
+}

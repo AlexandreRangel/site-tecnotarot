@@ -265,6 +265,22 @@ function renderForLang(lang) {
       () => '<span class="' + cls + '" data-i18n="' + key + '">' + escapeHtml(t(key)) + '</span>');
   });
 
+  // 6c. Russian pages show RuStore in the static HTML as well.
+  if (lang.code === "ru") {
+    html = html.replace(/<a\b[^>]*\bclass="dl-platform"[^>]*>[\s\S]*?<\/a>/g, (block) => {
+      const open = block.slice(0, block.indexOf(">") + 1);
+      if (!/\bdata-platform="android"/.test(open)) return block;
+      const nextOpen = open.replace(/>$/, ' data-store="rustore">');
+      return (nextOpen + block.slice(open.length)).replace(
+        /<span class="dl-store">[^<]*<\/span>/, '<span class="dl-store">RuStore</span>'
+      );
+    });
+    html = html.replace(
+      /<span class="dl-tooltip" id="dl-tip-android"[^>]*>[^<]*<\/span>/,
+      () => '<span class="dl-tooltip" id="dl-tip-android" role="tooltip" data-i18n="hero.dlTip_androidRuStore" hidden>' + escapeHtml(t("hero.dlTip_androidRuStore")) + '</span>'
+    );
+  }
+
   // 7. Pre-render [data-i18n-aria="..."] and [data-i18n-title="..."]
   html = html.replace(
     /(<[a-zA-Z0-9-]+\b[^>]*\bdata-i18n-aria="([^"]+)"[^>]*>)/g,
