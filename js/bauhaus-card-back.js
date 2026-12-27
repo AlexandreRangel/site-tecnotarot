@@ -11,8 +11,9 @@
  *   </script>
  *
  * API
- *   BauhausCardBack.start(canvas, { seed })
- *     Desenha e anima o verso no canvas. `seed` (inteiro ou BigInt) é opcional: a mesma semente repete o mesmo jogo.
+ *   BauhausCardBack.start(canvas, { seed, date })
+ *     Desenha e anima o verso no canvas. `seed` (inteiro ou BigInt) é opcional: a mesma semente e a mesma data repetem o mesmo jogo.
+ *     `date` (Date) é opcional e vale agora; a lua, a hora local e o dia definem a composição inicial.
  *     Se o canvas já tiver um verso, o anterior é encerrado. Devolve:
  *       pause()   congela a figura onde está
  *       resume()  continua do mesmo ponto
@@ -142,14 +143,17 @@
   }
 
   class Engine {
-    constructor(seed) {
+    constructor(seed, board = null) {
       this.below = splitMix64(seed);
       this.nowMs = 0; // sempre inteiro
       this.moves = 0;
       this.revision = 0; // muda quando uma peça levanta ou pousa
-      this.pieces = TILES.map((_, i) => (EMPTY_CELLS.includes(i) ? -1 : i)); // -1: vazio ou em voo
-      this.quarters = TILES.map(() => 0);
-      this.holes = EMPTY_CELLS.map((cell, index) => ({ index, cell, startTick: 0, move: null }));
+      this.tiles = board ? board.tiles.slice() : TILES;
+      this.context = board ? board.context : null;
+      const empty = board ? board.holes : EMPTY_CELLS;
+      this.pieces = this.tiles.map((_, i) => (empty.includes(i) ? -1 : i)); // -1: vazio ou em voo
+      this.quarters = board ? board.quarters.slice() : TILES.map(() => 0);
+      this.holes = empty.map((cell, index) => ({ index, cell, startTick: 0, move: null }));
     }
 
     get moving() {
@@ -246,6 +250,305 @@
     }
   }
 
+  // Contexto e composição inicial -----------------------------------------------------------------------------------
+  // Lua: TarotCore/MoonPhase.swift (suncalc/Meeus). Períodos e dia da semana: DayContext.swift. Estação: DefaultDraw.swift.
+
+  function moonIllumination(date) {
+    const rad = (degrees) => degrees * Math.PI / 180;
+    const days = Math.trunc(date.getTime()) / 86400000 - 0.5 + 2440588 - 2451545;
+    const obliquity = rad(23.4397);
+    const earthSunKm = 149598000;
+    const equatorial = (longitude, latitude) => ({
+      ra: Math.atan2(Math.sin(longitude) * Math.cos(obliquity) - Math.tan(latitude) * Math.sin(obliquity), Math.cos(longitude)),
+      dec: Math.asin(Math.sin(latitude) * Math.cos(obliquity) + Math.cos(latitude) * Math.sin(obliquity) * Math.sin(longitude)),
+    });
+    const anomaly = rad(357.5291 + 0.98560028 * days);
+    const center = rad(1.9148 * Math.sin(anomaly) + 0.02 * Math.sin(2 * anomaly) + 0.0003 * Math.sin(3 * anomaly));
+    const sun = equatorial(anomaly + center + rad(102.9372) + Math.PI, 0);
+    const L = rad(218.316 + 13.176396 * days);
+    const M = rad(134.963 + 13.064993 * days);
+    const F = rad(93.272 + 13.229350 * days);
+    const moon = equatorial(L + rad(6.289 * Math.sin(M)), rad(5.128 * Math.sin(F)));
+    const distance = 385001 - 20905 * Math.cos(M);
+    const delta = sun.ra - moon.ra;
+    const geocentric = Math.acos(Math.min(1, Math.max(-1,
+      Math.sin(sun.dec) * Math.sin(moon.dec) + Math.cos(sun.dec) * Math.cos(moon.dec) * Math.cos(delta))));
+    const elongation = Math.atan2(earthSunKm * Math.sin(geocentric), distance - earthSunKm * Math.cos(geocentric));
+    const angle = Math.atan2(
+      Math.cos(sun.dec) * Math.sin(delta),
+      Math.sin(sun.dec) * Math.cos(moon.dec) - Math.cos(sun.dec) * Math.sin(moon.dec) * Math.cos(delta));
+    const fraction = (1 + Math.cos(elongation)) / 2;
+    const phase = 0.5 + 0.5 * elongation * (angle < 0 ? -1 : 1) / Math.PI;
+    const unit = (v) => { const r = v % 1; return r < 0 ? r + 1 : r; };
+    return { phase, fraction, phaseCode: Math.trunc(unit(unit(phase) + 1 / 16) * 8) % 8 };
+  }
+
+  // FNV-1a 64 de TarotCore/CompositionSeed.swift. As chaves abaixo são só ASCII.
+  function contextHash(values) {
+    let hash = 14695981039346656037n;
+    const text = values.join('|');
+    for (let i = 0; i < text.length; i++) {
+      hash ^= BigInt(text.charCodeAt(i));
+      hash = BigInt.asUintN(64, hash * 1099511628211n);
+    }
+    return hash;
+  }
+
+  const WEEKDAYS = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
+  const COLORS = ['R', 'B', 'Y', 'O', 'K'];
+  // Pesos [R, B, Y, O, K] em horas locais; entre eles, interpolação suave.
+  const COLOR_KEYS = [
+    [0,  [14, 32, 12, 12, 30]],
+    [3,  [14, 33, 12, 11, 30]],
+    [6,  [20, 18, 28, 20, 14]],
+    [10, [22, 14, 32, 20, 12]],
+    [13, [23, 13, 30, 22, 12]],
+    [17, [28, 12, 22, 26, 12]],
+    [19, [24, 22, 16, 18, 20]],
+    [22, [15, 31, 12, 12, 30]],
+    [24, [14, 32, 12, 12, 30]],
+  ];
+  // Estação meteorológica do hemisfério sul, padrão do app: verão, outono, inverno, primavera.
+  const SEASON_COLORS = [
+    [1, -1, 1, 1, -2],
+    [1, 0, -1, 1, -1],
+    [-1, 2, -1, -1, 1],
+    [0, -1, 1, 0, 0],
+  ];
+  // Por dia da semana (domingo..sábado): passo da orientação por macro-coluna e por macro-linha.
+  const WEEKDAY_FLOW = [[0, 0], [1, 0], [0, 1], [1, 1], [3, 1], [1, 3], [2, 1]];
+  // Pesos das famílias por dia: curvas [C, D, Q] e retas [S, T, H].
+  const WEEKDAY_SHAPES = [
+    [4, 3, 4, 4, 5, 1],
+    [3, 3, 5, 5, 5, 1],
+    [3, 4, 4, 4, 6, 1],
+    [4, 3, 5, 5, 4, 1],
+    [3, 3, 4, 4, 5, 2],
+    [4, 4, 3, 5, 5, 1],
+    [3, 4, 5, 4, 6, 1],
+  ];
+  const CURVES = ['C', 'D', 'Q'];
+  const STRAIGHTS = ['S', 'T', 'H'];
+
+  function contextOf(input) {
+    const date = input instanceof Date ? input : new Date(input);
+    if (Number.isNaN(date.getTime())) throw new RangeError('Invalid date');
+    const year = date.getFullYear();
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+    const hour = date.getHours();
+    const minute = date.getMinutes();
+    const weekday = date.getDay();
+    const dateISO = String(year).padStart(4, '0') + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+    const period = hour < 6 ? 'madrugada' : hour < 12 ? 'manha' : hour < 18 ? 'tarde' : 'noite';
+    const season = month === 12 || month <= 2 ? 0 : month <= 5 ? 1 : month <= 8 ? 2 : 3;
+    const moon = moonIllumination(date);
+    const h = hour + minute / 60;
+    let k = 0;
+    while (k < COLOR_KEYS.length - 2 && h >= COLOR_KEYS[k + 1][0]) k++;
+    const [h0, c0] = COLOR_KEYS[k];
+    const [h1, c1] = COLOR_KEYS[k + 1];
+    const t = (h - h0) / (h1 - h0);
+    const e = t * t * (3 - 2 * t);
+    const colorWeights = c0.map((v, i) => v + (c1[i] - v) * e + SEASON_COLORS[season][i]);
+    return {
+      dateISO, weekday, weekdayKey: WEEKDAYS[weekday], hour, minute, period, season,
+      moonPhase: moon.phase, moonFraction: moon.fraction, moonPhaseCode: moon.phaseCode,
+      curveRatio: 0.20 + 0.25 * moon.fraction, colorWeights,
+    };
+  }
+
+  function weightedIndex(below, weights) {
+    let total = 0;
+    for (const w of weights) total += w;
+    let r = (below(1000000) / 1000000) * total;
+    let last = -1;
+    for (let i = 0; i < weights.length; i++) {
+      if (weights[i] <= 0) continue;
+      last = i;
+      r -= weights[i];
+      if (r < 0) return i;
+    }
+    return last;
+  }
+
+  /** Maiores restos: reparte um total inteiro, com um mínimo opcional por item. */
+  function allocate(total, weights, minimum = 0) {
+    const rest = total - minimum * weights.length;
+    const s = sum(weights);
+    const raw = weights.map((w) => rest * w / s);
+    const out = raw.map((v) => Math.floor(v));
+    const order = raw.map((_, i) => i).sort((a, b) => (raw[b] - out[b]) - (raw[a] - out[a]) || a - b);
+    let left = rest - sum(out);
+    for (let i = 0; left > 0; i++, left--) out[order[i]]++;
+    return out.map((v) => v + minimum);
+  }
+
+  const blockIndex = (cell) => blockOf(Math.floor(cell / COLS), BLOCK_ROWS) * 3 + blockOf(cell % COLS, BLOCK_COLS);
+
+  function toroidalDistance(a, b) {
+    const dr = Math.abs(Math.floor(a / COLS) - Math.floor(b / COLS));
+    const dc = Math.abs((a % COLS) - (b % COLS));
+    return Math.min(dr, ROWS - dr) + Math.min(dc, COLS - dc);
+  }
+
+  function generateBoard(seed, date = new Date()) {
+    const context = contextOf(date);
+    const seedText = BigInt.asUintN(64, BigInt(seed)).toString();
+    const daily = splitMix64(contextHash(['bauhaus-day', context.dateISO, context.weekdayKey]));
+    const visit = splitMix64(contextHash(['bauhaus-board', context.dateISO, context.weekdayKey, seedText]));
+    const wd = context.weekday;
+    const [flowCol, flowRow] = WEEKDAY_FLOW[wd];
+    const dailyTurn = daily(4);
+    const dailyColumn = daily(3);
+
+    // Cada macro-bloco tem uma orientação e uma família preferida, definidas pelo dia e variadas na visita.
+    const blocks = [];
+    for (let b = 0; b < 18; b++) {
+      const bc = b % 3;
+      const br = Math.floor(b / 3);
+      const dailyCurve = daily(3);
+      const dailyStraight = daily(2);
+      let turn = (dailyTurn + wd + bc * flowCol + br * flowRow) % 4;
+      let curve = dailyCurve;
+      let straight = dailyStraight;
+      if (visit(100) < 30) turn = (turn + 1 + visit(3)) % 4;
+      if (visit(100) < 30) curve = visit(3);
+      if (visit(100) < 30) straight = visit(2);
+      blocks.push({ turn, curve: CURVES[curve], straight: STRAIGHTS[straight] });
+    }
+
+    // Um vazio em cada terço vertical e em cada macro-coluna, com distância toroidal de Manhattan >= 3.
+    const thirds = [[0, 2], [3, 6], [7, 9]];
+    const preferredRows = thirds.map(([a, b]) => a + daily((b - a + 1)));
+    let holes = null;
+    for (let attempt = 0; attempt < 100 && !holes; attempt++) {
+      const columns = [0, 1, 2].map((i) => (i + dailyColumn + wd) % 3);
+      if (visit(2)) [columns[1], columns[2]] = [columns[2], columns[1]];
+      const shift = visit(3);
+      const chosen = [];
+      for (let third = 0; third < 3; third++) {
+        const column = columns[(third + shift) % 3];
+        const candidates = [];
+        for (let row = thirds[third][0]; row <= thirds[third][1]; row++) {
+          for (let c = column * 2; c < column * 2 + 2; c++) {
+            const cell = row * COLS + c;
+            if (chosen.every((other) => toroidalDistance(cell, other) >= 3)) candidates.push(cell);
+          }
+        }
+        if (!candidates.length) break;
+        chosen.push(candidates[weightedIndex(visit, candidates.map((cell) => (Math.floor(cell / COLS) === preferredRows[third] ? 3 : 1)))]);
+      }
+      if (chosen.length === 3) holes = chosen;
+    }
+    if (!holes) holes = [7, 28, 51];
+
+    const visible = [];
+    for (let cell = 0; cell < 60; cell++) if (!holes.includes(cell)) visible.push(cell);
+
+    const curved = Math.round(visible.length * context.curveRatio);
+    const sw = WEEKDAY_SHAPES[wd];
+    const curveCounts = allocate(curved, sw.slice(0, 3), 2);
+    const straightCounts = allocate(visible.length - curved, sw.slice(3), 2);
+    const shapes = CURVES.concat(STRAIGHTS);
+    const shapeLeft = curveCounts.concat(straightCounts);
+
+    // 6 peças de base para cada tinta; o restante segue os pesos da hora e da estação.
+    const colorWeights = context.colorWeights;
+    const colorLeft = allocate(visible.length, colorWeights.map((w) => Math.max(0, w - 100 * 6 / visible.length)), 6);
+
+    const tiles = new Array(60).fill('SW');
+    const quarters = new Array(60).fill(0);
+    const primary = (cell) => (cell >= 0 && !holes.includes(cell) && tiles[cell] !== 'SW' ? tiles[cell][1] : null);
+    const isVisible = (cell) => !holes.includes(cell);
+
+    for (const cell of visible) {
+      const block = blocks[blockIndex(cell)];
+      const row = Math.floor(cell / COLS);
+      const col = cell % COLS;
+      const left = col > 0 && blockIndex(cell - 1) === blockIndex(cell) ? cell - 1 : -1;
+      const up = row > 0 && blockIndex(cell - COLS) === blockIndex(cell) ? cell - COLS : -1;
+
+      const s = weightedIndex(visit, shapeLeft.map((n, i) => n * (shapes[i] === block.curve || shapes[i] === block.straight ? 3 : 1)));
+      const shape = shapes[s];
+      shapeLeft[s]--;
+
+      const weights = colorLeft.map((n, i) => {
+        if (!n) return 0;
+        const color = COLORS[i];
+        let w = n;
+        if (left >= 0 && primary(left) === color) {
+          w *= 0.25;
+        }
+        if (up >= 0 && primary(up) === color) w *= 0.25;
+        // Nunca três cores principais iguais seguidas dentro do mesmo macro-bloco.
+        if (row >= 2 && up >= 0 && blockIndex(cell - 2 * COLS) === blockIndex(cell) &&
+            primary(up) === color && primary(cell - 2 * COLS) === color) w = 0;
+        return w;
+      });
+      // Macro-colunas têm só 2 células: uma sequência horizontal de 3 cruza blocos. Também evita 3 na mesma linha.
+      if (col >= 2) {
+        const a = primary(cell - 1);
+        const b = primary(cell - 2);
+        if (a && a === b) weights[COLORS.indexOf(a)] = 0;
+      }
+      let c = weightedIndex(visit, weights);
+      if (c < 0) c = weightedIndex(visit, colorLeft);
+      const color = COLORS[c];
+      colorLeft[c]--;
+
+      if (shape === 'S' || shape === 'C') tiles[cell] = shape + color;
+      else if (shape === 'Q' || shape === 'D') tiles[cell] = shape + color + '0';
+      else {
+        const others = COLORS.filter((x) => x !== color);
+        const secondWeights = others.map((x) => colorWeights[COLORS.indexOf(x)]);
+        const second = visit(100) < 25 ? 'W' : others[weightedIndex(visit, secondWeights)];
+        tiles[cell] = shape + color + second + '0';
+      }
+      quarters[cell] = visit(100) < 70 ? block.turn : (block.turn + 1 + visit(3)) % 4;
+    }
+
+    // Reparo raro: se o fim da distribuição esgotou as alternativas, troca cores entre células.
+    const triples = () => {
+      const bad = [];
+      for (let row = 0; row < ROWS; row++) {
+        for (let col = 0; col < COLS; col++) {
+          const cell = row * COLS + col;
+          if (!isVisible(cell)) continue;
+          if (col + 2 < COLS && primary(cell + 1) === primary(cell) && primary(cell + 2) === primary(cell)) bad.push(cell + 2);
+          if (row + 2 < ROWS && blockIndex(cell) === blockIndex(cell + 2 * COLS) &&
+              primary(cell + COLS) === primary(cell) && primary(cell + 2 * COLS) === primary(cell)) bad.push(cell + 2 * COLS);
+        }
+      }
+      return bad;
+    };
+    let bad = triples();
+    for (let attempt = 0; bad.length && attempt < 60; attempt++) {
+      const a = bad[0];
+      let fixed = false;
+      for (const b of visible) {
+        if (tiles[a][1] === tiles[b][1]) continue;
+        const oldA = tiles[a];
+        const oldB = tiles[b];
+        const recolor = (code, color) => {
+          const next = code[0] + color + code.slice(2);
+          if ((next[0] === 'T' || next[0] === 'H') && next[2] === color) {
+            return next.slice(0, 2) + COLORS[(COLORS.indexOf(color) + 1) % 5] + next.slice(3);
+          }
+          return next;
+        };
+        tiles[a] = recolor(oldA, oldB[1]);
+        tiles[b] = recolor(oldB, oldA[1]);
+        const nextBad = triples();
+        if (nextBad.length < bad.length) { bad = nextBad; fixed = true; break; }
+        tiles[a] = oldA;
+        tiles[b] = oldB;
+      }
+      if (!fixed) break;
+    }
+    return { tiles, quarters, holes, context };
+  }
+
   // Desenho ---------------------------------------------------------------------------------------------------------
 
   const SIDE = CELL - 2 * INSET;
@@ -262,8 +565,8 @@
   }
 
   /** Uma peça em volta do centro. As formas são definidas no giro 0 e giradas no sentido horário. */
-  function drawPiece(ctx, at, bleed) {
-    const code = TILES[at.piece];
+  function drawPiece(ctx, at, bleed, tiles = TILES) {
+    const code = tiles[at.piece];
     const own = Number(code[code.length - 1]) || 0;
     const a = INKS[code[1]];
     const b = INKS[code[2]];
@@ -356,14 +659,14 @@
         engine.pieces.forEach((piece, cell) => {
           if (piece < 0) return;
           const quarter = engine.quarters[cell];
-          drawPiece(ctx, { piece, ...CENTERS[cell], degrees: quarter * 90, scale: 1, cell, quarter, joined: 1 }, bleed);
+          drawPiece(ctx, { piece, ...CENTERS[cell], degrees: quarter * 90, scale: 1, cell, quarter, joined: 1 }, bleed, engine.tiles);
         });
         ctx.restore();
         this.revision = engine.revision;
       }
       this.ctx.drawImage(rest, 0, 0);
       enterGrid(this.ctx, width, height);
-      for (const mover of engine.movers()) drawPiece(this.ctx, mover, bleed);
+      for (const mover of engine.movers()) drawPiece(this.ctx, mover, bleed, engine.tiles);
       this.ctx.restore();
     }
   }
@@ -377,12 +680,13 @@
   }
 
   function start(canvas, options) {
-    const { seed = randomSeed() } = options || {};
+    const { seed = randomSeed(), date = new Date() } = options || {};
+    const board = generateBoard(seed, date);
     const previous = active.get(canvas);
     if (previous) previous.stop();
 
-    const engine = new Engine(seed);
-    const still = new Engine(seed); // composição inicial, para prefers-reduced-motion
+    const engine = new Engine(seed, board);
+    const still = new Engine(seed, board); // composição inicial, para prefers-reduced-motion
     const painter = new Painter(canvas);
     const reduced = root.matchMedia ? root.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
     let paused = false;
@@ -504,7 +808,7 @@
 
   const api = { start };
   // Só para testes: o motor e o desenho de um estado, sem relógio.
-  Object.defineProperty(api, '_internals', { value: { Engine, Painter, seams, TICKS_PER_MS, MOVE_TICKS, PAUSE_TICKS } });
+  Object.defineProperty(api, '_internals', { value: { Engine, Painter, seams, TICKS_PER_MS, MOVE_TICKS, PAUSE_TICKS, generateBoard, contextOf, moonIllumination, drawPiece, toroidalDistance, near } });
   root.BauhausCardBack = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
