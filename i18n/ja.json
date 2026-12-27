@@ -36,7 +36,7 @@
     "dlTip_ios": "iPhoneとiPadで利用できる、代替のiOSアプリストアです。",
     "dlTip_android": "Google PlayからAndroidに公式インストールできます。",
     "dlTip_androidRuStore": "Android向けのロシアの公式アプリストアです。",
-    "dlTip_macos": "このサイトから直接ダウンロードできる、署名済みでAppleの公証を受けた公式.dmgインストーラーです。",
+    "dlTip_macos": "署名済みの公式.dmgインストーラーを直接ダウンロード。",
     "dlTip_windows": "Microsoft StoreからWindows 10および11に公式インストールできます。",
     "dlTip_iosInfo": "iOS版のダウンロードについて詳しく見る",
     "dlTip_androidInfo": "Android版のダウンロードについて詳しく見る",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "広がるデッキコレクション",
     "title": "3つのデッキを収録。新しい世界を集めていく。",
-    "subtitle": "まずは3つの完全なデッキから。別の世界が欲しくなったら、心惹かれるデッキだけをアプリ内で購入できます。",
+    "subtitle": "まずは3つの完全なデッキから。別の世界が欲しくなったら、心惹かれるデッキを選んでください。追加のデッキはアプリ内で購入できます。",
     "tierIncluded": "アプリに無料で収録されたデッキ",
     "tierIncludedSub": "Tecno Tarotをインストールした瞬間からオフラインで利用可能。",
     "tierReleased": "購入できる追加デッキ",

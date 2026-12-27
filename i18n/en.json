@@ -36,7 +36,7 @@
     "dlTip_ios": "Alternative iOS app store for iPhone and iPad.",
     "dlTip_android": "Official Android installation via Google Play.",
     "dlTip_androidRuStore": "Official Russian app store for Android.",
-    "dlTip_macos": "Official signed and notarized .dmg installer downloaded straight from this site.",
+    "dlTip_macos": "Official signed .dmg installer, direct download.",
     "dlTip_windows": "Official installation from the Microsoft Store for Windows 10 and 11.",
     "dlTip_iosInfo": "More information about the iOS download",
     "dlTip_androidInfo": "More information about the Android download",
@@ -44,7 +44,7 @@
     "dlTip_windowsInfo": "More information about the Windows download",
     "directDownload": "Direct Download",
     "comingSoon": "Coming soon",
-    "availableNow": "Available now!",
+    "availableNow": "Available Now!",
     "logoPlay": "Play the animated particle logo",
     "logoPause": "Pause the animated particle logo"
   },
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "EXPANDABLE DECKS COLLECTION",
     "title": "Three decks included. New worlds to collect.",
-    "subtitle": "Start with three complete decks. When you want another world, buy just the deck that calls you, inside the app.",
+    "subtitle": "Start with three complete decks. When you want another world, choose the deck that calls you. Additional decks can be purchased inside the app.",
     "tierIncluded": "Free decks included in the app",
     "tierIncludedSub": "Ready offline the moment you install Tecno Tarot.",
     "tierReleased": "Optional decks for purchase",

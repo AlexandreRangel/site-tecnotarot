@@ -93,22 +93,55 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // To announce macOS, change its anchor to data-status="available-now" in index.html
     // and rebuild the 30 localized pages. Keep "coming-soon" until Alexandre approves.
+    const decorateDownloadStatus = (status) => {
+      const available = status.classList.contains("is-available-now");
+      const existing = status.querySelector(":scope > .dl-sparkles");
+      if (!available) {
+        if (existing) existing.remove();
+        return;
+      }
+      if (existing) return;
+      const ns = "http://www.w3.org/2000/svg";
+      const wrap = document.createElement("span");
+      wrap.className = "dl-sparkles";
+      wrap.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < 8; i++) {
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 12 12");
+        svg.setAttribute("focusable", "false");
+        svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1));
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z");
+        path.setAttribute("fill", "currentColor");
+        svg.appendChild(path);
+        wrap.appendChild(svg);
+      }
+      status.appendChild(wrap);
+    };
     const applyDownloadStatus = () => {
       dlButtons.forEach((btn) => {
         const status = btn.querySelector(".dl-status");
         if (!status) return;
         const available = btn.dataset.status === "available-now";
         const key = available ? "hero.availableNow" : "hero.comingSoon";
+        const value = tr(key, available ? "Available Now!" : "Coming soon");
         status.classList.toggle("is-available-now", available);
         status.setAttribute("data-i18n", key);
-        status.textContent = tr(key, available ? "Available now!" : "Coming soon");
+        if (status.textContent !== value) status.textContent = value;
+        decorateDownloadStatus(status);
       });
     };
     applyDownloadStatus();
     window.addEventListener("tecnotarot:langchange", applyDownloadStatus);
     if (window.MutationObserver) {
       const statusObserver = new MutationObserver(applyDownloadStatus);
-      dlButtons.forEach((btn) => statusObserver.observe(btn, { attributes: true, attributeFilter: ["data-status"] }));
+      dlButtons.forEach((btn) => {
+        statusObserver.observe(btn, { attributes: true, attributeFilter: ["data-status"] });
+        const status = btn.querySelector(".dl-status");
+        if (status) {
+          new MutationObserver(() => decorateDownloadStatus(status)).observe(status, { childList: true });
+        }
+      });
     }
     const storeMap = {
       ios: "app_store",

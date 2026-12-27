@@ -36,7 +36,7 @@
     "dlTip_ios": "适用于 iPhone 和 iPad 的第三方 iOS 应用商店。",
     "dlTip_android": "通过 Google Play 进行官方 Android 安装。",
     "dlTip_androidRuStore": "适用于 Android 的俄罗斯官方应用商店。",
-    "dlTip_macos": "直接从本网站下载的官方 .dmg 安装程序，已经过签名和 Apple 公证。",
+    "dlTip_macos": "已签名的官方 .dmg 安装程序，直接下载。",
     "dlTip_windows": "通过 Microsoft Store 为 Windows 10 和 11 进行官方安装。",
     "dlTip_iosInfo": "有关 iOS 下载的更多信息",
     "dlTip_androidInfo": "有关 Android 下载的更多信息",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "可扩展牌组收藏",
     "title": "三副牌组内置。新世界等你收藏。",
-    "subtitle": "从三副完整牌组开始。想探索新世界时，只需在应用内购买吸引你的牌组。",
+    "subtitle": "从三副完整牌组开始。想探索新世界时，选择吸引你的牌组。额外牌组可在应用内购买。",
     "tierIncluded": "应用内免费牌组",
     "tierIncludedSub": "安装 Tecno Tarot 后即可离线使用。",
     "tierReleased": "可购买的可选牌组",

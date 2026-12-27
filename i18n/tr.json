@@ -36,7 +36,7 @@
     "dlTip_ios": "iPhone ve iPad için alternatif iOS uygulama mağazası.",
     "dlTip_android": "Google Play üzerinden resmi Android kurulumu.",
     "dlTip_androidRuStore": "Android için resmi Rus uygulama mağazası.",
-    "dlTip_macos": "Doğrudan bu siteden indirilen, imzalı ve Apple tarafından onaylanmış resmi .dmg yükleyicisi.",
+    "dlTip_macos": "Resmi ve imzalı .dmg yükleyicisi, doğrudan indirme.",
     "dlTip_windows": "Windows 10 ve 11 için Microsoft Store üzerinden resmi kurulum.",
     "dlTip_iosInfo": "iOS indirmesi hakkında daha fazla bilgi",
     "dlTip_androidInfo": "Android indirmesi hakkında daha fazla bilgi",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "GENİŞLEYEBİLİR DESTE KOLEKSİYONU",
     "title": "Üç deste dahil. Koleksiyon için yeni dünyalar.",
-    "subtitle": "Üç tam deste ile başlayın. Başka bir dünya istediğinizde, yalnızca sizi çağıran desteyi uygulama içinden alın.",
+    "subtitle": "Üç tam deste ile başlayın. Başka bir dünya istediğinizde, sizi çağıran desteyi seçin. Ek desteler uygulama içinden satın alınabilir.",
     "tierIncluded": "Uygulamada dahil ücretsiz desteler",
     "tierIncludedSub": "Tecno Tarot’u yüklediğiniz anda çevrimdışı kullanıma hazır.",
     "tierReleased": "Satın alınabilir isteğe bağlı desteler",

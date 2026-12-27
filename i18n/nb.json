@@ -36,7 +36,7 @@
     "dlTip_ios": "Alternativ iOS-appbutikk for iPhone og iPad.",
     "dlTip_android": "Offisiell installasjon for Android via Google Play.",
     "dlTip_androidRuStore": "Offisiell russisk appbutikk for Android.",
-    "dlTip_macos": "Offisielt .dmg-installasjonsprogram, signert og notarisert av Apple, lastet ned direkte fra dette nettstedet.",
+    "dlTip_macos": "Offisielt, signert .dmg-installasjonsprogram, direkte nedlasting.",
     "dlTip_windows": "Offisiell installasjon fra Microsoft Store for Windows 10 og 11.",
     "dlTip_iosInfo": "Mer informasjon om nedlasting for iOS",
     "dlTip_androidInfo": "Mer informasjon om nedlasting for Android",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "UTVIDBAR SAMLING AV KORTSTOKKER",
     "title": "Tre kortstokker inkludert. Nye verdener å samle.",
-    "subtitle": "Start med tre komplette kortstokker. Når du ønsker en ny verden, kjøper du bare den kortstokken som tiltaler deg, i appen.",
+    "subtitle": "Start med tre komplette kortstokker. Når du ønsker en ny verden, velger du kortstokken som tiltaler deg. Flere kortstokker kan kjøpes i appen.",
     "tierIncluded": "Gratis kortstokker inkludert i appen",
     "tierIncludedSub": "Klar offline straks du installerer Tecno Tarot.",
     "tierReleased": "Valgfrie kortstokker til kjøp",

@@ -36,7 +36,7 @@
     "dlTip_ios": "Alternatywny sklep z aplikacjami iOS dla iPhone’a i iPada.",
     "dlTip_android": "Oficjalna instalacja na Androida przez Google Play.",
     "dlTip_androidRuStore": "Oficjalny rosyjski sklep z aplikacjami na Androida.",
-    "dlTip_macos": "Oficjalny instalator .dmg, podpisany i poświadczony przez Apple, pobierany bezpośrednio z tej strony.",
+    "dlTip_macos": "Oficjalny, podpisany instalator .dmg, bezpośrednie pobieranie.",
     "dlTip_windows": "Oficjalna instalacja z Microsoft Store dla systemów Windows 10 i 11.",
     "dlTip_iosInfo": "Więcej informacji o pobieraniu dla iOS",
     "dlTip_androidInfo": "Więcej informacji o pobieraniu dla Android",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "KOLEKCJA TALII DO ROZBUDOWY",
     "title": "Trzy talie w zestawie. Nowe światy do kolekcjonowania.",
-    "subtitle": "Zacznij od trzech kompletnych talii. Gdy zapragniesz innego świata, kup tylko tę talię, która Cię zawoła — w aplikacji.",
+    "subtitle": "Zacznij od trzech kompletnych talii. Gdy zapragniesz innego świata, wybierz talię, która Cię przyciąga. Dodatkowe talie można kupić w aplikacji.",
     "tierIncluded": "Darmowe talie w aplikacji",
     "tierIncludedSub": "Dostępne offline od chwili instalacji Tecno Tarot.",
     "tierReleased": "Opcjonalne talie do kupienia",

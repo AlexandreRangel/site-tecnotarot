@@ -36,7 +36,7 @@
     "dlTip_ios": "Alternatív iOS-alkalmazásbolt iPhone-hoz és iPadhez.",
     "dlTip_android": "Hivatalos Android-telepítés a Google Playen keresztül.",
     "dlTip_androidRuStore": "Hivatalos orosz alkalmazásbolt Androidra.",
-    "dlTip_macos": "Hivatalos, aláírt és az Apple által hitelesített .dmg telepítő, közvetlenül erről a webhelyről letöltve.",
+    "dlTip_macos": "Hivatalos, aláírt .dmg telepítő, közvetlen letöltés.",
     "dlTip_windows": "Hivatalos telepítés a Microsoft Store-ból Windows 10 és 11 rendszerre.",
     "dlTip_iosInfo": "További információ a(z) iOS letöltéséről",
     "dlTip_androidInfo": "További információ a(z) Android letöltéséről",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "BŐVÍTHETŐ PAKLIGYŰJTEMÉNY",
     "title": "Három pakli jár hozzá. Új világok gyűjtésre.",
-    "subtitle": "Kezdd három teljes paklival. Ha másik világra vágysz, csak azt a paklit vásárold meg az alkalmazáson belül, amelyik megszólít.",
+    "subtitle": "Kezdd három teljes paklival. Ha másik világra vágysz, válaszd azt a paklit, amelyik megszólít. További paklikat az alkalmazáson belül vásárolhatsz.",
     "tierIncluded": "Ingyenes paklik az alkalmazásban",
     "tierIncludedSub": "Azonnal offline használható, amint telepíted a Tecno Tarot-ot.",
     "tierReleased": "Választható, megvásárolható paklik",

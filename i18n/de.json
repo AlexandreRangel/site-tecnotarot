@@ -36,7 +36,7 @@
     "dlTip_ios": "Alternativer iOS-App-Store für iPhone und iPad.",
     "dlTip_android": "Offizielle Installation für Android über Google Play.",
     "dlTip_androidRuStore": "Offizieller russischer App-Store für Android.",
-    "dlTip_macos": "Offizielles .dmg-Installationsprogramm, signiert und von Apple notarisiert, zum direkten Download von dieser Website.",
+    "dlTip_macos": "Offizielles, signiertes .dmg-Installationsprogramm zum direkten Herunterladen.",
     "dlTip_windows": "Offizielle Installation über den Microsoft Store für Windows 10 und 11.",
     "dlTip_iosInfo": "Weitere Informationen zum Download für iOS",
     "dlTip_androidInfo": "Weitere Informationen zum Download für Android",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "ERWEITERBARE DECK-SAMMLUNG",
     "title": "Drei Decks enthalten. Neue Welten zum Sammeln.",
-    "subtitle": "Beginne mit drei vollständigen Decks. Wenn du eine andere Welt möchtest, kaufe nur das Deck, das dich anspricht – direkt in der App.",
+    "subtitle": "Beginne mit drei vollständigen Decks. Wenn du eine andere Welt möchtest, wähle das Deck, das dich anspricht. Weitere Decks kannst du direkt in der App kaufen.",
     "tierIncluded": "Kostenlose Decks in der App",
     "tierIncludedSub": "Sofort offline verfügbar, sobald du Tecno Tarot installierst.",
     "tierReleased": "Optionale Decks zum Kauf",

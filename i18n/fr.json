@@ -36,7 +36,7 @@
     "dlTip_ios": "Boutique alternative d’applications iOS pour iPhone et iPad.",
     "dlTip_android": "Installation officielle pour Android via Google Play.",
     "dlTip_androidRuStore": "Boutique officielle russe d’applications pour Android.",
-    "dlTip_macos": "Programme d’installation .dmg officiel, signé et notarisé par Apple, téléchargé directement depuis ce site.",
+    "dlTip_macos": "Programme d’installation .dmg officiel et signé, téléchargement direct.",
     "dlTip_windows": "Installation officielle depuis le Microsoft Store pour Windows 10 et 11.",
     "dlTip_iosInfo": "En savoir plus sur le téléchargement pour iOS",
     "dlTip_androidInfo": "En savoir plus sur le téléchargement pour Android",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "COLLECTION ÉVOLUTIVE DE JEUX DE CARTES",
     "title": "Trois jeux inclus. De nouveaux mondes à collectionner.",
-    "subtitle": "Commencez avec trois jeux complets. Quand vous souhaitez explorer un autre monde, achetez simplement le jeu qui vous appelle, dans l’application.",
+    "subtitle": "Commencez avec trois jeux complets. Quand vous souhaitez explorer un autre monde, choisissez le jeu qui vous appelle. Vous pouvez acheter des jeux supplémentaires dans l’application.",
     "tierIncluded": "Jeux gratuits inclus dans l’application",
     "tierIncludedSub": "Disponibles hors ligne dès l’installation de Tecno Tarot.",
     "tierReleased": "Jeux optionnels à l’achat",

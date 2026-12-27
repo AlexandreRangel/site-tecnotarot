@@ -36,7 +36,7 @@
     "dlTip_ios": "Store alternativo di app iOS per iPhone e iPad.",
     "dlTip_android": "Installazione ufficiale per Android tramite Google Play.",
     "dlTip_androidRuStore": "Store ufficiale russo di app per Android.",
-    "dlTip_macos": "Programma di installazione .dmg ufficiale, firmato e autenticato da Apple, scaricato direttamente da questo sito.",
+    "dlTip_macos": "Programma di installazione .dmg ufficiale e firmato, da scaricare direttamente.",
     "dlTip_windows": "Installazione ufficiale da Microsoft Store per Windows 10 e 11.",
     "dlTip_iosInfo": "Maggiori informazioni sul download per iOS",
     "dlTip_androidInfo": "Maggiori informazioni sul download per Android",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "COLLEZIONE ESPANDIBILE DI MAZZI",
     "title": "Tre mazzi inclusi. Nuovi mondi da collezionare.",
-    "subtitle": "Inizia con tre mazzi completi. Quando desideri un altro mondo, acquista solo il mazzo che ti ispira, direttamente nell'app.",
+    "subtitle": "Inizia con tre mazzi completi. Quando desideri un altro mondo, scegli il mazzo che ti ispira. Puoi acquistare mazzi aggiuntivi direttamente nell'app.",
     "tierIncluded": "Mazzi gratuiti inclusi nell'app",
     "tierIncludedSub": "Disponibili offline appena installi Tecno Tarot.",
     "tierReleased": "Mazzi opzionali acquistabili",

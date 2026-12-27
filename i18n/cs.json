@@ -36,7 +36,7 @@
     "dlTip_ios": "Alternativní obchod s aplikacemi pro iOS na iPhonu a iPadu.",
     "dlTip_android": "Oficiální instalace pro Android přes Google Play.",
     "dlTip_androidRuStore": "Oficiální ruský obchod s aplikacemi pro Android.",
-    "dlTip_macos": "Oficiální instalátor .dmg, podepsaný a ověřený společností Apple, stažený přímo z tohoto webu.",
+    "dlTip_macos": "Oficiální podepsaný instalátor .dmg, přímé stažení.",
     "dlTip_windows": "Oficiální instalace z Microsoft Storu pro Windows 10 a 11.",
     "dlTip_iosInfo": "Další informace o stažení pro iOS",
     "dlTip_androidInfo": "Další informace o stažení pro Android",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "ROZŠIŘITELNÁ KOLEKCE KARETNÍCH SAD",
     "title": "Tři sady v aplikaci. Nové světy ke sbírání.",
-    "subtitle": "Začněte se třemi kompletními sadami. Kdykoli zatoužíte po novém světě, pořiďte si jen tu sadu, která vás osloví, přímo v aplikaci.",
+    "subtitle": "Začněte se třemi kompletními sadami. Kdykoli zatoužíte po novém světě, vyberte si sadu, která vás osloví. Další sady si můžete zakoupit přímo v aplikaci.",
     "tierIncluded": "Bezplatné sady v aplikaci",
     "tierIncludedSub": "Okamžitě dostupné offline po instalaci Tecno Tarot.",
     "tierReleased": "Volitelné sady k zakoupení",

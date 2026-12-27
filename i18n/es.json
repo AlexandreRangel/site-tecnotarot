@@ -36,7 +36,7 @@
     "dlTip_ios": "Tienda alternativa de aplicaciones iOS para iPhone y iPad.",
     "dlTip_android": "Instalación oficial para Android a través de Google Play.",
     "dlTip_androidRuStore": "Tienda oficial rusa de aplicaciones para Android.",
-    "dlTip_macos": "Instalador .dmg oficial, firmado y notarizado por Apple, descargado directamente desde este sitio.",
+    "dlTip_macos": "Instalador .dmg oficial y firmado, descarga directa.",
     "dlTip_windows": "Instalación oficial desde Microsoft Store para Windows 10 y 11.",
     "dlTip_iosInfo": "Más información sobre la descarga para iOS",
     "dlTip_androidInfo": "Más información sobre la descarga para Android",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "COLECCIÓN EXPANDIBLE DE BARAJAS",
     "title": "Tres barajas incluidas. Nuevos mundos para coleccionar.",
-    "subtitle": "Empieza con tres barajas completas. Cuando quieras otro mundo, compra solo la baraja que te llame, dentro de la app.",
+    "subtitle": "Empieza con tres barajas completas. Cuando quieras otro mundo, elige la baraja que te llame. Puedes adquirir barajas adicionales dentro de la aplicación.",
     "tierIncluded": "Barajas gratuitas incluidas en la app",
     "tierIncludedSub": "Disponibles sin conexión desde que instalas Tecno Tarot.",
     "tierReleased": "Barajas opcionales para comprar",

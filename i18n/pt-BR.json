@@ -36,7 +36,7 @@
     "dlTip_ios": "Loja alternativa para iPhone e iPad, fora da App Store.",
     "dlTip_android": "Instalação oficial para Android pela Google Play.",
     "dlTip_androidRuStore": "Loja oficial russa de aplicativos para Android.",
-    "dlTip_macos": "Instalador .dmg oficial, assinado e notarizado pela Apple, baixado direto do site.",
+    "dlTip_macos": "Instalador .dmg oficial e assinado, download direto.",
     "dlTip_windows": "Instalação oficial pela Microsoft Store para Windows 10 e 11.",
     "dlTip_iosInfo": "Mais informações sobre o download para iOS",
     "dlTip_androidInfo": "Mais informações sobre o download para Android",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "COLEÇÃO EXPANSÍVEL DE BARALHOS",
     "title": "Três baralhos inclusos. Novos mundos para colecionar.",
-    "subtitle": "Comece com três baralhos completos. Quando quiser outro mundo, compre só o baralho que te chamar, dentro do app.",
+    "subtitle": "Comece com três baralhos completos. Quando quiser outro mundo, escolha o baralho que te chamar. Baralhos adicionais podem ser adquiridos dentro do aplicativo.",
     "tierIncluded": "Baralhos gratuitos inclusos no app",
     "tierIncludedSub": "Prontos offline assim que você instala o Tecno Tarot.",
     "tierReleased": "Baralhos opcionais para compra",

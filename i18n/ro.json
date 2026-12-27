@@ -36,7 +36,7 @@
     "dlTip_ios": "Magazin alternativ de aplicații iOS pentru iPhone și iPad.",
     "dlTip_android": "Instalare oficială pentru Android prin Google Play.",
     "dlTip_androidRuStore": "Magazin oficial rusesc de aplicații pentru Android.",
-    "dlTip_macos": "Program de instalare .dmg oficial, semnat și notarizat de Apple, descărcat direct de pe acest site.",
+    "dlTip_macos": "Program de instalare .dmg oficial și semnat, descărcare directă.",
     "dlTip_windows": "Instalare oficială din Microsoft Store pentru Windows 10 și 11.",
     "dlTip_iosInfo": "Mai multe informații despre descărcarea pentru iOS",
     "dlTip_androidInfo": "Mai multe informații despre descărcarea pentru Android",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "COLECȚIE EXTENSIBILĂ DE SETURI DE CĂRȚI",
     "title": "Trei seturi incluse. Lumi noi de explorat.",
-    "subtitle": "Începi cu trei seturi complete. Când vrei o altă lume, cumperi doar setul care te atrage, direct din aplicație.",
+    "subtitle": "Începi cu trei seturi complete. Când vrei o altă lume, alege setul care te atrage. Seturile suplimentare pot fi achiziționate din aplicație.",
     "tierIncluded": "Seturi gratuite incluse în aplicație",
     "tierIncludedSub": "Disponibile offline imediat ce instalezi Tecno Tarot.",
     "tierReleased": "Seturi opționale de cumpărat",

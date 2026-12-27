@@ -36,7 +36,7 @@
     "dlTip_ios": "Vaihtoehtoinen iOS-sovelluskauppa iPhonelle ja iPadille.",
     "dlTip_android": "Virallinen Android-asennus Google Playn kautta.",
     "dlTip_androidRuStore": "Venäjän virallinen Android-sovelluskauppa.",
-    "dlTip_macos": "Virallinen, allekirjoitettu ja Applen vahvistama .dmg-asennusohjelma, joka ladataan suoraan tältä sivustolta.",
+    "dlTip_macos": "Virallinen, allekirjoitettu .dmg-asennusohjelma, suora lataus.",
     "dlTip_windows": "Virallinen asennus Microsoft Storesta Windows 10:lle ja 11:lle.",
     "dlTip_iosInfo": "Lisätietoja latauksesta alustalle iOS",
     "dlTip_androidInfo": "Lisätietoja latauksesta alustalle Android",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "LAAJENNETTAVA KORTTIPAKKOJEN KOKOELMA",
     "title": "Kolme pakkaa sisältyy. Uusia maailmoja kerättäväksi.",
-    "subtitle": "Aloita kolmella täydellä pakalla. Kun haluat uuden maailman, osta vain se pakka, joka kutsuu sinua, suoraan sovelluksessa.",
+    "subtitle": "Aloita kolmella täydellä pakalla. Kun haluat uuden maailman, valitse pakka, joka kutsuu sinua. Lisäpakkoja voi ostaa sovelluksen sisältä.",
     "tierIncluded": "Ilmaiset pakat sovelluksessa",
     "tierIncludedSub": "Käytettävissä offline heti, kun asennat Tecno Tarotin.",
     "tierReleased": "Ostettavat lisäpakat",

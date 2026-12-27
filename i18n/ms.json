@@ -36,7 +36,7 @@
     "dlTip_ios": "Kedai aplikasi iOS alternatif untuk iPhone dan iPad.",
     "dlTip_android": "Pemasangan rasmi untuk Android melalui Google Play.",
     "dlTip_androidRuStore": "Kedai aplikasi rasmi Rusia untuk Android.",
-    "dlTip_macos": "Pemasang .dmg rasmi yang ditandatangani dan disahkan oleh Apple, dimuat turun terus dari laman ini.",
+    "dlTip_macos": "Pemasang .dmg rasmi dan bertandatangan, muat turun terus.",
     "dlTip_windows": "Pemasangan rasmi daripada Microsoft Store untuk Windows 10 dan 11.",
     "dlTip_iosInfo": "Maklumat lanjut tentang muat turun untuk iOS",
     "dlTip_androidInfo": "Maklumat lanjut tentang muat turun untuk Android",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "KOLEKSI DEK YANG BOLEH DIPERLUAS",
     "title": "Tiga dek disertakan. Dunia baharu untuk dikumpul.",
-    "subtitle": "Mulakan dengan tiga dek lengkap. Bila anda mahukan dunia lain, beli sahaja dek yang menarik anda, dalam aplikasi.",
+    "subtitle": "Mulakan dengan tiga dek lengkap. Bila anda mahukan dunia lain, pilih dek yang menarik anda. Dek tambahan boleh dibeli dalam aplikasi.",
     "tierIncluded": "Dek percuma disertakan dalam aplikasi",
     "tierIncludedSub": "Sedia luar talian sebaik sahaja anda memasang Tecno Tarot.",
     "tierReleased": "Dek pilihan untuk dibeli",

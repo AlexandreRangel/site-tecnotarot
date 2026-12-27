@@ -36,7 +36,7 @@
     "dlTip_ios": "Alternativ iOS-appbutik för iPhone och iPad.",
     "dlTip_android": "Officiell installation för Android via Google Play.",
     "dlTip_androidRuStore": "Officiell rysk appbutik för Android.",
-    "dlTip_macos": "Officiellt .dmg-installationsprogram, signerat och notariserat av Apple, som laddas ned direkt från den här webbplatsen.",
+    "dlTip_macos": "Officiellt, signerat .dmg-installationsprogram, direkt nedladdning.",
     "dlTip_windows": "Officiell installation från Microsoft Store för Windows 10 och 11.",
     "dlTip_iosInfo": "Mer information om nedladdningen för iOS",
     "dlTip_androidInfo": "Mer information om nedladdningen för Android",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "EXPANDERBAR SAMLING AV KORTLEKAR",
     "title": "Tre kortlekar ingår. Nya världar att samla.",
-    "subtitle": "Börja med tre kompletta kortlekar. När du vill ha en annan värld köper du bara den kortlek som tilltalar dig, direkt i appen.",
+    "subtitle": "Börja med tre kompletta kortlekar. När du vill ha en annan värld väljer du den kortlek som tilltalar dig. Fler kortlekar kan köpas i appen.",
     "tierIncluded": "Gratis kortlekar i appen",
     "tierIncludedSub": "Tillgängliga offline direkt när du installerar Tecno Tarot.",
     "tierReleased": "Tillvalskortlekar att köpa",

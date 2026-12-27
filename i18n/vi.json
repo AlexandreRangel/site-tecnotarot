@@ -36,7 +36,7 @@
     "dlTip_ios": "Cửa hàng ứng dụng iOS thay thế dành cho iPhone và iPad.",
     "dlTip_android": "Cài đặt chính thức cho Android qua Google Play.",
     "dlTip_androidRuStore": "Cửa hàng ứng dụng chính thức của Nga dành cho Android.",
-    "dlTip_macos": "Trình cài đặt .dmg chính thức, đã được ký và Apple công chứng, tải trực tiếp từ trang web này.",
+    "dlTip_macos": "Trình cài đặt .dmg chính thức, đã ký, tải xuống trực tiếp.",
     "dlTip_windows": "Cài đặt chính thức từ Microsoft Store cho Windows 10 và 11.",
     "dlTip_iosInfo": "Thông tin thêm về bản tải xuống cho iOS",
     "dlTip_androidInfo": "Thông tin thêm về bản tải xuống cho Android",
@@ -95,7 +95,7 @@
   "decks": {
     "eyebrow": "BỘ SƯU TẬP BỘ BÀI CÓ THỂ MỞ RỘNG",
     "title": "Ba bộ bài kèm theo. Thế giới mới để sưu tầm.",
-    "subtitle": "Bắt đầu với ba bộ bài đầy đủ. Khi muốn khám phá thế giới khác, chỉ cần mua bộ bài bạn chọn ngay trong ứng dụng.",
+    "subtitle": "Bắt đầu với ba bộ bài đầy đủ. Khi muốn khám phá thế giới khác, hãy chọn bộ bài bạn yêu thích. Bạn có thể mua thêm bộ bài ngay trong ứng dụng.",
     "tierIncluded": "Bộ bài miễn phí kèm trong ứng dụng",
     "tierIncludedSub": "Sẵn sàng dùng offline ngay khi cài Tecno Tarot.",
     "tierReleased": "Bộ bài tùy chọn để mua",
