@@ -25,9 +25,10 @@
  *   Se o canvas não tiver aria-hidden, aria-label nem role, recebe aria-hidden="true" (é decorativo).
  *
  * VELOCIDADE
- *   MEET_MS, logo abaixo: os dois vazios saem juntos em 0 e se reencontram exatamente a cada 16000 ms.
+ *   Os três vazios saem juntos em 0. Os dois primeiros se reencontram exatamente a cada 14400 ms,
+ *   e os três se reencontram exatamente a cada MEET_MS = 129600 ms.
  *
- * Mesmo motor do app (tools/card_back_tile_puzzle.py): mesma semente, mesmo jogo. Requer BigInt e ResizeObserver
+ * Baseado no motor do app (tools/card_back_tile_puzzle.py), com três vazios e ciclos 10% mais rápidos. Requer BigInt e ResizeObserver
  * (navegadores de 2020 em diante).
  */
 (function (root) {
@@ -35,8 +36,9 @@
 
   // Tokens (design-tokens.md, grupo card_back_animation) ------------------------------------------------------------
 
-  const MEET_MS = 16000; // período comum: maior = tudo mais lento, na mesma proporção
-  const PHASING = [7, 8]; // duração relativa dos ciclos: em MEET_MS o 1º vazio faz 8 e o 2º faz 7
+  const BASE_CYCLE_MS = 1800; // ciclo do 1º vazio: 10% mais rápido que os 2000 ms anteriores
+  const MEET_MS = 129600; // período comum dos três vazios
+  const PHASING = [7, 8, 9]; // duração relativa dos ciclos: em MEET_MS fazem 72, 63 e 56 ciclos
   const MOVE_PAUSE = [128, 125]; // partes do ciclo em movimento e em pausa
   const TOROIDAL_PERMILLE = 350; // chance de volta pela borda oposta
   const MID_SCALE = 0.88; // escala da peça no meio do tombo
@@ -49,7 +51,7 @@
   const SEAM_BLEED = 0.75; // px do bitmap: quanto a peça passa da célula nas junções internas do bloco
   const BLOCK_COLS = [2, 2, 2];
   const BLOCK_ROWS = [3, 1, 1, 2, 1, 2];
-  const EMPTY_CELLS = [23, 24]; // fileira 4 coluna 6 e fileira 5 coluna 1
+  const EMPTY_CELLS = [23, 24, 58]; // fileira 4 coluna 6, fileira 5 coluna 1 e fileira 10 coluna 5 (antes SY)
   const PAPER = '#F6F1DF';
   // W (papel) fica de fora: é transparente, para um canto creme nunca cobrir a peça vizinha.
   const INKS = { R: '#E74A30', B: '#2B5CA1', Y: '#F9DA42', O: '#F77728', K: '#302B26' };
@@ -59,10 +61,10 @@
     'SR TWY1 TBO0 TKW1 SK TWY1', 'SY TOK1 TWO1 SR SY TWB1',
   ].join(' ').split(' ');
 
-  // Tempo em ticks inteiros: 1 ms = 7 x 8 x 253 ticks. Toda duração é exata, então nada acumula erro.
-  const TICKS_PER_MS = PHASING[0] * PHASING[1] * (MOVE_PAUSE[0] + MOVE_PAUSE[1]);
-  const MOVE_TICKS = PHASING.map((share) => MEET_MS * share * MOVE_PAUSE[0]);
-  const PAUSE_TICKS = PHASING.map((share) => MEET_MS * share * MOVE_PAUSE[1]);
+  // Tempo em ticks inteiros: 1 ms = 7 x 253 ticks. Toda duração é exata, então nada acumula erro.
+  const TICKS_PER_MS = PHASING[0] * (MOVE_PAUSE[0] + MOVE_PAUSE[1]);
+  const MOVE_TICKS = PHASING.map((share) => BASE_CYCLE_MS * share * MOVE_PAUSE[0]);
+  const PAUSE_TICKS = PHASING.map((share) => BASE_CYCLE_MS * share * MOVE_PAUSE[1]);
 
   const sum = (list) => list.reduce((a, b) => a + b, 0);
   const COLS = sum(BLOCK_COLS);
@@ -169,9 +171,10 @@
       this.nowMs += ms;
       const target = this.nowMs * TICKS_PER_MS;
       for (;;) {
-        const [a, b] = this.holes;
-        const order = this.eventTick(a) - this.eventTick(b) || (a.move ? 0 : 1) - (b.move ? 0 : 1);
-        const hole = order <= 0 ? a : b;
+        const hole = this.holes.reduce((a, b) => {
+          const order = this.eventTick(a) - this.eventTick(b) || (a.move ? 0 : 1) - (b.move ? 0 : 1);
+          return order <= 0 ? a : b;
+        });
         const at = this.eventTick(hole);
         if (at > target) return;
         if (hole.move) this.land(hole, at);
@@ -180,14 +183,14 @@
     }
 
     start(hole, at) {
-      const other = this.holes[1 - hole.index];
       const inner = [];
       const wrapping = [];
       for (let direction = 0; direction < 4; direction++) {
         const option = neighbour(hole.cell, direction);
         // Os vazios ficam a uma célula inteira de distância: duas peças em voo nunca se tocam. Os outros lados entram
         // todos no sorteio, inclusive a peça que acabou de pousar: ela pode voltar para a casa anterior.
-        if (near(option.source, other.cell) || (other.move && near(option.source, other.move.source))) continue;
+        if (this.holes.some((other) => other !== hole &&
+            (near(option.source, other.cell) || (other.move && near(option.source, other.move.source))))) continue;
         (option.wraps ? wrapping : inner).push(option);
       }
       let options = inner.length ? inner : wrapping;
@@ -388,7 +391,7 @@
     let raf = 0;
     let nap = 0;
     // Instante (performance.now) que o jogo alcançou. Todo passo parte daqui: o atraso de um quadro ou de um cochilo é
-    // compensado no seguinte, e o reencontro cai em 16 s também no relógio de parede.
+    // compensado no seguinte, e o reencontro dos três cai em 129,6 s também no relógio de parede.
     let reached = 0;
 
     const draw = () => painter.draw(reduced.matches ? still : engine);
