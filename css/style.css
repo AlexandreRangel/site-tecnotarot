@@ -6095,3 +6095,142 @@ html[dir="rtl"] .presskit-lang-select,
     animation-iteration-count: infinite;
   }
 }
+
+
+/* Card sizing (27/12/2026): use available window space while keeping each card
+   fully visible below the sticky header, without changing the card proportions. */
+#daily-draw,
+#showcase,
+#decks {
+  --card-vh: 100vh;
+}
+@supports (height: 100dvh) {
+  #daily-draw,
+  #showcase,
+  #decks {
+    --card-vh: 100dvh;
+  }
+}
+
+#daily-draw {
+  --daily-fit-h: min(700px, max(0px, calc(var(--card-vh) - 140px)), calc(var(--card-vh) * 0.68 + 70px));
+  --daily-fit-w: calc(var(--daily-fit-h) * 1856 / 3181);
+}
+#daily-draw #daily-parallax-card,
+#daily-draw #daily-deck-btn {
+  flex: none;
+  width: min(100%, var(--daily-fit-w));
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1856 / 3181;
+}
+
+@media (min-width: 961px) {
+  #daily-draw .daily-layout {
+    grid-template-columns: minmax(0, min(490px, max(450px, calc(var(--daily-fit-w) + 64px)))) minmax(0, 1fr);
+  }
+  #daily-draw .daily-card-slot {
+    top: 76px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  #daily-draw {
+    --daily-fit-h: min(720px, max(0px, calc(var(--card-vh) - 140px)), calc(var(--card-vh) * 0.62 + 80px));
+  }
+  #daily-draw #daily-parallax-card,
+  #daily-draw #daily-deck-btn {
+    width: min(100%, 78vw, var(--daily-fit-w));
+  }
+}
+
+@media (max-width: 640px) {
+  #daily-draw {
+    --daily-fit-h: min(640px, max(0px, calc(var(--card-vh) - 140px)), calc(var(--card-vh) * 0.48 + 130px));
+  }
+  #daily-draw #daily-parallax-card,
+  #daily-draw #daily-deck-btn {
+    width: min(100%, 80vw, var(--daily-fit-w));
+  }
+}
+
+#showcase {
+  --showcase-fit-h: min(700px, max(0px, calc(var(--card-vh) - 120px)), max(548px, calc(var(--card-vh) * 0.65 + 110px)));
+  --showcase-fit-w: calc(var(--showcase-fit-h) * 1856 / 3181);
+}
+#showcase .showcase-grid {
+  grid-template-columns: repeat(2, minmax(0, var(--showcase-fit-w)));
+}
+#showcase .parallax-card {
+  flex: none;
+  width: min(100%, var(--showcase-fit-w));
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1856 / 3181;
+}
+@media (max-width: 640px) {
+  #showcase .showcase-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+  }
+  #showcase .parallax-card {
+    width: min(100%, 88vw, var(--showcase-fit-w));
+  }
+}
+
+#decks {
+  --deck-fit-h: min(760px, max(0px, calc(var(--card-vh) - 110px)));
+  --deck-fit-w: calc(var(--deck-fit-h) * 600 / 1028);
+}
+@media (min-width: 981px) {
+  #decks > .container {
+    width: min(1320px, calc(100% - 2rem));
+  }
+}
+@media (min-width: 601px) {
+  #decks .decks-grid .deck-card:not(.tier-upcoming) .deck-thumb-wrap {
+    flex: none;
+    align-self: center;
+    width: min(100%, var(--deck-fit-w));
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 600 / 1028;
+  }
+  #decks .deck-card.tier-upcoming {
+    max-width: 760px;
+  }
+  #decks .deck-card.tier-upcoming .deck-thumb-wrap {
+    align-self: flex-start;
+    flex: 0 0 auto;
+    width: min(40%, 280px, var(--deck-fit-w));
+    max-width: 280px;
+    height: auto;
+    aspect-ratio: 600 / 1028;
+  }
+}
+@media (max-width: 600px) {
+  #decks .decks-grid .deck-card:not(.tier-upcoming) .deck-thumb-wrap {
+    flex: 0 0 min(40%, 180px, var(--deck-fit-w));
+    max-width: min(180px, var(--deck-fit-w));
+    aspect-ratio: 600 / 1028;
+  }
+  #decks .deck-card.tier-upcoming .deck-thumb-wrap {
+    flex: 0 0 min(43%, 180px, var(--deck-fit-w));
+    max-width: min(180px, var(--deck-fit-w));
+    aspect-ratio: 600 / 1028;
+  }
+}
+
+/* On short windows, narrow the catalog grid together with its cards. */
+@media (min-width: 981px) {
+  #decks .decks-grid {
+    max-width: calc(3 * (var(--deck-fit-w) + 2px) + 2 * clamp(0.9rem, 2vw, 1.5rem));
+    margin-inline: auto;
+  }
+}
+@media (min-width: 601px) and (max-width: 980px) {
+  #decks .decks-grid {
+    max-width: calc(3 * (var(--deck-fit-w) + 2px) + 1.2rem);
+    margin-inline: auto;
+  }
+}
