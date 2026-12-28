@@ -70,7 +70,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261227-mys109">
+  <link rel="stylesheet" href="/css/style.css?v=20261227-mys109b">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -426,7 +426,8 @@
             <h1 data-i18n="hero.title">Tecno Tarot</h1>
             <p class="hero-lead" data-i18n="hero.lead">カードを動かすと、3Dレイヤーが開きます。各デッキごとに絶えず変化し続ける終わりのないアンビエント音楽が流れます。コンピュテーショナルアートの先駆者Alexandre Rangelによるアプリで、78枚揃った3つのデッキを収録。</p>
             <!-- Download panel: 4 platforms always visible. At launch, set each href to its store URL (or data/stores.json). -->
-            <div class="dl-panel" id="download">
+            <span id="download" aria-hidden="true"></span>
+            <div class="dl-panel" id="downloads">
               <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitle">アプリのダウンロード（近日公開、2027年1月）</span></p>
               <div class="dl-grid" role="group" aria-labelledby="dl-panel-title">
                 <div class="dl-card" data-platform="ios">
@@ -696,8 +697,6 @@
                 <div id="daily-panel-drawn" class="hidden">
                   <article class="ficha-paper" id="daily-ficha" data-i18n-aria="a11y.cardReading" aria-label="カードのリーディング"></article>
 
-                  <div class="daily-limit-box"><span data-i18n="daily.limitNotice">今日のウェブカードはすでに引かれました。</span><br><span data-i18n="daily.limitNoticeApp">すべての機能を楽しむには、フルバージョンのアプリをダウンロードしてください。</span></div>
-
                   <div class="daily-cta-box daily-cta-discreet">
                     <div>
                       <a class="btn btn-primary" id="daily-download-cta" href="#waitlist" data-open-waitlist data-i18n="daily.teaserCtaButton">アプリ完全版をダウンロード</a>
@@ -937,18 +936,18 @@ iOS・Android・Mac・Windows対応。</a>
 
   <script src="/js/starfield.js?v=20261227-mys103" defer></script>
   <script src="/js/daily-starfield.js" defer></script>
-  <script src="/js/i18n.js?v=20261227-mys109" defer></script>
+  <script src="/js/i18n.js?v=20261227-mys109b" defer></script>
   <script src="/js/card-titles.js" defer></script>
-  <script src="/js/parallax.js?v=20261227-mys109" defer></script>
+  <script src="/js/parallax.js?v=20261227-mys109b" defer></script>
   <script src="/js/bauhaus-card-back.js?v=20261227-mys100" defer></script>
-  <script src="/js/daily-draw.js?v=20261227-mys109" defer></script>
-  <script src="/js/reading-typography.js?v=20261227-mys109" defer></script>
+  <script src="/js/daily-draw.js?v=20261227-mys109b" defer></script>
+  <script src="/js/reading-typography.js?v=20261227-mys109b" defer></script>
   <script src="/js/audio.js?v=20261222-mys72" defer></script>
   <script src="/js/decks-catalog.js?v=20261226-mys95b" defer></script>
   <script src="/js/world-map.js?v=20261227-mys98" defer></script>
   <script src="/js/presskit.js?v=20261225-mys88" defer></script>
   <script src="/js/langs-popup.js?v=20261221-mys43b" defer></script>
   <script src="/js/waitlist.js?v=20261226-mys96" defer></script>
-  <script src="/js/main.js?v=20261227-mys109" defer></script>
+  <script src="/js/main.js?v=20261227-mys109b" defer></script>
 </body>
 </html>

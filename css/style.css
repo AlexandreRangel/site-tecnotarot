@@ -1072,15 +1072,6 @@ h3 {
   text-indent: 0;
 }
 
-.daily-limit-box {
-  background: rgba(255, 193, 77, 0.08);
-  border: 1px solid rgba(255, 193, 77, 0.28);
-  border-radius: var(--radius-md);
-  padding: 0.85rem 1.1rem;
-  font-size: 0.92rem;
-  color: var(--cream-muted);
-}
-
 .daily-cta-box {
   background: rgba(14, 10, 38, 0.68);
   border: 1px solid var(--stroke);
@@ -3272,6 +3263,7 @@ html[dir="rtl"] .parallax-card {
 
 /* Daily draw: "full reading in the app" note at the bottom of the reading ficha */
 .ficha-app-note {
+  cursor: pointer;
   display: flex;
   align-items: baseline;
   justify-content: center;
@@ -3333,7 +3325,6 @@ html[dir="rtl"] .parallax-card {
   color: var(--ficha-ink);
 }
 
-#daily-panel-drawn.ficha-message-only .daily-limit-box,
 #daily-panel-drawn.ficha-message-only .daily-cta-box {
   display: none;
 }
@@ -4550,7 +4541,6 @@ html[dir="rtl"] .waitlist-select {
 .author-card,
 .legal-card,
 .world-modal-panel { border-radius: 22.1px; }        /* 26 */
-.daily-limit-box,
 .daily-cta-box,
 .visualizer-wrap,
 .deck-card,
@@ -4674,15 +4664,7 @@ html[dir="rtl"] .waitlist-select {
 .dl-platform[data-platform="android"] .dl-ico svg { transform: scaleY(1.15); }
 .dl-platform[data-platform="ios"] .dl-ico svg { transform: scaleX(1.10); }
 /* Post-reading footer: plain running text, no bubble boxes (Alexandre, 21 Dec 2026) */
-.daily-limit-box {
-  background: none;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  margin: 1.5rem 0 0;
-  text-align: center;
-  line-height: 1.5;
-}
+
 .daily-cta-box.daily-cta-discreet {
   background: none;
   border: 0;

@@ -57,7 +57,7 @@ window.TecnoDailyDraw = (() => {
   async function loadFichaUi() {
     if (fichaUiCache) return fichaUiCache;
     if (!fichaUiPromise) {
-      fichaUiPromise = fetch("/data/ficha-ui.json?v=20261226-mys97")
+      fichaUiPromise = fetch("/data/ficha-ui.json?v=20261227-mys109b")
         .then((r) => (r.ok ? r.json() : {}))
         .then((data) => {
           fichaUiCache = data || {};
@@ -201,15 +201,12 @@ window.TecnoDailyDraw = (() => {
       ? [{ kind: "about", paragraphs: [card.teaser] }]
       : [];
 
-    const fullInApp = Boolean(options && options.fullInApp);
-    const noticeText = ui.fullInAppNotice || "The complete reading is available in the Tecno Tarot app.";
-    const noticeHtml = fullInApp
-      ? `
+    const noticeText = ui.fullInAppNotice || "Unlimited card draws and complete readings are available in the Tecno Tarot app.";
+    const noticeHtml = `
       <aside class="ficha-app-note">
         <span class="ficha-app-note-mark" aria-hidden="true">✦</span>
-        <p><a class="ficha-app-note-link" href="#waitlist">${escapeHtml(noticeText)}</a></p>
-      </aside>`
-      : "";
+        <p><a class="ficha-app-note-link" href="#downloads">${escapeHtml(noticeText)}</a></p>
+      </aside>`;
 
     const sectionsHtml = sections
       .map((sec) => {
@@ -270,26 +267,21 @@ window.TecnoDailyDraw = (() => {
   }
 
   function scrollToDownload(target) {
-    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     const firstLink = target.querySelector("a, button") || target;
     if (!firstLink.hasAttribute("tabindex") && firstLink === target) {
-      target.setAttribute("tabindex", "-1");
+      firstLink.setAttribute("tabindex", "-1");
     }
-    setTimeout(() => firstLink.focus({ preventScroll: true }), 450);
+    setTimeout(() => firstLink.focus({ preventScroll: true }), reduce ? 0 : 450);
   }
 
   function bindAppNoteLink(root) {
-    const link = root.querySelector(".ficha-app-note-link");
-    if (!link) return;
-    link.addEventListener("click", (e) => {
-      // B2: until launch, the reading's app note opens the email signup too.
-      const cta = document.getElementById("daily-download-cta");
-      if (cta && cta.hasAttribute("data-open-waitlist")) {
-        e.preventDefault();
-        cta.click();
-        return;
-      }
-      const target = document.getElementById("download");
+    const note = root.querySelector(".ficha-app-note");
+    if (!note) return;
+    note.addEventListener("click", (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const target = document.getElementById("downloads");
       if (!target) return;
       e.preventDefault();
       scrollToDownload(target);
@@ -727,7 +719,7 @@ window.TecnoDailyDraw = (() => {
     // the shared signup opener in js/main.js.
     if (cta.hasAttribute("data-open-waitlist")) return;
     cta.addEventListener("click", (e) => {
-      const target = document.getElementById("download");
+      const target = document.getElementById("downloads");
       if (!target) return;
       e.preventDefault();
       scrollToDownload(target);

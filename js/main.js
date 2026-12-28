@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         btn.removeAttribute("data-open-waitlist");
         // Store URLs are filled in at launch. Until a badge has its store link,
         // keep the visitor on the download panel instead of the signup.
-        if ((btn.getAttribute("href") || "") === "#waitlist") btn.setAttribute("href", "#download");
+        if ((btn.getAttribute("href") || "") === "#waitlist") btn.setAttribute("href", "#downloads");
       }
     });
     const cta = document.getElementById("daily-download-cta");
@@ -47,29 +47,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         setLaunchText(cta, "daily.signupCtaButton");
       } else {
         cta.removeAttribute("data-open-waitlist");
-        cta.setAttribute("href", "#download");
+        cta.setAttribute("href", "#downloads");
         setLaunchText(cta, "daily.teaserCtaButton");
       }
     }
-    document.querySelectorAll(".ficha-app-note-link").forEach((link) => {
-      link.setAttribute("href", before ? "#waitlist" : "#download");
-    });
   };
 
   applyLaunchMode();
   window.addEventListener("tecnotarot:langchange", applyLaunchMode);
-  // The reading note is rebuilt after each draw and after a language change.
-  const fichaRoot = document.getElementById("daily-ficha");
-  if (fichaRoot && window.MutationObserver) {
-    new MutationObserver(() => {
-      const before = beforeLaunch();
-      fichaRoot.querySelectorAll(".ficha-app-note-link").forEach((link) => {
-        const want = before ? "#waitlist" : "#download";
-        if (link.getAttribute("href") !== want) link.setAttribute("href", want);
-      });
-    }).observe(fichaRoot, { childList: true, subtree: true });
-  }
-
   // Hero download panel: detect the visitor's platform without highlighting it; track platform clicks (no personal data)
   const dlButtons = Array.from(document.querySelectorAll(".dl-platform[data-platform]"));
   if (dlButtons.length) {
@@ -85,7 +70,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
     const detected = detectPlatform();
     if (detected) {
-      const panel = document.getElementById("download");
+      const panel = document.getElementById("downloads");
       if (panel) panel.dataset.detectedPlatform = detected;
     }
 
@@ -345,7 +330,7 @@ function scrollToSignup() {
 }
 
 function scrollToDownloadPanel() {
-  const target = document.getElementById("download");
+  const target = document.getElementById("downloads");
   if (!target) return;
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
@@ -370,13 +355,13 @@ document.addEventListener("click", (e) => {
   scrollToSignup();
 });
 
-// From launch day, the post-draw call and the reading note scroll to the download panel.
+// From launch day, the post-draw call scrolls to the download panel.
 document.addEventListener("click", (e) => {
   if (Date.now() < Date.UTC(2027, 0, 1, 0, 0, 0)) return;
-  const link = e.target instanceof Element ? e.target.closest("#daily-download-cta, .ficha-app-note-link") : null;
+  const link = e.target instanceof Element ? e.target.closest("#daily-download-cta") : null;
   if (!link || link.hasAttribute("data-open-waitlist")) return;
   const href = link.getAttribute("href") || "";
-  if (href !== "#download") return;
+  if (href !== "#download" && href !== "#downloads") return;
   e.preventDefault();
   scrollToDownloadPanel();
 });
