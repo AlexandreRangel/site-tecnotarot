@@ -91,6 +91,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const placeSparkle = (svg, wrap, relocate) => {
       const w = wrap.clientWidth || 100;
       const h = wrap.clientHeight || 14;
+      // MYS-115c: the visualizer overlay scatters sparkles inside the bubble (it clips overflow)
+      const inside = wrap.classList.contains("viz-sparkles");
       const others = [...wrap.children].filter((el) => el !== svg && el.dataset.sx !== undefined)
         .map((el) => ({ x: parseFloat(el.dataset.sx), y: parseFloat(el.dataset.sy) }));
       const nearest = (c) => others.reduce((m, o) => Math.min(m, Math.hypot(c.x - o.x, c.y - o.y)), Infinity);
@@ -98,14 +100,16 @@ document.addEventListener("DOMContentLoaded", async () => {
       let best = null;
       let bestD = -1;
       for (let t = 0; t < 30; t++) {
-        const c = sparkleCandidate(w, h);
+        const c = inside
+          ? { x: sparkleRand(7, w - 7), y: sparkleRand(7, h - 7) }
+          : sparkleCandidate(w, h);
         const d = nearest(c);
         if (d >= minDist) { best = c; break; }
         if (d > bestD) { bestD = d; best = c; }
       }
       // MYS-113: spread all sparkles 15% wider and 10% taller around the text.
-      const x = w / 2 + (best.x - w / 2) * 1.15;
-      const y = h / 2 + (best.y - h / 2) * 1.10;
+      const x = inside ? best.x : w / 2 + (best.x - w / 2) * 1.15;
+      const y = inside ? best.y : h / 2 + (best.y - h / 2) * 1.10;
       svg.dataset.sx = x.toFixed(2);
       svg.dataset.sy = y.toFixed(2);
       svg.style.left = x.toFixed(2) + "px";
@@ -255,7 +259,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const viz = document.getElementById("gen-music-viz-btn");
       const container = row.parentElement.parentElement;
       const rowGap = parseFloat(getComputedStyle(row).columnGap) || 0;
-      const buttonWidth = window.matchMedia("(min-width: 768px)").matches && viz
+      const buttonWidth = viz
         ? container.clientWidth - viz.getBoundingClientRect().width - rowGap
         : (container.clientWidth - rowGap) * 0.75;
       const borders = (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
@@ -337,6 +341,38 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       window.addEventListener("resize", decorateMusicButton);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(decorateMusicButton);
+    }
+
+    // MYS-115c: the same 12 sparkles over the FFT bars; CSS shows them only while playing.
+    const vizBtn = document.getElementById("gen-music-viz-btn");
+    if (vizBtn) {
+      const ns = "http://www.w3.org/2000/svg";
+      const wrap = document.createElement("span");
+      wrap.className = "dl-sparkles viz-sparkles";
+      wrap.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < 12; i++) {
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 12 12");
+        svg.setAttribute("focusable", "false");
+        svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + sparkleTones[i]);
+        svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 5.2)).toFixed(2) + "s");
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z");
+        path.setAttribute("fill", "currentColor");
+        svg.appendChild(path);
+        wrap.appendChild(svg);
+      }
+      vizBtn.appendChild(wrap);
+      const placeAll = () => [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
+      placeAll();
+      if (window.ResizeObserver) new ResizeObserver(placeAll).observe(wrap);
+      wrap.addEventListener("animationiteration", (event) => {
+        if (sparkleReduceMotion && sparkleReduceMotion.matches) return;
+        const svg = event.target;
+        if (!svg || !svg.classList || !svg.classList.contains("dl-sparkle")) return;
+        if (event.animationName && event.animationName !== "dl-available-sparkle") return;
+        placeSparkle(svg, wrap, true);
+      });
     }
 
     const storeMap = {

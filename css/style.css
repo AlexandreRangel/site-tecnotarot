@@ -6300,6 +6300,17 @@ html[dir="rtl"] .presskit-lang-select,
   height: 100%;
   pointer-events: none;
 }
+/* MYS-115c: sparkles over the FFT bars, only while music is actually playing */
+.sound-player .gen-music-viz-btn .viz-sparkles {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+.sound-player .gen-music-viz-btn.is-playing:not(.is-loading) .viz-sparkles {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease, visibility 0s;
+}
 .sound-player .audio-controls-row .volume-wrap {
   width: calc((100% - var(--gen-play-gap)) * 0.75);
   align-self: flex-start;
@@ -6328,6 +6339,17 @@ html[dir="rtl"] .presskit-lang-select,
   }
   .sound-player .audio-controls-row .volume-wrap {
     width: calc(100% - var(--gen-play-gap) - 228px);
+  }
+}
+
+/* MYS-115c: 48 bars + 47 gaps need 95 device px; on narrow low-density screens keep the
+   visualizer at least 97px wide (95px canvas + 1px borders). Phones (2x/3x) are unaffected. */
+@media (max-width: 767.98px) and (max-resolution: 1.49dppx) {
+  .sound-player .gen-play-row {
+    grid-template-columns: minmax(0, 3fr) minmax(97px, 1fr);
+  }
+  .sound-player .audio-controls-row .volume-wrap {
+    width: min(calc((100% - var(--gen-play-gap)) * 0.75), calc(100% - var(--gen-play-gap) - 97px));
   }
 }
 
