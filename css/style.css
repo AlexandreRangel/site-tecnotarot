@@ -6317,6 +6317,20 @@ html[dir="rtl"] .presskit-lang-select,
   }
 }
 
+/* MYS-111c: on desktop and wide screens (>= 768px) the FFT visualizer beside
+   Play Music doubles in width (~114px -> ~228px), same height, same line.
+   Mobile portrait keeps the compact 1/3-width visualizer. */
+@media (min-width: 768px) {
+  .sound-player .gen-play-row {
+    grid-template-columns: minmax(0, max-content) 228px;
+    width: max-content;
+    max-width: 100%;
+  }
+  .sound-player .audio-controls-row .volume-wrap {
+    width: calc(100% - var(--gen-play-gap) - 228px);
+  }
+}
+
 /* MYS-111b: refined Play / Pause Music button, matching Draw one card now */
 .sound-player .audio-controls-row .gen-play-row #gen-play-btn {
   display: inline-flex;

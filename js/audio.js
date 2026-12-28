@@ -1122,7 +1122,7 @@ window.TecnoAudio = (() => {
     const soundCtx = soundCanvas ? soundCanvas.getContext("2d") : null;
     const heroCtx = heroCanvas ? heroCanvas.getContext("2d") : null;
     const freqData = new Uint8Array(128);
-    const heroSmooth = new Float32Array(19);
+    const heroSmooth = new Float32Array(40);
     let phase = 0;
 
     // Idle bar heights shaped gently like a subtle minimalist soundwave/play silhouette (no circle)
@@ -1183,9 +1183,13 @@ window.TecnoAudio = (() => {
           }
           heroCtx.clearRect(0, 0, cw, ch);
 
-          const bars = window.innerWidth <= 520
-            ? clamp(Math.round((rect.width - 20) / 4.6), 13, 15)
-            : clamp(Math.round((rect.width - 20) / 6.2), 17, 19);
+          // Wide screens (>= 768px): doubled visualizer, 32-36 thin bars adapted to its real width.
+          // Narrower screens: unchanged compact bar count.
+          const bars = window.innerWidth >= 768
+            ? clamp(Math.round((rect.width - 20) / 6.2), 32, 36)
+            : window.innerWidth <= 520
+              ? clamp(Math.round((rect.width - 20) / 4.6), 13, 15)
+              : clamp(Math.round((rect.width - 20) / 6.2), 17, 19);
           const padX = Math.max(7 * dpr, cw * 0.12);
           const availW = cw - padX * 2;
           const barW = Math.max(1.5 * dpr, Math.min(2.2 * dpr, availW / (bars * 2.1)));
