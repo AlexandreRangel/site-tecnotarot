@@ -1258,31 +1258,31 @@ window.TecnoAudio = (() => {
       if (heroCanvas && heroCtx) {
         const rect = heroCanvas.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          const cw = Math.max(36, Math.floor(rect.width * dpr));
-          const ch = Math.max(24, Math.floor(rect.height * dpr));
+          const dpr = Math.min(window.devicePixelRatio || 1, 3);
+          // Round (not floor) keeps the backing store 1:1 with the device pixels it covers
+          const cw = Math.max(36, Math.round(rect.width * dpr));
+          const ch = Math.max(24, Math.round(rect.height * dpr));
           if (heroCanvas.width !== cw || heroCanvas.height !== ch) {
             heroCanvas.width = cw;
             heroCanvas.height = ch;
           }
           heroCtx.clearRect(0, 0, cw, ch);
 
-          // Wide screens (>= 768px): doubled visualizer, 32-36 thin bars adapted to its real width.
-          // Narrower screens: unchanged compact bar count.
-          const bars = window.innerWidth >= 768
-            ? clamp(Math.round((rect.width - 20) / 6.2), 32, 36)
-            : window.innerWidth <= 520
-              ? clamp(Math.round((rect.width - 20) / 4.6), 13, 15)
-              : clamp(Math.round((rect.width - 20) / 6.2), 17, 19);
-          const padX = Math.max(7 * dpr, cw * 0.12);
-          const availW = cw - padX * 2;
-          const barW = Math.max(1.5 * dpr, Math.min(2.2 * dpr, availW / (bars * 2.1)));
-          const gap = (availW - barW * bars) / (bars - 1);
+          // Fixed bar counts: 36 on wide screens (>= 768px), 18 on compact ones
+          const bars = window.innerWidth >= 768 ? 36 : 18;
+          // Whole device pixels for bar width and pitch: sharp edges and identical gaps
+          const minPad = Math.max(6 * dpr, cw * 0.08);
+          const idealW = Math.max(1, Math.round(2 * dpr));
+          const pitch = Math.max(2, Math.floor((cw - minPad * 2 - idealW) / (bars - 1)));
+          const barW = Math.min(idealW, pitch - 1);
+          const totalW = pitch * (bars - 1) + barW;
+          const x0 = Math.floor((cw - totalW) / 2);
+          const radius = barW >= 4 ? barW / 2 : 0; // rounding very thin bars only softens them
           const maxH = ch * 0.66;
           const minH = 2.5 * dpr;
           const cy = ch / 2;
 
-          const gradient = heroCtx.createLinearGradient(padX, 0, cw - padX, 0);
+          const gradient = heroCtx.createLinearGradient(x0, 0, x0 + totalW, 0);
           if (playing) {
             gradient.addColorStop(0, "rgba(255, 211, 120, 0.94)");
             gradient.addColorStop(0.5, "rgba(205, 230, 164, 0.94)");
@@ -1315,10 +1315,10 @@ window.TecnoAudio = (() => {
               heroSmooth[i] = target === 0 && next < 0.01 ? 0 : next;
             }
 
-            const h = Math.max(minH, heroSmooth[i] * maxH);
-            const x = padX + i * (barW + gap);
-            const y = cy - h / 2;
-            drawRoundedBar(heroCtx, x, y, barW, h, barW / 2);
+            const h = Math.round(Math.max(minH, heroSmooth[i] * maxH));
+            const x = x0 + i * pitch;
+            const y = Math.round(cy - h / 2);
+            drawRoundedBar(heroCtx, x, y, barW, h, radius);
           }
         }
       }
