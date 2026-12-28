@@ -73,13 +73,12 @@
     "drawButton": "Meine Tageskarte ziehen",
     "drawnBadge": "Karte des Tages",
     "limitNotice": "Du hast deine Tageskarte im Web bereits gezogen.",
+    "limitNoticeApp": "Lade die vollständige App herunter, um das komplette Erlebnis zu genießen.",
     "teaserCtaTitle": "Möchtest du die vollständige Deutung?",
-    "teaserCtaBody": "Weiter in der App: vollständige Deutung jeder Karte, unbegrenzte Ziehungen und ein Verlauf aller gezogenen Karten.",
     "teaserCtaButton": "Komplette App herunterladen",
     "majorArcana": "Große Arkana",
     "minorArcana": "Kleine Arkana",
     "tiltHint": "Zeiger bewegen, tippen oder klicken, um die 3D-Ebenen zu erkunden",
-    "signupCtaBody": "Die Downloads starten am 1. Januar 2027. Hinterlasse deine E-Mail und wir benachrichtigen dich am Starttag.",
     "signupCtaButton": "Am Erscheinungstag per E-Mail benachrichtigen"
   },
   "sound": {

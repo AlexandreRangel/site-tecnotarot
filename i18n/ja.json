@@ -73,13 +73,12 @@
     "drawButton": "今日の一枚を引く",
     "drawnBadge": "今日のカード",
     "limitNotice": "今日のウェブカードはすでに引かれました。",
+    "limitNoticeApp": "すべての機能を楽しむには、フルバージョンのアプリをダウンロードしてください。",
     "teaserCtaTitle": "全文リーディングを見たい方へ",
-    "teaserCtaBody": "続きはアプリで：全カードの詳細リーディング、無制限のドロー、引いたカードの履歴も。",
     "teaserCtaButton": "アプリ完全版をダウンロード",
     "majorArcana": "大アルカナ",
     "minorArcana": "小アルカナ",
     "tiltHint": "ポインターを動かす・タップ・クリックで3Dレイヤーを体験",
-    "signupCtaBody": "ダウンロードは2027年1月1日に始まります。メールアドレスを登録すると、公開日にお知らせします。",
     "signupCtaButton": "公開日にメールで知らせてほしい"
   },
   "sound": {

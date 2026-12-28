@@ -73,13 +73,12 @@
     "drawButton": "Nosta päivän korttini",
     "drawnBadge": "Päivän kortti",
     "limitNotice": "Olet jo nostanut päivän verkkokorttisi.",
+    "limitNoticeApp": "Lataa koko sovellus ja nauti täydestä kokemuksesta.",
     "teaserCtaTitle": "Haluatko koko tulkinnan?",
-    "teaserCtaBody": "Jatka sovelluksessa: täysi tulkinta jokaiselle kortille, rajattomat nostot ja historia kaikista nostamistasi korteista.",
     "teaserCtaButton": "Lataa koko sovellus",
     "majorArcana": "Suuret arkaanat",
     "minorArcana": "Pienet arkaanat",
     "tiltHint": "Liikuta osoitinta, napauta tai klikkaa ja tutki 3D-kerroksia",
-    "signupCtaBody": "Lataukset alkavat 1. tammikuuta 2027. Jätä sähköpostisi, niin ilmoitamme julkaisupäivänä.",
     "signupCtaButton": "Lähetä minulle sähköposti julkaisupäivänä"
   },
   "sound": {

@@ -73,13 +73,12 @@
     "drawButton": "Extrage cartea zilei",
     "drawnBadge": "Cartea de azi",
     "limitNotice": "Ai extras deja cartea zilei pe web.",
+    "limitNoticeApp": "Descarcă aplicația completă pentru a te bucura de experiența completă.",
     "teaserCtaTitle": "Vrei lectura completă?",
-    "teaserCtaBody": "Continuă în aplicație: interpretare completă pentru fiecare carte, extrageri nelimitate și istoric pentru tot ce extragi.",
     "teaserCtaButton": "Descarcă aplicația completă",
     "majorArcana": "Arcane Majore",
     "minorArcana": "Arcane Minore",
     "tiltHint": "Mișcă cursorul, atinge sau apasă pentru a explora straturile 3D",
-    "signupCtaBody": "Descărcările încep pe 1 ianuarie 2027. Lasă-ți adresa de e-mail și te anunțăm în ziua lansării.",
     "signupCtaButton": "Trimite-mi e-mail în ziua lansării"
   },
   "sound": {

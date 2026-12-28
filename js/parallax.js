@@ -140,6 +140,8 @@ window.TecnoParallax = (() => {
       s.cx += (targetX - s.cx) * 0.12;
       s.cy += (targetY - s.cy) * 0.12;
 
+      if (s.el.classList.contains("is-flipping")) continue;
+
       if (s.tiltEl) {
         const rotY = s.cx * 5.2;
         const rotX = -s.cy * 5.2;

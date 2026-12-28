@@ -1101,13 +1101,6 @@ h3 {
   border-color: rgba(255, 193, 77, 0.24);
 }
 
-.daily-cta-discreet p {
-  margin: 0;
-  flex: 1 1 260px;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--cream-muted);
-}
 
 .hidden {
   display: none !important;
@@ -4469,10 +4462,6 @@ html[dir="rtl"] .waitlist-select {
   justify-content: center;
   text-align: center;
 }
-.daily-cta-discreet p {
-  flex: 0 1 auto;
-  text-align: center;
-}
 .daily-cta-discreet > div {
   display: flex;
   justify-content: center;
@@ -6058,3 +6047,54 @@ html[dir="rtl"] .presskit-lang-select,
 
 /* Keep available status aligned and preserve text width on narrow screens. */
 /* MYS-105c: the available status no longer has side padding, so no narrow-screen offset is needed. */
+
+/* Daily card: full turn from the animated back to the parallax front */
+#daily-parallax-card.is-flipping {
+  perspective: 1400px;
+  -webkit-perspective: 1400px;
+}
+.daily-flip-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.daily-flip-back,
+.daily-flip-front {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  overflow: hidden;
+  background: #0d0922;
+  box-shadow: var(--shadow-card);
+}
+.daily-flip-back {
+  transform: translateZ(1px);
+}
+.daily-flip-front {
+  transform: rotateY(180deg) translateZ(1px);
+}
+.daily-flip-back img,
+.daily-flip-back canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+#daily-draw.is-daily-flipping #daily-panel-drawn,
+#daily-draw.is-daily-flipping .daily-card-slot > .daily-cta-box {
+  opacity: 0;
+}
+
+/* If the network is slow, keep shuffling until the card is ready to turn */
+@media (prefers-reduced-motion: no-preference) {
+  #daily-draw .deck-stack.is-shuffling .deck-stack-card {
+    animation-iteration-count: infinite;
+  }
+}

@@ -73,13 +73,12 @@
     "drawButton": "Tirar minha carta do dia",
     "drawnBadge": "Carta de hoje",
     "limitNotice": "Você já tirou sua carta diária na web.",
+    "limitNoticeApp": "Baixe o aplicativo completo para ter a experiência completa.",
     "teaserCtaTitle": "Quer a leitura completa?",
-    "teaserCtaBody": "Continue no app: leitura completa de cada carta, tiragens ilimitadas e histórico de tudo o que você tirou.",
     "teaserCtaButton": "Baixar o aplicativo completo",
     "majorArcana": "Arcano Maior",
     "minorArcana": "Arcano Menor",
     "tiltHint": "Mova o cursor, toque ou clique para explorar as camadas 3D",
-    "signupCtaBody": "Os downloads começam em 1º de janeiro de 2027. Deixe seu e-mail e avisaremos no dia do lançamento.",
     "signupCtaButton": "Quero o aviso no dia do lançamento"
   },
   "sound": {

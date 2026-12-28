@@ -73,13 +73,12 @@
     "drawButton": "Pesca la mia carta del giorno",
     "drawnBadge": "Carta di oggi",
     "limitNotice": "Hai già pescato la tua carta quotidiana sul web.",
+    "limitNoticeApp": "Scarica l’app completa per vivere l’esperienza completa.",
     "teaserCtaTitle": "Vuoi la lettura completa?",
-    "teaserCtaBody": "Continua nell'app: lettura completa per ogni carta, estrazioni illimitate e cronologia di tutto ciò che peschi.",
     "teaserCtaButton": "Scarica l'app completa",
     "majorArcana": "Arcani Maggiori",
     "minorArcana": "Arcani Minori",
     "tiltHint": "Muovi il puntatore, tocca o clicca per esplorare i livelli 3D",
-    "signupCtaBody": "I download iniziano il 1° gennaio 2027. Lascia la tua email e ti avviseremo il giorno del lancio.",
     "signupCtaButton": "Avvisami via e-mail il giorno del lancio"
   },
   "sound": {

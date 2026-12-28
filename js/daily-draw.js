@@ -68,23 +68,41 @@ window.TecnoDailyDraw = (() => {
     return fichaUiPromise;
   }
 
-  function preloadImages(urls) {
-    return Promise.all(
-      urls.map(
-        (src) =>
-          new Promise((resolve) => {
-            const img = new Image();
-            img.decoding = "async";
-            img.src = src;
-            if (typeof img.decode === "function") {
-              img.decode().then(resolve, resolve);
-            } else {
+  const FLIP_MS = 1000;
+  let activeFlip = null;
+  let preparedCard = null;
+
+  // Keep decoded images alive through the reveal and share one load per draw.
+  function prepareCard(cardId) {
+    if (preparedCard && preparedCard.cardId === cardId) return preparedCard.promise;
+    const folder = bauhausFolder(cardId);
+    const urls = [
+      "/assets/bauhaus/" + folder + "/l0.webp",
+      "/assets/bauhaus/" + folder + "/l1.webp",
+      "/assets/bauhaus/" + folder + "/l2.webp",
+      "/assets/bauhaus/" + folder + "/l3.webp",
+      "/assets/bauhaus/frame.webp",
+      "/assets/bauhaus/thumbs/" + folder + ".webp",
+    ];
+    const images = urls.map((src) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+      return img;
+    });
+    const promise = Promise.all([
+      ...images.map((img) =>
+        typeof img.decode === "function"
+          ? img.decode().catch(() => {})
+          : new Promise((resolve) => {
               img.onload = resolve;
               img.onerror = resolve;
-            }
-          })
-      )
-    );
+            })
+      ),
+      loadFichaUi(),
+    ]);
+    preparedCard = { cardId, images, promise };
+    return promise;
   }
 
   function announceDrawn() {
@@ -388,17 +406,29 @@ window.TecnoDailyDraw = (() => {
     if (!backWrap || !revealWrap || !drawnPanel) return;
 
     const folder = bauhausFolder(cardId);
-    const layerUrls = [
-      `/assets/bauhaus/${folder}/l0.webp`,
-      `/assets/bauhaus/${folder}/l1.webp`,
-      `/assets/bauhaus/${folder}/l2.webp`,
-      `/assets/bauhaus/${folder}/l3.webp`,
-      `/assets/bauhaus/frame.webp`,
-      `/assets/bauhaus/thumbs/${folder}.webp`,
-    ];
 
     // Preload and decode all card layers + ficha UI before revealing (prevents Fold black/white flash)
-    await Promise.all([preloadImages(layerUrls), loadFichaUi()]);
+    await prepareCard(cardId);
+    if (activeFlip) activeFlip.finish();
+
+    const shouldFlip = animate && !prefersReducedMotion();
+    const top = backWrap.querySelector(".deck-stack-card--0");
+    const sourceRect = top && !backWrap.classList.contains("hidden") ? top.getBoundingClientRect() : null;
+    const sourceCanvas = top ? top.querySelector(".daily-back-canvas") : null;
+    let backSnapshot = null;
+    if (shouldFlip && sourceCanvas && sourceCanvas.width && sourceCanvas.height) {
+      try {
+        backSnapshot = document.createElement("canvas");
+        backSnapshot.width = sourceCanvas.width;
+        backSnapshot.height = sourceCanvas.height;
+        backSnapshot.getContext("2d").drawImage(sourceCanvas, 0, 0);
+      } catch {
+        backSnapshot = null;
+      }
+    }
+
+    const section = document.getElementById("daily-draw");
+    if (shouldFlip && section) section.classList.add("is-daily-flipping");
 
     backWrap.classList.add("hidden");
     stopBackAnimation();
@@ -409,8 +439,10 @@ window.TecnoDailyDraw = (() => {
     placePostDrawCta();
     setDrawButtonHidden(true);
     drawnPanel.classList.remove("ficha-fade-in");
-    void drawnPanel.offsetWidth;
-    drawnPanel.classList.add("ficha-fade-in");
+    if (!shouldFlip) {
+      void drawnPanel.offsetWidth;
+      drawnPanel.classList.add("ficha-fade-in");
+    }
 
     const cardEl = document.getElementById("daily-parallax-card");
     if (cardEl) {
@@ -428,24 +460,99 @@ window.TecnoDailyDraw = (() => {
             <text class="card-title" id="daily-card-ribbon" x="100.2" y="3085.6"></text>
           </svg>
         `;
-        if (animate) {
-          tilt.classList.remove("card-reveal-anim");
-          void tilt.offsetWidth;
-          tilt.classList.add("card-reveal-anim");
-          // Drop the reveal animation when it ends so its filled transform
-          // does not override the 3D parallax tilt afterwards.
-          tilt.addEventListener(
-            "animationend",
-            () => tilt.classList.remove("card-reveal-anim"),
-            { once: true }
-          );
-        }
+        tilt.classList.remove("card-reveal-anim");
+        if (shouldFlip) tilt.style.transform = "none";
       }
       if (window.TecnoParallax) window.TecnoParallax.attach(cardEl);
     }
 
     await updateCardText();
+    if (shouldFlip && cardEl) {
+      startFlip(cardEl, sourceRect, backSnapshot);
+    } else {
+      if (section) section.classList.remove("is-daily-flipping");
+      if (window.TecnoReadingTypography) window.TecnoReadingTypography.relayout();
+    }
   }
+
+  // A separate two-sided wrapper turns the card. The inner parallax tilt keeps
+  // its own transform, so the two motions never overwrite each other.
+  function startFlip(cardEl, sourceRect, backSnapshot) {
+    const tilt = cardEl.querySelector(".parallax-tilt");
+    const section = document.getElementById("daily-draw");
+    const drawnPanel = document.getElementById("daily-panel-drawn");
+    const inner = document.createElement("div");
+    inner.className = "daily-flip-inner";
+    const back = document.createElement("div");
+    back.className = "daily-flip-back";
+    back.setAttribute("aria-hidden", "true");
+    const front = document.createElement("div");
+    front.className = "daily-flip-front";
+
+    const backImage = document.createElement("img");
+    backImage.src = "/assets/bauhaus/back.webp";
+    backImage.alt = "";
+    back.appendChild(backImage);
+    if (backSnapshot) back.appendChild(backSnapshot);
+
+    cardEl.appendChild(inner);
+    inner.appendChild(front);
+    inner.appendChild(back);
+    if (tilt) front.appendChild(tilt);
+    cardEl.classList.add("is-flipping");
+
+    // Begin where the shuffled deck ended and settle into the drawn card's place.
+    let startTransform = "translate(0px, 0px) scale(1, 1) rotateY(0deg)";
+    const target = cardEl.getBoundingClientRect();
+    if (sourceRect && sourceRect.width && target.width && target.height) {
+      const dx = sourceRect.left + sourceRect.width / 2 - (target.left + target.width / 2);
+      const dy = sourceRect.top + sourceRect.height / 2 - (target.top + target.height / 2);
+      const sx = sourceRect.width / target.width;
+      const sy = sourceRect.height / target.height;
+      startTransform = "translate(" + dx.toFixed(2) + "px, " + dy.toFixed(2) + "px) scale(" +
+        sx.toFixed(4) + ", " + sy.toFixed(4) + ") rotateY(0deg)";
+    }
+    inner.style.transform = startTransform;
+
+    let animation = null;
+    let timer = 0;
+    let done = false;
+    let resolveDone;
+    const finished = new Promise((resolve) => { resolveDone = resolve; });
+
+    function finish() {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (tilt) cardEl.appendChild(tilt);
+      inner.remove();
+      if (animation) animation.cancel();
+      cardEl.classList.remove("is-flipping");
+      if (section) section.classList.remove("is-daily-flipping");
+      activeFlip = null;
+      if (window.TecnoReadingTypography) window.TecnoReadingTypography.relayout();
+      if (drawnPanel) drawnPanel.classList.add("ficha-fade-in");
+      resolveDone();
+    }
+    activeFlip = { finish, finished };
+
+    // The inline transform already paints the back face; start turning immediately.
+    if (typeof inner.animate !== "function") {
+      finish();
+      return;
+    }
+    animation = inner.animate(
+      [
+        { transform: startTransform },
+        { transform: "translate(0px, 0px) scale(1, 1) rotateY(180deg)" },
+      ],
+      { duration: FLIP_MS, easing: "cubic-bezier(0.25, 0.1, 0.3, 1)", fill: "both" }
+    );
+    animation.finished.then(finish, () => {});
+    // Background tabs can suspend animation frames; always leave the front visible.
+    timer = setTimeout(finish, FLIP_MS + 1500);
+  }
+
 
   async function updateCardText() {
     if (drawnCardId === null) return;
@@ -508,6 +615,7 @@ window.TecnoDailyDraw = (() => {
 
   // Face-down deck on the table, no card and no reading revealed (initial state and re-draws)
   function showFaceDownDeck() {
+    if (activeFlip) activeFlip.finish();
     const backWrap = document.getElementById("daily-back-wrap");
     const revealWrap = document.getElementById("daily-reveal-wrap");
     const drawnPanel = document.getElementById("daily-panel-drawn");
@@ -533,17 +641,13 @@ window.TecnoDailyDraw = (() => {
     setControlsBusy(true);
 
     // Ask the Worker right away, so the card arrives while the deck is shuffling
+    preparedCard = null;
+    loadFichaUi();
     const locale = window.TecnoI18n ? window.TecnoI18n.getLang() : "en";
     const drawRequest = requestDraw(locale, excludeId).then(
       async (result) => {
-        // Start decoding the card layers as soon as the draw arrives, during the shuffle
-        const folder = bauhausFolder(result.card.id);
-        preloadImages([
-          "/assets/bauhaus/" + folder + "/l0.webp",
-          "/assets/bauhaus/" + folder + "/l1.webp",
-          "/assets/bauhaus/" + folder + "/l2.webp",
-          "/assets/bauhaus/" + folder + "/l3.webp",
-        ]);
+        // Decode every card image and load the reading UI during the shuffle
+        await prepareCard(result.card.id);
         return { result };
       },
       (error) => ({ error })
@@ -585,20 +689,14 @@ window.TecnoDailyDraw = (() => {
 
     drawnCard = outcome.result;
     const picked = drawnCard.card.id;
-    const folder = bauhausFolder(picked);
-    await preloadImages([
-      "/assets/bauhaus/" + folder + "/l0.webp",
-      "/assets/bauhaus/" + folder + "/l1.webp",
-      "/assets/bauhaus/" + folder + "/l2.webp",
-      "/assets/bauhaus/" + folder + "/l3.webp",
-    ]);
     await renderDrawnCard(picked, true);
-    isShuffling = false;
-    setControlsBusy(false);
-    focusDrawnCard();
     if (typeof gtag === "function") {
       gtag("event", "daily_card_draw", { card_id: picked });
     }
+    if (activeFlip) await activeFlip.finished;
+    isShuffling = false;
+    setControlsBusy(false);
+    focusDrawnCard();
   }
 
   // On phones and tablets the reading is long, so the post-draw call sits right

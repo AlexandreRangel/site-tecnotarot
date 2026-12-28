@@ -73,13 +73,12 @@
     "drawButton": "Kihúzom a napi lapom",
     "drawnBadge": "A mai lap",
     "limitNotice": "Már kihúztad a napi webes lapodat.",
+    "limitNoticeApp": "Töltsd le a teljes alkalmazást a teljes élményért.",
     "teaserCtaTitle": "Szeretnéd a teljes olvasatot?",
-    "teaserCtaBody": "Folytasd az alkalmazásban: minden lap teljes értelmezése, korlátlan húzás és az összes húzott lapod előzménye.",
     "teaserCtaButton": "Töltsd le a teljes alkalmazást",
     "majorArcana": "Nagy Arkánum",
     "minorArcana": "Kis Arkánum",
     "tiltHint": "Mozgasd a mutatót, koppints vagy kattints a 3D rétegek felfedezéséhez",
-    "signupCtaBody": "A letöltések 2027. január 1-jén indulnak. Add meg az e-mail-címed, és szólunk a megjelenés napján.",
     "signupCtaButton": "Kérek e-mailt a megjelenés napján"
   },
   "sound": {

@@ -73,13 +73,12 @@
     "drawButton": "Günlük kartımı çek",
     "drawnBadge": "Bugünün kartı",
     "limitNotice": "Bugünkü web kartınızı çektiniz.",
+    "limitNoticeApp": "Eksiksiz bir deneyim için uygulamanın tamamını indirin.",
     "teaserCtaTitle": "Tam yorumu ister misiniz?",
-    "teaserCtaBody": "Uygulamada devam edin: her kart için tam okuma, sınırsız çekiliş ve tüm geçmişiniz.",
     "teaserCtaButton": "Tam uygulamayı indirin",
     "majorArcana": "Büyük Arkana",
     "minorArcana": "Küçük Arkana",
     "tiltHint": "3D katmanları keşfetmek için imleci hareket ettirin, dokunun veya tıklayın",
-    "signupCtaBody": "İndirmeler 1 Ocak 2027’de başlayacak. E-postanızı bırakın, çıkış gününde size haber verelim.",
     "signupCtaButton": "Çıkış günü bana e-posta gönderin"
   },
   "sound": {

@@ -418,9 +418,14 @@
     return root.getAttribute("lang") || document.documentElement.lang || "en";
   }
 
+  function flipInProgress() {
+    const section = document.getElementById("daily-draw");
+    return Boolean(section && section.classList.contains("is-daily-flipping"));
+  }
+
   async function layoutAll() {
     const root = document.getElementById("daily-ficha");
-    if (!root) return;
+    if (!root || flipInProgress()) return;
     const locale = currentLocale(root);
     const paragraphs = Array.from(root.querySelectorAll(".ficha-body p"));
     if (!paragraphs.length) return;
@@ -432,6 +437,8 @@
     }
     const hyph = await loadHyphenator(locale);
     if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) { /* ignore */ } }
+    // The reading layout is expensive; do it after the card has finished turning.
+    if (flipInProgress()) return;
     running = true;
     try {
       for (const p of paragraphs) {

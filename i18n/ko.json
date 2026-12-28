@@ -73,13 +73,12 @@
     "drawButton": "오늘의 카드 뽑기",
     "drawnBadge": "오늘의 카드",
     "limitNotice": "오늘의 웹 카드를 이미 뽑으셨습니다.",
+    "limitNoticeApp": "모든 기능을 경험하려면 정식 앱을 다운로드하세요.",
     "teaserCtaTitle": "전체 리딩이 궁금하신가요?",
-    "teaserCtaBody": "앱에서 계속하세요: 모든 카드의 전체 리딩, 무제한 드로우, 뽑은 카드의 기록까지.",
     "teaserCtaButton": "전체 앱 다운로드",
     "majorArcana": "메이저 아르카나",
     "minorArcana": "마이너 아르카나",
     "tiltHint": "포인터를 움직이거나 터치 또는 클릭하여 3D 레이어를 탐색하세요",
-    "signupCtaBody": "다운로드는 2027년 1월 1일에 시작됩니다. 이메일을 남겨 주시면 출시일에 알려 드립니다.",
     "signupCtaButton": "출시일에 이메일로 소식 받기"
   },
   "sound": {

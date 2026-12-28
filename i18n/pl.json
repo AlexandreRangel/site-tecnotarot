@@ -73,13 +73,12 @@
     "drawButton": "Wyciągnij moją kartę dnia",
     "drawnBadge": "Dzisiejsza karta",
     "limitNotice": "Twoja karta dnia w przeglądarce została już wyciągnięta.",
+    "limitNoticeApp": "Pobierz pełną aplikację, aby skorzystać ze wszystkich możliwości.",
     "teaserCtaTitle": "Chcesz pełnego odczytu?",
-    "teaserCtaBody": "Kontynuuj w aplikacji: pełny odczyt każdej karty, nieograniczone losowania i historia wszystkich wyciągniętych kart.",
     "teaserCtaButton": "Pobierz pełną aplikację",
     "majorArcana": "Arkana Wielkie",
     "minorArcana": "Arkana Małe",
     "tiltHint": "Porusz kursorem, dotknij lub kliknij, by odkryć warstwy 3D",
-    "signupCtaBody": "Pobieranie zacznie się 1 stycznia 2027. Zostaw swój e-mail, a damy Ci znać w dniu premiery.",
     "signupCtaButton": "Chcę otrzymać e-mail w dniu premiery"
   },
   "sound": {

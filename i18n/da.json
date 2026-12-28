@@ -73,13 +73,12 @@
     "drawButton": "Træk mit kort for i dag",
     "drawnBadge": "Dagens kort",
     "limitNotice": "Du har allerede trukket dagens webkort.",
+    "limitNoticeApp": "Hent hele appen for at få den fulde oplevelse.",
     "teaserCtaTitle": "Vil du have den fulde læsning?",
-    "teaserCtaBody": "Fortsæt i appen: den fulde læsning for hvert kort, ubegrænsede træk og historik over alt, du trækker.",
     "teaserCtaButton": "Download hele appen",
     "majorArcana": "Store Arkana",
     "minorArcana": "Små Arkana",
     "tiltHint": "Bevæg markøren, tryk eller klik for at udforske 3D-lagene",
-    "signupCtaBody": "Downloads starter 1. januar 2027. Skriv din e-mail, så giver vi dig besked på lanceringsdagen.",
     "signupCtaButton": "Send mig en e-mail på lanceringsdagen"
   },
   "sound": {

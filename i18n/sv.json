@@ -73,13 +73,12 @@
     "drawButton": "Dra mitt dagliga kort",
     "drawnBadge": "Dagens kort",
     "limitNotice": "Du har redan dragit ditt dagliga webbkort.",
+    "limitNoticeApp": "Ladda ner hela appen för den kompletta upplevelsen.",
     "teaserCtaTitle": "Vill du ha hela tolkningen?",
-    "teaserCtaBody": "Fortsätt i appen: fullständig tolkning för varje kort, obegränsade dragningar och historik över allt du drar.",
     "teaserCtaButton": "Ladda ner hela appen",
     "majorArcana": "Stora arkanan",
     "minorArcana": "Lilla arkanan",
     "tiltHint": "Flytta pekaren, tryck eller klicka för att utforska 3D-lagren",
-    "signupCtaBody": "Nedladdningarna börjar 1 januari 2027. Lämna din e-post så hör vi av oss på lanseringsdagen.",
     "signupCtaButton": "Mejla mig på lanseringsdagen"
   },
   "sound": {

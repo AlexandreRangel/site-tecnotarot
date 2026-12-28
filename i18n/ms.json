@@ -73,13 +73,12 @@
     "drawButton": "Tarik kad harian saya",
     "drawnBadge": "Kad hari ini",
     "limitNotice": "Anda telah menarik kad harian web anda.",
+    "limitNoticeApp": "Muat turun aplikasi penuh untuk pengalaman yang lengkap.",
     "teaserCtaTitle": "Mahukan bacaan penuh?",
-    "teaserCtaBody": "Teruskan dalam aplikasi: bacaan penuh setiap kad, cabutan tanpa had dan sejarah semua kad yang anda tarik.",
     "teaserCtaButton": "Muat turun aplikasi penuh",
     "majorArcana": "Arkana Major",
     "minorArcana": "Arkana Minor",
     "tiltHint": "Gerakkan penuding, ketik atau klik untuk teroka lapisan 3D",
-    "signupCtaBody": "Muat turun bermula pada 1 Januari 2027. Tinggalkan e-mel anda dan kami akan maklumkan pada hari pelancaran.",
     "signupCtaButton": "E-mel saya pada hari pelancaran"
   },
   "sound": {

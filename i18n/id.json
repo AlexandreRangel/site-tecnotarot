@@ -73,13 +73,12 @@
     "drawButton": "Tarik kartu harian saya",
     "drawnBadge": "Kartu hari ini",
     "limitNotice": "Anda sudah menarik kartu harian web.",
+    "limitNoticeApp": "Unduh aplikasi lengkap untuk menikmati pengalaman sepenuhnya.",
     "teaserCtaTitle": "Ingin pembacaan lengkap?",
-    "teaserCtaBody": "Lanjutkan di aplikasi: pembacaan lengkap untuk setiap kartu, tarikan tanpa batas, dan riwayat semua kartu yang Anda tarik.",
     "teaserCtaButton": "Unduh aplikasi lengkap",
     "majorArcana": "Arkana Mayor",
     "minorArcana": "Arkana Minor",
     "tiltHint": "Gerakkan penunjuk, ketuk, atau klik untuk menjelajahi lapisan 3D",
-    "signupCtaBody": "Unduhan dimulai pada 1 Januari 2027. Tinggalkan email Anda dan kami akan memberi tahu pada hari peluncuran.",
     "signupCtaButton": "Kirimkan email pada hari peluncuran"
   },
   "sound": {

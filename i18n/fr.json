@@ -73,13 +73,12 @@
     "drawButton": "Tirer ma carte du jour",
     "drawnBadge": "Carte du jour",
     "limitNotice": "Vous avez déjà tiré votre carte du jour sur le web.",
+    "limitNoticeApp": "Téléchargez l’application complète pour profiter de toute l’expérience.",
     "teaserCtaTitle": "Envie de la lecture complète ?",
-    "teaserCtaBody": "Continuez dans l’application : lecture complète de chaque carte, tirages illimités et historique de vos tirages.",
     "teaserCtaButton": "Télécharger l’application complète",
     "majorArcana": "Arcanes majeurs",
     "minorArcana": "Arcanes mineurs",
     "tiltHint": "Bougez le pointeur, touchez ou cliquez pour explorer les couches 3D",
-    "signupCtaBody": "Les téléchargements commencent le 1er janvier 2027. Laissez votre e-mail et nous vous préviendrons le jour du lancement.",
     "signupCtaButton": "Prévenez-moi le jour du lancement"
   },
   "sound": {

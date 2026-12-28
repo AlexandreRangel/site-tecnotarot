@@ -73,13 +73,12 @@
     "drawButton": "Trekk dagens kort",
     "drawnBadge": "Dagens kort",
     "limitNotice": "Du har allerede trukket dagens webkort.",
+    "limitNoticeApp": "Last ned hele appen for å få den komplette opplevelsen.",
     "teaserCtaTitle": "Vil du ha hele tolkningen?",
-    "teaserCtaBody": "Fortsett i appen: full tolkning for hvert kort, ubegrensede trekk og historikk over alt du trekker.",
     "teaserCtaButton": "Last ned hele appen",
     "majorArcana": "Store arkana",
     "minorArcana": "Små arkana",
     "tiltHint": "Beveg pekeren, trykk eller klikk for å utforske 3D-lagene",
-    "signupCtaBody": "Nedlastinger starter 1. januar 2027. Legg igjen e-posten din, så gir vi deg beskjed på lanseringsdagen.",
     "signupCtaButton": "Send meg e-post på lanseringsdagen"
   },
   "sound": {

@@ -40,7 +40,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     });
     const cta = document.getElementById("daily-download-cta");
-    const body = document.querySelector(".daily-cta-box p");
     if (cta) {
       if (before) {
         cta.setAttribute("href", "#waitlist");
@@ -52,7 +51,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         setLaunchText(cta, "daily.teaserCtaButton");
       }
     }
-    setLaunchText(body, before ? "daily.signupCtaBody" : "daily.teaserCtaBody");
     document.querySelectorAll(".ficha-app-note-link").forEach((link) => {
       link.setAttribute("href", before ? "#waitlist" : "#download");
     });
