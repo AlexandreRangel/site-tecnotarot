@@ -14,7 +14,7 @@ window.TecnoDecks = (() => {
   const CAROUSEL_COUNT = 22;
   const CAROUSEL_FIRST_PAUSE_MS = 1000;
   const CAROUSEL_PAUSE_MS = 5000;
-  const CAROUSEL_SLIDE_MS = 2000;
+  const CAROUSEL_SLIDE_MS = 1600;
   const reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
   function pickLoc(obj, lang) {
@@ -94,7 +94,7 @@ window.TecnoDecks = (() => {
   }
 
   // Rhythm (26 Dec 2026, per Alexandre): the first slide starts 1 s after the carousel is seen;
-  // afterwards every card stays still for 5 s, and the lateral wipe lasts 2 s with ease-in-out (28 Dec 2026, per Alexandre).
+  // afterwards every card stays still for 5 s, and the lateral wipe lasts 1.6 s with ease-in-out (28 Dec 2026, per Alexandre).
   const CAROUSEL_RETRY_MS = 1500;
 
   // Active carousel controllers of the current render; torn down before every re-render (language change).
