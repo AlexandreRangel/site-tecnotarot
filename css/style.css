@@ -6234,3 +6234,98 @@ html[dir="rtl"] .presskit-lang-select,
     margin-inline: auto;
   }
 }
+
+
+/* ==========================================================================
+   MYS-111 (28/12/2026): Discrete hero music FFT button beside Draw one card now
+   (same height: 59.4px desktop / 55.8px mobile, ~1/4 width, no circle)
+   ========================================================================== */
+.hero-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0.7rem;
+  width: 100%;
+}
+.hero-actions .btn-hero-draw {
+  flex: 0 1 auto;
+  width: fit-content;
+  min-width: 68%;
+  max-width: calc(100% - 125px);
+  height: 59.4px;
+  min-height: 59.4px;
+  margin-inline: 0;
+  align-self: stretch;
+}
+.hero-actions .btn-hero-music {
+  flex: 0 0 auto;
+  width: 113px;
+  min-width: 0;
+  max-width: 113px;
+  height: 59.4px;
+  min-height: 59.4px;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 193, 77, 0.09), rgba(24, 19, 58, 0.74));
+  border: 1px solid rgba(255, 193, 77, 0.36);
+  box-shadow: 0 8px 22px rgba(6, 4, 18, 0.34), inset 0 1px 0 rgba(255, 224, 160, 0.12);
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease;
+}
+.hero-actions .btn-hero-music:hover {
+  background: linear-gradient(180deg, rgba(255, 193, 77, 0.16), rgba(36, 28, 84, 0.88));
+  border-color: rgba(255, 193, 77, 0.7);
+  box-shadow: 0 12px 26px rgba(255, 193, 77, 0.16);
+}
+.hero-actions .btn-hero-music.is-playing {
+  background: linear-gradient(180deg, rgba(138, 240, 212, 0.14), rgba(26, 22, 68, 0.86));
+  border-color: rgba(138, 240, 212, 0.65);
+  box-shadow: 0 10px 26px rgba(138, 240, 212, 0.16), inset 0 1px 0 rgba(138, 240, 212, 0.2);
+}
+.hero-actions .btn-hero-music:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.hero-music-viz {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 520px) {
+  .hero-actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+  .hero-actions .btn-hero-draw {
+    width: fit-content;
+    min-width: 68%;
+    max-width: calc(100% - 72px);
+    height: 55.8px;
+    min-height: 55.8px;
+    padding-inline: 1rem;
+  }
+  .hero-actions .btn-hero-music {
+    width: clamp(60px, 16.4vw, 66px);
+    max-width: 66px;
+    height: 55.8px;
+    min-height: 55.8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-actions .btn-hero-music {
+    transition: none;
+  }
+}

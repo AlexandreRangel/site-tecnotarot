@@ -70,7 +70,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261227-mys110">
+  <link rel="stylesheet" href="/css/style.css?v=20261228-mys111">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -168,8 +168,8 @@
         <nav aria-label="Navigare principală" class="nav-desktop" data-i18n-aria="a11y.primaryNav">
           <ul class="nav-links">
             <li><a href="#showcase" data-i18n="nav.showcase">Paralaxă 3D</a></li>
-            <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Cartea zilei</a></li>
             <li><a href="#sound" data-i18n="nav.sound">Muzică</a></li>
+            <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Cartea zilei</a></li>
             <li><a href="#decks" data-i18n="nav.decks">Seturi de cărți</a></li>
             <li><a href="#app" data-i18n="nav.app">Despre aplicație</a></li>
             <li><a href="#author" data-i18n="nav.author">Artistul</a></li>
@@ -185,8 +185,8 @@
           <nav class="mobile-nav-menu" id="mobile-nav-menu" aria-labelledby="mobile-nav-btn" hidden>
             <ul>
               <li><a href="#showcase" data-i18n="nav.showcase">Paralaxă 3D</a></li>
-              <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Cartea zilei</a></li>
               <li><a href="#sound" data-i18n="nav.sound">Muzică</a></li>
+              <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Cartea zilei</a></li>
               <li><a href="#decks" data-i18n="nav.decks">Seturi de cărți</a></li>
               <li><a href="#app" data-i18n="nav.app">Despre aplicație</a></li>
               <li><a href="#author" data-i18n="nav.author">Artistul</a></li>
@@ -538,6 +538,7 @@
             </section>
             <div class="hero-actions">
               <a class="btn btn-secondary btn-hero btn-hero-draw" href="#daily-draw" data-i18n="hero.ctaDraw">Extrage o carte acum</a>
+              <button type="button" class="btn btn-secondary btn-hero btn-hero-music" id="hero-music-btn" aria-pressed="false" data-i18n-aria="sound.playLive" aria-label="Ascultă muzica setului Bauhaus"><canvas class="hero-music-viz" id="hero-music-viz" width="112" height="58" aria-hidden="true"></canvas></button>
               <a class="btn btn-secondary btn-hero btn-hero-decks" href="#decks" data-i18n="hero.ctaShowcase" hidden>Explorează seturile 3D</a>
             </div>
           </div>
@@ -652,6 +653,32 @@
         </div>
       </section>
 
+      <!-- EVER-CHANGING INFINITE AMBIENT MUSIC: Bauhaus Live Web Audio Engine -->
+      <section class="section" id="sound">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-i18n="sound.title">Muzică ambientală infinită mereu în schimbare &amp; sunet spațial</h2>
+            <p class="section-subtitle" data-i18n="sound.subtitle">Compoziție originală de Alexandre Rangel — muzică ambientală infinită, mereu în schimbare, care nu se repetă niciodată, modelată în timp real de fiecare set și de starea momentului. Sunetul spațial umple camera cald, chiar și pe difuzoarele telefonului sau laptopului, fără căști.</p>
+          </div>
+
+          <div class="sound-player">
+            <div class="audio-controls-row">
+              <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Ascultă muzica setului Bauhaus</span></button>
+              <label class="volume-wrap">
+                <span aria-hidden="true">🔊</span>
+                <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Volumul muzicii ambientale infinite mereu în schimbare">
+              </label>
+            </div>
+
+            <!-- Music visualizer (spectrogram) hidden by request (20/12/2026); kept here to restore later:
+            <div class="visualizer-wrap">
+              <canvas id="audio-viz" aria-hidden="true"></canvas>
+            </div>
+            -->
+          </div>
+        </div>
+      </section>
+
       <!-- DAILY DRAW: Full 78-Card Bauhaus Web Teaser (1 Card/Day Limit) -->
       <section class="section" id="daily-draw">
         <div class="container">
@@ -705,32 +732,6 @@
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- EVER-CHANGING INFINITE AMBIENT MUSIC: Bauhaus Live Web Audio Engine -->
-      <section class="section" id="sound">
-        <div class="container">
-          <div class="section-header">
-            <h2 data-i18n="sound.title">Muzică ambientală infinită mereu în schimbare &amp; sunet spațial</h2>
-            <p class="section-subtitle" data-i18n="sound.subtitle">Compoziție originală de Alexandre Rangel — muzică ambientală infinită, mereu în schimbare, care nu se repetă niciodată, modelată în timp real de fiecare set și de starea momentului. Sunetul spațial umple camera cald, chiar și pe difuzoarele telefonului sau laptopului, fără căști.</p>
-          </div>
-
-          <div class="sound-player">
-            <div class="audio-controls-row">
-              <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Ascultă muzica setului Bauhaus</span></button>
-              <label class="volume-wrap">
-                <span aria-hidden="true">🔊</span>
-                <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Volumul muzicii ambientale infinite mereu în schimbare">
-              </label>
-            </div>
-
-            <!-- Music visualizer (spectrogram) hidden by request (20/12/2026); kept here to restore later:
-            <div class="visualizer-wrap">
-              <canvas id="audio-viz" aria-hidden="true"></canvas>
-            </div>
-            -->
           </div>
         </div>
       </section>
@@ -942,12 +943,12 @@ iOS, Android, Mac și Windows.</a>
   <script src="/js/bauhaus-card-back.js?v=20261227-mys100" defer></script>
   <script src="/js/daily-draw.js?v=20261227-mys109b" defer></script>
   <script src="/js/reading-typography.js?v=20261227-mys109b" defer></script>
-  <script src="/js/audio.js?v=20261222-mys72" defer></script>
+  <script src="/js/audio.js?v=20261228-mys111" defer></script>
   <script src="/js/decks-catalog.js?v=20261226-mys95b" defer></script>
   <script src="/js/world-map.js?v=20261227-mys98" defer></script>
   <script src="/js/presskit.js?v=20261225-mys88" defer></script>
   <script src="/js/langs-popup.js?v=20261221-mys43b" defer></script>
   <script src="/js/waitlist.js?v=20261226-mys96" defer></script>
-  <script src="/js/main.js?v=20261227-mys108" defer></script>
+  <script src="/js/main.js?v=20261228-mys111" defer></script>
 </body>
 </html>

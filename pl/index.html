@@ -70,7 +70,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261227-mys110">
+  <link rel="stylesheet" href="/css/style.css?v=20261228-mys111">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -168,8 +168,8 @@
         <nav aria-label="Główna nawigacja" class="nav-desktop" data-i18n-aria="a11y.primaryNav">
           <ul class="nav-links">
             <li><a href="#showcase" data-i18n="nav.showcase">Paralaksa 3D</a></li>
-            <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Karta dnia</a></li>
             <li><a href="#sound" data-i18n="nav.sound">Muzyka</a></li>
+            <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Karta dnia</a></li>
             <li><a href="#decks" data-i18n="nav.decks">Talie</a></li>
             <li><a href="#app" data-i18n="nav.app">Dlaczego aplikacja</a></li>
             <li><a href="#author" data-i18n="nav.author">Artysta</a></li>
@@ -185,8 +185,8 @@
           <nav class="mobile-nav-menu" id="mobile-nav-menu" aria-labelledby="mobile-nav-btn" hidden>
             <ul>
               <li><a href="#showcase" data-i18n="nav.showcase">Paralaksa 3D</a></li>
-              <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Karta dnia</a></li>
               <li><a href="#sound" data-i18n="nav.sound">Muzyka</a></li>
+              <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Karta dnia</a></li>
               <li><a href="#decks" data-i18n="nav.decks">Talie</a></li>
               <li><a href="#app" data-i18n="nav.app">Dlaczego aplikacja</a></li>
               <li><a href="#author" data-i18n="nav.author">Artysta</a></li>
@@ -538,6 +538,7 @@
             </section>
             <div class="hero-actions">
               <a class="btn btn-secondary btn-hero btn-hero-draw" href="#daily-draw" data-i18n="hero.ctaDraw">Wyciągnij kartę teraz</a>
+              <button type="button" class="btn btn-secondary btn-hero btn-hero-music" id="hero-music-btn" aria-pressed="false" data-i18n-aria="sound.playLive" aria-label="Posłuchaj muzyki talii Bauhaus"><canvas class="hero-music-viz" id="hero-music-viz" width="112" height="58" aria-hidden="true"></canvas></button>
               <a class="btn btn-secondary btn-hero btn-hero-decks" href="#decks" data-i18n="hero.ctaShowcase" hidden>Odkryj talie 3D</a>
             </div>
           </div>
@@ -652,6 +653,32 @@
         </div>
       </section>
 
+      <!-- EVER-CHANGING INFINITE AMBIENT MUSIC: Bauhaus Live Web Audio Engine -->
+      <section class="section" id="sound">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-i18n="sound.title">Niekończąca się, stale zmieniająca się muzyka ambient i dźwięk przestrzenny</h2>
+            <p class="section-subtitle" data-i18n="sound.subtitle">Oryginalna kompozycja Alexandre'a Rangela — niekończąca się, stale zmieniająca się muzyka ambient, która nigdy się nie powtarza, kształtowana na żywo przez każdą talię i nastrój chwili. Dźwięk przestrzenny wypełnia przestrzeń nawet z głośników telefonu i laptopa, bez słuchawek.</p>
+          </div>
+
+          <div class="sound-player">
+            <div class="audio-controls-row">
+              <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Posłuchaj muzyki talii Bauhaus</span></button>
+              <label class="volume-wrap">
+                <span aria-hidden="true">🔊</span>
+                <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Głośność niekończącej się, stale zmieniającej się muzyki ambient">
+              </label>
+            </div>
+
+            <!-- Music visualizer (spectrogram) hidden by request (20/12/2026); kept here to restore later:
+            <div class="visualizer-wrap">
+              <canvas id="audio-viz" aria-hidden="true"></canvas>
+            </div>
+            -->
+          </div>
+        </div>
+      </section>
+
       <!-- DAILY DRAW: Full 78-Card Bauhaus Web Teaser (1 Card/Day Limit) -->
       <section class="section" id="daily-draw">
         <div class="container">
@@ -705,32 +732,6 @@
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- EVER-CHANGING INFINITE AMBIENT MUSIC: Bauhaus Live Web Audio Engine -->
-      <section class="section" id="sound">
-        <div class="container">
-          <div class="section-header">
-            <h2 data-i18n="sound.title">Niekończąca się, stale zmieniająca się muzyka ambient i dźwięk przestrzenny</h2>
-            <p class="section-subtitle" data-i18n="sound.subtitle">Oryginalna kompozycja Alexandre'a Rangela — niekończąca się, stale zmieniająca się muzyka ambient, która nigdy się nie powtarza, kształtowana na żywo przez każdą talię i nastrój chwili. Dźwięk przestrzenny wypełnia przestrzeń nawet z głośników telefonu i laptopa, bez słuchawek.</p>
-          </div>
-
-          <div class="sound-player">
-            <div class="audio-controls-row">
-              <button type="button" class="btn btn-primary" id="gen-play-btn" aria-pressed="false">▶ <span data-i18n="sound.playLive">Posłuchaj muzyki talii Bauhaus</span></button>
-              <label class="volume-wrap">
-                <span aria-hidden="true">🔊</span>
-                <input type="range" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Głośność niekończącej się, stale zmieniającej się muzyki ambient">
-              </label>
-            </div>
-
-            <!-- Music visualizer (spectrogram) hidden by request (20/12/2026); kept here to restore later:
-            <div class="visualizer-wrap">
-              <canvas id="audio-viz" aria-hidden="true"></canvas>
-            </div>
-            -->
           </div>
         </div>
       </section>
@@ -942,12 +943,12 @@ iOS, Androida, Maca i Windows.</a>
   <script src="/js/bauhaus-card-back.js?v=20261227-mys100" defer></script>
   <script src="/js/daily-draw.js?v=20261227-mys109b" defer></script>
   <script src="/js/reading-typography.js?v=20261227-mys109b" defer></script>
-  <script src="/js/audio.js?v=20261222-mys72" defer></script>
+  <script src="/js/audio.js?v=20261228-mys111" defer></script>
   <script src="/js/decks-catalog.js?v=20261226-mys95b" defer></script>
   <script src="/js/world-map.js?v=20261227-mys98" defer></script>
   <script src="/js/presskit.js?v=20261225-mys88" defer></script>
   <script src="/js/langs-popup.js?v=20261221-mys43b" defer></script>
   <script src="/js/waitlist.js?v=20261226-mys96" defer></script>
-  <script src="/js/main.js?v=20261227-mys108" defer></script>
+  <script src="/js/main.js?v=20261228-mys111" defer></script>
 </body>
 </html>
