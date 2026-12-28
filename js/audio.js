@@ -883,7 +883,26 @@ window.TecnoAudio = (() => {
     const btn = document.getElementById("gen-play-btn");
     const status = document.getElementById("gen-status");
     if (btn) {
-      btn.textContent = playing ? `❚❚ ${stopLabel}` : `▶ ${playLabel}`;
+      const iconName = playing ? "pause" : loading ? "loading" : "play";
+      const icon = btn.querySelector(":scope > .gen-play-icon");
+      const text = btn.querySelector(":scope > .gen-play-label > .gen-play-text");
+      if (icon && text) {
+        const key = playing ? "sound.stopLive" : "sound.playLive";
+        const value = playing ? stopLabel : playLabel;
+        text.setAttribute("data-i18n", key);
+        if (text.textContent !== value) text.textContent = value;
+        if (icon.getAttribute("data-icon") !== iconName) {
+          icon.setAttribute("data-icon", iconName);
+          const shapes = {
+            play: '<path d="M8 5.8v12.4c0 .65.7 1.05 1.26.72l10.1-6.2a.85.85 0 0 0 0-1.44l-10.1-6.2A.84.84 0 0 0 8 5.8Z" fill="currentColor" fill-opacity="0.16"/>',
+            pause: '<rect x="6.5" y="5.5" width="3.5" height="13" rx="1.2" fill="currentColor" fill-opacity="0.16"/><rect x="14" y="5.5" width="3.5" height="13" rx="1.2" fill="currentColor" fill-opacity="0.16"/>',
+            loading: '<path d="M20 12a8 8 0 1 1-8-8" />'
+          };
+          icon.innerHTML = shapes[iconName];
+        }
+        btn.setAttribute("aria-busy", String(loading));
+        btn.dispatchEvent(new Event("tecnotarot:musiclabel"));
+      }
       btn.setAttribute("aria-pressed", String(playing));
       btn.classList.toggle("is-playing", playing);
       btn.classList.toggle("is-loading", loading);
@@ -892,7 +911,7 @@ window.TecnoAudio = (() => {
       status.textContent = playing ? t("sound.liveStatusPlaying") : t("sound.liveStatusIdle");
     }
 
-    const heroBtn = document.getElementById("hero-music-btn");
+    const heroBtn = document.getElementById("gen-music-viz-btn");
     if (heroBtn) {
       const activeLabel = playing ? stopLabel : playLabel;
       heroBtn.setAttribute("aria-pressed", String(playing));
@@ -1103,14 +1122,11 @@ window.TecnoAudio = (() => {
     const soundCtx = soundCanvas ? soundCanvas.getContext("2d") : null;
     const heroCtx = heroCanvas ? heroCanvas.getContext("2d") : null;
     const freqData = new Uint8Array(128);
-    const heroSmooth = new Float32Array(11);
+    const heroSmooth = new Float32Array(19);
     let phase = 0;
 
     // Idle bar heights shaped gently like a subtle minimalist soundwave/play silhouette (no circle)
     const IDLE_PROFILE = [0.16, 0.28, 0.42, 0.56, 0.44, 0.34, 0.26, 0.22, 0.18, 0.14, 0.11];
-    // Logarithmic FFT bin indices for the 11 hero bars (focusing on musical low/mid/upper bands)
-    const HERO_BINS = [1, 2, 3, 5, 7, 10, 14, 19, 26, 35, 48];
-
     function frame() {
       const reduced = reducedMotionQuery && reducedMotionQuery.matches;
       phase += playing ? 0.032 : loading ? 0.045 : 0.008;
@@ -1154,7 +1170,7 @@ window.TecnoAudio = (() => {
         }
       }
 
-      // 2. Hero discrete FFT button visualizer (#hero-music-viz) — single minimalist bar element, NO circle
+      // 2. Music section discrete FFT visualizer (#hero-music-viz) — thin adaptive bars, NO circle
       if (heroCanvas && heroCtx) {
         const rect = heroCanvas.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
@@ -1167,50 +1183,60 @@ window.TecnoAudio = (() => {
           }
           heroCtx.clearRect(0, 0, cw, ch);
 
-          const bars = HERO_BINS.length;
-          const padX = Math.max(6 * dpr, cw * 0.14);
+          const bars = window.innerWidth <= 520
+            ? clamp(Math.round((rect.width - 20) / 4.6), 13, 15)
+            : clamp(Math.round((rect.width - 20) / 6.2), 17, 19);
+          const padX = Math.max(7 * dpr, cw * 0.12);
           const availW = cw - padX * 2;
-          const barW = Math.max(1.8 * dpr, Math.min(2.8 * dpr, availW / (bars * 2.1)));
-          const gap = bars > 1 ? (availW - barW * bars) / (bars - 1) : 0;
-          const maxH = ch * 0.64;
-          const minH = Math.max(3 * dpr, ch * 0.1);
+          const barW = Math.max(1.5 * dpr, Math.min(2.2 * dpr, availW / (bars * 2.1)));
+          const gap = (availW - barW * bars) / (bars - 1);
+          const maxH = ch * 0.66;
+          const minH = Math.max(3 * dpr, ch * 0.08);
           const cy = ch / 2;
 
+          const gradient = heroCtx.createLinearGradient(padX, 0, cw - padX, 0);
+          if (playing) {
+            gradient.addColorStop(0, "rgba(255, 211, 120, 0.94)");
+            gradient.addColorStop(0.5, "rgba(205, 230, 164, 0.94)");
+            gradient.addColorStop(1, "rgba(138, 240, 212, 0.94)");
+          } else if (loading) {
+            gradient.addColorStop(0, "rgba(255, 211, 120, 0.7)");
+            gradient.addColorStop(1, "rgba(138, 240, 212, 0.7)");
+          } else {
+            gradient.addColorStop(0, "rgba(255, 211, 120, 0.72)");
+            gradient.addColorStop(1, "rgba(138, 240, 212, 0.48)");
+          }
+          heroCtx.fillStyle = gradient;
+
           for (let i = 0; i < bars; i++) {
+            const u = i / (bars - 1);
             let target;
             if (playing) {
               if (reduced) {
                 target = 0.25 + 0.35 * ((i % 3 === 0) ? 0.9 : 0.55);
               } else {
-                const bin = HERO_BINS[i];
-                const raw = (freqData[bin] + (freqData[bin + 1] || freqData[bin])) / (2 * 255);
-                // Gentle floor + real FFT reactivity so soft ambient passages stay clearly alive
-                const breath = 0.08 + 0.05 * Math.sin(phase * 1.4 + i * 0.7);
-                target = clamp(breath + Math.pow(raw, 0.75) * 1.15, 0.12, 1.0);
+                const bin = Math.pow(52, u);
+                const lo = Math.floor(bin);
+                const frac = bin - lo;
+                const raw = ((freqData[lo] || 0) * (1 - frac) + (freqData[lo + 1] || 0) * frac) / 255;
+                const level = clamp((raw - 0.1) / 0.85, 0, 1);
+                target = clamp(0.12 + Math.pow(level, 1.35) * 0.84, 0.12, 0.96);
               }
             } else if (loading) {
-              target = reduced ? 0.3 : (0.18 + 0.26 * (0.5 + 0.5 * Math.sin(phase * 2.2 - i * 0.45)));
+              target = reduced ? 0.3 : (0.18 + 0.26 * (0.5 + 0.5 * Math.sin(phase * 2.2 - i * 0.4)));
             } else {
-              target = IDLE_PROFILE[i];
+              const pos = u * (IDLE_PROFILE.length - 1);
+              const lo = Math.floor(pos);
+              const hi = Math.min(IDLE_PROFILE.length - 1, lo + 1);
+              target = IDLE_PROFILE[lo] + (IDLE_PROFILE[hi] - IDLE_PROFILE[lo]) * (pos - lo);
             }
 
-            const alpha = playing ? 0.26 : 0.18;
-            heroSmooth[i] = heroSmooth[i] === 0 ? target : heroSmooth[i] + (target - heroSmooth[i]) * alpha;
+            const current = heroSmooth[i];
+            const alpha = playing ? (target > current ? 0.32 : 0.16) : 0.18;
+            heroSmooth[i] = current === 0 ? target : current + (target - current) * alpha;
             const h = Math.max(minH, heroSmooth[i] * maxH);
             const x = padX + i * (barW + gap);
             const y = cy - h / 2;
-
-            if (playing) {
-              heroCtx.fillStyle = i % 3 === 1
-                ? "rgba(138, 240, 212, 0.88)"
-                : "rgba(255, 203, 102, 0.92)";
-            } else if (loading) {
-              heroCtx.fillStyle = "rgba(255, 203, 102, 0.65)";
-            } else {
-              heroCtx.fillStyle = i < 4
-                ? "rgba(255, 198, 92, 0.78)"
-                : "rgba(244, 232, 200, 0.44)";
-            }
             drawRoundedBar(heroCtx, x, y, barW, h, barW / 2);
           }
         }
@@ -1223,7 +1249,7 @@ window.TecnoAudio = (() => {
 
   function init() {
     const playBtn = document.getElementById("gen-play-btn");
-    const heroBtn = document.getElementById("hero-music-btn");
+    const heroBtn = document.getElementById("gen-music-viz-btn");
     const volSlider = document.getElementById("audio-volume");
     if (playBtn) playBtn.addEventListener("click", toggleGenerative);
     if (heroBtn) heroBtn.addEventListener("click", toggleGenerative);

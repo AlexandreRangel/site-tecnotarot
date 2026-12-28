@@ -237,6 +237,77 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     }
 
+    // MYS-111b: the same 12 dynamic sparkles around the Play / Pause Music label.
+    const musicBtn = document.getElementById("gen-play-btn");
+    const fitMusicLabel = () => {
+      if (!musicBtn) return;
+      const label = musicBtn.querySelector(":scope > .gen-play-label");
+      const text = label && label.querySelector(":scope > .gen-play-text");
+      const icon = musicBtn.querySelector(":scope > .gen-play-icon");
+      if (!label || !text || !icon) return;
+      label.style.removeProperty("font-size");
+      if (!window.matchMedia("(max-width: 520px)").matches) return;
+      const cs = getComputedStyle(musicBtn);
+      const available = musicBtn.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+        - icon.getBoundingClientRect().width - (parseFloat(cs.columnGap) || 0);
+      const base = parseFloat(cs.fontSize);
+      const previous = text.style.whiteSpace;
+      text.style.whiteSpace = "nowrap";
+      const natural = text.getBoundingClientRect().width;
+      text.style.whiteSpace = previous;
+      if (available > 0 && natural > available) {
+        const fitted = Math.floor(base * (available - 1) / natural * 100) / 100;
+        // Keep the normal size and wrap longer translations that cannot fit on one line.
+        if (fitted >= 12.5) label.style.fontSize = fitted + "px";
+      }
+    };
+    const decorateMusicButton = () => {
+      if (!musicBtn) return;
+      const label = musicBtn.querySelector(":scope > .gen-play-label");
+      if (!label) return;
+      fitMusicLabel();
+      let wrap = label.querySelector(":scope > .music-sparkles");
+      if (!wrap) {
+        const ns = "http://www.w3.org/2000/svg";
+        wrap = document.createElement("span");
+        wrap.className = "dl-sparkles music-sparkles";
+        wrap.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < 12; i++) {
+          const svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("viewBox", "0 0 12 12");
+          svg.setAttribute("focusable", "false");
+          svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + sparkleTones[i]);
+          svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 3)).toFixed(2) + "s");
+          const path = document.createElementNS(ns, "path");
+          path.setAttribute("d", "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z");
+          path.setAttribute("fill", "currentColor");
+          svg.appendChild(path);
+          wrap.appendChild(svg);
+        }
+        label.appendChild(wrap);
+        const currentWrap = wrap;
+        wrap.addEventListener("animationiteration", (event) => {
+          if (sparkleReduceMotion && sparkleReduceMotion.matches) return;
+          const svg = event.target;
+          if (!svg || !svg.classList || !svg.classList.contains("dl-sparkle")) return;
+          if (event.animationName && event.animationName !== "dl-available-sparkle") return;
+          placeSparkle(svg, currentWrap, true);
+        });
+      }
+      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
+    };
+    decorateMusicButton();
+    if (musicBtn) {
+      musicBtn.addEventListener("tecnotarot:musiclabel", decorateMusicButton);
+      window.addEventListener("tecnotarot:langchange", decorateMusicButton);
+      const musicLabel = musicBtn.querySelector(":scope > .gen-play-label");
+      if (musicLabel && window.ResizeObserver) {
+        new ResizeObserver(decorateMusicButton).observe(musicLabel);
+      }
+      window.addEventListener("resize", decorateMusicButton);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(decorateMusicButton);
+    }
+
     const storeMap = {
       ios: "app_store",
       android: "google_play",
