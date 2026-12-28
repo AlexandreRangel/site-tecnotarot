@@ -146,18 +146,31 @@ function setLaunchText(el, key) {
   if (typeof v === "string" && v !== key && el.textContent !== v) el.textContent = v;
 }
 
+// A badge with a release link turns "available-now" at launch: status, label and style together.
+function setReleaseStatus(btn, available) {
+  const status = available ? "available-now" : "coming-soon";
+  if (btn.getAttribute("data-status") !== status) btn.setAttribute("data-status", status);
+  const label = btn.querySelector(".dl-status");
+  const key = available ? "hero.availableNow" : "hero.comingSoon";
+  // Until the dictionary loads, keep the pre-rendered label; "tecnotarot:langchange" runs this again.
+  if (!label || !window.TecnoI18n || window.TecnoI18n.t(key) === key) return;
+  label.classList.toggle("is-available-now", available);
+  setLaunchText(label, key);
+}
+
 function applyLaunchMode() {
   const before = Date.now() < LAUNCH_AT;
   document.documentElement.classList.toggle("is-before-launch", before);
   document.documentElement.classList.toggle("is-launched", !before);
   document.querySelectorAll(".dl-platform[data-platform]").forEach((btn) => {
+    const release = btn.getAttribute("data-release-href");
+    if (release) setReleaseStatus(btn, !before);
     if (before) {
       btn.setAttribute("href", "#waitlist");
       btn.setAttribute("data-open-waitlist", "");
     } else {
       btn.removeAttribute("data-open-waitlist");
       // Until a badge has its release link, keep the visitor on the download panel.
-      const release = btn.getAttribute("data-release-href");
       if (release) btn.setAttribute("href", release);
       else if ((btn.getAttribute("href") || "") === "#waitlist") btn.setAttribute("href", "#downloads");
     }
@@ -231,8 +244,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (panel) panel.dataset.detectedPlatform = detected;
     }
 
-    // To announce macOS, change its anchor to data-status="available-now" in index.html
-    // and rebuild the 30 localized pages. Keep "coming-soon" until Alexandre approves.
+    // The pages ship with data-status="coming-soon"; the launch gate (setReleaseStatus) switches
+    // badges that have a release link to "available-now" at LAUNCH_AT.
     // MYS-105c: 12 sparkles (3 aquamarine, 3 blue, 3 green, 3 gold) that move to a new spot on the
     // tight perimeter of the status text whenever their cycle ends while invisible.
     const sparkleTones = ["aqua", "blue", "green", "yellow", "aqua", "green", "blue", "aqua", "yellow", "green", "yellow", "blue"];
