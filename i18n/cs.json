@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "ROZŠIŘITELNÁ KOLEKCE KARETNÍCH SAD",
     "title": "Tři sady v aplikaci. Nové světy ke sbírání.",
-    "subtitle": "Začněte se třemi kompletními sadami. Kdykoli zatoužíte po novém světě, vyberte si sadu, která vás osloví. Další sady si můžete zakoupit přímo v aplikaci.",
+    "subtitle": "Začněte se třemi kompletními sadami. Kdykoli zatoužíte po novém světě, vyberte si sadu, která vás osloví.",
+    "subtitleAdditional": "Další sady si můžete zakoupit přímo v aplikaci.",
     "tierIncluded": "Bezplatné sady v aplikaci",
     "tierIncludedSub": "Okamžitě dostupné offline po instalaci Tecno Tarot.",
     "tierReleased": "Volitelné sady k zakoupení",
@@ -103,7 +104,6 @@
     "cardsCount": "78 karet",
     "previewPlay": "Ukázka hudby",
     "previewPause": "Pozastavit ukázku",
-    "liveEngineTag": "Živé Web Audio výše",
     "appleUniversal": "Na zařízeních Apple mají volitelné sady univerzální nákup pro iPhone, iPad i Mac."
   },
   "advantages": {

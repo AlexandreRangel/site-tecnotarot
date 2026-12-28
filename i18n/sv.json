@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "EXPANDERBAR SAMLING AV KORTLEKAR",
     "title": "Tre kortlekar ingår. Nya världar att samla.",
-    "subtitle": "Börja med tre kompletta kortlekar. När du vill ha en annan värld väljer du den kortlek som tilltalar dig. Fler kortlekar kan köpas i appen.",
+    "subtitle": "Börja med tre kompletta kortlekar. När du vill ha en annan värld väljer du den kortlek som tilltalar dig.",
+    "subtitleAdditional": "Fler kortlekar kan köpas i appen.",
     "tierIncluded": "Gratis kortlekar i appen",
     "tierIncludedSub": "Tillgängliga offline direkt när du installerar Tecno Tarot.",
     "tierReleased": "Tillvalskortlekar att köpa",
@@ -103,7 +104,6 @@
     "cardsCount": "78 kort",
     "previewPlay": "Lyssna på musiken",
     "previewPause": "Pausa förhandslyssning",
-    "liveEngineTag": "Live Web Audio ovan",
     "appleUniversal": "På Apple-enheter gäller köp av tillvalskortlekar för iPhone, iPad och Mac samtidigt."
   },
   "advantages": {

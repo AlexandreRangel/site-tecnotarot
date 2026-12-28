@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "KOLEKCJA TALII DO ROZBUDOWY",
     "title": "Trzy talie w zestawie. Nowe światy do kolekcjonowania.",
-    "subtitle": "Zacznij od trzech kompletnych talii. Gdy zapragniesz innego świata, wybierz talię, która Cię przyciąga. Dodatkowe talie można kupić w aplikacji.",
+    "subtitle": "Zacznij od trzech kompletnych talii. Gdy zapragniesz innego świata, wybierz talię, która Cię przyciąga.",
+    "subtitleAdditional": "Dodatkowe talie można kupić w aplikacji.",
     "tierIncluded": "Darmowe talie w aplikacji",
     "tierIncludedSub": "Dostępne offline od chwili instalacji Tecno Tarot.",
     "tierReleased": "Opcjonalne talie do kupienia",
@@ -103,7 +104,6 @@
     "cardsCount": "78 kart",
     "previewPlay": "Posłuchaj muzyki",
     "previewPause": "Wstrzymaj próbkę",
-    "liveEngineTag": "Web Audio na żywo powyżej",
     "appleUniversal": "Na urządzeniach Apple opcjonalne talie obejmują zakup uniwersalny na iPhone’a, iPada i Maca."
   },
   "advantages": {

@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "可擴充牌組收藏",
     "title": "三套牌組內含。新世界等你收藏。",
-    "subtitle": "起步即擁有三套完整牌組。想探索新世界時，選擇吸引你的牌組。額外牌組可在 App 內購買。",
+    "subtitle": "起步即擁有三套完整牌組。想探索新世界時，選擇吸引你的牌組。",
+    "subtitleAdditional": "額外牌組可在 App 內購買。",
     "tierIncluded": "App 內建免費牌組",
     "tierIncludedSub": "安裝 Tecno Tarot 後即可離線使用。",
     "tierReleased": "可選購牌組",
@@ -103,7 +104,6 @@
     "cardsCount": "78 張牌",
     "previewPlay": "試聽音樂",
     "previewPause": "暫停試聽",
-    "liveEngineTag": "上方為即時 Web Audio",
     "appleUniversal": "在 Apple 裝置上，選購牌組支援 iPhone、iPad 與 Mac 通用購買。"
   },
   "advantages": {

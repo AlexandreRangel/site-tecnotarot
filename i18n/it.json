@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "COLLEZIONE ESPANDIBILE DI MAZZI",
     "title": "Tre mazzi inclusi. Nuovi mondi da collezionare.",
-    "subtitle": "Inizia con tre mazzi completi. Quando desideri un altro mondo, scegli il mazzo che ti ispira. Puoi acquistare mazzi aggiuntivi direttamente nell'app.",
+    "subtitle": "Inizia con tre mazzi completi. Quando desideri un altro mondo, scegli il mazzo che ti ispira.",
+    "subtitleAdditional": "Puoi acquistare mazzi aggiuntivi direttamente nell'app.",
     "tierIncluded": "Mazzi gratuiti inclusi nell'app",
     "tierIncludedSub": "Disponibili offline appena installi Tecno Tarot.",
     "tierReleased": "Mazzi opzionali acquistabili",
@@ -103,7 +104,6 @@
     "cardsCount": "78 carte",
     "previewPlay": "Ascolta l'anteprima musicale",
     "previewPause": "Metti in pausa l'anteprima",
-    "liveEngineTag": "Web Audio dal vivo qui sopra",
     "appleUniversal": "Su dispositivi Apple, i mazzi opzionali includono acquisto universale per iPhone, iPad e Mac."
   },
   "advantages": {

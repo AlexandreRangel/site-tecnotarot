@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "UITBREIDBARE COLLECTIE KAARTSETS",
     "title": "Drie sets inbegrepen. Nieuwe werelden om te verzamelen.",
-    "subtitle": "Begin met drie volledige sets. Wil je een andere wereld, kies dan de set die je aanspreekt. Extra sets kun je in de app kopen.",
+    "subtitle": "Begin met drie volledige sets. Wil je een andere wereld, kies dan de set die je aanspreekt.",
+    "subtitleAdditional": "Extra sets kun je in de app kopen.",
     "tierIncluded": "Gratis sets inbegrepen in de app",
     "tierIncludedSub": "Direct offline beschikbaar zodra je Tecno Tarot installeert.",
     "tierReleased": "Optionele sets te koop",
@@ -103,7 +104,6 @@
     "cardsCount": "78 kaarten",
     "previewPlay": "Luister naar muziek",
     "previewPause": "Pauzeer fragment",
-    "liveEngineTag": "Live Web Audio hierboven",
     "appleUniversal": "Op Apple-apparaten geldt universele aankoop voor optionele sets op iPhone, iPad en Mac."
   },
   "advantages": {

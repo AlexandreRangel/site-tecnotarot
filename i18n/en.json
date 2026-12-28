@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "EXPANDABLE DECKS COLLECTION",
     "title": "Three decks included. New worlds to collect.",
-    "subtitle": "Start with three complete decks. When you want another world, choose the deck that calls you. Additional decks can be purchased inside the app.",
+    "subtitle": "Start with three complete decks. When you want another world, choose the deck that calls you.",
+    "subtitleAdditional": "Additional decks can be purchased inside the app.",
     "tierIncluded": "Free decks included in the app",
     "tierIncludedSub": "Ready offline the moment you install Tecno Tarot.",
     "tierReleased": "Optional decks for purchase",
@@ -103,7 +104,6 @@
     "cardsCount": "78 cards",
     "previewPlay": "Preview music",
     "previewPause": "Pause preview",
-    "liveEngineTag": "Live Web Audio above",
     "appleUniversal": "On Apple devices, optional decks include universal purchase across iPhone, iPad, and Mac."
   },
   "advantages": {

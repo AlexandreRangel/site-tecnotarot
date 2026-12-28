@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "COLLECTION ÉVOLUTIVE DE JEUX DE CARTES",
     "title": "Trois jeux inclus. De nouveaux mondes à collectionner.",
-    "subtitle": "Commencez avec trois jeux complets. Quand vous souhaitez explorer un autre monde, choisissez le jeu qui vous appelle. Vous pouvez acheter des jeux supplémentaires dans l’application.",
+    "subtitle": "Commencez avec trois jeux complets. Quand vous souhaitez explorer un autre monde, choisissez le jeu qui vous appelle.",
+    "subtitleAdditional": "Vous pouvez acheter des jeux supplémentaires dans l’application.",
     "tierIncluded": "Jeux gratuits inclus dans l’application",
     "tierIncludedSub": "Disponibles hors ligne dès l’installation de Tecno Tarot.",
     "tierReleased": "Jeux optionnels à l’achat",
@@ -103,7 +104,6 @@
     "cardsCount": "78 cartes",
     "previewPlay": "Écouter un extrait",
     "previewPause": "Mettre l’extrait en pause",
-    "liveEngineTag": "Web Audio en direct ci-dessus",
     "appleUniversal": "Sur les appareils Apple, les jeux optionnels incluent l’achat universel pour iPhone, iPad et Mac."
   },
   "advantages": {

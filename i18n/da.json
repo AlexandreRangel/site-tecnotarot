@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "UDVIDELIG SAMLING AF KORTSPIL",
     "title": "Tre kortspil inkluderet. Nye verdener at samle.",
-    "subtitle": "Start med tre komplette kortspil. Når du ønsker en ny verden, kan du vælge det kortspil, der kalder på dig. Flere kortspil kan købes i appen.",
+    "subtitle": "Start med tre komplette kortspil. Når du ønsker en ny verden, kan du vælge det kortspil, der kalder på dig.",
+    "subtitleAdditional": "Flere kortspil kan købes i appen.",
     "tierIncluded": "Gratis kortspil inkluderet i appen",
     "tierIncludedSub": "Klar offline, så snart du installerer Tecno Tarot.",
     "tierReleased": "Valgfrie kortspil til køb",
@@ -103,7 +104,6 @@
     "cardsCount": "78 kort",
     "previewPlay": "Forhør musikken",
     "previewPause": "Sæt forhør på pause",
-    "liveEngineTag": "Live Web Audio ovenfor",
     "appleUniversal": "På Apple-enheder gælder køb af valgfrie kortspil på tværs af iPhone, iPad og Mac."
   },
   "advantages": {

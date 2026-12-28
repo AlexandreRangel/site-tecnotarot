@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "KOLEKSI DEK YANG BOLEH DIPERLUAS",
     "title": "Tiga dek disertakan. Dunia baharu untuk dikumpul.",
-    "subtitle": "Mulakan dengan tiga dek lengkap. Bila anda mahukan dunia lain, pilih dek yang menarik anda. Dek tambahan boleh dibeli dalam aplikasi.",
+    "subtitle": "Mulakan dengan tiga dek lengkap. Bila anda mahukan dunia lain, pilih dek yang menarik anda.",
+    "subtitleAdditional": "Dek tambahan boleh dibeli dalam aplikasi.",
     "tierIncluded": "Dek percuma disertakan dalam aplikasi",
     "tierIncludedSub": "Sedia luar talian sebaik sahaja anda memasang Tecno Tarot.",
     "tierReleased": "Dek pilihan untuk dibeli",
@@ -103,7 +104,6 @@
     "cardsCount": "78 kad",
     "previewPlay": "Dengar muzik",
     "previewPause": "Jeda pratonton",
-    "liveEngineTag": "Web Audio langsung di atas",
     "appleUniversal": "Pada peranti Apple, dek pilihan termasuk pembelian universal merentas iPhone, iPad dan Mac."
   },
   "advantages": {

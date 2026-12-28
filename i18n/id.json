@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "KOLEKSI DEK YANG BISA DITAMBAH",
     "title": "Tiga dek termasuk. Dunia baru untuk dikoleksi.",
-    "subtitle": "Mulai dengan tiga dek lengkap. Jika ingin dunia lain, pilih dek yang menarik bagi Anda. Dek tambahan dapat dibeli di dalam aplikasi.",
+    "subtitle": "Mulai dengan tiga dek lengkap. Jika ingin dunia lain, pilih dek yang menarik bagi Anda.",
+    "subtitleAdditional": "Dek tambahan dapat dibeli di dalam aplikasi.",
     "tierIncluded": "Dek gratis di dalam aplikasi",
     "tierIncludedSub": "Siap offline begitu Anda memasang Tecno Tarot.",
     "tierReleased": "Dek opsional untuk dibeli",
@@ -103,7 +104,6 @@
     "cardsCount": "78 kartu",
     "previewPlay": "Dengarkan musik",
     "previewPause": "Jeda cuplikan",
-    "liveEngineTag": "Web Audio langsung di atas",
     "appleUniversal": "Di perangkat Apple, dek opsional mendukung pembelian universal untuk iPhone, iPad, dan Mac."
   },
   "advantages": {

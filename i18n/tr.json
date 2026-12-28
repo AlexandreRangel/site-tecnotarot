@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "GENİŞLEYEBİLİR DESTE KOLEKSİYONU",
     "title": "Üç deste dahil. Koleksiyon için yeni dünyalar.",
-    "subtitle": "Üç tam deste ile başlayın. Başka bir dünya istediğinizde, sizi çağıran desteyi seçin. Ek desteler uygulama içinden satın alınabilir.",
+    "subtitle": "Üç tam deste ile başlayın. Başka bir dünya istediğinizde, sizi çağıran desteyi seçin.",
+    "subtitleAdditional": "Ek desteler uygulama içinden satın alınabilir.",
     "tierIncluded": "Uygulamada dahil ücretsiz desteler",
     "tierIncludedSub": "Tecno Tarot’u yüklediğiniz anda çevrimdışı kullanıma hazır.",
     "tierReleased": "Satın alınabilir isteğe bağlı desteler",
@@ -103,7 +104,6 @@
     "cardsCount": "78 kart",
     "previewPlay": "Müziği önizle",
     "previewPause": "Önizlemeyi duraklat",
-    "liveEngineTag": "Yukarıda canlı Web Audio",
     "appleUniversal": "Apple cihazlarında isteğe bağlı desteler, iPhone, iPad ve Mac’te evrensel satın alma içerir."
   },
   "advantages": {

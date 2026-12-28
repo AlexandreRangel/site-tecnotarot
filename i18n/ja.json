@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "広がるデッキコレクション",
     "title": "3つのデッキを収録。新しい世界を集めていく。",
-    "subtitle": "まずは3つの完全なデッキから。別の世界が欲しくなったら、心惹かれるデッキを選んでください。追加のデッキはアプリ内で購入できます。",
+    "subtitle": "まずは3つの完全なデッキから。別の世界が欲しくなったら、心惹かれるデッキを選んでください。",
+    "subtitleAdditional": "追加のデッキはアプリ内で購入できます。",
     "tierIncluded": "アプリに無料で収録されたデッキ",
     "tierIncludedSub": "Tecno Tarotをインストールした瞬間からオフラインで利用可能。",
     "tierReleased": "購入できる追加デッキ",
@@ -103,7 +104,6 @@
     "cardsCount": "78枚",
     "previewPlay": "音楽を試聴",
     "previewPause": "プレビューを一時停止",
-    "liveEngineTag": "上記でWeb Audioライブ再生",
     "appleUniversal": "Appleデバイスでは、追加デッキはiPhone・iPad・Mac間で共通購入が可能です。"
   },
   "advantages": {

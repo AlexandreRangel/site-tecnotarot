@@ -1336,11 +1336,6 @@ h3 {
   color: var(--cream-muted);
 }
 
-.deck-release-note {
-  font-size: 0.8rem;
-  color: var(--gold);
-  letter-spacing: 0.03em;
-}
 
 .deck-audio-btn {
   align-self: flex-start;
@@ -2893,10 +2888,6 @@ html[dir="rtl"] .parallax-card {
   .decks-grid .deck-tagline {
     font-size: 0.875rem;
     line-height: 1.35;
-  }
-  .decks-grid .deck-release-note {
-    font-size: 0.8rem;
-    line-height: 1.3;
   }
   .decks-grid .deck-audio-btn {
     margin-top: 0.35rem;
@@ -6620,5 +6611,19 @@ html[dir="rtl"] .presskit-lang-select,
   html[lang="uk"] #showcase .showcase-desc-two-lines > span:last-child,
   html[lang="id"] #showcase .showcase-desc-two-lines > span:last-child {
     font-size: min(0.95rem, 4.9cqw);
+  }
+}
+
+/* MYS-116b: keep the decks introduction and purchase information on separate lines */
+#decks .decks-subtitle > span {
+  display: block;
+  text-wrap: balance;
+}
+@media (min-width: 768px) {
+  #decks .section-header {
+    max-width: 100%;
+  }
+  #decks .decks-subtitle {
+    max-width: 100%;
   }
 }

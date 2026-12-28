@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "LAAJENNETTAVA KORTTIPAKKOJEN KOKOELMA",
     "title": "Kolme pakkaa sisältyy. Uusia maailmoja kerättäväksi.",
-    "subtitle": "Aloita kolmella täydellä pakalla. Kun haluat uuden maailman, valitse pakka, joka kutsuu sinua. Lisäpakkoja voi ostaa sovelluksen sisältä.",
+    "subtitle": "Aloita kolmella täydellä pakalla. Kun haluat uuden maailman, valitse pakka, joka kutsuu sinua.",
+    "subtitleAdditional": "Lisäpakkoja voi ostaa sovelluksen sisältä.",
     "tierIncluded": "Ilmaiset pakat sovelluksessa",
     "tierIncludedSub": "Käytettävissä offline heti, kun asennat Tecno Tarotin.",
     "tierReleased": "Ostettavat lisäpakat",
@@ -103,7 +104,6 @@
     "cardsCount": "78 korttia",
     "previewPlay": "Kuuntele musiikkinäyte",
     "previewPause": "Keskeytä näyte",
-    "liveEngineTag": "Web Audio livenä yllä",
     "appleUniversal": "Apple-laitteilla lisäpakkojen ostot ovat universaaleja iPhonelle, iPadille ja Macille."
   },
   "advantages": {

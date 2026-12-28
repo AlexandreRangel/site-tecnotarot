@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "UTVIDBAR SAMLING AV KORTSTOKKER",
     "title": "Tre kortstokker inkludert. Nye verdener å samle.",
-    "subtitle": "Start med tre komplette kortstokker. Når du ønsker en ny verden, velger du kortstokken som tiltaler deg. Flere kortstokker kan kjøpes i appen.",
+    "subtitle": "Start med tre komplette kortstokker. Når du ønsker en ny verden, velger du kortstokken som tiltaler deg.",
+    "subtitleAdditional": "Flere kortstokker kan kjøpes i appen.",
     "tierIncluded": "Gratis kortstokker inkludert i appen",
     "tierIncludedSub": "Klar offline straks du installerer Tecno Tarot.",
     "tierReleased": "Valgfrie kortstokker til kjøp",
@@ -103,7 +104,6 @@
     "cardsCount": "78 kort",
     "previewPlay": "Forhåndslytt musikken",
     "previewPause": "Pause forhåndslytting",
-    "liveEngineTag": "Live Web Audio ovenfor",
     "appleUniversal": "På Apple-enheter gjelder kjøp av valgfrie kortstokker på tvers av iPhone, iPad og Mac."
   },
   "advantages": {

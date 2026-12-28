@@ -73,7 +73,6 @@ window.TecnoDecks = (() => {
             ${tier === "included" ? "" : `<span class="badge ${badgeClass}">${esc(badgeLabel)}</span>`}
           </div>
           <p class="deck-tagline">${esc(tagline)}</p>
-          ${deck.generativeLive ? `<span class="deck-release-note">✦ ${esc(t("decks.liveEngineTag"))}</span>` : ""}
           ${deck.generativeLive || deck.audioPreview ? `
             <button type="button" class="deck-audio-btn" data-deck-id="${esc(deck.id)}" ${audioAttrs} aria-pressed="false" data-deck-name="${esc(name)}" aria-label="${esc(t("decks.previewPlay"))} — ${esc(name)}">
               <span class="deck-audio-icon" aria-hidden="true">▶</span><span class="deck-audio-label">${esc(t("decks.previewPlay"))}</span>

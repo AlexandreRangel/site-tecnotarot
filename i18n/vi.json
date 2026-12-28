@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "BỘ SƯU TẬP BỘ BÀI CÓ THỂ MỞ RỘNG",
     "title": "Ba bộ bài kèm theo. Thế giới mới để sưu tầm.",
-    "subtitle": "Bắt đầu với ba bộ bài đầy đủ. Khi muốn khám phá thế giới khác, hãy chọn bộ bài bạn yêu thích. Bạn có thể mua thêm bộ bài ngay trong ứng dụng.",
+    "subtitle": "Bắt đầu với ba bộ bài đầy đủ. Khi muốn khám phá thế giới khác, hãy chọn bộ bài bạn yêu thích.",
+    "subtitleAdditional": "Bạn có thể mua thêm bộ bài ngay trong ứng dụng.",
     "tierIncluded": "Bộ bài miễn phí kèm trong ứng dụng",
     "tierIncludedSub": "Sẵn sàng dùng offline ngay khi cài Tecno Tarot.",
     "tierReleased": "Bộ bài tùy chọn để mua",
@@ -103,7 +104,6 @@
     "cardsCount": "78 lá",
     "previewPlay": "Nghe thử nhạc",
     "previewPause": "Tạm dừng nghe thử",
-    "liveEngineTag": "Web Audio trực tiếp ở trên",
     "appleUniversal": "Trên thiết bị Apple, bộ bài tùy chọn mua một lần dùng chung cho iPhone, iPad và Mac."
   },
   "advantages": {

@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "COLEÇÃO EXPANSÍVEL DE BARALHOS",
     "title": "Três baralhos inclusos. Novos mundos para colecionar.",
-    "subtitle": "Comece com três baralhos completos. Quando quiser outro mundo, escolha o baralho que te chamar. Baralhos adicionais podem ser adquiridos dentro do aplicativo.",
+    "subtitle": "Comece com três baralhos completos. Quando quiser outro mundo, escolha o baralho que te chamar.",
+    "subtitleAdditional": "Baralhos adicionais podem ser adquiridos dentro do aplicativo.",
     "tierIncluded": "Baralhos gratuitos inclusos no app",
     "tierIncludedSub": "Prontos offline assim que você instala o Tecno Tarot.",
     "tierReleased": "Baralhos opcionais para compra",
@@ -103,7 +104,6 @@
     "cardsCount": "78 cartas",
     "previewPlay": "Ouvir prévia",
     "previewPause": "Pausar prévia",
-    "liveEngineTag": "Web Audio ao vivo acima",
     "appleUniversal": "Nos dispositivos Apple, baralhos opcionais têm compra universal para iPhone, iPad e Mac."
   },
   "advantages": {

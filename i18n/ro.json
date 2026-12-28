@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "COLECȚIE EXTENSIBILĂ DE SETURI DE CĂRȚI",
     "title": "Trei seturi incluse. Lumi noi de explorat.",
-    "subtitle": "Începi cu trei seturi complete. Când vrei o altă lume, alege setul care te atrage. Seturile suplimentare pot fi achiziționate din aplicație.",
+    "subtitle": "Începi cu trei seturi complete. Când vrei o altă lume, alege setul care te atrage.",
+    "subtitleAdditional": "Seturile suplimentare pot fi achiziționate din aplicație.",
     "tierIncluded": "Seturi gratuite incluse în aplicație",
     "tierIncludedSub": "Disponibile offline imediat ce instalezi Tecno Tarot.",
     "tierReleased": "Seturi opționale de cumpărat",
@@ -103,7 +104,6 @@
     "cardsCount": "78 de cărți",
     "previewPlay": "Ascultă previzualizarea",
     "previewPause": "Pune pe pauză previzualizarea",
-    "liveEngineTag": "Web Audio live mai sus",
     "appleUniversal": "Pe dispozitivele Apple, seturile opționale pot fi achiziționate universal pentru iPhone, iPad și Mac."
   },
   "advantages": {

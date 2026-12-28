@@ -93,7 +93,8 @@
   "decks": {
     "eyebrow": "BŐVÍTHETŐ PAKLIGYŰJTEMÉNY",
     "title": "Három pakli jár hozzá. Új világok gyűjtésre.",
-    "subtitle": "Kezdd három teljes paklival. Ha másik világra vágysz, válaszd azt a paklit, amelyik megszólít. További paklikat az alkalmazáson belül vásárolhatsz.",
+    "subtitle": "Kezdd három teljes paklival. Ha másik világra vágysz, válaszd azt a paklit, amelyik megszólít.",
+    "subtitleAdditional": "További paklikat az alkalmazáson belül vásárolhatsz.",
     "tierIncluded": "Ingyenes paklik az alkalmazásban",
     "tierIncludedSub": "Azonnal offline használható, amint telepíted a Tecno Tarot-ot.",
     "tierReleased": "Választható, megvásárolható paklik",
@@ -103,7 +104,6 @@
     "cardsCount": "78 lap",
     "previewPlay": "Zenei előzetes",
     "previewPause": "Előzetes szüneteltetése",
-    "liveEngineTag": "Élő Web Audio fentebb",
     "appleUniversal": "Apple eszközökön a választható paklik univerzális vásárlással érhetők el iPhone-on, iPaden és Macen."
   },
   "advantages": {
