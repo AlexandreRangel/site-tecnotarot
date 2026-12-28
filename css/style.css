@@ -6563,3 +6563,62 @@ html[dir="rtl"] .presskit-lang-select,
     padding-inline: 1.85rem;
   }
 }
+
+/* MYS-116: center the music section and its playback controls */
+#sound .section-header {
+  margin-inline: auto;
+  text-align: center;
+}
+#sound .section-header h2 {
+  text-align: center;
+}
+#sound .section-header .section-subtitle {
+  margin-inline: auto;
+  text-align: center;
+}
+#sound .sound-player {
+  justify-content: center;
+}
+#sound .sound-player .audio-controls-row {
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+}
+#sound .sound-player .gen-play-row {
+  justify-content: center;
+  margin-inline: auto;
+}
+#sound .sound-player .audio-controls-row .volume-wrap {
+  align-self: center;
+  justify-content: center;
+  margin-inline: auto;
+  max-width: 100%;
+}
+
+/* MYS-116: deck name and included-deck description on two centered lines */
+#showcase .showcase-meta {
+  width: 100%;
+}
+#showcase .showcase-desc-two-lines {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  text-align: center;
+  line-height: 1.45;
+}
+#showcase .showcase-desc-two-lines > span {
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#showcase .showcase-meta {
+  container-type: inline-size;
+}
+@media (max-width: 760px) {
+  html[lang="ru"] #showcase .showcase-desc-two-lines > span:last-child,
+  html[lang="uk"] #showcase .showcase-desc-two-lines > span:last-child,
+  html[lang="id"] #showcase .showcase-desc-two-lines > span:last-child {
+    font-size: min(0.95rem, 4.9cqw);
+  }
+}
