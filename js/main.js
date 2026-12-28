@@ -93,6 +93,44 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // To announce macOS, change its anchor to data-status="available-now" in index.html
     // and rebuild the 30 localized pages. Keep "coming-soon" until Alexandre approves.
+    // MYS-105c: 12 sparkles (3 aquamarine, 3 blue, 3 green, 3 gold) that move to a new spot on the
+    // tight perimeter of the status text whenever their cycle ends while invisible.
+    const sparkleTones = ["aqua", "blue", "green", "yellow", "aqua", "green", "blue", "aqua", "yellow", "green", "yellow", "blue"];
+    const sparkleReduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    const sparkleRand = (min, max) => min + Math.random() * (max - min);
+    const sparkleCandidate = (w, h) => {
+      const r = Math.random();
+      if (r < 0.42) return { x: sparkleRand(0.02, 0.98) * w, y: sparkleRand(-2, 1) };
+      if (r < 0.84) return { x: sparkleRand(0.02, 0.98) * w, y: h + sparkleRand(-1, 2) };
+      const left = Math.random() < 0.5;
+      return { x: left ? sparkleRand(-4, -1) : w + sparkleRand(1, 4), y: sparkleRand(0.15, 0.85) * h };
+    };
+    const placeSparkle = (svg, wrap, relocate) => {
+      const w = wrap.clientWidth || 100;
+      const h = wrap.clientHeight || 14;
+      const others = [...wrap.children].filter((el) => el !== svg && el.dataset.sx !== undefined)
+        .map((el) => ({ x: parseFloat(el.dataset.sx), y: parseFloat(el.dataset.sy) }));
+      const nearest = (c) => others.reduce((m, o) => Math.min(m, Math.hypot(c.x - o.x, c.y - o.y)), Infinity);
+      const minDist = Math.max(9, Math.min(16, w * 0.12));
+      let best = null;
+      let bestD = -1;
+      for (let t = 0; t < 30; t++) {
+        const c = sparkleCandidate(w, h);
+        const d = nearest(c);
+        if (d >= minDist) { best = c; break; }
+        if (d > bestD) { bestD = d; best = c; }
+      }
+      svg.dataset.sx = best.x.toFixed(2);
+      svg.dataset.sy = best.y.toFixed(2);
+      svg.style.left = best.x.toFixed(2) + "px";
+      svg.style.top = best.y.toFixed(2) + "px";
+      const size = sparkleRand(4, 6.5).toFixed(2) + "px";
+      svg.style.width = size;
+      svg.style.height = size;
+      if (relocate || !svg.style.getPropertyValue("--sparkle-duration")) {
+        svg.style.setProperty("--sparkle-duration", sparkleRand(1.8, 3.0).toFixed(2) + "s");
+      }
+    };
     const decorateDownloadStatus = (status) => {
       const available = status.classList.contains("is-available-now");
       const existing = status.querySelector(":scope > .dl-sparkles");
@@ -109,9 +147,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         const svg = document.createElementNS(ns, "svg");
         svg.setAttribute("viewBox", "0 0 12 12");
         svg.setAttribute("focusable", "false");
-        // MYS-105b: 12 sparkles, 3 each of aquamarine, blue-leaning, green-leaning and gold, interleaved around the text.
-        const tone = ["aqua", "blue", "green", "yellow", "aqua", "green", "blue", "aqua", "yellow", "green", "yellow", "blue"][i];
-        svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + tone);
+        svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + sparkleTones[i]);
+        svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 3)).toFixed(2) + "s");
         const path = document.createElementNS(ns, "path");
         path.setAttribute("d", "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z");
         path.setAttribute("fill", "currentColor");
@@ -119,6 +156,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         wrap.appendChild(svg);
       }
       status.appendChild(wrap);
+      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
+      wrap.addEventListener("animationiteration", (event) => {
+        if (sparkleReduceMotion && sparkleReduceMotion.matches) return;
+        const svg = event.target;
+        if (!svg || !svg.classList || !svg.classList.contains("dl-sparkle")) return;
+        if (event.animationName && event.animationName !== "dl-available-sparkle") return;
+        placeSparkle(svg, wrap, true);
+      });
     };
     const applyDownloadStatus = () => {
       dlButtons.forEach((btn) => {
