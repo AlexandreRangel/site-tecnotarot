@@ -60,6 +60,8 @@ window.TecnoAudio = (() => {
   const previewAudio = new Audio();
   previewAudio.preload = "none";
   let activePreviewBtn = null;
+  let activePreviewSrc = null;
+  let previewSessionId = 0;
 
   const reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
@@ -921,6 +923,20 @@ window.TecnoAudio = (() => {
       heroBtn.classList.toggle("is-playing", playing);
       heroBtn.classList.toggle("is-loading", loading);
     }
+
+    // Bauhaus deck card button(s): same engine, same state
+    const deckLabel = playing ? t("decks.previewPause") : t("decks.previewPlay");
+    const deckIcon = playing ? "❚❚" : loading ? "…" : "▶";
+    document.querySelectorAll('.deck-audio-btn[data-audio-mode="generative"]').forEach((deckBtn) => {
+      deckBtn.classList.toggle("playing", playing);
+      deckBtn.classList.toggle("is-playing", playing);
+      deckBtn.classList.toggle("is-loading", loading);
+      deckBtn.setAttribute("aria-pressed", String(playing));
+      deckBtn.setAttribute("aria-busy", String(loading));
+      setPreviewLabel(deckBtn, deckIcon, deckLabel);
+      const deckName = deckBtn.getAttribute("data-deck-name");
+      if (deckName) deckBtn.setAttribute("aria-label", `${deckLabel} — ${deckName}`);
+    });
   }
 
   async function startGenerative() {
@@ -1049,22 +1065,54 @@ window.TecnoAudio = (() => {
     btnEl.appendChild(tx);
   }
 
+  function normalizePreviewSrc(src) {
+    return src && !src.startsWith("/") && !/^https?:/.test(src) ? "/" + src : src;
+  }
+
+  function setPreviewBtnState(btnEl, active) {
+    const key = active ? "decks.previewPause" : "decks.previewPlay";
+    const label = window.TecnoI18n ? window.TecnoI18n.t(key) : active ? "Pause preview" : "Preview music";
+    btnEl.classList.toggle("playing", active);
+    btnEl.setAttribute("aria-pressed", String(active));
+    setPreviewLabel(btnEl, active ? "❚❚" : "▶", label);
+    const deckName = btnEl.getAttribute("data-deck-name");
+    if (deckName) btnEl.setAttribute("aria-label", `${label} — ${deckName}`);
+  }
+
+  // Rebinds the active preview to its button after the deck catalog is re-rendered (language change)
+  function syncPreviewUi() {
+    if (!activePreviewSrc) return;
+    const match = Array.from(document.querySelectorAll(".deck-audio-btn[data-audio]"))
+      .find((b) => normalizePreviewSrc(b.getAttribute("data-audio")) === activePreviewSrc);
+    if (match) activePreviewBtn = match;
+    if (activePreviewBtn) setPreviewBtnState(activePreviewBtn, true);
+  }
+
+  function syncUi() {
+    updateGenUi();
+    syncPreviewUi();
+  }
+
+  function syncPreviewVolume() {
+    const volSlider = document.getElementById("audio-volume");
+    previewAudio.volume = volSlider ? clamp(parseFloat(volSlider.value), 0, 1) : 0.5;
+  }
+
   function stopPreview() {
+    previewSessionId++; // invalidates any play() still pending
     previewAudio.pause();
     previewAudio.currentTime = 0;
+    activePreviewSrc = null;
     if (activePreviewBtn) {
-      activePreviewBtn.classList.remove("playing");
-      activePreviewBtn.setAttribute("aria-pressed", "false");
-      const label = window.TecnoI18n ? window.TecnoI18n.t("decks.previewPlay") : "Preview music";
-      setPreviewLabel(activePreviewBtn, "▶", label);
-      const dn = activePreviewBtn.getAttribute("data-deck-name");
-      if (dn) activePreviewBtn.setAttribute("aria-label", `${label} — ${dn}`);
+      setPreviewBtnState(activePreviewBtn, false);
       activePreviewBtn = null;
     }
   }
 
   function togglePreview(src, btnEl) {
-    if (activePreviewBtn === btnEl && !previewAudio.paused) {
+    const nextSrc = normalizePreviewSrc(src);
+    if (!nextSrc) return;
+    if (activePreviewSrc === nextSrc && !previewAudio.paused) {
       stopPreview();
       return;
     }
@@ -1072,19 +1120,19 @@ window.TecnoAudio = (() => {
     muteHeroVideo();
     stopPreview();
 
+    const sid = ++previewSessionId;
     activePreviewBtn = btnEl;
-    previewAudio.src = src && !src.startsWith("/") && !/^https?:/.test(src) ? "/" + src : src;
-    previewAudio.play().catch(() => {});
+    activePreviewSrc = nextSrc;
+    syncPreviewVolume();
+    previewAudio.src = nextSrc;
+    previewAudio.play().catch(() => {
+      if (sid === previewSessionId) stopPreview();
+    });
     if (typeof gtag === "function") {
       const deck = (String(src).split("/").pop() || "").replace(/\.[a-z0-9]+$/i, "") || "unknown";
       gtag("event", "audio_play", { deck, engine: "preview" });
     }
-    btnEl.classList.add("playing");
-    btnEl.setAttribute("aria-pressed", "true");
-    const label = window.TecnoI18n ? window.TecnoI18n.t("decks.previewPause") : "Pause preview";
-    setPreviewLabel(btnEl, "❚❚", label);
-    const deckName = btnEl.getAttribute("data-deck-name");
-    if (deckName) btnEl.setAttribute("aria-label", `${label} — ${deckName}`);
+    setPreviewBtnState(btnEl, true);
   }
 
   function muteHeroVideo() {
@@ -1259,14 +1307,24 @@ window.TecnoAudio = (() => {
     if (heroBtn) heroBtn.addEventListener("click", toggleGenerative);
     if (volSlider) {
       volSlider.addEventListener("input", () => {
+        syncPreviewVolume();
         if (userVolumeGain && ctx) {
           userVolumeGain.gain.setTargetAtTime(parseFloat(volSlider.value), ctx.currentTime, 0.05);
         }
       });
     }
     previewAudio.addEventListener("ended", stopPreview);
-    window.addEventListener("tecnotarot:langchange", updateGenUi);
-    updateGenUi();
+    // If the hero video is ever unmuted, it becomes the only audio source
+    const heroVideo = document.getElementById("hero-logo-video");
+    if (heroVideo) {
+      heroVideo.addEventListener("volumechange", () => {
+        if (heroVideo.muted) return;
+        stopGenerative();
+        stopPreview();
+      });
+    }
+    window.addEventListener("tecnotarot:langchange", syncUi);
+    syncUi();
     startVisualizers();
   }
 
@@ -1279,9 +1337,11 @@ window.TecnoAudio = (() => {
       loadedSamples: buffers.size,
       totalDaySamples: daySampleFiles.size,
       audioState: ctx ? ctx.state : "uninitialized",
-      activeVoices
+      activeVoices,
+      previewPlaying: Boolean(activePreviewSrc) && !previewAudio.paused,
+      activePreviewSrc
     };
   }
 
-  return { init, togglePreview, stopPreview, stopGenerative, toggleGenerative, getState };
+  return { init, togglePreview, stopPreview, stopGenerative, toggleGenerative, syncUi, getState };
 })();

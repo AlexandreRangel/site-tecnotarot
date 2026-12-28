@@ -57,6 +57,10 @@ window.TecnoDecks = (() => {
     const isCarousel = Boolean(CAROUSEL_DECKS[deck.id]);
     const carousel = isCarousel ? ` deck-carousel" data-carousel-deck="${esc(deck.id)}" data-carousel-lang="${esc(carouselLang(lang))}` : "";
     const initialSrc = isCarousel ? carouselSrc(deck.id, 0, lang) : assetUrl(deck.thumb);
+    // Bauhaus plays the live Web Audio engine; every other deck plays its static preview file.
+    const audioAttrs = deck.generativeLive
+      ? 'data-audio-mode="generative"'
+      : `data-audio-mode="preview" data-audio="${esc(assetUrl(deck.audioPreview || ""))}"`;
 
     return `
       <article class="deck-card tier-${tier}">
@@ -70,8 +74,8 @@ window.TecnoDecks = (() => {
           </div>
           <p class="deck-tagline">${esc(tagline)}</p>
           ${deck.generativeLive ? `<span class="deck-release-note">✦ ${esc(t("decks.liveEngineTag"))}</span>` : ""}
-          ${deck.audioPreview ? `
-            <button type="button" class="deck-audio-btn" data-audio="${esc(assetUrl(deck.audioPreview))}" aria-pressed="false" data-deck-name="${esc(name)}" aria-label="${esc(t("decks.previewPlay"))} — ${esc(name)}">
+          ${deck.generativeLive || deck.audioPreview ? `
+            <button type="button" class="deck-audio-btn" data-deck-id="${esc(deck.id)}" ${audioAttrs} aria-pressed="false" data-deck-name="${esc(name)}" aria-label="${esc(t("decks.previewPlay"))} — ${esc(name)}">
               <span class="deck-audio-icon" aria-hidden="true">▶</span><span class="deck-audio-label">${esc(t("decks.previewPlay"))}</span>
             </button>
           ` : ""}
@@ -317,13 +321,18 @@ window.TecnoDecks = (() => {
 
     root.querySelectorAll(".deck-audio-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (window.TecnoAudio) {
+        if (!window.TecnoAudio) return;
+        if (btn.getAttribute("data-audio-mode") === "generative") {
+          window.TecnoAudio.toggleGenerative();
+        } else {
           window.TecnoAudio.togglePreview(btn.getAttribute("data-audio"), btn);
         }
       });
     });
 
     setupCarousels(root);
+    // New buttons must show the real playback state (e.g. language change while music plays)
+    if (window.TecnoAudio && window.TecnoAudio.syncUi) window.TecnoAudio.syncUi();
   }
 
   async function init() {
