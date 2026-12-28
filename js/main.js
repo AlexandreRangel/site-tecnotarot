@@ -1,9 +1,12 @@
 // MYS-119 download counts: start
+// The single launch instant of the site: 01/01/2027 00:00:00 BRT (2027-01-01T03:00:00Z),
+// the same as RELEASE_AT in the tecnotarot-downloads Worker.
+const LAUNCH_AT = Date.UTC(2027, 0, 1, 3, 0, 0);
+
 // Discreet per-platform download counts (downloads only, never sales). Fetched once on load, then
 // just after each turn of the hour (the dashboard syncs at HH:58/HH:59). No short polling.
 function createDownloadCounts({ win, doc, buttons, translate, getLang, addSparkles }) {
   const URL_TOTALS = "https://downloads.tecnotarot.com/api/public-totals";
-  const RELEASE_AT = Date.UTC(2027, 0, 1, 3, 0, 0);
   const HOUR = 3600000;
   const MARGIN = 5000; // HH:00:05
   const HOLD_MS = 7000;
@@ -98,7 +101,7 @@ function createDownloadCounts({ win, doc, buttons, translate, getLang, addSparkl
   const nextCheck = (now) => {
     const nextHour = Math.floor((now - MARGIN) / HOUR) * HOUR + HOUR + MARGIN;
     // Before launch there is nothing to show: wait for the launch moment.
-    return now < RELEASE_AT && !(counts && counts.released) ? Math.max(nextHour, RELEASE_AT + MARGIN) : nextHour;
+    return now < LAUNCH_AT && !(counts && counts.released) ? Math.max(nextHour, LAUNCH_AT + MARGIN) : nextHour;
   };
 
   const schedule = () => {
@@ -135,6 +138,66 @@ function createDownloadCounts({ win, doc, buttons, translate, getLang, addSparkl
 }
 // MYS-119 download counts: end
 
+// Launch gate. Before LAUNCH_AT, download buttons and the post-draw call lead to the email signup;
+// from it, they lead to the app download (data-release-href on the badge, when it has one).
+function setLaunchText(el, key) {
+  el.setAttribute("data-i18n", key);
+  const v = window.TecnoI18n ? window.TecnoI18n.t(key) : null;
+  if (typeof v === "string" && v !== key && el.textContent !== v) el.textContent = v;
+}
+
+function applyLaunchMode() {
+  const before = Date.now() < LAUNCH_AT;
+  document.documentElement.classList.toggle("is-before-launch", before);
+  document.documentElement.classList.toggle("is-launched", !before);
+  document.querySelectorAll(".dl-platform[data-platform]").forEach((btn) => {
+    if (before) {
+      btn.setAttribute("href", "#waitlist");
+      btn.setAttribute("data-open-waitlist", "");
+    } else {
+      btn.removeAttribute("data-open-waitlist");
+      // Until a badge has its release link, keep the visitor on the download panel.
+      const release = btn.getAttribute("data-release-href");
+      if (release) btn.setAttribute("href", release);
+      else if ((btn.getAttribute("href") || "") === "#waitlist") btn.setAttribute("href", "#downloads");
+    }
+  });
+  const cta = document.getElementById("daily-download-cta");
+  if (cta) {
+    if (before) {
+      cta.setAttribute("href", "#waitlist");
+      cta.setAttribute("data-open-waitlist", "");
+      setLaunchText(cta, "daily.signupCtaButton");
+    } else {
+      cta.removeAttribute("data-open-waitlist");
+      cta.setAttribute("href", "#downloads");
+      setLaunchText(cta, "daily.teaserCtaButton");
+    }
+  }
+}
+
+// Unlocks an open page at the launch moment, without a reload.
+function watchLaunch() {
+  let timer = null;
+  const check = () => {
+    clearTimeout(timer);
+    applyLaunchMode();
+    const left = LAUNCH_AT - Date.now();
+    // Short steps: a single long timer can drift while the device sleeps.
+    if (left > 0) timer = setTimeout(check, Math.min(left, 30000));
+  };
+  check();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "hidden") check();
+  });
+  window.addEventListener("pageshow", check);
+  window.addEventListener("focus", check);
+  window.addEventListener("tecnotarot:langchange", applyLaunchMode);
+  // Capture phase: the link is brought up to date before it is followed or copied.
+  ["click", "auxclick", "contextmenu"].forEach((type) => document.addEventListener(type, applyLaunchMode, true));
+}
+watchLaunch(); // deferred script: the DOM is ready, and this must not wait for any fetch
+
 // Bootstrap, Hero Particle Logo Video (play/pause + reduced motion), Mobile Nav, Download tiles focus
 document.addEventListener("DOMContentLoaded", async () => {
   if (window.TecnoI18n) await window.TecnoI18n.init();
@@ -149,49 +212,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     return typeof v === "string" && v !== key ? v : fallback;
   };
 
-  // Launch moment: January 1st, 2027, 00:00 UTC. Before it, download buttons and the
-  // post-draw call lead to the email signup; from it, they lead to the app download.
-  const LAUNCH_AT = Date.UTC(2027, 0, 1, 0, 0, 0);
-  const beforeLaunch = () => Date.now() < LAUNCH_AT;
-
-  const setLaunchText = (el, key) => {
-    if (!el) return;
-    el.setAttribute("data-i18n", key);
-    const v = window.TecnoI18n ? window.TecnoI18n.t(key) : null;
-    if (typeof v === "string" && v !== key) el.textContent = v;
-  };
-
-  const applyLaunchMode = () => {
-    const before = beforeLaunch();
-    document.documentElement.classList.toggle("is-before-launch", before);
-    document.documentElement.classList.toggle("is-launched", !before);
-    document.querySelectorAll(".dl-platform[data-platform]").forEach((btn) => {
-      if (before) {
-        btn.setAttribute("href", "#waitlist");
-        btn.setAttribute("data-open-waitlist", "");
-      } else {
-        btn.removeAttribute("data-open-waitlist");
-        // Store URLs are filled in at launch. Until a badge has its store link,
-        // keep the visitor on the download panel instead of the signup.
-        if ((btn.getAttribute("href") || "") === "#waitlist") btn.setAttribute("href", "#downloads");
-      }
-    });
-    const cta = document.getElementById("daily-download-cta");
-    if (cta) {
-      if (before) {
-        cta.setAttribute("href", "#waitlist");
-        cta.setAttribute("data-open-waitlist", "");
-        setLaunchText(cta, "daily.signupCtaButton");
-      } else {
-        cta.removeAttribute("data-open-waitlist");
-        cta.setAttribute("href", "#downloads");
-        setLaunchText(cta, "daily.teaserCtaButton");
-      }
-    }
-  };
-
-  applyLaunchMode();
-  window.addEventListener("tecnotarot:langchange", applyLaunchMode);
   // Hero download panel: detect the visitor's platform without highlighting it; track platform clicks (no personal data)
   const dlButtons = Array.from(document.querySelectorAll(".dl-platform[data-platform]"));
   if (dlButtons.length) {
@@ -721,7 +741,7 @@ function scrollToDownloadPanel() {
 document.addEventListener("click", (e) => {
   const link = e.target instanceof Element ? e.target.closest('a[data-open-waitlist][href="#waitlist"]') : null;
   if (!link) return;
-  if (Date.now() >= Date.UTC(2027, 0, 1, 0, 0, 0) && (link.classList.contains("dl-platform") || link.id === "daily-download-cta")) {
+  if (Date.now() >= LAUNCH_AT && (link.classList.contains("dl-platform") || link.id === "daily-download-cta")) {
     e.preventDefault();
     scrollToDownloadPanel();
     return;
@@ -734,7 +754,7 @@ document.addEventListener("click", (e) => {
 
 // From launch day, the post-draw call scrolls to the download panel.
 document.addEventListener("click", (e) => {
-  if (Date.now() < Date.UTC(2027, 0, 1, 0, 0, 0)) return;
+  if (Date.now() < LAUNCH_AT) return;
   const link = e.target instanceof Element ? e.target.closest("#daily-download-cta") : null;
   if (!link || link.hasAttribute("data-open-waitlist")) return;
   const href = link.getAttribute("href") || "";
