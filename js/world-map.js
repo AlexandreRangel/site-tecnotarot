@@ -537,6 +537,7 @@ window.TecnoWorldMap = (() => {
         detail.classList.remove("world-lang-prompt-new", "world-detail-whats-new");
         detail.textContent = t("world.hint");
       }
+      scheduleLabels();
       return;
     }
     detail.classList.remove("world-lang-prompt-new", "world-detail-whats-new");
@@ -553,6 +554,7 @@ window.TecnoWorldMap = (() => {
     rest.textContent = ` · ${fmt(countries)} ${unit(countries, "countriesLabel")} · ${fmt(visits)} ${unit(visits, "visitsLabel")}`;
     detail.appendChild(rest);
     if (pinned) detail.dataset.pinned = code; else if (!preview) delete detail.dataset.pinned;
+    scheduleLabels();
   }
 
   // Info line under the map (fixed reserved height -> no layout shift).
@@ -581,10 +583,14 @@ window.TecnoWorldMap = (() => {
     setActive(pinned, true);
   }
 
-  // Native hover tooltip (28/12/2026, Alexandre): resting the pointer on a country used to show the
-  // browser tooltip "World map" (the <title> of the outer <svg>) for every country. Now each country
-  // <path> carries its own <title> with the same country name the hint line under the map shows
-  // (data-name), and the outer <svg> has no <title>, so neither a country nor the ocean shows "World map".
+  // Hover tooltip + selection labels (28/12/2026, Alexandre, follow-up to the "World map" tooltip fix):
+  // - Desktop hover: a custom floating tooltip with the country name (same name as the hint line under the
+  //   map), offset a little to the right and below the pointer (+14 / +16 px) and clamped inside the map.
+  //   The native <title> tooltip cannot be offset, so no country <path> and no <svg> carries a <title>;
+  //   each country keeps its name in aria-label and the <svg> keeps aria-label="World map".
+  // - Click/tap on a country, or choosing a language, highlights the countries of that language (hatch)
+  //   and shows a compact name label on each highlighted country, placed without overlaps (iterative
+  //   relaxation + clamp inside the map) with a subtle leader line when a label had to move away.
   function countryTipName(p) {
     return p.getAttribute("data-name") || p.getAttribute("data-iso") || "";
   }
@@ -592,20 +598,272 @@ window.TecnoWorldMap = (() => {
   function applyCountryTooltips() {
     const svg = svgEl();
     if (!svg) return;
-    svg.querySelectorAll(":scope > title").forEach((el) => el.remove());
+    svg.querySelectorAll("title").forEach((el) => el.remove());
     if (svg.hasAttribute("title")) svg.removeAttribute("title");
     svg.querySelectorAll(".world-countries path").forEach((p) => {
-      let tip = null;
-      for (const child of p.children) {
-        if (child.nodeName.toLowerCase() === "title") { tip = child; break; }
-      }
-      if (!tip) {
-        tip = document.createElementNS(SVG_NS, "title");
-        p.insertBefore(tip, p.firstChild);
-      }
       const name = countryTipName(p);
-      if (tip.textContent !== name) tip.textContent = name;
+      if (p.getAttribute("aria-label") !== name) p.setAttribute("aria-label", name);
+      if (p.hasAttribute("title")) p.removeAttribute("title");
     });
+    ensureMapOverlays();
+  }
+
+  let hoverTip = null;
+  let labelsLayer = null;
+  let leadersSvg = null;
+  let hoverIso = null;
+
+  function ensureMapOverlays() {
+    if (!mapWrap) return;
+    if (!leadersSvg || !leadersSvg.isConnected) {
+      leadersSvg = document.createElementNS(SVG_NS, "svg");
+      leadersSvg.setAttribute("class", "world-country-leaders");
+      leadersSvg.setAttribute("aria-hidden", "true");
+      leadersSvg.setAttribute("focusable", "false");
+      mapWrap.appendChild(leadersSvg);
+    }
+    if (!labelsLayer || !labelsLayer.isConnected) {
+      labelsLayer = document.createElement("div");
+      labelsLayer.className = "world-country-labels";
+      labelsLayer.setAttribute("aria-hidden", "true");
+      mapWrap.appendChild(labelsLayer);
+    }
+    if (!hoverTip || !hoverTip.isConnected) {
+      hoverTip = document.createElement("div");
+      hoverTip.className = "world-hover-tip";
+      hoverTip.setAttribute("aria-hidden", "true");
+      hoverTip.hidden = true;
+      mapWrap.appendChild(hoverTip);
+    }
+    if (!mapWrap.dataset.labelsObserved && typeof ResizeObserver === "function") {
+      mapWrap.dataset.labelsObserved = "1";
+      let lastW = 0, lastH = 0;
+      new ResizeObserver(() => {
+        const w = mapWrap.clientWidth, h = mapWrap.clientHeight;
+        if (w === lastW && h === lastH) return;
+        lastW = w; lastH = h;
+        scheduleLabels();
+      }).observe(mapWrap);
+    }
+  }
+
+  const TIP_DX = 14;
+  const TIP_DY = 16;
+  function hideHoverTip() {
+    hoverIso = null;
+    if (hoverTip) hoverTip.hidden = true;
+  }
+  function moveHoverTip(e, p) {
+    if (!hoverTip || !mapWrap) return;
+    const iso = p.getAttribute("data-iso");
+    // A highlighted country that already shows its own label does not need the tooltip as well.
+    if (labelsLayer && labelsLayer.querySelector('.world-country-label[data-iso="' + iso + '"]')) {
+      hideHoverTip();
+      return;
+    }
+    const name = countryTipName(p);
+    if (hoverTip.textContent !== name) hoverTip.textContent = name;
+    hoverTip.hidden = false;
+    hoverIso = iso;
+    const rect = mapWrap.getBoundingClientRect();
+    const tw = hoverTip.offsetWidth, th = hoverTip.offsetHeight;
+    const px = e.clientX - rect.left, py = e.clientY - rect.top;
+    let x = px + TIP_DX, y = py + TIP_DY;
+    if (x + tw > rect.width - 2) x = px - TIP_DX - tw;      // flip to the left near the right edge
+    if (y + th > rect.height - 2) y = py - TIP_DY + 4 - th;  // flip above near the bottom edge
+    x = Math.max(2, Math.min(x, rect.width - tw - 2));
+    y = Math.max(2, Math.min(y, rect.height - th - 2));
+    hoverTip.style.transform = "translate(" + Math.round(x) + "px, " + Math.round(y) + "px)";
+  }
+
+  // --- Selection labels ---
+  function pinnedIsos() {
+    const pinned = (detail && detail.dataset.pinned) || "";
+    if (!pinned) return [];
+    let code = pinned;
+    if (pinned.startsWith("country:")) {
+      const iso0 = pinned.slice(8);
+      const langs = langsForCountry(iso0);
+      code = langs.length ? langs[0] : null;
+      if (!code) return [iso0];
+    }
+    const geo = LANG_GEO[code];
+    return geo ? geo.iso.slice() : [];
+  }
+
+  // Visual anchor of a country in SVG user units: centroid of its largest polygon (shoelace),
+  // falling back to the bounding-box centre.
+  function pathAnchor(p) {
+    const d = p.getAttribute("d") || "";
+    let best = null;
+    d.split(/(?=M)/).forEach((sub) => {
+      const nums = sub.match(/-?\d*\.?\d+(?:e-?\d+)?/g);
+      if (!nums || nums.length < 6) return;
+      const pts = [];
+      for (let i = 0; i + 1 < nums.length; i += 2) pts.push([+nums[i], +nums[i + 1]]);
+      let a = 0, cx = 0, cy = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const [x0, y0] = pts[i];
+        const [x1, y1] = pts[(i + 1) % pts.length];
+        const c = x0 * y1 - x1 * y0;
+        a += c; cx += (x0 + x1) * c; cy += (y0 + y1) * c;
+      }
+      a /= 2;
+      let cand;
+      if (Math.abs(a) > 1e-3) cand = { x: cx / (6 * a), y: cy / (6 * a), area: Math.abs(a) };
+      else {
+        const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+        cand = { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2, area: 0 };
+      }
+      if (!best || cand.area > best.area) best = cand;
+    });
+    if (best && best.area > 0) return best;
+    try {
+      const b = p.getBBox();
+      return { x: b.x + b.width / 2, y: b.y + b.height / 2, area: b.width * b.height };
+    } catch { return best || { x: 0, y: 0, area: 0 }; }
+  }
+
+  let labelsRaf = 0;
+  function scheduleLabels() {
+    if (labelsRaf) return;
+    labelsRaf = requestAnimationFrame(() => { labelsRaf = 0; updateCountryLabels(); });
+  }
+
+  function clearCountryLabels() {
+    if (labelsLayer) labelsLayer.innerHTML = "";
+    if (leadersSvg) leadersSvg.innerHTML = "";
+  }
+
+  function updateCountryLabels() {
+    const svg = svgEl();
+    if (!svg || !mapWrap) return;
+    ensureMapOverlays();
+    const isos = tl ? [] : pinnedIsos();
+    if (!isos.length || !mapWrap.clientWidth) { clearCountryLabels(); return; }
+    const ctm = svg.getScreenCTM();
+    if (!ctm) { clearCountryLabels(); return; }
+    const rect = mapWrap.getBoundingClientRect();
+    const W = rect.width, H = rect.height;
+    const items = [];
+    isos.forEach((iso) => {
+      const p = svg.querySelector('.world-countries path[data-iso="' + iso + '"]');
+      if (!p) return;
+      const a = pathAnchor(p);
+      const pt = new DOMPoint(a.x, a.y).matrixTransform(ctm);
+      items.push({ iso, name: countryTipName(p), ax: pt.x - rect.left, ay: pt.y - rect.top, area: a.area });
+    });
+    if (!items.length) { clearCountryLabels(); return; }
+
+    labelsLayer.innerHTML = "";
+    items.forEach((it) => {
+      const el = document.createElement("span");
+      el.className = "world-country-label";
+      el.dataset.iso = it.iso;
+      el.textContent = it.name;
+      labelsLayer.appendChild(el);
+      it.el = el;
+    });
+    items.forEach((it) => {
+      it.w = it.el.offsetWidth;
+      it.h = it.el.offsetHeight;
+      it.x = it.ax;
+      it.y = it.ay;
+    });
+
+    const pad = 2;
+    const gap = 3;
+    const clamp = (it) => {
+      it.x = Math.max(pad + it.w / 2, Math.min(it.x, W - pad - it.w / 2));
+      it.y = Math.max(pad + it.h / 2, Math.min(it.y, H - pad - it.h / 2));
+    };
+    items.forEach(clamp);
+    const overlaps = (a, b) =>
+      Math.abs(a.x - b.x) < (a.w + b.w) / 2 + gap && Math.abs(a.y - b.y) < (a.h + b.h) / 2 + gap;
+
+    for (let iter = 0; iter < 400; iter++) {
+      let moved = false;
+      for (let i = 0; i < items.length; i++) {
+        for (let j = i + 1; j < items.length; j++) {
+          const a = items[i], b = items[j];
+          if (!overlaps(a, b)) continue;
+          moved = true;
+          let dx = b.x - a.x, dy = b.y - a.y;
+          if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) { dy = (i % 2 ? 1 : -1) * 0.5; dx = 0.3; }
+          const ox = (a.w + b.w) / 2 + gap - Math.abs(dx);
+          const oy = (a.h + b.h) / 2 + gap - Math.abs(dy);
+          if (oy <= ox) {
+            const push = oy / 2 + 0.05;
+            const dir = dy >= 0 ? 1 : -1;
+            a.y -= dir * push; b.y += dir * push;
+          } else {
+            const push = ox / 2 + 0.05;
+            const dir = dx >= 0 ? 1 : -1;
+            a.x -= dir * push; b.x += dir * push;
+          }
+          clamp(a); clamp(b);
+        }
+      }
+      if (iter % 4 === 3) {
+        items.forEach((it) => {
+          const ox = it.x, oy = it.y;
+          it.x += (it.ax - it.x) * 0.08;
+          it.y += (it.ay - it.y) * 0.08;
+          clamp(it);
+          if (items.some((o) => o !== it && overlaps(it, o))) { it.x = ox; it.y = oy; }
+        });
+      }
+      if (!moved && iter > 8) break;
+    }
+
+    // Last resort (very crowded small screens): radial candidate positions around the anchor.
+    const stillOverlapping = (it) => items.some((o) => o !== it && overlaps(it, o));
+    for (let pass = 0; pass < 3; pass++) {
+      let any = false;
+      items.forEach((it) => {
+        if (!stillOverlapping(it)) return;
+        any = true;
+        const ox = it.x, oy = it.y;
+        let bestPos = null;
+        for (let r = 6; r <= Math.max(W, H) && !bestPos; r += 5) {
+          for (let k = 0; k < 24; k++) {
+            const ang = (k / 24) * Math.PI * 2;
+            it.x = it.ax + Math.cos(ang) * r;
+            it.y = it.ay + Math.sin(ang) * r;
+            clamp(it);
+            if (!stillOverlapping(it)) { bestPos = [it.x, it.y]; break; }
+          }
+        }
+        if (bestPos) { it.x = bestPos[0]; it.y = bestPos[1]; } else { it.x = ox; it.y = oy; }
+      });
+      if (!any) break;
+    }
+
+    leadersSvg.innerHTML = "";
+    leadersSvg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    items.forEach((it) => {
+      it.el.style.transform = "translate(" + (it.x - it.w / 2).toFixed(1) + "px, " + (it.y - it.h / 2).toFixed(1) + "px)";
+      const inside = Math.abs(it.ax - it.x) <= it.w / 2 && Math.abs(it.ay - it.y) <= it.h / 2;
+      const dist = Math.hypot(it.ax - it.x, it.ay - it.y);
+      if (!inside && dist > 6) {
+        const vx = it.ax - it.x, vy = it.ay - it.y;
+        const sx = vx !== 0 ? (it.w / 2 + 1) / Math.abs(vx) : Infinity;
+        const sy = vy !== 0 ? (it.h / 2 + 1) / Math.abs(vy) : Infinity;
+        const sc = Math.min(sx, sy, 1);
+        const line = document.createElementNS(SVG_NS, "line");
+        line.setAttribute("x1", it.ax.toFixed(1));
+        line.setAttribute("y1", it.ay.toFixed(1));
+        line.setAttribute("x2", (it.x + vx * sc).toFixed(1));
+        line.setAttribute("y2", (it.y + vy * sc).toFixed(1));
+        leadersSvg.appendChild(line);
+        const dot = document.createElementNS(SVG_NS, "circle");
+        dot.setAttribute("cx", it.ax.toFixed(1));
+        dot.setAttribute("cy", it.ay.toFixed(1));
+        dot.setAttribute("r", "1.6");
+        leadersSvg.appendChild(dot);
+      }
+    });
+    if (hoverIso && labelsLayer.querySelector('.world-country-label[data-iso="' + hoverIso + '"]') && hoverTip) hideHoverTip();
   }
 
   function bindMap() {
@@ -614,24 +872,35 @@ window.TecnoWorldMap = (() => {
     svg.addEventListener("pointermove", (e) => {
       if (e.pointerType === "touch") return;
       const p = e.target.closest(".world-countries path");
-      if (p) showCountryDetail(p);
-      else restoreDetail();
+      if (p) { showCountryDetail(p); moveHoverTip(e, p); }
+      else { restoreDetail(); hideHoverTip(); }
     });
     svg.addEventListener("pointerleave", () => {
       restoreDetail();
+      hideHoverTip();
     });
     svg.addEventListener("click", (e) => {
       const p = e.target.closest(".world-countries path");
       if (p) {
         const iso = p.getAttribute("data-iso");
+        // Clicking/tapping the same pinned country again clears the selection (and its labels).
+        if (detail.dataset.pinned === `country:${iso}`) {
+          delete detail.dataset.pinned;
+          setActive(null);
+          svg.querySelectorAll(".world-countries path.is-active").forEach((c) => c.classList.remove("is-active"));
+          scheduleLabels();
+          return;
+        }
         const langs = langsForCountry(iso);
         setActive(langs.length ? langs[0] : null, true);
         showCountryDetail(p);
         detail.dataset.pinned = `country:${iso}`;
+        scheduleLabels();
       } else {
         delete detail.dataset.pinned;
         setActive(null);
         svg.querySelectorAll(".world-countries path.is-active").forEach((c) => c.classList.remove("is-active"));
+        scheduleLabels();
       }
     });
   }
