@@ -45,6 +45,13 @@
     "directDownload": "Muat turun terus",
     "comingSoon": "Akan datang",
     "availableNow": "Tersedia sekarang!",
+    "downloadCount": {
+      "one": "{n} muat turun",
+      "two": "{n} muat turun",
+      "few": "{n} muat turun",
+      "many": "{n} muat turun",
+      "other": "{n} muat turun"
+    },
     "logoPlay": "Mainkan logo partikel animasi",
     "logoPause": "Jeda logo partikel animasi"
   },

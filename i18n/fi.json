@@ -45,6 +45,13 @@
     "directDownload": "Suora lataus",
     "comingSoon": "Tulossa pian",
     "availableNow": "Saatavilla nyt!",
+    "downloadCount": {
+      "one": "{n} lataus",
+      "two": "{n} latausta",
+      "few": "{n} latausta",
+      "many": "{n} latausta",
+      "other": "{n} latausta"
+    },
     "logoPlay": "Toista animoitu hiukkaslogo",
     "logoPause": "Keskeytä animoitu hiukkaslogo"
   },

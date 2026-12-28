@@ -1,0 +1,22 @@
+name = "tecnotarot-downloads"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+account_id = "ce26376d8be7b83142448b4e9c295cc6"
+workers_dev = true
+
+routes = [{ pattern = "downloads.tecnotarot.com", custom_domain = true }]
+
+[[r2_buckets]]
+binding = "DOWNLOADS_BUCKET"
+bucket_name = "tecnotarot-macos-private"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tecnotarot-downloads"
+database_id = "f4cd9138-4e64-49bb-b20c-eb9c2f279743"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["15 3 * * *"] # 00:15 BRT
+
+# Secrets (set outside the repository): ADMIN_TOKEN, PREVIEW_TOKEN, DAILY_HASH_SALT

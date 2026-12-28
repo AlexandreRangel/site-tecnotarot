@@ -45,6 +45,13 @@
     "directDownload": "Directe download",
     "comingSoon": "Binnenkort beschikbaar",
     "availableNow": "Nu beschikbaar!",
+    "downloadCount": {
+      "one": "{n} download",
+      "two": "{n} downloads",
+      "few": "{n} downloads",
+      "many": "{n} downloads",
+      "other": "{n} downloads"
+    },
     "logoPlay": "Speel het geanimeerde deeltjeslogo af",
     "logoPause": "Pauzeer het geanimeerde deeltjeslogo"
   },

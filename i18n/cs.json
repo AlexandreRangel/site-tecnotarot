@@ -45,6 +45,13 @@
     "directDownload": "Přímé stažení",
     "comingSoon": "Již brzy",
     "availableNow": "Dostupné nyní!",
+    "downloadCount": {
+      "one": "{n} stažení",
+      "two": "{n} stažení",
+      "few": "{n} stažení",
+      "many": "{n} stažení",
+      "other": "{n} stažení"
+    },
     "logoPlay": "Přehrát animované částicové logo",
     "logoPause": "Pozastavit animované částicové logo"
   },

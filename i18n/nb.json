@@ -45,6 +45,13 @@
     "directDownload": "Direkte nedlasting",
     "comingSoon": "Kommer snart",
     "availableNow": "Tilgjengelig nå!",
+    "downloadCount": {
+      "one": "{n} nedlasting",
+      "two": "{n} nedlastinger",
+      "few": "{n} nedlastinger",
+      "many": "{n} nedlastinger",
+      "other": "{n} nedlastinger"
+    },
     "logoPlay": "Spill av den animerte partikkellogoen",
     "logoPause": "Pause den animerte partikkellogoen"
   },

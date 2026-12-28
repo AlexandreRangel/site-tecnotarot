@@ -45,6 +45,13 @@
     "directDownload": "Unduhan langsung",
     "comingSoon": "Segera hadir",
     "availableNow": "Tersedia sekarang!",
+    "downloadCount": {
+      "one": "{n} unduhan",
+      "two": "{n} unduhan",
+      "few": "{n} unduhan",
+      "many": "{n} unduhan",
+      "other": "{n} unduhan"
+    },
     "logoPlay": "Putar logo partikel animasi",
     "logoPause": "Jeda logo partikel animasi"
   },

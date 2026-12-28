@@ -45,6 +45,13 @@
     "directDownload": "Direkter Download",
     "comingSoon": "Demnächst verfügbar",
     "availableNow": "Jetzt verfügbar!",
+    "downloadCount": {
+      "one": "{n} Download",
+      "two": "{n} Downloads",
+      "few": "{n} Downloads",
+      "many": "{n} Downloads",
+      "other": "{n} Downloads"
+    },
     "logoPlay": "Animiertes Partikel-Logo abspielen",
     "logoPause": "Animiertes Partikel-Logo pausieren"
   },

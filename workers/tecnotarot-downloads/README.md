@@ -1,0 +1,124 @@
+# tecnotarot-downloads
+
+Delivers the macOS Direct installer and publishes download-only counters. Separate from the `tecnotarot-direct` Worker (checkout, licences, paid decks). One self-contained file, `worker.js`; no build step.
+
+- Primary: `https://downloads.tecnotarot.com` · Fallback: `https://tecnotarot-downloads.rangel-ce2.workers.dev`
+- Release: `2027-01-01T03:00:00Z` (01/01/2027 00:00 BRT), fixed in code.
+
+## Deploy
+
+| Item | Value |
+| --- | --- |
+| R2 binding `DOWNLOADS_BUCKET` | `tecnotarot-macos-private` (public access off) |
+| D1 binding `DB` | `tecnotarot-downloads`, `f4cd9138-4e64-49bb-b20c-eb9c2f279743` |
+| Secrets | `ADMIN_TOKEN`, `PREVIEW_TOKEN`, `DAILY_HASH_SALT` (long random values) |
+| Cron | `15 3 * * *` (UTC) |
+| Installer object | `macos/1.0.0-4502/TecnoTarot-1.0.0-4502.dmg`, 332562151 bytes |
+
+SHA-256 of the installer: `6123cddb3cd15bf44dbebcf3e8516b675b7ca48bc8081049fc5b4d74c836c430`
+
+1. Apply `migrations/0001_init.sql` to D1.
+2. Upload the DMG to the key above. Verify its SHA-256 before uploading. If Wrangler refuses the file size, use the S3-compatible multipart API.
+3. Set the three secrets.
+4. Upload `worker.js` as an ES module with the two bindings, add the cron and the custom domain.
+5. Leave Workers request logging / Logpush off: platform invocation logs can contain client IPs.
+
+Test: `node --test test/*.test.mjs` (Node 22.13+).
+
+## JSON contract
+
+All responses are JSON with `Cache-Control: no-store` unless noted. Errors are `{"error":"<code>"}`, sometimes with `"message"`: 400, 401, 404, 405, 409, 413, 500, 503.
+
+### `GET|HEAD /macos` and `/download/macos`
+
+Before release, without a valid preview token: `403`
+
+```json
+{"available":false,"releaseAt":"2027-01-01T03:00:00Z","message":"Available January 1st, 2027 at 00:00 BRT"}
+```
+
+After release (or with `X-Preview-Token: <PREVIEW_TOKEN or ADMIN_TOKEN>`): the DMG, streamed, with `200`, `206` or `416`; `Content-Type: application/x-apple-diskimage`, `Content-Disposition: attachment; filename="TecnoTarot-1.0.0-4502.dmg"`, `ETag`, `Accept-Ranges: bytes`, `X-Content-SHA256`. Single ranges, suffix ranges and `If-Range` are supported; multiple or malformed ranges are ignored (full file). `503 {"error":"file_unavailable"}` if the object is missing or has the wrong size.
+
+Optional query parameters, recorded with the event: `lang` or `locale`, `utm_source`, `utm_medium`, `utm_campaign`.
+
+**What counts:** a `GET` with no `Range`, or with a valid `bytes=0-…` range. Not counted: `HEAD`, resumes, suffix or invalid ranges, preview requests (dry run, nothing stored), prefetches, empty User-Agent, bots, link previews, and automated clients (including `curl` and `wget`). A count records a started download, not a completed one.
+
+### `GET /api/public-totals` (public)
+
+CORS: `https://tecnotarot.com`, `https://www.tecnotarot.com`. `Cache-Control: public, max-age=60`.
+
+```json
+{"platforms":{"ios":0,"android":0,"macos":0,"windows":0},"total":0,"releaseAt":"2027-01-01T03:00:00Z","released":false,"updatedAt":null}
+```
+
+Before release all counts and `total` are published as `0`, whatever is stored. `updatedAt` is the last accepted POST (`null` if none). After release `macos = max(posted macos, D1 macOS Direct count)`, never a sum.
+
+### `POST /api/public-totals`
+
+`Authorization: Bearer <ADMIN_TOKEN>`. Body (at most 2048 bytes), exactly these fields:
+
+```json
+{"platforms":{"ios":0,"android":0,"macos":0,"windows":0},"updatedAt":"2027-01-01T12:58:00Z"}
+```
+
+- Values are cumulative downloads consolidated across stores; `macos` includes macOS Direct. Downloads only: never send sales. Unknown fields are rejected.
+- All four platforms are required, as non-negative integers.
+- `updatedAt` is ISO 8601 UTC (`Z`), at most 10 minutes ahead of server time.
+- Older than the stored `updatedAt`: `409 {"error":"stale_update","updatedAt":"…"}`, nothing written. Equal is accepted (safe retry).
+
+Success: `200`
+
+```json
+{"ok":true,"platforms":{"ios":0,"android":0,"macos":0,"windows":0},"total":0,"updatedAt":"2027-01-01T12:58:00.000Z"}
+```
+
+### `GET /api/stats`
+
+`Authorization: Bearer <ADMIN_TOKEN>`. `?days=30` (default 30, max 3660) or `?from=YYYY-MM-DD&to=YYYY-MM-DD` (inclusive). Days are BRT.
+
+Top-level `downloads` and `total` are both the **all-time macOS Direct download count**, independent of the date window (for `downloads_sync.py`). `range`, `daily` and `top` follow the window. "Unique" means one visitor per BRT day, summed over days. Each `top` list has at most 20 entries.
+
+```json
+{
+  "downloads": 2,
+  "total": 2,
+  "platform": "macos",
+  "version": "1.0.0-4502",
+  "allTime": {"downloads": 2, "uniqueDownloads": 1},
+  "range": {"from": "2027-01-02", "to": "2027-01-02", "downloads": 2, "uniqueDownloads": 1},
+  "daily": [{"day": "2027-01-02", "downloads": 2, "uniques": 1}],
+  "top": {
+    "countries": [{"country": "BR", "downloads": 2, "uniques": 1}],
+    "regions": [{"country": "BR", "region": "São Paulo", "downloads": 2, "uniques": 1}],
+    "cities": [{"country": "BR", "region": "São Paulo", "city": "Osasco", "downloads": 2, "uniques": 1}],
+    "languages": [{"locale": "pt-BR", "downloads": 2, "uniques": 1}],
+    "utmSources": [{"utm_source": "instagram", "downloads": 2, "uniques": 1}],
+    "utmMediums": [{"utm_medium": "social", "downloads": 2, "uniques": 1}],
+    "utmCampaigns": [{"utm_campaign": "launch", "downloads": 2, "uniques": 1}],
+    "referers": [{"referer_host": "tecnotarot.com", "downloads": 2, "uniques": 1}]
+  },
+  "publicTotals": {
+    "platforms": {"ios": 0, "android": 0, "macos": 2, "windows": 0},
+    "total": 2,
+    "posted": {"ios": 0, "android": 0, "macos": 0, "windows": 0},
+    "updatedAt": null,
+    "released": true
+  }
+}
+```
+
+`publicTotals` is not gated by the release date.
+
+## Backup
+
+At 00:15 BRT the cron writes `backups/downloads-YYYY-MM-DD.json` (the BRT day that just ended) to the private bucket:
+
+```json
+{"generatedAt":"…","day":"YYYY-MM-DD","cumulative":{"downloads":0,"uniqueDownloads":0},"publicDownloadTotals":[],"events":[]}
+```
+
+`publicDownloadTotals` and `events` hold the raw D1 rows.
+
+## Privacy
+
+The raw IP is never stored or logged. `visitor_hash = SHA-256(ip|user-agent|day_brt|DAILY_HASH_SALT)`; without the salt the file is served but nothing is tracked. Only the referer host is kept, and metadata that looks like an IP address is dropped.

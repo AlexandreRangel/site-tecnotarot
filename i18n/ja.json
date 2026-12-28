@@ -45,6 +45,13 @@
     "directDownload": "直接ダウンロード",
     "comingSoon": "近日公開",
     "availableNow": "今すぐ利用できます！",
+    "downloadCount": {
+      "one": "{n}件のダウンロード",
+      "two": "{n}件のダウンロード",
+      "few": "{n}件のダウンロード",
+      "many": "{n}件のダウンロード",
+      "other": "{n}件のダウンロード"
+    },
     "logoPlay": "アニメーションするパーティクルロゴを再生",
     "logoPause": "アニメーションするパーティクルロゴを一時停止"
   },

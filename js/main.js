@@ -1,3 +1,140 @@
+// MYS-119 download counts: start
+// Discreet per-platform download counts (downloads only, never sales). Fetched once on load, then
+// just after each turn of the hour (the dashboard syncs at HH:58/HH:59). No short polling.
+function createDownloadCounts({ win, doc, buttons, translate, getLang, addSparkles }) {
+  const URL_TOTALS = "https://downloads.tecnotarot.com/api/public-totals";
+  const RELEASE_AT = Date.UTC(2027, 0, 1, 3, 0, 0);
+  const HOUR = 3600000;
+  const MARGIN = 5000; // HH:00:05
+  const HOLD_MS = 7000;
+  const FADE_MS = 600;
+  const items = new Map(); // platform -> { el, text, count, wrap, hideTimer, removeTimer }
+  let counts = null; // last good response: { released, platforms }
+  let dueAt = 0;
+  let timer = null;
+  let inFlight = false;
+
+  const stopSparkles = (item) => {
+    win.clearTimeout(item.hideTimer);
+    win.clearTimeout(item.removeTimer);
+    if (item.wrap) item.wrap.remove();
+    item.wrap = null;
+  };
+
+  // A new change during the 7 seconds reuses the same nodes and restarts the timer.
+  const sparkle = (item) => {
+    win.clearTimeout(item.hideTimer);
+    win.clearTimeout(item.removeTimer);
+    if (!item.wrap) {
+      item.wrap = addSparkles(item.el);
+      void item.wrap.offsetWidth; // start the fade-in from opacity 0
+    }
+    item.wrap.classList.add("is-on");
+    item.hideTimer = win.setTimeout(() => {
+      item.wrap.classList.remove("is-on");
+      item.removeTimer = win.setTimeout(() => stopSparkles(item), FADE_MS);
+    }, HOLD_MS);
+  };
+
+  const format = (n) => {
+    const lang = getLang() || "en";
+    let category = "other";
+    let number = String(n);
+    try {
+      category = new Intl.PluralRules(lang).select(n);
+      number = new Intl.NumberFormat(lang).format(n);
+    } catch {}
+    const template = translate("hero.downloadCount." + category) || translate("hero.downloadCount.other");
+    return template ? template.replace("{n}", number) : null; // null until the dictionary is loaded
+  };
+
+  const render = () => {
+    buttons.forEach((btn) => {
+      const platform = btn.dataset.platform;
+      const n = counts && counts.released ? counts.platforms[platform] : 0;
+      const label = n > 0 ? format(n) : null;
+      let item = items.get(platform);
+      if (!item) {
+        item = { el: null, text: null, count: 0, wrap: null };
+        items.set(platform, item);
+      }
+      item.count = n || 0;
+      if (!label) {
+        stopSparkles(item);
+        if (item.el) item.el.remove();
+        item.el = null;
+        return;
+      }
+      if (!item.el) {
+        const host = btn.querySelector(".dl-tx");
+        if (!host) return;
+        item.el = doc.createElement("span");
+        item.el.className = "dl-count";
+        item.text = doc.createElement("span");
+        item.el.appendChild(item.text);
+        host.appendChild(item.el);
+      }
+      if (item.text.textContent !== label) item.text.textContent = label;
+    });
+  };
+
+  const apply = (data) => {
+    const platforms = data && data.platforms;
+    if (!platforms || typeof data.released !== "boolean") return;
+    const initial = counts === null;
+    const previous = new Map([...items].map(([platform, item]) => [platform, item.count]));
+    counts = { released: data.released, platforms: {} };
+    buttons.forEach((btn) => {
+      const n = platforms[btn.dataset.platform];
+      counts.platforms[btn.dataset.platform] = Number.isSafeInteger(n) && n > 0 ? n : 0;
+    });
+    render();
+    if (initial) return;
+    items.forEach((item, platform) => {
+      if (item.el && item.count !== previous.get(platform)) sparkle(item);
+    });
+  };
+
+  const nextCheck = (now) => {
+    const nextHour = Math.floor((now - MARGIN) / HOUR) * HOUR + HOUR + MARGIN;
+    // Before launch there is nothing to show: wait for the launch moment.
+    return now < RELEASE_AT && !(counts && counts.released) ? Math.max(nextHour, RELEASE_AT + MARGIN) : nextHour;
+  };
+
+  const schedule = () => {
+    win.clearTimeout(timer);
+    dueAt = nextCheck(Date.now());
+    timer = win.setTimeout(onTimer, Math.min(dueAt - Date.now(), 2147483647));
+  };
+
+  const refresh = async () => {
+    if (inFlight) return;
+    inFlight = true;
+    try {
+      const res = await win.fetch(URL_TOTALS, { cache: "no-store" });
+      if (res.ok) apply(await res.json());
+    } catch {
+      // Silent: keep whatever is on screen (nothing, if no request ever succeeded).
+    } finally {
+      inFlight = false;
+      schedule();
+    }
+  };
+
+  function onTimer() {
+    if (doc.visibilityState === "hidden") return; // checked once when visible again
+    if (Date.now() < dueAt) schedule();
+    else refresh();
+  }
+
+  doc.addEventListener("visibilitychange", () => {
+    if (doc.visibilityState !== "hidden" && dueAt && Date.now() >= dueAt) refresh();
+  });
+  win.addEventListener("tecnotarot:langchange", render);
+  return refresh();
+}
+// MYS-119 download counts: end
+
 // Bootstrap, Hero Particle Logo Video (play/pause + reduced motion), Mobile Nav, Download tiles focus
 document.addEventListener("DOMContentLoaded", async () => {
   if (window.TecnoI18n) await window.TecnoI18n.init();
@@ -374,6 +511,44 @@ document.addEventListener("DOMContentLoaded", async () => {
         placeSparkle(svg, wrap, true);
       });
     }
+
+    // MYS-119: download counts, with the same 12 sparkles when a number changes.
+    const addCountSparkles = (host) => {
+      const ns = "http://www.w3.org/2000/svg";
+      const wrap = document.createElement("span");
+      wrap.className = "dl-sparkles count-sparkles";
+      wrap.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < 12; i++) {
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 12 12");
+        svg.setAttribute("focusable", "false");
+        svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + sparkleTones[i]);
+        svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 5.2)).toFixed(2) + "s");
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z");
+        path.setAttribute("fill", "currentColor");
+        svg.appendChild(path);
+        wrap.appendChild(svg);
+      }
+      host.appendChild(wrap);
+      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
+      wrap.addEventListener("animationiteration", (event) => {
+        if (sparkleReduceMotion && sparkleReduceMotion.matches) return;
+        const svg = event.target;
+        if (!svg || !svg.classList || !svg.classList.contains("dl-sparkle")) return;
+        if (event.animationName && event.animationName !== "dl-available-sparkle") return;
+        placeSparkle(svg, wrap, true);
+      });
+      return wrap;
+    };
+    createDownloadCounts({
+      win: window,
+      doc: document,
+      buttons: dlButtons,
+      translate: (key) => tr(key, null),
+      getLang: () => (window.TecnoI18n ? window.TecnoI18n.getLang() : document.documentElement.lang),
+      addSparkles: addCountSparkles,
+    });
 
     const storeMap = {
       ios: "app_store",

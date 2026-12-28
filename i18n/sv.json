@@ -45,6 +45,13 @@
     "directDownload": "Direkt nedladdning",
     "comingSoon": "Kommer snart",
     "availableNow": "Tillgänglig nu!",
+    "downloadCount": {
+      "one": "{n} nedladdning",
+      "two": "{n} nedladdningar",
+      "few": "{n} nedladdningar",
+      "many": "{n} nedladdningar",
+      "other": "{n} nedladdningar"
+    },
     "logoPlay": "Spela upp den animerade partikellogotypen",
     "logoPause": "Pausa den animerade partikellogotypen"
   },

@@ -45,6 +45,13 @@
     "directDownload": "Doğrudan indirme",
     "comingSoon": "Çok yakında",
     "availableNow": "Şimdi kullanılabilir!",
+    "downloadCount": {
+      "one": "{n} indirme",
+      "two": "{n} indirme",
+      "few": "{n} indirme",
+      "many": "{n} indirme",
+      "other": "{n} indirme"
+    },
     "logoPlay": "Animasyonlu parçacık logosunu oynat",
     "logoPause": "Animasyonlu parçacık logosunu duraklat"
   },

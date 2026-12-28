@@ -45,6 +45,13 @@
     "directDownload": "Közvetlen letöltés",
     "comingSoon": "Hamarosan",
     "availableNow": "Már elérhető!",
+    "downloadCount": {
+      "one": "{n} letöltés",
+      "two": "{n} letöltés",
+      "few": "{n} letöltés",
+      "many": "{n} letöltés",
+      "other": "{n} letöltés"
+    },
     "logoPlay": "Animált részecskelogó lejátszása",
     "logoPause": "Animált részecskelogó szüneteltetése"
   },

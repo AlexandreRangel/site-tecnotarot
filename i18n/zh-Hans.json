@@ -45,6 +45,13 @@
     "directDownload": "直接下载",
     "comingSoon": "即将推出",
     "availableNow": "现已推出！",
+    "downloadCount": {
+      "one": "{n} 次下载",
+      "two": "{n} 次下载",
+      "few": "{n} 次下载",
+      "many": "{n} 次下载",
+      "other": "{n} 次下载"
+    },
     "logoPlay": "播放动态粒子标志",
     "logoPause": "暂停动态粒子标志"
   },

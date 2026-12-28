@@ -45,6 +45,13 @@
     "directDownload": "Téléchargement direct",
     "comingSoon": "Bientôt disponible",
     "availableNow": "Disponible dès maintenant !",
+    "downloadCount": {
+      "one": "{n} téléchargement",
+      "two": "{n} téléchargements",
+      "few": "{n} téléchargements",
+      "many": "{n} téléchargements",
+      "other": "{n} téléchargements"
+    },
     "logoPlay": "Lire l’animation du logo en particules",
     "logoPause": "Mettre en pause l’animation du logo en particules"
   },

@@ -45,6 +45,13 @@
     "directDownload": "Descărcare directă",
     "comingSoon": "În curând",
     "availableNow": "Disponibil acum!",
+    "downloadCount": {
+      "one": "{n} descărcare",
+      "two": "{n} de descărcări",
+      "few": "{n} descărcări",
+      "many": "{n} de descărcări",
+      "other": "{n} de descărcări"
+    },
     "logoPlay": "Redă logoul animat cu particule",
     "logoPause": "Pune pe pauză logoul animat cu particule"
   },

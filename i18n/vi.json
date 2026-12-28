@@ -45,6 +45,13 @@
     "directDownload": "Tải trực tiếp",
     "comingSoon": "Sắp ra mắt",
     "availableNow": "Có sẵn ngay bây giờ!",
+    "downloadCount": {
+      "one": "{n} lượt tải",
+      "two": "{n} lượt tải",
+      "few": "{n} lượt tải",
+      "many": "{n} lượt tải",
+      "other": "{n} lượt tải"
+    },
     "logoPlay": "Phát logo hạt động",
     "logoPause": "Tạm dừng logo hạt động"
   },

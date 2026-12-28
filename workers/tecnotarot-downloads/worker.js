@@ -1,0 +1,470 @@
+// tecnotarot-downloads: macOS Direct installer delivery and public download counters.
+// Self-contained ES module (no imports, no build step). Contract: see README.md.
+// Raw client IPs are never stored or logged.
+
+export const RELEASE_AT = "2027-01-01T03:00:00Z"; // 01/01/2027 00:00 BRT
+const RELEASE_MS = Date.parse(RELEASE_AT);
+const RELEASE_MESSAGE = "Available January 1st, 2027 at 00:00 BRT";
+
+export const VERSION = "1.0.0-4502";
+export const FILE_NAME = "TecnoTarot-1.0.0-4502.dmg";
+export const FILE_KEY = "macos/1.0.0-4502/TecnoTarot-1.0.0-4502.dmg";
+export const FILE_SIZE = 332562151;
+export const FILE_SHA256 = "6123cddb3cd15bf44dbebcf3e8516b675b7ca48bc8081049fc5b4d74c836c430";
+
+const PLATFORMS = ["ios", "android", "macos", "windows"];
+const ALLOWED_ORIGINS = new Set(["https://tecnotarot.com", "https://www.tecnotarot.com"]);
+const DOWNLOAD_PATHS = new Set(["/macos", "/download/macos"]);
+const MAX_BODY_BYTES = 2048;
+const MAX_COUNT = 1_000_000_000_000;
+const MAX_FUTURE_MS = 10 * 60 * 1000;
+const BACKUP_PAGE = 1000;
+const TOP_LIMIT = 20;
+const BRT_OFFSET_MS = 3 * 60 * 60 * 1000; // Brazil has no daylight saving time
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const BOT_UA = /bot\b|bot[\/;)_-]|crawl|spider|slurp|facebookexternalhit|facebookcatalog|meta-externalagent|whatsapp|skypeuripreview|bingpreview|google-read-aloud|googleother|google-inspectiontool|mediapartners|feedfetcher|embedly|headless|phantomjs|lighthouse|pingdom|uptime|monitor|scanner|curl\/|wget\/|python|aiohttp|httpx|go-http-client|okhttp|java\/|libwww|node-fetch|axios|undici|postman|insomnia/i;
+
+export const dayBrt = (ms) => new Date(ms - BRT_OFFSET_MS).toISOString().slice(0, 10);
+
+function json(body, status = 200, headers = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      ...headers,
+    },
+  });
+}
+
+async function sha256(text) {
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+}
+const hex = (bytes) => Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+
+// Constant-time comparison (over fixed-length digests). Missing secrets always deny.
+async function sameSecret(given, secret) {
+  if (typeof given !== "string" || !given || typeof secret !== "string" || !secret) return false;
+  const [a, b] = await Promise.all([sha256(given), sha256(secret)]);
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+async function isAdmin(request, env) {
+  const match = /^Bearer[ ]+(.+)$/i.exec(request.headers.get("Authorization") || "");
+  return sameSecret(match ? match[1] : "", env.ADMIN_TOKEN);
+}
+
+async function isPreview(request, env) {
+  const token = request.headers.get("X-Preview-Token");
+  if (!token) return false;
+  const [preview, admin] = await Promise.all([sameSecret(token, env.PREVIEW_TOKEN), sameSecret(token, env.ADMIN_TOKEN)]);
+  return preview || admin;
+}
+
+/* ---------- metadata sanitizing ---------- */
+
+const IPV4 = /(?:\d{1,3}[.\-_ +~]){3}\d{1,3}/;
+const IPV6 = /(?:[0-9a-f]{0,4}:){2,}[0-9a-f]{0,4}|(?:\b[0-9a-f]{1,4}[.\-_ +~]){4,}[0-9a-f]{1,4}\b/i;
+
+export function clean(value, ip = "") {
+  if (typeof value !== "string") return null;
+  const v = value.normalize("NFKC").replace(/[\u0000-\u001f\u007f]/g, "").trim();
+  if (!v || v.length > 100) return null;
+  if (IPV4.test(v) || IPV6.test(v) || (ip && v.toLowerCase().includes(ip.toLowerCase()))) return null;
+  // Letters (any script), digits and a small punctuation set; no "@", "/", ":", "=" or "%".
+  return /^[\p{L}\p{M}\p{N} ._\-~+'(),|]+$/u.test(v) ? v : null;
+}
+
+function localeOf(request, url, ip) {
+  const tag = /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,3}$/;
+  const candidates = [
+    url.searchParams.get("lang"),
+    url.searchParams.get("locale"),
+    (request.headers.get("Accept-Language") || "").split(",")[0].split(";")[0],
+  ];
+  for (const c of candidates) {
+    const v = (c || "").trim();
+    if (tag.test(v) && clean(v, ip)) return v;
+  }
+  return null;
+}
+
+function refererHost(request, ip) {
+  try {
+    const u = new URL(request.headers.get("Referer") || "");
+    if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+    const host = u.hostname.toLowerCase();
+    if (host.startsWith("[") || /^[\d.]+$/.test(host)) return null; // IP literal
+    return clean(host, ip);
+  } catch {
+    return null;
+  }
+}
+
+/* ---------- tracking ---------- */
+
+function shouldCount(request) {
+  const ua = request.headers.get("User-Agent") || "";
+  if (!ua || BOT_UA.test(ua)) return false;
+  return !/prefetch|preview/i.test(`${request.headers.get("Sec-Purpose") || ""} ${request.headers.get("Purpose") || ""}`);
+}
+
+async function recordDownload(request, url, env, now) {
+  if (!env.DAILY_HASH_SALT) {
+    console.error("download not tracked: DAILY_HASH_SALT is not configured");
+    return;
+  }
+  const ip = request.headers.get("CF-Connecting-IP") || "";
+  const ua = request.headers.get("User-Agent") || "";
+  const day = dayBrt(now);
+  const hash = hex(await sha256(`${ip}|${ua}|${day}|${env.DAILY_HASH_SALT}`));
+  const cf = request.cf || {};
+  // One statement, so D1 applies the uniqueness check and the insert atomically.
+  await env.DB.prepare(
+    `INSERT INTO download_events (ts_utc, day_brt, platform, version, file_key, country, region, city, locale,
+       utm_source, utm_medium, utm_campaign, referer_host, visitor_hash, is_unique_day)
+     VALUES (?, ?, 'macos', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+       NOT EXISTS (SELECT 1 FROM download_events WHERE day_brt = ? AND platform = 'macos' AND visitor_hash = ?))`
+  ).bind(
+    new Date(now).toISOString(), day, VERSION, FILE_KEY,
+    clean(cf.country, ip), clean(cf.region, ip), clean(cf.city, ip), localeOf(request, url, ip),
+    clean(url.searchParams.get("utm_source"), ip), clean(url.searchParams.get("utm_medium"), ip),
+    clean(url.searchParams.get("utm_campaign"), ip), refererHost(request, ip), hash,
+    day, hash
+  ).run();
+}
+
+/* ---------- file delivery ---------- */
+
+// null: no usable range (serve the whole file). { unsatisfiable: true }: 416.
+export function parseRange(header, size) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec((header || "").trim());
+  if (!m || (m[1] === "" && m[2] === "")) return null;
+  if (m[1] === "") {
+    const suffix = Number(m[2]);
+    if (suffix === 0) return { unsatisfiable: true };
+    const start = Math.max(0, size - suffix);
+    return { start, end: size - 1 };
+  }
+  const start = Number(m[1]);
+  const last = m[2] === "" ? size - 1 : Number(m[2]);
+  if (m[2] !== "" && last < start) return null; // syntactically invalid: ignored
+  if (start >= size) return { unsatisfiable: true };
+  return { start, end: Math.min(last, size - 1) };
+}
+
+function ifRangeMatches(value, etag, uploaded) {
+  if (value.startsWith('"')) return value === etag;
+  if (value.startsWith("W/")) return false;
+  const date = Date.parse(value);
+  return Number.isFinite(date) && !!uploaded && date === Math.floor(uploaded.getTime() / 1000) * 1000;
+}
+
+async function download(request, url, env, ctx) {
+  const now = Date.now();
+  const preview = await isPreview(request, env);
+  if (now < RELEASE_MS && !preview) {
+    const body = { available: false, releaseAt: RELEASE_AT, message: RELEASE_MESSAGE };
+    const res = json(body, 403);
+    return request.method === "HEAD" ? new Response(null, res) : res;
+  }
+
+  const head = await env.DOWNLOADS_BUCKET.head(FILE_KEY);
+  if (!head || head.size !== FILE_SIZE) {
+    console.error("installer missing from R2 or size mismatch");
+    return json({ error: "file_unavailable" }, 503);
+  }
+
+  const headers = new Headers({
+    "Content-Type": "application/x-apple-diskimage",
+    "Content-Disposition": `attachment; filename="${FILE_NAME}"`,
+    "Cache-Control": "no-store, no-transform",
+    "Accept-Ranges": "bytes",
+    ETag: head.httpEtag,
+    "X-Content-SHA256": FILE_SHA256,
+    "X-Content-Type-Options": "nosniff",
+  });
+  if (head.uploaded) headers.set("Last-Modified", head.uploaded.toUTCString());
+
+  const rangeHeader = request.headers.get("Range");
+  let range = rangeHeader ? parseRange(rangeHeader, FILE_SIZE) : null;
+  const ifRange = request.headers.get("If-Range");
+  if (range && ifRange && !ifRangeMatches(ifRange, head.httpEtag, head.uploaded)) range = null;
+
+  if (range && range.unsatisfiable) {
+    headers.delete("Content-Disposition");
+    headers.delete("Content-Type");
+    headers.set("Content-Range", `bytes */${FILE_SIZE}`);
+    return new Response(null, { status: 416, headers });
+  }
+
+  const length = range ? range.end - range.start + 1 : FILE_SIZE;
+  const status = range ? 206 : 200;
+  headers.set("Content-Length", String(length));
+  if (range) headers.set("Content-Range", `bytes ${range.start}-${range.end}/${FILE_SIZE}`);
+  if (request.method === "HEAD") return new Response(null, { status, headers });
+
+  const object = await env.DOWNLOADS_BUCKET.get(FILE_KEY, range ? { range: { offset: range.start, length } } : undefined);
+  if (!object) return json({ error: "file_unavailable" }, 503);
+
+  // Count new downloads only: no Range, or a valid range written as "bytes=0-...". Resumes are skipped.
+  const fromStart = !rangeHeader || (/^bytes=0-\d*$/.test(rangeHeader.trim()) && parseRange(rangeHeader, FILE_SIZE) !== null);
+  if (!preview && fromStart && shouldCount(request)) {
+    ctx.waitUntil(recordDownload(request, url, env, now).catch(() => console.error("download tracking failed")));
+  }
+  return new Response(object.body, { status, headers }); // streamed, never buffered
+}
+
+/* ---------- totals ---------- */
+
+async function macosCounts(env) {
+  const row = await env.DB.prepare(
+    "SELECT COUNT(*) AS downloads, COALESCE(SUM(is_unique_day), 0) AS uniques FROM download_events WHERE platform = 'macos'"
+  ).first();
+  return { downloads: Number(row.downloads), uniqueDownloads: Number(row.uniques) };
+}
+
+async function readTotals(env) {
+  const { results } = await env.DB.prepare("SELECT platform, downloads, updated_at_utc FROM public_download_totals").all();
+  const posted = Object.fromEntries(PLATFORMS.map((p) => [p, 0]));
+  let updatedAt = null;
+  for (const row of results) {
+    if (!PLATFORMS.includes(row.platform)) continue;
+    posted[row.platform] = Number(row.downloads);
+    if (!updatedAt || row.updated_at_utc > updatedAt) updatedAt = row.updated_at_utc;
+  }
+  const actual = await macosCounts(env);
+  // Never a sum: the posted macOS number already includes macOS Direct.
+  const platforms = { ...posted, macos: Math.max(posted.macos, actual.downloads) };
+  const total = PLATFORMS.reduce((sum, p) => sum + platforms[p], 0);
+  return { platforms, total, updatedAt, posted, actual };
+}
+
+function corsHeaders(request) {
+  const origin = request.headers.get("Origin");
+  const headers = { Vary: "Origin" };
+  if (ALLOWED_ORIGINS.has(origin)) headers["Access-Control-Allow-Origin"] = origin;
+  return headers;
+}
+
+async function getPublicTotals(request, env) {
+  const released = Date.now() >= RELEASE_MS;
+  const totals = await readTotals(env);
+  // Before release every count is published as zero.
+  const platforms = released ? totals.platforms : Object.fromEntries(PLATFORMS.map((p) => [p, 0]));
+  const res = json(
+    { platforms, total: released ? totals.total : 0, releaseAt: RELEASE_AT, released, updatedAt: totals.updatedAt },
+    200,
+    { ...corsHeaders(request), "Cache-Control": "public, max-age=60" }
+  );
+  return request.method === "HEAD" ? new Response(null, res) : res;
+}
+
+async function readLimited(request) {
+  if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY_BYTES) return null;
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+}
+
+const isPlainObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const hasExactKeys = (obj, keys) => Object.keys(obj).length === keys.length && keys.every((k) => Object.hasOwn(obj, k));
+
+export function validateTotals(body, now = Date.now()) {
+  if (!isPlainObject(body) || !hasExactKeys(body, ["platforms", "updatedAt"])) return { error: "expected exactly: platforms, updatedAt" };
+  const { platforms, updatedAt } = body;
+  if (!isPlainObject(platforms) || !hasExactKeys(platforms, PLATFORMS)) return { error: "platforms must contain exactly: ios, android, macos, windows" };
+  for (const p of PLATFORMS) {
+    const n = platforms[p];
+    if (!Number.isSafeInteger(n) || n < 0 || n > MAX_COUNT) return { error: `platforms.${p} must be a non-negative integer` };
+  }
+  const m = typeof updatedAt === "string" && /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(\.\d{1,3})?Z$/.exec(updatedAt);
+  const ms = m ? Date.parse(updatedAt) : NaN;
+  // The round-trip rejects dates such as February 30th.
+  if (!Number.isFinite(ms) || new Date(ms).toISOString().slice(0, 19) !== m[1]) return { error: "updatedAt must be an ISO 8601 UTC timestamp" };
+  if (ms > now + MAX_FUTURE_MS) return { error: "updatedAt is in the future" };
+  return { platforms, updatedAt: new Date(ms).toISOString() };
+}
+
+async function postPublicTotals(request, env) {
+  if (!(await isAdmin(request, env))) return json({ error: "unauthorized" }, 401, { "WWW-Authenticate": "Bearer" });
+  const text = await readLimited(request);
+  if (text === null) return json({ error: "body_too_large" }, 413);
+  let body;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  const valid = validateTotals(body);
+  if (valid.error) return json({ error: "invalid_payload", message: valid.error }, 400);
+
+  // A single statement writes all four rows or none; nothing is written if stored data is newer.
+  const rows = PLATFORMS.map(() => "(?, ?, 'dashboard', ?)").join(", ");
+  const result = await env.DB.prepare(
+    `WITH incoming(platform, downloads, source, updated_at_utc) AS (VALUES ${rows})
+     INSERT INTO public_download_totals (platform, downloads, source, updated_at_utc)
+     SELECT platform, downloads, source, updated_at_utc FROM incoming
+     WHERE NOT EXISTS (SELECT 1 FROM public_download_totals WHERE updated_at_utc > ?)
+     ON CONFLICT(platform) DO UPDATE SET downloads = excluded.downloads, source = excluded.source,
+       updated_at_utc = excluded.updated_at_utc`
+  ).bind(...PLATFORMS.flatMap((p) => [p, valid.platforms[p], valid.updatedAt]), valid.updatedAt).run();
+
+  const totals = await readTotals(env);
+  if (!result.meta.changes) return json({ error: "stale_update", updatedAt: totals.updatedAt }, 409);
+  return json({ ok: true, platforms: totals.platforms, total: totals.total, updatedAt: totals.updatedAt });
+}
+
+/* ---------- stats ---------- */
+
+function validDay(s) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s || "")) return false;
+  const ms = Date.parse(`${s}T00:00:00Z`);
+  return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === s;
+}
+
+export function statsWindow(params, now = Date.now()) {
+  const from = params.get("from");
+  const to = params.get("to");
+  const days = params.get("days");
+  const shift = (day, delta) => new Date(Date.parse(`${day}T00:00:00Z`) + delta * DAY_MS).toISOString().slice(0, 10);
+  if (from !== null || to !== null) {
+    if (days !== null || !validDay(from) || !validDay(to) || from > to || shift(from, 3660) < to) return null;
+    return { from, to };
+  }
+  const n = days === null ? 30 : /^\d{1,4}$/.test(days) ? Number(days) : 0;
+  if (n < 1 || n > 3660) return null;
+  const today = dayBrt(now);
+  return { from: shift(today, 1 - n), to: today };
+}
+
+async function getStats(request, url, env) {
+  if (!(await isAdmin(request, env))) return json({ error: "unauthorized" }, 401, { "WWW-Authenticate": "Bearer" });
+  const window = statsWindow(url.searchParams);
+  if (!window) return json({ error: "invalid_range", message: "use days=1..3660, or from=YYYY-MM-DD&to=YYYY-MM-DD" }, 400);
+  const where = "platform = 'macos' AND day_brt BETWEEN ? AND ?";
+  const counts = "COUNT(*) AS downloads, COALESCE(SUM(is_unique_day), 0) AS uniques";
+  const query = async (sql) => (await env.DB.prepare(sql).bind(window.from, window.to).all()).results;
+  const top = (cols) => query(
+    `SELECT ${cols.join(", ")}, ${counts} FROM download_events WHERE ${where} AND ${cols.at(-1)} IS NOT NULL
+     GROUP BY ${cols.join(", ")} ORDER BY downloads DESC, ${cols.join(", ")} LIMIT ${TOP_LIMIT}`
+  );
+
+  const rows = await query(`SELECT day_brt AS day, ${counts} FROM download_events WHERE ${where} GROUP BY day_brt`);
+  const byDay = new Map(rows.map((r) => [r.day, r]));
+  const daily = [];
+  for (let t = Date.parse(`${window.from}T00:00:00Z`); t <= Date.parse(`${window.to}T00:00:00Z`); t += DAY_MS) {
+    const day = new Date(t).toISOString().slice(0, 10);
+    daily.push({ day, downloads: byDay.get(day)?.downloads ?? 0, uniques: byDay.get(day)?.uniques ?? 0 });
+  }
+
+  const [countries, regions, cities, languages, utmSources, utmMediums, utmCampaigns, referers, totals] = await Promise.all([
+    top(["country"]), top(["country", "region"]), top(["country", "region", "city"]), top(["locale"]),
+    top(["utm_source"]), top(["utm_medium"]), top(["utm_campaign"]), top(["referer_host"]), readTotals(env),
+  ]);
+  const all = totals.actual;
+
+  return json({
+    downloads: all.downloads, // all-time macOS Direct downloads (read by downloads_sync.py)
+    total: all.downloads,
+    platform: "macos",
+    version: VERSION,
+    allTime: all,
+    range: {
+      ...window,
+      downloads: daily.reduce((s, d) => s + d.downloads, 0),
+      uniqueDownloads: daily.reduce((s, d) => s + d.uniques, 0),
+    },
+    daily,
+    top: { countries, regions, cities, languages, utmSources, utmMediums, utmCampaigns, referers },
+    publicTotals: {
+      platforms: totals.platforms,
+      total: totals.total,
+      posted: totals.posted,
+      updatedAt: totals.updatedAt,
+      released: Date.now() >= RELEASE_MS,
+    },
+  });
+}
+
+/* ---------- daily backup ---------- */
+
+export async function backup(env, now = Date.now()) {
+  const day = dayBrt(now - DAY_MS); // the BRT day that just ended
+  const events = [];
+  let lastId = 0;
+  for (;;) {
+    const { results } = await env.DB.prepare(
+      "SELECT * FROM download_events WHERE day_brt = ? AND id > ? ORDER BY id LIMIT ?"
+    ).bind(day, lastId, BACKUP_PAGE).all();
+    events.push(...results);
+    if (results.length < BACKUP_PAGE) break;
+    lastId = results[results.length - 1].id;
+  }
+  const totals = (await env.DB.prepare("SELECT * FROM public_download_totals ORDER BY platform").all()).results;
+  const key = `backups/downloads-${day}.json`;
+  await env.DOWNLOADS_BUCKET.put(
+    key,
+    JSON.stringify({
+      generatedAt: new Date(now).toISOString(),
+      day,
+      cumulative: await macosCounts(env),
+      publicDownloadTotals: totals,
+      events,
+    }),
+    { httpMetadata: { contentType: "application/json" } }
+  );
+  return key;
+}
+
+/* ---------- router ---------- */
+
+export default {
+  async fetch(request, env, ctx) {
+    try {
+      const url = new URL(request.url);
+      const { pathname } = url;
+      const method = request.method;
+      const read = method === "GET" || method === "HEAD";
+      const notAllowed = (allow) => json({ error: "method_not_allowed" }, 405, { Allow: allow });
+
+      if (DOWNLOAD_PATHS.has(pathname)) return read ? await download(request, url, env, ctx) : notAllowed("GET, HEAD");
+      if (pathname === "/api/stats") return method === "GET" ? await getStats(request, url, env) : notAllowed("GET");
+      if (pathname === "/api/public-totals") {
+        if (read) return await getPublicTotals(request, env);
+        if (method === "POST") return await postPublicTotals(request, env);
+        if (method === "OPTIONS") {
+          return new Response(null, {
+            status: 204,
+            headers: { ...corsHeaders(request), "Access-Control-Allow-Methods": "GET, HEAD", "Access-Control-Max-Age": "86400" },
+          });
+        }
+        return notAllowed("GET, HEAD, POST, OPTIONS");
+      }
+      return json({ error: "not_found" }, 404);
+    } catch {
+      console.error("request failed"); // no request data in logs
+      return json({ error: "internal_error" }, 500);
+    }
+  },
+
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(backup(env, event.scheduledTime));
+  },
+};

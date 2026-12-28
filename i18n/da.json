@@ -45,6 +45,13 @@
     "directDownload": "Direkte download",
     "comingSoon": "Kommer snart",
     "availableNow": "Tilgængelig nu!",
+    "downloadCount": {
+      "one": "{n} download",
+      "two": "{n} downloads",
+      "few": "{n} downloads",
+      "many": "{n} downloads",
+      "other": "{n} downloads"
+    },
     "logoPlay": "Afspil det animerede partikellogo",
     "logoPause": "Sæt det animerede partikellogo på pause"
   },

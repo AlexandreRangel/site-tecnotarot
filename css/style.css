@@ -5851,6 +5851,32 @@ html[dir="rtl"] .presskit-lang-select,
   }
 }
 
+/* MYS-119: discreet download count; sparkles appear for 7s when the number changes. */
+.dl-count {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  color: var(--cream-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+.count-sparkles {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.count-sparkles.is-on {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .count-sparkles {
+    transition: none;
+  }
+}
+
 /* Offset the hero grid gap so the highlights sit close to the download panel. */
 .hero-grid .dl-panel {
   margin-bottom: 0;

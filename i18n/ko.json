@@ -45,6 +45,13 @@
     "directDownload": "직접 다운로드",
     "comingSoon": "출시 예정",
     "availableNow": "지금 이용 가능!",
+    "downloadCount": {
+      "one": "다운로드 {n}회",
+      "two": "다운로드 {n}회",
+      "few": "다운로드 {n}회",
+      "many": "다운로드 {n}회",
+      "other": "다운로드 {n}회"
+    },
     "logoPlay": "움직이는 파티클 로고 재생",
     "logoPause": "움직이는 파티클 로고 일시정지"
   },
