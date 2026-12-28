@@ -28,7 +28,7 @@ window.TecnoI18n = (() => {
   async function loadDict(code) {
     if (dictCache.has(code)) return dictCache.get(code);
     try {
-      const data = await fetchJson(`/i18n/${code}.json?v=20261228-mys118`);
+      const data = await fetchJson(`/i18n/${code}.json?v=20261228-mys117`);
       const usable = data && data.hero ? data : enDict;
       dictCache.set(code, usable);
       return usable;
@@ -361,7 +361,7 @@ window.TecnoI18n = (() => {
 
   async function init() {
     languages = await fetchJson("/i18n/languages.json");
-    enDict = await fetchJson("/i18n/en.json?v=20261228-mys118");
+    enDict = await fetchJson("/i18n/en.json?v=20261228-mys117");
     dictCache.set("en", enDict);
 
     const picker = document.getElementById("lang-picker");

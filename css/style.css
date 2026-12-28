@@ -4680,7 +4680,7 @@ html[dir="rtl"] .waitlist-select {
 @media (max-width: 980px) {
   .decks-grid .deck-audio-btn, .deck-audio-btn { min-height: 31.7px; }
 }
-/* --- Showcase: "30 languages" trigger + scrollable Language / Users popup (21/12/2026) --- */
+/* --- Showcase: "30 languages" trigger + alphabetical list of all languages --- */
 .langs-pop-host {
   position: relative;
   display: inline;
@@ -4717,7 +4717,7 @@ html[dir="rtl"] .waitlist-select {
   top: calc(100% + 8px);
   left: 0;
   display: none; /* closed: never widens the page (mobile sideways scroll) */
-  width: min(290px, calc(100vw - 16px));
+  width: min(660px, calc(100vw - 16px));
   box-sizing: border-box;
   padding: 0.3rem;
   border-radius: 10px;
@@ -4752,17 +4752,13 @@ html[dir="rtl"] .waitlist-select {
 .langs-pop-table {
   display: block;
 }
-.langs-pop-head,
-.langs-pop-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 1rem;
-  align-items: center;
-  padding: 0.28rem 0.55rem;
-}
 .langs-pop-head {
-  padding-bottom: 0.35rem;
-  margin-bottom: 0.15rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.28rem 0.55rem 0.35rem;
+  margin-bottom: 0.2rem;
   border-bottom: 1px solid rgba(255, 193, 77, 0.28);
   color: var(--gold, #ffc14d);
   font-size: 0.74rem;
@@ -4770,9 +4766,44 @@ html[dir="rtl"] .waitlist-select {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+.langs-pop .langs-pop-world {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: end;
+  cursor: pointer;
+  text-decoration: underline dotted transparent;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.langs-pop .langs-pop-world:hover,
+.langs-pop .langs-pop-world:focus-visible {
+  color: var(--cream, #f4ead8);
+  text-decoration-color: rgba(255, 193, 77, 0.75);
+  transform: none;
+}
+.langs-pop .langs-pop-world:focus-visible {
+  outline: 2px solid var(--gold, #ffc14d);
+  outline-offset: 3px;
+}
 .langs-pop-scroll {
-  display: block;
-  max-height: 250px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px 0.35rem;
+  max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px);
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -4782,6 +4813,9 @@ html[dir="rtl"] .waitlist-select {
 .langs-pop-scroll::-webkit-scrollbar-thumb { background: rgba(255, 193, 77, 0.55); border-radius: 6px; }
 .langs-pop-scroll::-webkit-scrollbar-track { background: transparent; }
 .langs-pop-row {
+  display: block;
+  min-width: 0;
+  padding: 0.25rem 0.55rem;
   border-radius: 6px;
 }
 .langs-pop-row:nth-child(odd) {
@@ -4795,18 +4829,29 @@ html[dir="rtl"] .waitlist-select {
   text-align: start;
 }
 .langs-pop .lp-name {
+  min-width: 0;
   overflow-wrap: break-word;
 }
-.langs-pop .lp-users {
-  text-align: end;
-  justify-self: end;
-  font-variant-numeric: tabular-nums;
-}
-.langs-pop-row .lp-users {
-  color: var(--gold, #ffc14d);
+@media (max-width: 640px) {
+  .langs-pop {
+    width: min(400px, calc(100vw - 16px));
+    font-size: 0.8rem;
+    line-height: 1.25;
+  }
+  .langs-pop-scroll {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px 0.2rem;
+  }
+  .langs-pop-row {
+    padding: 0.12rem 0.35rem;
+  }
+  .langs-pop .lp-lang {
+    gap: 0.35rem;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .langs-pop { transition: none; }
+  .langs-pop,
+  .langs-pop .langs-pop-world { transition: none; }
 }
 
 /* --- World map (i) popover: privacy sentence, then "Updated" on the next line (21/12/2026) --- */

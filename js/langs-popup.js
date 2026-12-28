@@ -1,80 +1,56 @@
 // Showcase subtitle: "30 languages" (localized) becomes a dotted-underline trigger that opens a
-// scrollable 2-column popup (Language + flag | Users) on hover, keyboard focus or tap/click.
-// Language order and numbers follow the world map modal (js/world-map.js): visits in the countries where
-// each language is mainly spoken, then visits by language, then localized name. Numbers come from the
-// same live world-stats JSON (https://stats.tecnotarot.com/world-stats.json) with /data/world-stats.json fallback.
+// popup on hover, keyboard focus or tap/click. It always lists all 30 supported languages with flags,
+// in alphabetical order of the displayed name. "Around the world" opens the existing world map modal.
 (() => {
-  const STATS_LIVE_URL = "https://stats.tecnotarot.com/world-stats.json";
-  const STATS_FALLBACK_URL = "/data/world-stats.json";
-  const LANG_GEO = {
-    "en": ["US", "GB", "CA", "AU", "NZ", "IE"],
-    "pt-BR": ["BR", "PT", "AO", "MZ", "CV", "GW", "ST", "TL"],
-    "es": ["ES", "MX", "AR", "CO", "CL", "PE", "VE", "EC", "BO", "PY", "UY", "GT", "CU", "DO", "HN", "SV", "NI", "CR", "PA"],
-    "fr": ["FR", "BE", "CH", "CA", "SN", "CI", "ML", "BF", "NE", "GN", "BJ", "TG", "CM", "GA", "CG", "CD", "MG"],
-    "de": ["DE", "AT", "CH"],
-    "it": ["IT", "CH"],
-    "nl": ["NL", "BE", "SR"],
-    "ru": ["RU", "BY", "KZ", "KG"],
-    "ja": ["JP"],
-    "ko": ["KR", "KP"],
-    "zh-Hans": ["CN", "SG"],
-    "zh-Hant": ["TW"],
-    "ar": ["SA", "EG", "DZ", "MA", "SD", "IQ", "SY", "YE", "JO", "LB", "LY", "TN", "OM", "AE", "KW", "QA", "MR", "EH", "PS"],
-    "tr": ["TR", "CY"],
-    "pl": ["PL"],
-    "cs": ["CZ"],
-    "da": ["DK", "GL"],
-    "el": ["GR", "CY"],
-    "fi": ["FI"],
-    "he": ["IL"],
-    "hi": ["IN"],
-    "hu": ["HU"],
-    "id": ["ID"],
-    "ms": ["MY", "BN", "SG"],
-    "nb": ["NO"],
-    "ro": ["RO", "MD"],
-    "sv": ["SE", "FI"],
-    "th": ["TH"],
-    "uk": ["UA"],
-    "vi": ["VN"],
-  };
+  const SUPPORTED = [
+    { code: "en", nativeName: "English", flag: "🇺🇸" },
+    { code: "pt-BR", nativeName: "Português (Brasil)", flag: "🇧🇷" },
+    { code: "es", nativeName: "Español", flag: "🇪🇸" },
+    { code: "fr", nativeName: "Français", flag: "🇫🇷" },
+    { code: "de", nativeName: "Deutsch", flag: "🇩🇪" },
+    { code: "it", nativeName: "Italiano", flag: "🇮🇹" },
+    { code: "nl", nativeName: "Nederlands", flag: "🇳🇱" },
+    { code: "ru", nativeName: "Русский", flag: "🇷🇺" },
+    { code: "ja", nativeName: "日本語", flag: "🇯🇵" },
+    { code: "ko", nativeName: "한국어", flag: "🇰🇷" },
+    { code: "zh-Hans", nativeName: "简体中文", flag: "🇨🇳" },
+    { code: "zh-Hant", nativeName: "繁體中文", flag: "🇹🇼" },
+    { code: "ar", nativeName: "العربية", flag: "🇸🇦" },
+    { code: "tr", nativeName: "Türkçe", flag: "🇹🇷" },
+    { code: "pl", nativeName: "Polski", flag: "🇵🇱" },
+    { code: "cs", nativeName: "Čeština", flag: "🇨🇿" },
+    { code: "da", nativeName: "Dansk", flag: "🇩🇰" },
+    { code: "el", nativeName: "Ελληνικά", flag: "🇬🇷" },
+    { code: "fi", nativeName: "Suomi", flag: "🇫🇮" },
+    { code: "he", nativeName: "עברית", flag: "🇮🇱" },
+    { code: "hi", nativeName: "हिन्दी", flag: "🇮🇳" },
+    { code: "hu", nativeName: "Magyar", flag: "🇭🇺" },
+    { code: "id", nativeName: "Bahasa Indonesia", flag: "🇮🇩" },
+    { code: "ms", nativeName: "Bahasa Melayu", flag: "🇲🇾" },
+    { code: "nb", nativeName: "Norsk bokmål", flag: "🇳🇴" },
+    { code: "ro", nativeName: "Română", flag: "🇷🇴" },
+    { code: "sv", nativeName: "Svenska", flag: "🇸🇪" },
+    { code: "th", nativeName: "ไทย", flag: "🇹🇭" },
+    { code: "uk", nativeName: "Українська", flag: "🇺🇦" },
+    { code: "vi", nativeName: "Tiếng Việt", flag: "🇻🇳" }
+  ];
 
   let sub = null;
-  let languages = null;
-  let stats = null;
-  let statsAt = 0;
+  let languages = SUPPORTED;
+  let languagesLoaded = false;
+  let loading = null;
   let host = null, btn = null, tip = null;
   let pinned = false;       // opened by click/tap: stays open until outside click / Escape / second click
   let hoverTimer = null;
+  let suppressFocusOpen = false;
+  let returnFromWorld = false;
 
   const t = (key, fallback) => {
     const v = window.TecnoI18n ? window.TecnoI18n.t(key) : null;
     return typeof v === "string" && v && v !== key ? v : fallback;
   };
   const uiLang = () => (window.TecnoI18n ? window.TecnoI18n.getLang() : (document.documentElement.lang || "en"));
-  const fmt = (n) => { try { return new Intl.NumberFormat(uiLang()).format(n); } catch { return String(n); } };
-  const num = (v) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : 0; };
   const canHover = () => !!(window.matchMedia && window.matchMedia("(hover: hover)").matches);
-
-  function countryVisits(iso) {
-    if (!stats || !stats.countries) return 0;
-    const v = stats.countries[iso];
-    if (v === undefined) return 0;
-    return typeof v === "object" && v !== null ? num(v.visits) : num(v);
-  }
-  function langScore(code) {
-    const v = stats && stats.languages ? stats.languages[code] : undefined;
-    if (v === undefined || v === null) return 0;
-    return typeof v === "object" ? num(v.visits) : num(v);
-  }
-  function countryScore(code) {
-    return (LANG_GEO[code] || []).reduce((a, iso) => a + countryVisits(iso), 0);
-  }
-  function langVisits(code) {
-    if (!stats) return 0;
-    if (stats.languages && stats.languages[code] !== undefined) return langScore(code);
-    return countryScore(code);
-  }
 
   function flagCc(emoji) {
     if (!emoji) return "";
@@ -95,29 +71,27 @@
         if (s && s.toLowerCase() !== base.toLowerCase()) return s.charAt(0).toLocaleUpperCase(ui) + s.slice(1);
       }
     } catch {}
-    const m = (languages || []).find((l) => l.code === code);
+    const m = languages.find((l) => l.code === code);
     return m ? m.nativeName : code;
   }
 
-  function fetchJson(url) {
-    return fetch(url, { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => (d && typeof d === "object" && d.countries && typeof d.countries === "object" ? d : null))
-      .catch(() => null);
-  }
-  async function loadData() {
-    const jobs = [];
-    if (!languages) {
-      jobs.push(fetch("/i18n/languages.json").then((r) => (r.ok ? r.json() : [])).then((d) => { languages = Array.isArray(d) ? d : []; }).catch(() => { languages = []; }));
-    }
-    if (!stats || Date.now() - statsAt > 60 * 1000) {
-      jobs.push(fetchJson(STATS_LIVE_URL).then((d) => {
-        statsAt = Date.now();
-        if (d) { stats = d; return; }
-        return fetchJson(STATS_FALLBACK_URL).then((f) => { if (f) stats = f; });
-      }));
-    }
-    await Promise.all(jobs);
+  function loadData() {
+    if (languagesLoaded) return Promise.resolve(false);
+    if (loading) return loading;
+    loading = fetch("/i18n/languages.json")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((d) => {
+        if (!Array.isArray(d) || !d.length) return false;
+        languages = SUPPORTED.map((base) => {
+          const found = d.find((l) => l && l.code === base.code);
+          return found ? { ...base, ...found, flag: found.flag || base.flag } : base;
+        });
+        languagesLoaded = true;
+        return true;
+      })
+      .catch(() => false)
+      .finally(() => { loading = null; });
+    return loading;
   }
 
   // Wrap the localized "30 languages" phrase of the subtitle in the trigger button.
@@ -154,43 +128,66 @@
     else renderList();
   }
 
+  function openWorld() {
+    clearTimeout(hoverTimer);
+    const trigger = btn;
+    setOpen(false);
+    if (trigger) {
+      suppressFocusOpen = true;
+      trigger.focus({ preventScroll: true });
+      suppressFocusOpen = false;
+    }
+    if (window.TecnoWorldMap && typeof window.TecnoWorldMap.open === "function") {
+      returnFromWorld = true;
+      window.TecnoWorldMap.open();
+    }
+  }
+
   function renderList() {
     if (!tip) return;
     const ui = uiLang();
     const scroll = tip.querySelector(".langs-pop-scroll");
     const keepScroll = scroll ? scroll.scrollTop : 0;
+    const worldFocused = !!(document.activeElement && document.activeElement.classList.contains("langs-pop-world"));
     tip.textContent = "";
     const table = document.createElement("span");
     table.className = "langs-pop-table";
-    table.setAttribute("role", "table");
     const head = document.createElement("span");
     head.className = "langs-pop-head";
-    head.setAttribute("role", "row");
     const h1 = document.createElement("span");
     h1.className = "lp-lang";
-    h1.setAttribute("role", "columnheader");
     h1.textContent = t("showcase.langsColLanguage", "Language");
-    const h2 = document.createElement("span");
-    h2.className = "lp-users";
-    h2.setAttribute("role", "columnheader");
-    h2.textContent = t("showcase.langsColUsers", "Users");
+    const world = document.createElement("button");
+    world.type = "button";
+    world.className = "langs-pop-world";
+    world.setAttribute("aria-haspopup", "dialog");
+    world.setAttribute("aria-controls", "world-modal");
+    world.textContent = t("showcase.langsColUsers", "Around the world");
+    world.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openWorld();
+    });
     head.appendChild(h1);
-    head.appendChild(h2);
+    head.appendChild(world);
     table.appendChild(head);
     const list = document.createElement("span");
     list.className = "langs-pop-scroll";
-    list.setAttribute("role", "rowgroup");
-    (languages || []).slice()
-      .map((l) => ({ l, cs: countryScore(l.code), ls: langScore(l.code), name: langName(l.code) }))
-      .sort((a, b) => (b.cs - a.cs) || (b.ls - a.ls) || a.name.localeCompare(b.name, ui, { sensitivity: "base" }))
+    list.setAttribute("role", "list");
+    languages
+      .map((l) => ({ l, name: langName(l.code) }))
+      .sort((a, b) => {
+        let c = 0;
+        try { c = a.name.localeCompare(b.name, ui, { sensitivity: "base" }); }
+        catch { c = a.name.localeCompare(b.name, "en", { sensitivity: "base" }); }
+        return c || a.l.code.localeCompare(b.l.code);
+      })
       .forEach(({ l, name }) => {
         const row = document.createElement("span");
         row.className = "langs-pop-row";
-        row.setAttribute("role", "row");
+        row.setAttribute("role", "listitem");
         row.dataset.lang = l.code;
         const lang = document.createElement("span");
         lang.className = "lp-lang";
-        lang.setAttribute("role", "cell");
         const cc = flagCc(l.flag);
         if (cc) {
           const img = document.createElement("img");
@@ -200,7 +197,6 @@
           img.width = 16;
           img.height = 12;
           img.decoding = "async";
-          img.loading = "lazy";
           img.setAttribute("aria-hidden", "true");
           lang.appendChild(img);
         }
@@ -209,17 +205,13 @@
         nm.lang = l.code;
         nm.textContent = name;
         lang.appendChild(nm);
-        const users = document.createElement("span");
-        users.className = "lp-users";
-        users.setAttribute("role", "cell");
-        users.textContent = fmt(langVisits(l.code));
         row.appendChild(lang);
-        row.appendChild(users);
         list.appendChild(row);
       });
     table.appendChild(list);
     tip.appendChild(table);
     list.scrollTop = keepScroll;
+    if (worldFocused) world.focus({ preventScroll: true });
   }
 
   // Keep the popup fully inside the viewport (340px phones included).
@@ -239,8 +231,26 @@
     tip.style.right = "auto";
     tip.style.left = (left - hr.left) + "px";
     // open upward if there is not enough room below and more room above
+    tip.style.top = "";
+    tip.style.bottom = "";
+    tip.classList.remove("is-above");
+    const list = tip.querySelector(".langs-pop-scroll");
+    if (list) list.style.maxHeight = "";
     const below = window.innerHeight - hr.bottom;
-    tip.classList.toggle("is-above", below < tip.offsetHeight + 12 && hr.top > below);
+    const above = below < tip.offsetHeight + 12 && hr.top > below;
+    tip.classList.toggle("is-above", above);
+    if (list && tip.offsetHeight > window.innerHeight - 2 * margin) {
+      const chrome = tip.offsetHeight - list.offsetHeight;
+      list.style.maxHeight = Math.max(80, window.innerHeight - 2 * margin - chrome) + "px";
+    }
+    // If neither side has enough room, shift the whole popup into the viewport.
+    const h = tip.offsetHeight;
+    const natural = above ? hr.top - 8 - h : hr.bottom + 8;
+    const clamped = Math.max(margin, Math.min(natural, window.innerHeight - margin - h));
+    if (Math.abs(clamped - natural) > 1) {
+      tip.style.bottom = "auto";
+      tip.style.top = (clamped - hr.top) + "px";
+    }
   }
 
   function setOpen(open) {
@@ -250,7 +260,7 @@
     if (open) {
       renderList();
       place();
-      loadData().then(() => { if (host && host.classList.contains("is-open")) { renderList(); place(); } });
+      if (!languagesLoaded) loadData().then((changed) => { if (changed && host && host.classList.contains("is-open")) { renderList(); place(); } });
     } else {
       pinned = false;
     }
@@ -270,7 +280,12 @@
       pinned = true;
       open();
     });
-    btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) open(); });
+    btn.addEventListener("focus", () => {
+      const world = document.getElementById("world-modal");
+      if (returnFromWorld) { returnFromWorld = false; return; }
+      if (suppressFocusOpen || (world && !world.hidden)) return;
+      if (btn.matches(":focus-visible")) open();
+    });
     host.addEventListener("focusout", (e) => {
       if (!host.contains(e.relatedTarget) && !pinned) setOpen(false);
     });
@@ -292,6 +307,7 @@
     sub = document.querySelector('#showcase .section-subtitle[data-i18n="showcase.subtitle"]');
     if (!sub) return;
     decorate();
+    loadData();
     window.addEventListener("tecnotarot:langchange", decorate);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
