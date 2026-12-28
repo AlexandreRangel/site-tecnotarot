@@ -4902,13 +4902,28 @@ html[dir="rtl"] .waitlist-select {
    header language bubble +10% tall, menu bubble exactly the same height
    ========================================================================== */
 /* "Draw one card now": 85% of the column width, centered */
+/* MYS-108: ~20% narrower (85% x 0.8 = 68%), at least as wide as its label + padding (fit-content),
+   so long translations stay on one line inside the button on small screens. */
 .hero-actions .btn-hero-draw {
   flex: 0 1 auto;
-  width: 85%;
-  max-width: 85%;
+  width: fit-content;
+  min-width: 68%;
+  max-width: 100%;
   align-self: center;
   margin-inline: auto;
   font-size: 1.23rem; /* 1.08rem x 1.14 */
+  overflow: visible;
+}
+/* MYS-108: inline-block label so the 12 dynamic sparkles hug the text itself */
+.hero-actions .btn-hero-draw .draw-cta-label {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  line-height: 1.1;
+  max-width: 100%;
+}
+.hero-actions .btn-hero-draw .draw-cta-text {
+  display: inline;
 }
 /* "Get notified" waitlist bar: slightly narrower, centered (desktop capped at 654px so the
    English label stays on one line with the larger text) */

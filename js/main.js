@@ -173,6 +173,70 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
       });
     }
+    // MYS-108: the same 12 dynamic sparkles (4 tones) around the "Draw one card now" label,
+    // kept inside the button. The label is wrapped in JS so data-i18n moves to the inner
+    // text span and language changes never wipe the sparkles.
+    const drawBtn = document.querySelector(".hero-actions .btn-hero-draw");
+    const decorateDrawButton = () => {
+      if (!drawBtn) return;
+      let label = drawBtn.querySelector(":scope > .draw-cta-label");
+      if (!label) {
+        label = document.createElement("span");
+        label.className = "draw-cta-label";
+        const text = document.createElement("span");
+        text.className = "draw-cta-text";
+        const key = drawBtn.getAttribute("data-i18n");
+        if (key) {
+          text.setAttribute("data-i18n", key);
+          drawBtn.removeAttribute("data-i18n");
+        }
+        while (drawBtn.firstChild) text.appendChild(drawBtn.firstChild);
+        label.appendChild(text);
+        drawBtn.appendChild(label);
+      }
+      if (label.querySelector(":scope > .dl-sparkles")) return;
+      const ns = "http://www.w3.org/2000/svg";
+      const wrap = document.createElement("span");
+      wrap.className = "dl-sparkles draw-sparkles";
+      wrap.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < 12; i++) {
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 12 12");
+        svg.setAttribute("focusable", "false");
+        svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + sparkleTones[i]);
+        svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 3)).toFixed(2) + "s");
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z");
+        path.setAttribute("fill", "currentColor");
+        svg.appendChild(path);
+        wrap.appendChild(svg);
+      }
+      label.appendChild(wrap);
+      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
+      wrap.addEventListener("animationiteration", (event) => {
+        if (sparkleReduceMotion && sparkleReduceMotion.matches) return;
+        const svg = event.target;
+        if (!svg || !svg.classList || !svg.classList.contains("dl-sparkle")) return;
+        if (event.animationName && event.animationName !== "dl-available-sparkle") return;
+        placeSparkle(svg, wrap, true);
+      });
+    };
+    decorateDrawButton();
+    window.addEventListener("tecnotarot:langchange", () => {
+      decorateDrawButton();
+      const wrap = drawBtn && drawBtn.querySelector(".draw-sparkles");
+      if (wrap) [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
+    });
+    if (drawBtn && window.ResizeObserver) {
+      const label = drawBtn.querySelector(".draw-cta-label");
+      if (label) {
+        new ResizeObserver(() => {
+          const wrap = label.querySelector(":scope > .draw-sparkles");
+          if (wrap) [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
+        }).observe(label);
+      }
+    }
+
     const storeMap = {
       ios: "app_store",
       android: "google_play",
