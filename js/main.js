@@ -103,15 +103,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (d >= minDist) { best = c; break; }
         if (d > bestD) { bestD = d; best = c; }
       }
-      svg.dataset.sx = best.x.toFixed(2);
-      svg.dataset.sy = best.y.toFixed(2);
-      svg.style.left = best.x.toFixed(2) + "px";
-      svg.style.top = best.y.toFixed(2) + "px";
+      // MYS-113: spread all sparkles 15% wider and 10% taller around the text.
+      const x = w / 2 + (best.x - w / 2) * 1.15;
+      const y = h / 2 + (best.y - h / 2) * 1.10;
+      svg.dataset.sx = x.toFixed(2);
+      svg.dataset.sy = y.toFixed(2);
+      svg.style.left = x.toFixed(2) + "px";
+      svg.style.top = y.toFixed(2) + "px";
       const size = sparkleRand(4, 6.5).toFixed(2) + "px";
       svg.style.width = size;
       svg.style.height = size;
       if (relocate || !svg.style.getPropertyValue("--sparkle-duration")) {
-        svg.style.setProperty("--sparkle-duration", sparkleRand(1.8, 3.0).toFixed(2) + "s");
+        svg.style.setProperty("--sparkle-duration", sparkleRand(3.2, 5.2).toFixed(2) + "s");
       }
     };
     const decorateDownloadStatus = (status) => {
@@ -131,7 +134,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         svg.setAttribute("viewBox", "0 0 12 12");
         svg.setAttribute("focusable", "false");
         svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + sparkleTones[i]);
-        svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 3)).toFixed(2) + "s");
+        svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 5.2)).toFixed(2) + "s");
         const path = document.createElementNS(ns, "path");
         path.setAttribute("d", "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z");
         path.setAttribute("fill", "currentColor");
@@ -173,10 +176,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
       });
     }
-    // MYS-108: the same 12 dynamic sparkles (4 tones) around the "Draw one card now" label,
+    // MYS-108 / MYS-113: the same 12 dynamic sparkles (4 tones) around the daily draw label,
     // kept inside the button. The label is wrapped in JS so data-i18n moves to the inner
     // text span and language changes never wipe the sparkles.
-    const drawBtn = document.querySelector(".hero-actions .btn-hero-draw");
+    const drawBtn = document.getElementById("daily-draw-btn");
     const decorateDrawButton = () => {
       if (!drawBtn) return;
       let label = drawBtn.querySelector(":scope > .draw-cta-label");
@@ -204,7 +207,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         svg.setAttribute("viewBox", "0 0 12 12");
         svg.setAttribute("focusable", "false");
         svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + sparkleTones[i]);
-        svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 3)).toFixed(2) + "s");
+        svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 5.2)).toFixed(2) + "s");
         const path = document.createElementNS(ns, "path");
         path.setAttribute("d", "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z");
         path.setAttribute("fill", "currentColor");
@@ -239,6 +242,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // MYS-111b: the same 12 dynamic sparkles around the Play / Pause Music label.
     const musicBtn = document.getElementById("gen-play-btn");
+    // MYS-113: keep the larger music label on two balanced lines in every language.
     const fitMusicLabel = () => {
       if (!musicBtn) return;
       const label = musicBtn.querySelector(":scope > .gen-play-label");
@@ -246,20 +250,47 @@ document.addEventListener("DOMContentLoaded", async () => {
       const icon = musicBtn.querySelector(":scope > .gen-play-icon");
       if (!label || !text || !icon) return;
       label.style.removeProperty("font-size");
-      if (!window.matchMedia("(max-width: 520px)").matches) return;
       const cs = getComputedStyle(musicBtn);
-      const available = musicBtn.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+      const row = musicBtn.parentElement;
+      const viz = document.getElementById("gen-music-viz-btn");
+      const container = row.parentElement.parentElement;
+      const rowGap = parseFloat(getComputedStyle(row).columnGap) || 0;
+      const buttonWidth = window.matchMedia("(min-width: 768px)").matches && viz
+        ? container.clientWidth - viz.getBoundingClientRect().width - rowGap
+        : (container.clientWidth - rowGap) * 0.75;
+      const borders = (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
+      const available = buttonWidth - borders - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
         - icon.getBoundingClientRect().width - (parseFloat(cs.columnGap) || 0);
-      const base = parseFloat(cs.fontSize);
-      const previous = text.style.whiteSpace;
-      text.style.whiteSpace = "nowrap";
-      const natural = text.getBoundingClientRect().width;
-      text.style.whiteSpace = previous;
-      if (available > 0 && natural > available) {
-        const fitted = Math.floor(base * (available - 1) / natural * 100) / 100;
-        // Keep the normal size and wrap longer translations that cannot fit on one line.
-        if (fitted >= 12.5) label.style.fontSize = fitted + "px";
+      if (available <= 0) return;
+
+      const previousWidth = label.style.width;
+      const countLines = () => {
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        const tops = [];
+        for (const r of range.getClientRects()) {
+          if (r.width > 0 && !tops.some((top) => Math.abs(top - r.top) < 5)) tops.push(r.top);
+        }
+        return tops.length;
+      };
+      label.style.width = "max-content";
+      const natural = label.getBoundingClientRect().width;
+      let lo = 1;
+      let hi = Math.ceil(natural) + 1;
+      for (let i = 0; i < 14 && hi - lo > 1; i++) {
+        const mid = (lo + hi) / 2;
+        label.style.width = mid + "px";
+        if (countLines() <= 2) hi = mid;
+        else lo = mid;
       }
+      let width = Math.ceil(hi) + 1;
+      label.style.width = width + "px";
+      // Very short labels that cannot split into two lines keep their natural width.
+      if (countLines() < 2 && natural <= available) width = Math.ceil(natural) + 1;
+      width = Math.min(width, Math.floor(available));
+      label.style.width = previousWidth;
+      const value = width + "px";
+      if (previousWidth !== value) label.style.width = value;
     };
     const decorateMusicButton = () => {
       if (!musicBtn) return;
@@ -277,7 +308,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           svg.setAttribute("viewBox", "0 0 12 12");
           svg.setAttribute("focusable", "false");
           svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + sparkleTones[i]);
-          svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 3)).toFixed(2) + "s");
+          svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 5.2)).toFixed(2) + "s");
           const path = document.createElementNS(ns, "path");
           path.setAttribute("d", "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z");
           path.setAttribute("fill", "currentColor");
