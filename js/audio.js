@@ -31,6 +31,7 @@ window.TecnoAudio = (() => {
   // Playback state
   let playing = false;
   let loading = false;
+  let hasStarted = false; // the decorative idle silhouette only shows before the first play
   let sessionId = 0;
   let startTimeCtx = 0;
   let activeVoices = 0;
@@ -62,8 +63,6 @@ window.TecnoAudio = (() => {
   let activePreviewBtn = null;
   let activePreviewSrc = null;
   let previewSessionId = 0;
-
-  const reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
   function dbToGain(db) {
     return Math.pow(10, (db || 0) / 20);
@@ -252,8 +251,10 @@ window.TecnoAudio = (() => {
 
     // 8. Post-master AnalyserNode (stereo)
     analyser = forceStereo(ctx.createAnalyser());
-    analyser.fftSize = 256;
-    analyser.smoothingTimeConstant = 0.78;
+    analyser.fftSize = 1024;
+    analyser.smoothingTimeConstant = 0.45;
+    analyser.minDecibels = -85;
+    analyser.maxDecibels = -15;
 
     // Wire Master Chain
     masterIn.connect(masterHpf);
@@ -946,6 +947,7 @@ window.TecnoAudio = (() => {
 
     const sid = ++sessionId;
     loading = true;
+    hasStarted = true;
     updateGenUi();
 
     try {
@@ -1162,6 +1164,25 @@ window.TecnoAudio = (() => {
     c2d.fill();
   }
 
+  // Splits ~45 Hz..12 kHz into logarithmic bands and returns the peak (0..1) of each one.
+  // Band edges only move forward, so no FFT bin is shared between two bars.
+  function readLogBands(data, bars, out) {
+    const binHz = (ctx ? ctx.sampleRate : 48000) / (data.length * 2);
+    const minHz = 45;
+    const maxHz = 12000;
+    let lo = Math.max(1, Math.round(minHz / binHz));
+    for (let i = 0; i < bars; i++) {
+      const edgeHz = minHz * Math.pow(maxHz / minHz, (i + 1) / bars);
+      const hi = Math.min(data.length, Math.max(lo + 1, Math.round(edgeHz / binHz)));
+      let peak = 0;
+      for (let b = lo; b < hi; b++) {
+        if (data[b] > peak) peak = data[b];
+      }
+      out[i] = peak / 255;
+      lo = hi;
+    }
+  }
+
   function startVisualizers() {
     const soundCanvas = document.getElementById("audio-viz");
     const heroCanvas = document.getElementById("hero-music-viz");
@@ -1169,22 +1190,31 @@ window.TecnoAudio = (() => {
 
     const soundCtx = soundCanvas ? soundCanvas.getContext("2d") : null;
     const heroCtx = heroCanvas ? heroCanvas.getContext("2d") : null;
-    const freqData = new Uint8Array(128);
+    let freqData = new Uint8Array(512);
+    let timeData = new Float32Array(1024);
     const heroSmooth = new Float32Array(40);
-    let phase = 0;
+    const bands = new Float32Array(40);
 
     // Idle bar heights shaped gently like a subtle minimalist soundwave/play silhouette (no circle)
     const IDLE_PROFILE = [0.16, 0.28, 0.42, 0.56, 0.44, 0.34, 0.26, 0.22, 0.18, 0.14, 0.11];
     function frame() {
-      const reduced = reducedMotionQuery && reducedMotionQuery.matches;
-      phase += playing ? 0.032 : loading ? 0.045 : 0.008;
-
-      if (analyser && playing) {
+      if (analyser && freqData.length !== analyser.frequencyBinCount) {
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+      }
+      // Bars move only with real audio: no synthetic data while loading, idle or suspended
+      if (analyser && playing && !loading && ctx && ctx.state === "running") {
         analyser.getByteFrequencyData(freqData);
-      } else {
-        for (let i = 0; i < freqData.length; i++) {
-          freqData[i] = Math.floor(14 + 10 * Math.sin(phase + i * 0.35));
+        // The analyser can retain smoothed frequency data after playback stops.
+        // Ignore that stale spectrum when the current output is actually silent.
+        if (timeData.length !== analyser.fftSize) timeData = new Float32Array(analyser.fftSize);
+        analyser.getFloatTimeDomainData(timeData);
+        let audible = false;
+        for (let i = 0; i < timeData.length; i++) {
+          if (Math.abs(timeData[i]) > 0.000001) { audible = true; break; }
         }
+        if (!audible) freqData.fill(0);
+      } else {
+        freqData.fill(0);
       }
 
       // 1. Sound section visualizer (#audio-viz)
@@ -1202,14 +1232,20 @@ window.TecnoAudio = (() => {
           const cy = ch / 2;
           const bars = 32;
           const step = cw / (bars + 2);
+          readLogBands(freqData, bars, bands);
           for (let i = 0; i < bars; i++) {
-            const v = freqData[Math.min(i * 2 + 1, freqData.length - 1)] / 255;
-            const h = Math.max(4 * dpr, v * ch * 0.68);
+            const h = Math.max(2.5 * dpr, bands[i] * ch * 0.68);
             const x = (i + 1.5) * step;
             soundCtx.fillStyle = i % 3 === 0 ? "rgba(255, 193, 77, 0.85)" : "rgba(244, 232, 200, 0.42)";
             soundCtx.fillRect(x - 2 * dpr, cy - h / 2, 4 * dpr, h);
           }
-          const energy = (freqData[1] + freqData[2] + freqData[3]) / (3 * 255);
+          // Ring follows the average level between ~190 and ~750 Hz
+          const binHz = (ctx ? ctx.sampleRate : 48000) / (freqData.length * 2);
+          const from = Math.round(190 / binHz);
+          const to = Math.max(from + 1, Math.round(750 / binHz));
+          let sum = 0;
+          for (let b = from; b < to; b++) sum += freqData[b];
+          const energy = sum / ((to - from) * 255);
           soundCtx.strokeStyle = "rgba(255, 193, 77, 0.55)";
           soundCtx.lineWidth = 1.6 * dpr;
           soundCtx.beginPath();
@@ -1243,7 +1279,7 @@ window.TecnoAudio = (() => {
           const barW = Math.max(1.5 * dpr, Math.min(2.2 * dpr, availW / (bars * 2.1)));
           const gap = (availW - barW * bars) / (bars - 1);
           const maxH = ch * 0.66;
-          const minH = Math.max(3 * dpr, ch * 0.08);
+          const minH = 2.5 * dpr;
           const cy = ch / 2;
 
           const gradient = heroCtx.createLinearGradient(padX, 0, cw - padX, 0);
@@ -1260,32 +1296,25 @@ window.TecnoAudio = (() => {
           }
           heroCtx.fillStyle = gradient;
 
+          const idle = !hasStarted && !playing && !loading;
+          readLogBands(freqData, bars, bands);
+
           for (let i = 0; i < bars; i++) {
-            const u = i / (bars - 1);
-            let target;
-            if (playing) {
-              if (reduced) {
-                target = 0.25 + 0.35 * ((i % 3 === 0) ? 0.9 : 0.55);
-              } else {
-                const bin = Math.pow(52, u);
-                const lo = Math.floor(bin);
-                const frac = bin - lo;
-                const raw = ((freqData[lo] || 0) * (1 - frac) + (freqData[lo + 1] || 0) * frac) / 255;
-                const level = clamp((raw - 0.1) / 0.85, 0, 1);
-                target = clamp(0.12 + Math.pow(level, 1.35) * 0.84, 0.12, 0.96);
-              }
-            } else if (loading) {
-              target = reduced ? 0.3 : (0.18 + 0.26 * (0.5 + 0.5 * Math.sin(phase * 2.2 - i * 0.4)));
-            } else {
-              const pos = u * (IDLE_PROFILE.length - 1);
+            if (idle) {
+              // Static silhouette, drawn as is (no easing)
+              const pos = (i / (bars - 1)) * (IDLE_PROFILE.length - 1);
               const lo = Math.floor(pos);
               const hi = Math.min(IDLE_PROFILE.length - 1, lo + 1);
-              target = IDLE_PROFILE[lo] + (IDLE_PROFILE[hi] - IDLE_PROFILE[lo]) * (pos - lo);
+              heroSmooth[i] = IDLE_PROFILE[lo] + (IDLE_PROFILE[hi] - IDLE_PROFILE[lo]) * (pos - lo);
+            } else if (loading) {
+              heroSmooth[i] = 0;
+            } else {
+              const target = Math.pow(bands[i], 1.35) * 0.96;
+              const current = heroSmooth[i];
+              const next = current + (target - current) * (target > current ? 0.65 : 0.28);
+              heroSmooth[i] = target === 0 && next < 0.01 ? 0 : next;
             }
 
-            const current = heroSmooth[i];
-            const alpha = playing ? (target > current ? 0.32 : 0.16) : 0.18;
-            heroSmooth[i] = current === 0 ? target : current + (target - current) * alpha;
             const h = Math.max(minH, heroSmooth[i] * maxH);
             const x = padX + i * (barW + gap);
             const y = cy - h / 2;
