@@ -158,21 +158,43 @@ function setReleaseStatus(btn, available) {
   setLaunchText(label, key);
 }
 
+// MYS-122: a badge may open earlier than the global launch (data-release-at on the badge).
+// Only the Android / RuStore badge of the Russian homepage does: 01/01/2027 00:00:00 Moscow
+// (2026-12-31T21:00:00Z). Every other badge and language keeps LAUNCH_AT.
+function buttonReleaseAt(btn) {
+  const own = Date.parse(btn.getAttribute("data-release-at") || "");
+  return Number.isFinite(own) ? own : LAUNCH_AT;
+}
+
+// Store pages on another site open in a new tab; downloads.tecnotarot.com keeps the same tab.
+function isExternalStore(href) {
+  return /^https:\/\//i.test(href) && !/^https:\/\/([a-z0-9-]+\.)*tecnotarot\.com(\/|$)/i.test(href);
+}
+
 function applyLaunchMode() {
-  const before = Date.now() < LAUNCH_AT;
+  const now = Date.now();
+  const before = now < LAUNCH_AT;
   document.documentElement.classList.toggle("is-before-launch", before);
   document.documentElement.classList.toggle("is-launched", !before);
   document.querySelectorAll(".dl-platform[data-platform]").forEach((btn) => {
     const release = btn.getAttribute("data-release-href");
-    if (release) setReleaseStatus(btn, !before);
-    if (before) {
+    const locked = now < buttonReleaseAt(btn);
+    if (release) setReleaseStatus(btn, !locked);
+    if (locked) {
       btn.setAttribute("href", "#waitlist");
       btn.setAttribute("data-open-waitlist", "");
+      btn.removeAttribute("target");
+      btn.removeAttribute("rel");
     } else {
       btn.removeAttribute("data-open-waitlist");
       // Until a badge has its release link, keep the visitor on the download panel.
-      if (release) btn.setAttribute("href", release);
-      else if ((btn.getAttribute("href") || "") === "#waitlist") btn.setAttribute("href", "#downloads");
+      if (release) {
+        btn.setAttribute("href", release);
+        if (isExternalStore(release)) {
+          btn.setAttribute("target", "_blank");
+          btn.setAttribute("rel", "noopener");
+        }
+      } else if ((btn.getAttribute("href") || "") === "#waitlist") btn.setAttribute("href", "#downloads");
     }
   });
   const cta = document.getElementById("daily-download-cta");
@@ -195,7 +217,15 @@ function watchLaunch() {
   const check = () => {
     clearTimeout(timer);
     applyLaunchMode();
-    const left = LAUNCH_AT - Date.now();
+    // Next pending unlock: the global launch or an earlier per-badge release still ahead.
+    const now = Date.now();
+    let next = LAUNCH_AT;
+    document.querySelectorAll(".dl-platform[data-platform]").forEach((btn) => {
+      if (!btn.hasAttribute("data-release-at")) return;
+      const at = buttonReleaseAt(btn);
+      if (at > now && at < next) next = at;
+    });
+    const left = next - now;
     // Short steps: a single long timer can drift while the device sleeps.
     if (left > 0) timer = setTimeout(check, Math.min(left, 30000));
   };

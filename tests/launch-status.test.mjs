@@ -14,6 +14,7 @@ const BEFORE = "2027-01-01T02:59:59Z";
 const LAUNCH = "2027-01-01T03:00:00Z";
 const MACOS = "https://downloads.tecnotarot.com/macos";
 const OTHERS = ["ios", "android", "windows"];
+const RUSTORE = "https://www.rustore.ru/catalog/app/org.quasecinema.tarot";
 const AVAILABLE = {
   ar: "متاح الآن!", cs: "Dostupné nyní!", da: "Tilgængelig nu!", de: "Jetzt verfügbar!",
   el: "Διαθέσιμο τώρα!", en: "Available Now!", es: "¡Disponible ahora!", fi: "Saatavilla nyt!",
@@ -159,6 +160,12 @@ const comingSoon = (code) => JSON.parse(read(`i18n/${code}.json`)).hero.comingSo
 
 function assertOthersComingSoon(site, code, href) {
   for (const platform of OTHERS) {
+    // MYS-122: on /ru/ the Android / RuStore badge is already available after Moscow New Year.
+    if (code === "ru" && platform === "android") {
+      assert.deepEqual(site.state(platform),
+        { href: RUSTORE, status: "available-now", label: AVAILABLE.ru, styled: true, sparkles: [9] }, `${code} ${platform}`);
+      continue;
+    }
     assert.deepEqual(site.state(platform),
       { href, status: null, label: comingSoon(code), styled: false, sparkles: [] }, `${code} ${platform}`);
   }

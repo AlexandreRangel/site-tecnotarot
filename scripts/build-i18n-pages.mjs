@@ -270,7 +270,9 @@ function renderForLang(lang) {
     html = html.replace(/<a\b[^>]*\bclass="dl-platform"[^>]*>[\s\S]*?<\/a>/g, (block) => {
       const open = block.slice(0, block.indexOf(">") + 1);
       if (!/\bdata-platform="android"/.test(open)) return block;
-      const nextOpen = open.replace(/>$/, ' data-store="rustore">');
+      // MYS-122: the Russian Android / RuStore badge opens at Moscow New Year, 6 h before LAUNCH_AT.
+      let nextOpen = open.replace(/\s+data-release-(at|href)="[^"]*"/g, "").replace(/\s+data-status="[^"]*"/, "");
+      nextOpen = nextOpen.replace(/>$/, ' data-store="rustore" data-release-at="2026-12-31T21:00:00Z" data-release-href="https://www.rustore.ru/catalog/app/org.quasecinema.tarot" data-status="coming-soon">');
       return (nextOpen + block.slice(open.length)).replace(
         /<span class="dl-store">[^<]*<\/span>/, '<span class="dl-store">RuStore</span>'
       );

@@ -14,6 +14,9 @@ const page = (code) => read(code === "en" ? "index.html" : `${code.toLowerCase()
 const BEFORE = "2027-01-01T02:59:59Z";
 const LAUNCH = "2027-01-01T03:00:00Z";
 const MACOS = "https://downloads.tecnotarot.com/macos";
+// MYS-122: the Russian Android / RuStore badge opens at Moscow New Year.
+const RUSTORE = "https://www.rustore.ru/catalog/app/org.quasecinema.tarot";
+const earlyRuStore = (code, link) => code === "ru" && link.dataset.platform === "android";
 
 class Element {
   constructor(attrs = {}) {
@@ -98,11 +101,12 @@ function assertLocked({ buttons, cta, doc }) {
   assert.ok(doc.documentElement.classList.contains("is-before-launch"));
 }
 
-function assertLaunched({ buttons, cta, macos, doc }) {
+function assertLaunched({ buttons, cta, macos, doc }, code = "en") {
   assert.equal(macos.getAttribute("href"), MACOS);
   for (const link of [...buttons, cta]) {
     assert.ok(!link.hasAttribute("data-open-waitlist"));
-    if (link !== macos) assert.equal(link.getAttribute("href"), "#downloads");
+    if (link === macos) continue;
+    assert.equal(link.getAttribute("href"), earlyRuStore(code, link) ? RUSTORE : "#downloads");
   }
   assert.ok(doc.documentElement.classList.contains("is-launched"));
 }
@@ -120,25 +124,33 @@ test("all 30 pages ship locked, with the macOS release link and the new main.js"
     assert.equal(buttons.length, 4, code);
     for (const link of [...buttons, cta]) assert.equal(link.getAttribute("href"), "#waitlist", code);
     assert.equal(macos.getAttribute("data-release-href"), MACOS, code);
-    assert.equal(buttons.filter((b) => b.hasAttribute("data-release-href")).length, 1, code);
-    assert.ok(page(code).includes("/js/main.js?v=20261228-mys121"), code);
+    assert.equal(buttons.filter((b) => b.hasAttribute("data-release-href")).length, code === "ru" ? 2 : 1, code);
+    assert.ok(page(code).includes("/js/main.js?v=20261228-mys122"), code);
   }
 });
 
 test("at 02:59:59Z every language is locked and a click cannot reach the download", async () => {
   for (const { code } of languages) {
     const site = await load({ now: BEFORE, code });
-    assertLocked(site);
+    if (code !== "ru") assertLocked(site);
+    else {
+      // Moscow New Year already passed: only the Russian Android badge is open.
+      for (const link of [...site.buttons, site.cta]) {
+        if (earlyRuStore(code, link)) continue;
+        assert.equal(link.getAttribute("href"), "#waitlist", link.dataset.platform || link.id);
+        assert.ok(link.hasAttribute("data-open-waitlist"));
+      }
+    }
     assert.equal(site.click(site.macos), "#waitlist", code);
     assert.equal(site.click(site.cta), "#waitlist", code);
-    assertLocked(site);
+    if (code !== "ru") assertLocked(site);
   }
 });
 
 test("at 03:00:00Z every language unlocks with the macOS link", async () => {
   for (const { code } of languages) {
     const site = await load({ now: LAUNCH, code });
-    assertLaunched(site);
+    assertLaunched(site, code);
     assert.equal(site.click(site.macos), MACOS, code);
   }
 });
