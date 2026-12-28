@@ -436,6 +436,7 @@ window.TecnoWorldMap = (() => {
         mapWrap.appendChild(document.importNode(svg, true));
         svgLoaded = true;
         prepareMap();
+        applyCountryTooltips();
         bindMap();
       }).catch(() => {}));
     }
@@ -578,6 +579,33 @@ window.TecnoWorldMap = (() => {
       if (p) { showCountryDetail(p); return; }
     }
     setActive(pinned, true);
+  }
+
+  // Native hover tooltip (28/12/2026, Alexandre): resting the pointer on a country used to show the
+  // browser tooltip "World map" (the <title> of the outer <svg>) for every country. Now each country
+  // <path> carries its own <title> with the same country name the hint line under the map shows
+  // (data-name), and the outer <svg> has no <title>, so neither a country nor the ocean shows "World map".
+  function countryTipName(p) {
+    return p.getAttribute("data-name") || p.getAttribute("data-iso") || "";
+  }
+
+  function applyCountryTooltips() {
+    const svg = svgEl();
+    if (!svg) return;
+    svg.querySelectorAll(":scope > title").forEach((el) => el.remove());
+    if (svg.hasAttribute("title")) svg.removeAttribute("title");
+    svg.querySelectorAll(".world-countries path").forEach((p) => {
+      let tip = null;
+      for (const child of p.children) {
+        if (child.nodeName.toLowerCase() === "title") { tip = child; break; }
+      }
+      if (!tip) {
+        tip = document.createElementNS(SVG_NS, "title");
+        p.insertBefore(tip, p.firstChild);
+      }
+      const name = countryTipName(p);
+      if (tip.textContent !== name) tip.textContent = name;
+    });
   }
 
   function bindMap() {
