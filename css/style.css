@@ -1265,7 +1265,7 @@ h3 {
 }
 
 .deck-card:hover {
-  transform: translateY(-4px);
+  /* Non-clickable deck bubbles (included + Next Releases): no hover lift (Alexandre, 28 Dec 2026). */
   box-shadow: 0 22px 52px rgba(6, 4, 18, 0.6), 0 0 36px rgba(255, 193, 77, 0.14);
 }
 
