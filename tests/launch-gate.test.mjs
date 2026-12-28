@@ -121,7 +121,7 @@ test("all 30 pages ship locked, with the macOS release link and the new main.js"
     for (const link of [...buttons, cta]) assert.equal(link.getAttribute("href"), "#waitlist", code);
     assert.equal(macos.getAttribute("data-release-href"), MACOS, code);
     assert.equal(buttons.filter((b) => b.hasAttribute("data-release-href")).length, 1, code);
-    assert.ok(page(code).includes("/js/main.js?v=20261228-mys119c"), code);
+    assert.ok(page(code).includes("/js/main.js?v=20261228-mys121"), code);
   }
 });
 

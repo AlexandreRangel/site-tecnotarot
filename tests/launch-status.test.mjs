@@ -150,11 +150,11 @@ async function load({ now, code = "en", dictionaryReady = true }) {
       sparkles: b.status.children.map((wrap) => wrap.children.length),
     };
   };
-  return { start, state, win, doc, emit, setLanguage };
+  return { start, state, win, doc, emit, setLanguage, badge };
 }
 
 const locked = (label) => ({ href: "#waitlist", status: "coming-soon", label, styled: false, sparkles: [] });
-const launched = (label) => ({ href: MACOS, status: "available-now", label, styled: true, sparkles: [12] });
+const launched = (label) => ({ href: MACOS, status: "available-now", label, styled: true, sparkles: [9] });
 const comingSoon = (code) => JSON.parse(read(`i18n/${code}.json`)).hero.comingSoon;
 
 function assertOthersComingSoon(site, code, href) {
@@ -229,4 +229,36 @@ test("a clock moved back before launch restores coming soon", async () => {
   site.emit(site.win, "focus");
   await flush();
   assert.deepEqual(site.state("macos"), locked("Coming soon"));
+});
+
+test("download status sparkles are 9, with 3 yellow, 2 aquamarine, 2 blue and 2 green", async () => {
+  const site = await load({ now: LAUNCH });
+  await site.start();
+  const tones = (platform) => {
+    const wrap = site.badge(platform).status.children.find((c) => c.classList.contains("dl-sparkles"));
+    return wrap ? wrap.children.map((svg) => (svg.className.match(/dl-sparkle--(aqua|blue|green|yellow)\b/) || [])[1]) : [];
+  };
+  const macos = tones("macos");
+  assert.equal(macos.length, 9);
+  const count = (tone) => macos.filter((t) => t === tone).length;
+  assert.equal(count("yellow"), 3);
+  assert.equal(count("aqua"), 2);
+  assert.equal(count("blue"), 2);
+  assert.equal(count("green"), 2);
+  // Interleaved: no two neighbours share a colour, and the ends differ too.
+  for (let i = 0; i < macos.length; i++) assert.notEqual(macos[i], macos[(i + 1) % macos.length]);
+});
+
+test("download count sparkles use the same 9-colour set; music, FFT and daily-draw sparkles stay at 12", () => {
+  const tones = main.match(/const downloadSparkleTones = (\[[^\]]+\])/);
+  assert.ok(tones);
+  const list = JSON.parse(tones[1]);
+  assert.equal(list.length, 9);
+  assert.deepEqual(
+    Object.fromEntries(["yellow", "aqua", "blue", "green"].map((t) => [t, list.filter((x) => x === t).length])),
+    { yellow: 3, aqua: 2, blue: 2, green: 2 },
+  );
+  const countBlock = main.slice(main.indexOf('wrap.className = "dl-sparkles count-sparkles"'));
+  assert.match(countBlock.slice(0, 600), /downloadSparkleTones\[i\]/);
+  assert.equal((main.match(/for \(let i = 0; i < 12; i\+\+\)/g) || []).length, 3);
 });

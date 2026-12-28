@@ -249,6 +249,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     // MYS-105c: 12 sparkles (3 aquamarine, 3 blue, 3 green, 3 gold) that move to a new spot on the
     // tight perimeter of the status text whenever their cycle ends while invisible.
     const sparkleTones = ["aqua", "blue", "green", "yellow", "aqua", "green", "blue", "aqua", "yellow", "green", "yellow", "blue"];
+    // MYS-121: download bubbles only — 9 sparkles, 3 yellow, 2 aquamarine, 2 blue, 2 green,
+    // interleaved so the colours stay balanced around the text. Other sparkle sets keep 12.
+    const downloadSparkleTones = ["yellow", "aqua", "yellow", "blue", "yellow", "green", "aqua", "blue", "green"];
     const sparkleReduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
     const sparkleRand = (min, max) => min + Math.random() * (max - min);
     const sparkleCandidate = (w, h) => {
@@ -303,11 +306,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       const wrap = document.createElement("span");
       wrap.className = "dl-sparkles";
       wrap.setAttribute("aria-hidden", "true");
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < downloadSparkleTones.length; i++) {
         const svg = document.createElementNS(ns, "svg");
         svg.setAttribute("viewBox", "0 0 12 12");
         svg.setAttribute("focusable", "false");
-        svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + sparkleTones[i]);
+        svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + downloadSparkleTones[i]);
         svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 5.2)).toFixed(2) + "s");
         const path = document.createElementNS(ns, "path");
         path.setAttribute("d", "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z");
@@ -545,17 +548,17 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
     }
 
-    // MYS-119: download counts, with the same 12 sparkles when a number changes.
+    // MYS-119: download counts, with sparkles when a number changes. MYS-121: 9 sparkles.
     const addCountSparkles = (host) => {
       const ns = "http://www.w3.org/2000/svg";
       const wrap = document.createElement("span");
       wrap.className = "dl-sparkles count-sparkles";
       wrap.setAttribute("aria-hidden", "true");
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < downloadSparkleTones.length; i++) {
         const svg = document.createElementNS(ns, "svg");
         svg.setAttribute("viewBox", "0 0 12 12");
         svg.setAttribute("focusable", "false");
-        svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + sparkleTones[i]);
+        svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + downloadSparkleTones[i]);
         svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 5.2)).toFixed(2) + "s");
         const path = document.createElementNS(ns, "path");
         path.setAttribute("d", "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z");

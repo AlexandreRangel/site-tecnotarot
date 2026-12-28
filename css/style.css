@@ -5744,7 +5744,7 @@ html[dir="rtl"] .presskit-lang-select,
   max-width: 100%;
   margin-top: 0.12rem;
   font-family: var(--font-ui);
-  font-size: 0.75rem;
+  font-size: 0.8125rem; /* MYS-121: +1pt (was 0.75rem) */
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: 0.01em;
@@ -5857,7 +5857,7 @@ html[dir="rtl"] .presskit-lang-select,
   display: inline-block;
   max-width: 100%;
   font-family: var(--font-ui);
-  font-size: 0.6875rem;
+  font-size: 0.625rem; /* MYS-121: -1pt (was 0.6875rem) */
   line-height: 1.25;
   color: var(--cream-muted);
   text-align: center;
