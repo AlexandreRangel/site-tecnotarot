@@ -5,10 +5,15 @@
  * - PT-BR gets /pt-br/privacy/ and /pt-br/support/, built verbatim from i18n/legal/pt-BR.<kind>.html.
  * - The other 28 locales get /<lang>/privacy/ and /<lang>/support/ from i18n/legal/<lang>.json.
  * Idempotent. Called by scripts/build-i18n-pages.mjs.
+ *
+ * Aptoide privacy section: stored disabled in all 30 i18n/legal/<lang>.json files ("aptoide_section_disabled", enabled: false).
+ * To activate in all 30 languages: change 'const APTOIDE_PRIVACY_ENABLED = false;' below to true and run 'node scripts/build-legal-pages.mjs'.
+ * To deactivate: change it back to false and rebuild. The central switch applies to every language. Individual languages can also enable their own block with "enabled": true.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { activeAptoide, restoreEnglish, applyAptoide, applyAptoideEnglish, withAptoide, renderAptoideSection } from "./aptoide-privacy.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://tecnotarot.com";
@@ -30,8 +35,13 @@ function hreflangBlock(kind, indent = "  ") {
   ].join("\n");
 }
 
+// Hidden Aptoide privacy section. Keep false until Alexandre approves publishing it.
+const APTOIDE_PRIVACY_ENABLED = false;
+
 const KINDS = ["privacy", "support"];
 const sources = Object.fromEntries(KINDS.map((k) => [k, readFileSync(resolve(ROOT, `${k}/index.html`), "utf8")]));
+
+sources.privacy = restoreEnglish(ROOT, sources.privacy);
 
 function ptBlock(kind) {
   // PT-BR source text lives in i18n/legal/pt-BR.<kind>.html (moved out of the EN pages on 24/12/2026 so /privacy/ and /support/ are English-only).
@@ -41,10 +51,12 @@ function ptBlock(kind) {
 }
 
 function renderArticle(kind, code, L, dict) {
+  const aptoide = kind === "privacy" ? activeAptoide(ROOT, code, APTOIDE_PRIVACY_ENABLED) : null;
   if (code === "pt-BR") {
-    return ptBlock(kind).replace(/href="\.\.\/"/g, `href="${homePath(code)}"`);
+    const pt = applyAptoide(ptBlock(kind), code, aptoide);
+    return pt.replace(/href="\.\.\/"/g, `href="${homePath(code)}"`);
   }
-  const t = L[kind];
+  const t = kind === "privacy" ? withAptoide(L, aptoide).privacy : L[kind];
   const back = `<p style="margin-top:2rem;"><a class="btn btn-secondary" href="${homePath(code)}">${esc(t.back)}</a></p>`;
   if (kind === "privacy") {
     return `
@@ -61,7 +73,7 @@ ${t.appItems.map((i) => `          <li>${i}</li>`).join("\n")}
         <h2>${esc(t.hPurchases)}</h2>
         <p>${t.purchases}</p>
 
-        <h2>${esc(t.hStorage)}</h2>
+        ${aptoide ? renderAptoideSection(aptoide) + "\n\n        " : ""}<h2>${esc(t.hStorage)}</h2>
         <p>${t.storage}</p>
 
         <h2>${esc(t.hAnalytics)}</h2>
@@ -107,6 +119,8 @@ function renderPage(kind, lang) {
       : "Contato oficial de suporte e imprensa do Tecno Tarot, um aplicativo de tarô de artista de Alexandre Rangel e do Quase-Cinema Lab.";
   } else description = L[kind].description;
   const home = L ? L.home : "Início";
+  const pageAptoide = kind === "privacy" ? activeAptoide(ROOT, code, APTOIDE_PRIVACY_ENABLED) : null;
+  if (pageAptoide) description = pageAptoide.content.altDescription;
   const url = SITE + legalPath(code, kind);
   const ogAlt = dict.seo && dict.seo.ogImageAlt ? dict.seo.ogImageAlt : "Tecno Tarot";
   const ogLocale = OG_LOCALES[code] || "en_US";
@@ -188,7 +202,7 @@ for (const lang of languages) {
 // EN pages: add the reciprocal hreflang block (nothing else changes).
 for (const kind of KINDS) {
   const fp = resolve(ROOT, kind, "index.html");
-  let html = readFileSync(fp, "utf8").replace(/\n\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g, "");
+  let html = (kind === "privacy" ? applyAptoideEnglish(sources.privacy, activeAptoide(ROOT, "en", APTOIDE_PRIVACY_ENABLED)) : readFileSync(fp, "utf8")).replace(/\n\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g, "");
   html = html.replace(/(<link rel="canonical" href="[^"]*">)/, `$1\n${hreflangBlock(kind)}`);
   writeFileSync(fp, html, "utf8");
 }

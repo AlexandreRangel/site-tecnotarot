@@ -36,5 +36,33 @@
     "hPress": "Prasa i zapytania kuratorskie",
     "press": "W sprawie informacji prasowych, obrazów w wysokiej rozdzielczości, zapytań wystawienniczych lub wywiadów napisz na <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> lub odwiedź <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
     "back": "← Wróć do Tecno Tarot"
+  },
+  "aptoide_section_disabled": {
+    "enabled": false,
+    "content": {
+      "heading": "Wersja z Aptoide na iPhone’a i iPada",
+      "scope": "Wersja Tecno Tarot na iPhone’a i iPada dystrybuowana przez Aptoide zawiera płatniczy zestaw SDK Aptoide (AppCoins). Ten zestaw SDK wysyła dane o zakupach tylko w przypadku zakupów lub prób zakupu dokonywanych w wersji z Aptoide. W tej samej wersji SDK uruchamia się również przy otwieraniu aplikacji i może wysyłać dane o instalacji i sesjach, nawet jeśli niczego nie kupujesz. Wersje aplikacji zainstalowane z Apple App Store lub TestFlight nie zawierają tego zestawu SDK.",
+      "dataIntro": "SDK wysyła do Aptoide i Google Analytics następujące dane:",
+      "dataItems": [
+        "<strong>Dane o zakupie:</strong> kupiona talia, szczegóły transakcji i zdarzenia płatnicze, takie jak rozpoczęcie płatności i jej status.",
+        "<strong>Identyfikator urządzenia:</strong> identyfikator dostawcy firmy Apple (identifierForVendor), który identyfikuje Twoje urządzenie w aplikacjach tego samego dewelopera.",
+        "<strong>Identyfikator instalacji:</strong> identyfikator powiązany z Twoją instalacją aplikacji.",
+        "<strong>Dane o sesjach:</strong> informacje o sesjach w aplikacji, takie jak identyfikatory sesji i czas ich trwania."
+      ],
+      "additional": "Zdarzenia analityczne wysyłane do Google Analytics zawierają również informacje techniczne: identyfikator aplikacji, środowisko aplikacji, motyw interfejsu, wersję systemu iOS, model urządzenia oraz kraj lub region i język ustawione na Twoim urządzeniu. Dane te można powiązać z Tobą za pomocą powyższych identyfikatorów.",
+      "delivery": "Aby dostarczyć kupioną talię, aplikacja wysyła do naszej usługi identyfikatory talii i produktu wraz z tokenem zakupu. Nasza usługa weryfikuje zakup w Aptoide i wydaje licencję, która pozwala pobrać talię. Zapis zakupu i licencja są przechowywane na Twoim urządzeniu. Quase-Cinema Lab LTDA nie otrzymuje danych Twojej karty płatniczej ani rachunku bankowego.",
+      "purposes": "<strong>Cele:</strong> przetwarzanie i weryfikowanie zakupów, zapobieganie nieuprawnionemu dostępowi do płatnych talii, obsługa oczekujących zakupów, anulowań i zwrotów, dostarczanie kupionych talii oraz analizowanie korzystania z wersji z Aptoide i jej funkcji zakupowych.",
+      "legal": "<strong>Podstawy prawne:</strong> Quase-Cinema Lab LTDA przetwarza dane niezbędne do realizacji zakupów i dostarczania talii w celu wykonania umowy z Tobą (art. 7, V LGPD oraz art. 6 ust. 1 lit. b GDPR). Dane wykorzystywane do analityki i pomiaru sesji są przetwarzane na podstawie prawnie uzasadnionych interesów polegających na poznawaniu i ulepszaniu aplikacji oraz jej funkcji zakupowych (art. 7, IX i art. 10 LGPD oraz art. 6 ust. 1 lit. f GDPR). W każdej chwili możesz wnieść sprzeciw wobec tego przetwarzania w celach analitycznych.",
+      "providers": "Aptoide i Google przetwarzają dane zgodnie z własnymi politykami prywatności, które opisują, jak przechowują dane i przekazują je do innych krajów: {aptoide}, {appcoins} i {google}.",
+      "rights": "<strong>Twoje prawa:</strong> na mocy LGPD i GDPR możesz zażądać potwierdzenia, że Twoje dane są przetwarzane, dostępu do nich, ich sprostowania, anonimizacji, zablokowania lub usunięcia oraz przeniesienia. Możesz także zażądać informacji o udostępnianiu danych, ograniczyć ich przetwarzanie i wnieść wobec niego sprzeciw. Aby skorzystać z tych praw, napisz na adres {email}. Możemy poprosić o informacje potrzebne do odnalezienia danych związanych z Twoim żądaniem. Możesz też skontaktować się bezpośrednio z Aptoide lub Google w sposób wskazany w ich politykach prywatności albo złożyć skargę do brazylijskiego Krajowego Urzędu Ochrony Danych (ANPD) lub organu ochrony danych w Twoim kraju.",
+      "linkAptoide": "informacja o prywatności Aptoide",
+      "linkAppCoins": "informacja o prywatności portfela AppCoins",
+      "linkGoogle": "informacja o prywatności Google",
+      "altApp": "Nie zbieramy, nie przechowujemy, nie sprzedajemy ani nie udostępniamy danych osobowych, dzienników rozkładów ani informacji o użytkowaniu, z wyjątkiem danych opisanych w sekcji dotyczącej wersji z Aptoide na iPhone’a i iPada.",
+      "altHeading": "Aplikacja Tecno Tarot i Twoja prywatność",
+      "altIntro": "Tecno Tarot został zaprojektowany jako prywatna artystyczna aplikacja tarota na iOS, Androida, Maca i Windowsa. Działa bez połączenia z internetem, z wyjątkiem funkcji opisanych w sekcjach dotyczących zakupów i wersji z Aptoide.",
+      "altPurchases": "Opcjonalne talie obsługiwane są przez Apple App Store, Google Play, Microsoft Store lub Aptoide (AppCoins), w zależności od wersji aplikacji. Informacje o wersji z Aptoide znajdziesz w sekcji poniżej. Quase-Cinema Lab nigdy nie otrzymuje Twoich danych płatniczych.",
+      "altDescription": "Polityka prywatności aplikacji Tecno Tarot i witryny tecnotarot.com. Dowiedz się, jak aplikacja, dokonywane w niej zakupy i witryna przetwarzają dane."
+    }
   }
 }

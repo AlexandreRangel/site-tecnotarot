@@ -36,5 +36,33 @@
     "hPress": "Tisk a kurátorské dotazy",
     "press": "Pro tiskové zprávy, obrázky ve vysokém rozlišení, dotazy k výstavám nebo rozhovory pište na <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> nebo navštivte <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
     "back": "← Zpět na Tecno Tarot"
+  },
+  "aptoide_section_disabled": {
+    "enabled": false,
+    "content": {
+      "heading": "Verze z Aptoide pro iPhone a iPad",
+      "scope": "Verze aplikace Tecno Tarot pro iPhone a iPad distribuovaná prostřednictvím Aptoide obsahuje platební SDK od Aptoide (AppCoins). Údaje o nákupu toto SDK odesílá pouze v případě nákupů nebo pokusů o nákup provedených ve verzi z Aptoide. V téže verzi se SDK spouští také při otevření aplikace a může odesílat údaje o instalaci a relacích, i když žádný nákup neprovedete. Verze aplikace nainstalované z Apple App Store nebo TestFlight toto SDK neobsahují.",
+      "dataIntro": "SDK odesílá společnosti Aptoide a službě Google Analytics následující údaje:",
+      "dataItems": [
+        "<strong>Údaje o nákupu:</strong> zakoupený balíček karet, podrobnosti o transakci a platební události, například zahájení platby a její stav.",
+        "<strong>Identifikátor zařízení:</strong> identifikátor dodavatele od společnosti Apple (identifierForVendor), který identifikuje vaše zařízení v rámci aplikací od stejného vývojáře.",
+        "<strong>Identifikátor instalace:</strong> identifikátor spojený s vaší instalací aplikace.",
+        "<strong>Údaje o relacích:</strong> informace o relacích v aplikaci, například identifikátory relací a doba jejich trvání."
+      ],
+      "additional": "Analytické události odesílané do Google Analytics obsahují také technické informace: identifikátor aplikace, prostředí aplikace, motiv rozhraní, verzi iOS, model zařízení a zemi nebo region a jazyk nastavené ve vašem zařízení. Tyto údaje s vámi mohou být spojeny prostřednictvím výše uvedených identifikátorů.",
+      "delivery": "Aby aplikace mohla doručit zakoupený balíček karet, odesílá naší službě identifikátory balíčku a produktu spolu s tokenem nákupu. Naše služba ověří nákup u Aptoide a vydá licenci, která vám umožní balíček stáhnout. Záznam o nákupu a licence jsou uloženy ve vašem zařízení. Quase-Cinema Lab LTDA nezískává údaje o vaší platební kartě ani bankovním účtu.",
+      "purposes": "<strong>Účely zpracování:</strong> zpracování a ověřování nákupů, zabránění neoprávněnému přístupu k placeným balíčkům karet, vyřizování čekajících nákupů, zrušení a vrácení peněz, doručování zakoupených balíčků a analýza používání verze z Aptoide a jejích nákupních funkcí.",
+      "legal": "<strong>Právní základy:</strong> Quase-Cinema Lab LTDA zpracovává údaje nezbytné k uskutečnění nákupů a doručení balíčků karet za účelem plnění smlouvy s vámi (čl. 7 bod V LGPD a čl. 6 odst. 1 písm. b) GDPR). Údaje používané pro analytiku a měření relací jsou zpracovávány na základě oprávněných zájmů spočívajících v porozumění aplikaci a jejím nákupním funkcím a v jejich zlepšování (čl. 7 bod IX a čl. 10 LGPD a čl. 6 odst. 1 písm. f) GDPR). Proti tomuto zpracování pro analytické účely můžete kdykoli vznést námitku.",
+      "providers": "Aptoide a Google nakládají s údaji podle vlastních zásad ochrany osobních údajů, které popisují, jak údaje uchovávají a předávají do jiných zemí: {aptoide}, {appcoins} a {google}.",
+      "rights": "<strong>Vaše práva:</strong> podle LGPD a GDPR můžete požadovat potvrzení, že jsou vaše údaje zpracovávány, přístup k nim, jejich opravu, anonymizaci, blokování nebo výmaz a přenositelnost; můžete také požadovat informace o sdílení údajů, omezit zpracování a vznést proti němu námitku. Chcete-li tato práva uplatnit, napište na {email}. Můžeme vás požádat o informace potřebné k dohledání údajů souvisejících s vaší žádostí. Můžete se také obrátit přímo na Aptoide nebo Google prostřednictvím jejich zásad ochrany osobních údajů nebo podat stížnost u brazilského Národního úřadu pro ochranu údajů (ANPD) či u úřadu pro ochranu osobních údajů ve své zemi.",
+      "linkAptoide": "oznámení Aptoide o ochraně osobních údajů",
+      "linkAppCoins": "oznámení o ochraně osobních údajů peněženky AppCoins",
+      "linkGoogle": "oznámení Google o ochraně osobních údajů",
+      "altApp": "Neshromažďujeme, neukládáme, neprodáváme ani nesdílíme osobní údaje, deníky výkladů ani údaje o používání, s výjimkou údajů popsaných v části o verzi z Aptoide pro iPhone a iPad.",
+      "altHeading": "Aplikace Tecno Tarot a vaše soukromí",
+      "altIntro": "Tecno Tarot je navržen jako soukromá umělecká tarotová aplikace pro iOS, Android, Mac a Windows. Funguje bez připojení k internetu, s výjimkou funkcí popsaných v částech o nákupech a o verzi z Aptoide.",
+      "altPurchases": "Volitelné balíčky karet jsou zpracovávány přes Apple App Store, Google Play, Microsoft Store nebo Aptoide (AppCoins), v závislosti na verzi aplikace. Informace o verzi z Aptoide najdete v části níže. Quase-Cinema Lab nikdy nezískává vaše platební údaje.",
+      "altDescription": "Zásady ochrany osobních údajů aplikace Tecno Tarot a webu tecnotarot.com. Zjistěte, jak aplikace, nákupy v ní a web nakládají s údaji."
+    }
   }
 }

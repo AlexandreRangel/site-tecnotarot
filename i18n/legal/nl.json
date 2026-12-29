@@ -36,5 +36,33 @@
     "hPress": "Pers & curatoriale vragen",
     "press": "Voor persberichten, afbeeldingen in hoge resolutie, tentoonstellingsverzoeken of interviews kun je contact opnemen via <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> of <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a> bezoeken.",
     "back": "← Terug naar Tecno Tarot"
+  },
+  "aptoide_section_disabled": {
+    "enabled": false,
+    "content": {
+      "heading": "De Aptoide-versie voor iPhone en iPad",
+      "scope": "De versie van Tecno Tarot voor iPhone en iPad die via Aptoide wordt verspreid, bevat de betaal-SDK van Aptoide (AppCoins). Deze SDK verzendt alleen aankoopgegevens bij aankopen, of aankooppogingen, die in de Aptoide-versie worden gedaan. In diezelfde versie start de SDK ook wanneer de app wordt geopend en kan deze installatie- en sessiegegevens verzenden, zelfs als je niets koopt. Versies van de app die via de Apple App Store of TestFlight zijn geïnstalleerd, bevatten deze SDK niet.",
+      "dataIntro": "De SDK verzendt de volgende gegevens naar Aptoide en Google Analytics:",
+      "dataItems": [
+        "<strong>Aankoopgegevens:</strong> het gekochte deck, transactiegegevens en betalingsgebeurtenissen, zoals het starten van een betaling en de status ervan.",
+        "<strong>Apparaat-ID:</strong> de leveranciers-ID van Apple (identifierForVendor), die je apparaat identificeert binnen apps van dezelfde ontwikkelaar.",
+        "<strong>Installatie-ID:</strong> een ID die gekoppeld is aan jouw installatie van de app.",
+        "<strong>Sessiegegevens:</strong> informatie over sessies in de app, zoals sessie-ID's en de duur van sessies."
+      ],
+      "additional": "Analysegebeurtenissen die naar Google Analytics worden verzonden, bevatten ook technische informatie: de app-ID, de app-omgeving, het thema van de interface, de iOS-versie, het apparaatmodel en het land of de regio en de taal die op je apparaat zijn ingesteld. Deze gegevens kunnen via de bovenstaande ID's aan jou worden gekoppeld.",
+      "delivery": "Om een gekocht deck te leveren, stuurt de app de ID's van het deck en van het product, samen met een aankooptoken, naar onze dienst. Onze dienst controleert de aankoop bij Aptoide en geeft een licentie af waarmee je het deck kunt downloaden. De aankoopregistratie en de licentie worden op je apparaat opgeslagen. Quase-Cinema Lab LTDA ontvangt de gegevens van je betaalkaart of bankrekening niet.",
+      "purposes": "<strong>Doeleinden:</strong> aankopen verwerken en verifiëren, onbevoegde toegang tot betaalde decks voorkomen, openstaande aankopen, annuleringen en terugbetalingen afhandelen, de door jou gekochte decks leveren en het gebruik van de Aptoide-versie en de aankoopfuncties ervan analyseren.",
+      "legal": "<strong>Rechtsgrondslagen:</strong> Quase-Cinema Lab LTDA verwerkt de gegevens die nodig zijn om aankopen uit te voeren en decks te leveren om de overeenkomst met jou uit te voeren (LGPD, artikel 7, V, en GDPR, artikel 6, lid 1, onder b). Gegevens die worden gebruikt voor analyse en het meten van sessies, worden verwerkt op basis van het gerechtvaardigde belang om de app en de aankoopfuncties ervan te begrijpen en te verbeteren (LGPD, artikel 7, IX, en artikel 10, en GDPR, artikel 6, lid 1, onder f). Je kunt op elk moment bezwaar maken tegen deze verwerking voor analyse.",
+      "providers": "Aptoide en Google verwerken gegevens volgens hun eigen privacybeleid, waarin staat hoe zij gegevens bewaren en naar andere landen doorgeven: {aptoide}, {appcoins} en {google}.",
+      "rights": "<strong>Je rechten:</strong> op grond van de LGPD en de GDPR kun je vragen om bevestiging dat je gegevens worden verwerkt, om inzage, rectificatie, anonimisering, blokkering of wissing en om overdraagbaarheid van je gegevens. Je kunt ook informatie opvragen over het delen van gegevens, de verwerking laten beperken en er bezwaar tegen maken. Schrijf naar {email} om deze rechten uit te oefenen. We kunnen vragen om de informatie die nodig is om de gegevens bij je verzoek te vinden. Je kunt ook rechtstreeks contact opnemen met Aptoide of Google via hun privacybeleid, of een klacht indienen bij de Braziliaanse nationale gegevensbeschermingsautoriteit (ANPD) of bij de gegevensbeschermingsautoriteit in jouw land.",
+      "linkAptoide": "privacyverklaring van Aptoide",
+      "linkAppCoins": "privacyverklaring van de AppCoins-wallet",
+      "linkGoogle": "privacyverklaring van Google",
+      "altApp": "Wij verzamelen, bewaren, verkopen of delen geen persoonsgegevens, legdagboeken of gebruiksgegevens, met uitzondering van de gegevens die worden beschreven in het gedeelte over de Aptoide-versie voor iPhone en iPad.",
+      "altHeading": "De Tecno Tarot-app en je privacy",
+      "altIntro": "Tecno Tarot is ontworpen als een privé tarot-app voor kunstenaars, beschikbaar voor iOS, Android, Mac en Windows. De app werkt zonder internetverbinding, behalve voor de functies die worden beschreven in de gedeelten over aankopen en over de Aptoide-versie.",
+      "altPurchases": "Optionele decks worden verwerkt door Apple App Store, Google Play, Microsoft Store of Aptoide (AppCoins), afhankelijk van de versie van de app. Zie voor de Aptoide-versie het gedeelte hieronder. Quase-Cinema Lab ontvangt nooit je betaalgegevens.",
+      "altDescription": "Privacybeleid voor de Tecno Tarot-app en de website tecnotarot.com. Lees hoe de app, de aankopen en de website met gegevens omgaan."
+    }
   }
 }

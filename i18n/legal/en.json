@@ -1,0 +1,37 @@
+{
+  "aptoide_section_disabled": {
+    "enabled": false,
+    "content": {
+      "heading": "The Aptoide Version for iPhone and iPad",
+      "scope": "The version of Tecno Tarot for iPhone and iPad distributed through Aptoide includes Aptoide's payment SDK (AppCoins). Purchase data is sent by this SDK only for purchases, or purchase attempts, made in the Aptoide version. In that same version, the SDK also starts when the app opens and may send installation and session data even if you do not make a purchase. Versions of the app installed from the Apple App Store or TestFlight do not include this SDK.",
+      "dataIntro": "The SDK sends the following data to Aptoide and Google Analytics:",
+      "dataItems": [
+        "<strong>Purchase data:</strong> the purchased deck, transaction details, and payment events, such as starting a payment and its status.",
+        "<strong>Device identifier:</strong> Apple's vendor identifier (identifierForVendor), which identifies your device among apps from the same developer.",
+        "<strong>Installation identifier:</strong> an identifier associated with your installation of the app.",
+        "<strong>Session data:</strong> information about sessions in the app, such as session identifiers and session duration."
+      ],
+      "additional": "Analytics events sent to Google Analytics also include technical information: the app identifier, the app environment, the interface theme, the iOS version, the device model, and the country or region and language set on your device. These data can be linked to you through the identifiers above.",
+      "delivery": "To deliver a purchased deck, the app sends our service the identifiers of the deck and of the product, together with a purchase token. Our service checks the purchase with Aptoide and issues a license that allows you to download the deck. The purchase record and the license are stored on your device. Quase-Cinema Lab LTDA does not receive your payment card or bank account details.",
+      "purposes": "<strong>Purposes:</strong> to process and verify purchases, prevent unauthorized access to paid decks, handle pending purchases, cancellations and refunds, deliver the decks you bought, and analyze the use of the Aptoide version and its purchasing features.",
+      "legal": "<strong>Legal bases:</strong> Quase-Cinema Lab LTDA processes the data necessary to carry out purchases and deliver decks in order to perform the contract with you (LGPD, Article 7, V, and GDPR, Article 6(1)(b)). Data used for analytics and to measure sessions are processed on the basis of legitimate interests in understanding and improving the app and its purchasing features (LGPD, Articles 7, IX, and 10, and GDPR, Article 6(1)(f)). You can object to this analytics processing at any time.",
+      "providers": "Aptoide and Google handle data according to their own privacy policies, which describe how they retain data and transfer it to other countries: {aptoide}, {appcoins}, and {google}.",
+      "rights": "<strong>Your rights:</strong> under the LGPD and the GDPR, you can request confirmation that your data are processed, access to them, correction, anonymization, blocking or deletion, and portability; you can also request information about data sharing, restrict processing, and object to it. To exercise these rights, write to {email}. We may ask for the information needed to locate the data related to your request. You can also contact Aptoide or Google directly through their privacy policies, or file a complaint with Brazil's National Data Protection Authority (ANPD) or the data protection authority in your country.",
+      "linkAptoide": "Aptoide privacy notice",
+      "linkAppCoins": "AppCoins wallet privacy notice",
+      "linkGoogle": "Google privacy notice",
+      "altApp": "We do not collect, store, sell, or share personal data, reading journals, or usage analytics, except for the data described in the section on the Aptoide version for iPhone and iPad.",
+      "altHeading": "The Tecno Tarot App and Your Privacy",
+      "altIntro": "Tecno Tarot is designed as a private artist's tarot application for iOS, Android, Mac, and Windows. It works without an internet connection, except for the features described in the sections on purchases and on the Aptoide version.",
+      "altPurchases": "Optional decks are processed by Apple App Store, Google Play, Microsoft Store, or Aptoide (AppCoins), depending on the version of the app. For the Aptoide version, see the section below. Quase-Cinema Lab never receives your payment details.",
+      "altDescription": "Privacy Policy for the Tecno Tarot app and the tecnotarot.com website. Learn how the app, its purchases, and the website handle data."
+    },
+    "original": {
+      "intro": "Tecno Tarot is designed from the ground up as a private, 100% offline artist's tarot application for iOS, Android, Mac, and Windows.",
+      "heading": "The Tecno Tarot App: Zero Data Collection",
+      "app": "We do not collect, store, sell, or share personal data, reading journals, or usage analytics.",
+      "purchases": "Optional decks are processed exclusively by Apple App Store, Google Play, or Microsoft Store. Quase-Cinema Lab never receives your payment details.",
+      "description": "Privacy Policy for the Tecno Tarot app and the tecnotarot.com website. The app is fully offline with zero ads and zero tracking; the website uses privacy-minded, aggregated analytics and the Reddit Pixel for visit measurement."
+    }
+  }
+}

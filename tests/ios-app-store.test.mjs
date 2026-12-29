@@ -251,9 +251,17 @@ test("no served page, translation or script exposes Aptoide outside disabled con
     const content = read(path);
     if (!/aptoide/i.test(content)) continue;
     if (path.endsWith(".html")) {
-      assert.doesNotMatch(content.replace(/<!--[\s\S]*?-->/g, ""), /aptoide/i, path);
+      const privacyLang = languages.find((l) => path === (l.code === "en" ? "" : l.code.toLowerCase() + "/") + "privacy/index.html");
+      const privacyBlock = privacyLang ? JSON.parse(read("i18n/legal/" + privacyLang.code + ".json")).aptoide_section_disabled : null;
+      const privacyEnabled = privacyLang && (/^const APTOIDE_PRIVACY_ENABLED = true;$/m.test(read("scripts/build-legal-pages.mjs")) || privacyBlock?.enabled === true);
+      if (!privacyEnabled) assert.doesNotMatch(content.replace(/<!--[\s\S]*?-->/g, ""), /aptoide/i, path);
     } else if (/^i18n\/[^/]+\.json$/.test(path)) {
       const { _disabled_ios_aptoide, ...active } = JSON.parse(content);
+      assert.doesNotMatch(JSON.stringify(active), /aptoide/i, path);
+    } else if (languages.some((l) => path === "i18n/legal/" + l.code + ".json")) {
+      // MYS-126 stores a prepared privacy section in this dedicated legal block.
+      const { aptoide_section_disabled, ...active } = JSON.parse(content);
+      assert.equal(typeof aptoide_section_disabled?.enabled, "boolean", path);
       assert.doesNotMatch(JSON.stringify(active), /aptoide/i, path);
     } else {
       assert.fail("Aptoide found in " + path);

@@ -36,5 +36,33 @@
     "hPress": "Sajtó és kurátori megkeresések",
     "press": "Sajtóközleményekkel, nagy felbontású képekkel, kiállítási megkeresésekkel vagy interjúkkal kapcsolatban írj a <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> címre, vagy látogass el a <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a> oldalra.",
     "back": "← Vissza a Tecno Tarothoz"
+  },
+  "aptoide_section_disabled": {
+    "enabled": false,
+    "content": {
+      "heading": "Az Aptoide-verzió iPhone-ra és iPadre",
+      "scope": "A Tecno Tarot Aptoide áruházon keresztül terjesztett, iPhone-ra és iPadre készült verziója tartalmazza az Aptoide fizetési SDK-ját (AppCoins). Ez az SDK vásárlási adatokat csak az Aptoide-verzióban végrehajtott vásárlások vagy vásárlási kísérletek esetén küld. Ugyanebben a verzióban az SDK az alkalmazás megnyitásakor is elindul, és akkor is küldhet telepítési és munkamenetadatokat, ha nem vásárolsz semmit. Az alkalmazás Apple App Store-ból vagy TestFlightból telepített verziói nem tartalmazzák ezt az SDK-t.",
+      "dataIntro": "Az SDK a következő adatokat küldi az Aptoide és a Google Analytics részére:",
+      "dataItems": [
+        "<strong>Vásárlási adatok:</strong> a megvásárolt pakli, a tranzakció részletei és a fizetési események, például a fizetés elindítása és annak állapota.",
+        "<strong>Eszközazonosító:</strong> az Apple szállítói azonosítója (identifierForVendor), amely az ugyanazon fejlesztőtől származó alkalmazások körében azonosítja az eszközödet.",
+        "<strong>Telepítési azonosító:</strong> az alkalmazás nálad lévő telepítéséhez társított azonosító.",
+        "<strong>Munkamenetadatok:</strong> az alkalmazásbeli munkamenetekre vonatkozó információk, például a munkamenet-azonosítók és a munkamenetek időtartama."
+      ],
+      "additional": "A Google Analytics részére küldött elemzési események műszaki információkat is tartalmaznak: az alkalmazás azonosítóját, az alkalmazás környezetét, a felület témáját, az iOS verzióját, az eszköz modelljét, valamint az eszközödön beállított országot vagy régiót és nyelvet. Ezek az adatok a fenti azonosítók révén összekapcsolhatók veled.",
+      "delivery": "A megvásárolt pakli átadásához az alkalmazás elküldi a szolgáltatásunknak a pakli és a termék azonosítóit egy vásárlási tokennel együtt. Szolgáltatásunk ellenőrzi a vásárlást az Aptoide rendszerében, és kiállít egy licencet, amely lehetővé teszi a pakli letöltését. A vásárlás nyilvántartása és a licenc az eszközödön tárolódik. A Quase-Cinema Lab LTDA nem kapja meg a bankkártyád vagy bankszámlád adatait.",
+      "purposes": "<strong>Az adatkezelés céljai:</strong> a vásárlások feldolgozása és ellenőrzése, a fizetős paklikhoz való jogosulatlan hozzáférés megakadályozása, a függőben lévő vásárlások, lemondások és visszatérítések kezelése, a megvásárolt paklik átadása, valamint az Aptoide-verzió és vásárlási funkciói használatának elemzése.",
+      "legal": "<strong>Jogalapok:</strong> a Quase-Cinema Lab LTDA a vásárlások lebonyolításához és a paklik átadásához szükséges adatokat a veled kötött szerződés teljesítése érdekében kezeli (LGPD 7. cikk V. pont és GDPR 6. cikk (1) bekezdés b) pont). Az elemzéshez és a munkamenetek méréséhez használt adatok kezelése az alkalmazás és vásárlási funkciói megértéséhez és fejlesztéséhez fűződő jogos érdeken alapul (LGPD 7. cikk IX. pont és 10. cikk, valamint GDPR 6. cikk (1) bekezdés f) pont). Az elemzési célú adatkezelés ellen bármikor tiltakozhatsz.",
+      "providers": "Az Aptoide és a Google a saját adatvédelmi szabályzata szerint kezeli az adatokat; ezek ismertetik, hogyan őrzik meg az adatokat és hogyan továbbítják azokat más országokba: {aptoide}, {appcoins} és {google}.",
+      "rights": "<strong>A jogaid:</strong> az LGPD és a GDPR alapján kérheted annak visszaigazolását, hogy adataidat kezelik-e, valamint kérheted az azokhoz való hozzáférést, azok helyesbítését, anonimizálását, zárolását vagy törlését és az adathordozhatóságot; tájékoztatást kérhetsz az adatok megosztásáról, korlátozhatod az adatkezelést, és tiltakozhatsz ellene. E jogok gyakorlásához írj a következő címre: {email}. Elkérhetjük a kérelmeddel kapcsolatos adatok megtalálásához szükséges információkat. Közvetlenül is megkeresheted az Aptoide vagy a Google vállalatot az adatvédelmi szabályzatukban leírt módon, illetve panaszt tehetsz a brazil Nemzeti Adatvédelmi Hatóságnál (ANPD) vagy az országod adatvédelmi hatóságánál.",
+      "linkAptoide": "az Aptoide adatvédelmi tájékoztatója",
+      "linkAppCoins": "az AppCoins pénztárca adatvédelmi tájékoztatója",
+      "linkGoogle": "a Google adatvédelmi tájékoztatója",
+      "altApp": "Nem gyűjtünk, nem tárolunk, nem adunk el és nem osztunk meg személyes adatokat, kirakásnaplókat vagy használati statisztikákat, az iPhone-ra és iPadre készült Aptoide-verzióról szóló szakaszban leírt adatok kivételével.",
+      "altHeading": "A Tecno Tarot alkalmazás és az adataid védelme",
+      "altIntro": "A Tecno Tarotot a kezdetektől fogva privát művészi tarot-alkalmazásként tervezték iOS, Android, Mac és Windows rendszerekre. Internetkapcsolat nélkül működik, a vásárlásokról és az Aptoide-verzióról szóló szakaszokban leírt funkciók kivételével.",
+      "altPurchases": "Az opcionális paklik vásárlását az alkalmazás verziójától függően az Apple App Store, a Google Play, a Microsoft Store vagy az Aptoide (AppCoins) dolgozza fel. Az Aptoide-verzióról lásd az alábbi szakaszt. A Quase-Cinema Lab soha nem fér hozzá a fizetési adataidhoz.",
+      "altDescription": "A Tecno Tarot alkalmazás és a tecnotarot.com webhely adatvédelmi szabályzata. Tudd meg, hogyan kezeli az adatokat az alkalmazás, a vásárlások és a webhely."
+    }
   }
 }

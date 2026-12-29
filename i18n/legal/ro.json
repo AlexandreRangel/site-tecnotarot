@@ -36,5 +36,33 @@
     "hPress": "Presă și solicitări curatoriale",
     "press": "Pentru comunicate de presă, imagini de înaltă rezoluție, solicitări pentru expoziții sau interviuri, scrie la <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> sau vizitează <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
     "back": "← Înapoi la Tecno Tarot"
+  },
+  "aptoide_section_disabled": {
+    "enabled": false,
+    "content": {
+      "heading": "Versiunea Aptoide pentru iPhone și iPad",
+      "scope": "Versiunea Tecno Tarot pentru iPhone și iPad distribuită prin Aptoide include SDK-ul de plată Aptoide (AppCoins). Acest SDK trimite date de achiziție numai pentru achizițiile sau încercările de achiziție făcute în versiunea Aptoide. În aceeași versiune, SDK-ul pornește și la deschiderea aplicației și poate trimite date de instalare și de sesiune chiar dacă nu cumperi nimic. Versiunile aplicației instalate din Apple App Store sau TestFlight nu includ acest SDK.",
+      "dataIntro": "SDK-ul trimite următoarele date către Aptoide și Google Analytics:",
+      "dataItems": [
+        "<strong>Date de achiziție:</strong> deck-ul cumpărat, detaliile tranzacției și evenimentele de plată, cum ar fi inițierea unei plăți și starea acesteia.",
+        "<strong>Identificatorul dispozitivului:</strong> identificatorul de furnizor Apple (identifierForVendor), care îți identifică dispozitivul în cadrul aplicațiilor de la același dezvoltator.",
+        "<strong>Identificatorul de instalare:</strong> un identificator asociat instalării tale a aplicației.",
+        "<strong>Date de sesiune:</strong> informații despre sesiunile din aplicație, cum ar fi identificatorii și durata sesiunilor."
+      ],
+      "additional": "Evenimentele de analiză trimise către Google Analytics includ și informații tehnice: identificatorul aplicației, mediul aplicației, tema interfeței, versiunea iOS, modelul dispozitivului, precum și țara sau regiunea și limba setate pe dispozitivul tău. Aceste date pot fi asociate cu tine prin identificatorii de mai sus.",
+      "delivery": "Pentru a livra un deck cumpărat, aplicația trimite serviciului nostru identificatorii deck-ului și ai produsului, împreună cu un token de achiziție. Serviciul nostru verifică achiziția la Aptoide și emite o licență care îți permite să descarci deck-ul. Înregistrarea achiziției și licența sunt stocate pe dispozitivul tău. Quase-Cinema Lab LTDA nu primește datele cardului tău de plată sau ale contului tău bancar.",
+      "purposes": "<strong>Scopuri:</strong> procesarea și verificarea achizițiilor, prevenirea accesului neautorizat la deck-urile plătite, gestionarea achizițiilor în așteptare, a anulărilor și a rambursărilor, livrarea deck-urilor cumpărate și analiza utilizării versiunii Aptoide și a funcțiilor sale de achiziție.",
+      "legal": "<strong>Temeiuri juridice:</strong> Quase-Cinema Lab LTDA prelucrează datele necesare pentru efectuarea achizițiilor și livrarea deck-urilor în vederea executării contractului cu tine (LGPD, articolul 7, V, și GDPR, articolul 6 alineatul (1) litera (b)). Datele folosite pentru analiză și pentru măsurarea sesiunilor sunt prelucrate pe baza intereselor legitime de a înțelege și îmbunătăți aplicația și funcțiile sale de achiziție (LGPD, articolul 7, IX, și articolul 10, și GDPR, articolul 6 alineatul (1) litera (f)). Te poți opune oricând acestei prelucrări în scop de analiză.",
+      "providers": "Aptoide și Google prelucrează datele conform propriilor politici de confidențialitate, care descriu cum păstrează datele și cum le transferă în alte țări: {aptoide}, {appcoins} și {google}.",
+      "rights": "<strong>Drepturile tale:</strong> în temeiul LGPD și GDPR, poți solicita confirmarea faptului că datele tale sunt prelucrate, accesul la ele, rectificarea, anonimizarea, blocarea sau ștergerea lor și portabilitatea; poți, de asemenea, să soliciți informații despre partajarea datelor, să restricționezi prelucrarea și să te opui acesteia. Pentru a-ți exercita aceste drepturi, scrie la {email}. Este posibil să îți cerem informațiile necesare pentru a localiza datele legate de solicitarea ta. Poți contacta direct Aptoide sau Google și prin politicile lor de confidențialitate sau poți depune o plângere la Autoritatea Națională pentru Protecția Datelor din Brazilia (ANPD) ori la autoritatea pentru protecția datelor din țara ta.",
+      "linkAptoide": "nota de confidențialitate Aptoide",
+      "linkAppCoins": "nota de confidențialitate a portofelului AppCoins",
+      "linkGoogle": "nota de confidențialitate Google",
+      "altApp": "Nu colectăm, nu stocăm, nu vindem și nu partajăm date personale, jurnale de reflecții sau date de utilizare, cu excepția datelor descrise în secțiunea despre versiunea Aptoide pentru iPhone și iPad.",
+      "altHeading": "Aplicația Tecno Tarot și confidențialitatea ta",
+      "altIntro": "Tecno Tarot este conceput ca o aplicație de tarot artistică și privată pentru iOS, Android, Mac și Windows. Funcționează fără conexiune la internet, cu excepția funcțiilor descrise în secțiunile despre achiziții și despre versiunea Aptoide.",
+      "altPurchases": "Deck-urile opționale sunt procesate de Apple App Store, Google Play, Microsoft Store sau Aptoide (AppCoins), în funcție de versiunea aplicației. Pentru versiunea Aptoide, consultă secțiunea de mai jos. Quase-Cinema Lab nu primește niciodată datele tale de plată.",
+      "altDescription": "Politica de confidențialitate pentru aplicația Tecno Tarot și site-ul tecnotarot.com. Află cum gestionează datele aplicația, achizițiile din aceasta și site-ul."
+    }
   }
 }

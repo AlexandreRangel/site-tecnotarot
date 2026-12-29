@@ -36,5 +36,33 @@
     "hPress": "媒體與策展詢問",
     "press": "如需新聞稿、高解析度圖片、展覽邀請或訪談，請聯絡 <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> 或造訪 <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>。",
     "back": "← 返回 Tecno Tarot"
+  },
+  "aptoide_section_disabled": {
+    "enabled": false,
+    "content": {
+      "heading": "適用於 iPhone 和 iPad 的 Aptoide 版本",
+      "scope": "透過 Aptoide 發行的 iPhone 和 iPad 版 Tecno Tarot 內含 Aptoide 的付款 SDK（AppCoins）。此 SDK 僅針對在 Aptoide 版本中進行的購買或購買嘗試傳送購買資料。在該版本中，SDK 也會在應用程式開啟時啟動，即使你沒有進行任何購買，仍可能傳送安裝資料和工作階段資料。從 Apple App Store 或 TestFlight 安裝的應用程式版本不含此 SDK。",
+      "dataIntro": "此 SDK 會將下列資料傳送至 Aptoide 和 Google Analytics：",
+      "dataItems": [
+        "<strong>購買資料：</strong>所購牌組、交易詳情以及付款事件，例如開始付款及付款狀態。",
+        "<strong>裝置識別碼：</strong>Apple 的供應商識別碼（identifierForVendor），用於在同一開發者的各應用程式之間識別你的裝置。",
+        "<strong>安裝識別碼：</strong>與你此次安裝的應用程式相關聯的識別碼。",
+        "<strong>工作階段資料：</strong>有關應用程式內工作階段的資訊，例如工作階段識別碼和工作階段時長。"
+      ],
+      "additional": "傳送至 Google Analytics 的分析事件也包含技術資訊：應用程式識別碼、應用程式執行環境、介面主題、iOS 版本、裝置型號，以及你裝置上設定的國家或地區和語言。這些資料可透過上述識別碼與你產生連結。",
+      "delivery": "為交付所購牌組，應用程式會將牌組和產品的識別碼連同購買權杖傳送至我們的服務。我們的服務會向 Aptoide 查驗該筆購買，並核發讓你下載該牌組的授權。購買紀錄和授權儲存在你的裝置上。Quase-Cinema Lab LTDA 不會收到你的付款卡或銀行帳戶資料。",
+      "purposes": "<strong>處理目的：</strong>處理及查驗購買、防止未經授權存取付費牌組、處理待完成的購買、取消和退款、交付你購買的牌組，以及分析 Aptoide 版本及其購買功能的使用情形。",
+      "legal": "<strong>法律依據：</strong>Quase-Cinema Lab LTDA 為履行與你訂立的契約，處理完成購買和交付牌組所必要的資料（LGPD 第7條第V款及 GDPR 第6條第1項(b)款）。用於分析和衡量工作階段的資料，是基於瞭解及改善本應用程式與其購買功能的正當利益而處理（LGPD 第7條第IX款和第10條，及 GDPR 第6條第1項(f)款）。你可以隨時拒絕此項以分析為目的的處理。",
+      "providers": "Aptoide 和 Google 依其各自的隱私權政策處理資料，這些政策說明其如何保存資料以及如何將資料傳輸至其他國家或地區：{aptoide}、{appcoins} 和 {google}。",
+      "rights": "<strong>你的權利：</strong>依據 LGPD 和 GDPR，你可以要求確認你的資料是否正在被處理，並要求查閱、更正、匿名化、封鎖或刪除這些資料，以及要求資料可攜；你也可以要求取得有關資料分享的資訊、限制處理以及拒絕處理。如要行使這些權利，請寄信至 {email}。我們可能會請你提供找出與你的請求相關資料所需的資訊。你也可以依 Aptoide 或 Google 的隱私權政策直接與其聯絡，或向巴西國家資料保護局（ANPD）或你所在國家或地區的資料保護主管機關提出申訴。",
+      "linkAptoide": "Aptoide 隱私權聲明",
+      "linkAppCoins": "AppCoins 錢包隱私權聲明",
+      "linkGoogle": "Google 隱私權聲明",
+      "altApp": "我們不會收集、儲存、出售或分享個人資料、解讀日誌或使用分析，但有關 iPhone 和 iPad 版 Aptoide 版本的章節中所述資料除外。",
+      "altHeading": "Tecno Tarot App 與你的隱私",
+      "altIntro": "Tecno Tarot 被設計為一款專為 iOS、Android、Mac 與 Windows 打造的私密藝術家塔羅應用程式。除購買章節和 Aptoide 版本章節中所述的功能外，它不需網際網路連線即可運作。",
+      "altPurchases": "選購牌組的購買由 Apple App Store、Google Play、Microsoft Store 或 Aptoide（AppCoins）處理，視應用程式版本而定。有關 Aptoide 版本，請參閱下方章節。Quase-Cinema Lab 絕不會取得你的付款資訊。",
+      "altDescription": "Tecno Tarot 應用程式和 tecnotarot.com 網站的隱私權政策。瞭解本應用程式、應用程式內購買及網站如何處理資料。"
+    }
   }
 }

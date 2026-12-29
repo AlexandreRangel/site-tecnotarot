@@ -36,5 +36,33 @@
     "hPress": "Presse & demandes curatoriales",
     "press": "Pour les communiqués de presse, images en haute résolution, invitations à des expositions ou entretiens, contactez <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> ou visitez <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
     "back": "← Retour à Tecno Tarot"
+  },
+  "aptoide_section_disabled": {
+    "enabled": false,
+    "content": {
+      "heading": "La version Aptoide pour iPhone et iPad",
+      "scope": "La version de Tecno Tarot pour iPhone et iPad distribuée par Aptoide intègre le SDK de paiement d’Aptoide (AppCoins). Ce SDK n’envoie des données d’achat que pour les achats, ou les tentatives d’achat, effectués dans la version Aptoide. Dans cette même version, le SDK démarre également à l’ouverture de l’application et peut envoyer des données d’installation et de session même si vous n’effectuez aucun achat. Les versions de l’application installées depuis l’Apple App Store ou TestFlight n’intègrent pas ce SDK.",
+      "dataIntro": "Le SDK envoie les données suivantes à Aptoide et à Google Analytics&nbsp;:",
+      "dataItems": [
+        "<strong>Données d’achat&nbsp;:</strong> le jeu acheté, les détails de la transaction et les événements de paiement, tels que le lancement d’un paiement et son statut.",
+        "<strong>Identifiant de l’appareil&nbsp;:</strong> l’identifiant fournisseur d’Apple (identifierForVendor), qui identifie votre appareil parmi les applications d’un même développeur.",
+        "<strong>Identifiant d’installation&nbsp;:</strong> un identifiant associé à votre installation de l’application.",
+        "<strong>Données de session&nbsp;:</strong> des informations sur les sessions dans l’application, telles que les identifiants et la durée des sessions."
+      ],
+      "additional": "Les événements d’analyse envoyés à Google Analytics comprennent également des informations techniques&nbsp;: l’identifiant de l’application, l’environnement de l’application, le thème de l’interface, la version d’iOS, le modèle de l’appareil, ainsi que le pays ou la région et la langue définis sur votre appareil. Ces données peuvent être reliées à vous au moyen des identifiants ci-dessus.",
+      "delivery": "Pour livrer un jeu acheté, l’application envoie à notre service les identifiants du jeu et du produit, accompagnés d’un jeton d’achat. Notre service vérifie l’achat auprès d’Aptoide et délivre une licence qui vous permet de télécharger le jeu. L’enregistrement de l’achat et la licence sont conservés sur votre appareil. Quase-Cinema Lab LTDA ne reçoit pas les données de votre carte de paiement ni de votre compte bancaire.",
+      "purposes": "<strong>Finalités&nbsp;:</strong> traiter et vérifier les achats, empêcher l’accès non autorisé aux jeux payants, gérer les achats en attente, les annulations et les remboursements, livrer les jeux que vous avez achetés et analyser l’utilisation de la version Aptoide et de ses fonctions d’achat.",
+      "legal": "<strong>Bases juridiques&nbsp;:</strong> Quase-Cinema Lab LTDA traite les données nécessaires à la réalisation des achats et à la livraison des jeux aux fins de l’exécution du contrat conclu avec vous (LGPD, article 7, V, et GDPR, article 6, paragraphe 1, point b). Les données utilisées à des fins d’analyse et de mesure des sessions sont traitées sur la base de l’intérêt légitime à comprendre et à améliorer l’application et ses fonctions d’achat (LGPD, articles 7, IX, et 10, et GDPR, article 6, paragraphe 1, point f). Vous pouvez vous opposer à tout moment à ce traitement à des fins d’analyse.",
+      "providers": "Aptoide et Google traitent les données conformément à leurs propres politiques de confidentialité, qui décrivent comment ils conservent les données et les transfèrent vers d’autres pays&nbsp;: {aptoide}, {appcoins} et {google}.",
+      "rights": "<strong>Vos droits&nbsp;:</strong> en vertu de la LGPD et du GDPR, vous pouvez demander la confirmation que vos données font l’objet d’un traitement, l’accès à ces données, leur rectification, leur anonymisation, leur verrouillage ou leur effacement, ainsi que leur portabilité&nbsp;; vous pouvez également demander des informations sur le partage des données, limiter le traitement et vous y opposer. Pour exercer ces droits, écrivez à {email}. Nous pouvons vous demander les informations nécessaires pour localiser les données liées à votre demande. Vous pouvez aussi contacter directement Aptoide ou Google par l’intermédiaire de leurs politiques de confidentialité, ou introduire une réclamation auprès de l’Autorité nationale de protection des données du Brésil (ANPD) ou de l’autorité de protection des données de votre pays.",
+      "linkAptoide": "avis de confidentialité d’Aptoide",
+      "linkAppCoins": "avis de confidentialité du portefeuille AppCoins",
+      "linkGoogle": "avis de confidentialité de Google",
+      "altApp": "Nous ne collectons, ne stockons, ne vendons ni ne partageons aucune donnée personnelle, aucun journal de tirages ni aucune statistique d’utilisation, à l’exception des données décrites dans la section consacrée à la version Aptoide pour iPhone et iPad.",
+      "altHeading": "L’application Tecno Tarot et votre vie privée",
+      "altIntro": "Tecno Tarot a été conçu comme une application de tarot d’artiste, privée, pour iOS, Android, Mac et Windows. Il fonctionne sans connexion à internet, à l’exception des fonctions décrites dans les sections consacrées aux achats et à la version Aptoide.",
+      "altPurchases": "Les jeux optionnels sont traités par l’Apple App Store, Google Play, le Microsoft Store ou Aptoide (AppCoins), selon la version de l’application. Pour la version Aptoide, consultez la section ci-dessous. Quase-Cinema Lab n’a jamais accès à vos informations de paiement.",
+      "altDescription": "Politique de confidentialité de l’application Tecno Tarot et du site tecnotarot.com. Découvrez comment l’application, ses achats et le site traitent les données."
+    }
   }
 }

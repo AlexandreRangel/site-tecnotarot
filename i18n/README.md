@@ -21,3 +21,13 @@ node scripts/translate-site.mjs es fr de ja
 ```
 
 Pass 1 uses Claude Code CLI (`TRANSLATE_MODEL=opus` or Fable) and Pass 2 runs an independent review pass (`REVIEW_MODEL=sonnet`).
+
+## Stored Aptoide privacy section (disabled)
+
+All 30 languages store an unpublished Aptoide privacy section in `i18n/legal/<lang>.json`, under `aptoide_section_disabled`, with `enabled: false`. English and Portuguese, whose published legal pages have separate HTML sources, use `i18n/legal/en.json` and `i18n/legal/pt-BR.json` only for this stored section. While disabled, `node scripts/build-legal-pages.mjs` does not write any of this content to the generated pages.
+
+To activate all 30 languages, change `const APTOIDE_PRIVACY_ENABLED = false;` to `true` in `scripts/build-legal-pages.mjs` and run `node scripts/build-legal-pages.mjs`. This also replaces the conflicting introductory, data-collection, purchase and metadata text. To deactivate, change the flag back to `false` and rebuild. A single language can also be enabled with `"enabled": true` in its own stored block.
+
+Before activating, note that AppCoinsSDK v5.0.1 starts when the Aptoide version opens and can send installation and session data even without a purchase. The stored text describes this behavior.
+
+Test: `node --test tests/aptoide-privacy.test.mjs`.

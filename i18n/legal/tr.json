@@ -36,5 +36,33 @@
     "hPress": "Basın ve Küratöryel Talepler",
     "press": "Basın bültenleri, yüksek çözünürlüklü görseller, sergi başvuruları veya röportajlar için <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> adresine yazabilir veya <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a> adresini ziyaret edebilirsiniz.",
     "back": "← Tecno Tarot'a dön"
+  },
+  "aptoide_section_disabled": {
+    "enabled": false,
+    "content": {
+      "heading": "iPhone ve iPad için Aptoide Sürümü",
+      "scope": "Tecno Tarot'un Aptoide üzerinden dağıtılan iPhone ve iPad sürümü, Aptoide'nin ödeme SDK'sını (AppCoins) içerir. Bu SDK, satın alma verilerini yalnızca Aptoide sürümünde yapılan satın alma işlemlerinde veya satın alma girişimlerinde gönderir. Aynı sürümde SDK, uygulama açıldığında da çalışmaya başlar ve satın alma yapmasanız bile kurulum ve oturum verileri gönderebilir. Uygulamanın Apple App Store veya TestFlight üzerinden yüklenen sürümleri bu SDK'yı içermez.",
+      "dataIntro": "SDK, aşağıdaki verileri Aptoide'ye ve Google Analytics'e gönderir:",
+      "dataItems": [
+        "<strong>Satın alma verileri:</strong> satın alınan deste, işlem ayrıntıları ve ödemenin başlatılması ile durumu gibi ödeme olayları.",
+        "<strong>Cihaz tanımlayıcısı:</strong> cihazınızı aynı geliştiriciye ait uygulamalar arasında tanımlayan Apple satıcı tanımlayıcısı (identifierForVendor).",
+        "<strong>Kurulum tanımlayıcısı:</strong> uygulama kurulumunuzla ilişkilendirilen bir tanımlayıcı.",
+        "<strong>Oturum verileri:</strong> oturum tanımlayıcıları ve oturum süresi gibi uygulamadaki oturumlara ilişkin bilgiler."
+      ],
+      "additional": "Google Analytics'e gönderilen analiz olayları teknik bilgiler de içerir: uygulama tanımlayıcısı, uygulama ortamı, arayüz teması, iOS sürümü, cihaz modeli ile cihazınızda ayarlı ülke veya bölge ve dil. Bu veriler, yukarıdaki tanımlayıcılar aracılığıyla sizinle ilişkilendirilebilir.",
+      "delivery": "Satın alınan bir desteyi teslim etmek için uygulama, destenin ve ürünün tanımlayıcılarını bir satın alma belirteciyle birlikte hizmetimize gönderir. Hizmetimiz satın alma işlemini Aptoide nezdinde doğrular ve desteyi indirmenizi sağlayan bir lisans verir. Satın alma kaydı ve lisans cihazınızda saklanır. Quase-Cinema Lab LTDA, ödeme kartı veya banka hesabı bilgilerinizi almaz.",
+      "purposes": "<strong>Amaçlar:</strong> satın alma işlemlerini gerçekleştirmek ve doğrulamak, ücretli destelere yetkisiz erişimi önlemek, bekleyen satın almaları, iptalleri ve iadeleri yönetmek, satın aldığınız desteleri teslim etmek ve Aptoide sürümü ile satın alma özelliklerinin kullanımını analiz etmek.",
+      "legal": "<strong>Hukuki dayanaklar:</strong> Quase-Cinema Lab LTDA, satın alma işlemlerini gerçekleştirmek ve desteleri teslim etmek için gerekli verileri sizinle yapılan sözleşmenin ifası amacıyla işler (LGPD 7. madde, V. bent ve GDPR 6(1)(b) maddesi). Analiz ve oturum ölçümü için kullanılan veriler, uygulamayı ve satın alma özelliklerini anlama ve geliştirmeye yönelik meşru menfaat temelinde işlenir (LGPD 7. madde, IX. bent ile 10. madde ve GDPR 6(1)(f) maddesi). Analiz amaçlı bu işlemeye dilediğiniz zaman itiraz edebilirsiniz.",
+      "providers": "Aptoide ve Google, verileri kendi gizlilik politikalarına uygun olarak işler; bu politikalarda verileri nasıl sakladıkları ve başka ülkelere nasıl aktardıkları açıklanır: {aptoide}, {appcoins} ve {google}.",
+      "rights": "<strong>Haklarınız:</strong> LGPD ve GDPR kapsamında verilerinizin işlenip işlenmediğine dair teyit, verilerinize erişim, bunların düzeltilmesi, anonim hale getirilmesi, engellenmesi veya silinmesi ve veri taşınabilirliği talep edebilirsiniz; ayrıca veri paylaşımı hakkında bilgi isteyebilir, işlemeyi kısıtlayabilir ve işlemeye itiraz edebilirsiniz. Bu haklarınızı kullanmak için {email} adresine yazın. Talebinizle ilgili verileri bulmak için gereken bilgileri isteyebiliriz. Ayrıca gizlilik politikaları aracılığıyla doğrudan Aptoide veya Google ile iletişime geçebilir ya da Brezilya Ulusal Veri Koruma Kurumu'na (ANPD) veya ülkenizdeki veri koruma kurumuna şikâyette bulunabilirsiniz.",
+      "linkAptoide": "Aptoide gizlilik bildirimi",
+      "linkAppCoins": "AppCoins cüzdanı gizlilik bildirimi",
+      "linkGoogle": "Google gizlilik bildirimi",
+      "altApp": "iPhone ve iPad için Aptoide sürümüne ilişkin bölümde açıklanan veriler dışında, kişisel verileri, açılım günlüklerini veya kullanım analizlerini toplamıyor, saklamıyor, satmıyor ya da paylaşmıyoruz.",
+      "altHeading": "Tecno Tarot Uygulaması ve Gizliliğiniz",
+      "altIntro": "Tecno Tarot, iOS, Android, Mac ve Windows için gizliliğe önem veren bir sanatçı tarot uygulaması olarak tasarlandı. Satın alma işlemlerine ve Aptoide sürümüne ilişkin bölümlerde açıklanan özellikler dışında internet bağlantısı olmadan çalışır.",
+      "altPurchases": "İsteğe bağlı desteler, uygulamanın sürümüne bağlı olarak Apple App Store, Google Play, Microsoft Store veya Aptoide (AppCoins) tarafından işlenir. Aptoide sürümü için aşağıdaki bölüme bakın. Quase-Cinema Lab ödeme bilgilerinize hiçbir zaman erişmez.",
+      "altDescription": "Tecno Tarot uygulaması ve tecnotarot.com web sitesi için Gizlilik Politikası. Uygulamanın, uygulamadaki satın alma işlemlerinin ve web sitesinin verileri nasıl işlediğini öğrenin."
+    }
   }
 }

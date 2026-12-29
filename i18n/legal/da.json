@@ -36,5 +36,33 @@
     "hPress": "Presse og kuratoriske henvendelser",
     "press": "For pressemeddelelser, billeder i høj opløsning, udstillingshenvendelser eller interviews, kontakt <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> eller besøg <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
     "back": "← Tilbage til Tecno Tarot"
+  },
+  "aptoide_section_disabled": {
+    "enabled": false,
+    "content": {
+      "heading": "Aptoide-versionen til iPhone og iPad",
+      "scope": "Den version af Tecno Tarot til iPhone og iPad, der distribueres via Aptoide, indeholder Aptoides betalings-SDK (AppCoins). Dette SDK sender kun købsdata ved køb eller forsøg på køb, der foretages i Aptoide-versionen. I samme version starter SDK'et også, når appen åbnes, og kan sende installations- og sessionsdata, selv om du ikke foretager et køb. Versioner af appen, der er installeret fra Apple App Store eller TestFlight, indeholder ikke dette SDK.",
+      "dataIntro": "SDK'et sender følgende data til Aptoide og Google Analytics:",
+      "dataItems": [
+        "<strong>Købsdata:</strong> det købte kortsæt, transaktionsoplysninger og betalingshændelser, såsom påbegyndelse af en betaling og dens status.",
+        "<strong>Enheds-id:</strong> Apples leverandør-id (identifierForVendor), som identificerer din enhed på tværs af apps fra samme udvikler.",
+        "<strong>Installations-id:</strong> et id, der er knyttet til din installation af appen.",
+        "<strong>Sessionsdata:</strong> oplysninger om sessioner i appen, såsom sessions-id'er og sessionernes varighed."
+      ],
+      "additional": "Analysehændelser, der sendes til Google Analytics, indeholder også tekniske oplysninger: appens id, appmiljøet, brugerfladens tema, iOS-versionen, enhedsmodellen samt det land eller område og det sprog, der er indstillet på din enhed. Disse data kan knyttes til dig via ovenstående id'er.",
+      "delivery": "For at levere et købt kortsæt sender appen kortsættets og produktets id'er til vores tjeneste sammen med et købstoken. Vores tjeneste kontrollerer købet hos Aptoide og udsteder en licens, der giver dig mulighed for at downloade kortsættet. Købsregistreringen og licensen gemmes på din enhed. Quase-Cinema Lab LTDA modtager ikke oplysninger om dit betalingskort eller din bankkonto.",
+      "purposes": "<strong>Formål:</strong> at behandle og kontrollere køb, forhindre uautoriseret adgang til betalte kortsæt, håndtere afventende køb, annulleringer og refusioner, levere de kortsæt, du har købt, og analysere brugen af Aptoide-versionen og dens købsfunktioner.",
+      "legal": "<strong>Retsgrundlag:</strong> Quase-Cinema Lab LTDA behandler de data, der er nødvendige for at gennemføre køb og levere kortsæt, med henblik på at opfylde aftalen med dig (LGPD, artikel 7, V, og GDPR, artikel 6, stk. 1, litra b)). Data, der bruges til analyse og måling af sessioner, behandles på grundlag af legitime interesser i at forstå og forbedre appen og dens købsfunktioner (LGPD, artikel 7, IX, og artikel 10, og GDPR, artikel 6, stk. 1, litra f)). Du kan til enhver tid gøre indsigelse mod denne behandling til analyseformål.",
+      "providers": "Aptoide og Google håndterer data i henhold til deres egne privatlivspolitikker, som beskriver, hvordan de opbevarer data og overfører dem til andre lande: {aptoide}, {appcoins} og {google}.",
+      "rights": "<strong>Dine rettigheder:</strong> i henhold til LGPD og GDPR kan du anmode om bekræftelse på, at dine data behandles, indsigt i dem, berigtigelse, anonymisering, blokering eller sletning samt dataportabilitet; du kan også anmode om oplysninger om deling af data, begrænse behandlingen og gøre indsigelse mod den. For at udøve disse rettigheder kan du skrive til {email}. Vi kan bede om de oplysninger, der er nødvendige for at finde de data, som din anmodning vedrører. Du kan også kontakte Aptoide eller Google direkte via deres privatlivspolitikker eller indgive en klage til Brasiliens nationale databeskyttelsesmyndighed (ANPD) eller databeskyttelsesmyndigheden i dit land.",
+      "linkAptoide": "Aptoides privatlivsmeddelelse",
+      "linkAppCoins": "privatlivsmeddelelsen for AppCoins-tegnebogen",
+      "linkGoogle": "Googles privatlivsmeddelelse",
+      "altApp": "Vi indsamler, gemmer, sælger eller deler ikke personoplysninger, lægningsjournaler eller brugsstatistik, bortset fra de data, der er beskrevet i afsnittet om Aptoide-versionen til iPhone og iPad.",
+      "altHeading": "Tecno Tarot-appen og dit privatliv",
+      "altIntro": "Tecno Tarot er skabt som en privat kunstner-tarotapp til iOS, Android, Mac og Windows. Den virker uden internetforbindelse, bortset fra de funktioner, der er beskrevet i afsnittene om køb og om Aptoide-versionen.",
+      "altPurchases": "Valgfrie kortsæt håndteres af Apple App Store, Google Play, Microsoft Store eller Aptoide (AppCoins), afhængigt af appens version. Se afsnittet nedenfor om Aptoide-versionen. Quase-Cinema Lab modtager aldrig dine betalingsoplysninger.",
+      "altDescription": "Privatlivspolitik for Tecno Tarot-appen og webstedet tecnotarot.com. Læs, hvordan appen, køb i den og webstedet håndterer data."
+    }
   }
 }

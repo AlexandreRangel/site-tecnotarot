@@ -1,0 +1,30 @@
+{
+  "aptoide_section_disabled": {
+    "enabled": false,
+    "content": {
+      "heading": "A versão da Aptoide para iPhone e iPad",
+      "scope": "A versão do Tecno Tarot para iPhone e iPad distribuída pela Aptoide inclui o SDK de pagamento da Aptoide (AppCoins). Esse SDK envia dados de compra somente nas compras, ou tentativas de compra, feitas na versão da Aptoide. Nessa mesma versão, o SDK também é iniciado quando o aplicativo é aberto e pode enviar dados de instalação e de sessão mesmo que você não faça uma compra. As versões do aplicativo instaladas pela Apple App Store ou pelo TestFlight não incluem esse SDK.",
+      "dataIntro": "O SDK envia os seguintes dados para a Aptoide e para o Google Analytics:",
+      "dataItems": [
+        "<strong>Dados de compra:</strong> o baralho comprado, detalhes da transação e eventos de pagamento, como o início de um pagamento e sua situação.",
+        "<strong>Identificador do aparelho:</strong> o identificador de fornecedor da Apple (identifierForVendor), que identifica seu aparelho entre aplicativos do mesmo desenvolvedor.",
+        "<strong>Identificador de instalação:</strong> um identificador associado à sua instalação do aplicativo.",
+        "<strong>Dados de sessão:</strong> informações sobre as sessões no aplicativo, como identificadores e duração das sessões."
+      ],
+      "additional": "Os eventos de análise enviados ao Google Analytics também incluem informações técnicas: o identificador do aplicativo, o ambiente do aplicativo, o tema da interface, a versão do iOS, o modelo do aparelho e o país ou região e o idioma configurados no seu aparelho. Esses dados podem ser vinculados a você por meio dos identificadores acima.",
+      "delivery": "Para entregar um baralho comprado, o aplicativo envia ao nosso serviço os identificadores do baralho e do produto, juntamente com um código da compra. Nosso serviço verifica a compra junto à Aptoide e emite uma licença que permite baixar o baralho. O registro da compra e a licença ficam armazenados no seu aparelho. A Quase-Cinema Lab LTDA não recebe os dados do seu cartão de pagamento nem da sua conta bancária.",
+      "purposes": "<strong>Finalidades:</strong> processar e verificar compras, impedir o acesso não autorizado a baralhos pagos, tratar compras pendentes, cancelamentos e reembolsos, entregar os baralhos comprados e analisar o uso da versão da Aptoide e de seus recursos de compra.",
+      "legal": "<strong>Bases legais:</strong> a Quase-Cinema Lab LTDA trata os dados necessários para realizar compras e entregar baralhos com o objetivo de executar o contrato com você (LGPD, art. 7º, V, e GDPR, art. 6º, 1, b). Os dados usados para análise e para medir sessões são tratados com base no interesse legítimo de compreender e melhorar o aplicativo e seus recursos de compra (LGPD, art. 7º, IX, e art. 10, e GDPR, art. 6º, 1, f). Você pode se opor a esse tratamento para análise a qualquer momento.",
+      "providers": "A Aptoide e o Google tratam os dados de acordo com suas próprias políticas de privacidade, que descrevem como eles armazenam os dados e os transferem para outros países: {aptoide}, {appcoins} e {google}.",
+      "rights": "<strong>Seus direitos:</strong> de acordo com a LGPD e o GDPR, você pode solicitar a confirmação de que seus dados são tratados, o acesso a eles, sua correção, anonimização, bloqueio ou eliminação e a portabilidade; também pode solicitar informações sobre o compartilhamento de dados, limitar o tratamento e se opor a ele. Para exercer esses direitos, escreva para {email}. Podemos pedir as informações necessárias para localizar os dados relacionados à sua solicitação. Você também pode entrar em contato diretamente com a Aptoide ou com o Google por meio das políticas de privacidade dessas empresas, ou apresentar uma reclamação à Autoridade Nacional de Proteção de Dados (ANPD) ou à autoridade de proteção de dados do seu país.",
+      "linkAptoide": "política de privacidade da Aptoide",
+      "linkAppCoins": "política de privacidade da carteira AppCoins",
+      "linkGoogle": "política de privacidade do Google",
+      "altApp": "Não coletamos, armazenamos, vendemos nem compartilhamos dados pessoais, diários de tiragens ou telemetria de uso, exceto os dados descritos na seção sobre a versão da Aptoide para iPhone e iPad.",
+      "altHeading": "O Aplicativo Tecno Tarot e Sua Privacidade",
+      "altIntro": "O Tecno Tarot foi concebido como um aplicativo de tarô de artista, privado, para iOS, Android, Mac e Windows. Ele funciona sem conexão com a internet, exceto nos recursos descritos nas seções sobre compras e sobre a versão da Aptoide.",
+      "altPurchases": "Baralhos opcionais são processados pela Apple App Store, Google Play, Microsoft Store ou Aptoide (AppCoins), conforme a versão do aplicativo. Para a versão da Aptoide, consulte a seção abaixo. O Quase-Cinema Lab nunca tem acesso aos seus dados de pagamento.",
+      "altDescription": "Política de Privacidade do aplicativo Tecno Tarot e do site tecnotarot.com. Saiba como o aplicativo, suas compras e o site tratam os dados."
+    }
+  }
+}
