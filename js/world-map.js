@@ -512,6 +512,7 @@ window.TecnoWorldMap = (() => {
       }
     });
     svg.classList.toggle("has-any-visits", max > 0);
+    refreshHoverTip();
   }
 
   function langsForCountry(iso) {
@@ -612,6 +613,7 @@ window.TecnoWorldMap = (() => {
   let labelsLayer = null;
   let leadersSvg = null;
   let hoverIso = null;
+  let hoverLast = null;
 
   function ensureMapOverlays() {
     if (!mapWrap) return;
@@ -651,6 +653,7 @@ window.TecnoWorldMap = (() => {
   const TIP_DY = 16;
   function hideHoverTip() {
     hoverIso = null;
+    hoverLast = null;
     if (hoverTip) hoverTip.hidden = true;
   }
   function moveHoverTip(e, p) {
@@ -661,10 +664,11 @@ window.TecnoWorldMap = (() => {
       hideHoverTip();
       return;
     }
-    const name = countryTipName(p);
+    const name = countryTipName(p) + ": " + fmt(countryVisits(iso));
     if (hoverTip.textContent !== name) hoverTip.textContent = name;
     hoverTip.hidden = false;
     hoverIso = iso;
+    hoverLast = { x: e.clientX, y: e.clientY, p };
     const rect = mapWrap.getBoundingClientRect();
     const tw = hoverTip.offsetWidth, th = hoverTip.offsetHeight;
     const px = e.clientX - rect.left, py = e.clientY - rect.top;
@@ -674,6 +678,13 @@ window.TecnoWorldMap = (() => {
     x = Math.max(2, Math.min(x, rect.width - tw - 2));
     y = Math.max(2, Math.min(y, rect.height - th - 2));
     hoverTip.style.transform = "translate(" + Math.round(x) + "px, " + Math.round(y) + "px)";
+  }
+
+  // Keep a visible hover tooltip in sync when the displayed visit data changes.
+  function refreshHoverTip() {
+    if (hoverTip && !hoverTip.hidden && hoverLast) {
+      moveHoverTip({ clientX: hoverLast.x, clientY: hoverLast.y }, hoverLast.p);
+    }
   }
 
   // --- Selection labels ---
