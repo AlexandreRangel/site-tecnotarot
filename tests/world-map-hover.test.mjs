@@ -54,7 +54,9 @@ function setup(lang = "en") {
     const m = s.match(/data-iso="([^"]+)"/);
     return m ? byIso[m[1]] || null : null;
   };
-  svg.getScreenCTM = () => ({});
+  const identity = { inverse() { return this; } };
+  svg.getScreenCTM = () => identity;
+  countries.forEach((p) => { p.getScreenCTM = () => identity; });
   const mapWrap = element();
   const hoverTip = element();
   hoverTip.hidden = true;
@@ -73,11 +75,11 @@ function setup(lang = "en") {
   const detail = element();
   const ctx = vm.createContext({
     Intl, performance, window: { TecnoI18n: { getLang: () => lang, t: (k) => k } },
-    document: { createElement: () => element() },
+    document: { createElement: () => element(), addEventListener() {} },
     DOMPoint: class { constructor(x, y) { this.x = x; this.y = y; } matrixTransform() { return this; } },
     stats: { countries: { BR: 1475, PT: { visits: 0 }, FJ: { visits: 12 } } },
     svgEl: () => svg, mapWrap, hoverTip, labelsLayer, leadersSvg, detail, SVG_NS: "http://www.w3.org/2000/svg",
-    hoverIso: null, hoverLast: null, TIP_DX: 14, TIP_DY: 16,
+    hoverIso: null, hoverLast: null, pinnedCountry: null, showingPinnedTip: false, TIP_DX: 14, TIP_DY: 16,
     heatRefOverride: null, HEAT_LOW: [92, 66, 34], HEAT_HIGH: [255, 200, 96],
     LANG_GEO: { "pt-BR": { iso: ["BR", "PT"] } },
     langName: (c) => c, unit: () => "visits", restoreDetail() {}, setActive() {}, scheduleLabels() {},
@@ -94,7 +96,7 @@ function setup(lang = "en") {
   vm.runInContext([
     locale[0], ui[0],
     ...["fmt", "num", "countryVisits", "langsForCountry", "showCountryDetail", "heatColor",
-      "applyHeatmap", "countryTipName", "hideHoverTip", "moveHoverTip", "refreshHoverTip",
+      "applyHeatmap", "countryTipName", "clearTip", "hideHoverTip", "renderTip", "moveHoverTip", "pinCountry", "showPinnedTip", "clearPinnedCountry", "dismissCountrySelection", "refreshHoverTip",
       "pinnedIsos", "clearCountryLabels", "updateCountryLabels", "bindMap"].map(fn),
     "bindMap(); function setStats(next) { stats = next; applyHeatmap(); }",
   ].join("\n"), ctx);
@@ -162,29 +164,43 @@ test("visible hover tooltip follows data updates and stays hidden after leaving"
   assert.equal(m.hoverTip.hidden, true);
 });
 
-test("click and touch selection labels still show only country names", () => {
+test("click and touch show only the clicked country's popup; language selection keeps name labels", () => {
   for (const pointerType of ["mouse", "touch"]) {
     const m = setup("pt-BR");
     m.ctx.setActive = (code, pinned) => {
       if (!code) { delete m.detail.dataset.pinned; return; }
       if (pinned) m.detail.dataset.pinned = code;
     };
-    // setActive is only called at runtime; VM context bindings are global.
-    m.svg.listeners.click({ target: m.byIso.BR, pointerType });
+    const click = (target, clientX = 300, clientY = 200) =>
+      m.svg.listeners.click({ target, pointerType, clientX, clientY, detail: 1 });
+    click(m.byIso.BR);
+    m.ctx.updateCountryLabels();
+    assert.equal(m.hoverTip.hidden, false);
+    assert.equal(m.hoverTip.textContent, "Brazil: 1.475");
+    assert.equal(m.hoverTip.style.transform, "translate(314px, 216px)");
+    assert.deepEqual(m.labels(), []);
+    click(m.byIso.FJ, 990, 490);
+    assert.equal(m.hoverTip.textContent, "Fiji: 12");
+    const pos = m.hoverTip.style.transform.match(/translate\((-?\d+)px, (-?\d+)px\)/);
+    assert.ok(Number(pos[1]) < 990 && Number(pos[2]) < 490, "popup flips at the edges");
+    click(m.byIso.FJ);
+    assert.equal(m.hoverTip.hidden, true);
+    click(m.byIso.BR);
+    click(element());
+    assert.equal(m.hoverTip.hidden, true);
+
+    m.ctx.setActive("pt-BR", true);
     m.ctx.updateCountryLabels();
     assert.deepEqual(m.labels().map((l) => l.textContent), ["Brazil", "Portugal"]);
     m.move("BR");
     assert.equal(m.hoverTip.hidden, true);
     m.move("FJ");
     assert.equal(m.hoverTip.textContent, "Fiji: 12");
-    m.svg.listeners.click({ target: m.byIso.BR, pointerType });
-    m.ctx.updateCountryLabels();
-    assert.equal(m.labels().length, 0);
   }
 });
 
 test("all 30 homepages and the world PWA load the updated map and service worker cache", () => {
-  const version = "/js/world-map.js?v=20261229-mys123b";
+  const version = "/js/world-map.js?v=20261229-mys124";
   for (const { code } of languages) {
     const path = code === "en" ? "index.html" : code.toLowerCase() + "/index.html";
     assert.ok(read(path).includes('src="' + version + '"'), path);
@@ -193,5 +209,5 @@ test("all 30 homepages and the world PWA load the updated map and service worker
   const sw = read("world/sw.js");
   assert.ok(sw.includes('"' + version + '"'));
   assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v6-mys120b"') === false);
-  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v9-mys123b"'));
+  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v10-mys124"'));
 });

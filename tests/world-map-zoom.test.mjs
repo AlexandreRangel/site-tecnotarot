@@ -174,7 +174,9 @@ test("click selects a country, a small jitter still counts as click, double clic
   await page.waitForTimeout(200);
   let s = await state(page);
   assert.equal(s.pinned, "country:BR");
-  assert.ok(s.labels.length >= 5, "selection labels shown");
+  assert.equal(s.labels.length, 0);
+  assert.match(s.tip.text, /^Brazil: /);
+  const initialTip = s.tip;
 
   const de = await center(page, "DE");
   await page.mouse.move(de.x, de.y);
@@ -182,15 +184,34 @@ test("click selects a country, a small jitter still counts as click, double clic
   await page.waitForTimeout(300);
   s = await state(page);
   assert.ok(s.k > 2);
-  const labelsZoomed = s.labels.map((l) => l.iso).sort();
-  assert.ok(labelsZoomed.includes("PT"), "Portugal label visible over Europe: " + labelsZoomed);
-  assert.ok(!labelsZoomed.includes("BR"), "Brazil is off-screen and its label is hidden: " + labelsZoomed);
+  assert.equal(s.tip, null, "popup hides temporarily when Brazil's anchor leaves the visible map");
 
   await page.mouse.dblclick(de.x, de.y);
   await page.waitForTimeout(300);
   s = await state(page);
   assert.equal(s.k, 1);
   assert.equal(s.pinned, "country:BR", "double click keeps the previous selection");
+  assert.equal(s.labels.length, 0);
+  assert.deepEqual(s.tip, initialTip);
+
+  // Language pills retain the language labels and their zoom behavior.
+  await page.locator('.world-lang-pill[data-lang="pt-BR"]').evaluate((el) => el.click());
+  await page.waitForTimeout(150);
+  s = await state(page);
+  assert.equal(s.labels.length, 6);
+  await page.mouse.move(de.x, de.y);
+  await wheelTimes(page, de, 10);
+  await page.waitForTimeout(300);
+  s = await state(page);
+  const labelsZoomed = s.labels.map((l) => l.iso).sort();
+  assert.ok(labelsZoomed.includes("PT"), "Portugal label visible over Europe: " + labelsZoomed);
+  assert.ok(!labelsZoomed.includes("BR"), "Brazil is off-screen and its label is hidden: " + labelsZoomed);
+  await page.waitForTimeout(550);
+  await page.mouse.dblclick(de.x, de.y);
+  await page.waitForTimeout(300);
+  s = await state(page);
+  assert.equal(s.k, 1);
+  assert.equal(s.pinned, "pt-BR");
   assert.equal(s.labels.length, 6);
   await ctx.close();
 });
@@ -245,7 +266,8 @@ test("mobile: pinch zooms, one finger pans while zoomed, tap selects, double tap
   await page.waitForTimeout(300);
   s = await state(page);
   assert.equal(s.pinned, "country:BR");
-  assert.ok(s.labels.some((l) => l.iso === "BR"));
+  assert.equal(s.labels.length, 0);
+  assert.match(s.tip.text, /^Brazil: /);
 
   await page.waitForTimeout(450);
   const b4 = await center(page, "BR");
@@ -589,12 +611,12 @@ test("cache busting: pages and /world/ service worker reference the zoom build",
   for (const { code } of languages) {
     const path = code === "en" ? "index.html" : code.toLowerCase() + "/index.html";
     const html = readFileSync(join(root, path), "utf8");
-    assert.ok(html.includes('src="/js/world-map.js?v=20261229-mys123b"'), path);
+    assert.ok(html.includes('src="/js/world-map.js?v=20261229-mys124"'), path);
     assert.ok(html.includes('href="/css/style.css?v=20261229-mys123b"'), path);
   }
   const world = readFileSync(join(root, "world/index.html"), "utf8");
-  assert.ok(world.includes('src="/js/world-map.js?v=20261229-mys123b"'));
+  assert.ok(world.includes('src="/js/world-map.js?v=20261229-mys124"'));
   const sw = readFileSync(join(root, "world/sw.js"), "utf8");
-  assert.ok(sw.includes('"/js/world-map.js?v=20261229-mys123b"'));
-  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v9-mys123b"'));
+  assert.ok(sw.includes('"/js/world-map.js?v=20261229-mys124"'));
+  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v10-mys124"'));
 });

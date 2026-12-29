@@ -520,6 +520,9 @@ window.TecnoWorldMap = (() => {
   }
 
   function setActive(code, pinned = false, preview = false) {
+    if (!preview && pinnedCountry) {
+      if (!(detail.dataset.pinned || "").startsWith("country:") || (pinned && code)) clearPinnedCountry();
+    }
     activeLang = code;
     const svg = svgEl();
     const geo = code ? LANG_GEO[code] : null;
@@ -614,6 +617,8 @@ window.TecnoWorldMap = (() => {
   let leadersSvg = null;
   let hoverIso = null;
   let hoverLast = null;
+  let pinnedCountry = null;       // country popup opened by click/tap; anchor stored in country coordinates
+  let showingPinnedTip = false;
 
   function ensureMapOverlays() {
     if (!mapWrap) return;
@@ -651,16 +656,22 @@ window.TecnoWorldMap = (() => {
 
   const TIP_DX = 14;
   const TIP_DY = 16;
-  function hideHoverTip() {
+  function clearTip() {
     hoverIso = null;
     hoverLast = null;
+    showingPinnedTip = false;
     if (hoverTip) hoverTip.hidden = true;
   }
-  function moveHoverTip(e, p) {
+  // A transient hover ends by returning to the pinned country popup, if there is one.
+  function hideHoverTip() {
+    clearTip();
+    if (pinnedCountry) showPinnedTip();
+  }
+  function renderTip(e, p, isPinned = false) {
     if (!hoverTip || !mapWrap) return;
     const iso = p.getAttribute("data-iso");
-    // A highlighted country that already shows its own label does not need the tooltip as well.
-    if (labelsLayer && labelsLayer.querySelector('.world-country-label[data-iso="' + iso + '"]')) {
+    // A highlighted country that already shows its own label does not need the hover tooltip as well.
+    if (!isPinned && labelsLayer && labelsLayer.querySelector('.world-country-label[data-iso="' + iso + '"]')) {
       hideHoverTip();
       return;
     }
@@ -668,6 +679,7 @@ window.TecnoWorldMap = (() => {
     if (hoverTip.textContent !== name) hoverTip.textContent = name;
     hoverTip.hidden = false;
     hoverIso = iso;
+    showingPinnedTip = isPinned;
     hoverLast = { x: e.clientX, y: e.clientY, p };
     const rect = mapWrap.getBoundingClientRect();
     const tw = hoverTip.offsetWidth, th = hoverTip.offsetHeight;
@@ -679,9 +691,55 @@ window.TecnoWorldMap = (() => {
     y = Math.max(2, Math.min(y, rect.height - th - 2));
     hoverTip.style.transform = "translate(" + Math.round(x) + "px, " + Math.round(y) + "px)";
   }
+  function moveHoverTip(e, p) {
+    renderTip(e, p, false);
+  }
+  function pinCountry(e, p) {
+    const ctm = p.getScreenCTM && p.getScreenCTM();
+    let local;
+    if (e.detail === 0 && e.clientX === 0 && e.clientY === 0) local = pathAnchor(p);
+    else if (ctm) local = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
+    else local = pathAnchor(p);
+    pinnedCountry = { p, iso: p.getAttribute("data-iso"), x: local.x, y: local.y };
+    showPinnedTip();
+  }
+  function showPinnedTip() {
+    if (!pinnedCountry) return;
+    const { p, x, y } = pinnedCountry;
+    const ctm = p.getScreenCTM && p.getScreenCTM();
+    if (!ctm) { clearTip(); return; }
+    const pt = new DOMPoint(x, y).matrixTransform(ctm);
+    const svg = svgEl();
+    const sr = svg && svg.getBoundingClientRect();
+    if (sr && sr.width && sr.height &&
+        (pt.x < sr.left - 1 || pt.x > sr.right + 1 || pt.y < sr.top - 1 || pt.y > sr.bottom + 1)) {
+      clearTip();                   // off-screen anchor: reappears when the country comes back
+      return;
+    }
+    renderTip({ clientX: pt.x, clientY: pt.y }, p, true);
+  }
+  function clearPinnedCountry() {
+    if (!pinnedCountry) return;
+    pinnedCountry = null;
+    if (showingPinnedTip) clearTip();
+  }
+  function dismissCountrySelection() {
+    pinnedCountry = null;
+    clearTip();
+    delete detail.dataset.pinned;
+    setActive(null);
+    const svg = svgEl();
+    if (svg) svg.querySelectorAll(".world-countries path.is-active").forEach((c) => c.classList.remove("is-active"));
+    clearCountryLabels();
+    scheduleLabels();
+  }
 
   // Keep a visible hover tooltip in sync when the displayed visit data changes.
   function refreshHoverTip() {
+    if (pinnedCountry && (showingPinnedTip || (hoverTip && hoverTip.hidden))) {
+      showPinnedTip();
+      return;
+    }
     if (hoverTip && !hoverTip.hidden && hoverLast) {
       moveHoverTip({ clientX: hoverLast.x, clientY: hoverLast.y }, hoverLast.p);
     }
@@ -693,10 +751,13 @@ window.TecnoWorldMap = (() => {
     if (!pinned) return [];
     let code = pinned;
     if (pinned.startsWith("country:")) {
-      const iso0 = pinned.slice(8);
-      const langs = langsForCountry(iso0);
-      code = langs.length ? langs[0] : null;
-      if (!code) return [iso0];
+      // Desativado em 29/12/2026, a pedido do Alexandre: clique/toque em um país mostra só o popup daquele país,
+      // sem hachura nem etiquetas de todos os países da mesma língua. Os botões de idioma continuam iguais.
+      // const iso0 = pinned.slice(8);
+      // const langs = langsForCountry(iso0);
+      // code = langs.length ? langs[0] : null;
+      // if (!code) return [iso0];
+      return [];
     }
     const geo = LANG_GEO[code];
     return geo ? geo.iso.slice() : [];
@@ -903,6 +964,8 @@ window.TecnoWorldMap = (() => {
   let pinchState = null;          // two-finger pinch
   let suppressClick = false;      // the click that follows a drag / pinch / double tap is ignored
   let pinnedBeforePress = "";     // selection before the first press of a possible double click / tap
+  let pinnedCountryBeforePress = null;
+  let mapGestureMoved = false;    // a drag ending outside the map must not dismiss the popup
   let lastTapAt = -Infinity;
   let lastTapX = 0, lastTapY = 0;
   let lastMouseClickAt = -Infinity;
@@ -1122,6 +1185,7 @@ window.TecnoWorldMap = (() => {
 
   // After zoom/pan the country under a resting pointer may change: keep the tooltip in sync.
   function refreshHoverAfterView() {
+    if (pinnedCountry) { showPinnedTip(); return; }
     if (!lastHoverEvent || !hoverTip || dragState && dragState.active || pinchState) return;
     if (!(window.matchMedia && window.matchMedia("(hover: hover)").matches)) return;
     const { x, y } = lastHoverEvent;
@@ -1135,6 +1199,8 @@ window.TecnoWorldMap = (() => {
   function restorePinnedSelection(pinned) {
     const svg = svgEl();
     if (!pinned) {
+      pinnedCountry = null;
+      clearTip();
       delete detail.dataset.pinned;
       setActive(null);
       if (svg) svg.querySelectorAll(".world-countries path.is-active").forEach((c) => c.classList.remove("is-active"));
@@ -1142,12 +1208,26 @@ window.TecnoWorldMap = (() => {
       return;
     }
     if (pinned.startsWith("country:")) {
+      // Desativado em 29/12/2026, a pedido do Alexandre: clique/toque em um país mostra só o popup daquele país,
+      // sem hachura nem etiquetas de todos os países da mesma língua. Os botões de idioma continuam iguais.
+      // const iso = pinned.slice(8);
+      // const p = svg && svg.querySelector('.world-countries path[data-iso="' + iso + '"]');
+      // const langs = langsForCountry(iso);
+      // setActive(langs.length ? langs[0] : null, true);
+      // if (p) showCountryDetail(p);
+      // detail.dataset.pinned = pinned;
+      // scheduleLabels();
+      // return;
       const iso = pinned.slice(8);
       const p = svg && svg.querySelector('.world-countries path[data-iso="' + iso + '"]');
-      const langs = langsForCountry(iso);
-      setActive(langs.length ? langs[0] : null, true);
+      pinnedCountry = null;
+      setActive(null);
+      clearCountryLabels();
       if (p) showCountryDetail(p);
       detail.dataset.pinned = pinned;
+      pinnedCountry = pinnedCountryBeforePress;
+      clearTip();
+      if (pinnedCountry) showPinnedTip();
       scheduleLabels();
       return;
     }
@@ -1197,7 +1277,11 @@ window.TecnoWorldMap = (() => {
         const now = performance.now();
         const continuingPair = (e.pointerType !== "mouse" && now - lastTapAt <= DOUBLE_TAP_MS) ||
           (e.pointerType === "mouse" && now - lastMouseClickAt <= 500);
-        if (!continuingPair) pinnedBeforePress = currentPinned();
+        mapGestureMoved = false;
+        if (!continuingPair) {
+          pinnedBeforePress = currentPinned();
+          pinnedCountryBeforePress = pinnedCountry;
+        }
         dragState = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, active: false, type: e.pointerType, moved: false };
       } else if (activePointers.size === 2) {
         cancelZoomAnimation();
@@ -1208,6 +1292,7 @@ window.TecnoWorldMap = (() => {
         if (dragState) dragState.active = false;
         dragState = null;
         suppressClick = true;
+        mapGestureMoved = true;
         hideHoverTip();
         mapWrap && mapWrap.classList.remove("is-panning");
       }
@@ -1233,7 +1318,7 @@ window.TecnoWorldMap = (() => {
       }
       if (!dragState || dragState.id !== e.pointerId) return;
       const dist = Math.hypot(e.clientX - dragState.x0, e.clientY - dragState.y0);
-      if (dist > DRAG_THRESHOLD) dragState.moved = true;
+      if (dist > DRAG_THRESHOLD) { dragState.moved = true; mapGestureMoved = true; }
       if (!dragState.active) {
         if (dist <= DRAG_THRESHOLD || view.k <= 1) return;
         dragState.active = true;
@@ -1271,7 +1356,18 @@ window.TecnoWorldMap = (() => {
       dragState = null;
       mapWrap && mapWrap.classList.remove("is-panning");
       try { if (svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) svg.releasePointerCapture(e.pointerId); } catch {}
+      if (e.type !== "pointercancel" && Math.hypot(e.clientX - ds.x0, e.clientY - ds.y0) > DRAG_THRESHOLD) {
+        ds.moved = true;
+        mapGestureMoved = true;
+      }
       if (ds.active) { suppressClick = true; return; }
+      if (ds.moved) {
+        // Dragging more than 5 px never opens or closes a country popup, even at 1x.
+        suppressClick = true;
+        lastTapAt = -Infinity;
+        hideHoverTip();
+        return;
+      }
       if (e.type === "pointercancel") return;
       // Double tap (touch / pen) returns to 1x and keeps the selection as it was before the first tap.
       if (ds.type !== "mouse" && !ds.moved) {
@@ -1286,6 +1382,7 @@ window.TecnoWorldMap = (() => {
           lastTapX = e.clientX;
           lastTapY = e.clientY;
           pinnedBeforePress = currentPinned();
+          pinnedCountryBeforePress = pinnedCountry;
         }
       }
     };
@@ -1339,6 +1436,11 @@ window.TecnoWorldMap = (() => {
       });
     };
     window.addEventListener("resize", refresh);
+    window.addEventListener("resize", () => {
+      requestAnimationFrame(() => {
+        if (pinnedCountry && (showingPinnedTip || (hoverTip && hoverTip.hidden))) showPinnedTip();
+      });
+    });
     if (typeof ResizeObserver === "function") {
       const ro = new ResizeObserver(refresh);
       ro.observe(mapWrap);
@@ -1372,26 +1474,48 @@ window.TecnoWorldMap = (() => {
       const p = e.target.closest(".world-countries path");
       if (p) {
         const iso = p.getAttribute("data-iso");
-        // Clicking/tapping the same pinned country again clears the selection (and its labels).
-        if (detail.dataset.pinned === `country:${iso}`) {
-          delete detail.dataset.pinned;
-          setActive(null);
-          svg.querySelectorAll(".world-countries path.is-active").forEach((c) => c.classList.remove("is-active"));
-          scheduleLabels();
+        // Clicking/tapping the same pinned country again closes its popup.
+        if (detail.dataset.pinned === "country:" + iso) {
+          dismissCountrySelection();
           return;
         }
-        const langs = langsForCountry(iso);
-        setActive(langs.length ? langs[0] : null, true);
-        showCountryDetail(p);
-        detail.dataset.pinned = `country:${iso}`;
-        scheduleLabels();
-      } else {
-        delete detail.dataset.pinned;
+        // Desativado em 29/12/2026, a pedido do Alexandre: clique/toque em um país mostra só o popup daquele país,
+        // sem hachura nem etiquetas de todos os países da mesma língua. Os botões de idioma continuam iguais.
+        // const langs = langsForCountry(iso);
+        // setActive(langs.length ? langs[0] : null, true);
+        // showCountryDetail(p);
+        // detail.dataset.pinned = `country:${iso}`;
+        // scheduleLabels();
+        pinnedCountry = null;
         setActive(null);
         svg.querySelectorAll(".world-countries path.is-active").forEach((c) => c.classList.remove("is-active"));
+        clearCountryLabels();
+        showCountryDetail(p);
+        const announcement = document.createElement("span");
+        announcement.className = "visually-hidden";
+        announcement.textContent = ". " + countryTipName(p) + ": " + fmt(countryVisits(iso));
+        detail.appendChild(announcement);
+        detail.dataset.pinned = "country:" + iso;
+        ensureMapOverlays();
+        pinCountry(e, p);
         scheduleLabels();
+      } else {
+        dismissCountrySelection();
       }
     });
+    // Outside the map, or on the empty background of its frame, dismiss only a clicked country.
+    // Capture runs before language-pill handlers; their own language selection remains unchanged.
+    document.addEventListener("pointerdown", (e) => {
+      const path = e.composedPath ? e.composedPath() : [];
+      if (!path.includes(svg)) mapGestureMoved = false;
+    }, true);
+    document.addEventListener("click", (e) => {
+      if (!pinnedCountry) return;
+      const path = e.composedPath ? e.composedPath() : [];
+      if (path.includes(svg)) return;
+      if (mapGestureMoved) { mapGestureMoved = false; return; }
+      dismissCountrySelection();
+    }, true);
   }
 
   // Short pill labels for the map modal (21/12/2026): long names such as "Simplified Chinese",
@@ -1788,6 +1912,7 @@ window.TecnoWorldMap = (() => {
 
   function close() {
     if (modal.hidden) return;
+    clearPinnedCountry();
     openSeq++;
     clickPulseSeq++;
     clearRefreshTimers();   // zero background requests while the modal is closed
@@ -1871,7 +1996,13 @@ window.TecnoWorldMap = (() => {
       slotWidths = null;
       renderStats();
       renderLangPills();
-      setActive(activeLang, !!detail.dataset.pinned);
+      if (pinnedCountry) {
+        applyCountryTooltips();
+        restoreDetail();
+        showPinnedTip();
+      } else {
+        setActive(activeLang, !!detail.dataset.pinned);
+      }
       if (!tl) { lockIdleSlots(); fitIdleStamp(); }
       if (tl && !tl.loading) {
         setPlayState(playBtn ? playBtn.dataset.state : "idle");
