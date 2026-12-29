@@ -72,7 +72,7 @@ function setup(lang = "en") {
   const leadersSvg = element();
   const detail = element();
   const ctx = vm.createContext({
-    Intl, window: { TecnoI18n: { getLang: () => lang, t: (k) => k } },
+    Intl, performance, window: { TecnoI18n: { getLang: () => lang, t: (k) => k } },
     document: { createElement: () => element() },
     DOMPoint: class { constructor(x, y) { this.x = x; this.y = y; } matrixTransform() { return this; } },
     stats: { countries: { BR: 1475, PT: { visits: 0 }, FJ: { visits: 12 } } },
@@ -82,6 +82,7 @@ function setup(lang = "en") {
     LANG_GEO: { "pt-BR": { iso: ["BR", "PT"] } },
     langName: (c) => c, unit: () => "visits", restoreDetail() {}, setActive() {}, scheduleLabels() {},
     tl: null, ensureMapOverlays() {},
+    suppressClick: false, dragState: null, pinchState: null, view: { k: 1, tx: 0, ty: 0 },
     pathAnchor: (p) => ({ x: 100 + countries.indexOf(p) * 150, y: 150 }),
   });
   // leaders are created in the SVG namespace; these anchors do not normally need one.
@@ -183,7 +184,7 @@ test("click and touch selection labels still show only country names", () => {
 });
 
 test("all 30 homepages and the world PWA load the updated map and service worker cache", () => {
-  const version = "/js/world-map.js?v=20261228-mys120c";
+  const version = "/js/world-map.js?v=20261228-mys123";
   for (const { code } of languages) {
     const path = code === "en" ? "index.html" : code.toLowerCase() + "/index.html";
     assert.ok(read(path).includes('src="' + version + '"'), path);
@@ -192,5 +193,5 @@ test("all 30 homepages and the world PWA load the updated map and service worker
   const sw = read("world/sw.js");
   assert.ok(sw.includes('"' + version + '"'));
   assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v6-mys120b"') === false);
-  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v7-mys120c"'));
+  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v8-mys123"'));
 });

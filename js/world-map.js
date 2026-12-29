@@ -752,8 +752,7 @@ window.TecnoWorldMap = (() => {
     ensureMapOverlays();
     const isos = tl ? [] : pinnedIsos();
     if (!isos.length || !mapWrap.clientWidth) { clearCountryLabels(); return; }
-    const ctm = svg.getScreenCTM();
-    if (!ctm) { clearCountryLabels(); return; }
+    if (!svg.getScreenCTM()) { clearCountryLabels(); return; }
     const rect = mapWrap.getBoundingClientRect();
     const W = rect.width, H = rect.height;
     const items = [];
@@ -761,10 +760,21 @@ window.TecnoWorldMap = (() => {
       const p = svg.querySelector('.world-countries path[data-iso="' + iso + '"]');
       if (!p) return;
       const a = pathAnchor(p);
+      const ctm = (typeof p.getScreenCTM === "function" && p.getScreenCTM()) || svg.getScreenCTM();
       const pt = new DOMPoint(a.x, a.y).matrixTransform(ctm);
       items.push({ iso, name: countryTipName(p), ax: pt.x - rect.left, ay: pt.y - rect.top, area: a.area });
     });
     if (!items.length) { clearCountryLabels(); return; }
+    // Zoomed/panned: countries whose anchor is outside the visible map area get no label.
+    if (view.k > 1) {
+      const sr = svg.getBoundingClientRect();
+      const vl = sr.left - rect.left, vt = sr.top - rect.top, vr = vl + sr.width, vbm = vt + sr.height;
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        if (it.ax < vl - 1 || it.ax > vr + 1 || it.ay < vt - 1 || it.ay > vbm + 1) items.splice(i, 1);
+      }
+      if (!items.length) { clearCountryLabels(); return; }
+    }
 
     labelsLayer.innerHTML = "";
     items.forEach((it) => {
@@ -877,11 +887,330 @@ window.TecnoWorldMap = (() => {
     if (hoverIso && labelsLayer.querySelector('.world-country-label[data-iso="' + hoverIso + '"]') && hoverTip) hideHoverTip();
   }
 
+  // --- Zoom + pan (28/12/2026, Alexandre): wheel / two-finger pinch zoom (1x..8x) anchored at the pointer or
+  // pinch centre; drag with the mouse or one finger pans while zoomed, kept inside the map frame. At 1x the
+  // wheel outwards and a one-finger drag keep scrolling the page (touch-action: pan-y). Double click / double
+  // tap returns to 1x. A drag never selects a country (5 px threshold). No new visible controls.
+  const ZOOM_MIN = 1;
+  const ZOOM_MAX = 8;
+  const DRAG_THRESHOLD = 5;       // px before a press becomes a drag
+  const DOUBLE_TAP_MS = 320;
+  const view = { k: 1, tx: 0, ty: 0 };
+  let zoomLayer = null;
+  let zoomBound = false;
+  const activePointers = new Map();
+  let dragState = null;           // one-pointer press / pan
+  let pinchState = null;          // two-finger pinch
+  let suppressClick = false;      // the click that follows a drag / pinch / double tap is ignored
+  let pinnedBeforePress = "";     // selection before the first press of a possible double click / tap
+  let lastTapAt = -Infinity;
+  let lastTapX = 0, lastTapY = 0;
+  let lastMouseClickAt = -Infinity;
+  let lastHoverEvent = null;
+
+  function mapViewBox() {
+    const svg = svgEl();
+    const vb = svg && svg.viewBox && svg.viewBox.baseVal;
+    if (vb && vb.width && vb.height) return { x: vb.x, y: vb.y, w: vb.width, h: vb.height };
+    return { x: 0, y: 0, w: W, h: 388.9 };
+  }
+
+  function ensureZoomLayer() {
+    const svg = svgEl();
+    if (!svg) return null;
+    if (zoomLayer && zoomLayer.isConnected && svg.contains(zoomLayer)) return zoomLayer;
+    zoomLayer = svg.querySelector(":scope > .world-zoom-layer");
+    if (!zoomLayer) {
+      zoomLayer = document.createElementNS(SVG_NS, "g");
+      zoomLayer.setAttribute("class", "world-zoom-layer");
+      Array.from(svg.childNodes).forEach((n) => {
+        if (n.nodeType === 1 && n.nodeName.toLowerCase() === "defs") return;
+        zoomLayer.appendChild(n);
+      });
+      svg.appendChild(zoomLayer);
+    }
+    return zoomLayer;
+  }
+
+  // Client px -> SVG user units of the untransformed root <svg>.
+  function clientToSvg(clientX, clientY) {
+    const svg = svgEl();
+    const ctm = svg && svg.getScreenCTM();
+    if (!ctm) return null;
+    const p = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
+    return { x: p.x, y: p.y };
+  }
+
+  function clampView() {
+    const vb = mapViewBox();
+    if (view.k <= ZOOM_MIN + 1e-4) { view.k = ZOOM_MIN; view.tx = 0; view.ty = 0; return; }
+    view.k = Math.min(ZOOM_MAX, view.k);
+    // transformed content must cover the whole viewBox: vb <= t + k*vb and t + k*(vb+size) >= vb+size
+    const minTx = vb.x + vb.w - view.k * (vb.x + vb.w);
+    const maxTx = vb.x - view.k * vb.x;
+    const minTy = vb.y + vb.h - view.k * (vb.y + vb.h);
+    const maxTy = vb.y - view.k * vb.y;
+    view.tx = Math.min(maxTx, Math.max(minTx, view.tx));
+    view.ty = Math.min(maxTy, Math.max(minTy, view.ty));
+  }
+
+  function applyView() {
+    const svg = svgEl();
+    const layer = ensureZoomLayer();
+    if (!svg || !layer) return;
+    clampView();
+    if (view.k === 1) layer.removeAttribute("transform");
+    else layer.setAttribute("transform", "translate(" + view.tx.toFixed(3) + " " + view.ty.toFixed(3) + ") scale(" + view.k.toFixed(4) + ")");
+    // Keep the selection hatch the same size on screen while zoomed.
+    const pat = svg.querySelector("#wl-hatch");
+    if (pat) pat.setAttribute("patternTransform", "rotate(45)" + (view.k === 1 ? "" : " scale(" + (1 / view.k).toFixed(4) + ")"));
+    const zoomed = view.k > 1;
+    svg.dataset.zoom = view.k.toFixed(3);
+    if (mapWrap) {
+      mapWrap.classList.toggle("is-zoomed", zoomed);
+      mapWrap.style.touchAction = zoomed ? "none" : "pan-y";
+    }
+    scheduleLabels();
+    refreshHoverAfterView();
+  }
+
+  // Zoom so that the map point under (clientX, clientY) stays under it.
+  function zoomAtClient(clientX, clientY, nextK) {
+    const p = clientToSvg(clientX, clientY);
+    if (!p) return;
+    nextK = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, nextK));
+    if (Math.abs(nextK - view.k) < 1e-6) return;
+    const cx = (p.x - view.tx) / view.k;
+    const cy = (p.y - view.ty) / view.k;
+    view.k = nextK;
+    view.tx = p.x - cx * view.k;
+    view.ty = p.y - cy * view.k;
+    applyView();
+  }
+
+  function resetZoom() {
+    if (view.k === 1 && view.tx === 0 && view.ty === 0) return;
+    view.k = 1; view.tx = 0; view.ty = 0;
+    applyView();
+  }
+
+  function panBySvg(dx, dy) {
+    if (view.k <= 1) return;
+    view.tx += dx;
+    view.ty += dy;
+    applyView();
+  }
+
+  // After zoom/pan the country under a resting pointer may change: keep the tooltip in sync.
+  function refreshHoverAfterView() {
+    if (!lastHoverEvent || !hoverTip || dragState && dragState.active || pinchState) return;
+    if (!(window.matchMedia && window.matchMedia("(hover: hover)").matches)) return;
+    const { x, y } = lastHoverEvent;
+    const el = document.elementFromPoint(x, y);
+    const svg = svgEl();
+    const p = el && svg && svg.contains(el) ? el.closest(".world-countries path") : null;
+    if (p) moveHoverTip({ clientX: x, clientY: y }, p);
+    else hideHoverTip();
+  }
+
+  function restorePinnedSelection(pinned) {
+    const svg = svgEl();
+    if (!pinned) {
+      delete detail.dataset.pinned;
+      setActive(null);
+      if (svg) svg.querySelectorAll(".world-countries path.is-active").forEach((c) => c.classList.remove("is-active"));
+      scheduleLabels();
+      return;
+    }
+    if (pinned.startsWith("country:")) {
+      const iso = pinned.slice(8);
+      const p = svg && svg.querySelector('.world-countries path[data-iso="' + iso + '"]');
+      const langs = langsForCountry(iso);
+      setActive(langs.length ? langs[0] : null, true);
+      if (p) showCountryDetail(p);
+      detail.dataset.pinned = pinned;
+      scheduleLabels();
+      return;
+    }
+    setActive(pinned, true);
+    detail.dataset.pinned = pinned;
+    scheduleLabels();
+  }
+
+  function currentPinned() {
+    return (detail && detail.dataset.pinned) || "";
+  }
+
+  function bindZoomPan() {
+    const svg = svgEl();
+    if (!svg || zoomBound) return;
+    zoomBound = true;
+    ensureZoomLayer();
+    if (mapWrap) {
+      mapWrap.style.touchAction = "pan-y";
+      if (!mapWrap.hasAttribute("tabindex")) mapWrap.setAttribute("tabindex", "0");
+    }
+    applyView();
+
+    svg.addEventListener("wheel", (e) => {
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 16;
+      else if (e.deltaMode === 2) dy *= 400;
+      if (!dy) return;
+      const zoomIn = dy < 0;
+      const atLimit = (view.k <= ZOOM_MIN + 1e-4 && !zoomIn) || (view.k >= ZOOM_MAX - 1e-4 && zoomIn);
+      if (atLimit && !e.ctrlKey) return;          // let the page (or modal) scroll
+      e.preventDefault();                         // also stops browser zoom on trackpad pinch (ctrl+wheel)
+      if (atLimit) return;
+      // Trackpad pinch arrives as ctrl+wheel with small deltas: make it a bit more responsive.
+      const speed = e.ctrlKey ? 0.01 : 0.0022;
+      const factor = Math.exp(-Math.max(-240, Math.min(240, dy)) * speed);
+      zoomAtClient(e.clientX, e.clientY, view.k * factor);
+    }, { passive: false });
+
+    svg.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
+      if (activePointers.size === 1) {
+        suppressClick = false;
+        const now = performance.now();
+        const continuingPair = (e.pointerType !== "mouse" && now - lastTapAt <= DOUBLE_TAP_MS) ||
+          (e.pointerType === "mouse" && now - lastMouseClickAt <= 500);
+        if (!continuingPair) pinnedBeforePress = currentPinned();
+        dragState = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, active: false, type: e.pointerType, moved: false };
+      } else if (activePointers.size === 2) {
+        const [a, b] = Array.from(activePointers.values());
+        const c = clientToSvg((a.x + b.x) / 2, (a.y + b.y) / 2);
+        pinchState = { d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, k0: view.k, c0: c, content: null };
+        if (c) pinchState.content = { x: (c.x - view.tx) / view.k, y: (c.y - view.ty) / view.k };
+        if (dragState) dragState.active = false;
+        dragState = null;
+        suppressClick = true;
+        hideHoverTip();
+        mapWrap && mapWrap.classList.remove("is-panning");
+      }
+    });
+
+    svg.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "touch") lastHoverEvent = { x: e.clientX, y: e.clientY };
+      const tracked = activePointers.get(e.pointerId);
+      if (!tracked) return;
+      tracked.x = e.clientX;
+      tracked.y = e.clientY;
+      if (pinchState && activePointers.size >= 2) {
+        const [a, b] = Array.from(activePointers.values());
+        const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        const c = clientToSvg((a.x + b.x) / 2, (a.y + b.y) / 2);
+        if (!c || !pinchState.content) return;
+        // Pinch zooms around the moving centre, so two fingers also pan.
+        view.k = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, pinchState.k0 * (d / pinchState.d0)));
+        view.tx = c.x - pinchState.content.x * view.k;
+        view.ty = c.y - pinchState.content.y * view.k;
+        applyView();
+        return;
+      }
+      if (!dragState || dragState.id !== e.pointerId) return;
+      const dist = Math.hypot(e.clientX - dragState.x0, e.clientY - dragState.y0);
+      if (dist > DRAG_THRESHOLD) dragState.moved = true;
+      if (!dragState.active) {
+        if (dist <= DRAG_THRESHOLD || view.k <= 1) return;
+        dragState.active = true;
+        suppressClick = true;
+        hideHoverTip();
+        mapWrap && mapWrap.classList.add("is-panning");
+        try { svg.setPointerCapture(e.pointerId); } catch {}
+      }
+      const a = clientToSvg(dragState.x, dragState.y);
+      const b = clientToSvg(e.clientX, e.clientY);
+      dragState.x = e.clientX;
+      dragState.y = e.clientY;
+      if (a && b) panBySvg(b.x - a.x, b.y - a.y);
+      if (e.cancelable && dragState.type !== "touch") e.preventDefault();
+    });
+
+    const endPointer = (e) => {
+      const wasTracked = activePointers.delete(e.pointerId);
+      if (!wasTracked) return;
+      if (pinchState) {
+        if (activePointers.size < 2) {
+          pinchState = null;
+          suppressClick = true;
+          // One finger left after a pinch: continue as a pan if still zoomed.
+          if (activePointers.size === 1 && view.k > 1) {
+            const [id, p] = Array.from(activePointers.entries())[0];
+            dragState = { id, x0: p.x, y0: p.y, x: p.x, y: p.y, active: true, type: p.type, moved: true };
+            mapWrap && mapWrap.classList.add("is-panning");
+          }
+        }
+        return;
+      }
+      if (!dragState || dragState.id !== e.pointerId) return;
+      const ds = dragState;
+      dragState = null;
+      mapWrap && mapWrap.classList.remove("is-panning");
+      try { if (svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) svg.releasePointerCapture(e.pointerId); } catch {}
+      if (ds.active) { suppressClick = true; return; }
+      if (e.type === "pointercancel") return;
+      // Double tap (touch / pen) returns to 1x and keeps the selection as it was before the first tap.
+      if (ds.type !== "mouse" && !ds.moved) {
+        const now = performance.now();
+        if (now - lastTapAt <= DOUBLE_TAP_MS && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 30) {
+          lastTapAt = -Infinity;
+          suppressClick = true;
+          resetZoom();
+          restorePinnedSelection(pinnedBeforePress);
+        } else {
+          lastTapAt = now;
+          lastTapX = e.clientX;
+          lastTapY = e.clientY;
+          pinnedBeforePress = currentPinned();
+        }
+      }
+    };
+    svg.addEventListener("pointerup", endPointer);
+    svg.addEventListener("pointercancel", endPointer);
+    svg.addEventListener("pointerleave", () => { lastHoverEvent = null; });
+
+    // Double click (mouse): back to 1x, keeping the selection as it was before the first click.
+    svg.addEventListener("dblclick", (e) => {
+      e.preventDefault();
+      if (performance.now() - lastMouseClickAt > 600) return;
+      resetZoom();
+      restorePinnedSelection(pinnedBeforePress);
+      suppressClick = false;
+    });
+
+    // Safari trackpad / touch gestures must not zoom the whole page over the map.
+    svg.addEventListener("gesturestart", (e) => e.preventDefault());
+
+    if (mapWrap) {
+      mapWrap.addEventListener("keydown", (e) => {
+        if (e.target !== mapWrap || e.altKey || e.ctrlKey || e.metaKey) return;
+        const r = svg.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const stepPx = Math.max(24, r.width * 0.12);
+        const scale = (() => { const a = clientToSvg(0, 0), b = clientToSvg(stepPx, 0); return a && b ? b.x - a.x : 0; })();
+        let handled = true;
+        if (e.key === "+" || e.key === "=") zoomAtClient(cx, cy, view.k * 1.4);
+        else if (e.key === "-" || e.key === "_") zoomAtClient(cx, cy, view.k / 1.4);
+        else if (e.key === "0") resetZoom();
+        else if (view.k > 1 && e.key === "ArrowLeft") panBySvg(scale, 0);
+        else if (view.k > 1 && e.key === "ArrowRight") panBySvg(-scale, 0);
+        else if (view.k > 1 && e.key === "ArrowUp") panBySvg(0, scale);
+        else if (view.k > 1 && e.key === "ArrowDown") panBySvg(0, -scale);
+        else handled = false;
+        if (handled) e.preventDefault();
+      });
+    }
+  }
+
   function bindMap() {
     const svg = svgEl();
     if (!svg) return;
+    if (typeof bindZoomPan === "function") bindZoomPan();
     svg.addEventListener("pointermove", (e) => {
       if (e.pointerType === "touch") return;
+      if (dragState && dragState.active || pinchState) return;
       const p = e.target.closest(".world-countries path");
       if (p) { showCountryDetail(p); moveHoverTip(e, p); }
       else { restoreDetail(); hideHoverTip(); }
@@ -891,6 +1220,8 @@ window.TecnoWorldMap = (() => {
       hideHoverTip();
     });
     svg.addEventListener("click", (e) => {
+      if (suppressClick) { suppressClick = false; e.preventDefault(); e.stopPropagation(); return; }
+      if (!e.pointerType || e.pointerType === "mouse") lastMouseClickAt = performance.now();
       const p = e.target.closest(".world-countries path");
       if (p) {
         const iso = p.getAttribute("data-iso");
@@ -1316,6 +1647,7 @@ window.TecnoWorldMap = (() => {
     pendingPulses.splice(0).forEach((fn) => fn());
     endWhatsNew();
     stopTimeline(true);   // closing the modal ends the playback cleanly and restores the live data
+    resetZoom();          // next opening starts at 1x
     modal.hidden = true;
     document.body.classList.remove("world-modal-open");
     if (isMapHash() && window.history && typeof window.history.replaceState === "function") {
