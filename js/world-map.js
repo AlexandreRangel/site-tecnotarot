@@ -908,7 +908,55 @@ window.TecnoWorldMap = (() => {
   let lastMouseClickAt = -Infinity;
   let lastHoverEvent = null;
 
+  // While zoomed, extend the SVG viewport to the whole frame, keeping the same coordinate system.
+  // The wrapper retains its original height; at 1x the SVG returns to normal flow.
+  let frameExpansion = null;
+
+  function expandMapFrame() {
+    const svg = svgEl();
+    if (!svg || !mapWrap || frameExpansion) return;
+    const wr = mapWrap.getBoundingClientRect();
+    const ctm = svg.getScreenCTM();
+    if (!ctm || !wr.width || !wr.height) return;
+    const cs = getComputedStyle(mapWrap);
+    const n = (v) => parseFloat(v) || 0;
+    const sx = n(cs.width) ? wr.width / n(cs.width) : 1;
+    const sy = n(cs.height) ? wr.height / n(cs.height) : 1;
+    const inv = ctm.inverse();
+    const a = new DOMPoint(wr.left + n(cs.borderLeftWidth) * sx, wr.top + n(cs.borderTopWidth) * sy).matrixTransform(inv);
+    const b = new DOMPoint(wr.right - n(cs.borderRightWidth) * sx, wr.bottom - n(cs.borderBottomWidth) * sy).matrixTransform(inv);
+    if (!(b.x > a.x && b.y > a.y)) return;
+    frameExpansion = {
+      base: mapViewBox(),
+      frame: { x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y },
+      viewBox: svg.getAttribute("viewBox"),
+      preserveAspectRatio: svg.getAttribute("preserveAspectRatio"),
+      wrapHeight: mapWrap.style.getPropertyValue("height"),
+      wrapPriority: mapWrap.style.getPropertyPriority("height"),
+    };
+    mapWrap.style.setProperty("height", cs.height);
+    mapWrap.classList.add("is-map-expanded");
+    svg.setAttribute("viewBox", [a.x, a.y, b.x - a.x, b.y - a.y].map((v) => v.toFixed(5)).join(" "));
+    svg.setAttribute("preserveAspectRatio", "none");
+  }
+
+  function collapseMapFrame() {
+    if (!frameExpansion) return;
+    const svg = svgEl();
+    const saved = frameExpansion;
+    frameExpansion = null;
+    if (svg) {
+      svg.setAttribute("viewBox", saved.viewBox);
+      if (saved.preserveAspectRatio === null) svg.removeAttribute("preserveAspectRatio");
+      else svg.setAttribute("preserveAspectRatio", saved.preserveAspectRatio);
+    }
+    mapWrap.classList.remove("is-map-expanded");
+    if (saved.wrapHeight) mapWrap.style.setProperty("height", saved.wrapHeight, saved.wrapPriority);
+    else mapWrap.style.removeProperty("height");
+  }
+
   function mapViewBox() {
+    if (frameExpansion) return frameExpansion.base;
     const svg = svgEl();
     const vb = svg && svg.viewBox && svg.viewBox.baseVal;
     if (vb && vb.width && vb.height) return { x: vb.x, y: vb.y, w: vb.width, h: vb.height };
@@ -941,23 +989,28 @@ window.TecnoWorldMap = (() => {
     return { x: p.x, y: p.y };
   }
 
-  function clampView() {
+  function clampView(v = view) {
     const vb = mapViewBox();
-    if (view.k <= ZOOM_MIN + 1e-4) { view.k = ZOOM_MIN; view.tx = 0; view.ty = 0; return; }
-    view.k = Math.min(ZOOM_MAX, view.k);
-    // transformed content must cover the whole viewBox: vb <= t + k*vb and t + k*(vb+size) >= vb+size
-    const minTx = vb.x + vb.w - view.k * (vb.x + vb.w);
-    const maxTx = vb.x - view.k * vb.x;
-    const minTy = vb.y + vb.h - view.k * (vb.y + vb.h);
-    const maxTy = vb.y - view.k * vb.y;
-    view.tx = Math.min(maxTx, Math.max(minTx, view.tx));
-    view.ty = Math.min(maxTy, Math.max(minTy, view.ty));
+    if (v.k <= ZOOM_MIN + 1e-4) { v.k = ZOOM_MIN; v.tx = 0; v.ty = 0; return; }
+    v.k = Math.min(ZOOM_MAX, v.k);
+    const frame = frameExpansion ? frameExpansion.frame : vb;
+    // Cover the whole frame when the zoomed map is large enough. At smaller zooms
+    // (the mobile PWA frame is tall), keep the smaller map inside the frame.
+    const axis = (t, start, size, fStart, fSize) => {
+      const a = fStart - v.k * start;
+      const b = fStart + fSize - v.k * (start + size);
+      return Math.min(Math.max(a, b), Math.max(Math.min(a, b), t));
+    };
+    v.tx = axis(v.tx, vb.x, vb.w, frame.x, frame.w);
+    v.ty = axis(v.ty, vb.y, vb.h, frame.y, frame.h);
   }
 
   function applyView() {
     const svg = svgEl();
     const layer = ensureZoomLayer();
     if (!svg || !layer) return;
+    if (view.k > ZOOM_MIN + 1e-4) expandMapFrame();
+    else if (!zoomAnimation) collapseMapFrame();
     clampView();
     if (view.k === 1) layer.removeAttribute("transform");
     else layer.setAttribute("transform", "translate(" + view.tx.toFixed(3) + " " + view.ty.toFixed(3) + ") scale(" + view.k.toFixed(4) + ")");
@@ -988,14 +1041,80 @@ window.TecnoWorldMap = (() => {
     applyView();
   }
 
+  // Wheel, keyboard and reset transitions. Successive inputs accumulate on the target;
+  // every new segment starts from the currently displayed view, without jumps.
+  const ZOOM_STEP = 1.12;
+  const ZOOM_DURATION = 180;
+  let zoomAnimation = null;
+
+  function cancelZoomAnimation() {
+    if (!zoomAnimation) return;
+    cancelAnimationFrame(zoomAnimation.raf);
+    zoomAnimation = null;
+    if (view.k <= 1) collapseMapFrame();
+  }
+
+  function animateViewTo(target) {
+    const to = { ...target };
+    if (to.k <= ZOOM_MIN + 1e-4) { to.k = 1; to.tx = 0; to.ty = 0; }
+    else {
+      expandMapFrame();
+      clampView(to);
+    }
+    if (zoomAnimation) cancelAnimationFrame(zoomAnimation.raf);
+    zoomAnimation = null;
+
+    const from = { k: view.k, tx: view.tx, ty: view.ty };
+    const finish = () => {
+      zoomAnimation = null;
+      view.k = to.k; view.tx = to.tx; view.ty = to.ty;
+      applyView();
+    };
+    if (reduceMotion() || typeof requestAnimationFrame !== "function") { finish(); return; }
+    const anim = { to, start: performance.now(), raf: 0 };
+    zoomAnimation = anim;
+    const tick = (now) => {
+      if (zoomAnimation !== anim) return;
+      const progress = Math.min(1, Math.max(0, (now - anim.start) / ZOOM_DURATION));
+      if (progress >= 1 || reduceMotion()) { finish(); return; }
+      const e = 1 - Math.pow(1 - progress, 3);
+      // Interpolating scale and translation together keeps the point under the pointer fixed.
+      view.k = from.k + (to.k - from.k) * e;
+      view.tx = from.tx + (to.tx - from.tx) * e;
+      view.ty = from.ty + (to.ty - from.ty) * e;
+      applyView();
+      if (zoomAnimation === anim) anim.raf = requestAnimationFrame(tick);
+    };
+    anim.raf = requestAnimationFrame(tick);
+  }
+
+  function smoothZoomAtClient(clientX, clientY, factor) {
+    const p = clientToSvg(clientX, clientY);
+    if (!p) return;
+    const fromTarget = zoomAnimation ? zoomAnimation.to.k : view.k;
+    const nextK = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, fromTarget * factor));
+    if (Math.abs(nextK - fromTarget) < 1e-6) return;
+    // Anchor the transition to the map point currently under the pointer.
+    const cx = (p.x - view.tx) / view.k;
+    const cy = (p.y - view.ty) / view.k;
+    animateViewTo({ k: nextK, tx: p.x - cx * nextK, ty: p.y - cy * nextK });
+  }
+
+  function animateResetZoom() {
+    if (!zoomAnimation && view.k === 1 && view.tx === 0 && view.ty === 0) return;
+    animateViewTo({ k: 1, tx: 0, ty: 0 });
+  }
+
   function resetZoom() {
-    if (view.k === 1 && view.tx === 0 && view.ty === 0) return;
+    cancelZoomAnimation();
+    if (view.k === 1 && view.tx === 0 && view.ty === 0) { collapseMapFrame(); return; }
     view.k = 1; view.tx = 0; view.ty = 0;
     applyView();
   }
 
   function panBySvg(dx, dy) {
     if (view.k <= 1) return;
+    cancelZoomAnimation();
     view.tx += dx;
     view.ty += dy;
     applyView();
@@ -1046,6 +1165,7 @@ window.TecnoWorldMap = (() => {
     if (!svg || zoomBound) return;
     zoomBound = true;
     ensureZoomLayer();
+    bindMapFrameResize();
     if (mapWrap) {
       mapWrap.style.touchAction = "pan-y";
       if (!mapWrap.hasAttribute("tabindex")) mapWrap.setAttribute("tabindex", "0");
@@ -1054,18 +1174,19 @@ window.TecnoWorldMap = (() => {
 
     svg.addEventListener("wheel", (e) => {
       let dy = e.deltaY;
-      if (e.deltaMode === 1) dy *= 16;
+      if (e.deltaMode === 1) dy *= 100 / 3;
       else if (e.deltaMode === 2) dy *= 400;
       if (!dy) return;
       const zoomIn = dy < 0;
-      const atLimit = (view.k <= ZOOM_MIN + 1e-4 && !zoomIn) || (view.k >= ZOOM_MAX - 1e-4 && zoomIn);
+      const targetK = zoomAnimation ? zoomAnimation.to.k : view.k;
+      const atLimit = (targetK <= ZOOM_MIN + 1e-4 && !zoomIn) || (targetK >= ZOOM_MAX - 1e-4 && zoomIn);
       if (atLimit && !e.ctrlKey) return;          // let the page (or modal) scroll
       e.preventDefault();                         // also stops browser zoom on trackpad pinch (ctrl+wheel)
       if (atLimit) return;
       // Trackpad pinch arrives as ctrl+wheel with small deltas: make it a bit more responsive.
-      const speed = e.ctrlKey ? 0.01 : 0.0022;
-      const factor = Math.exp(-Math.max(-240, Math.min(240, dy)) * speed);
-      zoomAtClient(e.clientX, e.clientY, view.k * factor);
+      const speed = e.ctrlKey ? 0.005 : Math.log(ZOOM_STEP) / 100;
+      const factor = Math.exp(-Math.max(-10000, Math.min(10000, dy)) * speed);
+      smoothZoomAtClient(e.clientX, e.clientY, factor);
     }, { passive: false });
 
     svg.addEventListener("pointerdown", (e) => {
@@ -1079,6 +1200,7 @@ window.TecnoWorldMap = (() => {
         if (!continuingPair) pinnedBeforePress = currentPinned();
         dragState = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, active: false, type: e.pointerType, moved: false };
       } else if (activePointers.size === 2) {
+        cancelZoomAnimation();
         const [a, b] = Array.from(activePointers.values());
         const c = clientToSvg((a.x + b.x) / 2, (a.y + b.y) / 2);
         pinchState = { d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, k0: view.k, c0: c, content: null };
@@ -1157,7 +1279,7 @@ window.TecnoWorldMap = (() => {
         if (now - lastTapAt <= DOUBLE_TAP_MS && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 30) {
           lastTapAt = -Infinity;
           suppressClick = true;
-          resetZoom();
+          animateResetZoom();
           restorePinnedSelection(pinnedBeforePress);
         } else {
           lastTapAt = now;
@@ -1175,7 +1297,7 @@ window.TecnoWorldMap = (() => {
     svg.addEventListener("dblclick", (e) => {
       e.preventDefault();
       if (performance.now() - lastMouseClickAt > 600) return;
-      resetZoom();
+      animateResetZoom();
       restorePinnedSelection(pinnedBeforePress);
       suppressClick = false;
     });
@@ -1191,9 +1313,9 @@ window.TecnoWorldMap = (() => {
         const stepPx = Math.max(24, r.width * 0.12);
         const scale = (() => { const a = clientToSvg(0, 0), b = clientToSvg(stepPx, 0); return a && b ? b.x - a.x : 0; })();
         let handled = true;
-        if (e.key === "+" || e.key === "=") zoomAtClient(cx, cy, view.k * 1.4);
-        else if (e.key === "-" || e.key === "_") zoomAtClient(cx, cy, view.k / 1.4);
-        else if (e.key === "0") resetZoom();
+        if (e.key === "+" || e.key === "=") smoothZoomAtClient(cx, cy, ZOOM_STEP);
+        else if (e.key === "-" || e.key === "_") smoothZoomAtClient(cx, cy, 1 / ZOOM_STEP);
+        else if (e.key === "0") animateResetZoom();
         else if (view.k > 1 && e.key === "ArrowLeft") panBySvg(scale, 0);
         else if (view.k > 1 && e.key === "ArrowRight") panBySvg(-scale, 0);
         else if (view.k > 1 && e.key === "ArrowUp") panBySvg(0, scale);
@@ -1201,6 +1323,31 @@ window.TecnoWorldMap = (() => {
         else handled = false;
         if (handled) e.preventDefault();
       });
+    }
+  }
+
+  function bindMapFrameResize() {
+    if (!mapWrap) return;
+    let raf = 0;
+    const refresh = () => {
+      if (raf || !frameExpansion) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (!frameExpansion) return;
+        collapseMapFrame();
+        applyView();
+      });
+    };
+    window.addEventListener("resize", refresh);
+    if (typeof ResizeObserver === "function") {
+      const ro = new ResizeObserver(refresh);
+      ro.observe(mapWrap);
+      if (mapWrap.parentElement) {
+        ro.observe(mapWrap.parentElement);
+        Array.from(mapWrap.parentElement.children).forEach((el) => {
+          if (el !== mapWrap) ro.observe(el);
+        });
+      }
     }
   }
 

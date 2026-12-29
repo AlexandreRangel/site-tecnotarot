@@ -6773,10 +6773,25 @@ html[dir="rtl"] .presskit-lang-select,
 .world-map-wrap.is-zoomed svg.world-map {
   touch-action: none;
 }
-.world-map-wrap.is-zoomed .world-countries path,
-.world-map-wrap.is-zoomed .world-countries path.has-lang {
+/* Countries keep their 1x cursor; only the background shows the panning hand. */
+.world-map-wrap.is-zoomed,
+.world-map-wrap.is-zoomed svg.world-map {
   cursor: grab;
 }
+.world-map-wrap.is-map-expanded > svg.world-map,
+body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+.world-map-wrap.is-panning,
+.world-map-wrap.is-panning svg.world-map,
+.world-map-wrap.is-zoomed.is-panning,
+.world-map-wrap.is-zoomed.is-panning svg.world-map,
 .world-map-wrap.is-panning .world-countries path,
 .world-map-wrap.is-panning .world-countries path.has-lang {
   cursor: grabbing;

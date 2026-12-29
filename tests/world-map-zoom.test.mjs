@@ -82,15 +82,22 @@ const isoAt = (page, x, y) => page.evaluate(([x, y]) => {
   return e ? e.getAttribute("data-iso") : null;
 }, [x, y]);
 
+const wheelTimes = (page, point, count, deltaY = -100) => page.evaluate(([point, count, deltaY]) => {
+  const svg = document.querySelector("#world-map-wrap svg.world-map");
+  for (let i = 0; i < count; i++) {
+    svg.dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, clientX: point.x, clientY: point.y, deltaY }));
+  }
+}, [point, count, deltaY]);
+
 test("wheel zooms in anchored at the pointer, clamps to 8x, and wheel out returns to 1x", async () => {
   const { ctx, page, errors } = await openWorld();
   const de = await center(page, "DE");
   await page.mouse.move(de.x, de.y);
   const before = await svgPointOf(page, de.x, de.y);
-  await page.mouse.wheel(0, -250);
-  await page.waitForTimeout(150);
+  await page.mouse.wheel(0, -100);
+  await page.waitForTimeout(300);
   let s = await state(page);
-  assert.ok(s.k > 1.2 && s.k < 3, "zoom after one wheel step: " + s.k);
+  assert.ok(Math.abs(s.k - 1.12) < 0.002, "zoom after one wheel step: " + s.k);
   assert.equal(await isoAt(page, de.x, de.y), "DE", "pointer stays over the same country");
   // content point under the pointer is unchanged: (p - t) / k
   const under = { x: (before.x - s.tx) / s.k, y: (before.y - s.ty) / s.k };
@@ -98,12 +105,12 @@ test("wheel zooms in anchored at the pointer, clamps to 8x, and wheel out return
   assert.equal(s.touchAction, "none");
   assert.match(s.cls, /is-zoomed/);
   assert.ok(Math.abs(Number(s.hatch.match(/scale\(([-\d.]+)\)/)[1]) - 1 / s.k) < 0.002, "hatch counter-scaled: " + s.hatch);
-  for (let i = 0; i < 20; i++) await page.mouse.wheel(0, -250);
-  await page.waitForTimeout(150);
+  await wheelTimes(page, de, 25, -100);
+  await page.waitForTimeout(300);
   s = await state(page);
   assert.equal(s.k, 8);
-  for (let i = 0; i < 30; i++) await page.mouse.wheel(0, 250);
-  await page.waitForTimeout(150);
+  await wheelTimes(page, de, 25, 100);
+  await page.waitForTimeout(300);
   s = await state(page);
   assert.equal(s.k, 1);
   assert.equal(s.tx, 0);
@@ -126,8 +133,8 @@ test("drag pans only while zoomed and never moves the map outside its frame", as
   assert.equal(s.tx, 0);
 
   await page.mouse.move(c.x, c.y);
-  for (let i = 0; i < 4; i++) await page.mouse.wheel(0, -200);
-  await page.waitForTimeout(150);
+  await wheelTimes(page, c, 10);
+  await page.waitForTimeout(300);
   s = await state(page);
   assert.ok(s.k > 2);
   const k = s.k;
@@ -150,9 +157,9 @@ test("drag pans only while zoomed and never moves the map outside its frame", as
     await page.mouse.up();
     await page.waitForTimeout(80);
     s = await state(page);
-    const vb = await page.evaluate(() => { const v = document.querySelector("svg.world-map").viewBox.baseVal; return { w: v.width, h: v.height }; });
-    assert.ok(s.tx <= 1e-6 && s.tx >= vb.w * (1 - s.k) - 1e-3, "tx within bounds " + s.tx);
-    assert.ok(s.ty <= 1e-6 && s.ty >= vb.h * (1 - s.k) - 1e-3, "ty within bounds " + s.ty);
+    const vb = await page.evaluate(() => { const v = document.querySelector("svg.world-map").viewBox.baseVal; return { x: v.x, y: v.y, w: v.width, h: v.height }; });
+    assert.ok(s.tx <= vb.x + 0.01 && s.tx + 1000 * s.k >= vb.x + vb.w - 0.01, "tx within bounds " + s.tx);
+    assert.ok(s.ty <= vb.y + 0.01 && s.ty + 388.9 * s.k >= vb.y + vb.h - 0.01, "ty within bounds " + s.ty);
   }
   await ctx.close();
 });
@@ -171,8 +178,8 @@ test("click selects a country, a small jitter still counts as click, double clic
 
   const de = await center(page, "DE");
   await page.mouse.move(de.x, de.y);
-  for (let i = 0; i < 4; i++) await page.mouse.wheel(0, -200);
-  await page.waitForTimeout(200);
+  await wheelTimes(page, de, 10);
+  await page.waitForTimeout(300);
   s = await state(page);
   assert.ok(s.k > 2);
   const labelsZoomed = s.labels.map((l) => l.iso).sort();
@@ -180,7 +187,7 @@ test("click selects a country, a small jitter still counts as click, double clic
   assert.ok(!labelsZoomed.includes("BR"), "Brazil is off-screen and its label is hidden: " + labelsZoomed);
 
   await page.mouse.dblclick(de.x, de.y);
-  await page.waitForTimeout(250);
+  await page.waitForTimeout(300);
   s = await state(page);
   assert.equal(s.k, 1);
   assert.equal(s.pinned, "country:BR", "double click keeps the previous selection");
@@ -196,7 +203,7 @@ test("hover tooltip keeps its size and follows the pointer while zoomed", async 
   const size0 = await page.evaluate(() => { const t = document.querySelector(".world-hover-tip"); const r = t.getBoundingClientRect(); return [t.hidden, t.textContent, r.width, r.height]; });
   assert.equal(size0[0], false);
   assert.match(size0[1], /^Germany: /);
-  for (let i = 0; i < 5; i++) await page.mouse.wheel(0, -200);
+  await wheelTimes(page, de, 10);
   await page.mouse.move(de.x + 1, de.y + 1);
   await page.waitForTimeout(150);
   const size1 = await page.evaluate(() => { const t = document.querySelector(".world-hover-tip"); const r = t.getBoundingClientRect(); return [t.hidden, t.textContent, r.width, r.height]; });
@@ -276,18 +283,318 @@ test("pinch in goes back to 1x and never below", async () => {
   await ctx.close();
 });
 
+const geometry = (page) => page.evaluate(() => {
+  const wrap = document.getElementById("world-map-wrap");
+  const svg = wrap.querySelector("svg.world-map");
+  const rect = (r) => ({ left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height });
+  const w = wrap.getBoundingClientRect();
+  const cs = getComputedStyle(wrap);
+  const inner = {
+    left: w.left + parseFloat(cs.borderLeftWidth),
+    top: w.top + parseFloat(cs.borderTopWidth),
+    right: w.right - parseFloat(cs.borderRightWidth),
+    bottom: w.bottom - parseFloat(cs.borderBottomWidth),
+  };
+  const m = svg.querySelector(":scope > .world-zoom-layer").getScreenCTM();
+  const a = new DOMPoint(0, 0).matrixTransform(m);
+  const b = new DOMPoint(1000, 388.9).matrixTransform(m);
+  return { wrap: rect(w), inner, svg: rect(svg.getBoundingClientRect()), content: { left: a.x, top: a.y, right: b.x, bottom: b.y }, viewBox: svg.getAttribute("viewBox") };
+});
+
+const hit = (page, point) => page.evaluate(({ x, y }) => {
+  const el = document.elementFromPoint(x, y);
+  return { cursor: el ? getComputedStyle(el).cursor : null, iso: el?.closest(".world-countries path")?.getAttribute("data-iso") || null };
+}, point);
+
+const seaPoint = (page) => page.evaluate(() => {
+  const r = document.getElementById("world-map-wrap").getBoundingClientRect();
+  const svg = document.querySelector("#world-map-wrap svg.world-map");
+  for (let y = r.top + 10; y < r.bottom - 10; y += 12) {
+    for (let x = r.left + 10; x < r.right - 10; x += 12) {
+      const el = document.elementFromPoint(x, y);
+      if (el && svg.contains(el) && !el.closest(".world-countries path")) return { x, y };
+    }
+  }
+  return null;
+});
+
+test("zoomed countries keep their 1x cursor; only the ocean shows grab, and dragging shows grabbing", async () => {
+  const { ctx, page, errors } = await openWorld();
+  const initial = await page.evaluate(() => {
+    const out = {};
+    for (const p of document.querySelectorAll(".world-countries path")) out[p.dataset.iso] = getComputedStyle(p).cursor;
+    out.wrap = getComputedStyle(document.getElementById("world-map-wrap")).cursor;
+    return out;
+  });
+  const de = await center(page, "DE");
+  const sea0 = await seaPoint(page);
+  assert.ok(sea0);
+  await page.mouse.move(sea0.x, sea0.y);
+  assert.notEqual((await hit(page, sea0)).cursor, "grab");
+
+  await page.mouse.move(de.x, de.y);
+  const country0 = await hit(page, de);
+  assert.equal(country0.iso, "DE");
+  await wheelTimes(page, de, 10);
+  await page.waitForTimeout(300);
+  const zoomed = await page.evaluate(() => {
+    const out = {};
+    for (const p of document.querySelectorAll(".world-countries path")) out[p.dataset.iso] = getComputedStyle(p).cursor;
+    out.wrap = getComputedStyle(document.getElementById("world-map-wrap")).cursor;
+    return out;
+  });
+  const { wrap: wrap0, ...countries0 } = initial;
+  const { wrap: wrap1, ...countries1 } = zoomed;
+  assert.deepEqual(countries1, countries0);
+  assert.equal(wrap1, "grab");
+  assert.notEqual(wrap0, "grab");
+  assert.deepEqual(await hit(page, de), country0);
+
+  const sea = await seaPoint(page);
+  assert.ok(sea, "visible ocean");
+  await page.mouse.move(sea.x, sea.y);
+  assert.equal((await hit(page, sea)).cursor, "grab");
+
+  for (const start of [de, sea]) {
+    await page.mouse.move(start.x, start.y);
+    const before = await state(page);
+    await page.mouse.down();
+    await page.mouse.move(start.x + 30, start.y + 12, { steps: 4 });
+    const dragging = await page.evaluate(() => ({
+      cls: document.getElementById("world-map-wrap").className,
+      cursors: [...document.querySelectorAll("#world-map-wrap, #world-map-wrap svg.world-map, .world-countries path")].map((e) => getComputedStyle(e).cursor),
+    }));
+    assert.match(dragging.cls, /is-panning/);
+    assert.ok(dragging.cursors.every((c) => c === "grabbing"));
+    await page.mouse.up();
+    const after = await state(page);
+    assert.ok(Math.abs(after.tx - before.tx) > 1 || Math.abs(after.ty - before.ty) > 1, "drag pans");
+    assert.doesNotMatch(after.cls, /is-panning/);
+    assert.equal(after.pinned, "");
+  }
+
+  await page.locator("#world-map-wrap").focus();
+  await page.keyboard.press("0");
+  await page.waitForTimeout(300);
+  assert.equal((await state(page)).k, 1);
+  const restored = await page.evaluate(() => getComputedStyle(document.getElementById("world-map-wrap")).cursor);
+  assert.equal(restored, wrap0);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+for (const mode of ["desktop", "desktop-pwa", "mobile-pwa", "mobile-home"]) {
+  test("zoomed map fills its frame and respects pan limits: " + mode, async () => {
+    const mobile = mode.startsWith("mobile");
+    const home = mode === "desktop" || mode === "mobile-home";
+    let ctx, page, errors;
+    if (!home) {
+      ({ ctx, page, errors } = await openWorld(mobile ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } : {}));
+    } else {
+      ctx = await browser.newContext(mobile ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } : { viewport: { width: 1440, height: 900 } });
+      await ctx.route(BLOCK, (r) => r.abort());
+      page = await ctx.newPage();
+      errors = [];
+      page.on("pageerror", (e) => errors.push(String(e)));
+      await page.goto(base + "/#map", { waitUntil: "domcontentloaded" });
+      await page.waitForSelector("#world-map-wrap svg.world-map path", { state: "visible" });
+      await page.waitForTimeout(600);
+    }
+    const g0 = await geometry(page);
+    const c = { x: (g0.inner.left + g0.inner.right) / 2, y: (g0.inner.top + g0.inner.bottom) / 2 };
+    await wheelTimes(page, c, 12);
+    await page.waitForTimeout(300);
+    let g = await geometry(page);
+    const check = (g, initial) => {
+      for (const key of ["left", "top", "right", "bottom"]) {
+        assert.ok(Math.abs(g.svg[key] - g.inner[key]) < 1, "SVG fills frame: " + key + " " + JSON.stringify(g));
+        assert.ok(Math.abs(g.wrap[key] - initial.wrap[key]) < 1, "frame stays unchanged: " + key + " " + JSON.stringify({ g, initial }));
+      }
+      assert.ok(g.content.left <= g.inner.left + 1 && g.content.right >= g.inner.right - 1, "content covers horizontal frame");
+      assert.ok(g.content.top <= g.inner.top + 1 && g.content.bottom >= g.inner.bottom - 1, "content covers vertical frame");
+    };
+    check(g, g0);
+
+    // Every part of the frame, including the area outside the original SVG, belongs to the map.
+    const edges = await page.evaluate(() => {
+      const svg = document.querySelector("#world-map-wrap svg.world-map");
+      const r = svg.getBoundingClientRect();
+      return [[r.left + 3, r.top + r.height / 2], [r.right - 3, r.top + r.height / 2], [r.left + r.width / 2, r.top + 3], [r.right - 3, r.bottom - 20]]
+        .map(([x, y]) => { const e = document.elementFromPoint(x, y); return !!e && svg.contains(e); });
+    });
+    assert.deepEqual(edges, [true, true, true, true]);
+
+    for (const [dx, dy] of [[-1, -1], [1, 1]]) {
+      for (let i = 0; i < 5; i++) {
+        const r = (await geometry(page)).inner;
+        const x = dx < 0 ? r.right - 8 : r.left + 8;
+        const y = dy < 0 ? r.bottom - 8 : r.top + 8;
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        await page.mouse.move(dx < 0 ? r.left + 8 : r.right - 8, dy < 0 ? r.top + 8 : r.bottom - 8, { steps: 3 });
+        await page.mouse.up();
+      }
+      g = await geometry(page);
+      check(g, g0);
+      if (dx < 0) assert.ok(Math.abs(g.content.right - g.inner.right) < 1.5, "pan stops at right map edge");
+      else assert.ok(Math.abs(g.content.left - g.inner.left) < 1.5, "pan stops at left map edge");
+    }
+
+    // Resizing while zoomed recalculates the frame.
+    await page.setViewportSize(mobile ? { width: 430, height: 800 } : { width: 1280, height: 800 });
+    await page.waitForTimeout(300);
+    g = await geometry(page);
+    for (const key of ["left", "top", "right", "bottom"]) assert.ok(Math.abs(g.svg[key] - g.inner[key]) < 1, "resized SVG fills frame");
+
+    await page.locator("#world-map-wrap").focus();
+    await page.keyboard.press("0");
+    await page.waitForTimeout(300);
+    const reset = await geometry(page);
+    assert.equal((await state(page)).k, 1);
+    assert.equal(reset.viewBox, g0.viewBox);
+    await page.setViewportSize(mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 });
+    await page.waitForTimeout(300);
+    const restored = await geometry(page);
+    for (const key of ["left", "top", "right", "bottom"]) {
+      assert.ok(Math.abs(restored.svg[key] - g0.svg[key]) < 1, "1x layout restored: " + key);
+    }
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+}
+
+const recordZoom = (page) => page.evaluate(() => {
+  window.__zoomSamples = [];
+  const svg = document.querySelector("#world-map-wrap svg.world-map");
+  window.__recordZoom = true;
+  const sample = () => {
+    window.__zoomSamples.push({
+      k: Number(svg.dataset.zoom),
+      transform: svg.querySelector(":scope > .world-zoom-layer").getAttribute("transform") || "",
+    });
+    if (window.__recordZoom) requestAnimationFrame(sample);
+  };
+  sample();
+});
+const stopRecording = (page) => page.evaluate(() => { window.__recordZoom = false; return window.__zoomSamples; });
+
+test("wheel zoom eases through smaller accumulated steps and normalizes wheel delta modes", async () => {
+  const { ctx, page, errors } = await openWorld();
+  const de = await center(page, "DE");
+  await page.mouse.move(de.x, de.y);
+  const anchor = await page.evaluate(() => {
+    const r = document.getElementById("world-map-wrap").getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
+  const before = await svgPointOf(page, anchor.x, anchor.y);
+
+  await recordZoom(page);
+  const immediate = await page.evaluate(() => Number(document.querySelector("svg.world-map").dataset.zoom));
+  assert.equal(immediate, 1);
+  await wheelTimes(page, anchor, 1);
+  // Add more notches during the running transition.
+  await page.waitForTimeout(40);
+  await wheelTimes(page, anchor, 3);
+  await page.waitForTimeout(350);
+  let s = await state(page);
+  assert.ok(Math.abs(s.k - Math.pow(1.12, 4)) < 0.002, "accumulated zoom: " + s.k);
+  const samples = await stopRecording(page);
+  assert.ok(samples.some((v) => v.k > 1 && v.k < 1.12), "intermediate animation frames");
+  for (let i = 0; i < samples.length; i++) {
+    const v = samples[i];
+    if (i) assert.ok(v.k >= samples[i - 1].k, "monotonic zoom: " + JSON.stringify(samples));
+    const m = v.transform.match(/translate\(([\d.-]+) ([\d.-]+)\) scale\(([\d.]+)\)/);
+    if (m) {
+      const x = (before.x - Number(m[1])) / Number(m[3]);
+      const y = (before.y - Number(m[2])) / Number(m[3]);
+      assert.ok(Math.hypot(x - before.x, y - before.y) < 2, "anchor remains fixed during animation");
+    }
+  }
+
+  await page.locator("#world-map-wrap").focus();
+  await page.keyboard.press("0");
+  await page.waitForTimeout(300);
+
+  const normalized = async (deltaY, deltaMode) => {
+    await page.locator("#world-map-wrap").focus();
+    await page.keyboard.press("0");
+    await page.waitForTimeout(300);
+    await page.evaluate(([de, deltaY, deltaMode]) => {
+      document.querySelector("svg.world-map").dispatchEvent(new WheelEvent("wheel", {
+        bubbles: true, cancelable: true, clientX: de.x, clientY: de.y, deltaY, deltaMode,
+      }));
+    }, [de, deltaY, deltaMode]);
+    await page.waitForTimeout(300);
+    return (await state(page)).k;
+  };
+  assert.ok(Math.abs(await normalized(-100, 0) - 1.12) < 0.002);
+  assert.ok(Math.abs(await normalized(-50, 0) - Math.sqrt(1.12)) < 0.002);
+  assert.ok(Math.abs(await normalized(-3, 1) - 1.12) < 0.002);
+  assert.ok(Math.abs(await normalized(-0.25, 2) - 1.12) < 0.002);
+
+  await page.locator("#world-map-wrap").focus();
+  await page.keyboard.press("0");
+  await page.waitForTimeout(300);
+  await recordZoom(page);
+  await page.keyboard.press("+");
+  await page.waitForTimeout(300);
+  let keys = await stopRecording(page);
+  assert.ok(keys.some((v) => v.k > 1 && v.k < 1.119), "keyboard zoom in animates");
+  assert.ok(Math.abs((await state(page)).k - 1.12) < 0.002);
+
+  await page.keyboard.press("+");
+  await page.waitForTimeout(300);
+  await recordZoom(page);
+  await page.keyboard.press("-");
+  await page.waitForTimeout(300);
+  keys = await stopRecording(page);
+  assert.ok(keys.some((v) => v.k > 1.121 && v.k < 1.12 * 1.12 - 0.001), "keyboard zoom out animates");
+  assert.ok(Math.abs((await state(page)).k - 1.12) < 0.002);
+
+  await recordZoom(page);
+  await page.mouse.dblclick(de.x, de.y);
+  await page.waitForTimeout(300);
+  const reset = await stopRecording(page);
+  assert.ok(reset.some((v) => v.k > 1 && v.k < 1.119), "double click reset animates");
+  assert.equal((await state(page)).k, 1);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("reduced motion applies the same small zoom steps immediately", async () => {
+  const { ctx, page, errors } = await openWorld({ reducedMotion: "reduce" });
+  const de = await center(page, "DE");
+  // Read the result synchronously after dispatching the event.
+  const immediate = await page.evaluate((de) => {
+    const svg = document.querySelector("svg.world-map");
+    svg.dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, clientX: de.x, clientY: de.y, deltaY: -100 }));
+    const wheel = Number(svg.dataset.zoom);
+    const wrap = document.getElementById("world-map-wrap");
+    wrap.dispatchEvent(new KeyboardEvent("keydown", { key: "+", bubbles: true, cancelable: true }));
+    const plus = Number(svg.dataset.zoom);
+    wrap.dispatchEvent(new KeyboardEvent("keydown", { key: "-", bubbles: true, cancelable: true }));
+    const minus = Number(svg.dataset.zoom);
+    return { wheel, plus, minus };
+  }, de);
+  assert.deepEqual(immediate, { wheel: 1.12, plus: 1.254, minus: 1.12 });
+  await page.mouse.dblclick(de.x, de.y);
+  assert.equal((await state(page)).k, 1);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test("cache busting: pages and /world/ service worker reference the zoom build", async () => {
   const { readFileSync } = await import("node:fs");
   const languages = JSON.parse(readFileSync(join(root, "i18n/languages.json"), "utf8"));
   for (const { code } of languages) {
     const path = code === "en" ? "index.html" : code.toLowerCase() + "/index.html";
     const html = readFileSync(join(root, path), "utf8");
-    assert.ok(html.includes('src="/js/world-map.js?v=20261228-mys123"'), path);
-    assert.ok(html.includes('href="/css/style.css?v=20261228-mys123"'), path);
+    assert.ok(html.includes('src="/js/world-map.js?v=20261229-mys123b"'), path);
+    assert.ok(html.includes('href="/css/style.css?v=20261229-mys123b"'), path);
   }
   const world = readFileSync(join(root, "world/index.html"), "utf8");
-  assert.ok(world.includes('src="/js/world-map.js?v=20261228-mys123"'));
+  assert.ok(world.includes('src="/js/world-map.js?v=20261229-mys123b"'));
   const sw = readFileSync(join(root, "world/sw.js"), "utf8");
-  assert.ok(sw.includes('"/js/world-map.js?v=20261228-mys123"'));
-  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v8-mys123"'));
+  assert.ok(sw.includes('"/js/world-map.js?v=20261229-mys123b"'));
+  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v9-mys123b"'));
 });
