@@ -1,4 +1,4 @@
-// MYS-126: Aptoide privacy section is stored in all 30 languages and rendered only when enabled.
+// MYS-126: Aptoide privacy section is published in all 30 languages.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -34,8 +34,8 @@ function memoryBuild(enabled, options = {}) {
   for (const lang of languages) {
     const abs = path.join(root, legalFile(lang.code));
     const data = JSON.parse(readFileSync(abs, "utf8"));
-    if (options.localeFlags) data.aptoide_section_disabled.enabled = true;
-    else if (options.resetLocaleFlags) data.aptoide_section_disabled.enabled = false;
+    if (options.localeFlags) data.aptoide_section.enabled = true;
+    else if (options.resetLocaleFlags) data.aptoide_section.enabled = false;
     files.set(abs, JSON.stringify(data));
   }
 
@@ -65,12 +65,12 @@ function memoryBuild(enabled, options = {}) {
 
 test("MYS-126: all 30 languages store a complete Aptoide privacy section", () => {
   assert.deepEqual(languages.map((l) => l.code.toLowerCase()).sort(), [...expected].sort());
-  const keys = Object.keys(JSON.parse(read(legalFile("en"))).aptoide_section_disabled.content).sort();
+  const keys = Object.keys(JSON.parse(read(legalFile("en"))).aptoide_section.content).sort();
   for (const { code } of languages) {
-    const block = JSON.parse(read(legalFile(code))).aptoide_section_disabled;
+    const block = JSON.parse(read(legalFile(code))).aptoide_section;
     assert.ok(block, code);
     assert.equal(typeof block.enabled, "boolean", code);
-    if (!committedEnabled) assert.equal(block.enabled, false, code + " should remain disabled");
+    assert.equal(block.enabled, false, code + " activation is controlled by the central switch");
     const t = block.content;
     assert.deepEqual(Object.keys(t).sort(), keys, code);
     for (const [key, value] of Object.entries(t)) {
@@ -96,7 +96,7 @@ test("MYS-126: all 30 languages store a complete Aptoide privacy section", () =>
   }
 });
 
-test("MYS-126: disabled section is absent from generated legal pages", () => {
+test("MYS-126: switching the section off removes it from generated legal pages", () => {
   const out = memoryBuild(false, { resetLocaleFlags: true });
   for (const { code } of languages) {
     for (const kind of ["privacy", "support"]) {
@@ -106,13 +106,43 @@ test("MYS-126: disabled section is absent from generated legal pages", () => {
     }
     assert.doesNotMatch(out.get(pageFile(code, "support")), /rustore/i);
     if (code !== "ru") assert.doesNotMatch(out.get(pageFile(code)), /rustore/i, code);
-    if (!committedEnabled) {
-      for (const kind of ["privacy", "support"]) {
-        const p = pageFile(code, kind);
-        assert.doesNotMatch(read(p), mentions, "committed " + p);
-        assert.equal(out.get(p), read(p), "published page unchanged: " + p);
-      }
+  }
+});
+
+test("MYS-126: published privacy policies in all 30 languages include the Aptoide section", () => {
+  assert.equal(committedEnabled, true, "Aptoide privacy section must be enabled");
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const built = memoryBuild(committedEnabled);
+  for (const { code } of languages) {
+    const p = pageFile(code);
+    const html = read(p);
+    const t = JSON.parse(read(legalFile(code))).aptoide_section.content;
+    assert.equal(html, built.get(p), "published page matches build: " + p);
+    assert.ok(html.includes('<html lang="' + code + '"'), code);
+    assert.equal(html.split('<h2 id="aptoide-privacy">').length - 1, 1, code);
+    const section = html.match(/<h2 id="aptoide-privacy">[\s\S]*?(?=<h2\b)/)?.[0];
+    assert.ok(section, code);
+    assert.ok(section.includes('<h2 id="aptoide-privacy">' + esc(t.heading) + "</h2>"), code);
+    for (const key of ["scope", "dataIntro", "additional", "delivery", "purposes", "legal"]) assert.ok(section.includes(t[key]), code + " " + key);
+    for (const item of t.dataItems) assert.ok(section.includes(item), code);
+    for (const key of ["linkAptoide", "linkAppCoins", "linkGoogle"]) assert.ok(section.includes(esc(t[key])), code + " " + key);
+    for (const key of ["altApp", "altIntro", "altPurchases"]) assert.ok(html.includes(t[key]), code + " " + key);
+    assert.ok(html.includes("<h2>" + esc(t.altHeading) + "</h2>"), code);
+    for (const meta of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+      assert.ok(html.includes("<meta " + meta + ' content="' + esc(t.altDescription) + '"'), code + " " + meta);
     }
+    for (const url of [
+      "https://en.aptoide.com/company/legal?section=privacy",
+      "https://wallet.aptoide.com/legal?document=privacy",
+      "https://policies.google.com/privacy",
+      "mailto:hello@tecnotarot.com"
+    ]) assert.ok(section.includes('href="' + url + '"'), code + " " + url);
+    assert.match(html, /hello@tecnotarot\.com/, code);
+    assert.doesNotMatch(html, /\{(aptoide|appcoins|google|email)\}/, code);
+    if (code === "ru") assert.match(html, /RuStore/);
+    else assert.doesNotMatch(html, /rustore|рустор/i, code);
+    if (code === "pt-BR") assert.ok(!html.includes("—"), "no em dash in Portuguese");
+    assert.doesNotMatch(read(pageFile(code, "support")), mentions, code + " support");
   }
 });
 
@@ -121,7 +151,7 @@ test("MYS-126: enabling the flag in memory renders the section in all 30 languag
   const disabled = memoryBuild(false, { resetLocaleFlags: true });
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   for (const { code } of languages) {
-    const t = JSON.parse(read(legalFile(code))).aptoide_section_disabled.content;
+    const t = JSON.parse(read(legalFile(code))).aptoide_section.content;
     const html = enabled.get(pageFile(code));
     assert.equal(html.split('<h2 id="aptoide-privacy">').length - 1, 1, code);
     assert.ok(html.includes(esc(t.heading)), code);

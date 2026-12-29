@@ -6,9 +6,11 @@
  * - The other 28 locales get /<lang>/privacy/ and /<lang>/support/ from i18n/legal/<lang>.json.
  * Idempotent. Called by scripts/build-i18n-pages.mjs.
  *
- * Aptoide privacy section: stored disabled in all 30 i18n/legal/<lang>.json files ("aptoide_section_disabled", enabled: false).
- * To activate in all 30 languages: change 'const APTOIDE_PRIVACY_ENABLED = false;' below to true and run 'node scripts/build-legal-pages.mjs'.
- * To deactivate: change it back to false and rebuild. The central switch applies to every language. Individual languages can also enable their own block with "enabled": true.
+ * Aptoide privacy section: active in all 30 languages since 29/12/2026, from i18n/legal/<lang>.json ("aptoide_section").
+ * The central switch APTOIDE_PRIVACY_ENABLED below applies to every language and takes precedence when true.
+ * After editing translations, run 'node scripts/build-legal-pages.mjs'.
+ * To deactivate: change the central switch to false (with every language's own block "enabled" set to false) and rebuild.
+ * To reactivate: change it to true and rebuild. Individual languages can also enable their own block with "enabled": true.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
@@ -35,8 +37,8 @@ function hreflangBlock(kind, indent = "  ") {
   ].join("\n");
 }
 
-// Hidden Aptoide privacy section. Keep false until Alexandre approves publishing it.
-const APTOIDE_PRIVACY_ENABLED = false;
+// Aptoide privacy section is published in all 30 languages, approved by Alexandre on 29/12/2026.
+const APTOIDE_PRIVACY_ENABLED = true;
 
 const KINDS = ["privacy", "support"];
 const sources = Object.fromEntries(KINDS.map((k) => [k, readFileSync(resolve(ROOT, `${k}/index.html`), "utf8")]));

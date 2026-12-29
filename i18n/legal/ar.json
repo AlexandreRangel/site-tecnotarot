@@ -37,7 +37,7 @@
     "press": "للحصول على بيانات صحفية أو صور عالية الدقة أو استفسارات حول المعارض أو المقابلات، تواصل عبر <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> أو زر <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>.",
     "back": "← العودة إلى Tecno Tarot"
   },
-  "aptoide_section_disabled": {
+  "aptoide_section": {
     "enabled": false,
     "content": {
       "heading": "إصدار Aptoide لأجهزة iPhone وiPad",

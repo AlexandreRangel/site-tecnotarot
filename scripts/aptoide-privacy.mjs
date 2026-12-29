@@ -1,4 +1,4 @@
-// Render the stored Aptoide privacy section. Activation is controlled by scripts/build-legal-pages.mjs.
+// Render the published Aptoide privacy section. Controlled by APTOIDE_PRIVACY_ENABLED in scripts/build-legal-pages.mjs.
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -9,7 +9,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 function readBlock(root, code) {
   const path = resolve(root, "i18n/legal/" + code + ".json");
-  return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")).aptoide_section_disabled || null : null;
+  return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")).aptoide_section || null : null;
 }
 
 export function activeAptoide(root, code, allEnabled) {

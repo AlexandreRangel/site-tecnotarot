@@ -22,12 +22,14 @@ node scripts/translate-site.mjs es fr de ja
 
 Pass 1 uses Claude Code CLI (`TRANSLATE_MODEL=opus` or Fable) and Pass 2 runs an independent review pass (`REVIEW_MODEL=sonnet`).
 
-## Stored Aptoide privacy section (disabled)
+## Aptoide privacy section (active)
 
-All 30 languages store an unpublished Aptoide privacy section in `i18n/legal/<lang>.json`, under `aptoide_section_disabled`, with `enabled: false`. English and Portuguese, whose published legal pages have separate HTML sources, use `i18n/legal/en.json` and `i18n/legal/pt-BR.json` only for this stored section. While disabled, `node scripts/build-legal-pages.mjs` does not write any of this content to the generated pages.
+Since 29/12/2026, all 30 languages publish the Aptoide privacy section from `i18n/legal/<lang>.json`, under `aptoide_section`, at the anchor `#aptoide-privacy`. The English and Portuguese pages have separate HTML sources, so `i18n/legal/en.json` and `i18n/legal/pt-BR.json` are used only for this section.
 
-To activate all 30 languages, change `const APTOIDE_PRIVACY_ENABLED = false;` to `true` in `scripts/build-legal-pages.mjs` and run `node scripts/build-legal-pages.mjs`. This also replaces the conflicting introductory, data-collection, purchase and metadata text. To deactivate, change the flag back to `false` and rebuild. A single language can also be enabled with `"enabled": true` in its own stored block.
+`APTOIDE_PRIVACY_ENABLED = true` in `scripts/build-legal-pages.mjs` enables all 30 languages together. It also replaces the conflicting introductory, data-collection, purchase and metadata text. After editing the translations, run `node scripts/build-legal-pages.mjs`. The per-language `enabled` field remains `false` because the central switch controls activation; setting a language's field to `true` would also enable that language on its own. To deactivate, change the central switch to `false` and rebuild.
 
-Before activating, note that AppCoinsSDK v5.0.1 starts when the Aptoide version opens and can send installation and session data even without a purchase. The stored text describes this behavior.
+This affects only the privacy policies. The iOS button on the home pages remains App Store, and the Aptoide note in its popup remains disabled (`_disabled_ios_aptoide`).
+
+AppCoinsSDK v5.0.1 starts when the Aptoide version opens and can send installation and session data even without a purchase. The published text describes this behavior.
 
 Test: `node --test tests/aptoide-privacy.test.mjs`.

@@ -37,7 +37,7 @@
     "press": "Basın bültenleri, yüksek çözünürlüklü görseller, sergi başvuruları veya röportajlar için <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> adresine yazabilir veya <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a> adresini ziyaret edebilirsiniz.",
     "back": "← Tecno Tarot'a dön"
   },
-  "aptoide_section_disabled": {
+  "aptoide_section": {
     "enabled": false,
     "content": {
       "heading": "iPhone ve iPad için Aptoide Sürümü",

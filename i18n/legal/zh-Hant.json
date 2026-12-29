@@ -37,7 +37,7 @@
     "press": "如需新聞稿、高解析度圖片、展覽邀請或訪談，請聯絡 <a href=\"mailto:hello@tecnotarot.com\">hello@tecnotarot.com</a> 或造訪 <a href=\"https://quasecinema.org/\" target=\"_blank\" rel=\"noopener noreferrer\">quasecinema.org</a>。",
     "back": "← 返回 Tecno Tarot"
   },
-  "aptoide_section_disabled": {
+  "aptoide_section": {
     "enabled": false,
     "content": {
       "heading": "適用於 iPhone 和 iPad 的 Aptoide 版本",
