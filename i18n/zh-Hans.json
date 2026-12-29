@@ -33,7 +33,7 @@
     "badgeNoAds": "无广告",
     "badgeNoSub": "无订阅",
     "dlPanelTitle": "应用下载（即将推出，2027年1月）",
-    "dlTip_ios": "由于 Apple App Store 未提供此应用，iOS 应用可在 Aptoide Store 获取（欧盟、日本和巴西）。",
+    "dlTip_ios": "从 App Store 下载",
     "dlTip_android": "通过 Google Play 进行官方 Android 安装。",
     "dlTip_androidRuStore": "适用于 Android 的俄罗斯官方应用商店。",
     "dlTip_macos": "已签名的官方 .dmg 安装程序，直接下载。",
@@ -217,5 +217,10 @@
     "pdfLabel": "媒体资料包 PDF",
     "completeLabel": "完整媒体资料包.zip",
     "completeDesc": "PDF、视频和图片"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "由于 Apple App Store 未提供此应用，iOS 应用可在 Aptoide Store 获取（欧盟、日本和巴西）。"
   }
 }

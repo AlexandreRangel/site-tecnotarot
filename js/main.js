@@ -171,13 +171,28 @@ function isExternalStore(href) {
   return /^https:\/\//i.test(href) && !/^https:\/\/([a-z0-9-]+\.)*tecnotarot\.com(\/|$)/i.test(href);
 }
 
+// iOS / Apple App Store: aguardando a aprovação da Apple. O iOS não abre automaticamente
+// em 2027-01-01T03:00:00Z e continua em "Coming soon" com a lista de espera.
+// Para ativar depois da aprovação: mude IOS_APP_STORE_ENABLED para true e atualize o cache de js/main.js.
+// A partir do lançamento global (ou imediatamente, se ele já passou), o botão abre esta URL.
+const IOS_APP_STORE_URL = "https://apps.apple.com/app/id6829056214";
+const IOS_APP_STORE_ENABLED = false;
+
 function applyLaunchMode() {
   const now = Date.now();
   const before = now < LAUNCH_AT;
   document.documentElement.classList.toggle("is-before-launch", before);
   document.documentElement.classList.toggle("is-launched", !before);
   document.querySelectorAll(".dl-platform[data-platform]").forEach((btn) => {
-    const release = btn.getAttribute("data-release-href");
+    const ios = btn.getAttribute("data-platform") === "ios";
+    if (ios && !IOS_APP_STORE_ENABLED) {
+      btn.setAttribute("href", "#waitlist");
+      btn.setAttribute("data-open-waitlist", "");
+      btn.removeAttribute("target");
+      btn.removeAttribute("rel");
+      return;
+    }
+    const release = ios ? IOS_APP_STORE_URL : btn.getAttribute("data-release-href");
     const locked = now < buttonReleaseAt(btn);
     if (release) setReleaseStatus(btn, !locked);
     if (locked) {
@@ -787,7 +802,8 @@ function scrollToDownloadPanel() {
 document.addEventListener("click", (e) => {
   const link = e.target instanceof Element ? e.target.closest('a[data-open-waitlist][href="#waitlist"]') : null;
   if (!link) return;
-  if (Date.now() >= LAUNCH_AT && (link.classList.contains("dl-platform") || link.id === "daily-download-cta")) {
+  const iosPending = link.classList.contains("dl-platform") && link.getAttribute("data-platform") === "ios" && !IOS_APP_STORE_ENABLED;
+  if (Date.now() >= LAUNCH_AT && !iosPending && (link.classList.contains("dl-platform") || link.id === "daily-download-cta")) {
     e.preventDefault();
     scrollToDownloadPanel();
     return;

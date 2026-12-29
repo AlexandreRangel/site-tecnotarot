@@ -33,7 +33,7 @@
     "badgeNoAds": "Без реклами",
     "badgeNoSub": "Без підписки",
     "dlPanelTitle": "Завантаження застосунку (Незабаром, січень 2027 року)",
-    "dlTip_ios": "Оскільки застосунок недоступний в Apple App Store, версію для iOS можна завантажити в Aptoide Store (Європейський Союз, Японія та Бразилія).",
+    "dlTip_ios": "Завантажити в App Store",
     "dlTip_android": "Офіційне встановлення для Android через Google Play.",
     "dlTip_androidRuStore": "Офіційний російський магазин застосунків для Android.",
     "dlTip_macos": "Офіційний підписаний інсталятор .dmg, пряме завантаження.",
@@ -217,5 +217,10 @@
     "pdfLabel": "PDF прес-кита",
     "completeLabel": "Повний прес-кит.zip",
     "completeDesc": "PDF, відео та зображення"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "Оскільки застосунок недоступний в Apple App Store, версію для iOS можна завантажити в Aptoide Store (Європейський Союз, Японія та Бразилія)."
   }
 }

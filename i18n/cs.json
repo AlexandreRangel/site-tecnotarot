@@ -33,7 +33,7 @@
     "badgeNoAds": "Bez reklam",
     "badgeNoSub": "Bez předplatného",
     "dlPanelTitle": "Stažení aplikace (Již brzy, leden 2027)",
-    "dlTip_ios": "Vzhledem k nedostupnosti v Apple App Store je aplikace pro iOS dostupná v Aptoide Store (Evropská unie, Japonsko a Brazílie).",
+    "dlTip_ios": "Stáhnout v App Store",
     "dlTip_android": "Oficiální instalace pro Android přes Google Play.",
     "dlTip_androidRuStore": "Oficiální ruský obchod s aplikacemi pro Android.",
     "dlTip_macos": "Oficiální podepsaný instalátor .dmg, přímé stažení.",
@@ -217,5 +217,10 @@
     "pdfLabel": "PDF tiskové sady",
     "completeLabel": "Kompletní tisková sada.zip",
     "completeDesc": "PDF, videa a obrázky"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "Vzhledem k nedostupnosti v Apple App Store je aplikace pro iOS dostupná v Aptoide Store (Evropská unie, Japonsko a Brazílie)."
   }
 }

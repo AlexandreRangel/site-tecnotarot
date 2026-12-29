@@ -33,7 +33,7 @@
     "badgeNoAds": "ไม่มีโฆษณา",
     "badgeNoSub": "ไม่ต้องสมัครสมาชิก",
     "dlPanelTitle": "ดาวน์โหลดแอป (เร็ว ๆ นี้, มกราคม 2027)",
-    "dlTip_ios": "เนื่องจากไม่มีให้ดาวน์โหลดบน Apple App Store แอปสำหรับ iOS จึงมีให้ดาวน์โหลดบน Aptoide Store (สหภาพยุโรป ญี่ปุ่น และบราซิล)",
+    "dlTip_ios": "ดาวน์โหลดได้ที่ App Store",
     "dlTip_android": "การติดตั้งอย่างเป็นทางการสำหรับ Android ผ่าน Google Play",
     "dlTip_androidRuStore": "ร้านค้าแอปอย่างเป็นทางการของรัสเซียสำหรับ Android",
     "dlTip_macos": "ตัวติดตั้ง .dmg อย่างเป็นทางการที่ลงนามแล้ว ดาวน์โหลดได้โดยตรง",
@@ -217,5 +217,10 @@
     "pdfLabel": "PDF ชุดสื่อประชาสัมพันธ์",
     "completeLabel": "ชุดสื่อประชาสัมพันธ์ฉบับเต็ม.zip",
     "completeDesc": "PDF วิดีโอ และรูปภาพ"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "เนื่องจากไม่มีให้ดาวน์โหลดบน Apple App Store แอปสำหรับ iOS จึงมีให้ดาวน์โหลดบน Aptoide Store (สหภาพยุโรป ญี่ปุ่น และบราซิล)"
   }
 }

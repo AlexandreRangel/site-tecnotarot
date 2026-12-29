@@ -104,6 +104,12 @@ function assertLocked({ buttons, cta, doc }) {
 function assertLaunched({ buttons, cta, macos, doc }, code = "en") {
   assert.equal(macos.getAttribute("href"), MACOS);
   for (const link of [...buttons, cta]) {
+    // MYS-125: iOS stays on the waitlist until Apple approves the app.
+    if (link.dataset.platform === "ios") {
+      assert.ok(link.hasAttribute("data-open-waitlist"));
+      assert.equal(link.getAttribute("href"), "#waitlist");
+      continue;
+    }
     assert.ok(!link.hasAttribute("data-open-waitlist"));
     if (link === macos) continue;
     assert.equal(link.getAttribute("href"), earlyRuStore(code, link) ? RUSTORE : "#downloads");
@@ -125,7 +131,7 @@ test("all 30 pages ship locked, with the macOS release link and the new main.js"
     for (const link of [...buttons, cta]) assert.equal(link.getAttribute("href"), "#waitlist", code);
     assert.equal(macos.getAttribute("data-release-href"), MACOS, code);
     assert.equal(buttons.filter((b) => b.hasAttribute("data-release-href")).length, code === "ru" ? 2 : 1, code);
-    assert.ok(page(code).includes("/js/main.js?v=20261228-mys122"), code);
+    assert.ok(page(code).includes("/js/main.js?v=20261229-mys125"), code);
   }
 });
 

@@ -33,7 +33,7 @@
     "badgeNoAds": "Ingen reklam",
     "badgeNoSub": "Ingen prenumeration",
     "dlPanelTitle": "Nedladdningar av appen (Kommer snart, januari 2027)",
-    "dlTip_ios": "Eftersom appen inte finns tillgänglig i Apple App Store finns iOS-appen i Aptoide Store (Europeiska unionen, Japan och Brasilien).",
+    "dlTip_ios": "Hämta i App Store",
     "dlTip_android": "Officiell installation för Android via Google Play.",
     "dlTip_androidRuStore": "Officiell rysk appbutik för Android.",
     "dlTip_macos": "Officiellt, signerat .dmg-installationsprogram, direkt nedladdning.",
@@ -217,5 +217,10 @@
     "pdfLabel": "Presskit-PDF",
     "completeLabel": "Fullständigt presskit.zip",
     "completeDesc": "PDF, videor och bilder"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "Eftersom appen inte finns tillgänglig i Apple App Store finns iOS-appen i Aptoide Store (Europeiska unionen, Japan och Brasilien)."
   }
 }

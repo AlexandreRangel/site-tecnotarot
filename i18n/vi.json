@@ -33,7 +33,7 @@
     "badgeNoAds": "Không quảng cáo",
     "badgeNoSub": "Không thuê bao",
     "dlPanelTitle": "Tải ứng dụng (Sắp ra mắt, tháng 1 năm 2027)",
-    "dlTip_ios": "Do không có trên Apple App Store, ứng dụng iOS được cung cấp trên Aptoide Store (Liên minh châu Âu, Nhật Bản và Brazil).",
+    "dlTip_ios": "Tải về trên App Store",
     "dlTip_android": "Cài đặt chính thức cho Android qua Google Play.",
     "dlTip_androidRuStore": "Cửa hàng ứng dụng chính thức của Nga dành cho Android.",
     "dlTip_macos": "Trình cài đặt .dmg chính thức, đã ký, tải xuống trực tiếp.",
@@ -217,5 +217,10 @@
     "pdfLabel": "PDF bộ tài liệu báo chí",
     "completeLabel": "Bộ tài liệu báo chí đầy đủ.zip",
     "completeDesc": "PDF, video và hình ảnh"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "Do không có trên Apple App Store, ứng dụng iOS được cung cấp trên Aptoide Store (Liên minh châu Âu, Nhật Bản và Brazil)."
   }
 }

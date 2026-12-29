@@ -33,7 +33,7 @@
     "badgeNoAds": "Bez reklam",
     "badgeNoSub": "Bez subskrypcji",
     "dlPanelTitle": "Pobieranie aplikacji (Wkrótce, styczeń 2027)",
-    "dlTip_ios": "Ze względu na brak dostępności w Apple App Store aplikacja na iOS jest dostępna w Aptoide Store (Unia Europejska, Japonia i Brazylia).",
+    "dlTip_ios": "Pobierz w App Store",
     "dlTip_android": "Oficjalna instalacja na Androida przez Google Play.",
     "dlTip_androidRuStore": "Oficjalny rosyjski sklep z aplikacjami na Androida.",
     "dlTip_macos": "Oficjalny, podpisany instalator .dmg, bezpośrednie pobieranie.",
@@ -217,5 +217,10 @@
     "pdfLabel": "PDF zestawu prasowego",
     "completeLabel": "Pełny zestaw prasowy.zip",
     "completeDesc": "PDF, filmy i obrazy"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "Ze względu na brak dostępności w Apple App Store aplikacja na iOS jest dostępna w Aptoide Store (Unia Europejska, Japonia i Brazylia)."
   }
 }

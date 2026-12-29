@@ -33,7 +33,7 @@
     "badgeNoAds": "Nincs reklám",
     "badgeNoSub": "Nincs előfizetés",
     "dlPanelTitle": "Alkalmazásletöltések (Hamarosan, 2027. január)",
-    "dlTip_ios": "Mivel az alkalmazás nem érhető el az Apple App Store-ban, az iOS-verzió az Aptoide Store-ból tölthető le (Európai Unió, Japán és Brazília).",
+    "dlTip_ios": "Letölthető az App Store-ból",
     "dlTip_android": "Hivatalos Android-telepítés a Google Playen keresztül.",
     "dlTip_androidRuStore": "Hivatalos orosz alkalmazásbolt Androidra.",
     "dlTip_macos": "Hivatalos, aláírt .dmg telepítő, közvetlen letöltés.",
@@ -217,5 +217,10 @@
     "pdfLabel": "Sajtócsomag PDF",
     "completeLabel": "Teljes sajtócsomag.zip",
     "completeDesc": "PDF, videók és képek"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "Mivel az alkalmazás nem érhető el az Apple App Store-ban, az iOS-verzió az Aptoide Store-ból tölthető le (Európai Unió, Japán és Brazília)."
   }
 }

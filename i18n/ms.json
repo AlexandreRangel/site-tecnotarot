@@ -33,7 +33,7 @@
     "badgeNoAds": "Tiada iklan",
     "badgeNoSub": "Tiada langganan",
     "dlPanelTitle": "Muat turun aplikasi (Akan datang, Januari 2027)",
-    "dlTip_ios": "Oleh sebab tidak tersedia di Apple App Store, aplikasi iOS tersedia di Aptoide Store (Kesatuan Eropah, Jepun dan Brazil).",
+    "dlTip_ios": "Muat turun pada App Store",
     "dlTip_android": "Pemasangan rasmi untuk Android melalui Google Play.",
     "dlTip_androidRuStore": "Kedai aplikasi rasmi Rusia untuk Android.",
     "dlTip_macos": "Pemasang .dmg rasmi dan bertandatangan, muat turun terus.",
@@ -217,5 +217,10 @@
     "pdfLabel": "PDF Kit Akhbar",
     "completeLabel": "Kit Akhbar penuh.zip",
     "completeDesc": "PDF, video dan imej"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "Oleh sebab tidak tersedia di Apple App Store, aplikasi iOS tersedia di Aptoide Store (Kesatuan Eropah, Jepun dan Brazil)."
   }
 }

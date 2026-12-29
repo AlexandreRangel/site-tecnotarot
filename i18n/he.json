@@ -33,7 +33,7 @@
     "badgeNoAds": "ללא פרסומות",
     "badgeNoSub": "ללא מנוי",
     "dlPanelTitle": "הורדות האפליקציה (בקרוב, ינואר 2027)",
-    "dlTip_ios": "עקב אי-זמינות ב-Apple App Store, האפליקציה ל-iOS זמינה ב-Aptoide Store (האיחוד האירופי, יפן וברזיל).",
+    "dlTip_ios": "להורדה ב-App Store",
     "dlTip_android": "התקנה רשמית ל-Android דרך Google Play.",
     "dlTip_androidRuStore": "חנות האפליקציות הרוסית הרשמית ל-Android.",
     "dlTip_macos": "קובץ התקנה ⁦.dmg⁩ רשמי וחתום, להורדה ישירה.",
@@ -217,5 +217,10 @@
     "pdfLabel": "PDF של ערכת העיתונות",
     "completeLabel": "ערכת עיתונות מלאה.zip",
     "completeDesc": "PDF, סרטונים ותמונות"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "עקב אי-זמינות ב-Apple App Store, האפליקציה ל-iOS זמינה ב-Aptoide Store (האיחוד האירופי, יפן וברזיל)."
   }
 }

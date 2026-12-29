@@ -33,7 +33,7 @@
     "badgeNoAds": "Reklam yok",
     "badgeNoSub": "Abonelik yok",
     "dlPanelTitle": "Uygulama indirmeleri (Çok yakında, Ocak 2027)",
-    "dlTip_ios": "Apple App Store'da bulunmadığı için iOS uygulaması Aptoide Store'da mevcuttur (Avrupa Birliği, Japonya ve Brezilya).",
+    "dlTip_ios": "App Store'dan indirin",
     "dlTip_android": "Google Play üzerinden resmi Android kurulumu.",
     "dlTip_androidRuStore": "Android için resmi Rus uygulama mağazası.",
     "dlTip_macos": "Resmi ve imzalı .dmg yükleyicisi, doğrudan indirme.",
@@ -217,5 +217,10 @@
     "pdfLabel": "Basın kiti PDF",
     "completeLabel": "Tam basın kiti.zip",
     "completeDesc": "PDF, videolar ve görseller"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "Apple App Store'da bulunmadığı için iOS uygulaması Aptoide Store'da mevcuttur (Avrupa Birliği, Japonya ve Brezilya)."
   }
 }

@@ -33,7 +33,7 @@
     "badgeNoAds": "Ei mainoksia",
     "badgeNoSub": "Ei tilausta",
     "dlPanelTitle": "Sovelluksen lataukset (Tulossa pian, tammikuu 2027)",
-    "dlTip_ios": "Koska sovellusta ei ole saatavilla Apple App Storessa, iOS-sovellus on saatavilla Aptoide Storesta (Euroopan unioni, Japani ja Brasilia).",
+    "dlTip_ios": "Lataa App Storesta",
     "dlTip_android": "Virallinen Android-asennus Google Playn kautta.",
     "dlTip_androidRuStore": "Venäjän virallinen Android-sovelluskauppa.",
     "dlTip_macos": "Virallinen, allekirjoitettu .dmg-asennusohjelma, suora lataus.",
@@ -217,5 +217,10 @@
     "pdfLabel": "Lehdistöpaketin PDF",
     "completeLabel": "Koko lehdistöpaketti.zip",
     "completeDesc": "PDF, videot ja kuvat"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "Koska sovellusta ei ole saatavilla Apple App Storessa, iOS-sovellus on saatavilla Aptoide Storesta (Euroopan unioni, Japani ja Brasilia)."
   }
 }

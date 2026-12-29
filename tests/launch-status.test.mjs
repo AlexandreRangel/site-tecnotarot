@@ -167,7 +167,7 @@ function assertOthersComingSoon(site, code, href) {
       continue;
     }
     assert.deepEqual(site.state(platform),
-      { href, status: null, label: comingSoon(code), styled: false, sparkles: [] }, `${code} ${platform}`);
+      { href: platform === "ios" ? "#waitlist" : href, status: null, label: comingSoon(code), styled: false, sparkles: [] }, `${code} ${platform}`);
   }
 }
 

@@ -33,7 +33,7 @@
     "badgeNoAds": "Χωρίς διαφημίσεις",
     "badgeNoSub": "Χωρίς συνδρομή",
     "dlPanelTitle": "Λήψεις της εφαρμογής (Σύντομα, Ιανουάριος 2027)",
-    "dlTip_ios": "Επειδή η εφαρμογή δεν είναι διαθέσιμη στο Apple App Store, η εφαρμογή για iOS διατίθεται στο Aptoide Store (Ευρωπαϊκή Ένωση, Ιαπωνία και Βραζιλία).",
+    "dlTip_ios": "Λήψη στο App Store",
     "dlTip_android": "Επίσημη εγκατάσταση για Android μέσω Google Play.",
     "dlTip_androidRuStore": "Επίσημο ρωσικό κατάστημα εφαρμογών για Android.",
     "dlTip_macos": "Επίσημο, υπογεγραμμένο πρόγραμμα εγκατάστασης .dmg, άμεση λήψη.",
@@ -217,5 +217,10 @@
     "pdfLabel": "PDF υλικού τύπου",
     "completeLabel": "Πλήρες υλικό τύπου.zip",
     "completeDesc": "PDF, βίντεο και εικόνες"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "Επειδή η εφαρμογή δεν είναι διαθέσιμη στο Apple App Store, η εφαρμογή για iOS διατίθεται στο Aptoide Store (Ευρωπαϊκή Ένωση, Ιαπωνία και Βραζιλία)."
   }
 }

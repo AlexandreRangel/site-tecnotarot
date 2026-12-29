@@ -33,7 +33,7 @@
     "badgeNoAds": "No ads",
     "badgeNoSub": "No subscription",
     "dlPanelTitle": "App Downloads (Coming soon, January 2027)",
-    "dlTip_ios": "Due to unavailability on the Apple App Store, the iOS app is available on the Aptoide Store (European Union, Japan, and Brazil).",
+    "dlTip_ios": "Download on the App Store",
     "dlTip_android": "Official Android installation via Google Play.",
     "dlTip_androidRuStore": "Official Russian app store for Android.",
     "dlTip_macos": "Official signed .dmg installer, direct download.",
@@ -217,5 +217,10 @@
     "pdfLabel": "Press Kit PDF",
     "completeLabel": "Complete Press Kit.zip",
     "completeDesc": "PDF, movies and images"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "Due to unavailability on the Apple App Store, the iOS app is available on the Aptoide Store (European Union, Japan, and Brazil)."
   }
 }

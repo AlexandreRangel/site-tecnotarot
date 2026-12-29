@@ -33,7 +33,7 @@
     "badgeNoAds": "بلا إعلانات",
     "badgeNoSub": "بلا اشتراك",
     "dlPanelTitle": "تنزيلات التطبيق (قريبًا، يناير 2027)",
-    "dlTip_ios": "نظرًا لعدم توفر التطبيق في Apple App Store، يتوفر تطبيق iOS في Aptoide Store (الاتحاد الأوروبي واليابان والبرازيل).",
+    "dlTip_ios": "تنزيل من App Store",
     "dlTip_android": "تثبيت رسمي لنظام Android عبر Google Play.",
     "dlTip_androidRuStore": "متجر التطبيقات الروسي الرسمي لنظام Android.",
     "dlTip_macos": "مثبّت ⁦.dmg⁩ رسمي وموقّع، بتنزيل مباشر.",
@@ -217,5 +217,10 @@
     "pdfLabel": "ملف PDF الصحفي",
     "completeLabel": "الملف الصحفي الكامل.zip",
     "completeDesc": "PDF وفيديوهات وصور"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "نظرًا لعدم توفر التطبيق في Apple App Store، يتوفر تطبيق iOS في Aptoide Store (الاتحاد الأوروبي واليابان والبرازيل)."
   }
 }

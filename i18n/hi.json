@@ -33,7 +33,7 @@
     "badgeNoAds": "कोई विज्ञापन नहीं",
     "badgeNoSub": "कोई सदस्यता नहीं",
     "dlPanelTitle": "ऐप डाउनलोड (जल्द आ रहा है, जनवरी 2027)",
-    "dlTip_ios": "Apple App Store पर उपलब्ध न होने के कारण, iOS ऐप Aptoide Store पर उपलब्ध है (यूरोपीय संघ, जापान और ब्राज़ील)।",
+    "dlTip_ios": "App Store पर डाउनलोड करें",
     "dlTip_android": "Google Play के ज़रिए Android के लिए आधिकारिक इंस्टॉलेशन।",
     "dlTip_androidRuStore": "Android के लिए रूस का आधिकारिक ऐप स्टोर।",
     "dlTip_macos": "आधिकारिक, हस्ताक्षरित .dmg इंस्टॉलर, सीधे डाउनलोड करें।",
@@ -217,5 +217,10 @@
     "pdfLabel": "प्रेस किट PDF",
     "completeLabel": "पूरी प्रेस किट.zip",
     "completeDesc": "PDF, वीडियो और चित्र"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "Apple App Store पर उपलब्ध न होने के कारण, iOS ऐप Aptoide Store पर उपलब्ध है (यूरोपीय संघ, जापान और ब्राज़ील)।"
   }
 }

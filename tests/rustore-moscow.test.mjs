@@ -220,7 +220,8 @@ test("a /ru/ page left open unlocks Android / RuStore exactly at 21:00:00Z, then
   await flush();
   assert.deepEqual(site.state("macos"), macOpen("ru"));
   assert.deepEqual(site.state("android"), ruStoreOpen());
-  for (const platform of ["ios", "windows"]) assert.equal(site.state(platform).href, "#downloads", platform);
+  assert.equal(site.state("ios").href, "#waitlist");
+  assert.equal(site.state("windows").href, "#downloads");
 });
 
 test("the first click on /ru/ Android after 21:00:00Z already follows the RuStore link", async () => {

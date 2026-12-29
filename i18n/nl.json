@@ -33,7 +33,7 @@
     "badgeNoAds": "Geen advertenties",
     "badgeNoSub": "Geen abonnement",
     "dlPanelTitle": "Downloads van de app (Binnenkort beschikbaar, januari 2027)",
-    "dlTip_ios": "Omdat de app niet beschikbaar is in de Apple App Store, is de iOS-app beschikbaar in de Aptoide Store (Europese Unie, Japan en Brazilië).",
+    "dlTip_ios": "Download in de App Store",
     "dlTip_android": "Officiële installatie voor Android via Google Play.",
     "dlTip_androidRuStore": "Officiële Russische appwinkel voor Android.",
     "dlTip_macos": "Officieel, ondertekend .dmg-installatieprogramma, rechtstreeks te downloaden.",
@@ -217,5 +217,10 @@
     "pdfLabel": "Perskit-pdf",
     "completeLabel": "Volledige perskit.zip",
     "completeDesc": "PDF, video's en afbeeldingen"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "Omdat de app niet beschikbaar is in de Apple App Store, is de iOS-app beschikbaar in de Aptoide Store (Europese Unie, Japan en Brazilië)."
   }
 }
