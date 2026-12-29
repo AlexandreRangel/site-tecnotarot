@@ -694,6 +694,14 @@ window.TecnoWorldMap = (() => {
   function moveHoverTip(e, p) {
     renderTip(e, p, false);
   }
+  // Hatch only the country whose popup was opened by click/tap; independent of hover and language pills.
+  function syncCountryHatch() {
+    const svg = svgEl();
+    if (!svg) return;
+    svg.querySelectorAll(".world-countries path").forEach((c) => {
+      c.classList.toggle("is-country-selected", !!(pinnedCountry && c.getAttribute("data-iso") === pinnedCountry.iso));
+    });
+  }
   function pinCountry(e, p) {
     const ctm = p.getScreenCTM && p.getScreenCTM();
     let local;
@@ -701,6 +709,7 @@ window.TecnoWorldMap = (() => {
     else if (ctm) local = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
     else local = pathAnchor(p);
     pinnedCountry = { p, iso: p.getAttribute("data-iso"), x: local.x, y: local.y };
+    syncCountryHatch();
     showPinnedTip();
   }
   function showPinnedTip() {
@@ -721,10 +730,12 @@ window.TecnoWorldMap = (() => {
   function clearPinnedCountry() {
     if (!pinnedCountry) return;
     pinnedCountry = null;
+    syncCountryHatch();
     if (showingPinnedTip) clearTip();
   }
   function dismissCountrySelection() {
     pinnedCountry = null;
+    syncCountryHatch();
     clearTip();
     delete detail.dataset.pinned;
     setActive(null);
@@ -1200,6 +1211,7 @@ window.TecnoWorldMap = (() => {
     const svg = svgEl();
     if (!pinned) {
       pinnedCountry = null;
+      syncCountryHatch();
       clearTip();
       delete detail.dataset.pinned;
       setActive(null);
@@ -1226,6 +1238,7 @@ window.TecnoWorldMap = (() => {
       if (p) showCountryDetail(p);
       detail.dataset.pinned = pinned;
       pinnedCountry = pinnedCountryBeforePress;
+      syncCountryHatch();
       clearTip();
       if (pinnedCountry) showPinnedTip();
       scheduleLabels();
@@ -1269,8 +1282,28 @@ window.TecnoWorldMap = (() => {
       smoothZoomAtClient(e.clientX, e.clientY, factor);
     }, { passive: false });
 
+    let touchGesture = null;
+    let blockPinchClick = false;
+    const mapTouches = new Set();
+
+    document.addEventListener("pointerdown", (e) => {
+      if (!e.isPrimary && e.pointerType !== "mouse") return;
+      blockPinchClick = false;
+      if (e.pointerType === "touch" && e.isPrimary) {
+        // A primary touch starts a new sequence: discard anything left by an interrupted gesture.
+        touchGesture = null;
+        mapTouches.clear();
+        for (const [id, pt] of activePointers) if (pt.type === "touch") activePointers.delete(id);
+      }
+    }, true);
+
     svg.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (e.pointerType === "touch" && touchGesture) return;
+      if (e.pointerType === "touch" && e.isPrimary && activePointers.size === 0) {
+        pinchState = null;
+        dragState = null;
+      }
       activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
       if (activePointers.size === 1) {
         suppressClick = false;
@@ -1299,6 +1332,7 @@ window.TecnoWorldMap = (() => {
     });
 
     svg.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch" && touchGesture) return;
       if (e.pointerType !== "touch") lastHoverEvent = { x: e.clientX, y: e.clientY };
       const tracked = activePointers.get(e.pointerId);
       if (!tracked) return;
@@ -1336,6 +1370,7 @@ window.TecnoWorldMap = (() => {
     });
 
     const endPointer = (e) => {
+      if (e.pointerType === "touch" && touchGesture) return;
       const wasTracked = activePointers.delete(e.pointerId);
       if (!wasTracked) return;
       if (pinchState) {
@@ -1390,6 +1425,152 @@ window.TecnoWorldMap = (() => {
     svg.addEventListener("pointercancel", endPointer);
     svg.addEventListener("pointerleave", () => { lastHoverEvent = null; });
 
+    // Native touch events are independent of pointercancel: with touch-action pan-y, Chrome cancels
+    // the first finger's pointer as soon as it moves vertically. The whole frame accepts two fingers,
+    // including the empty area above and below the map at 1x in /world/.
+    const touchSurface = mapWrap || svg;
+    const mapTouchList = (e) => Array.from(e.touches || []).filter((t) => mapTouches.has(t.identifier));
+    const stopTouchDefault = (e) => { if (e.cancelable) e.preventDefault(); };
+    const touchDistance = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+
+    const startTouchPinch = (list) => {
+      cancelZoomAnimation();
+      const [a, b] = list;
+      const c = clientToSvg((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+      const d = touchDistance(a, b);
+      touchGesture = { ids: [a.identifier, b.identifier], pan: null };
+      // Always measure from the positions at the moment this pair is formed.
+      pinchState = {
+        d0: d >= 2 ? d : 0,
+        k0: view.k,
+        c0: c,
+        content: c ? { x: (c.x - view.tx) / view.k, y: (c.y - view.ty) / view.k } : null,
+      };
+      for (const [id, pt] of activePointers) {
+        if (pt.type !== "touch") continue;
+        activePointers.delete(id);
+        try { if (svg.hasPointerCapture && svg.hasPointerCapture(id)) svg.releasePointerCapture(id); } catch {}
+      }
+      dragState = null;
+      suppressClick = true;
+      blockPinchClick = true;
+      mapGestureMoved = true;
+      lastTapAt = -Infinity;
+      hideHoverTip();
+      if (mapWrap) mapWrap.classList.remove("is-panning");
+    };
+
+    (modal || touchSurface).addEventListener("touchstart", (e) => {
+      const all = Array.from(e.touches || []);
+      const alive = new Set(all.map((t) => t.identifier));
+      for (const id of mapTouches) if (!alive.has(id)) mapTouches.delete(id);
+      for (const t of Array.from(e.changedTouches || [])) {
+        if (touchSurface.contains(t.target)) mapTouches.add(t.identifier);
+      }
+      let list = mapTouchList(e);
+      // On phones the map is short: accept a partner finger that lands just above or below its frame.
+      if (list.length === 1 && !touchGesture) {
+        const r = touchSurface.getBoundingClientRect();
+        const margin = 32;
+        const partner = all.find((t) => !mapTouches.has(t.identifier) &&
+          modal && !modal.hidden && modal.contains(t.target) &&
+          !(t.target.closest && t.target.closest("button, a, input, select, textarea")) &&
+          t.clientX >= r.left - margin && t.clientX <= r.right + margin &&
+          t.clientY >= r.top - margin && t.clientY <= r.bottom + margin);
+        if (partner) {
+          mapTouches.add(partner.identifier);
+          list = mapTouchList(e);
+        }
+      }
+      if (list.length >= 2) {
+        if (!touchGesture || !pinchState) startTouchPinch(list);
+        stopTouchDefault(e);
+      }
+    }, { passive: false });
+
+    document.addEventListener("touchmove", (e) => {
+      if (!touchGesture) {
+        // Recover if the second finger was only reported together with a movement.
+        if (mapTouches.size >= 2) {
+          const list = mapTouchList(e);
+          if (list.length >= 2) startTouchPinch(list);
+        }
+        if (!touchGesture) return;
+      }
+      stopTouchDefault(e);
+      const all = Array.from(e.touches || []);
+      if (pinchState) {
+        const a = all.find((t) => t.identifier === touchGesture.ids[0]);
+        const b = all.find((t) => t.identifier === touchGesture.ids[1]);
+        if (!a || !b) {
+          const list = mapTouchList(e);
+          if (list.length >= 2) startTouchPinch(list);
+          return;
+        }
+        const d = touchDistance(a, b);
+        if (!pinchState.d0) {
+          if (d >= 2) startTouchPinch([a, b]);
+          return;
+        }
+        const c = clientToSvg((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+        if (!c || !pinchState.content) return;
+        view.k = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, pinchState.k0 * (d / pinchState.d0)));
+        view.tx = c.x - pinchState.content.x * view.k;
+        view.ty = c.y - pinchState.content.y * view.k;
+        applyView();
+        return;
+      }
+      const pan = touchGesture.pan;
+      const t = pan && all.find((q) => q.identifier === pan.id);
+      if (!t) return;
+      const a = clientToSvg(pan.x, pan.y);
+      const b = clientToSvg(t.clientX, t.clientY);
+      pan.x = t.clientX;
+      pan.y = t.clientY;
+      if (a && b && view.k > 1) panBySvg(b.x - a.x, b.y - a.y);
+    }, { passive: false });
+
+    const endTouch = (e) => {
+      const all = Array.from(e.touches || []);
+      const alive = new Set(all.map((t) => t.identifier));
+      for (const id of mapTouches) if (!alive.has(id)) mapTouches.delete(id);
+      if (!touchGesture) return;
+      stopTouchDefault(e);
+      suppressClick = true;
+      blockPinchClick = true;
+      mapGestureMoved = true;
+      lastTapAt = -Infinity;
+      const list = all.filter((t) => mapTouches.has(t.identifier));
+      if (!all.length || !list.length) {
+        touchGesture = null;
+        pinchState = null;
+        dragState = null;
+        mapTouches.clear();
+        if (mapWrap) mapWrap.classList.remove("is-panning");
+        return;
+      }
+      if (list.length >= 2) {
+        if (!touchGesture.ids.every((id) => list.some((t) => t.identifier === id)) || !pinchState) startTouchPinch(list);
+        return;
+      }
+      const t = list[0];
+      pinchState = null;
+      touchGesture.ids = [t.identifier];
+      touchGesture.pan = { id: t.identifier, x: t.clientX, y: t.clientY };
+      if (mapWrap) mapWrap.classList.toggle("is-panning", view.k > 1);
+    };
+    document.addEventListener("touchend", endTouch, { passive: false });
+    document.addEventListener("touchcancel", endTouch, { passive: false });
+
+    // No compatibility click from a multi-touch gesture may select a country or dismiss its popup.
+    document.addEventListener("click", (e) => {
+      if (!blockPinchClick || e.detail === 0) return;
+      blockPinchClick = false;
+      suppressClick = false;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }, true);
+
     // Double click (mouse): back to 1x, keeping the selection as it was before the first click.
     svg.addEventListener("dblclick", (e) => {
       e.preventDefault();
@@ -1400,7 +1581,7 @@ window.TecnoWorldMap = (() => {
     });
 
     // Safari trackpad / touch gestures must not zoom the whole page over the map.
-    svg.addEventListener("gesturestart", (e) => e.preventDefault());
+    (mapWrap || svg).addEventListener("gesturestart", (e) => e.preventDefault());
 
     if (mapWrap) {
       mapWrap.addEventListener("keydown", (e) => {

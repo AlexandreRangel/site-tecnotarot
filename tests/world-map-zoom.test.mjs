@@ -611,12 +611,12 @@ test("cache busting: pages and /world/ service worker reference the zoom build",
   for (const { code } of languages) {
     const path = code === "en" ? "index.html" : code.toLowerCase() + "/index.html";
     const html = readFileSync(join(root, path), "utf8");
-    assert.ok(html.includes('src="/js/world-map.js?v=20261229-mys124"'), path);
-    assert.ok(html.includes('href="/css/style.css?v=20261229-mys123b"'), path);
+    assert.ok(html.includes('src="/js/world-map.js?v=20261229-mys124b"'), path);
+    assert.ok(html.includes('href="/css/style.css?v=20261229-mys124b"'), path);
   }
   const world = readFileSync(join(root, "world/index.html"), "utf8");
-  assert.ok(world.includes('src="/js/world-map.js?v=20261229-mys124"'));
+  assert.ok(world.includes('src="/js/world-map.js?v=20261229-mys124b"'));
   const sw = readFileSync(join(root, "world/sw.js"), "utf8");
-  assert.ok(sw.includes('"/js/world-map.js?v=20261229-mys124"'));
-  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v10-mys124"'));
+  assert.ok(sw.includes('"/js/world-map.js?v=20261229-mys124b"'));
+  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v11-mys124b"'));
 });

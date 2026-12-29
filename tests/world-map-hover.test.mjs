@@ -96,7 +96,7 @@ function setup(lang = "en") {
   vm.runInContext([
     locale[0], ui[0],
     ...["fmt", "num", "countryVisits", "langsForCountry", "showCountryDetail", "heatColor",
-      "applyHeatmap", "countryTipName", "clearTip", "hideHoverTip", "renderTip", "moveHoverTip", "pinCountry", "showPinnedTip", "clearPinnedCountry", "dismissCountrySelection", "refreshHoverTip",
+      "applyHeatmap", "countryTipName", "clearTip", "hideHoverTip", "renderTip", "moveHoverTip", "syncCountryHatch", "pinCountry", "showPinnedTip", "clearPinnedCountry", "dismissCountrySelection", "refreshHoverTip",
       "pinnedIsos", "clearCountryLabels", "updateCountryLabels", "bindMap"].map(fn),
     "bindMap(); function setStats(next) { stats = next; applyHeatmap(); }",
   ].join("\n"), ctx);
@@ -200,7 +200,7 @@ test("click and touch show only the clicked country's popup; language selection 
 });
 
 test("all 30 homepages and the world PWA load the updated map and service worker cache", () => {
-  const version = "/js/world-map.js?v=20261229-mys124";
+  const version = "/js/world-map.js?v=20261229-mys124b";
   for (const { code } of languages) {
     const path = code === "en" ? "index.html" : code.toLowerCase() + "/index.html";
     assert.ok(read(path).includes('src="' + version + '"'), path);
@@ -209,5 +209,5 @@ test("all 30 homepages and the world PWA load the updated map and service worker
   const sw = read("world/sw.js");
   assert.ok(sw.includes('"' + version + '"'));
   assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v6-mys120b"') === false);
-  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v10-mys124"'));
+  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v11-mys124b"'));
 });

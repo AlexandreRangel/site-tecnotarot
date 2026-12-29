@@ -3947,7 +3947,9 @@ html[dir="rtl"] .waitlist-select {
 
 /* --- World map: language highlight = diagonal hatch, unmistakable vs. the gold visit heatmap --- */
 .world-countries path.is-active,
-.world-countries path.has-visits.is-active {
+.world-countries path.has-visits.is-active,
+.world-countries path.is-country-selected,
+.world-countries path.has-visits.is-country-selected {
   fill: url(#wl-hatch);
   stroke: #ffffff;
   stroke-width: 1.3;
@@ -3958,7 +3960,8 @@ html[dir="rtl"] .waitlist-select {
   50% { stroke-opacity: 0.45; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .world-countries path.is-active { animation: none; }
+  .world-countries path.is-active,
+  .world-countries path.is-country-selected { animation: none; }
   .world-tip { transition: none; }
 }
 
