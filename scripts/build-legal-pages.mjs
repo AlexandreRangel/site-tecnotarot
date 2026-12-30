@@ -74,7 +74,7 @@ ${t.appItems.map((i) => `          <li>${i}</li>`).join("\n")}
 
         <h2>${esc(t.hPurchases)}</h2>
         <p>${t.purchases}</p>
-
+${t.rustoreCounter ? `\n        <p>${t.rustoreCounter}</p>\n` : ""}
         ${aptoide ? renderAptoideSection(aptoide) + "\n\n        " : ""}<h2>${esc(t.hStorage)}</h2>
         <p>${t.storage}</p>
 

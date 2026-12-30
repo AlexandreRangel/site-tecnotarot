@@ -3,6 +3,9 @@
 // Raw client IPs are never stored or logged.
 
 export const RELEASE_AT = "2027-01-01T03:00:00Z"; // 01/01/2027 00:00 BRT
+// RuStore launch: 31/12/2026 18:00 BRT. Only /api/rustore/first-open uses this; RELEASE_AT stays unchanged.
+export const RUSTORE_RELEASE_AT = "2026-12-31T21:00:00Z";
+const RUSTORE_RELEASE_MS = Date.parse(RUSTORE_RELEASE_AT);
 const RELEASE_MS = Date.parse(RELEASE_AT);
 const RELEASE_MESSAGE = "Available January 1st, 2027 at 00:00 BRT";
 
@@ -403,6 +406,33 @@ async function getStats(request, url, env) {
   });
 }
 
+/* ---------- RuStore first opens (TA-333) ---------- */
+
+// The app sends one empty POST after the first launch. Only a number per BRT day is stored: no IP, hash, user agent or event.
+async function postFirstOpen(request, env) {
+  if (request.headers.get("X-Tecno-Tarot") !== "first-open") return json({ error: "invalid_request" }, 400);
+  const now = Date.now();
+  if (now < RUSTORE_RELEASE_MS) return json({ error: "not_released" }, 403); // the app tries again on a later launch
+  if (env.FIRST_OPEN_LIMIT) {
+    // The address is only a short-lived counter key against abuse. It is never written to D1 or to a log.
+    const { success } = await env.FIRST_OPEN_LIMIT.limit({ key: request.headers.get("CF-Connecting-IP") || "" });
+    if (!success) return json({ error: "rate_limited" }, 429);
+  }
+  await env.DB.prepare(
+    "INSERT INTO rustore_first_opens (day_brt, opens) VALUES (?, 1) ON CONFLICT(day_brt) DO UPDATE SET opens = opens + 1"
+  ).bind(dayBrt(now)).run();
+  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+}
+
+const firstOpenRows = async (env) =>
+  (await env.DB.prepare("SELECT day_brt AS day, opens FROM rustore_first_opens ORDER BY day_brt").all()).results;
+
+async function getRustoreInstalls(request, env) {
+  if (!(await isAdmin(request, env))) return json({ error: "unauthorized" }, 401, { "WWW-Authenticate": "Bearer" });
+  const daily = await firstOpenRows(env);
+  return json({ downloads: daily.reduce((s, r) => s + Number(r.opens), 0), daily });
+}
+
 /* ---------- daily backup ---------- */
 
 export async function backup(env, now = Date.now()) {
@@ -426,6 +456,7 @@ export async function backup(env, now = Date.now()) {
       day,
       cumulative: await macosCounts(env),
       publicDownloadTotals: totals,
+      rustoreFirstOpens: await firstOpenRows(env).catch(() => null), // never blocks the backup
       events,
     }),
     { httpMetadata: { contentType: "application/json" } }
@@ -446,6 +477,8 @@ export default {
 
       if (DOWNLOAD_PATHS.has(pathname)) return read ? await download(request, url, env, ctx) : notAllowed("GET, HEAD");
       if (pathname === "/api/stats") return method === "GET" ? await getStats(request, url, env) : notAllowed("GET");
+      if (pathname === "/api/rustore/first-open") return method === "POST" ? await postFirstOpen(request, env) : notAllowed("POST");
+      if (pathname === "/api/rustore/installs") return method === "GET" ? await getRustoreInstalls(request, env) : notAllowed("GET");
       if (pathname === "/api/public-totals") {
         if (read) return await getPublicTotals(request, env);
         if (method === "POST") return await postPublicTotals(request, env);

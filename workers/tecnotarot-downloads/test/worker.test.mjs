@@ -3,9 +3,10 @@ import test, { mock } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import worker, { FILE_KEY, FILE_SIZE, FILE_SHA256, RELEASE_AT, backup, clean, parseRange } from "../worker.js";
+import worker, { FILE_KEY, FILE_SIZE, FILE_SHA256, RELEASE_AT, RUSTORE_RELEASE_AT, backup, clean, parseRange } from "../worker.js";
 
-const SCHEMA = readFileSync(new URL("../migrations/0001_init.sql", import.meta.url), "utf8");
+const SCHEMA = ["0001_init", "0002_rustore_first_opens"]
+  .map((f) => readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), "utf8")).join("\n");
 const RELEASE = Date.parse(RELEASE_AT);
 const AFTER = Date.parse("2027-01-02T15:00:00Z");
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15";
@@ -315,4 +316,67 @@ test("no other keys or methods are exposed", async () => {
   assert.deepEqual(env.DOWNLOADS_BUCKET.gets.map((g) => g.key), [FILE_KEY]);
   assert.equal((await call(env, "/macos", { method: "POST", body: "x" })).status, 405);
   assert.equal((await call(env, "/api/stats", { method: "POST", body: "x" })).status, 405);
+});
+
+const firstOpen = (env, opts = {}) => call(env, "/api/rustore/first-open", { method: "POST", headers: { "X-Tecno-Tarot": "first-open" }, ...opts });
+const installs = async (env) => (await call(env, "/api/rustore/installs", { headers: admin })).json();
+
+test("rustore: first opens are one number per BRT day, with nothing about the person", async () => {
+  const env = makeEnv();
+  assert.deepEqual(await installs(env), { downloads: 0, daily: [] });
+  for (const now of [RELEASE, AFTER, AFTER]) assert.equal((await firstOpen(env, { now })).status, 204);
+  assert.deepEqual(await installs(env), { downloads: 3, daily: [{ day: "2027-01-01", opens: 1 }, { day: "2027-01-02", opens: 2 }] });
+  assert.deepEqual(env.DB.raw.prepare("PRAGMA table_info(rustore_first_opens)").all().map((c) => c.name), ["day_brt", "opens"]);
+  assert.equal(events(env).length, 0);
+});
+
+test("rustore: never added to the public totals or to the macOS count", async () => {
+  const env = makeEnv();
+  await post(env, totalsBody());
+  await firstOpen(env);
+  const pub = await (await call(env, "/api/public-totals")).json();
+  assert.deepEqual([pub.platforms, pub.total], [{ ios: 1, android: 2, macos: 3, windows: 4 }, 10]);
+  assert.equal((await (await call(env, "/api/stats", { headers: admin })).json()).downloads, 0);
+});
+
+test("rustore: refused before release, without the header, over the limit or with another method", async () => {
+  let allowed = true;
+  const keys = [];
+  const env = makeEnv({ FIRST_OPEN_LIMIT: { limit: async ({ key }) => (keys.push(key), { success: allowed }) } });
+  assert.equal((await firstOpen(env, { now: Date.parse(RUSTORE_RELEASE_AT) - 1 })).status, 403);
+  assert.equal((await firstOpen(env, { headers: {} })).status, 400);
+  assert.equal((await firstOpen(env, { method: "GET" })).status, 405);
+  allowed = false;
+  assert.equal((await firstOpen(env)).status, 429);
+  allowed = true;
+  assert.equal((await firstOpen(env)).status, 204);
+  assert.deepEqual(keys, [IP, IP]);
+  assert.equal((await call(env, "/api/rustore/installs")).status, 401);
+  assert.equal((await installs(env)).downloads, 1);
+});
+
+test("rustore: the backup carries the aggregate and survives a missing table", async () => {
+  const env = makeEnv();
+  await firstOpen(env);
+  await backup(env, AFTER);
+  const read = () => JSON.parse(env.DOWNLOADS_BUCKET.puts.get("backups/downloads-2027-01-01.json")).rustoreFirstOpens;
+  assert.deepEqual(read(), [{ day: "2027-01-02", opens: 1 }]);
+  env.DB.raw.exec("DROP TABLE rustore_first_opens");
+  await backup(env, AFTER);
+  assert.equal(read(), null);
+});
+
+test("rustore: counted from the RuStore launch (31/12/2026 18:00 BRT), on BRT day 2026-12-31", async () => {
+  assert.equal(RUSTORE_RELEASE_AT, "2026-12-31T21:00:00Z");
+  assert.equal(RELEASE_AT, "2027-01-01T03:00:00Z");
+  const start = Date.parse(RUSTORE_RELEASE_AT);
+  const env = makeEnv();
+  assert.equal((await firstOpen(env, { now: start - 1 })).status, 403); // 17:59:59.999 BRT
+  assert.deepEqual(await installs(env), { downloads: 0, daily: [] });
+  assert.equal((await firstOpen(env, { now: start })).status, 204); // 18:00:00 BRT
+  assert.equal((await firstOpen(env, { now: RELEASE - 1 })).status, 204); // before the general release
+  assert.deepEqual(await installs(env), { downloads: 2, daily: [{ day: "2026-12-31", opens: 2 }] });
+  // the general release gate is unchanged: the macOS download is still closed before 01/01/2027 00:00 BRT
+  assert.equal((await call(env, "/macos", { now: start })).status, 403);
+  assert.equal((await (await call(env, "/api/public-totals", { now: start })).json()).released, false);
 });

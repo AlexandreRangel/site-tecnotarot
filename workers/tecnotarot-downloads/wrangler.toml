@@ -16,6 +16,15 @@ database_name = "tecnotarot-downloads"
 database_id = "f4cd9138-4e64-49bb-b20c-eb9c2f279743"
 migrations_dir = "migrations"
 
+# TA-333: slows down abuse of /api/rustore/first-open. Needs Wrangler 4.36+. namespace_id must be free in this account.
+[[ratelimits]]
+name = "FIRST_OPEN_LIMIT"
+namespace_id = "3331"
+
+  [ratelimits.simple]
+  limit = 20
+  period = 60
+
 [triggers]
 crons = ["15 3 * * *"] # 00:15 BRT
 

@@ -72,6 +72,18 @@ Success: `200`
 {"ok":true,"platforms":{"ios":0,"android":0,"macos":0,"windows":0},"total":0,"updatedAt":"2027-01-01T12:58:00.000Z"}
 ```
 
+### `POST /api/rustore/first-open` (called by the RuStore app)
+
+Header `X-Tecno-Tarot: first-open`, no body. `204` when counted, `403 {"error":"not_released"}` before the RuStore launch (`2026-12-31T21:00:00Z`, 31/12/2026 18:00 BRT; the general `RELEASE_AT` is unchanged), `400` without the header, `429` over the limit. Adds 1 to the BRT day in `rustore_first_opens`; nothing else about the request is stored.
+
+### `GET /api/rustore/installs`
+
+`Authorization: Bearer <ADMIN_TOKEN>`. All-time total for `lojas_coletores.py`. It is **not** part of `android` in `public-totals`: the dashboard adds each store once and posts the sum.
+
+```json
+{"downloads":2,"daily":[{"day":"2027-01-02","opens":2}]}
+```
+
 ### `GET /api/stats`
 
 `Authorization: Bearer <ADMIN_TOKEN>`. `?days=30` (default 30, max 3660) or `?from=YYYY-MM-DD&to=YYYY-MM-DD` (inclusive). Days are BRT.
