@@ -58,7 +58,7 @@
   "showcase": {
     "eyebrow": "ENJIN LANGSUNG DARI APLIKASI",
     "title": "Setiap kad ada kedalaman",
-    "subtitle": "Setiap kad dibina daripada lapisan berasingan. Gerakkan kursor atau jari di atasnya dan lihat kedalaman muncul. Bacaan dalam 30 bahasa.",
+    "subtitle": "Setiap kad dibina daripada lapisan berasingan. Gerakkan kursor atau jari di atasnya dan lihat kedalaman muncul. Bacaan dalam 32 bahasa.",
     "gyroEnable": "Aktifkan giroskop telefon",
     "gyroActive": "Giroskop aktif — condongkan telefon anda",
     "gyroHint": "Arahkan kursor atau seret mana-mana kad untuk merasai lapisan kedalamannya",
@@ -69,7 +69,7 @@
     "cardIncluded": "Dek 78 kad yang disertakan dalam aplikasi",
     "cardAlienTag": "Dek Pilihan",
     "cardAlienDesc": "Lapisan eksobotani dari Dek Alien",
-    "langsPhrase": "30 bahasa",
+    "langsPhrase": "32 bahasa",
     "langsColLanguage": "Bahasa",
     "langsColUsers": "Seluruh dunia"
   },
@@ -152,7 +152,7 @@
       },
       {
         "title": "Dek lengkap & bacaan penuh",
-        "body": "Baca tafsiran pelbagai lapisan untuk semua 78 kad dalam 30 bahasa."
+        "body": "Baca tafsiran pelbagai lapisan untuk semua 78 kad dalam 32 bahasa."
       },
       {
         "title": "100% luar talian & peribadi",
@@ -184,10 +184,10 @@
     "note": "Aplikasi percuma untuk iOS, Android, Mac dan Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot di seluruh dunia · 30 bahasa",
+    "openLabel": "Tecno Tarot di seluruh dunia · 32 bahasa",
     "close": "Tutup",
     "title": "Seluruh Dunia",
-    "launchNote": "Baru dilancarkan — jumlah lawatan terkumpul mengikut negara dan 30 bahasa kami akan dipaparkan di sini apabila pembaca tiba.",
+    "launchNote": "Baru dilancarkan — jumlah lawatan terkumpul mengikut negara dan 32 bahasa kami akan dipaparkan di sini apabila pembaca tiba.",
     "hint": "Pilih bahasa untuk sorot negara",
     "langsLabel": "Bahasa",
     "privacyNote": "Hanya jumlah terkumpul mengikut negara dan bahasa dipaparkan, tiada data peribadi, tiada alamat IP.",

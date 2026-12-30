@@ -82,7 +82,7 @@
 
   function loadDict(code) {
     if (dictCache[code]) return Promise.resolve(dictCache[code]);
-    return fetchJson("/i18n/" + encodeURIComponent(code) + ".json?v=20261226-mys96")
+    return fetchJson("/i18n/" + encodeURIComponent(code) + ".json?v=20261230-mys134")
       .then(function (d) { dictCache[code] = d || {}; return dictCache[code]; })
       .catch(function () { dictCache[code] = {}; return dictCache[code]; });
   }
@@ -113,7 +113,7 @@
 
   function populateLanguages() {
     if (!langSelect) return Promise.resolve();
-    return fetchJson("/i18n/languages.json").then(function (langs) {
+    return fetchJson("/i18n/languages.json?v=20261230-mys134").then(function (langs) {
       if (!Array.isArray(langs) || !langs.length) return;
       var current = langSelect.value;
       var frag = document.createDocumentFragment();

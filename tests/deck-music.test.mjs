@@ -395,9 +395,9 @@ test("reduced motion: a few quiet updates per second and no panel transition", a
   await ctx.close();
 });
 
-test("copy: labels in the 30 languages, exact English and Portuguese texts", () => {
+test("copy: labels in the 32 languages, exact English and Portuguese texts", () => {
   const languages = json("i18n/languages.json");
-  assert.equal(languages.length, 30);
+  assert.equal(languages.length, 32);
   const keys = ["tierUpcoming", "playGaia", "stopGaia", "playClassic", "stopClassic", "playChinese", "stopChinese"];
   const en = json("i18n/en.json");
   const pt = json("i18n/pt-BR.json");
@@ -417,7 +417,7 @@ test("copy: labels in the 30 languages, exact English and Portuguese texts", () 
     // Daily card: the two sentences are two blocks, one per line
     assert.ok(html.includes(`<span data-i18n="daily.subtitle">${d.daily.subtitle}</span> <span data-i18n="daily.subtitleAction">${d.daily.subtitleAction}</span>`), `${code}: daily subtitle`);
     for (const asset of ["css/style.css", "js/audio.js", "js/decks-catalog.js", "js/i18n.js", "js/main.js"]) {
-      const version = asset === "js/audio.js" || asset === "js/main.js" ? "20261229-mys129" : asset === "js/decks-catalog.js" ? "20261230-mys131" : asset === "js/i18n.js" ? "20261230-mys135" : "20261230-mys131c";
+      const version = asset === "js/audio.js" || asset === "js/main.js" ? "20261229-mys129" : "20261230-mys134";
       assert.ok(html.includes(`${asset}?v=${version}`), `${code}: ${asset} version`);
     }
   }

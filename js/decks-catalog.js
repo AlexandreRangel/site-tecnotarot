@@ -34,7 +34,9 @@ window.TecnoDecks = (() => {
   function carouselLang(lang) {
     const k = String(lang || "en").toLowerCase();
     if (CAROUSEL_LANGS.has(k)) return k;
-    if (k === "pt") return "pt-br";
+    // The 78 card names are spelled the same in both regional siblings (as in the app), so they share the baked images.
+    if (k === "pt" || k === "pt-pt") return "pt-br";
+    if (k === "es-es") return "es";
     return "en";
   }
 
@@ -86,7 +88,7 @@ window.TecnoDecks = (() => {
   function cardMarkup(deck, tier, lang, t) {
     const name = pickLoc(deck.name, lang);
     const tagline = pickLoc(deck.tagline, lang);
-    // Chinese deck: release date localized in all 30 languages via i18n (decks.chineseRelease); decks.json keeps the same texts as fallback.
+    // Chinese deck: release date localized in all 32 languages via i18n (decks.chineseRelease); decks.json keeps the same texts as fallback.
     const i18nRelease = tier === "upcoming" && deck.id === "chinese" ? t("decks.chineseRelease") : "";
     const releaseText = i18nRelease && i18nRelease !== "decks.chineseRelease" ? i18nRelease : pickLoc(deck.releaseDateText, lang);
     const badgeClass = tier === "included" ? "badge-gold" : tier === "released" ? "badge-paid" : "badge-upcoming";
@@ -367,7 +369,7 @@ window.TecnoDecks = (() => {
 
   async function init() {
     try {
-      const res = await fetch("/data/decks.json?v=20261229-mys128");
+      const res = await fetch("/data/decks.json?v=20261230-mys134");
       if (res.ok) catalog = await res.json();
     } catch {
       return;

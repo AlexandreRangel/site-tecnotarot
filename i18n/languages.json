@@ -14,8 +14,22 @@
     "status": "complete"
   },
   {
+    "code": "pt-PT",
+    "nativeName": "Português (Portugal)",
+    "flag": "🇵🇹",
+    "dir": "ltr",
+    "status": "complete"
+  },
+  {
     "code": "es",
     "nativeName": "Español",
+    "flag": "🇲🇽",
+    "dir": "ltr",
+    "status": "complete"
+  },
+  {
+    "code": "es-ES",
+    "nativeName": "Español (España)",
     "flag": "🇪🇸",
     "dir": "ltr",
     "status": "complete"
@@ -79,14 +93,14 @@
   {
     "code": "zh-Hant",
     "nativeName": "繁體中文",
-    "flag": "🇹🇼",
+    "flag": "🇭🇰",
     "dir": "ltr",
     "status": "complete"
   },
   {
     "code": "ar",
     "nativeName": "العربية",
-    "flag": "🇸🇦",
+    "flag": "🇪🇬",
     "dir": "rtl",
     "status": "complete"
   },

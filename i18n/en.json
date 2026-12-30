@@ -58,7 +58,7 @@
   "showcase": {
     "eyebrow": "LIVE ENGINE FROM THE APP",
     "title": "Every card has depth",
-    "subtitle": "Each card is built from separate layers. Move your cursor or finger across it and watch the depth appear. Readings in 30 languages.",
+    "subtitle": "Each card is built from separate layers. Move your cursor or finger across it and watch the depth appear. Readings in 32 languages.",
     "gyroEnable": "Enable phone gyroscope",
     "gyroActive": "Gyroscope active — tilt your phone",
     "gyroHint": "Hover or drag any card to feel its depth planes",
@@ -69,7 +69,7 @@
     "cardIncluded": "78-card deck included in the app",
     "cardAlienTag": "Optional Deck",
     "cardAlienDesc": "Exo-botanical layers from the Alien Deck",
-    "langsPhrase": "30 languages",
+    "langsPhrase": "32 languages",
     "langsColLanguage": "Language",
     "langsColUsers": "Around the world"
   },
@@ -152,7 +152,7 @@
       },
       {
         "title": "Complete decks & full readings",
-        "body": "Read the complete multi-level interpretation for all 78 cards across 30 languages."
+        "body": "Read the complete multi-level interpretation for all 78 cards across 32 languages."
       },
       {
         "title": "100% offline & private",
@@ -184,10 +184,10 @@
     "note": "Free app for iOS, Android, Mac and Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot around the world · 30 languages",
+    "openLabel": "Tecno Tarot around the world · 32 languages",
     "close": "Close",
     "title": "Around the World",
-    "launchNote": "Just launched — aggregated visits by country and across our 30 languages will appear here as readers arrive.",
+    "launchNote": "Just launched — aggregated visits by country and across our 32 languages will appear here as readers arrive.",
     "hint": "Choose a language to highlight countries",
     "langsLabel": "Languages",
     "privacyNote": "Showing only aggregated country and language totals, no personal data, no IP addresses.",

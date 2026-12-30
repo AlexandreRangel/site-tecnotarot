@@ -57,7 +57,7 @@ window.TecnoDailyDraw = (() => {
   async function loadFichaUi() {
     if (fichaUiCache) return fichaUiCache;
     if (!fichaUiPromise) {
-      fichaUiPromise = fetch("/data/ficha-ui.json?v=20261227-mys109b")
+      fichaUiPromise = fetch("/data/ficha-ui.json?v=20261230-mys134")
         .then((r) => (r.ok ? r.json() : {}))
         .then((data) => {
           fichaUiCache = data || {};

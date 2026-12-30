@@ -1,4 +1,4 @@
-// Runs the real js/main.js against the download links of the 30 built homepages, with a fake clock.
+// Runs the real js/main.js against the download links of the 32 built homepages, with a fake clock.
 import test, { mock } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -123,8 +123,8 @@ test("the site and the Worker share the launch instant", () => {
   assert.equal(main.match(/Date\.UTC\(2027/g).length, 1);
 });
 
-test("all 30 pages ship locked, with the macOS release link and the new main.js", () => {
-  assert.equal(languages.length, 30);
+test("all 32 pages ship locked, with the macOS release link and the new main.js", () => {
+  assert.equal(languages.length, 32);
   for (const { code } of languages) {
     const { buttons, cta, macos } = links(page(code));
     assert.equal(buttons.length, 4, code);

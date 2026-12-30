@@ -1,4 +1,4 @@
-// MYS-126: Aptoide privacy section is published in all 30 languages.
+// MYS-126: Aptoide privacy section is published in all 32 languages.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 const languages = JSON.parse(read("i18n/languages.json"));
-const expected = "ar cs da de el en es fi fr he hi hu id it ja ko ms nb nl pl pt-br ro ru sv th tr uk vi zh-hans zh-hant".split(" ");
+const expected = "ar cs da de el en es es-es fi fr he hi hu id it ja ko ms nb nl pl pt-br pt-pt ro ru sv th tr uk vi zh-hans zh-hant".split(" ");
 const legalFile = (code) => "i18n/legal/" + code + ".json";
 const pageFile = (code, kind = "privacy") => (code === "en" ? "" : code.toLowerCase() + "/") + kind + "/index.html";
 const mentions = /aptoide|appcoins/i;
@@ -63,7 +63,7 @@ function memoryBuild(enabled, options = {}) {
   };
 }
 
-test("MYS-126: all 30 languages store a complete Aptoide privacy section", () => {
+test("MYS-126: all 32 languages store a complete Aptoide privacy section", () => {
   assert.deepEqual(languages.map((l) => l.code.toLowerCase()).sort(), [...expected].sort());
   const keys = Object.keys(JSON.parse(read(legalFile("en"))).aptoide_section.content).sort();
   for (const { code } of languages) {
@@ -80,7 +80,8 @@ test("MYS-126: all 30 languages store a complete Aptoide privacy section", () =>
       } else assert.ok(typeof value === "string" && value.trim(), code + "." + key);
     }
     const text = JSON.stringify(t);
-    for (const term of ["Aptoide", "AppCoins", "Google Analytics", "LGPD", "GDPR"]) assert.ok(text.includes(term), code + " missing " + term);
+    for (const term of ["Aptoide", "AppCoins", "Google Analytics", "LGPD"]) assert.ok(text.includes(term), code + " missing " + term);
+    assert.match(text, code === "pt-PT" || code === "es-ES" ? /RGPD/ : /GDPR/, code);
     assert.match(t.altApp, /Aptoide/i, code);
     for (const ph of ["{aptoide}", "{appcoins}", "{google}"]) assert.ok(t.providers.includes(ph), code + " " + ph);
     assert.ok(t.rights.includes("{email}"), code);
@@ -89,10 +90,10 @@ test("MYS-126: all 30 languages store a complete Aptoide privacy section", () =>
       assert.ok(t.altPurchases.includes(JSON.parse(read(legalFile("ru"))).privacy.purchases.split(". ").find((s) => s.includes("RuStore Pay SDK"))), "Russian RuStore details preserved");
     } else assert.doesNotMatch(text, /rustore|рустор/i, code);
     assert.doesNotMatch(text, /generativ|генератив|rider[- ]waite|\bdolby\b/i, code);
-    if (code === "en" || code === "pt-BR") {
+    if (code === "en" || /^pt-/.test(code)) {
       assert.doesNotMatch(text, /\b(authorial|autoral|unique|único|única|first|primeiro|primeira|prediction|previsão|destiny|destino|pack|packs)\b/i, code);
     }
-    if (code === "pt-BR") assert.ok(!text.includes("—"), "no em dash in Portuguese");
+    if (/^pt-/.test(code)) assert.ok(!text.includes("—"), "no em dash in Portuguese");
   }
 });
 
@@ -109,7 +110,7 @@ test("MYS-126: switching the section off removes it from generated legal pages",
   }
 });
 
-test("MYS-126: published privacy policies in all 30 languages include the Aptoide section", () => {
+test("MYS-126: published privacy policies in all 32 languages include the Aptoide section", () => {
   assert.equal(committedEnabled, true, "Aptoide privacy section must be enabled");
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const built = memoryBuild(committedEnabled);
@@ -141,12 +142,12 @@ test("MYS-126: published privacy policies in all 30 languages include the Aptoid
     assert.doesNotMatch(html, /\{(aptoide|appcoins|google|email)\}/, code);
     if (code === "ru") assert.match(html, /RuStore/);
     else assert.doesNotMatch(html, /rustore|рустор/i, code);
-    if (code === "pt-BR") assert.ok(!html.includes("—"), "no em dash in Portuguese");
+    if (/^pt-/.test(code)) assert.ok(!html.includes("—"), "no em dash in Portuguese");
     assert.doesNotMatch(read(pageFile(code, "support")), mentions, code + " support");
   }
 });
 
-test("MYS-126: enabling the flag in memory renders the section in all 30 languages", () => {
+test("MYS-126: enabling the flag in memory renders the section in all 32 languages", () => {
   const enabled = memoryBuild(true, { resetLocaleFlags: true });
   const disabled = memoryBuild(false, { resetLocaleFlags: true });
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

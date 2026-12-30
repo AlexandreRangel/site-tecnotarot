@@ -1,4 +1,4 @@
-// Runs the real js/main.js against the store badges of the 30 built homepages, with a fake clock,
+// Runs the real js/main.js against the store badges of the 32 built homepages, with a fake clock,
 // and checks the visible status of each badge (label, data-status, style and sparkles).
 import test, { mock } from "node:test";
 import assert from "node:assert/strict";
@@ -17,11 +17,11 @@ const OTHERS = ["ios", "android", "windows"];
 const RUSTORE = "https://www.rustore.ru/catalog/app/org.quasecinema.tarot";
 const AVAILABLE = {
   ar: "متاح الآن!", cs: "Dostupné nyní!", da: "Tilgængelig nu!", de: "Jetzt verfügbar!",
-  el: "Διαθέσιμο τώρα!", en: "Available Now!", es: "¡Disponible ahora!", fi: "Saatavilla nyt!",
+  el: "Διαθέσιμο τώρα!", en: "Available Now!", es: "¡Disponible ahora!", "es-ES": "¡Ya disponible!", fi: "Saatavilla nyt!",
   fr: "Disponible dès maintenant !", he: "זמין עכשיו!", hi: "अब उपलब्ध है!", hu: "Már elérhető!",
   id: "Tersedia sekarang!", it: "Disponibile ora!", ja: "今すぐ利用できます！", ko: "지금 이용 가능!",
   ms: "Tersedia sekarang!", nb: "Tilgjengelig nå!", nl: "Nu beschikbaar!", pl: "Dostępne już teraz!",
-  "pt-BR": "Disponível agora!", ro: "Disponibil acum!", ru: "Уже доступно!", sv: "Tillgänglig nu!",
+  "pt-BR": "Disponível agora!", "pt-PT": "Já disponível!", ro: "Disponibil acum!", ru: "Уже доступно!", sv: "Tillgänglig nu!",
   th: "พร้อมใช้งานแล้ว!", tr: "Şimdi kullanılabilir!", uk: "Уже доступно!", vi: "Có sẵn ngay bây giờ!",
   "zh-Hans": "现已推出！", "zh-Hant": "現已推出！",
 };
@@ -172,8 +172,8 @@ function assertOthersComingSoon(site, code, href) {
 }
 
 // MYS-125: iOS uses the Apple App Store, disabled until Apple approves the app.
-test("iOS shows App Store and only the localized download text in all 30 languages", () => {
-  assert.equal(languages.length, 30);
+test("iOS shows App Store and only the localized download text in all 32 languages", () => {
+  assert.equal(languages.length, 32);
   const expected = {
   "ar": "تنزيل من App Store",
   "cs": "Stáhnout v App Store",
@@ -182,6 +182,7 @@ test("iOS shows App Store and only the localized download text in all 30 languag
   "el": "Λήψη στο App Store",
   "en": "Download on the App Store",
   "es": "Descargar en el App Store",
+  "es-ES": "Descargar en el App Store",
   "fi": "Lataa App Storesta",
   "fr": "Télécharger dans l'App Store",
   "he": "להורדה ב-App Store",
@@ -196,6 +197,7 @@ test("iOS shows App Store and only the localized download text in all 30 languag
   "nl": "Download in de App Store",
   "pl": "Pobierz w App Store",
   "pt-BR": "Baixar na App Store",
+  "pt-PT": "Descarregar na App Store",
   "ro": "Descărcați de pe App Store",
   "ru": "Загрузите в App Store",
   "sv": "Hämta i App Store",
@@ -269,7 +271,7 @@ test("only privacy policies expose Aptoide outside disabled content", () => {
   }
 });
 
-test("iOS stays coming soon with the waitlist at and after 2027-01-01T03:00:00Z in all 30 languages", async () => {
+test("iOS stays coming soon with the waitlist at and after 2027-01-01T03:00:00Z in all 32 languages", async () => {
   for (const { code } of languages) {
     for (const now of ["2026-12-29T12:00:00Z", "2026-12-31T21:00:00Z", "2027-01-01T02:59:59Z", "2027-01-01T03:00:00Z", "2027-01-01T03:00:01Z", "2027-06-01T00:00:00Z"]) {
       const site = await load({ now, code });

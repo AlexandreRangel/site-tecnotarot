@@ -1,9 +1,10 @@
-# Tecno Tarot Website i18n (30 Languages)
+# Tecno Tarot Website i18n (32 Languages)
 
-- `languages.json`: Master list of all 30 app languages (code, nativeName, flag, dir, status).
+- `languages.json`: Master list of all 32 app languages (code, nativeName, flag, dir, status).
 - `en.json`: Approved English source of truth.
 - `pt-BR.json`: Complete Portuguese (Brazil) translation.
-- `<locale>.json`: Remaining 28 locales (currently clean skeletons; the site automatically falls back to `en.json` for UI chrome while already showing **all 78 card titles and opening teasers in all 30 languages** from `data/showcase-titles.json` (the 3 showcase card titles per locale; readings are served one card at a time by the draw Worker)).
+- Regional variants, same codes and rules as the app: `pt-BR` (`/pt-br/`, every `pt-*` except Portugal), `pt-PT` (`/pt-pt/`), `es` (`/es/`, general Spanish, every `es-*` except Spain) and `es-ES` (`/es-es/`). Each one is its own text; `scripts/audit-i18n-seo.mjs` rejects copies and words of the sibling variant.
+- `<locale>.json`: Remaining 30 locales (currently clean skeletons; the site automatically falls back to `en.json` for UI chrome while already showing **all 78 card titles and opening teasers in all 32 languages** from `data/showcase-titles.json` (the 3 showcase card titles per locale; readings are served one card at a time by the draw Worker)).
 
 ## Running the 28-language translation pipeline on Alexandre's Mac
 
@@ -24,9 +25,9 @@ Pass 1 uses Claude Code CLI (`TRANSLATE_MODEL=opus` or Fable) and Pass 2 runs an
 
 ## Aptoide privacy section (active)
 
-Since 29/12/2026, all 30 languages publish the Aptoide privacy section from `i18n/legal/<lang>.json`, under `aptoide_section`, at the anchor `#aptoide-privacy`. The English and Portuguese pages have separate HTML sources, so `i18n/legal/en.json` and `i18n/legal/pt-BR.json` are used only for this section.
+Since 29/12/2026, all 32 languages publish the Aptoide privacy section from `i18n/legal/<lang>.json`, under `aptoide_section`, at the anchor `#aptoide-privacy`. The English and Portuguese pages have separate HTML sources, so `i18n/legal/en.json` and `i18n/legal/pt-BR.json` are used only for this section.
 
-`APTOIDE_PRIVACY_ENABLED = true` in `scripts/build-legal-pages.mjs` enables all 30 languages together. It also replaces the conflicting introductory, data-collection, purchase and metadata text. After editing the translations, run `node scripts/build-legal-pages.mjs`. The per-language `enabled` field remains `false` because the central switch controls activation; setting a language's field to `true` would also enable that language on its own. To deactivate, change the central switch to `false` and rebuild.
+`APTOIDE_PRIVACY_ENABLED = true` in `scripts/build-legal-pages.mjs` enables all 32 languages together. It also replaces the conflicting introductory, data-collection, purchase and metadata text. After editing the translations, run `node scripts/build-legal-pages.mjs`. The per-language `enabled` field remains `false` because the central switch controls activation; setting a language's field to `true` would also enable that language on its own. To deactivate, change the central switch to `false` and rebuild.
 
 This affects only the privacy policies. The iOS button on the home pages remains App Store, and the Aptoide note in its popup remains disabled (`_disabled_ios_aptoide`).
 

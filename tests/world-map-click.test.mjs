@@ -182,8 +182,8 @@ for (const mobile of [false, true]) {
     await page.waitForTimeout(560);
     let s = await state(page);
     assert.equal(s.pinned, "pt-BR");
-    assert.equal(s.labels, 6);
-    assert.ok(s.active >= 6);
+    assert.equal(s.labels, 5);
+    assert.ok(s.active >= 5);
     assert.equal(await pill.getAttribute("aria-pressed"), "true");
 
     await page.locator("#world-map-wrap").scrollIntoViewIfNeeded();

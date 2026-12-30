@@ -27,16 +27,18 @@ const SHY = /\u00AD/g;
 const NO_HYPHENS = ["ja", "zh-Hans", "zh-Hant", "ko", "th", "ar", "he", "hi", "vi"];
 const HYPHENATION = json("scripts/history-hyphenation.json");
 // Length of the condensed five paragraphs, about 15% shorter than the earlier text
-const CHARS = { en: 1921, "pt-BR": 1912, es: 2011, fr: 2050, de: 2091, it: 1957, nl: 2132, ru: 1920, ja: 896, ko: 996, "zh-Hans": 659, "zh-Hant": 782, ar: 1642, tr: 1840, pl: 1931, cs: 1814, da: 1939, el: 2077, fi: 2002, he: 1490, hi: 1909, hu: 1866, id: 2066, ms: 2084, nb: 1908, ro: 2043, sv: 1952, th: 1777, uk: 1881, vi: 1937 };
+const CHARS = { en: 1921, "pt-BR": 1912, "pt-PT": 1957, es: 2002, "es-ES": 1989, fr: 2050, de: 2091, it: 1957, nl: 2132, ru: 1920, ja: 896, ko: 996, "zh-Hans": 659, "zh-Hant": 782, ar: 1642, tr: 1840, pl: 1931, cs: 1814, da: 1939, el: 2077, fi: 2002, he: 1490, hi: 1909, hu: 1866, id: 2066, ms: 2084, nb: 1908, ro: 2043, sv: 1952, th: 1777, uk: 1881, vi: 1937 };
 const LINK_LABELS = {
   "en": "Pamela Colman Smith history",
   "pt-BR": "História de Pamela Colman Smith",
+  "pt-PT": "História de Pamela Colman Smith",
   "ar": "قصة باميلا كولمان سميث",
   "cs": "Příběh Pamely Colman Smith",
   "da": "Pamela Colman Smiths historie",
   "de": "Die Geschichte von Pamela Colman Smith",
   "el": "Η ιστορία της Pamela Colman Smith",
   "es": "Historia de Pamela Colman Smith",
+  "es-ES": "Historia de Pamela Colman Smith",
   "fi": "Pamela Colman Smithin tarina",
   "fr": "L’histoire de Pamela Colman Smith",
   "he": "הסיפור של Pamela Colman Smith",
@@ -95,8 +97,8 @@ async function open(path, opts = DESKTOP) {
 const isOpen = (page) => page.evaluate(() => !document.getElementById("history-modal").hidden);
 const focused = (page) => page.evaluate(() => document.activeElement.className);
 
-test("copy: complete and translated in the 30 languages, without forbidden terms", () => {
-  assert.equal(languages.length, 30);
+test("copy: complete and translated in the 32 languages, without forbidden terms", () => {
+  assert.equal(languages.length, 32);
   // The forbidden words of the brand guide and their equivalents (first, unique, prediction, destiny).
   const EQUIVALENTS = {
     ar: /الأول[ىي]?(?!\p{L})|لأول|فريد|تنبؤ|مصير/u, cs: /první|poprvé|jedinečn|unikátn|předpově|osud/i, da: /(?<!\p{L})første|unik|forudsig|skæbne/iu,
@@ -105,7 +107,7 @@ test("copy: complete and translated in the 30 languages, without forbidden terms
     he: /ראשונ|ראשון|ייחודי|תחזית|ניבוי|גורל/, hi: /पहल[ीाे](?!\p{L})|प्रथम|अनोख|अद्वितीय|भविष्यवाणी|नियति|भाग्य/u, hu: /(?<!\p{L})első|először|egyedi|egyedülálló|jóslat|előrejelz|végzet|(?<!\p{L})sors/iu,
     id: /pertama|unik|ramalan|prediksi|takdir/i, it: /(?<!\p{L})prim[aoei](?!\p{L})|unic[oa]|previsione|destino/iu, ja: /最初|初めて|第一|唯一|独自|ユニーク|予言|予測|運命/,
     ko: /처음|최초|첫|유일|독특|고유|예언|예측|운명/, ms: /pertama|unik|ramalan|takdir/i, nb: /(?<!\p{L})første|unik|spådom|forutsig|skjebne/iu,
-    nl: /(?<!\p{L})eerst(e)?(?!\p{L})|uniek|voorspel|(?<!\p{L})lot(?!\p{L})/iu, pl: /pierwsz|unikaln|wyjątkow|przepowied|przeznacz/i, "pt-BR": /\b(primeir|únic|previs|destino|autoral)/i,
+    nl: /(?<!\p{L})eerst(e)?(?!\p{L})|uniek|voorspel|(?<!\p{L})lot(?!\p{L})/iu, pl: /pierwsz|unikaln|wyjątkow|przepowied|przeznacz/i, "pt-BR": /\b(primeir|únic|previs|destino|autoral)/i, "pt-PT": /\b(primeir|únic|previs|destino|autoral)/i, "es-ES": /primer|únic|predicci|destino/i,
     ro: /(?<!\p{L})prim(a|ul|ele|ii)(?!\p{L})|unic|predicți|destin(?!\p{L})/iu, ru: /перв(ый|ая|ое|ые|ого|ой|ым)|впервые|уникальн|предсказ|судьб/i, sv: /(?<!\p{L})först|unik|förutsäg|(?<!\p{L})öde/iu,
     th: /แรก(?!บันดาล)|เอกลักษณ์|ทำนาย|พยากรณ์|โชคชะตา|พรหมลิขิต/, tr: /(?<!\p{L})ilk(?!\p{L})|benzersiz|eşsiz|kehanet|kader/iu, uk: /перш(ий|а|е|і|ого|ої)|вперше|унікальн|передбач|дол(я|ю|і)(?!\p{L})/iu,
     vi: /đầu tiên|lần đầu|độc đáo|duy nhất|dự đoán|tiên đoán|định mệnh|số phận/i, "zh-Hans": /第一|首次|首个|独特|唯一|预测|预言|命运/, "zh-Hant": /第一|首次|首個|獨特|唯一|預測|預言|命運/
@@ -128,7 +130,7 @@ test("copy: complete and translated in the 30 languages, without forbidden terms
     if (code !== "en") {
       for (const k of KEYS.slice(0, 9)) assert.notEqual(h[k], en[k], `${code}.${k} is still in English`);
       assert.doesNotMatch(KEYS.slice(0, 9).map((k) => h[k]).join(" "), /\b(the deck|artist who|Queen of|Minor Arcana|Golden Dawn|between)\b/i, `${code}: English left`);
-      if (code !== "pt-BR") assert.doesNotMatch(text, /ção\b|ções\b|baralho|\btarô\b/i, `${code}: Portuguese left`);
+      if (!/^pt-/.test(code)) assert.doesNotMatch(text, /ção\b|ções\b|baralho|\btarô\b/i, `${code}: Portuguese left`);
     }
     assert.ok(!seen.has(h.p1), `${code} repeats ${seen.get(h.p1)}`);
     seen.set(h.p1, code);
@@ -176,7 +178,7 @@ test("static pages: the popup is pre-rendered in each language, closed and witho
   }
 });
 
-test("30 languages: one link, only in the Pamela card, right below its text; the popup fits and shows that language", async () => {
+test("32 languages: one link, only in the Pamela card, right below its text; the popup fits and shows that language", async () => {
   const check = async ({ code, dir }) => {
     const { ctx, page, errors } = await open(pathOf(code), PHONE);
     const h = json(`i18n/${code}.json`).pamelaHistory;

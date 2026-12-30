@@ -58,7 +58,7 @@
   "showcase": {
     "eyebrow": "TRỰC TIẾP TỪ ỨNG DỤNG",
     "title": "Mỗi lá bài đều có chiều sâu",
-    "subtitle": "Mỗi lá bài được tạo từ các lớp riêng biệt. Di chuyển con trỏ hoặc ngón tay để thấy chiều sâu xuất hiện. Diễn giải bằng 30 ngôn ngữ.",
+    "subtitle": "Mỗi lá bài được tạo từ các lớp riêng biệt. Di chuyển con trỏ hoặc ngón tay để thấy chiều sâu xuất hiện. Diễn giải bằng 32 ngôn ngữ.",
     "gyroEnable": "Bật cảm biến con quay điện thoại",
     "gyroActive": "Đã bật cảm biến — hãy nghiêng điện thoại",
     "gyroHint": "Rê chuột hoặc kéo lá bài để cảm nhận các lớp chiều sâu",
@@ -69,7 +69,7 @@
     "cardIncluded": "Bộ bài 78 lá kèm trong ứng dụng",
     "cardAlienTag": "Bộ bài tùy chọn",
     "cardAlienDesc": "Các lớp thực vật ngoài hành tinh từ Bộ bài Alien",
-    "langsPhrase": "30 ngôn ngữ",
+    "langsPhrase": "32 ngôn ngữ",
     "langsColLanguage": "Ngôn ngữ",
     "langsColUsers": "Khắp thế giới"
   },
@@ -152,7 +152,7 @@
       },
       {
         "title": "Bộ bài đầy đủ & diễn giải đa tầng",
-        "body": "Đọc diễn giải nhiều tầng ý nghĩa cho cả 78 lá bài, bằng 30 ngôn ngữ."
+        "body": "Đọc diễn giải nhiều tầng ý nghĩa cho cả 78 lá bài, bằng 32 ngôn ngữ."
       },
       {
         "title": "100% ngoại tuyến & riêng tư",
@@ -184,10 +184,10 @@
     "note": "Ứng dụng miễn phí cho iOS, Android, Mac và Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot khắp thế giới · 30 ngôn ngữ",
+    "openLabel": "Tecno Tarot khắp thế giới · 32 ngôn ngữ",
     "close": "Đóng",
     "title": "Vòng quanh thế giới",
-    "launchNote": "Vừa ra mắt — số lượt truy cập tổng hợp theo quốc gia và 30 ngôn ngữ sẽ hiển thị tại đây khi người đọc ghé thăm.",
+    "launchNote": "Vừa ra mắt — số lượt truy cập tổng hợp theo quốc gia và 32 ngôn ngữ sẽ hiển thị tại đây khi người đọc ghé thăm.",
     "hint": "Chọn ngôn ngữ để làm nổi bật quốc gia",
     "langsLabel": "Ngôn ngữ",
     "privacyNote": "Chỉ hiển thị tổng số theo quốc gia và ngôn ngữ, không lưu dữ liệu cá nhân, không địa chỉ IP.",

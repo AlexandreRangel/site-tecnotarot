@@ -3,10 +3,10 @@
  * Build localized Privacy + Support pages (MYS-75, 23/12/2026).
  * - /privacy/ and /support/ are the EN pages (English only, EN/PT-BR links to the matching pages); only hreflang links are added.
  * - PT-BR gets /pt-br/privacy/ and /pt-br/support/, built verbatim from i18n/legal/pt-BR.<kind>.html.
- * - The other 28 locales get /<lang>/privacy/ and /<lang>/support/ from i18n/legal/<lang>.json.
+ * - The other 30 locales get /<lang>/privacy/ and /<lang>/support/ from i18n/legal/<lang>.json.
  * Idempotent. Called by scripts/build-i18n-pages.mjs.
  *
- * Aptoide privacy section: active in all 30 languages since 29/12/2026, from i18n/legal/<lang>.json ("aptoide_section").
+ * Aptoide privacy section: active in all 32 languages since 29/12/2026, from i18n/legal/<lang>.json ("aptoide_section").
  * The central switch APTOIDE_PRIVACY_ENABLED below applies to every language and takes precedence when true.
  * After editing translations, run 'node scripts/build-legal-pages.mjs'.
  * To deactivate: change the central switch to false (with every language's own block "enabled" set to false) and rebuild.
@@ -21,7 +21,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://tecnotarot.com";
 const languages = JSON.parse(readFileSync(resolve(ROOT, "i18n/languages.json"), "utf8"));
 
-const OG_LOCALES = { en: "en_US", "pt-BR": "pt_BR", es: "es_ES", fr: "fr_FR", de: "de_DE", it: "it_IT", nl: "nl_NL", ru: "ru_RU", ja: "ja_JP", ko: "ko_KR", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW", ar: "ar_SA", tr: "tr_TR", pl: "pl_PL", cs: "cs_CZ", da: "da_DK", el: "el_GR", fi: "fi_FI", he: "he_IL", hi: "hi_IN", hu: "hu_HU", id: "id_ID", ms: "ms_MY", nb: "nb_NO", ro: "ro_RO", sv: "sv_SE", th: "th_TH", uk: "uk_UA", vi: "vi_VN" };
+const OG_LOCALES = { en: "en_US", "pt-BR": "pt_BR", "pt-PT": "pt_PT", es: "es_LA", "es-ES": "es_ES", fr: "fr_FR", de: "de_DE", it: "it_IT", nl: "nl_NL", ru: "ru_RU", ja: "ja_JP", ko: "ko_KR", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW", ar: "ar_SA", tr: "tr_TR", pl: "pl_PL", cs: "cs_CZ", da: "da_DK", el: "el_GR", fi: "fi_FI", he: "he_IL", hi: "hi_IN", hu: "hu_HU", id: "id_ID", ms: "ms_MY", nb: "nb_NO", ro: "ro_RO", sv: "sv_SE", th: "th_TH", uk: "uk_UA", vi: "vi_VN" };
 
 const slug = (code) => (code === "en" ? "" : code.toLowerCase());
 function legalPath(code, kind) {
@@ -37,7 +37,7 @@ function hreflangBlock(kind, indent = "  ") {
   ].join("\n");
 }
 
-// Aptoide privacy section is published in all 30 languages, approved by Alexandre on 29/12/2026.
+// Aptoide privacy section is published in all 32 languages, approved by Alexandre on 29/12/2026.
 const APTOIDE_PRIVACY_ENABLED = true;
 
 const KINDS = ["privacy", "support"];
@@ -135,7 +135,7 @@ function renderPage(kind, lang) {
     .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">\n${hreflangBlock(kind)}`)
     .replace(/\n  <meta (?:property="og:|name="twitter:)[^>]*>/g, "")
     .replace(/href="\.\.\/(assets|css)\//g, 'href="/$1/')
-    .replace(/href="\/css\/style\.css(?:\?v=[^"]*)?"/, 'href="/css/style.css?v=20261230-mys131c"')
+    .replace(/href="\/css\/style\.css(?:\?v=[^"]*)?"/, 'href="/css/style.css?v=20261230-mys134"')
     .replace(/<\/head>/, `  <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tecno Tarot">
   <meta property="og:url" content="${url}">

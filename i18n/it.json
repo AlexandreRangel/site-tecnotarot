@@ -58,7 +58,7 @@
   "showcase": {
     "eyebrow": "MOTORE DAL VIVO DELL'APP",
     "title": "Ogni carta ha profondità",
-    "subtitle": "Ogni carta è composta da livelli separati. Muovi il cursore o il dito sopra e osserva la profondità emergere. Letture in 30 lingue.",
+    "subtitle": "Ogni carta è composta da livelli separati. Muovi il cursore o il dito sopra e osserva la profondità emergere. Letture in 32 lingue.",
     "gyroEnable": "Attiva il giroscopio del telefono",
     "gyroActive": "Giroscopio attivo — inclina il telefono",
     "gyroHint": "Sposta il cursore o trascina una carta per percepire i piani di profondità",
@@ -69,7 +69,7 @@
     "cardIncluded": "Mazzo di 78 carte incluso nell'app",
     "cardAlienTag": "Mazzo opzionale",
     "cardAlienDesc": "Livelli esobotanici dal Mazzo Alieno",
-    "langsPhrase": "30 lingue",
+    "langsPhrase": "32 lingue",
     "langsColLanguage": "Lingua",
     "langsColUsers": "Nel mondo"
   },
@@ -152,7 +152,7 @@
       },
       {
         "title": "Mazzi completi e letture integrali",
-        "body": "Leggi l'interpretazione completa e multilivello di tutte le 78 carte, in 30 lingue."
+        "body": "Leggi l'interpretazione completa e multilivello di tutte le 78 carte, in 32 lingue."
       },
       {
         "title": "100% offline e privato",
@@ -184,10 +184,10 @@
     "note": "App gratuita per iOS, Android, Mac e Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot nel mondo · 30 lingue",
+    "openLabel": "Tecno Tarot nel mondo · 32 lingue",
     "close": "Chiudi",
     "title": "Intorno al mondo",
-    "launchNote": "Appena lanciato — le visite aggregate per paese e per ciascuna delle nostre 30 lingue appariranno qui man mano che arrivano i lettori.",
+    "launchNote": "Appena lanciato — le visite aggregate per paese e per ciascuna delle nostre 32 lingue appariranno qui man mano che arrivano i lettori.",
     "hint": "Scegli una lingua per evidenziare i paesi",
     "langsLabel": "Lingue",
     "privacyNote": "Mostriamo solo totali aggregati per paese e lingua, nessun dato personale, nessun indirizzo IP.",

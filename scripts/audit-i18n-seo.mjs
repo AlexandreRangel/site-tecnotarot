@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Automated SEO & i18n Integrity Audit across all 30 locales, 30 HTML files, and sitemap.xml
+ * Automated SEO & i18n Integrity Audit across all 32 locales, 32 HTML files, and sitemap.xml
  */
 import { readFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
@@ -23,6 +23,9 @@ function collectKeys(obj, prefix = "", out = []) {
   return out;
 }
 
+const isPt = (code) => code === "pt-BR" || code === "pt-PT";
+// Regional siblings must be their own text, never a copy of each other.
+const REGIONAL_PAIRS = [["pt-BR", "pt-PT"], ["es", "es-ES"]];
 const enKeys = collectKeys(enDict);
 const errors = [];
 const titlesSeen = new Map();
@@ -30,7 +33,7 @@ const descsSeen = new Map();
 
 const FORBIDDEN_EN_PT = /\b(authorial|autoral|unique|único|única|first|primeiro|primeira|prediction|previsão|previsões|destiny|destino|rider[- ]waite|pack|packs|dolby|vj xorume)\b/gi;
 // Requested heading above the Chinese deck: only this exact text, in this exact key, may say "First"/"Primeiro".
-const FIRST_HEADING = { en: "First Additional Deck", "pt-BR": "Primeiro Baralho Adicional" };
+const FIRST_HEADING = { en: "First Additional Deck", "pt-BR": "Primeiro Baralho Adicional", "pt-PT": "Primeiro Baralho Adicional" };
 // Music is never described as generated, in any language.
 const GENERATIVE_ALL = /generat|gerativ|génér|gener(?:ad|ar|iert|ier|oitu)|генератив|генер[иу]|生成|생성|genererad|genereret|generert|gegenereerd/i;
 const BRAND_FORBIDDEN_ALL = /\b(rider[- ]waite|dolby|vj xorume)\b/gi;
@@ -52,7 +55,7 @@ for (const lang of languages) {
   if (dict.decks?.tierUpcoming === FIRST_HEADING[lang.code]) dict.decks.tierUpcoming = "";
   // "First name" is the standard form-field label (waitlist), not a marketing claim; exempt only that phrase.
   const rawText = JSON.stringify(dict).replace(/\bfirst([- ])name\b/gi, "given$1name");
-  if (lang.code === "en" || lang.code === "pt-BR") {
+  if (lang.code === "en" || isPt(lang.code)) {
     const m = rawText.match(FORBIDDEN_EN_PT);
     if (m) errors.push(`[${lang.code}] Forbidden word(s): ${[...new Set(m)].join(", ")}`);
   } else {
@@ -112,9 +115,9 @@ for (const deck of [...(decksJson.tiers.included || []), ...(decksJson.tiers.upc
       const text = deck[field]?.[lang.code];
       if (!text) { errors.push(`decks.json: ${deck.id}.${field} missing [${lang.code}]`); continue; }
       if (GENERATIVE_ALL.test(text)) errors.push(`decks.json: ${deck.id}.${field} [${lang.code}] describes generated content: ${text}`);
-      if (BRAND_FORBIDDEN_ALL.test(text) || ((lang.code === "en" || lang.code === "pt-BR") && FORBIDDEN_EN_PT.test(text))) errors.push(`decks.json: ${deck.id}.${field} [${lang.code}] forbidden word: ${text}`);
+      if (BRAND_FORBIDDEN_ALL.test(text) || ((lang.code === "en" || isPt(lang.code)) && FORBIDDEN_EN_PT.test(text))) errors.push(`decks.json: ${deck.id}.${field} [${lang.code}] forbidden word: ${text}`);
       BRAND_FORBIDDEN_ALL.lastIndex = FORBIDDEN_EN_PT.lastIndex = 0;
-      if (lang.code === "pt-BR" && text.includes("—")) errors.push(`decks.json: ${deck.id}.${field} [pt-BR] em-dash`);
+      if (isPt(lang.code) && text.includes("—")) errors.push(`decks.json: ${deck.id}.${field} [${lang.code}] em-dash`);
     }
   }
 }
@@ -122,7 +125,7 @@ for (const lang of languages) {
   const { sound, decks } = JSON.parse(readFileSync(resolve(ROOT, `i18n/${lang.code}.json`), "utf8"));
   for (const text of [sound.playLive, sound.stopLive, ...Object.entries(decks).filter(([k]) => /^(play|stop)[A-Z]/.test(k)).map(([, v]) => v)]) {
     if (GENERATIVE_ALL.test(text)) errors.push(`[${lang.code}] Music label describes generated content: ${text}`);
-    if (lang.code === "pt-BR" && text.includes("—")) errors.push(`[pt-BR] em-dash in music label: ${text}`);
+    if (isPt(lang.code) && text.includes("—")) errors.push(`[${lang.code}] em-dash in music label: ${text}`);
   }
 }
 
@@ -134,7 +137,29 @@ for (const lang of languages) {
     if (GENERATIVE_ALL.test(text)) errors.push(`[${lang.code}] pamelaHistory.${key} describes generated content`);
     if (/cc0/i.test(text)) errors.push(`[${lang.code}] pamelaHistory.${key} mentions CC0`);
     if (/https?:|www\./i.test(text)) errors.push(`[${lang.code}] pamelaHistory.${key} has an external link`);
-    if (lang.code === "pt-BR" && text.includes("—")) errors.push(`[pt-BR] em-dash in pamelaHistory.${key}`);
+    if (isPt(lang.code) && text.includes("—")) errors.push(`[${lang.code}] em-dash in pamelaHistory.${key}`);
+  }
+}
+
+for (const [a, b] of REGIONAL_PAIRS) {
+  const flat = (o, p = "", out = {}) => { for (const [k, v] of Object.entries(o)) { if (v && typeof v === "object") flat(v, `${p}${k}.`, out); else out[p + k] = v; } return out; };
+  const [da, db] = [a, b].map((c) => flat(JSON.parse(readFileSync(resolve(ROOT, `i18n/${c}.json`), "utf8"))));
+  const long = Object.keys(da).filter((k) => typeof da[k] === "string" && da[k].length > 60);
+  const same = long.filter((k) => da[k] === db[k]);
+  if (same.length > long.length * 0.2) errors.push(`[${b}] looks copied from [${a}]: ${same.length} of ${long.length} long texts are identical: ${same.join(", ")}`);
+}
+const PT_BR_ONLY = /\b(aplicativos?|celular(?:es)?|baix(?:ar|e|ou)|tarô|você|tela|trilha sonora|assinatura|usuários?)\b/i;
+const PT_PT_ONLY = /\b(telemóve(?:l|is)|ecrãs?|descarrega\w*|subscriç\w+|utilizador\w*|banda sonora)\b/i;
+const ES_ES_ONLY = /\b(móvil(?:es)?|ordenador(?:es)?|barajas?|vosotros)\b/i;
+const ES_419_ONLY = /\b(mazos?|computadoras?|celular(?:es)?)\b/i;
+for (const [code, re] of [["pt-PT", PT_BR_ONLY], ["pt-BR", PT_PT_ONLY], ["es", ES_ES_ONLY], ["es-ES", ES_419_ONLY]]) {
+  const files = [`i18n/${code}.json`, `i18n/legal/${code}.json`].map((f) => resolve(ROOT, f)).filter(existsSync);
+  for (const f of files) {
+    const m = readFileSync(f, "utf8").replace(/<[^>]+>/g, " ").match(new RegExp(re.source, "gi"));
+    if (m) errors.push(`[${code}] Word(s) of the sibling variant in ${f.slice(ROOT.length + 1)}: ${[...new Set(m)].join(", ")}`);
+  }
+  for (const deck of Object.values(decksJson.tiers).flat()) for (const field of ["name", "tagline", "releaseDateText"]) {
+    if (re.test(deck[field]?.[code] || "")) errors.push(`decks.json: ${deck.id}.${field} [${code}] uses the sibling variant: ${deck[field][code]}`);
   }
 }
 
@@ -196,7 +221,7 @@ for (const lang of languages) {
 }
 
 // ---- MYS-85 checks: crawlable language links, single <h1>, OpenGraph/Twitter, pure language on legal pages, sitemap lastmod ----
-const OG_LOCALES_AUDIT = { en: "en_US", "pt-BR": "pt_BR", es: "es_ES", fr: "fr_FR", de: "de_DE", it: "it_IT", nl: "nl_NL", ru: "ru_RU", ja: "ja_JP", ko: "ko_KR", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW", ar: "ar_SA", tr: "tr_TR", pl: "pl_PL", cs: "cs_CZ", da: "da_DK", el: "el_GR", fi: "fi_FI", he: "he_IL", hi: "hi_IN", hu: "hu_HU", id: "id_ID", ms: "ms_MY", nb: "nb_NO", ro: "ro_RO", sv: "sv_SE", th: "th_TH", uk: "uk_UA", vi: "vi_VN" };
+const OG_LOCALES_AUDIT = { en: "en_US", "pt-BR": "pt_BR", "pt-PT": "pt_PT", es: "es_LA", "es-ES": "es_ES", fr: "fr_FR", de: "de_DE", it: "it_IT", nl: "nl_NL", ru: "ru_RU", ja: "ja_JP", ko: "ko_KR", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW", ar: "ar_SA", tr: "tr_TR", pl: "pl_PL", cs: "cs_CZ", da: "da_DK", el: "el_GR", fi: "fi_FI", he: "he_IL", hi: "hi_IN", hu: "hu_HU", id: "id_ID", ms: "ms_MY", nb: "nb_NO", ro: "ro_RO", sv: "sv_SE", th: "th_TH", uk: "uk_UA", vi: "vi_VN" };
 const homeHref = (code) => (code === "en" ? "/" : `/${legalSlug(code)}/`);
 const homeFile = (code) => (code === "en" ? resolve(ROOT, "index.html") : resolve(ROOT, legalSlug(code), "index.html"));
 const legalFile = (code, kind) => resolve(ROOT, "." + legalPath(code, kind), "index.html");
@@ -255,8 +280,8 @@ for (const kind of ["privacy", "support"]) {
     const body = html.slice(html.indexOf("<body")).replace(/<script[\s\S]*?<\/script>/g, " ");
     const text = body.replace(/<[^>]+>/g, " ");
     if (lang.code === "en" && PT_MARKERS.test(body)) errors.push(`[${label}] Portuguese text/markup mixed into the English page`);
-    if (lang.code === "pt-BR" && EN_MARKERS.test(text)) errors.push(`[${label}] English text mixed into the PT-BR page`);
-    if (lang.code !== "en" && lang.code !== "pt-BR" && (PT_MARKERS.test(body) || EN_MARKERS.test(text))) errors.push(`[${label}] English/Portuguese leftovers`);
+    if (isPt(lang.code) && EN_MARKERS.test(text)) errors.push(`[${label}] English text mixed into the Portuguese page`);
+    if (lang.code !== "en" && !isPt(lang.code) && (PT_MARKERS.test(body) || EN_MARKERS.test(text))) errors.push(`[${label}] English/Portuguese leftovers`);
     if (/<button\b/.test(body)) errors.push(`[${label}] Language switch uses <button> instead of <a href>`);
     for (const [code, href] of [["en", legalPath("en", kind)], ["pt-BR", legalPath("pt-BR", kind)]]) {
       if (!new RegExp(`<a\\b[^>]*href="${href}"[^>]*hreflang="${code}"`).test(body)) errors.push(`[${label}] Missing <a href="${href}"> language link (${code})`);

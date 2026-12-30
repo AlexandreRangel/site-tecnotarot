@@ -34,6 +34,11 @@
   "3": "La Emperatriz",
   "17": "La Estrella"
  },
+ "es-ES": {
+  "0": "El Loco",
+  "3": "La Emperatriz",
+  "17": "La Estrella"
+ },
  "fi": {
   "0": "Narri",
   "3": "Keisarinna",
@@ -100,6 +105,11 @@
   "17": "Gwiazda"
  },
  "pt-BR": {
+  "0": "O Louco",
+  "3": "A Imperatriz",
+  "17": "A Estrela"
+ },
+ "pt-PT": {
   "0": "O Louco",
   "3": "A Imperatriz",
   "17": "A Estrela"

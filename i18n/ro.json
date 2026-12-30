@@ -58,7 +58,7 @@
   "showcase": {
     "eyebrow": "MOTOR LIVE DIN APLICAȚIE",
     "title": "Fiecare carte are profunzime",
-    "subtitle": "Fiecare carte este compusă din straturi separate. Mișcă cursorul sau degetul peste ea și privește cum apare profunzimea. Lecturi în 30 de limbi.",
+    "subtitle": "Fiecare carte este compusă din straturi separate. Mișcă cursorul sau degetul peste ea și privește cum apare profunzimea. Lecturi în 32 de limbi.",
     "gyroEnable": "Activează giroscopul telefonului",
     "gyroActive": "Giroscop activ — înclină telefonul",
     "gyroHint": "Treci cu cursorul sau trage orice carte pentru a simți planurile de profunzime",
@@ -69,7 +69,7 @@
     "cardIncluded": "Set de 78 de cărți inclus în aplicație",
     "cardAlienTag": "Set opțional",
     "cardAlienDesc": "Straturi exo-botanice din setul Alien",
-    "langsPhrase": "30 de limbi",
+    "langsPhrase": "32 de limbi",
     "langsColLanguage": "Limbă",
     "langsColUsers": "În lume"
   },
@@ -152,7 +152,7 @@
       },
       {
         "title": "Seturi complete & interpretări detaliate",
-        "body": "Citește interpretarea completă, pe mai multe niveluri, pentru toate cele 78 de cărți, în 30 de limbi."
+        "body": "Citește interpretarea completă, pe mai multe niveluri, pentru toate cele 78 de cărți, în 32 de limbi."
       },
       {
         "title": "100% offline & privat",
@@ -184,10 +184,10 @@
     "note": "Aplicație gratuită pentru iOS, Android, Mac și Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot în lume · 30 de limbi",
+    "openLabel": "Tecno Tarot în lume · 32 de limbi",
     "close": "Închide",
     "title": "În jurul lumii",
-    "launchNote": "Tocmai lansat — vizitele agregate pe țări și în cele 30 de limbi vor apărea aici pe măsură ce sosesc cititorii.",
+    "launchNote": "Tocmai lansat — vizitele agregate pe țări și în cele 32 de limbi vor apărea aici pe măsură ce sosesc cititorii.",
     "hint": "Alege o limbă pentru a evidenția țările",
     "langsLabel": "Limbi",
     "privacyNote": "Se afișează doar totaluri agregate pe țări și limbi, fără date personale, fără adrese IP.",

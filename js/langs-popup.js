@@ -1,11 +1,13 @@
-// Showcase subtitle: "30 languages" (localized) becomes a dotted-underline trigger that opens a
-// popup on hover, keyboard focus or tap/click. It always lists all 30 supported languages with flags,
+// Showcase subtitle: "32 languages" (localized) becomes a dotted-underline trigger that opens a
+// popup on hover, keyboard focus or tap/click. It always lists all 32 supported languages with flags,
 // in alphabetical order of the displayed name. "Around the world" opens the existing world map modal.
 (() => {
   const SUPPORTED = [
     { code: "en", nativeName: "English", flag: "🇺🇸" },
     { code: "pt-BR", nativeName: "Português (Brasil)", flag: "🇧🇷" },
-    { code: "es", nativeName: "Español", flag: "🇪🇸" },
+    { code: "pt-PT", nativeName: "Português (Portugal)", flag: "🇵🇹" },
+    { code: "es", nativeName: "Español", flag: "🇲🇽" },
+    { code: "es-ES", nativeName: "Español (España)", flag: "🇪🇸" },
     { code: "fr", nativeName: "Français", flag: "🇫🇷" },
     { code: "de", nativeName: "Deutsch", flag: "🇩🇪" },
     { code: "it", nativeName: "Italiano", flag: "🇮🇹" },
@@ -14,8 +16,8 @@
     { code: "ja", nativeName: "日本語", flag: "🇯🇵" },
     { code: "ko", nativeName: "한국어", flag: "🇰🇷" },
     { code: "zh-Hans", nativeName: "简体中文", flag: "🇨🇳" },
-    { code: "zh-Hant", nativeName: "繁體中文", flag: "🇹🇼" },
-    { code: "ar", nativeName: "العربية", flag: "🇸🇦" },
+    { code: "zh-Hant", nativeName: "繁體中文", flag: "🇭🇰" },
+    { code: "ar", nativeName: "العربية", flag: "🇪🇬" },
     { code: "tr", nativeName: "Türkçe", flag: "🇹🇷" },
     { code: "pl", nativeName: "Polski", flag: "🇵🇱" },
     { code: "cs", nativeName: "Čeština", flag: "🇨🇿" },
@@ -63,12 +65,12 @@
   }
   function langName(code) {
     const ui = uiLang();
-    const base = code === "pt-BR" ? "pt" : code;
+    // "standard" keeps the regional siblings apart: "Portuguese (Brazil)", "Portuguese (Portugal)", "Spanish (Spain)".
     try {
       if (typeof Intl !== "undefined" && Intl.DisplayNames) {
-        const dn = new Intl.DisplayNames([ui, "en"], { type: "language", fallback: "none" });
-        const s = dn.of(base);
-        if (s && s.toLowerCase() !== base.toLowerCase()) return s.charAt(0).toLocaleUpperCase(ui) + s.slice(1);
+        const dn = new Intl.DisplayNames([ui, "en"], { type: "language", languageDisplay: "standard", fallback: "none" });
+        const s = dn.of(code);
+        if (s && s.toLowerCase() !== code.toLowerCase()) return s.charAt(0).toLocaleUpperCase(ui) + s.slice(1);
       }
     } catch {}
     const m = languages.find((l) => l.code === code);
@@ -78,7 +80,7 @@
   function loadData() {
     if (languagesLoaded) return Promise.resolve(false);
     if (loading) return loading;
-    loading = fetch("/i18n/languages.json")
+    loading = fetch("/i18n/languages.json?v=20261230-mys134")
       .then((r) => (r.ok ? r.json() : []))
       .then((d) => {
         if (!Array.isArray(d) || !d.length) return false;
@@ -94,7 +96,7 @@
     return loading;
   }
 
-  // Wrap the localized "30 languages" phrase of the subtitle in the trigger button.
+  // Wrap the localized "32 languages" phrase of the subtitle in the trigger button.
   function decorate() {
     if (!sub) return;
     const wasOpen = !!(host && host.classList.contains("is-open"));

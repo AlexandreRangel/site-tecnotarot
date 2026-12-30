@@ -122,7 +122,7 @@ Stopping fades out in 0.45 s, then every node is stopped and disconnected. A ses
 
 ## 9. Copy
 
-- Labels live in `i18n/<lang>.json`: `sound.playLive`, `sound.stopLive`, `decks.play*`, `decks.stop*`. All 30 languages change together.
+- Labels live in `i18n/<lang>.json`: `sound.playLive`, `sound.stopLive`, `decks.play*`, `decks.stop*`. All 32 languages change together.
 - Describe the music as ever-changing, or as music that never repeats. `scripts/audit-i18n-seo.mjs` checks the vocabulary.
 
 ## 10. Refreshing or adding a deck
@@ -130,7 +130,7 @@ Stopping fades out in 0.45 s, then every node is stopped and disconnected. A ses
 1. Check the pack version against the app's lock file.
 2. Add the deck to `DECKS` in `scripts/build-deck-previews.mjs` if it is new, then run
    `node scripts/build-deck-previews.mjs <packs root> <deck>` (needs `ffmpeg`; only reads the packs).
-3. New deck: add it to `DECKS` in `js/audio.js` (folder, labels, `trimDb`), set `"liveMusic": true` in `data/decks.json`, add the two labels in the 30 languages.
+3. New deck: add it to `DECKS` in `js/audio.js` (folder, labels, `trimDb`), set `"liveMusic": true` in `data/decks.json`, add the two labels in the 32 languages.
 4. Calibrate `trimDb` (section 6).
 5. Bump the `?v=` of the changed assets and run `node scripts/build-i18n-pages.mjs`.
 6. Run `node --test tests/deck-music.test.mjs` (set `PLAYWRIGHT_PATH` and `CHROME_PATH` if they are not in the default

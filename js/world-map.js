@@ -1,4 +1,4 @@
-// Footer globe ("planetinha") + world map modal: 30 languages and aggregated visits by country.
+// Footer globe ("planetinha") + world map modal: 32 languages and aggregated visits by country.
 // Countries are coloured as a heatmap by real aggregated visits (no dots/markers). With 0 visits every country stays neutral.
 // Data comes from https://stats.tecnotarot.com/world-stats.json (hourly Cloudflare Worker reading GA4),
 // with /data/world-stats.json as static fallback (aggregated GA4 totals).
@@ -8,11 +8,13 @@ window.TecnoWorldMap = (() => {
   const W = 1000;
   const LAT_TOP = 84;
 
-  // Where each of the 30 site/app languages is mainly spoken (ISO 3166-1 alpha-2) + a label anchor [lon, lat].
+  // Where each of the 32 site/app languages is mainly spoken (ISO 3166-1 alpha-2) + a label anchor [lon, lat].
   const LANG_GEO = {
     "en":      { iso: ["US", "GB", "CA", "AU", "NZ", "IE"], at: [-98, 39] },
-    "pt-BR":   { iso: ["BR", "PT", "AO", "MZ", "CV", "GW", "ST", "TL"], at: [-52, -10] },
-    "es":      { iso: ["ES", "MX", "AR", "CO", "CL", "PE", "VE", "EC", "BO", "PY", "UY", "GT", "CU", "DO", "HN", "SV", "NI", "CR", "PA"], at: [-4, 40] },
+    "pt-BR":   { iso: ["BR", "AO", "MZ", "CV", "GW", "ST", "TL"], at: [-52, -10] },
+    "pt-PT":   { iso: ["PT"], at: [-8, 39.6] },
+    "es":      { iso: ["MX", "AR", "CO", "CL", "PE", "VE", "EC", "BO", "PY", "UY", "GT", "CU", "DO", "HN", "SV", "NI", "CR", "PA"], at: [-102, 23.5] },
+    "es-ES":   { iso: ["ES"], at: [-4, 40] },
     "fr":      { iso: ["FR", "BE", "CH", "CA", "SN", "CI", "ML", "BF", "NE", "GN", "BJ", "TG", "CM", "GA", "CG", "CD", "MG"], at: [2.5, 47] },
     "de":      { iso: ["DE", "AT", "CH"], at: [10.3, 51] },
     "it":      { iso: ["IT", "CH"], at: [12.5, 42.8] },
@@ -133,22 +135,21 @@ window.TecnoWorldMap = (() => {
   }
 
   // Language names localized into the current browsing language (map modal only), e.g. "Japonês" on /pt-br/.
-  // "pt-BR" uses the base "pt" so it reads "Português"/"Portuguese" and covers all Lusophone countries.
+  // "standard" keeps the regional siblings apart, e.g. "Português (Brasil)" / "Português (Portugal)" and "Espanhol" / "Espanhol (Espanha)".
   const langNameCache = {};
   function langName(code) {
     const ui = uiLang();
     const key = ui + "|" + code;
     if (langNameCache[key]) return langNameCache[key];
-    const base = code === "pt-BR" ? "pt" : code;
     let out = "";
     try {
       if (typeof Intl !== "undefined" && Intl.DisplayNames) {
-        const dn = new Intl.DisplayNames([ui, "en"], { type: "language", fallback: "none" });
-        const s = dn.of(base);
-        if (s && s.toLowerCase() !== base.toLowerCase()) out = s.charAt(0).toLocaleUpperCase(ui) + s.slice(1);
+        const dn = new Intl.DisplayNames([ui, "en"], { type: "language", languageDisplay: "standard", fallback: "none" });
+        const s = dn.of(code);
+        if (s && s.toLowerCase() !== code.toLowerCase()) out = s.charAt(0).toLocaleUpperCase(ui) + s.slice(1);
       }
     } catch { out = ""; }
-    if (!out) out = code === "pt-BR" ? "Português" : nativeLangName(code);
+    if (!out) out = nativeLangName(code);
     langNameCache[key] = out;
     return out;
   }
@@ -413,7 +414,7 @@ window.TecnoWorldMap = (() => {
   async function loadData() {
     const jobs = [];
     if (!languages.length) {
-      jobs.push(fetch("/i18n/languages.json").then((r) => (r.ok ? r.json() : [])).then((d) => { languages = Array.isArray(d) ? d : []; }).catch(() => {}));
+      jobs.push(fetch("/i18n/languages.json?v=20261230-mys134").then((r) => (r.ok ? r.json() : [])).then((d) => { languages = Array.isArray(d) ? d : []; }).catch(() => {}));
     }
     const fresh = stats && statsAreLive && Date.now() - statsFetchedAt < STALE_ON_OPEN_MS;
     if (!fresh) {
@@ -1706,7 +1707,7 @@ window.TecnoWorldMap = (() => {
   // b.title / aria-label keep the full localized name.
   const PILL_SHORT_NAMES = {
     "zh-Hans": {
-      "en": "Simp. Chinese", "pt-BR": "Chinês simp.", "es": "Chino simp.", "fr": "Chinois simp.",
+      "en": "Simp. Chinese", "pt-BR": "Chinês simp.", "pt-PT": "Chinês simp.", "es": "Chino simp.", "es-ES": "Chino simp.", "fr": "Chinois simp.",
       "de": "Chin. (vereinf.)", "it": "Cinese sempl.", "nl": "Chin. (vereenv.)", "ru": "Кит. (упрощ.)",
       "ar": "صينية مبسطة", "tr": "Basit. Çince", "pl": "Chiński uprosz.", "cs": "Čínština (zjedn.)",
       "da": "Forenk. kinesisk", "el": "Κινεζικά (απλ.)", "fi": "Kiina (yksink.)", "hu": "Egysz. kínai",
@@ -1714,7 +1715,7 @@ window.TecnoWorldMap = (() => {
       "uk": "Кит. (спрощ.)", "vi": "Trung (giản thể)"
     },
     "zh-Hant": {
-      "en": "Trad. Chinese", "pt-BR": "Chinês trad.", "es": "Chino trad.", "fr": "Chinois trad.",
+      "en": "Trad. Chinese", "pt-BR": "Chinês trad.", "pt-PT": "Chinês trad.", "es": "Chino trad.", "es-ES": "Chino trad.", "fr": "Chinois trad.",
       "de": "Chin. (trad.)", "it": "Cinese trad.", "nl": "Chinees (trad.)", "ru": "Кит. (трад.)",
       "ar": "صينية تقليدية", "tr": "Gelen. Çince", "pl": "Chiński trad.", "cs": "Čínština (trad.)",
       "da": "Trad. kinesisk", "el": "Κινεζικά (παρ.)", "fi": "Kiina (perint.)", "hu": "Hagy. kínai",
@@ -1722,19 +1723,24 @@ window.TecnoWorldMap = (() => {
       "sv": "Trad. kinesiska", "uk": "Кит. (трад.)", "vi": "Trung (phồn thể)"
     }
   };
-  function norwegianName(ui) {
+  // Regional siblings on the pills: "Português" (pt-BR, as before) and "Português (PT)", "Espanhol" and "Espanhol (ES)".
+  // The flag and the title (full name) tell them apart.
+  const PILL_REGIONS = { "pt-BR": "", "pt-PT": " (PT)", "es-ES": " (ES)" };
+  function baseLangName(ui, base) {
     try {
       const dn = new Intl.DisplayNames([ui, "en"], { type: "language", fallback: "none" });
-      const s = dn.of("no");
-      if (s && s.toLowerCase() !== "no") return s.charAt(0).toLocaleUpperCase(ui) + s.slice(1);
+      const s = dn.of(base);
+      if (s && s.toLowerCase() !== base) return s.charAt(0).toLocaleUpperCase(ui) + s.slice(1);
     } catch {}
     return "";
   }
   function pillLangName(code) {
-    const full = langName(code);
     const ui = uiLang();
+    const region = PILL_REGIONS[code];
+    const regional = region === undefined ? "" : baseLangName(ui, code.split("-")[0]);
+    const full = regional ? regional + region : langName(code);
     if (code === "nb") {
-      const s = norwegianName(ui);
+      const s = baseLangName(ui, "no");
       return s && s.length < full.length ? s : full;
     }
     const table = PILL_SHORT_NAMES[code];

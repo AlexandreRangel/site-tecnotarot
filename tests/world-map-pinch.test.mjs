@@ -424,8 +424,8 @@ for (const mobile of [false, true]) {
       const s = await info(page);
       assert.equal(s.pinned, "pt-BR");
       assert.deepEqual(s.selected, []);
-      assert.ok(s.hatched.includes("BR") && s.hatched.includes("PT"));
-      assert.equal(s.labels, 6);
+      assert.ok(s.hatched.includes("BR") && s.hatched.includes("AO") && !s.hatched.includes("PT"));
+      assert.equal(s.labels, 5);
       assert.deepEqual(errors, []);
     } finally { await ctx.close(); }
   });

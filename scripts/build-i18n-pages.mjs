@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build 30 Google Search Console-Proof Static Localized Homepages + sitemap.xml
+ * Build 32 Google Search Console-Proof Static Localized Homepages + sitemap.xml
  * -----------------------------------------------------------------------------
  * Zero external dependencies. Idempotent: re-run any time after editing index.html
  * or updating any i18n/<lang>.json file.
@@ -20,7 +20,9 @@ const SITE_ORIGIN = "https://tecnotarot.com";
 const OG_LOCALES = {
   en: "en_US",
   "pt-BR": "pt_BR",
-  es: "es_ES",
+  "pt-PT": "pt_PT",
+  es: "es_LA",
+  "es-ES": "es_ES",
   fr: "fr_FR",
   de: "de_DE",
   it: "it_IT",
@@ -99,7 +101,7 @@ function normalizeTemplatePaths(html) {
   return out;
 }
 
-// Build identical reciprocal hreflang block (30 languages + x-default)
+// Build identical reciprocal hreflang block (32 languages + x-default)
 const hreflangLines = [
   ...languages.map((l) => `  <link rel="alternate" hreflang="${l.code}" href="${langPageUrl(l.code)}">`),
   `  <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}/">`
@@ -138,7 +140,7 @@ function flagImgHtml(emoji) {
     if (cp >= 0x1f1e6 && cp <= 0x1f1ff) cc += String.fromCharCode(cp - 0x1f1e6 + 97);
   }
   if (!cc) return emoji || "";
-  return `<img class="wl-flag" src="/assets/flags/${cc}.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true">`;
+  return `<img class="wl-flag" src="/assets/flags/${cc}.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true">`;
 }
 function langMenuLinks(currentCode) {
   return languages
@@ -338,15 +340,14 @@ function renderForLang(lang) {
     }
   );
 
-  // 7c. Waitlist (Brevo): preselect the page language in LANGUAGE and set the Brevo locale
+  // 7c. Waitlist (Brevo): one <option> per site language, preselect the page language in LANGUAGE and set the Brevo locale
   html = html.replace(
     /(<select\b[^>]*\bname="LANGUAGE"[^>]*>)([\s\S]*?)(<\/select>)/g,
     (_m, open, inner, close) => {
-      const cleaned = inner.replace(/\sselected(?=[\s>])/g, "");
-      const codes = [...cleaned.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
-      const pick = codes.includes(lang.code) ? lang.code : "en";
-      const next = cleaned.replace(`<option value="${pick}"`, `<option value="${pick}" selected`);
-      return `${open}${next}${close}`;
+      const indent = (inner.match(/\n([ \t]*)<option/) || [])[1] || "";
+      const tail = (inner.match(/\n[ \t]*$/) || [""])[0];
+      const options = languages.map((l) => `\n${indent}<option value="${l.code}"${l.code === lang.code ? " selected" : ""}>${escapeHtml(l.nativeName)}</option>`);
+      return `${open}${options.join("")}${tail}${close}`;
     }
   );
   html = html.replace(
@@ -368,15 +369,15 @@ function renderForLang(lang) {
 
   // 8. Pre-render active language button flag & nativeName
   html = html.replace(
-    /<span class="lang-btn-flag" aria-hidden="true">[^<]*<\/span>/,
-    `<span class="lang-btn-flag" aria-hidden="true">${lang.flag}</span>`
+    /<span class="lang-btn-flag" aria-hidden="true">[\s\S]*?<\/span>/,
+    `<span class="lang-btn-flag" aria-hidden="true">${flagImgHtml(lang.flag)}</span>`
   );
   html = html.replace(
     /<span class="lang-btn-name">[^<]*<\/span>/,
     `<span class="lang-btn-name">${escapeHtml(lang.nativeName)}</span>`
   );
 
-  // 8b. Pre-render the 30 language options as real <a href> links (crawlable without JS; same markup as js/i18n.js renderPicker)
+  // 8b. Pre-render the 32 language options as real <a href> links (crawlable without JS; same markup as js/i18n.js renderPicker)
   html = html.replace(
     /(<div class="lang-menu" id="lang-menu"[^>]*>)[\s\S]*?(<\/div>)/,
     (_m, open, close) => `${open}\n${langMenuLinks(lang.code)}\n          ${close}`
@@ -410,7 +411,7 @@ function renderForLang(lang) {
     );
   }
 
-  // 11. PressKit modal (simplified 25/12/2026, Alexandre via Tarot Marketing): language dropdown with the 30 languages of
+  // 11. PressKit modal (simplified 25/12/2026, Alexandre via Tarot Marketing): language dropdown with the languages of
   //     data/presskit.json "pdfLangs" (native names from i18n/languages.json), pre-selected with this page's language,
   //     then the "Press Kit PDF" link and the "Complete Press Kit.zip" link of that language. Rendered between the
   //     <!-- presskit-body:start --> / <!-- presskit-body:end --> markers, so rebuilding is idempotent.
@@ -457,7 +458,7 @@ function renderForLang(lang) {
   return html;
 }
 
-// Write all 30 static localized homepages
+// Write all 32 static localized homepages
 for (const lang of languages) {
   const rendered = renderForLang(lang);
   if (lang.code === "en") {
@@ -470,7 +471,7 @@ for (const lang of languages) {
   }
 }
 
-// Generate Google Search Console-proof sitemap.xml (30 localized homepages + 30 support + 30 privacy = 90 URLs)
+// Generate Google Search Console-proof sitemap.xml (32 localized homepages + 32 support + 32 privacy = 96 URLs)
 const today = new Date().toISOString().slice(0, 10);
 const xhtmlLinks = [
   ...languages.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${langPageUrl(l.code)}"/>`),
@@ -509,4 +510,4 @@ ${legalEntries("privacy")}
 
 writeFileSync(resolve(ROOT, "sitemap.xml"), sitemapXml, "utf8");
 await import("./build-legal-pages.mjs");
-console.log(`Built ${languages.length} static localized homepages + 58 localized privacy/support pages + sitemap.xml (${languages.length * 3} URLs).`);
+console.log(`Built ${languages.length} static localized homepages + ${(languages.length - 1) * 2} localized privacy/support pages + sitemap.xml (${languages.length * 3} URLs).`);

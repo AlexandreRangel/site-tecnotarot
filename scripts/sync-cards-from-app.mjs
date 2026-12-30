@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Syncs all 78 cards' complete Ficha reading data + 30-locale Ficha UI labels
+ * Syncs all 78 cards' complete Ficha reading data + 32-locale Ficha UI labels
  * directly from origin/main of /workspace/tarot-app (never touches tarot-app working tree).
  *
  * Outputs:
- *   - data/ficha-ui.json (UI labels for all 30 site locales)
+ *   - data/ficha-ui.json (UI labels for all 32 site locales)
  *   - data/showcase-titles.json (only the 3 showcase card titles per locale, for the static pages)
  *   - <CARDS_PRIVATE_DIR>/<locale>.json: full readings, written OUTSIDE the site repo
  *     (default /workspace/tecnotarot-private/cards) because the public site no longer
@@ -31,6 +31,7 @@ const languages = JSON.parse(readFileSync(resolve(ROOT, "i18n/languages.json"), 
 
 const GENERATED_LABELS = {
   "pt-BR": ["Luz:", "Sombra:"],
+  "pt-PT": ["Luz:", "Sombra:"],
   en: ["Light:", "Shadow:"],
   es: ["Luz:", "Sombra:"],
   fr: ["Lumière:", "Ombre:"],
@@ -261,7 +262,7 @@ try {
     return entry[locale] || entry[locale.split("-")[0]] || entry.en || fallbackEn;
   };
 
-  // 1. Build data/ficha-ui.json for all 30 locales
+  // 1. Build data/ficha-ui.json for all 32 locales
   const fichaUi = {};
   for (const lang of languages) {
     const loc = lang.code;
@@ -301,7 +302,7 @@ try {
     try {
       const prev = JSON.parse(readFileSync(FICHA_UI_OUT, "utf8"));
       for (const loc of Object.keys(fichaUi)) {
-        for (const key of ["fullInAppNotice", "rateLimited", "drawError"]) {
+        for (const key of ["kicker", "marseilleParenthetical", "fullInAppNotice", "rateLimited", "drawError"]) {
           if (prev[loc] && typeof prev[loc][key] === "string") fichaUi[loc][key] = prev[loc][key];
         }
       }
@@ -312,7 +313,7 @@ try {
   mkdirSync(dirname(FICHA_UI_OUT), { recursive: true });
   writeFileSync(FICHA_UI_OUT, JSON.stringify(fichaUi, null, 2) + "\n", "utf8");
 
-  // 2. Build the private full-readings files (outside the repo) for all 30 locales
+  // 2. Build the private full-readings files (outside the repo) for all 32 locales
   mkdirSync(CARDS_OUT_DIR, { recursive: true });
   const showcaseTitles = {};
   const enEssencia = JSON.parse(readFileSync(join(textosRoot, "en/ficha/essencia.json"), "utf8")).cartas || {};

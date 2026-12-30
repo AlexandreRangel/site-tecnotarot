@@ -198,21 +198,30 @@ test("click selects a country, a small jitter still counts as click, double clic
   await page.locator('.world-lang-pill[data-lang="pt-BR"]').evaluate((el) => el.click());
   await page.waitForTimeout(150);
   s = await state(page);
-  assert.equal(s.labels.length, 6);
-  await page.mouse.move(de.x, de.y);
-  await wheelTimes(page, de, 10);
+  assert.equal(s.labels.length, 5);
+  const ao = await center(page, "AO");
+  await page.mouse.move(ao.x, ao.y);
+  await wheelTimes(page, ao, 10);
   await page.waitForTimeout(300);
   s = await state(page);
   const labelsZoomed = s.labels.map((l) => l.iso).sort();
-  assert.ok(labelsZoomed.includes("PT"), "Portugal label visible over Europe: " + labelsZoomed);
+  assert.ok(labelsZoomed.includes("AO"), "Angola label visible over Africa: " + labelsZoomed);
   assert.ok(!labelsZoomed.includes("BR"), "Brazil is off-screen and its label is hidden: " + labelsZoomed);
   await page.waitForTimeout(550);
-  await page.mouse.dblclick(de.x, de.y);
+  await page.mouse.dblclick(ao.x, ao.y);
   await page.waitForTimeout(300);
   s = await state(page);
   assert.equal(s.k, 1);
   assert.equal(s.pinned, "pt-BR");
-  assert.equal(s.labels.length, 6);
+  assert.equal(s.labels.length, 5);
+  // Portugal and Spain belong to their own regional pills.
+  for (const [code, iso] of [["pt-PT", "PT"], ["es-ES", "ES"]]) {
+    await page.locator(`.world-lang-pill[data-lang="${code}"]`).evaluate((el) => el.click());
+    await page.waitForTimeout(150);
+    s = await state(page);
+    assert.equal(s.pinned, code);
+    assert.deepEqual(s.labels.map((l) => l.iso), [iso]);
+  }
   await ctx.close();
 });
 
@@ -611,12 +620,12 @@ test("cache busting: pages and /world/ service worker reference the zoom build",
   for (const { code } of languages) {
     const path = code === "en" ? "index.html" : code.toLowerCase() + "/index.html";
     const html = readFileSync(join(root, path), "utf8");
-    assert.ok(html.includes('src="/js/world-map.js?v=20261229-mys124b"'), path);
-    assert.ok(html.includes('href="/css/style.css?v=20261230-mys131c"'), path);
+    assert.ok(html.includes('src="/js/world-map.js?v=20261230-mys134"'), path);
+    assert.ok(html.includes('href="/css/style.css?v=20261230-mys134"'), path);
   }
   const world = readFileSync(join(root, "world/index.html"), "utf8");
-  assert.ok(world.includes('src="/js/world-map.js?v=20261229-mys124b"'));
+  assert.ok(world.includes('src="/js/world-map.js?v=20261230-mys134"'));
   const sw = readFileSync(join(root, "world/sw.js"), "utf8");
-  assert.ok(sw.includes('"/js/world-map.js?v=20261229-mys124b"'));
-  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v11-mys124b"'));
+  assert.ok(sw.includes('"/js/world-map.js?v=20261230-mys134"'));
+  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v12-mys134"'));
 });

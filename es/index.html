@@ -10,7 +10,9 @@
   <link rel="canonical" href="https://tecnotarot.com/es/">
   <link rel="alternate" hreflang="en" href="https://tecnotarot.com/">
   <link rel="alternate" hreflang="pt-BR" href="https://tecnotarot.com/pt-br/">
+  <link rel="alternate" hreflang="pt-PT" href="https://tecnotarot.com/pt-pt/">
   <link rel="alternate" hreflang="es" href="https://tecnotarot.com/es/">
+  <link rel="alternate" hreflang="es-ES" href="https://tecnotarot.com/es-es/">
   <link rel="alternate" hreflang="fr" href="https://tecnotarot.com/fr/">
   <link rel="alternate" hreflang="de" href="https://tecnotarot.com/de/">
   <link rel="alternate" hreflang="it" href="https://tecnotarot.com/it/">
@@ -46,7 +48,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tecno Tarot">
   <meta property="og:url" content="https://tecnotarot.com/es/">
-  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale" content="es_LA">
   <meta property="og:title" content="Tecno Tarot — App de tarot 3D con paralaje y música ambiental infinita en constante transformación">
   <meta property="og:description" content="Un tarot de artista para iOS, Android, Mac y Windows. App gratuita, sin anuncios ni suscripción: cartas 3D en paralaje y música ambiental infinita en constante transformación.">
   <meta property="og:image" content="https://tecnotarot.com/assets/og-image.jpg">
@@ -70,7 +72,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261230-mys131c">
+  <link rel="stylesheet" href="/css/style.css?v=20261230-mys134">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -157,7 +159,7 @@
   <canvas id="starfield" aria-hidden="true"></canvas>
 
   <div class="site-shell">
-    <!-- Sticky Navigation + 30-Language Dropdown -->
+    <!-- Sticky Navigation + 32-Language Dropdown -->
     <header class="topbar">
       <div class="container topbar-inner">
         <a class="brand-mark" href="#top" data-i18n-aria="a11y.home" aria-label="Inicio de Tecno Tarot">
@@ -170,7 +172,7 @@
             <li><a href="#showcase" data-i18n="nav.showcase">Paralaje 3D</a></li>
             <li><a href="#sound" data-i18n="nav.sound">Música</a></li>
             <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Carta diaria</a></li>
-            <li><a href="#decks" data-i18n="nav.decks">Barajas</a></li>
+            <li><a href="#decks" data-i18n="nav.decks">Mazos</a></li>
             <li><a href="#app" data-i18n="nav.app">Por qué la app</a></li>
             <li><a href="#author" data-i18n="nav.author">El artista</a></li>
           </ul>
@@ -187,7 +189,7 @@
               <li><a href="#showcase" data-i18n="nav.showcase">Paralaje 3D</a></li>
               <li><a href="#sound" data-i18n="nav.sound">Música</a></li>
               <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Carta diaria</a></li>
-              <li><a href="#decks" data-i18n="nav.decks">Barajas</a></li>
+              <li><a href="#decks" data-i18n="nav.decks">Mazos</a></li>
               <li><a href="#app" data-i18n="nav.app">Por qué la app</a></li>
               <li><a href="#author" data-i18n="nav.author">El artista</a></li>
             </ul>
@@ -196,7 +198,7 @@
 
         <div class="lang-picker" id="lang-picker">
           <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu" data-i18n-aria="nav.langLabel" aria-label="Idioma">
-            <span class="lang-btn-flag" aria-hidden="true">🇪🇸</span>
+            <span class="lang-btn-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/mx.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
             <span class="lang-btn-name">Español</span>
             <span class="lang-btn-code" aria-hidden="true">EN</span>
             <span class="caret" aria-hidden="true">▾</span>
@@ -204,210 +206,224 @@
           <div class="lang-menu" id="lang-menu" role="listbox" data-i18n-aria="a11y.selectLanguage" aria-label="Seleccionar idioma">
             <a class="lang-option" role="option" tabindex="-1" data-lang="en" href="/" hreflang="en" lang="en" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/us.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/us.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>English</span>
               </span>
               <span class="lang-code">en</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="pt-BR" href="/pt-br/" hreflang="pt-BR" lang="pt-BR" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/br.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/br.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Português (Brasil)</span>
               </span>
               <span class="lang-code">pt-BR</span>
             </a>
+            <a class="lang-option" role="option" tabindex="-1" data-lang="pt-PT" href="/pt-pt/" hreflang="pt-PT" lang="pt-PT" aria-selected="false">
+              <span class="lang-option-left">
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/pt.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
+                <span>Português (Portugal)</span>
+              </span>
+              <span class="lang-code">pt-PT</span>
+            </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="es" href="/es/" hreflang="es" lang="es" aria-selected="true" aria-current="page">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/es.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/mx.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Español</span>
               </span>
               <span class="lang-code">es</span>
             </a>
+            <a class="lang-option" role="option" tabindex="-1" data-lang="es-ES" href="/es-es/" hreflang="es-ES" lang="es-ES" aria-selected="false">
+              <span class="lang-option-left">
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/es.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
+                <span>Español (España)</span>
+              </span>
+              <span class="lang-code">es-ES</span>
+            </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="fr" href="/fr/" hreflang="fr" lang="fr" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/fr.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/fr.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Français</span>
               </span>
               <span class="lang-code">fr</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="de" href="/de/" hreflang="de" lang="de" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/de.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/de.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Deutsch</span>
               </span>
               <span class="lang-code">de</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="it" href="/it/" hreflang="it" lang="it" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/it.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/it.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Italiano</span>
               </span>
               <span class="lang-code">it</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="nl" href="/nl/" hreflang="nl" lang="nl" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/nl.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/nl.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Nederlands</span>
               </span>
               <span class="lang-code">nl</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="ru" href="/ru/" hreflang="ru" lang="ru" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/ru.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/ru.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Русский</span>
               </span>
               <span class="lang-code">ru</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="ja" href="/ja/" hreflang="ja" lang="ja" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/jp.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/jp.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>日本語</span>
               </span>
               <span class="lang-code">ja</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="ko" href="/ko/" hreflang="ko" lang="ko" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/kr.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/kr.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>한국어</span>
               </span>
               <span class="lang-code">ko</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="zh-Hans" href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/cn.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/cn.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>简体中文</span>
               </span>
               <span class="lang-code">zh-Hans</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="zh-Hant" href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/tw.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/hk.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>繁體中文</span>
               </span>
               <span class="lang-code">zh-Hant</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="ar" href="/ar/" hreflang="ar" lang="ar" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/sa.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/eg.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>العربية</span>
               </span>
               <span class="lang-code">ar</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="tr" href="/tr/" hreflang="tr" lang="tr" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/tr.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/tr.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Türkçe</span>
               </span>
               <span class="lang-code">tr</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="pl" href="/pl/" hreflang="pl" lang="pl" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/pl.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/pl.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Polski</span>
               </span>
               <span class="lang-code">pl</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="cs" href="/cs/" hreflang="cs" lang="cs" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/cz.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/cz.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Čeština</span>
               </span>
               <span class="lang-code">cs</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="da" href="/da/" hreflang="da" lang="da" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/dk.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/dk.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Dansk</span>
               </span>
               <span class="lang-code">da</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="el" href="/el/" hreflang="el" lang="el" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/gr.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/gr.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Ελληνικά</span>
               </span>
               <span class="lang-code">el</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="fi" href="/fi/" hreflang="fi" lang="fi" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/fi.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/fi.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Suomi</span>
               </span>
               <span class="lang-code">fi</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="he" href="/he/" hreflang="he" lang="he" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/il.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/il.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>עברית</span>
               </span>
               <span class="lang-code">he</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="hi" href="/hi/" hreflang="hi" lang="hi" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/in.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/in.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>हिन्दी</span>
               </span>
               <span class="lang-code">hi</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="hu" href="/hu/" hreflang="hu" lang="hu" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/hu.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/hu.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Magyar</span>
               </span>
               <span class="lang-code">hu</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="id" href="/id/" hreflang="id" lang="id" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/id.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/id.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Bahasa Indonesia</span>
               </span>
               <span class="lang-code">id</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="ms" href="/ms/" hreflang="ms" lang="ms" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/my.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/my.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Bahasa Melayu</span>
               </span>
               <span class="lang-code">ms</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="nb" href="/nb/" hreflang="nb" lang="nb" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/no.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/no.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Norsk bokmål</span>
               </span>
               <span class="lang-code">nb</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="ro" href="/ro/" hreflang="ro" lang="ro" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/ro.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/ro.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Română</span>
               </span>
               <span class="lang-code">ro</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="sv" href="/sv/" hreflang="sv" lang="sv" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/se.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/se.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Svenska</span>
               </span>
               <span class="lang-code">sv</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="th" href="/th/" hreflang="th" lang="th" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/th.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/th.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>ไทย</span>
               </span>
               <span class="lang-code">th</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="uk" href="/uk/" hreflang="uk" lang="uk" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/ua.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/ua.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Українська</span>
               </span>
               <span class="lang-code">uk</span>
             </a>
             <a class="lang-option" role="option" tabindex="-1" data-lang="vi" href="/vi/" hreflang="vi" lang="vi" aria-selected="false">
               <span class="lang-option-left">
-                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/vn.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true"></span>
+                <span class="lang-flag" aria-hidden="true"><img class="wl-flag" src="/assets/flags/vn.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true"></span>
                 <span>Tiếng Việt</span>
               </span>
               <span class="lang-code">vi</span>
@@ -424,7 +440,7 @@
           <div>
             <span class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">UN TAROT DE ARTISTA INTERACTIVO</span>
             <h1 data-i18n="hero.title">Tecno Tarot</h1>
-            <p class="hero-lead" data-i18n="hero.lead">Mueve una carta y se despliega en capas 3D. Cada baraja crea su propia música ambiental infinita en constante transformación. Una app del pionero del arte computacional Alexandre Rangel, con tres barajas completas de 78 cartas incluidas.</p>
+            <p class="hero-lead" data-i18n="hero.lead">Mueve una carta y se despliega en capas 3D. Cada mazo crea su propia música ambiental infinita en constante transformación. Una app del pionero del arte computacional Alexandre Rangel, con tres mazos completos de 78 cartas incluidos.</p>
             <!-- Download panel: 4 platforms always visible. At launch, set each href to its store URL (or data/stores.json). -->
             <span id="download" aria-hidden="true"></span>
             <div class="dl-panel" id="downloads">
@@ -494,7 +510,9 @@
                     <select class="waitlist-input waitlist-select" id="waitlist-lang" name="LANGUAGE">
                 <option value="en">English</option>
                 <option value="pt-BR">Português (Brasil)</option>
+                <option value="pt-PT">Português (Portugal)</option>
                 <option value="es" selected>Español</option>
+                <option value="es-ES">Español (España)</option>
                 <option value="fr">Français</option>
                 <option value="de">Deutsch</option>
                 <option value="it">Italiano</option>
@@ -534,15 +552,15 @@
                 <input type="hidden" name="locale" value="es">
                 <input type="hidden" name="html_type" value="simple">
               </form>
-              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Introduce una dirección de correo electrónico válida.</p>
+              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Ingresa una dirección de correo electrónico válida.</p>
               <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite" hidden></p>
-              <p class="waitlist-note"><span data-i18n="waitlist.consent">Recibe el aviso del 1 de enero y novedades cuando lleguen nuevas barajas de Tecno Tarot. Sin spam, baja en un clic.</span> <a href="/es/privacy/" data-i18n="footer.privacy">Política de privacidad</a></p>
+              <p class="waitlist-note"><span data-i18n="waitlist.consent">Recibe el aviso del 1 de enero y novedades cuando lleguen nuevos mazos de Tecno Tarot. Sin spam, baja en un clic.</span> <a href="/es/privacy/" data-i18n="footer.privacy">Política de privacidad</a></p>
               </div>
               </div>
               <noscript><style>.waitlist-body{max-height:none !important;-webkit-mask-image:none !important;mask-image:none !important;cursor:auto !important}.waitlist-body-inner{visibility:visible !important}.waitlist-chevron{display:none !important}</style></noscript>
             </section>
             <div class="hero-actions">
-              <a class="btn btn-secondary btn-hero btn-hero-decks" href="#decks" data-i18n="hero.ctaShowcase" hidden>Explorar barajas 3D</a>
+              <a class="btn btn-secondary btn-hero btn-hero-decks" href="#decks" data-i18n="hero.ctaShowcase" hidden>Explorar mazos 3D</a>
             </div>
           </div>
 
@@ -576,7 +594,7 @@
         <div class="container">
           <div class="section-header centered">
             <h2 data-i18n="showcase.title">Cada carta tiene profundidad</h2>
-            <p class="section-subtitle" data-i18n="showcase.subtitle">Cada carta está compuesta por capas independientes. Mueve el cursor o el dedo sobre ella y observa cómo surge la profundidad. Lecturas en 30 idiomas.</p>
+            <p class="section-subtitle" data-i18n="showcase.subtitle">Cada carta está compuesta por capas independientes. Mueve el cursor o el dedo sobre ella y observa cómo surge la profundidad. Lecturas en 32 idiomas.</p>
           </div>
 
           <div class="showcase-toolbar">
@@ -588,7 +606,7 @@
           <div class="showcase-grid">
             <!-- 1. Bauhaus Showcase Card (00 The Fool) -->
             <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="Carta 3D en paralaje de la Baraja Bauhaus">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="Carta 3D en paralaje del Mazo Bauhaus">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.068" data-overscan="1.18" src="/assets/showcase/bauhaus/l0.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="0.015" data-overscan="1.18" src="/assets/showcase/bauhaus/l1.webp" alt="" decoding="async">
@@ -603,13 +621,13 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <p class="showcase-desc showcase-desc-two-lines"><span data-i18n="showcase.cardBauhausDesc">Baraja Bauhaus</span><span data-i18n="showcase.cardIncluded">Baraja de 78 cartas incluida en la app</span></p>
+                <p class="showcase-desc showcase-desc-two-lines"><span data-i18n="showcase.cardBauhausDesc">Mazo Bauhaus</span><span data-i18n="showcase.cardIncluded">Mazo de 78 cartas incluido en la app</span></p>
               </div>
             </div>
 
             <!-- 2. Gaia Goddesses Showcase Card (03 The Empress) -->
             <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="Carta 3D en paralaje de la Baraja Diosas de Gaia">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="Carta 3D en paralaje del Mazo Diosas de Gaia">
                 <div class="parallax-tilt">
                   <img class="parallax-layer" data-depth="-0.045" data-overscan="1.14" src="/assets/showcase/gaia/bg.webp" alt="" decoding="async">
                   <img class="parallax-layer" data-depth="-0.018" data-overscan="1.14" src="/assets/showcase/gaia/mid.webp" alt="" decoding="async">
@@ -625,7 +643,7 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <p class="showcase-desc showcase-desc-two-lines"><span data-i18n="showcase.cardGaiaDesc">Baraja Diosas de Gaia</span><span data-i18n="showcase.cardIncluded">Baraja de 78 cartas incluida en la app</span></p>
+                <p class="showcase-desc showcase-desc-two-lines"><span data-i18n="showcase.cardGaiaDesc">Mazo Diosas de Gaia</span><span data-i18n="showcase.cardIncluded">Mazo de 78 cartas incluido en la app</span></p>
               </div>
             </div>
 
@@ -647,8 +665,8 @@
                 </div>
               </div>
               <div class="showcase-meta">
-                <span class="badge badge-paid" data-i18n="showcase.cardAlienTag">Baraja opcional</span>
-                <p class="showcase-desc" data-i18n="showcase.cardAlienDesc">Capas exobotánicas de la Baraja Alien</p>
+                <span class="badge badge-paid" data-i18n="showcase.cardAlienTag">Mazo opcional</span>
+                <p class="showcase-desc" data-i18n="showcase.cardAlienDesc">Capas exobotánicas del Mazo Alien</p>
               </div>
             </div>
             -->
@@ -661,14 +679,14 @@
         <div class="container">
           <div class="section-header">
             <h2 data-i18n="sound.title">Música ambiental infinita en constante transformación y audio espacial</h2>
-            <p class="section-subtitle" data-i18n="sound.subtitle">Composiciones originales de Alexandre Rangel: suites de música ambiental infinita en constante transformación que nunca se repiten, modeladas en tiempo real por cada baraja y el ánimo del momento. El sonido espacial llena el ambiente incluso en los altavoces del móvil o del ordenador, sin auriculares. Con la reproducción en segundo plano de la app, la música sigue sonando incluso con la pantalla apagada o mientras usas otras aplicaciones.</p>
+            <p class="section-subtitle" data-i18n="sound.subtitle">Composiciones originales de Alexandre Rangel: suites de música ambiental infinita en constante transformación que nunca se repiten, modeladas en tiempo real por cada mazo y el ánimo del momento. El sonido espacial llena el ambiente incluso en los altavoces del teléfono o de la computadora, sin audífonos. Con la reproducción en segundo plano de la app, la música sigue sonando incluso con la pantalla apagada o mientras usas otras aplicaciones.</p>
           </div>
 
           <div class="sound-player" data-fft-deck="bauhaus">
             <div class="audio-controls-row">
               <div class="gen-play-row">
-                <button type="button" class="btn btn-secondary" id="gen-play-btn" data-music-deck="bauhaus" aria-pressed="false"><svg class="gen-play-icon" data-icon="play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.8v12.4c0 .65.7 1.05 1.26.72l10.1-6.2a.85.85 0 0 0 0-1.44l-10.1-6.2A.84.84 0 0 0 8 5.8Z" fill="currentColor" fill-opacity="0.16"/></svg><span class="gen-play-label"><span class="gen-play-text" data-i18n="sound.playLive">Adelanto de la música de la baraja Bauhaus</span></span></button>
-                <button type="button" class="btn btn-secondary gen-music-viz-btn" id="gen-music-viz-btn" data-music-deck="bauhaus" aria-pressed="false" data-i18n-aria="sound.playLive" aria-label="Adelanto de la música de la baraja Bauhaus"><canvas class="hero-music-viz" id="hero-music-viz" data-fft-deck="bauhaus" width="140" height="58" aria-hidden="true"></canvas></button>
+                <button type="button" class="btn btn-secondary" id="gen-play-btn" data-music-deck="bauhaus" aria-pressed="false"><svg class="gen-play-icon" data-icon="play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.8v12.4c0 .65.7 1.05 1.26.72l10.1-6.2a.85.85 0 0 0 0-1.44l-10.1-6.2A.84.84 0 0 0 8 5.8Z" fill="currentColor" fill-opacity="0.16"/></svg><span class="gen-play-label"><span class="gen-play-text" data-i18n="sound.playLive">Adelanto de la música del mazo Bauhaus</span></span></button>
+                <button type="button" class="btn btn-secondary gen-music-viz-btn" id="gen-music-viz-btn" data-music-deck="bauhaus" aria-pressed="false" data-i18n-aria="sound.playLive" aria-label="Adelanto de la música del mazo Bauhaus"><canvas class="hero-music-viz" id="hero-music-viz" data-fft-deck="bauhaus" width="140" height="58" aria-hidden="true"></canvas></button>
                 <label class="volume-wrap">
                   <span aria-hidden="true">🔊</span>
                   <input type="range" class="music-volume" id="audio-volume" min="0" max="1" step="0.02" value="0.5" data-i18n-aria="a11y.musicVolume" aria-label="Volumen de la música ambiental infinita en constante transformación">
@@ -691,7 +709,7 @@
           <div class="section-header centered">
             <span class="eyebrow eyebrow-twoline" data-i18n="daily.eyebrow">PRUÉBALO AHORA</span>
             <h2 data-i18n="daily.title">Saca tu carta diaria</h2>
-            <p class="section-subtitle daily-subtitle"><span data-i18n="daily.subtitle">Las 78 cartas de la Baraja Bauhaus están sobre la mesa.</span> <span data-i18n="daily.subtitleAction">Saca una y léela aquí mismo.</span></p>
+            <p class="section-subtitle daily-subtitle"><span data-i18n="daily.subtitle">Las 78 cartas del Mazo Bauhaus están sobre la mesa.</span> <span data-i18n="daily.subtitleAction">Saca una y léela aquí mismo.</span></p>
           </div>
 
           <div class="table-surface">
@@ -700,18 +718,18 @@
               <!-- Card slot -->
               <div class="daily-card-slot">
                 <div id="daily-back-wrap">
-                  <button type="button" class="deck-back-btn deck-stack" id="daily-deck-btn" data-i18n-aria="a11y.dailyDeck" aria-label="Sacar tu carta diaria de la Baraja Bauhaus">
+                  <button type="button" class="deck-back-btn deck-stack" id="daily-deck-btn" data-i18n-aria="a11y.dailyDeck" aria-label="Sacar tu carta diaria del Mazo Bauhaus">
                     <span class="deck-stack-card deck-stack-card--3" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--2" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--1" aria-hidden="true"><img src="/assets/bauhaus/back.webp" alt="" width="933" height="1600" loading="lazy" decoding="async"></span>
                     <span class="deck-stack-card deck-stack-card--0">
-                      <img src="/assets/bauhaus/back.webp" data-i18n-alt="a11y.cardBack" alt="Reverso de la carta de la Baraja Bauhaus" width="933" height="1600" loading="lazy" decoding="async">
+                      <img src="/assets/bauhaus/back.webp" data-i18n-alt="a11y.cardBack" alt="Reverso de la carta del Mazo Bauhaus" width="933" height="1600" loading="lazy" decoding="async">
                     </span>
                   </button>
                 </div>
 
                 <div id="daily-reveal-wrap" class="hidden">
-                  <div class="parallax-card" id="daily-parallax-card" role="img" data-i18n-aria="a11y.dailyDrawn" aria-label="Tu carta 3D en paralaje sacada de la Baraja Bauhaus">
+                  <div class="parallax-card" id="daily-parallax-card" role="img" data-i18n-aria="a11y.dailyDrawn" aria-label="Tu carta 3D en paralaje sacada del Mazo Bauhaus">
                     <div class="parallax-tilt"></div>
                   </div>
                   <p class="hint-text" style="text-align:center;margin:0.75rem 0 0;" data-i18n="daily.tiltHint">Mueve el puntero, toca o haz clic para explorar las capas 3D</p>
@@ -745,9 +763,9 @@
       <section class="section" id="decks">
         <div class="container">
           <div class="section-header">
-            <span class="eyebrow" data-i18n="decks.eyebrow">COLECCIÓN EXPANDIBLE DE BARAJAS</span>
-            <h2 data-i18n="decks.title">Tres barajas incluidas. Nuevos mundos para coleccionar.</h2>
-            <p class="section-subtitle decks-subtitle"><span data-i18n="decks.subtitle">Empieza con tres barajas completas. Cuando quieras otro mundo, elige la baraja que te llame.</span> <span data-i18n="decks.subtitleAdditional">Puedes adquirir barajas adicionales dentro de la aplicación.</span></p>
+            <span class="eyebrow" data-i18n="decks.eyebrow">COLECCIÓN EXPANDIBLE DE MAZOS</span>
+            <h2 data-i18n="decks.title">Tres mazos incluidos. Nuevos mundos para coleccionar.</h2>
+            <p class="section-subtitle decks-subtitle"><span data-i18n="decks.subtitle">Empieza con tres mazos completos. Cuando quieras otro mundo, elige el mazo que te llame.</span> <span data-i18n="decks.subtitleAdditional">Puedes adquirir mazos adicionales dentro de la aplicación.</span></p>
           </div>
 
           <div id="decks-catalog-root" aria-live="polite"></div>
@@ -768,12 +786,12 @@
             <p data-i18n="advantages.algorithmText">Una tirada ligada a tu momento. El algoritmo exclusivo de Tecno Tarot combina señales como tu fecha de nacimiento, la fase lunar, la hora exacta y el giroscopio del teléfono. Todo se procesa en tu dispositivo.</p>
           </article>
           <div class="adv-grid" id="adv-grid">
-            <article class="adv-card"><h3>Tiradas diarias ilimitadas</h3><p>Saca tantas cartas como quieras cada día, en todas las barajas que tengas, sin límite diario.</p></article>
-            <article class="adv-card"><h3>Distintos tipos de tirada</h3><p>Carta única, tiradas de tres cartas, disposiciones temáticas y un historial de cada carta que saques.</p></article>
-            <article class="adv-card"><h3>3D real con giroscopio del móvil</h3><p>Los sensores de movimiento desplazan cada capa suavemente al inclinar el dispositivo.</p></article>
-            <article class="adv-card"><h3>Barajas completas y lecturas integrales</h3><p>Lee la interpretación completa y en varios niveles de las 78 cartas en 30 idiomas.</p></article>
+            <article class="adv-card"><h3>Tiradas diarias ilimitadas</h3><p>Saca tantas cartas como quieras cada día, en todos los mazos que tengas, sin límite diario.</p></article>
+            <article class="adv-card"><h3>Distintos tipos de tirada</h3><p>Carta del día, tiradas de tres cartas, disposiciones temáticas y un historial de cada carta que saques.</p></article>
+            <article class="adv-card"><h3>3D real con el giroscopio del teléfono</h3><p>Los sensores de movimiento desplazan cada capa suavemente al inclinar el dispositivo.</p></article>
+            <article class="adv-card"><h3>Mazos completos y lecturas integrales</h3><p>Lee la interpretación completa y en varios niveles de las 78 cartas en 32 idiomas.</p></article>
             <article class="adv-card"><h3>100 % sin conexión y privado</h3><p>Funciona en modo avión y sin conexión. Cero anuncios, cero rastreo, cero suscripciones.</p></article>
-            <article class="adv-card"><h3>Barajas para coleccionar</h3><p>Añade nuevas barajas con una compra única, directamente en la app.</p></article>
+            <article class="adv-card"><h3>Mazos para coleccionar</h3><p>Agrega nuevos mazos con compras individuales, directamente en la app.</p></article>
           </div>
           <a class="coming-banner" id="app-coming-note" href="#waitlist" data-open-waitlist data-i18n="advantages.comingSoonBanner">1 de enero de 2027 para
 iOS, Android, Mac y Windows.</a>
@@ -817,8 +835,8 @@ iOS, Android, Mac y Windows.</a>
             <span class="world-globe-label" lang="en" dir="ltr">PressKit</span>
           </button>
           <button type="button" class="world-globe-btn" id="world-globe-btn" aria-haspopup="dialog" aria-controls="world-modal"
-                  data-i18n-aria="world.openLabel" aria-label="Tecno Tarot en el mundo · 30 idiomas"
-                  data-i18n-title="world.openLabel" title="Tecno Tarot en el mundo · 30 idiomas">
+                  data-i18n-aria="world.openLabel" aria-label="Tecno Tarot en el mundo · 32 idiomas"
+                  data-i18n-title="world.openLabel" title="Tecno Tarot en el mundo · 32 idiomas">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <circle cx="7.3" cy="7.9" r="3"/>
               <circle cx="16.7" cy="7.9" r="3"/>
@@ -859,11 +877,11 @@ iOS, Android, Mac y Windows.</a>
         <button type="button" class="world-modal-close presskit-close history-close" data-history-close data-i18n-aria="world.close" aria-label="Cerrar">&times;</button>
       </div>
       <div class="history-body" role="region" aria-labelledby="history-modal-title" tabindex="0">
-        <p data-i18n="pamelaHistory.p1">En di­ciem­bre de 1909, la edi­to­rial William Rider &amp; Son lanzó en Londres una ba­raja de tarot que cam­bia­ría la forma en que el mundo ima­gina estas car­tas. La con­cep­ción sim­bó­lica era del es­tu­dioso Arthur Edward Waite, pero las 78 imá­ge­nes sa­lie­ron de las manos de una ar­tista de 31 años, Pamela Colman Smith, que las di­bujó y pintó en unos seis meses.</p>
+        <p data-i18n="pamelaHistory.p1">En di­ciem­bre de 1909, la edi­to­rial William Rider &amp; Son lanzó en Londres un mazo de tarot que cam­bia­ría la forma en que el mundo ima­gina estas car­tas. La con­cep­ción sim­bó­lica era del es­tu­dioso Arthur Edward Waite, pero las 78 imá­ge­nes sa­lie­ron de las manos de una ar­tista de 31 años, Pamela Colman Smith, que las di­bujó y pintó en unos seis meses.</p>
         <p data-i18n="pamelaHistory.p2">Pamela nació en Londres en 1878, hija de pa­dres es­ta­dou­ni­den­ses, y pasó parte de su in­fan­cia en Jamaica, donde quedó cau­ti­vada por los cuen­tos po­pu­la­res que más tarde reu­ni­ría en li­bros. A los 15 años in­gresó en el Pratt Institute, en Brooklyn, y es­tu­dió con el pin­tor Arthur Wesley Dow. Conocida entre sus ami­gos como Pixie, fue ilus­tra­dora, es­cri­tora, edi­tora, es­ce­nó­grafa y fi­gu­ri­nista.</p>
         <p data-i18n="pamelaHistory.p3">De vuelta en Londres, se re­la­cionó con la ac­triz Ellen Terry, el es­cri­tor Bram Stoker y el poeta W. B. Yeats. Fue Yeats quien la in­tro­dujo en la Orden Hermética de la Aurora Dorada, en la que in­gresó en 1901 y donde co­no­ció a Waite. Por esa misma época, Pamela ob­tuvo re­co­no­ci­miento por sus pin­tu­ras ins­pi­ra­das en la mú­sica: al es­cu­char a Beethoven y Chopin, veía imá­ge­nes que des­pués lle­vaba al papel.</p>
-        <p data-i18n="pamelaHistory.p4">Su gran con­tri­bu­ción al tarot está en los Arcanos Menores. En la ma­yo­ría de las ba­ra­jas an­te­rio­res, las car­tas nu­me­ra­das mos­tra­ban solo los sím­bo­los de los palos. Pamela trans­formó cada una en una pe­queña es­cena, po­si­ble­mente ins­pi­rada por el tarot ita­liano Sola Busca, del siglo XV. Su ex­pe­rien­cia en el tea­tro se nota en los en­cua­dres y en las poses, y al­gu­nas fi­gu­ras pue­den ha­berse ins­pi­rado en ami­gas suyas, como Ellen Terry en la Reina de Bastos.</p>
-        <p data-i18n="pamelaHistory.p5">Recibió un pago mo­desto, sin par­ti­ci­pa­ción en las ven­tas, y du­rante dé­ca­das la ba­raja cir­culó con los nom­bres del edi­tor y de Waite, mien­tras el suyo que­daba en se­gundo plano. Pamela murió en 1951 en Bude, Cornualles. Hoy sus imá­ge­nes están entre las más co­no­ci­das del tarot. Esta ba­raja reúne las lá­mi­nas his­tó­ri­cas de 1909, res­tau­ra­das y de do­mi­nio pú­blico, acom­pa­ña­das de mú­sica ori­gi­nal en cons­tante trans­for­ma­ción.</p>
+        <p data-i18n="pamelaHistory.p4">Su gran con­tri­bu­ción al tarot está en los Arcanos Menores. En la ma­yo­ría de los mazos an­te­rio­res, las car­tas nu­me­ra­das mos­tra­ban solo los sím­bo­los de los palos. Pamela trans­formó cada una en una pe­queña es­cena, po­si­ble­mente ins­pi­rada por el tarot ita­liano Sola Busca, del siglo XV. Su ex­pe­rien­cia en el tea­tro se nota en los en­cua­dres y en las poses, y al­gu­nas fi­gu­ras pue­den ha­berse ins­pi­rado en ami­gas suyas, como Ellen Terry en la Reina de Bastos.</p>
+        <p data-i18n="pamelaHistory.p5">Recibió un pago mo­desto, sin par­ti­ci­pa­ción en las ven­tas, y du­rante dé­ca­das el mazo cir­culó con los nom­bres del edi­tor y de Waite, mien­tras el suyo que­daba en se­gundo plano. Pamela murió en 1951 en Bude, Cornualles. Hoy sus imá­ge­nes están entre las más co­no­ci­das del tarot. Este mazo reúne las lá­mi­nas his­tó­ri­cas de 1909, res­tau­ra­das y de do­mi­nio pú­blico, acom­pa­ña­das de mú­sica ori­gi­nal en cons­tante trans­for­ma­ción.</p>
         <div class="history-sources">
           <h3 data-i18n="pamelaHistory.sourcesTitle">Fuentes y lecturas</h3>
           <ul>
@@ -876,7 +894,7 @@ iOS, Android, Mac y Windows.</a>
     </div>
   </div>
 
-  <!-- PressKit modal: language dropdown (30 languages) + Press Kit PDF and complete press kit .zip of the selected language, on media.tecnotarot.com (Cloudflare R2), 25/12/2026 -->
+  <!-- PressKit modal: language dropdown (32 languages) + Press Kit PDF and complete press kit .zip of the selected language, on media.tecnotarot.com (Cloudflare R2), 25/12/2026 -->
   <div class="world-modal presskit-modal" id="presskit-modal" hidden>
     <div class="world-modal-backdrop" data-presskit-close></div>
     <div class="world-modal-panel presskit-panel" role="dialog" aria-modal="true" aria-labelledby="presskit-modal-title" tabindex="-1">
@@ -927,12 +945,12 @@ iOS, Android, Mac y Windows.</a>
         <svg class="presskit-dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4"/><path d="M12 11.5v9"/><path d="M7.75 5.5l8.5 4"/></svg>
         <span class="presskit-dl-label" data-i18n="presskit.completeLabel">Press Kit completo.zip</span>
       </a>
-      <p class="presskit-complete-desc" data-i18n="presskit.completeDesc">PDF, vídeos e imágenes</p>
+      <p class="presskit-complete-desc" data-i18n="presskit.completeDesc">PDF, videos e imágenes</p>
       <!-- presskit-body:end -->
     </div>
   </div>
 
-  <!-- World map modal: aggregated visits by country across the 30 languages -->
+  <!-- World map modal: aggregated visits by country across the 32 languages -->
   <div class="world-modal" id="world-modal" hidden>
     <div class="world-modal-backdrop" data-world-close></div>
     <div class="world-modal-panel" role="dialog" aria-modal="true" aria-labelledby="world-modal-title" tabindex="-1">
@@ -968,19 +986,19 @@ iOS, Android, Mac y Windows.</a>
 
   <script src="/js/starfield.js?v=20261227-mys103" defer></script>
   <script src="/js/daily-starfield.js" defer></script>
-  <script src="/js/i18n.js?v=20261230-mys135" defer></script>
+  <script src="/js/i18n.js?v=20261230-mys134" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js?v=20261227-mys109b" defer></script>
   <script src="/js/bauhaus-card-back.js?v=20261227-mys100" defer></script>
-  <script src="/js/daily-draw.js?v=20261227-mys109b" defer></script>
+  <script src="/js/daily-draw.js?v=20261230-mys134" defer></script>
   <script src="/js/reading-typography.js?v=20261227-mys109b" defer></script>
   <script src="/js/audio.js?v=20261229-mys129" defer></script>
-  <script src="/js/decks-catalog.js?v=20261230-mys131" defer></script>
-  <script src="/js/world-map.js?v=20261229-mys124b" defer></script>
-  <script src="/js/presskit.js?v=20261230-mys133" defer></script>
+  <script src="/js/decks-catalog.js?v=20261230-mys134" defer></script>
+  <script src="/js/world-map.js?v=20261230-mys134" defer></script>
+  <script src="/js/presskit.js?v=20261230-mys134" defer></script>
   <script src="/js/history-popup.js?v=20261230-mys131c" defer></script>
-  <script src="/js/langs-popup.js?v=20261228-mys117" defer></script>
-  <script src="/js/waitlist.js?v=20261226-mys96" defer></script>
+  <script src="/js/langs-popup.js?v=20261230-mys134" defer></script>
+  <script src="/js/waitlist.js?v=20261230-mys134" defer></script>
   <script src="/js/main.js?v=20261229-mys129" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// Runs the real js/main.js against the store badges of the 30 built homepages, with a fake clock,
+// Runs the real js/main.js against the store badges of the 32 built homepages, with a fake clock,
 // and checks the visible status of each badge (label, data-status, style and sparkles).
 import test, { mock } from "node:test";
 import assert from "node:assert/strict";
@@ -17,11 +17,11 @@ const OTHERS = ["ios", "android", "windows"];
 const RUSTORE = "https://www.rustore.ru/catalog/app/org.quasecinema.tarot";
 const AVAILABLE = {
   ar: "متاح الآن!", cs: "Dostupné nyní!", da: "Tilgængelig nu!", de: "Jetzt verfügbar!",
-  el: "Διαθέσιμο τώρα!", en: "Available Now!", es: "¡Disponible ahora!", fi: "Saatavilla nyt!",
+  el: "Διαθέσιμο τώρα!", en: "Available Now!", es: "¡Disponible ahora!", "es-ES": "¡Ya disponible!", fi: "Saatavilla nyt!",
   fr: "Disponible dès maintenant !", he: "זמין עכשיו!", hi: "अब उपलब्ध है!", hu: "Már elérhető!",
   id: "Tersedia sekarang!", it: "Disponibile ora!", ja: "今すぐ利用できます！", ko: "지금 이용 가능!",
   ms: "Tersedia sekarang!", nb: "Tilgjengelig nå!", nl: "Nu beschikbaar!", pl: "Dostępne już teraz!",
-  "pt-BR": "Disponível agora!", ro: "Disponibil acum!", ru: "Уже доступно!", sv: "Tillgänglig nu!",
+  "pt-BR": "Disponível agora!", "pt-PT": "Já disponível!", ro: "Disponibil acum!", ru: "Уже доступно!", sv: "Tillgänglig nu!",
   th: "พร้อมใช้งานแล้ว!", tr: "Şimdi kullanılabilir!", uk: "Уже доступно!", vi: "Có sẵn ngay bây giờ!",
   "zh-Hans": "现已推出！", "zh-Hant": "現已推出！",
 };
@@ -171,14 +171,14 @@ function assertOthersComingSoon(site, code, href) {
   }
 }
 
-test("the expected labels cover the 30 languages and match i18n/", () => {
+test("the expected labels cover the 32 languages and match i18n/", () => {
   assert.deepEqual(Object.keys(AVAILABLE).sort(), languages.map((l) => l.code).sort());
   for (const { code } of languages) assert.equal(JSON.parse(read(`i18n/${code}.json`)).hero.availableNow, AVAILABLE[code], code);
   assert.equal(comingSoon("en"), "Coming soon");
   assert.equal(comingSoon("pt-BR"), "Em breve");
 });
 
-test("at 02:59:59Z macOS still says coming soon in all 30 languages", async () => {
+test("at 02:59:59Z macOS still says coming soon in all 32 languages", async () => {
   for (const { code } of languages) {
     const site = await load({ now: BEFORE, code });
     await site.start();
@@ -200,7 +200,7 @@ test("an open page switches macOS link, label, style and sparkles exactly at 03:
   }
 });
 
-test("a page loaded at launch shows available now in all 30 languages", async () => {
+test("a page loaded at launch shows available now in all 32 languages", async () => {
   for (const { code } of languages) {
     const site = await load({ now: LAUNCH, code });
     await site.start();

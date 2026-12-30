@@ -58,7 +58,7 @@
   "showcase": {
     "eyebrow": "ÉLŐ MOTOR AZ ALKALMAZÁSBÓL",
     "title": "Minden lapnak van mélysége",
-    "subtitle": "Minden lap külön rétegekből épül fel. Mozgasd fölötte a kurzort vagy az ujjad, és figyeld, ahogy megjelenik a mélység. Olvasatok 30 nyelven.",
+    "subtitle": "Minden lap külön rétegekből épül fel. Mozgasd fölötte a kurzort vagy az ujjad, és figyeld, ahogy megjelenik a mélység. Olvasatok 32 nyelven.",
     "gyroEnable": "Telefon giroszkópjának bekapcsolása",
     "gyroActive": "Giroszkóp aktív — döntsd meg a telefonod",
     "gyroHint": "Vidd fölé a kurzort, vagy húzd meg bármelyik lapot, hogy érezd a mélységi síkokat",
@@ -69,7 +69,7 @@
     "cardIncluded": "78 lapos pakli, az alkalmazás része",
     "cardAlienTag": "Választható pakli",
     "cardAlienDesc": "Exobotanikai rétegek az Alien pakliból",
-    "langsPhrase": "30 nyelven",
+    "langsPhrase": "32 nyelven",
     "langsColLanguage": "Nyelv",
     "langsColUsers": "A világban"
   },
@@ -152,7 +152,7 @@
       },
       {
         "title": "Teljes paklik és teljes olvasatok",
-        "body": "Olvasd el mind a 78 lap többszintű, teljes értelmezését 30 nyelven."
+        "body": "Olvasd el mind a 78 lap többszintű, teljes értelmezését 32 nyelven."
       },
       {
         "title": "100% offline és privát",
@@ -184,10 +184,10 @@
     "note": "Ingyenes alkalmazás iOS-re, Androidra, Macre és Windowsra."
   },
   "world": {
-    "openLabel": "Tecno Tarot a világban · 30 nyelv",
+    "openLabel": "Tecno Tarot a világban · 32 nyelv",
     "close": "Bezárás",
     "title": "A világ körül",
-    "launchNote": "Most indult — az országonként és mind a 30 nyelven összesített látogatások itt jelennek meg, ahogy érkeznek az olvasók.",
+    "launchNote": "Most indult — az országonként és mind a 32 nyelven összesített látogatások itt jelennek meg, ahogy érkeznek az olvasók.",
     "hint": "Válassz egy nyelvet az országok kiemeléséhez",
     "langsLabel": "Nyelvek",
     "privacyNote": "Csak összesített ország- és nyelvi adatokat mutatunk, személyes adatok és IP-címek nélkül.",

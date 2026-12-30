@@ -1,5 +1,5 @@
 // PressKit button + modal (25/12/2026): Press Kit PDF and complete press kit .zip per language, hosted on media.tecnotarot.com (Cloudflare R2).
-// The language dropdown (30 languages, pre-selected with the page language) and both links are pre-rendered in the static HTML
+// The language dropdown (32 languages, pre-selected with the page language) and both links are pre-rendered in the static HTML
 // of each language (scripts/build-i18n-pages.mjs + data/presskit.json), so the popup works without JavaScript.
 // This file handles open/close, focus and Esc, and points both links at the language chosen in the dropdown.
 (() => {

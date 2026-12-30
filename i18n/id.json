@@ -58,7 +58,7 @@
   "showcase": {
     "eyebrow": "MESIN LANGSUNG DARI APLIKASI",
     "title": "Setiap kartu punya kedalaman",
-    "subtitle": "Setiap kartu dibangun dari lapisan-lapisan terpisah. Gerakkan kursor atau jari di atasnya dan rasakan kedalamannya muncul. Pembacaan dalam 30 bahasa.",
+    "subtitle": "Setiap kartu dibangun dari lapisan-lapisan terpisah. Gerakkan kursor atau jari di atasnya dan rasakan kedalamannya muncul. Pembacaan dalam 32 bahasa.",
     "gyroEnable": "Aktifkan giroskop ponsel",
     "gyroActive": "Giroskop aktif — miringkan ponsel Anda",
     "gyroHint": "Arahkan atau seret kartu apa pun untuk merasakan lapisan kedalamannya",
@@ -69,7 +69,7 @@
     "cardIncluded": "Dek 78 kartu termasuk dalam aplikasi",
     "cardAlienTag": "Dek Opsional",
     "cardAlienDesc": "Lapisan eksobotani dari Dek Alien",
-    "langsPhrase": "30 bahasa",
+    "langsPhrase": "32 bahasa",
     "langsColLanguage": "Bahasa",
     "langsColUsers": "Di seluruh dunia"
   },
@@ -152,7 +152,7 @@
       },
       {
         "title": "Dek lengkap & pembacaan penuh",
-        "body": "Baca interpretasi berlapis lengkap untuk seluruh 78 kartu dalam 30 bahasa."
+        "body": "Baca interpretasi berlapis lengkap untuk seluruh 78 kartu dalam 32 bahasa."
       },
       {
         "title": "100% offline & privat",
@@ -184,10 +184,10 @@
     "note": "Aplikasi gratis untuk iOS, Android, Mac, dan Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot di seluruh dunia · 30 bahasa",
+    "openLabel": "Tecno Tarot di seluruh dunia · 32 bahasa",
     "close": "Tutup",
     "title": "Di Seluruh Dunia",
-    "launchNote": "Baru diluncurkan — total kunjungan per negara dan di 30 bahasa kami akan muncul di sini seiring pembaca tiba.",
+    "launchNote": "Baru diluncurkan — total kunjungan per negara dan di 32 bahasa kami akan muncul di sini seiring pembaca tiba.",
     "hint": "Pilih bahasa untuk menyorot negara",
     "langsLabel": "Bahasa",
     "privacyNote": "Hanya menampilkan total gabungan per negara dan bahasa, tanpa data pribadi, tanpa alamat IP.",

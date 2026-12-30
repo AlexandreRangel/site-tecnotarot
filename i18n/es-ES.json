@@ -1,0 +1,246 @@
+{
+  "seo": {
+    "title": "Tecno Tarot: tarot 3D gratis para móvil y carta del día",
+    "description": "Aplicación de tarot gratis con cartas 3D en paralaje, carta del día y música ambiental infinita en constante transformación. Tarot de artista, sin anuncios ni suscripción.",
+    "keywords": "aplicación de tarot, app de tarot, tarot gratis, tarot para móvil, carta del día tarot, tirada de tarot gratis, tarot sin conexión, tarot 3D, baraja de tarot, baraja Bauhaus, música ambiental infinita en constante transformación, tarot de artista, Tecno Tarot, Alexandre Rangel, descargar tarot gratis, Techno Tarot",
+    "ogTitle": "Tecno Tarot: tarot 3D en paralaje y música ambiental infinita en constante transformación",
+    "ogDescription": "Un tarot de artista para iOS, Android, Mac y Windows. Aplicación gratuita, sin anuncios ni suscripción, con barajas 3D en paralaje y música ambiental infinita en constante transformación.",
+    "ogImageAlt": "Tecno Tarot: cartas de tarot 3D en paralaje (barajas Bauhaus, Diosas de Gaia y Alien)"
+  },
+  "meta": {
+    "title": "Tecno Tarot: un tarot de artista con paralaje 3D y música ambiental infinita en constante transformación",
+    "description": "Tecno Tarot: un tarot de artista para móvil y ordenador creado por el pionero del arte computacional Alexandre Rangel. Aplicación gratuita, sin anuncios ni suscripción. Cartas en paralaje 3D y música ambiental infinita en constante transformación."
+  },
+  "nav": {
+    "showcase": "Paralaje 3D",
+    "dailyDraw": "Carta del día",
+    "sound": "Música",
+    "decks": "Barajas",
+    "app": "La aplicación",
+    "author": "El artista",
+    "langLabel": "Idioma",
+    "menu_label": "Menú",
+    "skip_to_content": "Ir al contenido"
+  },
+  "hero": {
+    "eyebrow": "UN TAROT DE ARTISTA INTERACTIVO",
+    "title": "Tecno Tarot",
+    "lead": "Mueve la carta y se abre en capas 3D. Cada baraja toca su propia música ambiental infinita en constante transformación. Una aplicación del pionero del arte computacional Alexandre Rangel, con tres barajas completas de 78 cartas incluidas.",
+    "ctaDownload": "Descargar la aplicación",
+    "ctaDraw": "Sacar una carta ahora",
+    "ctaShowcase": "Explorar barajas 3D",
+    "badgeFree": "Aplicación gratis",
+    "badgeNoAds": "Sin anuncios",
+    "badgeNoSub": "Sin suscripción",
+    "dlPanelTitle": "Descarga la aplicación (Próximamente, enero de 2027)",
+    "dlTip_ios": "Descargar en el App Store",
+    "dlTip_android": "Instalación oficial para Android desde Google Play.",
+    "dlTip_androidRuStore": "Tienda oficial rusa de aplicaciones para Android.",
+    "dlTip_macos": "Instalador .dmg oficial y firmado, con descarga directa.",
+    "dlTip_windows": "Instalación oficial desde Microsoft Store para Windows 10 y 11.",
+    "dlTip_iosInfo": "Más información sobre la descarga para iOS",
+    "dlTip_androidInfo": "Más información sobre la descarga para Android",
+    "dlTip_macosInfo": "Más información sobre la descarga para macOS",
+    "dlTip_windowsInfo": "Más información sobre la descarga para Windows",
+    "directDownload": "Descarga directa",
+    "comingSoon": "Próximamente",
+    "availableNow": "¡Ya disponible!",
+    "downloadCount": {
+      "one": "{n} descarga",
+      "two": "{n} descargas",
+      "few": "{n} descargas",
+      "many": "{n} descargas",
+      "other": "{n} descargas"
+    },
+    "logoPlay": "Reproducir el logotipo animado de partículas",
+    "logoPause": "Pausar el logotipo animado de partículas"
+  },
+  "showcase": {
+    "eyebrow": "EL MOTOR REAL DE LA APLICACIÓN",
+    "title": "Todas las cartas tienen profundidad",
+    "subtitle": "Cada carta está hecha de capas separadas. Pasa el ratón o el dedo por encima y verás aparecer la profundidad. Lecturas en 32 idiomas.",
+    "gyroEnable": "Activar el giroscopio del móvil",
+    "gyroActive": "Giroscopio activado: inclina el móvil",
+    "gyroHint": "Pasa el ratón o arrastra cualquier carta para notar la profundidad",
+    "cardBauhausTag": "Baraja incluida",
+    "cardBauhausDesc": "Baraja Bauhaus",
+    "cardGaiaTag": "Baraja incluida",
+    "cardGaiaDesc": "Baraja Diosas de Gaia",
+    "cardIncluded": "Baraja de 78 cartas incluida en la aplicación",
+    "cardAlienTag": "Baraja opcional",
+    "cardAlienDesc": "Capas exobotánicas de la Baraja Alien",
+    "langsPhrase": "32 idiomas",
+    "langsColLanguage": "Idioma",
+    "langsColUsers": "Por el mundo"
+  },
+  "daily": {
+    "eyebrow": "PRUÉBALO AHORA",
+    "title": "Saca tu carta del día",
+    "subtitle": "Las 78 cartas de la Baraja Bauhaus están sobre la mesa.",
+    "subtitleAction": "Saca una y léela aquí mismo.",
+    "backPrompt": "Toca la baraja para descubrir tu carta Bauhaus de hoy",
+    "drawButton": "Sacar mi carta del día",
+    "drawnBadge": "Carta de hoy",
+    "teaserCtaTitle": "¿Quieres la lectura completa?",
+    "teaserCtaButton": "Descargar la aplicación completa",
+    "majorArcana": "Arcano mayor",
+    "minorArcana": "Arcano menor",
+    "tiltHint": "Mueve el ratón, toca o haz clic para explorar las capas 3D",
+    "signupCtaButton": "Avisadme el día del lanzamiento"
+  },
+  "sound": {
+    "eyebrow": "BANDA SONORA INFINITA",
+    "title": "Música ambiental infinita en constante transformación y audio espacial",
+    "subtitle": "Composiciones originales de Alexandre Rangel: suites de música ambiental infinita en constante transformación que nunca se repiten, modeladas en tiempo real por cada baraja y por el ambiente del momento. El audio espacial llena la sala incluso con los altavoces del móvil o del ordenador, sin necesidad de auriculares. Gracias a la reproducción en segundo plano de la aplicación, la música sigue sonando aunque apagues la pantalla o uses otras aplicaciones.",
+    "playLive": "Escuchar una muestra de la música de la baraja Bauhaus",
+    "stopLive": "Pausar la música de la baraja Bauhaus",
+    "liveStatusIdle": "Todo listo: haz clic para escuchar en directo el paisaje sonoro Bauhaus",
+    "liveStatusPlaying": "Sonando en directo con Web Audio…",
+    "spatialNote": "Campo estéreo espacial: se oye con nitidez en los altavoces, sin necesidad de auriculares."
+  },
+  "decks": {
+    "eyebrow": "UNA COLECCIÓN DE BARAJAS QUE CRECE",
+    "title": "Tres barajas incluidas. Nuevos mundos para coleccionar.",
+    "subtitle": "Empieza con tres barajas completas. Cuando te apetezca otro mundo, elige la baraja que te llame.",
+    "subtitleAdditional": "Puedes comprar barajas adicionales dentro de la aplicación.",
+    "tierIncluded": "Barajas gratis incluidas en la aplicación",
+    "tierIncludedSub": "Listas para usar sin conexión en cuanto instalas Tecno Tarot.",
+    "tierReleased": "Barajas opcionales de pago",
+    "tierReleasedSub": "Mundos originales de 78 cartas, cada uno con su paralaje 3D y su banda sonora infinita.",
+    "tierUpcoming": "Primera baraja adicional",
+    "chineseRelease": "1 de enero de 2027",
+    "cardsCount": "78 cartas",
+    "previewPlay": "Escuchar muestra",
+    "previewPause": "Pausar muestra",
+    "appleUniversal": "En los dispositivos Apple, la compra de una baraja opcional es universal: vale para iPhone, iPad y Mac.",
+    "playGaia": "Escuchar una muestra de la música de la baraja Gaia",
+    "stopGaia": "Pausar la música de la baraja Gaia",
+    "playClassic": "Escuchar una muestra de la música de la baraja Pamela Colman",
+    "stopClassic": "Pausar la música de la baraja Pamela Colman",
+    "playChinese": "Escuchar una muestra de la música de la baraja China",
+    "stopChinese": "Pausar la música de la baraja China"
+  },
+  "pamelaHistory": {
+    "link": "Historia de Pamela Colman Smith",
+    "title": "Pamela Colman Smith y el tarot de 1909",
+    "p1": "En diciembre de 1909, la editorial William Rider & Son publicó en Londres una baraja de tarot que cambiaría la manera en que el mundo imagina estas cartas. La concepción simbólica era del estudioso Arthur Edward Waite, pero las 78 imágenes salieron de las manos de una artista de 31 años, Pamela Colman Smith, que las dibujó y pintó en unos seis meses.",
+    "p2": "Pamela nació en Londres en 1878, hija de padres estadounidenses, y pasó parte de la infancia en Jamaica, donde quedó prendada de los cuentos populares que más tarde reuniría en libros. A los 15 años entró en el Pratt Institute, en Brooklyn, y estudió con el pintor Arthur Wesley Dow. Pixie para sus amigos, fue ilustradora, escritora, editora, escenógrafa y figurinista.",
+    "p3": "De vuelta en Londres, trató a la actriz Ellen Terry, al escritor Bram Stoker y al poeta W. B. Yeats. Fue Yeats quien le abrió las puertas de la Orden Hermética de la Aurora Dorada, en la que ingresó en 1901 y donde conoció a Waite. Por aquel entonces, Pamela se ganó el reconocimiento con pinturas inspiradas en la música: al escuchar a Beethoven y Chopin, veía imágenes que luego llevaba al papel.",
+    "p4": "Su gran aportación al tarot está en los Arcanos Menores. En la mayoría de las barajas anteriores, las cartas numeradas mostraban solo los símbolos de los palos. Pamela convirtió cada una en una pequeña escena, quizá inspirada por el tarot italiano Sola Busca, del siglo XV. Su experiencia en el teatro se nota en los encuadres y en las poses, y es posible que algunas figuras se inspiren en amigas suyas, como Ellen Terry en la Reina de Bastos.",
+    "p5": "Cobró una cantidad modesta, sin participación en las ventas, y durante décadas la baraja circuló con los nombres del editor y de Waite, mientras el suyo quedaba en segundo plano. Pamela murió en 1951 en Bude, en Cornualles. Hoy sus imágenes están entre las más conocidas del tarot. Esta baraja reúne las láminas históricas de 1909, restauradas y de dominio público, acompañadas de música original en constante transformación.",
+    "sourcesTitle": "Fuentes y lecturas",
+    "source1": "Wikipedia, artículo «Pamela Colman Smith».",
+    "source2": "Stuart R. Kaplan, con Mary K. Greer, Elizabeth Foley O'Connor y Melinda Boyd Parsons. Pamela Colman Smith: The Untold Story. U.S. Games Systems, 2018.",
+    "source3": "Elizabeth Foley O'Connor. Pamela Colman Smith: Artist, Feminist, and Mystic. Clemson University Press, 2021."
+  },
+  "advantages": {
+    "eyebrow": "POR QUÉ DESCARGARLA",
+    "title": "Aquí, una carta. En la aplicación, toda la mesa.",
+    "subtitle": "Tiradas ilimitadas, lecturas completas y toda tu colección, también sin conexión.",
+    "items": [
+      {
+        "title": "Tiradas ilimitadas cada día",
+        "body": "Saca todas las cartas que quieras cada día, con cualquier baraja de tu colección y sin límite diario."
+      },
+      {
+        "title": "Distintos tipos de tirada",
+        "body": "Carta del día, tiradas de tres cartas, tiradas temáticas y un historial de todas las cartas que has sacado."
+      },
+      {
+        "title": "Giroscopio 3D de verdad en el móvil",
+        "body": "Los sensores de movimiento desplazan cada capa ilustrada con suavidad al inclinar el móvil."
+      },
+      {
+        "title": "Barajas y lecturas completas",
+        "body": "Lee la interpretación completa, en varios niveles, de las 78 cartas en 32 idiomas."
+      },
+      {
+        "title": "100 % sin conexión y privado",
+        "body": "Funciona en modo avión y sin internet. Sin anuncios, sin rastreo y sin suscripción."
+      },
+      {
+        "title": "Barajas para coleccionar",
+        "body": "Nuevas barajas que se pagan una sola vez, directamente en la aplicación."
+      }
+    ],
+    "comingSoonBanner": "1 de enero de 2027 para\niOS, Android, Mac y Windows.",
+    "algorithmTitle": "Algoritmo exclusivo para elegir las cartas",
+    "algorithmText": "Un sorteo ligado a tu momento. El algoritmo exclusivo de Tecno Tarot combina datos como tu fecha de nacimiento, la fase lunar, la hora exacta y el giroscopio del móvil. Todo se procesa en tu dispositivo."
+  },
+  "author": {
+    "eyebrow": "AUTORÍA",
+    "title": "Alexandre Rangel",
+    "bio1": "Pionero del arte computacional, inventor de software y creador de Tecno Tarot.",
+    "bio2": "Desarrollado en Brasilia por Quase-Cinema Lab, un estudio independiente dedicado a las interfaces poéticas, los instrumentos audiovisuales y el software interactivo.",
+    "linkArtist": "alexandrerangel.art.br",
+    "linkStudio": "quasecinema.org",
+    "followTitle": "Sigue a Tecno Tarot"
+  },
+  "footer": {
+    "support": "Ayuda y prensa",
+    "privacy": "Política de privacidad",
+    "rights": "© Quase-Cinema Lab LTDA",
+    "whosUsing": "Por el mundo",
+    "note": "Aplicación gratuita para iOS, Android, Mac y Windows."
+  },
+  "world": {
+    "openLabel": "Tecno Tarot por el mundo · 32 idiomas",
+    "close": "Cerrar",
+    "title": "Alrededor del mundo",
+    "launchNote": "Recién lanzado: aquí irán apareciendo las visitas agregadas por país y por nuestros 32 idiomas a medida que lleguen los lectores.",
+    "hint": "Elige un idioma para resaltar países",
+    "langsLabel": "Idiomas",
+    "privacyNote": "Solo mostramos totales agregados por país e idioma, sin datos personales ni direcciones IP.",
+    "totalVisits": "visitas",
+    "countriesReached": "países participantes",
+    "languagesCount": "idiomas",
+    "countriesLabel": "países",
+    "visitsLabel": "visitas",
+    "updated": "Actualizado el",
+    "totalVisitsOne": "visita",
+    "countriesReachedOne": "país participante",
+    "countriesLabelOne": "país",
+    "visitsLabelOne": "visita",
+    "whatsNewPrefix": "Novedades:",
+    "whatsNewMore": "{n} más",
+    "playLabel": "Reproducir la cronología",
+    "pauseLabel": "Pausar la cronología"
+  },
+  "waitlist": {
+    "title": "Avisadme el día del lanzamiento",
+    "emailLabel": "Tu correo electrónico",
+    "nameLabel": "Tu nombre (opcional)",
+    "langLabel": "Idioma de los correos",
+    "submit": "Apuntarme a la lista",
+    "sending": "Enviando...",
+    "consent": "Recibe el aviso del 1 de enero y las novedades cuando salgan nuevas barajas de Tecno Tarot. Sin spam, te das de baja con un clic.",
+    "success": "¡Hecho! Ya estás en la lista.",
+    "invalidEmail": "Introduce una dirección de correo electrónico válida."
+  },
+  "a11y": {
+    "home": "Página de inicio de Tecno Tarot",
+    "primaryNav": "Principal",
+    "selectLanguage": "Seleccionar idioma",
+    "appHighlights": "Lo más destacado de la aplicación",
+    "showcaseBauhaus": "Carta 3D en paralaje de la Baraja Bauhaus",
+    "showcaseGoddesses": "Carta 3D en paralaje de la Baraja Diosas de Gaia",
+    "dailyDeck": "Sacar tu carta del día de la Baraja Bauhaus",
+    "dailyDrawn": "Tu carta 3D en paralaje, sacada de la Baraja Bauhaus",
+    "cardReading": "Lectura de la carta",
+    "musicVolume": "Volumen de la música ambiental infinita en constante transformación",
+    "cardBack": "Reverso de la carta de la Baraja Bauhaus"
+  },
+  "presskit": {
+    "openLabel": "PressKit · dosier de prensa de Tecno Tarot",
+    "title": "Press Kit",
+    "langLabel": "Idioma del Press Kit",
+    "pdfLabel": "PDF del Press Kit",
+    "completeLabel": "Press Kit completo.zip",
+    "completeDesc": "PDF, vídeos e imágenes"
+  },
+  "_disabled_ios_aptoide": {
+    "_comment": "desativado em 29/12/2026 a pedido do Alexandre, pode voltar",
+    "dlStore_ios": "Aptoide Store",
+    "dlTip_ios": "Al no estar disponible en la Apple App Store, la aplicación para iOS se puede descargar en la Aptoide Store (Unión Europea, Japón y Brasil)."
+  }
+}

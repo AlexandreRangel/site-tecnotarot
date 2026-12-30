@@ -161,7 +161,7 @@ function assertLockedSite(site, code, { androidStatus = null } = {}) {
 }
 
 test("only the Android badge of /ru/ carries the Moscow release time and the RuStore link", () => {
-  assert.equal(languages.length, 30);
+  assert.equal(languages.length, 32);
   for (const { code } of languages) {
     const { buttons } = pageParts(code);
     for (const b of buttons) {

@@ -58,7 +58,7 @@
   "showcase": {
     "eyebrow": "UYGULAMANIN CANLI MOTORUNDAN",
     "title": "Her kartın derinliği var",
-    "subtitle": "Her kart ayrı katmanlardan oluşur. İmlecinizi ya da parmağınızı üzerinde gezdirin, derinlik ortaya çıksın. 30 dilde okuma.",
+    "subtitle": "Her kart ayrı katmanlardan oluşur. İmlecinizi ya da parmağınızı üzerinde gezdirin, derinlik ortaya çıksın. 32 dilde okuma.",
     "gyroEnable": "Telefon jiroskopunu etkinleştir",
     "gyroActive": "Jiroskop etkin — telefonunuzu eğin",
     "gyroHint": "Derinlik katmanlarını hissetmek için herhangi bir kartın üzerine gelin veya sürükleyin",
@@ -69,7 +69,7 @@
     "cardIncluded": "Uygulamaya dahil 78 kartlık deste",
     "cardAlienTag": "İsteğe Bağlı Deste",
     "cardAlienDesc": "Uzaylı Destesi’nden ekzobotanik katmanlar",
-    "langsPhrase": "30 dil",
+    "langsPhrase": "32 dil",
     "langsColLanguage": "Dil",
     "langsColUsers": "Dünya genelinde"
   },
@@ -152,7 +152,7 @@
       },
       {
         "title": "Tam desteler ve kapsamlı okumalar",
-        "body": "78 kartın tamamı için çok katmanlı yorumu 30 dilde okuyun."
+        "body": "78 kartın tamamı için çok katmanlı yorumu 32 dilde okuyun."
       },
       {
         "title": "%100 çevrimdışı ve özel",
@@ -184,10 +184,10 @@
     "note": "iOS, Android, Mac ve Windows için ücretsiz uygulama."
   },
   "world": {
-    "openLabel": "Tecno Tarot dünyada · 30 dil",
+    "openLabel": "Tecno Tarot dünyada · 32 dil",
     "close": "Kapat",
     "title": "Dünya Genelinde",
-    "launchNote": "Yeni açıldı — ziyaretçiler geldikçe ülkelere ve 30 dilimize göre toplu ziyaretler burada görünecek.",
+    "launchNote": "Yeni açıldı — ziyaretçiler geldikçe ülkelere ve 32 dilimize göre toplu ziyaretler burada görünecek.",
     "hint": "Ülkeleri vurgulamak için bir dil seçin",
     "langsLabel": "Diller",
     "privacyNote": "Sadece ülke ve dil bazında toplu toplamlar gösterilir, kişisel veri yok, IP adresi yok.",

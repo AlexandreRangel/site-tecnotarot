@@ -1,4 +1,4 @@
-// 30-Language i18n Engine + Static-URL Router
+// 32-Language i18n Engine + Static-URL Router
 window.TecnoI18n = (() => {
   const STORAGE_KEY = "tecnotarot_lang_v1";
   let languages = [];
@@ -28,7 +28,7 @@ window.TecnoI18n = (() => {
   async function loadDict(code) {
     if (dictCache.has(code)) return dictCache.get(code);
     try {
-      const data = await fetchJson(`/i18n/${code}.json?v=20261230-mys135`);
+      const data = await fetchJson(`/i18n/${code}.json?v=20261230-mys134`);
       const usable = data && data.hero ? data : enDict;
       dictCache.set(code, usable);
       return usable;
@@ -42,7 +42,7 @@ window.TecnoI18n = (() => {
   async function loadShowcaseTitles(code) {
     if (showcaseTitlesCache.size) return showcaseTitlesCache.get(code) || {};
     try {
-      const data = await fetchJson("/data/showcase-titles.json");
+      const data = await fetchJson("/data/showcase-titles.json?v=20261230-mys134");
       Object.entries(data || {}).forEach(([k, v]) => showcaseTitlesCache.set(k, v));
     } catch {
       // titles stay as pre-rendered in the static page
@@ -161,7 +161,7 @@ window.TecnoI18n = (() => {
       if (cp >= 0x1F1E6 && cp <= 0x1F1FF) cc += String.fromCharCode(cp - 0x1F1E6 + 97);
     }
     if (!cc) return emoji;
-    return `<img class="wl-flag" src="/assets/flags/${cc}.svg" alt="" width="16" height="12" decoding="async" aria-hidden="true">`;
+    return `<img class="wl-flag" src="/assets/flags/${cc}.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true">`;
   }
 
   function renderPicker() {
@@ -210,6 +210,25 @@ window.TecnoI18n = (() => {
     });
   }
 
+  // Any BCP 47 tag -> site language, with the same regional rules as the app: pt-PT and es-ES have their own
+  // variant, every other pt-* follows pt-BR and every other es-* follows the general Spanish.
+  function matchLang(tag) {
+    const wanted = String(tag || "").trim().replace(/_/g, "-").toLowerCase();
+    if (!wanted) return null;
+    const byCode = (c) => (languages.find((l) => l.code.toLowerCase() === c) || {}).code || null;
+    const exact = byCode(wanted);
+    if (exact) return exact;
+    const base = wanted.split("-")[0];
+    if (/^pt-(?:.+-)?pt(?:-|$)/.test(wanted)) return byCode("pt-pt");
+    if (/^es-(?:.+-)?es(?:-|$)/.test(wanted)) return byCode("es-es");
+    if (base === "pt") return byCode("pt-br");
+    if (base === "zh") return byCode(/-(hant|tw|hk|mo)(-|$)/.test(wanted) ? "zh-hant" : "zh-hans");
+    if (base === "no" || base === "nn") return byCode("nb");
+    if (base === "iw") return byCode("he");
+    if (base === "in") return byCode("id");
+    return byCode(base);
+  }
+
   function detectInitialLang() {
     // 1. Static URL path first (/pt-br/, /ja/, /ar/, etc.) — never auto-redirect bots from /
     const segMatch = window.location.pathname.match(/^\/([^\/]+)(?:\/|$)/);
@@ -222,8 +241,8 @@ window.TecnoI18n = (() => {
     const params = new URLSearchParams(window.location.search);
     const q = params.get("lang");
     if (q) {
-      const found = languages.find((l) => l.code.toLowerCase() === q.toLowerCase());
-      if (found) return found.code;
+      const found = matchLang(q);
+      if (found) return found;
     }
     // 3. Default root / is always English (SEO-safe: no automatic IP/localStorage redirects)
     return "en";
@@ -248,7 +267,7 @@ window.TecnoI18n = (() => {
     }));
   }
 
-  // Accessible listbox behaviour for the 30-language selector
+  // Accessible listbox behaviour for the 32-language selector
   function langOptions() {
     return Array.from(document.querySelectorAll("#lang-menu .lang-option"));
   }
@@ -362,8 +381,8 @@ window.TecnoI18n = (() => {
   }
 
   async function init() {
-    languages = await fetchJson("/i18n/languages.json");
-    enDict = await fetchJson("/i18n/en.json?v=20261230-mys135");
+    languages = await fetchJson("/i18n/languages.json?v=20261230-mys134");
+    enDict = await fetchJson("/i18n/en.json?v=20261230-mys134");
     dictCache.set("en", enDict);
 
     const picker = document.getElementById("lang-picker");
@@ -380,6 +399,7 @@ window.TecnoI18n = (() => {
     t,
     setLanguage,
     langUrl,
+    matchLang,
     applyAndroidStore,
     getLang: () => currentLang,
   };

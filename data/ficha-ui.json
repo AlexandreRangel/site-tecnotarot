@@ -65,6 +65,39 @@
     "drawError": "Não foi possível tirar a carta agora. Tente de novo em instantes.",
     "marseilleParenthetical": "({roman} no Tarô de Marselha)"
   },
+  "pt-PT": {
+    "kicker": "Uma carta",
+    "headings": {
+      "about": "Sobre a carta",
+      "lightShadow": "Luz e sombra",
+      "advice": "Conselho",
+      "question": "Para refletir",
+      "symbols": "Símbolos",
+      "tradition": "Na tradição",
+      "closing": "Para levar"
+    },
+    "lightLeadIn": "Luz: ",
+    "shadowLeadIn": "Sombra: ",
+    "facts": {
+      "arcana": "Arcano",
+      "major": "Maior",
+      "minor": "Menor",
+      "number": "Número",
+      "astro": "Astro",
+      "element": "Elemento",
+      "keywords": "Palavras-chave"
+    },
+    "elements": {
+      "fogo": "Fogo",
+      "agua": "Água",
+      "terra": "Terra",
+      "ar": "Ar"
+    },
+    "fullInAppNotice": "As tiragens ilimitadas e a leitura completa estão disponíveis na aplicação Tecno Tarot.",
+    "rateLimited": "Demasiadas tiragens em pouco tempo. Espera uns minutos e tenta novamente.",
+    "drawError": "Não foi possível tirar a carta agora. Tenta novamente dentro de momentos.",
+    "marseilleParenthetical": "({roman} no Tarot de Marselha)"
+  },
   "es": {
     "kicker": "Una carta",
     "headings": {
@@ -74,7 +107,7 @@
       "question": "Para reflexionar",
       "symbols": "Símbolos",
       "tradition": "En la tradición",
-      "closing": "Para llevar"
+      "closing": "Para llevar contigo"
     },
     "lightLeadIn": "Luz: ",
     "shadowLeadIn": "Sombra: ",
@@ -96,6 +129,39 @@
     "fullInAppNotice": "Las tiradas ilimitadas y las lecturas completas están disponibles en la aplicación Tecno Tarot.",
     "rateLimited": "Demasiadas tiradas en poco tiempo. Espera unos minutos e inténtalo de nuevo.",
     "drawError": "No se pudo sacar la carta ahora. Inténtalo de nuevo en un momento.",
+    "marseilleParenthetical": "({roman} en el Tarot de Marsella)"
+  },
+  "es-ES": {
+    "kicker": "Una carta",
+    "headings": {
+      "about": "Sobre la carta",
+      "lightShadow": "Luz y sombra",
+      "advice": "Consejo",
+      "question": "Para reflexionar",
+      "symbols": "Símbolos",
+      "tradition": "En la tradición",
+      "closing": "Para llevarte"
+    },
+    "lightLeadIn": "Luz: ",
+    "shadowLeadIn": "Sombra: ",
+    "facts": {
+      "arcana": "Arcano",
+      "major": "Mayor",
+      "minor": "Menor",
+      "number": "Número",
+      "astro": "Astro",
+      "element": "Elemento",
+      "keywords": "Palabras clave"
+    },
+    "elements": {
+      "fogo": "Fuego",
+      "agua": "Agua",
+      "terra": "Tierra",
+      "ar": "Aire"
+    },
+    "fullInAppNotice": "Las tiradas ilimitadas y la lectura completa están disponibles en la aplicación Tecno Tarot.",
+    "rateLimited": "Demasiadas tiradas en poco tiempo. Espera unos minutos y vuelve a intentarlo.",
+    "drawError": "No se ha podido sacar la carta ahora. Vuelve a intentarlo en un momento.",
     "marseilleParenthetical": "({roman} en el Tarot de Marsella)"
   },
   "fr": {
