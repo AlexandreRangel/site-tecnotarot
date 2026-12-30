@@ -100,7 +100,22 @@ test("press kit: each regional page preselects its own files", () => {
   for (const [slug, code] of [["pt-pt", "pt-PT"], ["es-es", "es-ES"], ["pt-br", "pt-BR"], ["es", "es"]]) {
     const html = readFileSync(join(root, slug, "index.html"), "utf8");
     assert.ok(html.includes(`<option value="${slug}" lang="${code}" selected>`), slug);
-    assert.ok(html.includes(`/press-kit/pdfs/press-kit-tecno-tarot-${slug}.pdf"`), slug);
-    assert.ok(html.includes(`/press-kit/zips/press-kit-tecno-tarot-${slug}.zip"`), slug);
+    assert.ok(html.includes(`/press-kit/pdfs/press-kit-tecno-tarot-${slug}.pdf?v=20261230-32"`), slug);
+    assert.ok(html.includes(`/press-kit/zips/press-kit-tecno-tarot-${slug}.zip?v=20261230-32"`), slug);
+  }
+});
+
+test("press kit: all 32 pages and the language switch use the same cache-busting file links", () => {
+  const { fileVersion, pdfLangs } = JSON.parse(readFileSync(join(root, "data/presskit.json"), "utf8"));
+  assert.equal(pdfLangs.length, 32);
+  const js = readFileSync(join(root, "js/presskit.js"), "utf8");
+  assert.ok(js.includes(`const FILE_QUERY = "?v=${fileVersion}";`));
+  assert.ok(js.includes('slug + ".pdf" + FILE_QUERY;'));
+  assert.ok(js.includes('slug + ".zip" + FILE_QUERY;'));
+  for (const slug of pdfLangs) {
+    const html = readFileSync(join(root, slug === "en" ? "" : slug, "index.html"), "utf8");
+    assert.ok(html.includes(`/press-kit/pdfs/press-kit-tecno-tarot-${slug}.pdf?v=${fileVersion}"`), slug);
+    assert.ok(html.includes(`/press-kit/zips/press-kit-tecno-tarot-${slug}.zip?v=${fileVersion}"`), slug);
+    assert.ok(html.includes(`/js/presskit.js?v=${fileVersion}"`), slug);
   }
 });

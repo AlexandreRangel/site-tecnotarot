@@ -11,6 +11,7 @@
 
   const PDF_BASE = "https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-";
   const ZIP_BASE = "https://media.tecnotarot.com/press-kit/zips/press-kit-tecno-tarot-";
+  const FILE_QUERY = "?v=20261230-32"; // same as "fileVersion" in data/presskit.json
   const select = modal.querySelector("#presskit-lang-select");
   const pdfLink = modal.querySelector("#presskit-pdf");
   const zipLink = modal.querySelector("#presskit-complete");
@@ -22,12 +23,12 @@
     if (!slug) return;
     const code = (opt && opt.getAttribute("lang")) || slug;
     if (pdfLink) {
-      pdfLink.href = PDF_BASE + slug + ".pdf";
+      pdfLink.href = PDF_BASE + slug + ".pdf" + FILE_QUERY;
       pdfLink.setAttribute("hreflang", code);
       pdfLink.setAttribute("data-presskit-slug", slug);
     }
     if (zipLink) {
-      zipLink.href = ZIP_BASE + slug + ".zip";
+      zipLink.href = ZIP_BASE + slug + ".zip" + FILE_QUERY;
       zipLink.setAttribute("hreflang", code);
       zipLink.setAttribute("data-presskit-slug", slug);
     }

@@ -423,6 +423,7 @@ function renderForLang(lang) {
     const presskitCfg = JSON.parse(readFileSync(resolve(ROOT, "data/presskit.json"), "utf8"));
     const pdfBase = presskitCfg.pdfBase || "https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-";
     const mediaBase = presskitCfg.mediaZipBase || "https://media.tecnotarot.com/press-kit/zips/press-kit-tecno-tarot-";
+    const fileQuery = presskitCfg.fileVersion ? `?v=${presskitCfg.fileVersion}` : "";
     const pdfSet = new Set(presskitCfg.pdfLangs || []);
     const zipSet = new Set(presskitCfg.mediaZipLangs || []);
     const optionLangs = languages
@@ -441,11 +442,11 @@ function renderForLang(lang) {
     lines.push(
       `        </select>`,
       `      </div>`,
-      `      <a class="presskit-dl" id="presskit-pdf" href="${pdfBase}${sel.slug}.pdf" target="_blank" rel="noopener" hreflang="${sel.lang.code}" data-presskit-slug="${sel.slug}">`,
+      `      <a class="presskit-dl" id="presskit-pdf" href="${pdfBase}${sel.slug}.pdf${fileQuery}" target="_blank" rel="noopener" hreflang="${sel.lang.code}" data-presskit-slug="${sel.slug}">`,
       `        ${pdfIcon}`,
       `        <span class="presskit-dl-label" data-i18n="presskit.pdfLabel">${escapeHtml(t("presskit.pdfLabel"))}</span>`,
       `      </a>`,
-      `      <a class="presskit-dl presskit-dl-complete" id="presskit-complete" href="${mediaBase}${sel.slug}.zip" target="_blank" rel="noopener" hreflang="${sel.lang.code}" data-presskit-slug="${sel.slug}">`,
+      `      <a class="presskit-dl presskit-dl-complete" id="presskit-complete" href="${mediaBase}${sel.slug}.zip${fileQuery}" target="_blank" rel="noopener" hreflang="${sel.lang.code}" data-presskit-slug="${sel.slug}">`,
       `        ${zipIcon}`,
       `        <span class="presskit-dl-label" data-i18n="presskit.completeLabel">${escapeHtml(t("presskit.completeLabel"))}</span>`,
       `      </a>`,
