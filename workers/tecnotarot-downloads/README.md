@@ -84,6 +84,10 @@ Header `X-Tecno-Tarot: first-open`, no body. `204` when counted, `403 {"error":"
 {"downloads":2,"daily":[{"day":"2027-01-02","opens":2}]}
 ```
 
+### `POST /api/presskit/download` and `GET /api/presskit/downloads` (MYS-133, 30/12/2026)
+
+Anonymous press kit download count per language, PDF and ZIP apart, since 30/12/2026 and independent of `RELEASE_AT`. The site posts `{"slug":"pt-br","format":"pdf"}` as `text/plain` from tecnotarot.com; `204` when counted or ignored as a robot, `403` from another origin, `400` for a bad slug or format, `429` over 30 per minute per address (`PRESSKIT_LIMIT`, namespace `3332`). Slugs such as `pt-pt`, `es-es` and `es-419` are accepted. Only `presskit_downloads (day_brt, slug, format, downloads)` is stored. The GET needs `ADMIN_TOKEN` and returns `total`, `pdf`, `zip`, `languages` (largest first) and `daily`. Never added to the app download totals.
+
 ### `GET /api/stats`
 
 `Authorization: Bearer <ADMIN_TOKEN>`. `?days=30` (default 30, max 3660) or `?from=YYYY-MM-DD&to=YYYY-MM-DD` (inclusive). Days are BRT.
