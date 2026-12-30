@@ -31,8 +31,8 @@
 
 ## Launch Date
 
-- January 1st, 2027 (2027-01-01) for Mac and Windows.
-- iOS and Android coming in January 2027.
+- January 1st, 2027 (2027-01-01) for Mac, Windows and Android.
+- iOS coming in January 2027.
 
 ## Included Free Decks (3)
 

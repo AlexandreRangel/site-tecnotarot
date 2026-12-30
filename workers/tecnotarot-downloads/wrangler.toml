@@ -35,6 +35,6 @@ namespace_id = "3332"
   period = 60
 
 [triggers]
-crons = ["15 3 * * *"] # 00:15 BRT
+crons = ["15 3 * * *", "*/5 * * * *"] # daily backup at 00:15 BRT; store release checks (MYS-140)
 
 # Secrets (set outside the repository): ADMIN_TOKEN, PREVIEW_TOKEN, DAILY_HASH_SALT

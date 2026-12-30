@@ -14,7 +14,8 @@ const BEFORE = "2027-01-01T02:59:59Z";
 const LAUNCH = "2027-01-01T03:00:00Z";
 const MACOS = "https://downloads.tecnotarot.com/macos";
 const OTHERS = ["ios", "android", "windows"];
-const RUSTORE = "https://www.rustore.ru/catalog/app/org.quasecinema.tarot";
+const PLAY = "https://play.google.com/store/apps/details?id=org.quasecinema.tarot";
+const MICROSOFT = "https://apps.microsoft.com/detail/9NRX3ZPSVCS2";
 const AVAILABLE = {
   ar: "متاح الآن!", cs: "Dostupné nyní!", da: "Tilgængelig nu!", de: "Jetzt verfügbar!",
   el: "Διαθέσιμο τώρα!", en: "Available Now!", es: "¡Disponible ahora!", "es-ES": "¡Ya disponible!", fi: "Saatavilla nyt!",
@@ -92,7 +93,10 @@ function badges(code) {
 
 const flush = () => new Promise((r) => setImmediate(r));
 
-async function load({ now, code = "en", dictionaryReady = true }) {
+// worker.states: what the Worker answers in public-totals "storeStates"; null when it does not answer.
+async function load({ now, code = "en", dictionaryReady = true, states = null }) {
+  const worker = { states };
+  const requests = [];
   mock.timers.reset();
   mock.timers.enable({ apis: ["Date", "setTimeout"], now: Date.parse(now) });
   const buttons = badges(code);
@@ -128,7 +132,10 @@ async function load({ now, code = "en", dictionaryReady = true }) {
   Object.assign(win, {
     setTimeout: (f, d) => setTimeout(f, d),
     clearTimeout: (id) => clearTimeout(id),
-    fetch: async () => ({ ok: false }),
+    fetch: async (url) => {
+      requests.push({ url, at: new Date().toISOString() });
+      return worker.states ? { ok: true, json: async () => ({ storeStates: { ...worker.states } }) } : { ok: false };
+    },
     MutationObserver,
     TecnoI18n: { init: async () => { if (!ready) await setLanguage(lang); }, t, getLang: () => lang },
   });
@@ -151,22 +158,20 @@ async function load({ now, code = "en", dictionaryReady = true }) {
       sparkles: b.status.children.map((wrap) => wrap.children.length),
     };
   };
-  return { start, state, win, doc, emit, setLanguage, badge };
+  // The store state requests of the launch gate (the download counts ask the same URL once per load).
+  return { start, state, win, doc, emit, setLanguage, badge, worker, requests };
 }
 
 const locked = (label) => ({ href: "#waitlist", status: "coming-soon", label, styled: false, sparkles: [] });
 const launched = (label) => ({ href: MACOS, status: "available-now", label, styled: true, sparkles: [9] });
 
-function assertOthersComingSoon(site, code, href) {
+function assertOthersComingSoon(site, code) {
+  const { hero } = JSON.parse(read(`i18n/${code}.json`));
   for (const platform of OTHERS) {
-    // MYS-122: on /ru/ the Android / RuStore badge is already available after Moscow New Year.
-    if (code === "ru" && platform === "android") {
-      assert.deepEqual(site.state(platform),
-        { href: RUSTORE, status: "available-now", label: AVAILABLE.ru, styled: true, sparkles: [9] }, `${code} ${platform}`);
-      continue;
-    }
+    // MYS-140: the Worker does not report any store as released here, so nothing but macOS opens.
+    const ios = platform === "ios";
     assert.deepEqual(site.state(platform),
-      { href: platform === "ios" ? "#waitlist" : href, status: null, label: (code === "ru" && platform === "android" || platform === "windows" ? JSON.parse(read('i18n/' + code + '.json')).hero.releaseJanuary1 : JSON.parse(read('i18n/' + code + '.json')).hero.comingJanuary2027), styled: false, sparkles: [] }, `${code} ${platform}`);
+      { href: "#waitlist", status: ios ? null : "coming-soon", label: ios ? hero.comingJanuary2027 : hero.releaseJanuary1, styled: false, sparkles: [] }, `${code} ${platform}`);
   }
 }
 
@@ -185,7 +190,7 @@ test("at 02:59:59Z macOS still says coming soon in all 32 languages", async () =
     const site = await load({ now: BEFORE, code });
     await site.start();
     assert.deepEqual(site.state("macos"), locked(JSON.parse(read(`i18n/${code}.json`)).hero.releaseJanuary1), code);
-    assertOthersComingSoon(site, code, "#waitlist");
+    assertOthersComingSoon(site, code);
   }
 });
 
@@ -198,7 +203,7 @@ test("an open page switches macOS link, label, style and sparkles exactly at 03:
     mock.timers.tick(1);
     await flush();
     assert.deepEqual(site.state("macos"), launched(AVAILABLE[code]), code);
-    assertOthersComingSoon(site, code, "#downloads");
+    assertOthersComingSoon(site, code);
   }
 });
 
@@ -207,7 +212,7 @@ test("a page loaded at launch shows available now in all 32 languages", async ()
     const site = await load({ now: LAUNCH, code });
     await site.start();
     assert.deepEqual(site.state("macos"), launched(AVAILABLE[code]), code);
-    assertOthersComingSoon(site, code, "#downloads");
+    assertOthersComingSoon(site, code);
   }
 });
 
@@ -277,4 +282,126 @@ test("download count sparkles use the same 9-colour set; music, FFT and daily-dr
   assert.match(main, /musicSparkles\("music-sparkles"\)/);
   assert.match(main, /addSparkleOverlay\(vizBtn, "viz-sparkles"\)/);
   assert.equal((main.match(/for \(let i = 0; i < 12; i\+\+\)/g) || []).length, 1);
+});
+
+/* ---- MYS-140: a store badge opens only after its instant AND when the Worker reports it released ---- */
+
+const PENDING = { android: "pending", windows: "pending", rustore: "pending", ios: "pending", macos: "pending" };
+const open = (href, code = "en") => ({ href, status: "available-now", label: AVAILABLE[code], styled: true, sparkles: [9] });
+const waiting = locked("Release on January 1st!");
+const tick = async (ms) => { mock.timers.tick(ms); await flush(); };
+
+test("released in the Worker before the instant: nothing opens and nothing is asked until 03:00:00Z", async () => {
+  const site = await load({ now: "2027-01-01T02:50:00Z", states: { ...PENDING, android: "released", windows: "released" } });
+  await flush();
+  assert.deepEqual(site.requests, []); // before start(), so without the request of the download counts
+  await site.start();
+  site.requests.length = 0;
+  for (let i = 0; i < 10; i++) site.emit(site.win, "focus");
+  await tick(10 * 60000 - 1);
+  assert.deepEqual(site.requests, []);
+  for (const p of ["android", "windows", "macos"]) assert.deepEqual(site.state(p), waiting, p);
+  await tick(1);
+  assert.equal(site.requests[0].at, "2027-01-01T03:00:00.000Z");
+  assert.deepEqual(site.state("android"), open(PLAY));
+  assert.deepEqual(site.state("windows"), open(MICROSOFT));
+  assert.equal(site.badge("android").getAttribute("target"), "_blank");
+  assert.deepEqual(site.state("macos"), launched("Available Now!"));
+  assert.equal(site.state("ios").href, "#waitlist");
+});
+
+test("a page loaded after launch opens the released stores in all 32 languages", async () => {
+  for (const { code } of languages) {
+    const site = await load({ now: LAUNCH, code, states: { ...PENDING, android: "released", windows: "released", ios: "released" } });
+    await site.start();
+    assert.deepEqual(site.state("windows"), open(MICROSOFT, code), code);
+    // Google Play released does not open the RuStore badge of /ru/.
+    if (code === "ru") assert.deepEqual(site.state("android"), locked(JSON.parse(read("i18n/ru.json")).hero.releaseJanuary1));
+    else assert.deepEqual(site.state("android"), open(PLAY, code), code);
+    assert.equal(site.state("ios").href, "#waitlist", code);
+  }
+});
+
+test("after the instant a pending badge asks every 60 s, opens when released, and then stops asking", async () => {
+  const site = await load({ now: LAUNCH, states: { ...PENDING } });
+  await flush();
+  const times = () => site.requests.map((r) => r.at.slice(11, 19));
+  assert.deepEqual(times(), ["03:00:00"]);
+  await tick(59999);
+  assert.equal(site.requests.length, 1);
+  await tick(1);
+  site.worker.states.windows = "released";
+  await tick(60000);
+  assert.deepEqual(times(), ["03:00:00", "03:01:00", "03:02:00"]);
+  assert.equal(site.state("windows").href, MICROSOFT);
+  assert.equal(site.state("android").href, "#waitlist");
+  site.worker.states.android = "released";
+  await tick(60000);
+  assert.equal(site.state("android").href, PLAY);
+  await tick(3600000);
+  assert.equal(site.requests.length, 4);
+});
+
+test("failures and answers without storeStates keep the badges pending, and never undo a release", async () => {
+  const site = await load({ now: LAUNCH });
+  await site.start();
+  assert.deepEqual(site.state("windows"), waiting);
+  site.worker.states = {};
+  await tick(60000);
+  assert.deepEqual(site.state("windows"), waiting);
+  assert.deepEqual(site.state("macos"), launched("Available Now!"));
+  site.worker.states = { windows: "released" };
+  await tick(60000);
+  assert.deepEqual(site.state("windows"), open(MICROSOFT));
+  site.worker.states = null;
+  await tick(120000);
+  assert.deepEqual(site.state("windows"), open(MICROSOFT));
+});
+
+test("a hidden tab does not ask; coming back asks once, right away", async () => {
+  const site = await load({ now: LAUNCH, states: { ...PENDING } });
+  await flush();
+  site.doc.visibilityState = "hidden";
+  await tick(10 * 60000);
+  assert.equal(site.requests.length, 1);
+  site.worker.states.windows = "released";
+  site.doc.visibilityState = "visible";
+  site.emit(site.doc, "visibilitychange");
+  site.emit(site.win, "focus");
+  await flush();
+  assert.equal(site.requests.length, 2);
+  assert.equal(site.state("windows").href, MICROSOFT);
+});
+
+test("a manual hold closes macOS or an open store badge, and clearing it opens them again", async () => {
+  const site = await load({ now: LAUNCH, states: { ...PENDING, android: "released", windows: "released", macos: "held" } });
+  await site.start();
+  assert.deepEqual(site.state("macos"), waiting);
+  site.worker.states.macos = "pending";
+  site.worker.states.windows = "held";
+  await tick(60000);
+  assert.deepEqual(site.state("macos"), launched("Available Now!"));
+  assert.deepEqual(site.state("windows"), waiting);
+  site.worker.states.windows = "released";
+  await tick(60000);
+  assert.deepEqual(site.state("windows"), open(MICROSOFT));
+});
+
+test("RuStore is named only on /ru/, by the link of the badge and not by the browser language", () => {
+  for (const { code } of languages) {
+    const html = read(code === "en" ? "index.html" : `${code.toLowerCase()}/index.html`);
+    assert.equal(/rustore/i.test(html), code === "ru", code);
+  }
+  const i18n = read("js/i18n.js");
+  const source = i18n.slice(i18n.indexOf("  function applyAndroidStore()"), i18n.indexOf("  function applyDomTranslations()"));
+  for (const [href, name, key] of [[PLAY, "Google Play", "hero.dlTip_android"], ["https://www.rustore.ru/catalog/app/org.quasecinema.tarot", "RuStore", "hero.dlTip_androidRuStore"]]) {
+    const store = new Element();
+    const tip = new Element();
+    const android = new Element({ "data-release-href": href });
+    android.querySelector = () => store;
+    vm.runInNewContext(`${source}; applyAndroidStore();`, {
+      document: { querySelector: () => android, getElementById: () => tip }, t: (k) => k, navigator: { languages: ["ru-RU"] },
+    });
+    assert.deepEqual([store.textContent, tip.getAttribute("data-i18n"), android.getAttribute("data-store")], [name, key, name === "RuStore" ? "rustore" : null]);
+  }
 });

@@ -1,5 +1,5 @@
 // MYS-122: on /ru/ the Android / RuStore badge opens at Moscow New Year, 01/01/2027 00:00:00 UTC+3
-// (2026-12-31T21:00:00Z), 6 h before the global launch at 01/01/2027 00:00:00 BRT (2027-01-01T03:00:00Z).
+// (2026-12-31T21:00:00Z) once the Worker reports RuStore as released (MYS-140), 6 h before the global launch at 01/01/2027 00:00:00 BRT (2027-01-01T03:00:00Z).
 import test, { mock } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -90,7 +90,10 @@ function pageParts(code) {
 
 const flush = () => new Promise((r) => setImmediate(r));
 
-async function load({ now, code = "en" }) {
+// The Worker already reports RuStore as released, unless a test says otherwise.
+async function load({ now, code = "en", states = { rustore: "released" } }) {
+  const worker = { states };
+  const requests = [];
   mock.timers.reset();
   mock.timers.enable({ apis: ["Date", "setTimeout"], now: Date.parse(now) });
   const { buttons, cta } = pageParts(code);
@@ -112,7 +115,10 @@ async function load({ now, code = "en" }) {
   Object.assign(win, {
     setTimeout: (f, d) => setTimeout(f, d),
     clearTimeout: (id) => clearTimeout(id),
-    fetch: async () => ({ ok: false }),
+    fetch: async (url) => {
+      requests.push({ url, at: new Date().toISOString() });
+      return worker.states ? { ok: true, json: async () => ({ storeStates: { ...worker.states } }) } : { ok: false };
+    },
     MutationObserver,
     TecnoI18n: { init: async () => {}, t, getLang: () => code },
   });
@@ -144,7 +150,7 @@ async function load({ now, code = "en" }) {
       sparkles: b.status.children.map((wrap) => wrap.children.length),
     };
   };
-  return { buttons, cta, doc, win, emit, click, badge, state };
+  return { buttons, cta, doc, win, emit, click, badge, state, worker, requests };
 }
 
 const lockedBadge = (label, status) => ({ href: "#waitlist", waitlist: true, target: null, rel: null, status, label, styled: false, sparkles: [] });
@@ -152,9 +158,9 @@ const ruStoreOpen = () => ({ href: RUSTORE, waitlist: false, target: "_blank", r
 const macLocked = (code) => lockedBadge(dict(code).hero.releaseJanuary1, "coming-soon");
 const macOpen = (code) => ({ href: MACOS, waitlist: false, target: null, rel: null, status: "available-now", label: dict(code).hero.availableNow, styled: true, sparkles: [9] });
 
-function assertLockedSite(site, code, { androidStatus = null } = {}) {
+function assertLockedSite(site, code) {
   for (const platform of ["ios", "android", "windows"]) {
-    assert.deepEqual(site.state(platform), lockedBadge(platform === "windows" || (code === "ru" && platform === "android") ? dict(code).hero.releaseJanuary1 : dict(code).hero.comingJanuary2027, platform === "android" ? androidStatus : null), `${code} ${platform}`);
+    assert.deepEqual(site.state(platform), platform === "ios" ? lockedBadge(dict(code).hero.comingJanuary2027, null) : lockedBadge(dict(code).hero.releaseJanuary1, "coming-soon"), `${code} ${platform}`);
   }
   assert.deepEqual(site.state("macos"), macLocked(code), `${code} macos`);
   assert.equal(site.cta.getAttribute("href"), "#waitlist", code);
@@ -179,7 +185,7 @@ test("only the Android badge of /ru/ carries the Moscow release time and the RuS
 
 test("/ru/ at 2026-12-31T20:59:59Z: Android / RuStore still locked on the waitlist, coming soon in Russian", async () => {
   const site = await load({ now: MOSCOW_BEFORE, code: "ru" });
-  assertLockedSite(site, "ru", { androidStatus: "coming-soon" });
+  assertLockedSite(site, "ru");
   assert.equal(dict("ru").hero.releaseJanuary1, "Выпуск 1 января!");
   assert.equal(site.click(site.badge("android")), "#waitlist");
   for (const code of ["en", "pt-BR"]) assertLockedSite(await load({ now: MOSCOW_BEFORE, code }), code);
@@ -191,7 +197,7 @@ test("/ru/ at 2026-12-31T21:00:00Z: Android / RuStore opens with the RuStore lin
   assert.equal(dict("ru").hero.availableNow, "Уже доступно!");
   assert.equal(site.click(site.badge("android")), RUSTORE);
   assert.deepEqual(site.state("ios"), lockedBadge(dict("ru").hero.comingJanuary2027, null));
-  assert.deepEqual(site.state("windows"), lockedBadge(dict("ru").hero.releaseJanuary1, null));
+  assert.deepEqual(site.state("windows"), lockedBadge(dict("ru").hero.releaseJanuary1, "coming-soon"));
   assert.deepEqual(site.state("macos"), macLocked("ru"));
   assert.equal(site.click(site.badge("macos")), "#waitlist");
   assert.equal(site.cta.getAttribute("href"), "#waitlist");
@@ -222,12 +228,31 @@ test("a /ru/ page left open unlocks Android / RuStore exactly at 21:00:00Z, then
   assert.deepEqual(site.state("macos"), macOpen("ru"));
   assert.deepEqual(site.state("android"), ruStoreOpen());
   assert.equal(site.state("ios").href, "#waitlist");
-  assert.equal(site.state("windows").href, "#downloads");
+  assert.equal(site.state("windows").href, "#waitlist");
+});
+
+test("/ru/ Android stays pending after 21:00:00Z while RuStore is in moderation, and opens when it is released", async () => {
+  const pending = lockedBadge(dict("ru").hero.releaseJanuary1, "coming-soon");
+  const site = await load({ now: MOSCOW, code: "ru", states: { android: "released", rustore: "pending" } });
+  assert.deepEqual(site.state("android"), pending); // Google Play does not open the RuStore badge
+  assert.equal(site.click(site.badge("android")), "#waitlist");
+  mock.timers.tick(60000);
+  await flush();
+  assert.deepEqual(site.state("android"), pending);
+  site.worker.states.rustore = "released";
+  mock.timers.tick(60000);
+  await flush();
+  assert.deepEqual(site.state("android"), ruStoreOpen());
+  assert.deepEqual(site.state("macos"), macLocked("ru"));
+  const offline = await load({ now: MOSCOW, code: "ru", states: null });
+  assert.deepEqual(offline.state("android"), pending);
 });
 
 test("the first click on /ru/ Android after 21:00:00Z already follows the RuStore link", async () => {
   const site = await load({ now: MOSCOW_BEFORE, code: "ru" });
   mock.timers.setTime(Date.parse(MOSCOW));
+  site.emit(site.win, "focus", {});
+  await flush();
   assert.equal(site.click(site.badge("android")), RUSTORE);
   assert.equal(site.badge("android").getAttribute("target"), "_blank");
   assert.equal(site.click(site.badge("macos")), "#waitlist");
@@ -242,8 +267,8 @@ test("/ru/ at 2027-01-01T03:00:00Z: macOS opens too, Android / RuStore stays on 
   for (const code of ["en", "pt-BR"]) {
     const other = await load({ now: LAUNCH, code });
     assert.deepEqual(other.state("macos"), macOpen(code), code);
-    assert.equal(other.state("android").href, "#downloads", code);
-    assert.equal(other.state("android").status, null, code);
+    assert.equal(other.state("android").href, "#waitlist", code); // Google Play is not released yet
+    assert.equal(other.state("android").status, "coming-soon", code);
   }
 });
 

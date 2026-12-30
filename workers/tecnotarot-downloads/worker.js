@@ -254,13 +254,21 @@ function corsHeaders(request) {
   return headers;
 }
 
-async function getPublicTotals(request, env) {
-  const released = Date.now() >= RELEASE_MS;
+async function getPublicTotals(request, env, ctx) {
+  const now = Date.now();
+  const released = now >= RELEASE_MS;
   const totals = await readTotals(env);
+  const storeRows = await readStoreRows(env);
+  // Fallback for a late or missed cron. It never delays or breaks this answer.
+  for (const store of Object.keys(STORE_DETECTORS)) {
+    if (storeCheckDue(storeRows[store], store, now, STORE_CHECK_STALE_MS)) ctx.waitUntil(checkStore(env, store, now, STORE_CHECK_STALE_MS));
+  }
+  const storeStates = Object.fromEntries(STORES.map((s) => [s, storeRows[s].state]));
+  const stores = Object.fromEntries(STORES.map((s) => [s, storeStates[s] === "released"]));
   // Before release every count is published as zero.
   const platforms = released ? totals.platforms : Object.fromEntries(PLATFORMS.map((p) => [p, 0]));
   const res = json(
-    { platforms, total: released ? totals.total : 0, releaseAt: RELEASE_AT, released, updatedAt: totals.updatedAt },
+    { platforms, total: released ? totals.total : 0, releaseAt: RELEASE_AT, released, updatedAt: totals.updatedAt, stores, storeStates },
     200,
     { ...corsHeaders(request), "Cache-Control": "public, max-age=60" }
   );
@@ -509,6 +517,182 @@ async function getPresskitDownloads(request, env) {
   return json({ total: pdf + zip, pdf, zip, languages, daily });
 }
 
+/* ---------- store release state (MYS-140) ---------- */
+
+// The site shows "Available Now!" only from the release instant on AND when the store is "released" here.
+// pending: default. released: locked. held: manual hold, never released automatically.
+const STORES = ["android", "windows", "rustore", "ios", "macos"];
+const STORE_ACTIONS = { release: "released", hold: "held", reset: "pending" };
+const STORE_CHECK_CRON = "*/5 * * * *";
+const BACKUP_CRON = "15 3 * * *";
+const STORE_CHECK_TIMEOUT_MS = 8000;
+const STORE_CHECK_STALE_MS = 2 * 60 * 1000;
+const WINDOWS_PRODUCT_ID = "9NRX3ZPSVCS2";
+const ANDROID_APP_ID = "org.quasecinema.tarot";
+const storeReleaseMs = (store) => (store === "rustore" ? RUSTORE_RELEASE_MS : RELEASE_MS);
+
+async function storeFetch(url) {
+  const res = await fetch(url, {
+    redirect: "manual", // a redirect is never a published app
+    cache: "no-store",
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; StoreReleaseCheck/1.0)" },
+    signal: AbortSignal.timeout(STORE_CHECK_TIMEOUT_MS), // also covers reading the body
+  });
+  if (res.status !== 200) await res.body?.cancel();
+  return res;
+}
+
+// Only these stores can be released automatically. Each one returns { published, result }.
+const STORE_DETECTORS = {
+  async windows() {
+    const res = await storeFetch(`https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=${WINDOWS_PRODUCT_ID}&market=US&languages=en-us`);
+    if (res.status !== 200) return { published: false, result: `http_${res.status}` };
+    const products = (await res.json())?.Products;
+    const published = Array.isArray(products) && products.some((p) => String(p?.ProductId).toUpperCase() === WINDOWS_PRODUCT_ID);
+    return { published, result: published ? "in_catalog" : "not_in_catalog" };
+  },
+  async rustore() {
+    const res = await storeFetch(`https://www.rustore.ru/catalog/app/${ANDROID_APP_ID}`);
+    if (res.status !== 200) return { published: false, result: `http_${res.status}` };
+    const published = (await res.text()).includes(ANDROID_APP_ID);
+    return { published, result: published ? "page_found" : "app_id_not_in_page" };
+  },
+};
+
+// Google Play already answered 200 with an Install button before publication, so this is information only.
+async function androidInfo() {
+  const res = await storeFetch(`https://play.google.com/store/apps/details?id=${ANDROID_APP_ID}`);
+  await res.body?.cancel();
+  return { published: null, result: `http_${res.status}_info_only` };
+}
+
+const missingTable = (error) => /no such table/i.test(`${error?.message} ${error?.cause?.message}`);
+
+function parseDetail(text) {
+  try {
+    const detail = JSON.parse(text);
+    return isPlainObject(detail) ? detail : {};
+  } catch {
+    return {};
+  }
+}
+
+// One entry per store. Without the table, or without a row, a store is pending.
+async function readStoreRows(env) {
+  let results = [];
+  try {
+    ({ results } = await env.DB.prepare("SELECT store, state, source, changed_at_utc, detail FROM store_release_state").all());
+  } catch (error) {
+    if (!missingTable(error)) throw error;
+  }
+  const rows = Object.fromEntries(STORES.map((s) => [s, { state: "pending", source: null, changed_at_utc: null, detail: null }]));
+  for (const row of results) if (Object.hasOwn(rows, row.store)) rows[row.store] = row;
+  return rows;
+}
+
+// Creates the table on the first write if migration 0004 was not applied yet.
+async function writeStoreRow(env, sql, ...args) {
+  const run = () => env.DB.prepare(sql).bind(...args).run();
+  try {
+    return await run();
+  } catch (error) {
+    if (!missingTable(error)) throw error;
+    await env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS store_release_state (store TEXT PRIMARY KEY, " +
+        "state TEXT NOT NULL CHECK (state IN ('pending', 'released', 'held')), source TEXT, changed_at_utc TEXT, detail TEXT)"
+    ).run();
+    return run();
+  }
+}
+
+function storeCheckDue(row, store, now, minAgeMs) {
+  if (now < storeReleaseMs(store) || row.state !== "pending") return false;
+  const last = Date.parse(parseDetail(row.detail).lastCheckAt);
+  return !(now - last < minAgeMs); // also due when it was never checked
+}
+
+// Runs one check. It never throws, never runs before the release instant and never touches a store that
+// is not pending, even if the state changes by hand while the check is running.
+async function checkStore(env, store, now, minAgeMs = 0) {
+  try {
+    const row = (await readStoreRows(env))[store];
+    if (!storeCheckDue(row, store, now, minAgeMs)) return;
+    // Claims the check first, so that simultaneous visitors start a single request to the store.
+    const claimed = JSON.stringify({ ...parseDetail(row.detail), lastCheckAt: new Date(now).toISOString(), result: "checking" });
+    const claim = await writeStoreRow(env,
+      `INSERT INTO store_release_state (store, state, detail) VALUES (?, 'pending', ?)
+       ON CONFLICT(store) DO UPDATE SET detail = excluded.detail
+       WHERE store_release_state.state = 'pending' AND store_release_state.detail IS ?`,
+      store, claimed, row.detail);
+    if (!claim.meta.changes) return;
+
+    let check;
+    try {
+      check = await (store === "android" ? androidInfo() : STORE_DETECTORS[store]());
+    } catch (error) {
+      check = { published: store === "android" ? null : false, result: error?.name === "TimeoutError" ? "timeout" : "check_failed" };
+    }
+    const detail = JSON.stringify({ lastCheckAt: new Date(now).toISOString(), ...check });
+    if (check.published === true && Object.hasOwn(STORE_DETECTORS, store)) {
+      await env.DB.prepare(
+        `UPDATE store_release_state SET state = 'released', source = 'auto', changed_at_utc = ?, detail = ?
+         WHERE store = ? AND state = 'pending'`
+      ).bind(new Date().toISOString(), detail, store).run();
+    } else {
+      await env.DB.prepare("UPDATE store_release_state SET detail = ? WHERE store = ? AND state = 'pending'").bind(detail, store).run();
+    }
+  } catch {
+    console.error("store release check failed");
+  }
+}
+
+const checkStores = (env, now = Date.now()) =>
+  Promise.all([...Object.keys(STORE_DETECTORS), "android"].map((store) => checkStore(env, store, now)));
+
+async function storeReleaseReport(env) {
+  const rows = await readStoreRows(env);
+  return {
+    stores: Object.fromEntries(STORES.map((s) => {
+      const { lastCheckAt = null, published = null, result = null } = parseDetail(rows[s].detail);
+      return [s, {
+        state: rows[s].state,
+        source: rows[s].source,
+        changedAt: rows[s].changed_at_utc,
+        releaseAt: s === "rustore" ? RUSTORE_RELEASE_AT : RELEASE_AT,
+        autoDetect: Object.hasOwn(STORE_DETECTORS, s),
+        lastCheck: lastCheckAt && { at: lastCheckAt, published, result },
+      }];
+    })),
+  };
+}
+
+async function getStoreRelease(request, env) {
+  if (!(await isAdmin(request, env))) return json({ error: "unauthorized" }, 401, { "WWW-Authenticate": "Bearer" });
+  return json(await storeReleaseReport(env));
+}
+
+async function postStoreRelease(request, env) {
+  if (!(await isAdmin(request, env))) return json({ error: "unauthorized" }, 401, { "WWW-Authenticate": "Bearer" });
+  const text = await readLimited(request);
+  if (text === null) return json({ error: "body_too_large" }, 413);
+  let body;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  if (!isPlainObject(body) || !hasExactKeys(body, ["store", "action"]) || !STORES.includes(body.store)
+    || typeof body.action !== "string" || !Object.hasOwn(STORE_ACTIONS, body.action)) {
+    return json({ error: "invalid_payload", message: `expected {"store":"${STORES.join("|")}","action":"release|hold|reset"}` }, 400);
+  }
+  // The last check stays in detail. A reset clears the source, and automatic checks may release the store again.
+  await writeStoreRow(env,
+    `INSERT INTO store_release_state (store, state, source, changed_at_utc) VALUES (?, ?, ?, ?)
+     ON CONFLICT(store) DO UPDATE SET state = excluded.state, source = excluded.source, changed_at_utc = excluded.changed_at_utc`,
+    body.store, STORE_ACTIONS[body.action], body.action === "reset" ? null : "manual", new Date().toISOString());
+  return json({ ok: true, ...(await storeReleaseReport(env)) });
+}
+
 /* ---------- daily backup ---------- */
 
 export async function backup(env, now = Date.now()) {
@@ -562,8 +746,12 @@ export default {
         return notAllowed("POST, OPTIONS");
       }
       if (pathname === "/api/presskit/downloads") return method === "GET" ? await getPresskitDownloads(request, env) : notAllowed("GET");
+      if (pathname === "/api/store-release") {
+        if (method === "GET") return await getStoreRelease(request, env);
+        return method === "POST" ? await postStoreRelease(request, env) : notAllowed("GET, POST");
+      }
       if (pathname === "/api/public-totals") {
-        if (read) return await getPublicTotals(request, env);
+        if (read) return await getPublicTotals(request, env, ctx);
         if (method === "POST") return await postPublicTotals(request, env);
         if (method === "OPTIONS") {
           return new Response(null, {
@@ -581,6 +769,8 @@ export default {
   },
 
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(backup(env, event.scheduledTime));
+    const cron = event.cron ?? BACKUP_CRON; // Cloudflare always sends it
+    if (cron === BACKUP_CRON) ctx.waitUntil(backup(env, event.scheduledTime));
+    if (cron === STORE_CHECK_CRON) ctx.waitUntil(checkStores(env));
   },
 };

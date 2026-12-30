@@ -28,7 +28,7 @@ window.TecnoI18n = (() => {
   async function loadDict(code) {
     if (dictCache.has(code)) return dictCache.get(code);
     try {
-      const data = await fetchJson(`/i18n/${code}.json?v=20261230-mys138`);
+      const data = await fetchJson(`/i18n/${code}.json?v=20261230-mys140`);
       const usable = data && data.hero ? data : enDict;
       dictCache.set(code, usable);
       return usable;
@@ -58,28 +58,12 @@ window.TecnoI18n = (() => {
     return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
 
-  const RUSSIAN_TIME_ZONES = new Set([
-    "Europe/Moscow", "Europe/Kaliningrad", "Europe/Samara", "Europe/Volgograd",
-    "Europe/Astrakhan", "Europe/Saratov", "Europe/Ulyanovsk", "Europe/Kirov",
-    "Asia/Yekaterinburg", "Asia/Omsk", "Asia/Novosibirsk", "Asia/Barnaul",
-    "Asia/Tomsk", "Asia/Novokuznetsk", "Asia/Krasnoyarsk", "Asia/Irkutsk",
-    "Asia/Chita", "Asia/Yakutsk", "Asia/Khandyga", "Asia/Vladivostok",
-    "Asia/Ust-Nera", "Asia/Magadan", "Asia/Sakhalin", "Asia/Srednekolymsk",
-    "Asia/Kamchatka", "Asia/Anadyr"
-  ]);
-
+  // MYS-140: the store name always follows the badge's own link. Only /ru/ links to RuStore
+  // (scripts/build-i18n-pages.mjs, 6c); browser language and time zone no longer change it.
   function applyAndroidStore() {
     const android = document.querySelector('.dl-platform[data-platform="android"]');
     if (!android) return;
-    const lang = currentLang || document.documentElement.lang || "en";
-    const browserLangs = navigator.languages && navigator.languages.length
-      ? Array.from(navigator.languages)
-      : [navigator.language || ""];
-    let timeZone = "";
-    try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
-    const useRuStore = /^ru(?:-|$)/i.test(lang)
-      || browserLangs.some((l) => typeof l === "string" && /^ru(?:-|$)/i.test(l))
-      || RUSSIAN_TIME_ZONES.has(timeZone);
+    const useRuStore = /^https:\/\/www\.rustore\.ru\//.test(android.getAttribute("data-release-href") || "");
     const store = android.querySelector(".dl-store");
     if (store) store.textContent = useRuStore ? "RuStore" : "Google Play";
     if (useRuStore) android.setAttribute("data-store", "rustore");
@@ -382,7 +366,7 @@ window.TecnoI18n = (() => {
 
   async function init() {
     languages = await fetchJson("/i18n/languages.json?v=20261230-mys134");
-    enDict = await fetchJson("/i18n/en.json?v=20261230-mys138");
+    enDict = await fetchJson("/i18n/en.json?v=20261230-mys140");
     dictCache.set("en", enDict);
 
     const picker = document.getElementById("lang-picker");

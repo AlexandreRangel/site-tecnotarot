@@ -7,6 +7,8 @@ import worker, { FILE_KEY, FILE_SIZE, FILE_SHA256, RELEASE_AT, RUSTORE_RELEASE_A
 
 const SCHEMA = ["0001_init", "0002_rustore_first_opens"]
   .map((f) => readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), "utf8")).join("\n");
+// MYS-140: after the release, public-totals may check the stores. No test here reaches the network.
+globalThis.fetch = async () => new Response("", { status: 404 });
 const RELEASE = Date.parse(RELEASE_AT);
 const AFTER = Date.parse("2027-01-02T15:00:00Z");
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15";
@@ -247,7 +249,9 @@ test("public totals: max for macOS, stale rejection, atomic write, CORS and pre-
   assert.equal((await post(env, totalsBody())).status, 200);
 
   const read = async (opts) => (await call(env, "/api/public-totals", opts)).json();
-  let data = await read();
+  const { stores, storeStates, ...first } = await read(); // MYS-140 fields: see store-release.test.mjs
+  assert.deepEqual([Object.keys(stores), Object.keys(storeStates)], Array(2).fill(["android", "windows", "rustore", "ios", "macos"]));
+  let data = first;
   assert.deepEqual(data, { platforms: { ios: 1, android: 2, macos: 5, windows: 4 }, total: 12, releaseAt: RELEASE_AT, released: true, updatedAt: "2027-01-02T12:58:00.000Z" });
   assert.equal((await post(env, totalsBody({ macos: 40 }, "2027-01-02T13:58:00Z"))).status, 200);
   assert.equal((await read()).platforms.macos, 40);

@@ -13,8 +13,6 @@ const languages = JSON.parse(read("i18n/languages.json"));
 const BEFORE = "2027-01-01T02:59:59Z";
 const LAUNCH = "2027-01-01T03:00:00Z";
 const MACOS = "https://downloads.tecnotarot.com/macos";
-const OTHERS = ["ios", "android", "windows"];
-const RUSTORE = "https://www.rustore.ru/catalog/app/org.quasecinema.tarot";
 const AVAILABLE = {
   ar: "متاح الآن!", cs: "Dostupné nyní!", da: "Tilgængelig nu!", de: "Jetzt verfügbar!",
   el: "Διαθέσιμο τώρα!", en: "Available Now!", es: "¡Disponible ahora!", "es-ES": "¡Ya disponible!", fi: "Saatavilla nyt!",
@@ -157,19 +155,6 @@ async function load({ now, code = "en", dictionaryReady = true, source = main })
 const locked = (label) => ({ href: "#waitlist", status: "coming-soon", label, styled: false, sparkles: [] });
 const launched = (label) => ({ href: MACOS, status: "available-now", label, styled: true, sparkles: [9] });
 const comingSoon = (code) => JSON.parse(read(`i18n/${code}.json`)).hero.comingJanuary2027;
-
-function assertOthersComingSoon(site, code, href) {
-  for (const platform of OTHERS) {
-    // MYS-122: on /ru/ the Android / RuStore badge is already available after Moscow New Year.
-    if (code === "ru" && platform === "android") {
-      assert.deepEqual(site.state(platform),
-        { href: RUSTORE, status: "available-now", label: AVAILABLE.ru, styled: true, sparkles: [9] }, `${code} ${platform}`);
-      continue;
-    }
-    assert.deepEqual(site.state(platform),
-      { href: platform === "ios" ? "#waitlist" : href, status: null, label: (code === "ru" && platform === "android" || platform === "windows" ? JSON.parse(read('i18n/' + code + '.json')).hero.releaseJanuary1 : JSON.parse(read('i18n/' + code + '.json')).hero.comingJanuary2027), styled: false, sparkles: [] }, `${code} ${platform}`);
-  }
-}
 
 // MYS-125: iOS uses the Apple App Store, disabled until Apple approves the app.
 test("iOS shows App Store and only the localized download text in all 32 languages", () => {

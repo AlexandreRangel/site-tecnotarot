@@ -267,13 +267,13 @@ function renderForLang(lang) {
     }
   );
 
-  // 6b. Download status, controlled by data-status on the macOS anchor.
+  // 6b. Download status, controlled by data-status on the anchor. MYS-140: Android has the same date as macOS and Windows.
   html = html.replace(/<a\b[^>]*\bclass="dl-platform"[^>]*>[\s\S]*?<\/a>/g, (block) => {
     const open = block.slice(0, block.indexOf(">") + 1);
     const available = /\bdata-status="available-now"/.test(open);
     const platform = (open.match(/\bdata-platform="([^"]+)"/) || [])[1];
-    const january1 = platform === "macos" || platform === "windows" || (platform === "android" && lang.code === "ru");
-    const pending = january1 ? "hero.releaseJanuary1" : (platform === "ios" || platform === "android") ? "hero.comingJanuary2027" : "hero.comingSoon";
+    const january1 = ["android", "macos", "windows"].includes(platform);
+    const pending = january1 ? "hero.releaseJanuary1" : platform === "ios" ? "hero.comingJanuary2027" : "hero.comingSoon";
     const key = available ? "hero.availableNow" : pending;
     const cls = available ? "dl-status is-available-now" : "dl-status";
     return block.replace(/<span class="dl-status[^"]*"[^>]*>[^<]*<\/span>/,

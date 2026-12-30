@@ -148,14 +148,12 @@ function setLaunchText(el, key) {
 
 function pendingDownloadKey(btn) {
   const platform = btn.getAttribute("data-platform");
-  if (platform === "macos" || platform === "windows") return "hero.releaseJanuary1";
-  // The Russian Android badge opens at Moscow New Year (data-release-at).
-  if (platform === "android" && btn.hasAttribute("data-release-at")) return "hero.releaseJanuary1";
-  if (platform === "ios" || platform === "android") return "hero.comingJanuary2027";
+  if (platform === "android" || platform === "macos" || platform === "windows") return "hero.releaseJanuary1";
+  if (platform === "ios") return "hero.comingJanuary2027";
   return "hero.comingSoon";
 }
 
-// A badge with a release link turns "available-now" at launch: status, label and style together.
+// A badge with a release link turns "available-now" when it is released (isReleased): status, label and style together.
 function setReleaseStatus(btn, available) {
   const status = available ? "available-now" : "coming-soon";
   if (btn.getAttribute("data-status") !== status) btn.setAttribute("data-status", status);
@@ -169,7 +167,8 @@ function setReleaseStatus(btn, available) {
 
 // MYS-122: a badge may open earlier than the global launch (data-release-at on the badge).
 // Only the Android / RuStore badge of the Russian homepage does: 01/01/2027 00:00:00 Moscow
-// (2026-12-31T21:00:00Z). Every other badge and language keeps LAUNCH_AT.
+// (2026-12-31T21:00:00Z). Every other badge and language keeps LAUNCH_AT. MYS-140: the instant alone
+// does not open a store badge; see isReleased.
 function buttonReleaseAt(btn) {
   const own = Date.parse(btn.getAttribute("data-release-at") || "");
   return Number.isFinite(own) ? own : LAUNCH_AT;
@@ -187,6 +186,38 @@ function isExternalStore(href) {
 const IOS_APP_STORE_URL = "https://apps.apple.com/app/id6829056214";
 const IOS_APP_STORE_ENABLED = false;
 
+const iosDisabled = (btn) => btn.getAttribute("data-platform") === "ios" && !IOS_APP_STORE_ENABLED;
+
+// MYS-140: Google Play, Microsoft Store and RuStore publish some time after the release instant, so their
+// badges open only when the instant has passed AND the tecnotarot-downloads Worker reports the store as
+// released. macOS (and iOS, once enabled) opens by the clock, unless the Worker reports a manual hold.
+const GATED_STORES = ["android", "windows", "rustore"];
+const STORE_STATES_URL = "https://downloads.tecnotarot.com/api/public-totals";
+const STORE_POLL_MS = 60000;
+let storeStates = {}; // store -> "pending" | "released" | "held"; the last good answer is kept on failure
+
+function storeOf(btn) {
+  const platform = btn.getAttribute("data-platform");
+  const ruStore = /^https:\/\/www\.rustore\.ru\//.test(btn.getAttribute("data-release-href") || "");
+  return platform === "android" && ruStore ? "rustore" : platform;
+}
+
+function isReleased(btn, now) {
+  if (now < buttonReleaseAt(btn)) return false;
+  const store = storeOf(btn);
+  return GATED_STORES.includes(store) ? storeStates[store] === "released" : storeStates[store] !== "held";
+}
+
+async function fetchStoreStates() {
+  try {
+    const res = await window.fetch(STORE_STATES_URL, { cache: "no-store" });
+    const data = res.ok ? await res.json() : null;
+    return data && data.storeStates && typeof data.storeStates === "object" ? data.storeStates : null;
+  } catch {
+    return null;
+  }
+}
+
 function applyLaunchMode() {
   const now = Date.now();
   const before = now < LAUNCH_AT;
@@ -194,7 +225,7 @@ function applyLaunchMode() {
   document.documentElement.classList.toggle("is-launched", !before);
   document.querySelectorAll(".dl-platform[data-platform]").forEach((btn) => {
     const ios = btn.getAttribute("data-platform") === "ios";
-    if (ios && !IOS_APP_STORE_ENABLED) {
+    if (iosDisabled(btn)) {
       btn.setAttribute("href", "#waitlist");
       btn.setAttribute("data-open-waitlist", "");
       btn.removeAttribute("target");
@@ -202,7 +233,7 @@ function applyLaunchMode() {
       return;
     }
     const release = ios ? IOS_APP_STORE_URL : btn.getAttribute("data-release-href");
-    const locked = now < buttonReleaseAt(btn);
+    const locked = !isReleased(btn, now);
     if (release) setReleaseStatus(btn, !locked);
     if (locked) {
       btn.setAttribute("href", "#waitlist");
@@ -235,30 +266,58 @@ function applyLaunchMode() {
   }
 }
 
-// Unlocks an open page at the launch moment, without a reload.
+// Unlocks an open page at the launch moment, without a reload. MYS-140: from a badge's release instant on,
+// it also asks the Worker for the store states, every 60 s while a badge is still waiting for its store.
 function watchLaunch() {
   let timer = null;
-  const check = () => {
+  let askedAt = -Infinity;
+  let askedFor = 0; // how many badges were past their instant in the last request
+  let lastRequest = 0;
+  let lastAnswer = 0;
+
+  const ask = async () => {
+    const request = ++lastRequest;
+    const states = await fetchStoreStates();
+    if (!states || request < lastAnswer) return; // failed, or a newer answer already arrived
+    lastAnswer = request;
+    storeStates = states;
+    check();
+  };
+
+  function check(returning = false) {
     clearTimeout(timer);
     applyLaunchMode();
-    // Next pending unlock: the global launch or an earlier per-badge release still ahead.
     const now = Date.now();
-    let next = LAUNCH_AT;
-    document.querySelectorAll(".dl-platform[data-platform]").forEach((btn) => {
-      if (!btn.hasAttribute("data-release-at")) return;
-      const at = buttonReleaseAt(btn);
-      if (at > now && at < next) next = at;
-    });
-    const left = next - now;
+    const buttons = Array.from(document.querySelectorAll(".dl-platform[data-platform]")).filter((btn) => !iosDisabled(btn));
+    // Next unlock by the clock: the global launch or an earlier per-badge release still ahead.
+    const ahead = [LAUNCH_AT, ...buttons.map(buttonReleaseAt)].filter((at) => at > now);
     // Short steps: a single long timer can drift while the device sleeps.
-    if (left > 0) timer = setTimeout(check, Math.min(left, 30000));
-  };
+    let delay = ahead.length ? Math.min(Math.min(...ahead) - now, 30000) : Infinity;
+
+    const past = buttons.filter((btn) => now >= buttonReleaseAt(btn));
+    const waiting = past.some((btn) => !isReleased(btn, now));
+    // A hidden tab does not ask; it checks once when it is visible again.
+    if (past.length && document.visibilityState !== "hidden") {
+      // Coming back to a page that is waiting asks right away (focus and visibilitychange arrive together).
+      const minAge = returning && waiting ? 5000 : STORE_POLL_MS;
+      const due = past.length > askedFor || Math.abs(now - askedAt) >= minAge;
+      // Nothing left to wait for: ask again only when the visitor returns, in case of a manual hold.
+      if (due && (waiting || returning || past.length > askedFor)) {
+        askedAt = now;
+        askedFor = past.length;
+        ask();
+      }
+      if (waiting) delay = Math.min(delay, Math.max(askedAt + STORE_POLL_MS - now, 1000));
+    }
+    if (delay !== Infinity) timer = setTimeout(() => check(), delay);
+  }
   check();
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState !== "hidden") check();
-  });
-  window.addEventListener("pageshow", check);
-  window.addEventListener("focus", check);
+  const onReturn = () => {
+    if (document.visibilityState !== "hidden") check(true);
+  };
+  document.addEventListener("visibilitychange", onReturn);
+  window.addEventListener("pageshow", onReturn);
+  window.addEventListener("focus", onReturn);
   window.addEventListener("tecnotarot:langchange", applyLaunchMode);
   // Capture phase: the link is brought up to date before it is followed or copied.
   ["click", "auxclick", "contextmenu"].forEach((type) => document.addEventListener(type, applyLaunchMode, true));
@@ -808,8 +867,8 @@ function scrollToDownloadPanel() {
 document.addEventListener("click", (e) => {
   const link = e.target instanceof Element ? e.target.closest('a[data-open-waitlist][href="#waitlist"]') : null;
   if (!link) return;
-  const iosPending = link.classList.contains("dl-platform") && link.getAttribute("data-platform") === "ios" && !IOS_APP_STORE_ENABLED;
-  if (Date.now() >= LAUNCH_AT && !iosPending && (link.classList.contains("dl-platform") || link.id === "daily-download-cta")) {
+  // After launch, a store badge that still has the waitlist link is not published yet: it opens the signup.
+  if (Date.now() >= LAUNCH_AT && link.id === "daily-download-cta") {
     e.preventDefault();
     scrollToDownloadPanel();
     return;

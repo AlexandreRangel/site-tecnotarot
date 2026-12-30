@@ -12,15 +12,15 @@ Delivers the macOS Direct installer and publishes download-only counters. Separa
 | R2 binding `DOWNLOADS_BUCKET` | `tecnotarot-macos-private` (public access off) |
 | D1 binding `DB` | `tecnotarot-downloads`, `f4cd9138-4e64-49bb-b20c-eb9c2f279743` |
 | Secrets | `ADMIN_TOKEN`, `PREVIEW_TOKEN`, `DAILY_HASH_SALT` (long random values) |
-| Cron | `15 3 * * *` (UTC) |
+| Cron | `15 3 * * *` (UTC, daily backup) and `*/5 * * * *` (store release checks) |
 | Installer object | `macos/1.0.0-4502/TecnoTarot-1.0.0-4502.dmg`, 332562151 bytes |
 
 SHA-256 of the installer: `6123cddb3cd15bf44dbebcf3e8516b675b7ca48bc8081049fc5b4d74c836c430`
 
-1. Apply `migrations/0001_init.sql` to D1.
+1. Apply `migrations/*.sql` to D1, in order. `0004_store_release_state.sql` is also created by the Worker on the first write if it is missing.
 2. Upload the DMG to the key above. Verify its SHA-256 before uploading. If Wrangler refuses the file size, use the S3-compatible multipart API.
 3. Set the three secrets.
-4. Upload `worker.js` as an ES module with the two bindings, add the cron and the custom domain.
+4. Upload `worker.js` as an ES module with the two bindings, add both crons and the custom domain.
 5. Leave Workers request logging / Logpush off: platform invocation logs can contain client IPs.
 
 Test: `node --test test/*.test.mjs` (Node 22.13+).
@@ -48,10 +48,10 @@ Optional query parameters, recorded with the event: `lang` or `locale`, `utm_sou
 CORS: `https://tecnotarot.com`, `https://www.tecnotarot.com`. `Cache-Control: public, max-age=60`.
 
 ```json
-{"platforms":{"ios":0,"android":0,"macos":0,"windows":0},"total":0,"releaseAt":"2027-01-01T03:00:00Z","released":false,"updatedAt":null}
+{"platforms":{"ios":0,"android":0,"macos":0,"windows":0},"total":0,"releaseAt":"2027-01-01T03:00:00Z","released":false,"updatedAt":null,"stores":{"android":false,"windows":false,"rustore":false,"ios":false,"macos":false},"storeStates":{"android":"pending","windows":"pending","rustore":"pending","ios":"pending","macos":"pending"}}
 ```
 
-Before release all counts and `total` are published as `0`, whatever is stored. `updatedAt` is the last accepted POST (`null` if none). After release `macos = max(posted macos, D1 macOS Direct count)`, never a sum.
+`stores` is `true` when the store state is `released`; `storeStates` is `pending`, `released` or `held` (see `/api/store-release`). They do not depend on the release instant: a store released by hand before it is already `true` here, and the site waits for the instant by itself. Before release all counts and `total` are published as `0`, whatever is stored. `updatedAt` is the last accepted POST (`null` if none). After release `macos = max(posted macos, D1 macOS Direct count)`, never a sum.
 
 ### `POST /api/public-totals`
 
@@ -87,6 +87,38 @@ Header `X-Tecno-Tarot: first-open`, no body. `204` when counted, `403 {"error":"
 ### `POST /api/presskit/download` and `GET /api/presskit/downloads` (MYS-133, 30/12/2026)
 
 Anonymous press kit download count per language, PDF and ZIP apart, since 30/12/2026 and independent of `RELEASE_AT`. The site posts `{"slug":"pt-br","format":"pdf"}` as `text/plain` from tecnotarot.com; `204` when counted or ignored as a robot, `403` from another origin, `400` for a bad slug or format, `429` over 30 per minute per address (`PRESSKIT_LIMIT`, namespace `3332`). Slugs such as `pt-pt`, `es-es` and `es-419` are accepted. Only `presskit_downloads (day_brt, slug, format, downloads)` is stored. The GET needs `ADMIN_TOKEN` and returns `total`, `pdf`, `zip`, `languages` (largest first) and `daily`. Never added to the app download totals.
+
+### `GET|POST /api/store-release` (MYS-140)
+
+`Authorization: Bearer <ADMIN_TOKEN>`. Release state of each store, used by the site to show "Available Now!" only when the app is really published. No redeploy needed.
+
+| Store | Release instant (UTC) | Automatic release |
+| --- | --- | --- |
+| `android` (Google Play) | `2027-01-01T03:00:00Z` | **No, manual only.** Its page answered 200 before publication; the check is recorded for information. |
+| `windows` (Microsoft Store) | `2027-01-01T03:00:00Z` | Yes: product `9NRX3ZPSVCS2` in the public catalog |
+| `rustore` | `2026-12-31T21:00:00Z` | Yes: app page answers 200 and contains the app id |
+| `ios` | `2027-01-01T03:00:00Z` | No. The badge is disabled on the site. |
+| `macos` | `2027-01-01T03:00:00Z` | No. The site opens it by the clock, unless it is `held`. |
+
+POST body, exactly these fields: `{"store":"android","action":"release"}`
+
+- `release`: `released`, and it stays released. Accepted before the instant, but the site still waits for it.
+- `hold`: `held`, even if it was released (emergencies). Never released automatically. `hold` on `macos` closes the badge on the site, not the `/macos` download.
+- `reset`: back to `pending`; automatic checks may release it again.
+
+```bash
+curl -X POST https://downloads.tecnotarot.com/api/store-release \
+  -H "Authorization: Bearer $ADMIN_TOKEN" -H "Content-Type: application/json" \
+  -d '{"store":"android","action":"release"}'
+```
+
+GET and POST answer the full state (POST adds `"ok":true`). `401` without the token, `400` for a bad body, `405` for other methods.
+
+```json
+{"stores":{"windows":{"state":"released","source":"auto","changedAt":"2027-01-01T03:10:00.000Z","releaseAt":"2027-01-01T03:00:00Z","autoDetect":true,"lastCheck":{"at":"2027-01-01T03:10:00.000Z","published":true,"result":"in_catalog"}}}}
+```
+
+Checks run every 5 minutes, only from the store's instant on and only while it is `pending`. As a fallback, `GET /api/public-totals` starts a check in the background when the last one is older than 2 minutes. A missing table or row means `pending`.
 
 ### `GET /api/stats`
 
