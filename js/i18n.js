@@ -28,7 +28,7 @@ window.TecnoI18n = (() => {
   async function loadDict(code) {
     if (dictCache.has(code)) return dictCache.get(code);
     try {
-      const data = await fetchJson(`/i18n/${code}.json?v=20261230-mys131b`);
+      const data = await fetchJson(`/i18n/${code}.json?v=${code === "el" ? "20261230-mys131-el" : "20261230-mys131b"}`);
       const usable = data && data.hero ? data : enDict;
       dictCache.set(code, usable);
       return usable;

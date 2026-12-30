@@ -449,7 +449,8 @@ function renderForLang(lang) {
 
 // Write all 30 static localized homepages
 for (const lang of languages) {
-  const rendered = renderForLang(lang);
+  let rendered = renderForLang(lang);
+  if (lang.code === "el") rendered = rendered.replace("/js/i18n.js?v=20261230-mys131b", "/js/i18n.js?v=20261230-mys131-el");
   if (lang.code === "en") {
     writeFileSync(resolve(ROOT, "index.html"), rendered, "utf8");
   } else {
