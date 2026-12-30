@@ -13,9 +13,9 @@ Delivers the macOS Direct installer and publishes download-only counters. Separa
 | D1 binding `DB` | `tecnotarot-downloads`, `f4cd9138-4e64-49bb-b20c-eb9c2f279743` |
 | Secrets | `ADMIN_TOKEN`, `PREVIEW_TOKEN`, `DAILY_HASH_SALT` (long random values) |
 | Cron | `15 3 * * *` (UTC, daily backup) and `*/5 * * * *` (store release checks) |
-| Installer object | `macos/1.0.0-4502/TecnoTarot-1.0.0-4502.dmg`, 332562151 bytes |
+| Installer object | `macos/1.0.0-4506/TecnoTarot-1.0.0-4506.dmg`, 334305444 bytes |
 
-SHA-256 of the installer: `6123cddb3cd15bf44dbebcf3e8516b675b7ca48bc8081049fc5b4d74c836c430`
+SHA-256 of the installer: `1afac78d0bd344c53c018654fe208fb048368bbae339169e417fa9e5968c1073`
 
 1. Apply `migrations/*.sql` to D1, in order. `0004_store_release_state.sql` is also created by the Worker on the first write if it is missing.
 2. Upload the DMG to the key above. Verify its SHA-256 before uploading. If Wrangler refuses the file size, use the S3-compatible multipart API.
@@ -37,7 +37,7 @@ Before release, without a valid preview token: `403`
 {"available":false,"releaseAt":"2027-01-01T03:00:00Z","message":"Available January 1st, 2027 at 00:00 BRT"}
 ```
 
-After release (or with `X-Preview-Token: <PREVIEW_TOKEN or ADMIN_TOKEN>`): the DMG, streamed, with `200`, `206` or `416`; `Content-Type: application/x-apple-diskimage`, `Content-Disposition: attachment; filename="TecnoTarot-1.0.0-4502.dmg"`, `ETag`, `Accept-Ranges: bytes`, `X-Content-SHA256`. Single ranges, suffix ranges and `If-Range` are supported; multiple or malformed ranges are ignored (full file). `503 {"error":"file_unavailable"}` if the object is missing or has the wrong size.
+After release (or with `X-Preview-Token: <PREVIEW_TOKEN or ADMIN_TOKEN>`): the DMG, streamed, with `200`, `206` or `416`; `Content-Type: application/x-apple-diskimage`, `Content-Disposition: attachment; filename="TecnoTarot-1.0.0-4506.dmg"`, `ETag`, `Accept-Ranges: bytes`, `X-Content-SHA256`. Single ranges, suffix ranges and `If-Range` are supported; multiple or malformed ranges are ignored (full file). `503 {"error":"file_unavailable"}` if the object is missing or has the wrong size.
 
 Optional query parameters, recorded with the event: `lang` or `locale`, `utm_source`, `utm_medium`, `utm_campaign`.
 
@@ -131,7 +131,7 @@ Top-level `downloads` and `total` are both the **all-time macOS Direct download 
   "downloads": 2,
   "total": 2,
   "platform": "macos",
-  "version": "1.0.0-4502",
+  "version": "1.0.0-4506",
   "allTime": {"downloads": 2, "uniqueDownloads": 1},
   "range": {"from": "2027-01-02", "to": "2027-01-02", "downloads": 2, "uniqueDownloads": 1},
   "daily": [{"day": "2027-01-02", "downloads": 2, "uniques": 1}],
