@@ -1,4 +1,4 @@
-// "Historical info" link and popup of the Pamela Colman Smith deck (30/12/2026, Alexandre).
+// History link and popup of the Pamela Colman Smith deck (30/12/2026, Alexandre).
 // PLAYWRIGHT_PATH / CHROME_PATH override the default locations of Playwright and Chrome.
 import test, { before, after } from "node:test";
 import assert from "node:assert/strict";
@@ -21,6 +21,38 @@ const languages = json("i18n/languages.json");
 const KEYS = ["link", "title", "p1", "p2", "p3", "p4", "p5", "sourcesTitle", "source1", "source2", "source3"];
 const pathOf = (code) => (code === "en" ? "/" : `/${code.toLowerCase()}/`);
 const LINK = ".deck-history-link";
+const LINK_LABELS = {
+  "en": "Pamela Colman Smith history",
+  "pt-BR": "História de Pamela Colman Smith",
+  "ar": "قصة باميلا كولمان سميث",
+  "cs": "Příběh Pamely Colman Smith",
+  "da": "Pamela Colman Smiths historie",
+  "de": "Die Geschichte von Pamela Colman Smith",
+  "el": "Η ιστορία της Pamela Colman Smith",
+  "es": "Historia de Pamela Colman Smith",
+  "fi": "Pamela Colman Smithin tarina",
+  "fr": "L’histoire de Pamela Colman Smith",
+  "he": "הסיפור של Pamela Colman Smith",
+  "hi": "पामेला कोलमैन स्मिथ की कहानी",
+  "hu": "Pamela Colman Smith története",
+  "id": "Kisah Pamela Colman Smith",
+  "it": "La storia di Pamela Colman Smith",
+  "ja": "パメラ・コールマン・スミスの物語",
+  "ko": "파멜라 콜먼 스미스 이야기",
+  "ms": "Kisah Pamela Colman Smith",
+  "nb": "Pamela Colman Smiths historie",
+  "nl": "Het verhaal van Pamela Colman Smith",
+  "pl": "Historia Pameli Colman Smith",
+  "ro": "Povestea Pamelei Colman Smith",
+  "ru": "История Памелы Колман Смит",
+  "sv": "Pamela Colman Smiths historia",
+  "th": "ประวัติของ Pamela Colman Smith",
+  "tr": "Pamela Colman Smith’in hikâyesi",
+  "uk": "Історія Памели Колман Сміт",
+  "vi": "Câu chuyện về Pamela Colman Smith",
+  "zh-Hans": "帕梅拉·科尔曼·史密斯的故事",
+  "zh-Hant": "Pamela Colman Smith 的故事"
+};
 const TAGLINE_1909 = json("data/decks.json").tiers.included.find((d) => d.id === "classic").tagline;
 
 let server, base, browser;
@@ -94,9 +126,8 @@ test("copy: complete and translated in the 30 languages, without forbidden terms
     assert.ok(!seen.has(h.p1), `${code} repeats ${seen.get(h.p1)}`);
     seen.set(h.p1, code);
   }
-  assert.equal(en.link, "Historical info");
+  for (const { code } of languages) assert.equal(json(`i18n/${code}.json`).pamelaHistory.link, LINK_LABELS[code], code);
   const pt = json("i18n/pt-BR.json").pamelaHistory;
-  assert.equal(pt.link, "Informações históricas");
   assert.equal(pt.title, "Pamela Colman Smith e o tarô de 1909");
   assert.equal(pt.sourcesTitle, "Fontes e leituras");
   assert.match(pt.p5, /acompanhadas de música original em constante transformação\.$/);
@@ -114,7 +145,7 @@ test("static pages: the popup is pre-rendered in each language, closed and witho
     for (const k of KEYS.slice(1)) assert.ok(modal.includes(`data-i18n="pamelaHistory.${k}">${esc(h[k])}<`), `${code}.${k}`);
     assert.ok(modal.includes(`aria-label="${world.close}"`), `${code}: close label`);
     assert.doesNotMatch(modal, /<a\b|https?:/, code);
-    assert.ok(html.includes("/js/history-popup.js?v=20261230-mys131"), code);
+    assert.ok(html.includes("/js/history-popup.js?v=20261230-mys131b"), code);
   }
 });
 

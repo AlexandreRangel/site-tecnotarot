@@ -7021,7 +7021,7 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
 }
 
 /* ==========================================================================
-   Pamela Colman Smith deck: "Historical info" link below the deck text and its popup.
+   Pamela Colman Smith deck: history link below the deck text and its popup.
    The head stays in place and only the text scrolls, on every screen size.
    ========================================================================== */
 .deck-history-link {
@@ -7036,6 +7036,8 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
   font-size: 0.84rem;
   line-height: 1.4;
   text-align: start;
+  text-wrap: balance;
+  word-break: auto-phrase; /* Japanese: no line break inside a name */
   text-decoration: underline;
   text-decoration-color: rgba(255, 193, 77, 0.45);
   text-decoration-thickness: 1px;

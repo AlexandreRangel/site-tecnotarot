@@ -1,4 +1,4 @@
-// "Historical info" popup of the Pamela Colman Smith deck (30/12/2026, Alexandre).
+// History popup of the Pamela Colman Smith deck (30/12/2026, Alexandre).
 // The link is rendered by js/decks-catalog.js in that deck card only. The popup and its text are pre-rendered in the
 // static HTML of each language (index.html + scripts/build-i18n-pages.mjs, texts in i18n/<lang>.json, "pamelaHistory").
 // This file handles open/close, focus and Esc, like js/presskit.js.
