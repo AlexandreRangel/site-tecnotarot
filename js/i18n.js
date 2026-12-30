@@ -28,7 +28,7 @@ window.TecnoI18n = (() => {
   async function loadDict(code) {
     if (dictCache.has(code)) return dictCache.get(code);
     try {
-      const data = await fetchJson(`/i18n/${code}.json?v=${code === "el" ? "20261230-mys131-el" : "20261230-mys131b"}`);
+      const data = await fetchJson(`/i18n/${code}.json?v=20261230-mys131c`);
       const usable = data && data.hero ? data : enDict;
       dictCache.set(code, usable);
       return usable;
@@ -99,6 +99,8 @@ window.TecnoI18n = (() => {
       const key = el.getAttribute("data-i18n");
       const val = t(key);
       if (typeof val === "string") {
+        // Text pre-rendered with soft hyphens (scripts/build-i18n-pages.mjs): same text, so its hyphenation stays.
+        if (el.textContent.includes("\u00AD") && el.textContent.replace(/\u00AD/g, "") === val) return;
         el.textContent = val;
       }
     });
@@ -361,7 +363,7 @@ window.TecnoI18n = (() => {
 
   async function init() {
     languages = await fetchJson("/i18n/languages.json");
-    enDict = await fetchJson("/i18n/en.json?v=20261230-mys131b");
+    enDict = await fetchJson("/i18n/en.json?v=20261230-mys131c");
     dictCache.set("en", enDict);
 
     const picker = document.getElementById("lang-picker");

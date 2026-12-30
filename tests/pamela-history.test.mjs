@@ -21,6 +21,13 @@ const languages = json("i18n/languages.json");
 const KEYS = ["link", "title", "p1", "p2", "p3", "p4", "p5", "sourcesTitle", "source1", "source2", "source3"];
 const pathOf = (code) => (code === "en" ? "/" : `/${code.toLowerCase()}/`);
 const LINK = ".deck-history-link";
+const BODY = ["p1", "p2", "p3", "p4", "p5"];
+const SHY = /\u00AD/g;
+// Languages without hyphenation (Vietnamese words have a single syllable)
+const NO_HYPHENS = ["ja", "zh-Hans", "zh-Hant", "ko", "th", "ar", "he", "hi", "vi"];
+const HYPHENATION = json("scripts/history-hyphenation.json");
+// Length of the condensed five paragraphs, about 15% shorter than the earlier text
+const CHARS = { en: 1921, "pt-BR": 1912, es: 2011, fr: 2050, de: 2091, it: 1957, nl: 2132, ru: 1920, ja: 896, ko: 996, "zh-Hans": 659, "zh-Hant": 782, ar: 1642, tr: 1840, pl: 1931, cs: 1814, da: 1939, el: 2077, fi: 2002, he: 1490, hi: 1909, hu: 1866, id: 2066, ms: 2084, nb: 1908, ro: 2043, sv: 1952, th: 1777, uk: 1881, vi: 1937 };
 const LINK_LABELS = {
   "en": "Pamela Colman Smith history",
   "pt-BR": "História de Pamela Colman Smith",
@@ -127,6 +134,16 @@ test("copy: complete and translated in the 30 languages, without forbidden terms
     seen.set(h.p1, code);
   }
   for (const { code } of languages) assert.equal(json(`i18n/${code}.json`).pamelaHistory.link, LINK_LABELS[code], code);
+  // Condensed text, in the same proportion everywhere; the soft hyphens belong to the build, never to the JSON.
+  for (const { code } of languages) {
+    const h = json(`i18n/${code}.json`).pamelaHistory;
+    const chars = BODY.reduce((n, k) => n + [...h[k]].length, 0);
+    assert.ok(Math.abs(chars / CHARS[code] - 1) <= 0.03, `${code}: ${chars} characters in the five paragraphs`);
+    assert.ok(!Object.values(h).join("").includes("\u00AD"), `${code}: soft hyphen in the JSON`);
+  }
+  const el = json("i18n/el.json").pamelaHistory;
+  assert.ok(el.p3.includes("στο Τάγμα της Χρυσής Χαραυγής"));
+  assert.doesNotMatch(Object.values(el).join(" "), /Χρυσ\S*\s+Αυγ/i);
   const pt = json("i18n/pt-BR.json").pamelaHistory;
   assert.equal(pt.title, "Pamela Colman Smith e o tarô de 1909");
   assert.equal(pt.sourcesTitle, "Fontes e leituras");
@@ -142,10 +159,20 @@ test("static pages: the popup is pre-rendered in each language, closed and witho
     const { pamelaHistory: h, world } = json(`i18n/${code}.json`);
     const modal = html.slice(html.indexOf('<div class="world-modal history-modal"'), html.indexOf("<!-- PressKit modal"));
     assert.match(modal, /^<div class="world-modal history-modal" id="history-modal" hidden>/, code);
-    for (const k of KEYS.slice(1)) assert.ok(modal.includes(`data-i18n="pamelaHistory.${k}">${esc(h[k])}<`), `${code}.${k}`);
+    const plain = modal.replace(SHY, "");
+    for (const k of KEYS.slice(1)) assert.ok(plain.includes(`data-i18n="pamelaHistory.${k}">${esc(h[k])}<`), `${code}.${k}`);
+    // Soft hyphens only in the five paragraphs, and every long lowercase word is in the reviewed list
+    assert.ok(!html.replace(/<p data-i18n="pamelaHistory\.p\d">[^<]*<\/p>/g, "").includes("\u00AD"), `${code}: soft hyphen outside the paragraphs`);
+    assert.equal(Boolean(HYPHENATION[code]), !NO_HYPHENS.includes(code), code);
+    for (const k of BODY) assert.equal(modal.match(new RegExp(`pamelaHistory\\.${k}">([^<]*)<`))[1].includes("\u00AD"), !NO_HYPHENS.includes(code), `${code}.${k}: soft hyphens`);
+    if (HYPHENATION[code]) {
+      const known = new Set(HYPHENATION[code].replaceAll("-", "").split(" "));
+      const missing = BODY.flatMap((k) => h[k].match(/[\p{L}\p{M}]+/gu)).filter((w) => [...w].length > 5 && !/^\p{Lu}/u.test(w) && !known.has(w));
+      assert.deepEqual(missing, [], `${code}: words missing in scripts/history-hyphenation.json`);
+    }
     assert.ok(modal.includes(`aria-label="${world.close}"`), `${code}: close label`);
     assert.doesNotMatch(modal, /<a\b|https?:/, code);
-    assert.ok(html.includes("/js/history-popup.js?v=20261230-mys131b"), code);
+    assert.ok(html.includes("/js/history-popup.js?v=20261230-mys131c"), code);
   }
 });
 
@@ -163,13 +190,48 @@ test("30 languages: one link, only in the Pamela card, right below its text; the
     await page.click(LINK);
     const m = await page.evaluate(() => {
       const p = document.querySelector(".history-panel"), b = document.querySelector(".history-body"), r = p.getBoundingClientRect(), c = document.querySelector(".history-close").getBoundingClientRect(), t = document.getElementById("history-modal-title").getBoundingClientRect();
-      return { title: document.getElementById("history-modal-title").textContent, last: b.querySelector("p:nth-of-type(5)").textContent, inside: r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth, scrolls: b.scrollHeight > b.clientHeight, sideways: b.scrollWidth - b.clientWidth, page: document.documentElement.scrollWidth - innerWidth, closeAfterTitle: c.left > t.left, dir: getComputedStyle(p).direction };
+      return { title: document.getElementById("history-modal-title").textContent, last: b.querySelector("p:nth-of-type(5)").textContent.replace(/\u00AD/g, ""), inside: r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth, scrolls: b.scrollHeight > b.clientHeight, sideways: b.scrollWidth - b.clientWidth, page: document.documentElement.scrollWidth - innerWidth, closeAfterTitle: c.left > t.left, dir: getComputedStyle(p).direction };
     });
     assert.deepEqual(m, { title: h.title, last: h.p5, inside: true, scrolls: true, sideways: 0, page: 0, closeAfterTitle: dir !== "rtl", dir: dir || "ltr" }, code);
     assert.deepEqual(errors, [], code);
     await ctx.close();
   };
   const queue = [...languages];
+  await Promise.all(Array.from({ length: 5 }, async () => { while (queue.length) await check(queue.shift()); }));
+});
+
+test("typography: text 15% larger, first-line indent, justified and hyphenated, still so after the i18n script runs", async () => {
+  const check = async (code) => {
+    const { ctx, page } = await open(pathOf(code));
+    // Applies the texts once more, as js/i18n.js does on load
+    await page.evaluate((c) => TecnoI18n.setLanguage(c), code);
+    await page.click(LINK);
+    for (const [width, { viewport }] of [["desktop", DESKTOP], ["phone", PHONE]]) {
+      await page.setViewportSize(viewport);
+      const s = await page.evaluate(() => {
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const paragraphs = [...document.querySelectorAll(".history-body > p")].map((p) => {
+          const c = getComputedStyle(p), size = parseFloat(c.fontSize);
+          return { rem: size / rem, indent: parseFloat(c.textIndent) / size, align: c.textAlign, hyphens: c.hyphens, gap: parseFloat(c.marginTop) + parseFloat(c.marginBottom), shy: p.textContent.includes("\u00AD"), lang: p.closest("[lang]").lang };
+        });
+        const sources = [...document.querySelectorAll(".history-sources li")].map((li) => [parseFloat(getComputedStyle(li).fontSize) / rem, parseFloat(getComputedStyle(li).textIndent)]);
+        return { paragraphs, sources };
+      });
+      const label = `${code} ${width}`;
+      const hyphenated = !NO_HYPHENS.includes(code);
+      const loose = code === "th" || (code === "he" && width === "phone");
+      const indent = code.startsWith("zh") ? 2 : code === "ja" || code === "ko" ? 1 : 1.6;
+      assert.equal(s.paragraphs.length, 5, label);
+      for (const p of s.paragraphs) {
+        assert.ok(Math.abs(p.rem - 1.15) < 0.001, `${label}: ${p.rem}rem`);
+        assert.ok(Math.abs(p.indent - indent) < 0.01, `${label}: indent ${p.indent}em`);
+        assert.deepEqual([p.align, p.hyphens, p.gap, p.shy, p.lang], [loose ? "start" : "justify", hyphenated || code === "vi" ? "auto" : "manual", 0, hyphenated, code], label);
+      }
+      assert.deepEqual(s.sources, Array(3).fill([0.8125, 0]), `${label}: sources`);
+    }
+    await ctx.close();
+  };
+  const queue = languages.map(({ code }) => code);
   await Promise.all(Array.from({ length: 5 }, async () => { while (queue.length) await check(queue.shift()); }));
 });
 

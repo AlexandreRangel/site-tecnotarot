@@ -7098,13 +7098,53 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
   outline-offset: -3px;
   border-radius: var(--radius-sm);
 }
+/* Book setting: the first-line indent marks the paragraph, so there is no gap between paragraphs.
+   Soft hyphens come from the build (scripts/history-hyphenation.json); hyphens: auto covers the remaining words. */
 .history-body p {
-  margin: 0 0 1.05em;
+  margin: 0;
   color: rgba(244, 232, 200, 0.9);
-  font-size: 1rem;
-  line-height: 1.72;
+  font-size: 1.15rem;
+  line-height: 1.62;
+  text-indent: 1.6em;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 2 3;
+  -webkit-hyphenate-limit-before: 2;
+  -webkit-hyphenate-limit-after: 3;
   overflow-wrap: break-word;
-  text-wrap: pretty;
+  text-wrap: wrap; /* "pretty" leaves wide gaps in justified text to avoid a short last line */
+}
+/* Scripts without hyphenation */
+.history-body p:lang(ja),
+.history-body p:lang(zh),
+.history-body p:lang(ko),
+.history-body p:lang(th),
+.history-body p:lang(ar),
+.history-body p:lang(he),
+.history-body p:lang(hi) {
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+/* Chinese, Japanese and Korean: more line space, indent in whole characters */
+.history-body p:lang(ja),
+.history-body p:lang(zh),
+.history-body p:lang(ko) {
+  line-height: 1.8;
+  text-indent: 1em;
+  line-break: strict;
+}
+.history-body p:lang(zh) {
+  text-indent: 2em;
+}
+/* Thai has no spaces between words: justifying would only stretch the few pauses between phrases */
+.history-body p:lang(th) {
+  line-height: 1.8;
+  text-align: start;
+}
+.history-body p:lang(ar),
+.history-body p:lang(hi) {
+  line-height: 1.8;
 }
 .history-sources {
   margin-top: 1.6rem;
@@ -7148,6 +7188,10 @@ html[dir="rtl"] .history-close {
   }
   .history-panel {
     max-height: calc(100dvh - 1.5rem);
+  }
+  /* Hebrew has no hyphenation: in a narrow column, justifying opens wide gaps */
+  .history-body p:lang(he) {
+    text-align: start;
   }
 }
 @media (prefers-reduced-motion: reduce) {

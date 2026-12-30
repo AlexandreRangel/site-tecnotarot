@@ -56,6 +56,15 @@ const languages = JSON.parse(readFileSync(resolve(ROOT, "i18n/languages.json"), 
 const enDict = JSON.parse(readFileSync(resolve(ROOT, "i18n/en.json"), "utf8"));
 const baseHtmlRaw = readFileSync(resolve(ROOT, "index.html"), "utf8");
 
+// Soft hyphens (U+00AD) in the five paragraphs of the history popup, for browsers without a hyphenation dictionary
+// of the page language. i18n/<lang>.json stays clean; js/i18n.js keeps the pre-rendered text when it is the same.
+const historyHyphenation = JSON.parse(readFileSync(resolve(ROOT, "scripts/history-hyphenation.json"), "utf8"));
+function softHyphenate(text, code) {
+  if (!historyHyphenation[code]) return text;
+  const words = new Map(historyHyphenation[code].split(" ").map((w) => [w.replaceAll("-", ""), w.replaceAll("-", "\u00AD")]));
+  return text.replace(/[\p{L}\p{M}]+/gu, (w) => words.get(w) || w);
+}
+
 function getNested(obj, path) {
   return path.split(".").reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), obj);
 }
@@ -251,7 +260,8 @@ function renderForLang(lang) {
     (match, openTag, key, _inner, closeTag) => {
       const val = t(key);
       if (typeof val !== "string") return match;
-      return `${openTag}${escapeHtml(val)}${closeTag}`;
+      const text = /^pamelaHistory\.p\d$/.test(key) ? softHyphenate(val, lang.code) : val;
+      return `${openTag}${escapeHtml(text)}${closeTag}`;
     }
   );
 
@@ -449,8 +459,7 @@ function renderForLang(lang) {
 
 // Write all 30 static localized homepages
 for (const lang of languages) {
-  let rendered = renderForLang(lang);
-  if (lang.code === "el") rendered = rendered.replace("/js/i18n.js?v=20261230-mys131b", "/js/i18n.js?v=20261230-mys131-el");
+  const rendered = renderForLang(lang);
   if (lang.code === "en") {
     writeFileSync(resolve(ROOT, "index.html"), rendered, "utf8");
   } else {
