@@ -38,8 +38,17 @@ window.TecnoDecks = (() => {
     return "en";
   }
 
+  // 30 Dec 2026 (MYS-130): pt-BR Deusas de Gaia cards 01, 03, 04, 05, 06, 07 and 09 use the titles aligned with the app
+  // (O Mago, A Imperatriz, O Imperador, O Hierofante, Os Enamorados, O Carro, O Eremita), published under carousel/v20261230.
+  // Every other carousel image stays on CAROUSEL_BASE (v20261226).
+  const CAROUSEL_PT_GAIA_FIX_BASE = "https://media.tecnotarot.com/carousel/v20261230";
+  const CAROUSEL_PT_GAIA_FIX_CARDS = new Set([1, 3, 4, 5, 6, 7, 9]);
+
   function carouselSrc(deckId, i, lang) {
-    return `${CAROUSEL_BASE}/${carouselLang(lang)}/${CAROUSEL_DECKS[deckId]}/${String(i).padStart(2, "0")}.webp`;
+    const l = carouselLang(lang);
+    const fixed = l === "pt-br" && CAROUSEL_DECKS[deckId] === "gaia" && CAROUSEL_PT_GAIA_FIX_CARDS.has(Number(i));
+    const base = fixed ? CAROUSEL_PT_GAIA_FIX_BASE : CAROUSEL_BASE;
+    return `${base}/${l}/${CAROUSEL_DECKS[deckId]}/${String(i).padStart(2, "0")}.webp`;
   }
 
   // Live music: large button + FFT panel and volume right below it (shown by js/audio.js only while this deck plays).

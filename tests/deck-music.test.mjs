@@ -417,7 +417,8 @@ test("copy: labels in the 30 languages, exact English and Portuguese texts", () 
     // Daily card: the two sentences are two blocks, one per line
     assert.ok(html.includes(`<span data-i18n="daily.subtitle">${d.daily.subtitle}</span> <span data-i18n="daily.subtitleAction">${d.daily.subtitleAction}</span>`), `${code}: daily subtitle`);
     for (const asset of ["css/style.css", "js/audio.js", "js/decks-catalog.js", "js/i18n.js", "js/main.js"]) {
-      assert.ok(html.includes(`${asset}?v=20261229-mys129`), `${code}: ${asset} version`);
+      const version = asset === "js/decks-catalog.js" ? "20261230-mys130" : "20261229-mys129";
+      assert.ok(html.includes(`${asset}?v=${version}`), `${code}: ${asset} version`);
     }
   }
   assert.deepEqual([en.sound.playLive, en.decks.playGaia, en.decks.playClassic, en.decks.playChinese], ["Bauhaus", "Gaia", "Pamela Colman", "Chinese"].map((n) => `Preview the ${n} Deck Music`));
