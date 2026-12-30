@@ -70,7 +70,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261229-mys129">
+  <link rel="stylesheet" href="/css/style.css?v=20261230-mys131">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -850,6 +850,32 @@ iOS, Androida, Maca i Windows.</a>
   </div>
 
 
+  <!-- History of the Pamela Colman Smith deck: opened by the link in its card (js/history-popup.js); texts in i18n/<lang>.json, "pamelaHistory" -->
+  <div class="world-modal history-modal" id="history-modal" hidden>
+    <div class="world-modal-backdrop" data-history-close></div>
+    <div class="world-modal-panel history-panel" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+      <div class="world-modal-head history-head">
+        <h2 id="history-modal-title" data-i18n="pamelaHistory.title">Pamela Colman Smith i tarot z 1909 roku</h2>
+        <button type="button" class="world-modal-close presskit-close history-close" data-history-close data-i18n-aria="world.close" aria-label="Zamknij">&times;</button>
+      </div>
+      <div class="history-body" role="region" aria-labelledby="history-modal-title" tabindex="0">
+        <p data-i18n="pamelaHistory.p1">W grudniu 1909 roku wydawnictwo William Rider &amp; Son wydało w Londynie talię tarota, która miała zmienić sposób, w jaki świat wyobraża sobie te karty. Koncepcja symboliczna pochodziła od badacza Arthura Edwarda Waite'a, ale 78 obrazów wyszło spod ręki 31-letniej artystki, Pameli Colman Smith, która narysowała je i namalowała w około sześć miesięcy, między kwietniem a październikiem tamtego roku.</p>
+        <p data-i18n="pamelaHistory.p2">Pamela urodziła się w Londynie w 1878 roku jako córka Amerykanów i część dzieciństwa spędziła na Jamajce, gdzie zachwyciły ją ludowe opowieści, które później zebrała w książkach. W wieku 15 lat wstąpiła do Pratt Institute na Brooklynie i uczyła się u malarza Arthura Wesleya Dowa, który uczył budować obraz z linii, formy i koloru. Przyjaciele nazywali ją Pixie. Była ilustratorką, pisarką, wydawczynią, scenografką i kostiumografką.</p>
+        <p data-i18n="pamelaHistory.p3">Po powrocie do Londynu obracała się wśród ludzi teatru i literatury, takich jak aktorka Ellen Terry, pisarz Bram Stoker i poeta W. B. Yeats. To Yeats wprowadził ją do Hermetycznego Zakonu Złotego Brzasku, stowarzyszenia poświęconego studiom nad ezoteryką, do którego przystąpiła w 1901 roku i w którym poznała Waite'a. W tym samym okresie Pamela zyskała uznanie dzięki obrazom inspirowanym muzyką: słuchając takich kompozytorów jak Beethoven i Chopin, widziała obrazy, które potem przenosiła na papier.</p>
+        <p data-i18n="pamelaHistory.p4">Jej wielki wkład w tarota to Małe Arkana. W większości wcześniejszych talii karty numerowane przedstawiały tylko symbole kolorów, na przykład ustawione w rzędach puchary lub miecze. Pamela zamieniła każdą z nich w małą scenę z postaciami, gestami i pejzażami, być może zainspirowana włoskim tarotem Sola Busca z XV wieku. Doświadczenie teatralne widać w kadrach i pozach, a niektóre postacie mogły być inspirowane przyjaciółkami, jak Ellen Terry w Królowej Buław.</p>
+        <p data-i18n="pamelaHistory.p5">Za pracę otrzymała skromne wynagrodzenie, bez udziału w sprzedaży, i przez dziesięciolecia talia krążyła pod nazwiskami wydawcy i Waite'a, podczas gdy jej nazwisko pozostawało w cieniu. Pamela zmarła w 1951 roku w Bude w Kornwalii. Dziś jej obrazy należą do najbardziej znanych w tarocie, a jej nazwisko odzyskuje należne mu miejsce. Ta talia łączy historyczne plansze z 1909 roku, odrestaurowane i należące do domeny publicznej, z oryginalną, stale zmieniającą się muzyką.</p>
+        <div class="history-sources">
+          <h3 data-i18n="pamelaHistory.sourcesTitle">Źródła i lektury</h3>
+          <ul>
+            <li data-i18n="pamelaHistory.source1">Wikipedia, hasło „Pamela Colman Smith”.</li>
+            <li data-i18n="pamelaHistory.source2">Stuart R. Kaplan oraz Mary K. Greer, Elizabeth Foley O'Connor i Melinda Boyd Parsons. Pamela Colman Smith: The Untold Story. U.S. Games Systems, 2018.</li>
+            <li dir="ltr" data-i18n="pamelaHistory.source3">Elizabeth Foley O'Connor. Pamela Colman Smith: Artist, Feminist, and Mystic. Clemson University Press, 2021.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- PressKit modal: language dropdown (30 languages) + Press Kit PDF and complete press kit .zip of the selected language, on media.tecnotarot.com (Cloudflare R2), 25/12/2026 -->
   <div class="world-modal presskit-modal" id="presskit-modal" hidden>
     <div class="world-modal-backdrop" data-presskit-close></div>
@@ -942,16 +968,17 @@ iOS, Androida, Maca i Windows.</a>
 
   <script src="/js/starfield.js?v=20261227-mys103" defer></script>
   <script src="/js/daily-starfield.js" defer></script>
-  <script src="/js/i18n.js?v=20261229-mys129" defer></script>
+  <script src="/js/i18n.js?v=20261230-mys131" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js?v=20261227-mys109b" defer></script>
   <script src="/js/bauhaus-card-back.js?v=20261227-mys100" defer></script>
   <script src="/js/daily-draw.js?v=20261227-mys109b" defer></script>
   <script src="/js/reading-typography.js?v=20261227-mys109b" defer></script>
   <script src="/js/audio.js?v=20261229-mys129" defer></script>
-  <script src="/js/decks-catalog.js?v=20261230-mys130" defer></script>
+  <script src="/js/decks-catalog.js?v=20261230-mys131" defer></script>
   <script src="/js/world-map.js?v=20261229-mys124b" defer></script>
   <script src="/js/presskit.js?v=20261225-mys88" defer></script>
+  <script src="/js/history-popup.js?v=20261230-mys131" defer></script>
   <script src="/js/langs-popup.js?v=20261228-mys117" defer></script>
   <script src="/js/waitlist.js?v=20261226-mys96" defer></script>
   <script src="/js/main.js?v=20261229-mys129" defer></script>

@@ -1,0 +1,213 @@
+// "Historical info" link and popup of the Pamela Colman Smith deck (30/12/2026, Alexandre).
+// PLAYWRIGHT_PATH / CHROME_PATH override the default locations of Playwright and Chrome.
+import test, { before, after } from "node:test";
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { existsSync, readFileSync } from "node:fs";
+import { extname, join, normalize } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const json = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
+const firstExisting = (...paths) => paths.find((p) => p && existsSync(p));
+const pwPath = firstExisting(process.env.PLAYWRIGHT_PATH, "/workspace/mys23/node_modules/playwright/index.mjs");
+const chromePath = firstExisting(process.env.CHROME_PATH, "/usr/bin/google-chrome", "C:/Program Files/Google/Chrome/Application/chrome.exe");
+assert.ok(pwPath, "Playwright not found: set PLAYWRIGHT_PATH to its index.mjs");
+const { chromium } = await import(pathToFileURL(pwPath).href);
+
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png", ".m4a": "audio/mp4", ".webp": "image/webp", ".woff2": "font/woff2" };
+const languages = json("i18n/languages.json");
+const KEYS = ["link", "title", "p1", "p2", "p3", "p4", "p5", "sourcesTitle", "source1", "source2", "source3"];
+const pathOf = (code) => (code === "en" ? "/" : `/${code.toLowerCase()}/`);
+const LINK = ".deck-history-link";
+const TAGLINE_1909 = json("data/decks.json").tiers.included.find((d) => d.id === "classic").tagline;
+
+let server, base, browser;
+before(async () => {
+  server = createServer(async (req, res) => {
+    let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    if (p.endsWith("/")) p += "index.html";
+    try {
+      const data = await readFile(join(root, normalize(p)));
+      res.writeHead(200, { "content-type": MIME[extname(p)] || "application/octet-stream" });
+      res.end(data);
+    } catch { res.writeHead(404); res.end(); }
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  base = "http://127.0.0.1:" + server.address().port;
+  browser = await chromium.launch({ executablePath: chromePath, headless: true, args: ["--mute-audio"] });
+});
+after(async () => { await browser?.close(); server?.close(); });
+
+const DESKTOP = { viewport: { width: 1440, height: 900 } };
+const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
+
+async function open(path, opts = DESKTOP) {
+  const ctx = await browser.newContext(opts);
+  await ctx.route((url) => !url.href.startsWith(base), (r) => r.abort());
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.goto(base + path, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector(LINK);
+  return { ctx, page, errors };
+}
+const isOpen = (page) => page.evaluate(() => !document.getElementById("history-modal").hidden);
+const focused = (page) => page.evaluate(() => document.activeElement.className);
+
+test("copy: complete and translated in the 30 languages, without forbidden terms", () => {
+  assert.equal(languages.length, 30);
+  // The forbidden words of the brand guide and their equivalents (first, unique, prediction, destiny).
+  const EQUIVALENTS = {
+    ar: /الأول[ىي]?(?!\p{L})|لأول|فريد|تنبؤ|مصير/u, cs: /první|poprvé|jedinečn|unikátn|předpově|osud/i, da: /(?<!\p{L})første|unik|forudsig|skæbne/iu,
+    de: /(?<!\p{L})erst(e|en|er|es|mals)(?!\p{L})|einzigartig|einmalig|vorhersag|schicksal/iu, el: /πρώτ|μοναδικ|πρόβλεψ|πεπρωμέν|μοίρα/i, en: /\b(first|unique|prediction|destiny|authorial)\b/i,
+    es: /primer|únic|predicci|destino/i, fi: /ensimmäi|ensi kert|ainutlaat|ennust|kohtalo/i, fr: /(?<!\p{L})premi[eè]r|unique|prédiction|destin(?!\p{L})/iu,
+    he: /ראשונ|ראשון|ייחודי|תחזית|ניבוי|גורל/, hi: /पहल[ीाे](?!\p{L})|प्रथम|अनोख|अद्वितीय|भविष्यवाणी|नियति|भाग्य/u, hu: /(?<!\p{L})első|először|egyedi|egyedülálló|jóslat|előrejelz|végzet|(?<!\p{L})sors/iu,
+    id: /pertama|unik|ramalan|prediksi|takdir/i, it: /(?<!\p{L})prim[aoei](?!\p{L})|unic[oa]|previsione|destino/iu, ja: /最初|初めて|第一|唯一|独自|ユニーク|予言|予測|運命/,
+    ko: /처음|최초|첫|유일|독특|고유|예언|예측|운명/, ms: /pertama|unik|ramalan|takdir/i, nb: /(?<!\p{L})første|unik|spådom|forutsig|skjebne/iu,
+    nl: /(?<!\p{L})eerst(e)?(?!\p{L})|uniek|voorspel|(?<!\p{L})lot(?!\p{L})/iu, pl: /pierwsz|unikaln|wyjątkow|przepowied|przeznacz/i, "pt-BR": /\b(primeir|únic|previs|destino|autoral)/i,
+    ro: /(?<!\p{L})prim(a|ul|ele|ii)(?!\p{L})|unic|predicți|destin(?!\p{L})/iu, ru: /перв(ый|ая|ое|ые|ого|ой|ым)|впервые|уникальн|предсказ|судьб/i, sv: /(?<!\p{L})först|unik|förutsäg|(?<!\p{L})öde/iu,
+    th: /แรก(?!บันดาล)|เอกลักษณ์|ทำนาย|พยากรณ์|โชคชะตา|พรหมลิขิต/, tr: /(?<!\p{L})ilk(?!\p{L})|benzersiz|eşsiz|kehanet|kader/iu, uk: /перш(ий|а|е|і|ого|ої)|вперше|унікальн|передбач|дол(я|ю|і)(?!\p{L})/iu,
+    vi: /đầu tiên|lần đầu|độc đáo|duy nhất|dự đoán|tiên đoán|định mệnh|số phận/i, "zh-Hans": /第一|首次|首个|独特|唯一|预测|预言|命运/, "zh-Hant": /第一|首次|首個|獨特|唯一|預測|預言|命運/
+  };
+  const EVERYWHERE = /generativ|генератив|生成|생성|rider[- ]waite|райдер|\bpacks?\b|dolby|vj xorume|cc0|—/i;
+  const en = json("i18n/en.json").pamelaHistory;
+  const seen = new Map();
+  for (const { code } of languages) {
+    const h = json(`i18n/${code}.json`).pamelaHistory;
+    assert.deepEqual(Object.keys(h), KEYS, code);
+    const text = KEYS.map((k) => h[k]).join("\n");
+    assert.ok(KEYS.every((k) => h[k].trim() === h[k] && h[k]), code);
+    assert.doesNotMatch(text, EVERYWHERE, code);
+    assert.ok(EQUIVALENTS[code], code);
+    assert.doesNotMatch(text, EQUIVALENTS[code], code);
+    // Same facts in every language
+    for (const [key, facts] of Object.entries({ title: ["1909"], p1: ["1909", "William Rider & Son", "78"], p2: ["1878"], p3: ["1901"], p5: ["1951", "1909"], source2: ["Pamela Colman Smith: The Untold Story", "U.S. Games Systems", "2018", "Stuart R. Kaplan", "Mary K. Greer", "Boyd Parsons"], source3: ["Pamela Colman Smith: Artist, Feminist, and Mystic", "Clemson University Press", "2021", "Elizabeth Foley O'Connor"] })) {
+      for (const fact of facts) if (!(code === "ar" && fact === "78")) assert.ok(h[key].includes(fact), `${code}.${key}: ${fact}`);
+    }
+    if (code !== "en") {
+      for (const k of KEYS.slice(0, 9)) assert.notEqual(h[k], en[k], `${code}.${k} is still in English`);
+      assert.doesNotMatch(KEYS.slice(0, 9).map((k) => h[k]).join(" "), /\b(the deck|artist who|Queen of|Minor Arcana|Golden Dawn|between)\b/i, `${code}: English left`);
+      if (code !== "pt-BR") assert.doesNotMatch(text, /ção\b|ções\b|baralho|\btarô\b/i, `${code}: Portuguese left`);
+    }
+    assert.ok(!seen.has(h.p1), `${code} repeats ${seen.get(h.p1)}`);
+    seen.set(h.p1, code);
+  }
+  assert.equal(en.link, "Historical info");
+  const pt = json("i18n/pt-BR.json").pamelaHistory;
+  assert.equal(pt.link, "Informações históricas");
+  assert.equal(pt.title, "Pamela Colman Smith e o tarô de 1909");
+  assert.equal(pt.sourcesTitle, "Fontes e leituras");
+  assert.match(pt.p5, /acompanhadas de música original em constante transformação\.$/);
+  assert.match(en.p4, /Minor Arcana.*Queen of Wands/);
+  assert.match(en.p5, /original ever-changing music\.$/);
+});
+
+test("static pages: the popup is pre-rendered in each language, closed and without links", () => {
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  for (const { code } of languages) {
+    const html = readFileSync(join(root, pathOf(code), "index.html"), "utf8");
+    const { pamelaHistory: h, world } = json(`i18n/${code}.json`);
+    const modal = html.slice(html.indexOf('<div class="world-modal history-modal"'), html.indexOf("<!-- PressKit modal"));
+    assert.match(modal, /^<div class="world-modal history-modal" id="history-modal" hidden>/, code);
+    for (const k of KEYS.slice(1)) assert.ok(modal.includes(`data-i18n="pamelaHistory.${k}">${esc(h[k])}<`), `${code}.${k}`);
+    assert.ok(modal.includes(`aria-label="${world.close}"`), `${code}: close label`);
+    assert.doesNotMatch(modal, /<a\b|https?:/, code);
+    assert.ok(html.includes("/js/history-popup.js?v=20261230-mys131"), code);
+  }
+});
+
+test("30 languages: one link, only in the Pamela card, right below its text; the popup fits and shows that language", async () => {
+  const check = async ({ code, dir }) => {
+    const { ctx, page, errors } = await open(pathOf(code), PHONE);
+    const h = json(`i18n/${code}.json`).pamelaHistory;
+    const s = await page.evaluate((sel) => {
+      const links = [...document.querySelectorAll(sel)];
+      const prev = links[0].previousElementSibling;
+      return { n: links.length, text: links[0].textContent, prev: prev.className, tagline: prev.textContent, music: links[0].closest(".deck-card").querySelector(".music-btn").dataset.musicDeck, below: links[0].getBoundingClientRect().top - prev.getBoundingClientRect().bottom, line: getComputedStyle(links[0]).textDecorationLine };
+    }, LINK);
+    assert.deepEqual([s.n, s.text, s.prev, s.tagline, s.music, s.line], [1, h.link, "deck-tagline", TAGLINE_1909[code], "classic", "underline"], code);
+    assert.ok(s.below >= 0 && s.below < 12, `${code}: ${s.below}px below the text`);
+    await page.click(LINK);
+    const m = await page.evaluate(() => {
+      const p = document.querySelector(".history-panel"), b = document.querySelector(".history-body"), r = p.getBoundingClientRect(), c = document.querySelector(".history-close").getBoundingClientRect(), t = document.getElementById("history-modal-title").getBoundingClientRect();
+      return { title: document.getElementById("history-modal-title").textContent, last: b.querySelector("p:nth-of-type(5)").textContent, inside: r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth, scrolls: b.scrollHeight > b.clientHeight, sideways: b.scrollWidth - b.clientWidth, page: document.documentElement.scrollWidth - innerWidth, closeAfterTitle: c.left > t.left, dir: getComputedStyle(p).direction };
+    });
+    assert.deepEqual(m, { title: h.title, last: h.p5, inside: true, scrolls: true, sideways: 0, page: 0, closeAfterTitle: dir !== "rtl", dir: dir || "ltr" }, code);
+    assert.deepEqual(errors, [], code);
+    await ctx.close();
+  };
+  const queue = [...languages];
+  await Promise.all(Array.from({ length: 5 }, async () => { while (queue.length) await check(queue.shift()); }));
+});
+
+for (const [name, opts] of [["desktop", DESKTOP], ["phone", PHONE]]) {
+  test(`${name}: Esc, close button and backdrop close it; focus is trapped and returns to the link`, async () => {
+    const { ctx, page, errors } = await open("/pt-br/", opts);
+    const closers = [
+      () => page.keyboard.press("Escape"),
+      () => page.click(".history-close"),
+      () => page.mouse.click(4, 4)
+    ];
+    for (const closeIt of closers) {
+      await page.focus(LINK);
+      await page.keyboard.press("Enter");
+      assert.equal(await isOpen(page), true);
+      assert.match(await focused(page), /history-close/);
+      for (const key of ["Tab", "Tab", "Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab"]) {
+        await page.keyboard.press(key);
+        assert.ok(await page.evaluate(() => document.querySelector(".history-panel").contains(document.activeElement)), key);
+      }
+      // A click on the text keeps the popup open, and Tab still stays inside
+      await page.click(".history-body p");
+      assert.equal(await isOpen(page), true);
+      await page.keyboard.press("Tab");
+      assert.ok(await page.evaluate(() => document.querySelector(".history-panel").contains(document.activeElement)));
+      await closeIt();
+      assert.equal(await isOpen(page), false);
+      assert.equal(await focused(page), "deck-history-link");
+      assert.equal(await page.evaluate(() => document.body.classList.contains("world-modal-open")), false);
+    }
+    const a11y = await page.evaluate(() => { const p = document.querySelector(".history-panel"); return [p.getAttribute("role"), p.getAttribute("aria-modal"), document.getElementById(p.getAttribute("aria-labelledby")).textContent, document.querySelector(".history-close").getAttribute("aria-label")]; });
+    assert.deepEqual(a11y, ["dialog", "true", "Pamela Colman Smith e o tarô de 1909", "Fechar"]);
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+}
+
+test("the click only opens the popup: no music, no navigation, carousels stay in step", async () => {
+  const { ctx, page } = await open("/");
+  const audio = [];
+  page.on("request", (r) => { if (r.url().includes("/assets/audio/")) audio.push(r.url()); });
+  const state = () => page.evaluate(() => ({ url: location.href, playing: TecnoAudio.getState().playing, y: scrollY, pressed: document.querySelectorAll('[data-music-deck][aria-pressed="true"]').length, cards: [...document.querySelectorAll(".tier-included .deck-slide.is-current")].map((i) => i.src.split("/").pop()) }));
+  await page.locator(LINK).scrollIntoViewIfNeeded();
+  const before = await state();
+  await page.click(LINK);
+  assert.equal(await isOpen(page), true);
+  await page.waitForTimeout(300);
+  await page.keyboard.press("Escape");
+  const later = await state();
+  assert.deepEqual(later, before);
+  assert.equal(new Set(later.cards).size, 1);
+  assert.deepEqual(audio, []);
+  await ctx.close();
+});
+
+test("desktop: the music buttons of the three cards stay aligned", async () => {
+  for (const path of ["/", "/pt-br/", "/ar/", "/de/"]) {
+    const { ctx, page } = await open(path);
+    const tops = await page.evaluate(() => [...document.querySelectorAll(".tier-included .music-btn")].map((b) => Math.round(b.getBoundingClientRect().top)));
+    assert.equal(tops.length, 3);
+    assert.equal(new Set(tops).size, 1, `${path}: ${tops}`);
+    await ctx.close();
+  }
+});
+
+test("reduced motion: the popup and the link do not animate", async () => {
+  const { ctx, page } = await open("/", { ...DESKTOP, reducedMotion: "reduce" });
+  await page.click(LINK);
+  const motion = await page.evaluate(() => [".history-panel", "#history-modal .world-modal-backdrop"].map((s) => getComputedStyle(document.querySelector(s)).animationName).concat(getComputedStyle(document.querySelector(".deck-history-link")).transitionDuration));
+  assert.deepEqual(motion, ["none", "none", "0s"]);
+  await ctx.close();
+});

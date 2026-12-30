@@ -120,6 +120,19 @@
     "playChinese": "Nghe thử nhạc bộ bài Trung Hoa",
     "stopChinese": "Tạm dừng nhạc bộ bài Trung Hoa"
   },
+  "pamelaHistory": {
+    "link": "Thông tin lịch sử",
+    "title": "Pamela Colman Smith và bộ tarot năm 1909",
+    "p1": "Tháng 12 năm 1909, nhà xuất bản William Rider & Son phát hành tại London một bộ bài tarot sẽ làm thay đổi cách thế giới hình dung về những lá bài này. Ý tưởng biểu tượng là của học giả Arthur Edward Waite, nhưng 78 hình ảnh lại ra đời từ đôi tay của một nữ họa sĩ 31 tuổi, Pamela Colman Smith, người đã phác họa và tô màu chúng trong khoảng sáu tháng, từ tháng 4 đến tháng 10 năm đó.",
+    "p2": "Pamela sinh tại London năm 1878, cha mẹ là người Mỹ, và trải qua một phần tuổi thơ ở Jamaica, nơi bà say mê những câu chuyện dân gian mà sau này bà tập hợp thành sách. Năm 15 tuổi, bà vào học tại Pratt Institute ở Brooklyn và theo học họa sĩ Arthur Wesley Dow, người dạy cách bố cục hình ảnh từ đường nét, hình khối và màu sắc. Được bạn bè gọi là Pixie, bà là họa sĩ minh họa, nhà văn, người làm xuất bản, nhà thiết kế sân khấu và phục trang.",
+    "p3": "Trở lại London, bà giao du với giới sân khấu và văn chương, như nữ diễn viên Ellen Terry, nhà văn Bram Stoker và nhà thơ W. B. Yeats. Chính Yeats đã giới thiệu bà với Hội Kín Bình Minh Vàng, một hội chuyên nghiên cứu huyền học mà bà gia nhập năm 1901 và là nơi bà gặp Waite. Cũng trong thời gian ấy, Pamela được công nhận nhờ những bức tranh lấy cảm hứng từ âm nhạc: khi nghe các nhà soạn nhạc như Beethoven và Chopin, bà nhìn thấy những hình ảnh rồi đưa chúng lên giấy.",
+    "p4": "Đóng góp lớn của bà cho tarot nằm ở bộ Ẩn Phụ. Trong phần lớn các bộ bài trước đó, các lá đánh số chỉ mang biểu tượng của chất bài, như những chiếc cốc hay thanh kiếm xếp thành hàng. Pamela biến mỗi lá thành một cảnh nhỏ với nhân vật, cử chỉ và phong cảnh, có thể lấy cảm hứng từ bộ tarot Sola Busca của Ý vào thế kỷ 15. Kinh nghiệm sân khấu thể hiện qua khuôn hình và tư thế, và một số nhân vật có lẽ được gợi cảm hứng từ những người bạn của bà, như Ellen Terry trong lá Hoàng Hậu Gậy.",
+    "p5": "Bà nhận một khoản thù lao khiêm tốn cho công việc này, không có phần trong doanh thu, và suốt nhiều thập kỷ bộ bài được lưu hành dưới tên của nhà xuất bản và Waite, còn tên bà chìm vào phía sau. Pamela qua đời năm 1951 tại Bude, vùng Cornwall. Ngày nay, hình ảnh của bà thuộc hàng nổi tiếng nhất trong thế giới tarot, và tên bà đang trở lại đúng vị trí xứng đáng. Bộ bài này tập hợp các bản in lịch sử năm 1909, đã được phục chế và thuộc phạm vi công cộng, cùng nhạc nguyên bản luôn biến đổi.",
+    "sourcesTitle": "Nguồn và tài liệu đọc thêm",
+    "source1": "Wikipedia, mục từ “Pamela Colman Smith”.",
+    "source2": "Stuart R. Kaplan, cùng Mary K. Greer, Elizabeth Foley O'Connor và Melinda Boyd Parsons. Pamela Colman Smith: The Untold Story. U.S. Games Systems, 2018.",
+    "source3": "Elizabeth Foley O'Connor. Pamela Colman Smith: Artist, Feminist, and Mystic. Clemson University Press, 2021."
+  },
   "advantages": {
     "eyebrow": "VÌ SAO NÊN TẢI",
     "title": "Ở đây, một lá bài. Trong ứng dụng, cả bàn bài.",

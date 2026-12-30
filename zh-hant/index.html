@@ -70,7 +70,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261229-mys129">
+  <link rel="stylesheet" href="/css/style.css?v=20261230-mys131">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -850,6 +850,32 @@ iOS、Android、Mac 與 Windows。</a>
   </div>
 
 
+  <!-- History of the Pamela Colman Smith deck: opened by the link in its card (js/history-popup.js); texts in i18n/<lang>.json, "pamelaHistory" -->
+  <div class="world-modal history-modal" id="history-modal" hidden>
+    <div class="world-modal-backdrop" data-history-close></div>
+    <div class="world-modal-panel history-panel" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+      <div class="world-modal-head history-head">
+        <h2 id="history-modal-title" data-i18n="pamelaHistory.title">Pamela Colman Smith 與 1909 年塔羅牌</h2>
+        <button type="button" class="world-modal-close presskit-close history-close" data-history-close data-i18n-aria="world.close" aria-label="關閉">&times;</button>
+      </div>
+      <div class="history-body" role="region" aria-labelledby="history-modal-title" tabindex="0">
+        <p data-i18n="pamelaHistory.p1">1909 年 12 月，出版社 William Rider &amp; Son 在倫敦推出了一副塔羅牌，它將改變世人對這些牌的想像。象徵體系由學者 Arthur Edward Waite 構思，而 78 幅圖像則出自一位 31 歲的藝術家之手：Pamela Colman Smith 在當年 4 月到 10 月之間，用大約六個月的時間完成了全部繪製與上色。</p>
+        <p data-i18n="pamelaHistory.p2">Pamela 於 1878 年生於倫敦，父母是美國人。她童年的一部分時光在牙買加度過，在那裡迷上了民間故事，後來將它們集結成書。15 歲時，她進入布魯克林的普瑞特藝術學院（Pratt Institute），師從畫家 Arthur Wesley Dow，他教導學生以線條、形狀和色彩來構圖。朋友們都叫她 Pixie。她是插畫家、作家、出版人，也是舞台布景與服裝設計師。</p>
+        <p data-i18n="pamelaHistory.p3">回到倫敦後，她與戲劇界和文學界人士往來，其中有女演員 Ellen Terry、作家 Bram Stoker 和詩人葉慈（W. B. Yeats）。正是葉慈將她引薦給致力於研究神祕學的「黃金黎明協會」。她於 1901 年加入，並在那裡結識了 Waite。同一時期，Pamela 以受音樂啟發的畫作獲得肯定：聆聽貝多芬、蕭邦等作曲家的作品時，她眼前會浮現畫面，隨後便將其繪於紙上。</p>
+        <p data-i18n="pamelaHistory.p4">她對塔羅的重大貢獻在於小阿爾克那。在此前的大多數牌組中，數字牌上只有花色符號，例如成排的聖杯或寶劍。Pamela 把每一張都變成了一個小小的場景，有人物、動作和風景，靈感可能來自 15 世紀義大利的 Sola Busca 塔羅牌。她的劇場經驗展現在構圖與姿態之中，有些人物的靈感或許來自她的友人，例如權杖王后中的 Ellen Terry。</p>
+        <p data-i18n="pamelaHistory.p5">她為這項工作只得到一筆微薄的酬勞，沒有銷售分成。數十年間，這副牌以出版商和 Waite 之名流傳，她的名字則退居幕後。1951 年，Pamela 在康瓦爾的 Bude 辭世。如今，她的圖像已躋身塔羅世界中最廣為人知之列，她的名字也正重新回到應有的位置。本牌組匯集了 1909 年的歷史圖像，經過修復，屬於公有領域，並伴有不斷變化的原創音樂。</p>
+        <div class="history-sources">
+          <h3 data-i18n="pamelaHistory.sourcesTitle">資料來源與延伸閱讀</h3>
+          <ul>
+            <li data-i18n="pamelaHistory.source1">維基百科，「Pamela Colman Smith」條目。</li>
+            <li data-i18n="pamelaHistory.source2">Stuart R. Kaplan，合著者：Mary K. Greer、Elizabeth Foley O'Connor、Melinda Boyd Parsons。Pamela Colman Smith: The Untold Story. U.S. Games Systems, 2018.</li>
+            <li dir="ltr" data-i18n="pamelaHistory.source3">Elizabeth Foley O'Connor. Pamela Colman Smith: Artist, Feminist, and Mystic. Clemson University Press, 2021.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- PressKit modal: language dropdown (30 languages) + Press Kit PDF and complete press kit .zip of the selected language, on media.tecnotarot.com (Cloudflare R2), 25/12/2026 -->
   <div class="world-modal presskit-modal" id="presskit-modal" hidden>
     <div class="world-modal-backdrop" data-presskit-close></div>
@@ -942,16 +968,17 @@ iOS、Android、Mac 與 Windows。</a>
 
   <script src="/js/starfield.js?v=20261227-mys103" defer></script>
   <script src="/js/daily-starfield.js" defer></script>
-  <script src="/js/i18n.js?v=20261229-mys129" defer></script>
+  <script src="/js/i18n.js?v=20261230-mys131" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js?v=20261227-mys109b" defer></script>
   <script src="/js/bauhaus-card-back.js?v=20261227-mys100" defer></script>
   <script src="/js/daily-draw.js?v=20261227-mys109b" defer></script>
   <script src="/js/reading-typography.js?v=20261227-mys109b" defer></script>
   <script src="/js/audio.js?v=20261229-mys129" defer></script>
-  <script src="/js/decks-catalog.js?v=20261230-mys130" defer></script>
+  <script src="/js/decks-catalog.js?v=20261230-mys131" defer></script>
   <script src="/js/world-map.js?v=20261229-mys124b" defer></script>
   <script src="/js/presskit.js?v=20261225-mys88" defer></script>
+  <script src="/js/history-popup.js?v=20261230-mys131" defer></script>
   <script src="/js/langs-popup.js?v=20261228-mys117" defer></script>
   <script src="/js/waitlist.js?v=20261226-mys96" defer></script>
   <script src="/js/main.js?v=20261229-mys129" defer></script>

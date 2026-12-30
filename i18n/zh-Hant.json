@@ -120,6 +120,19 @@
     "playChinese": "試聽中國牌組音樂",
     "stopChinese": "暫停中國牌組音樂"
   },
+  "pamelaHistory": {
+    "link": "歷史背景",
+    "title": "Pamela Colman Smith 與 1909 年塔羅牌",
+    "p1": "1909 年 12 月，出版社 William Rider & Son 在倫敦推出了一副塔羅牌，它將改變世人對這些牌的想像。象徵體系由學者 Arthur Edward Waite 構思，而 78 幅圖像則出自一位 31 歲的藝術家之手：Pamela Colman Smith 在當年 4 月到 10 月之間，用大約六個月的時間完成了全部繪製與上色。",
+    "p2": "Pamela 於 1878 年生於倫敦，父母是美國人。她童年的一部分時光在牙買加度過，在那裡迷上了民間故事，後來將它們集結成書。15 歲時，她進入布魯克林的普瑞特藝術學院（Pratt Institute），師從畫家 Arthur Wesley Dow，他教導學生以線條、形狀和色彩來構圖。朋友們都叫她 Pixie。她是插畫家、作家、出版人，也是舞台布景與服裝設計師。",
+    "p3": "回到倫敦後，她與戲劇界和文學界人士往來，其中有女演員 Ellen Terry、作家 Bram Stoker 和詩人葉慈（W. B. Yeats）。正是葉慈將她引薦給致力於研究神祕學的「黃金黎明協會」。她於 1901 年加入，並在那裡結識了 Waite。同一時期，Pamela 以受音樂啟發的畫作獲得肯定：聆聽貝多芬、蕭邦等作曲家的作品時，她眼前會浮現畫面，隨後便將其繪於紙上。",
+    "p4": "她對塔羅的重大貢獻在於小阿爾克那。在此前的大多數牌組中，數字牌上只有花色符號，例如成排的聖杯或寶劍。Pamela 把每一張都變成了一個小小的場景，有人物、動作和風景，靈感可能來自 15 世紀義大利的 Sola Busca 塔羅牌。她的劇場經驗展現在構圖與姿態之中，有些人物的靈感或許來自她的友人，例如權杖王后中的 Ellen Terry。",
+    "p5": "她為這項工作只得到一筆微薄的酬勞，沒有銷售分成。數十年間，這副牌以出版商和 Waite 之名流傳，她的名字則退居幕後。1951 年，Pamela 在康瓦爾的 Bude 辭世。如今，她的圖像已躋身塔羅世界中最廣為人知之列，她的名字也正重新回到應有的位置。本牌組匯集了 1909 年的歷史圖像，經過修復，屬於公有領域，並伴有不斷變化的原創音樂。",
+    "sourcesTitle": "資料來源與延伸閱讀",
+    "source1": "維基百科，「Pamela Colman Smith」條目。",
+    "source2": "Stuart R. Kaplan，合著者：Mary K. Greer、Elizabeth Foley O'Connor、Melinda Boyd Parsons。Pamela Colman Smith: The Untold Story. U.S. Games Systems, 2018.",
+    "source3": "Elizabeth Foley O'Connor. Pamela Colman Smith: Artist, Feminist, and Mystic. Clemson University Press, 2021."
+  },
   "advantages": {
     "eyebrow": "為什麼下載",
     "title": "這裡一張牌，App 裡整張牌桌。",

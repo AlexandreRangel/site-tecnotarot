@@ -120,6 +120,19 @@
     "playChinese": "Ukázka hudby čínské sady",
     "stopChinese": "Pozastavit hudbu čínské sady"
   },
+  "pamelaHistory": {
+    "link": "Historické informace",
+    "title": "Pamela Colman Smith a tarot z roku 1909",
+    "p1": "V prosinci 1909 vydalo nakladatelství William Rider & Son v Londýně tarotovou sadu, která měla změnit způsob, jakým si svět tyto karty představuje. Symbolické pojetí pocházelo od badatele Arthura Edwarda Waitea, ale 78 obrazů vzešlo z rukou jednatřicetileté umělkyně Pamely Colman Smith, která je nakreslila a namalovala zhruba za šest měsíců, mezi dubnem a říjnem téhož roku.",
+    "p2": "Pamela se narodila v Londýně v roce 1878 americkým rodičům a část dětství prožila na Jamajce, kde si zamilovala lidové příběhy, které později shromáždila v knihách. V 15 letech nastoupila na Pratt Institute v Brooklynu a studovala u malíře Arthura Wesleyho Dowa, který učil skládat obraz z linie, tvaru a barvy. Přátelé jí říkali Pixie. Byla ilustrátorkou, spisovatelkou, vydavatelkou, scénografkou a kostýmní výtvarnicí.",
+    "p3": "Po návratu do Londýna se pohybovala mezi lidmi z divadla a literatury, jako byli herečka Ellen Terry, spisovatel Bram Stoker a básník W. B. Yeats. Právě Yeats ji uvedl do Hermetického řádu Zlatého úsvitu, společnosti věnované studiu esoteriky, do níž vstoupila v roce 1901 a kde poznala Waitea. Ve stejné době získala Pamela uznání za malby inspirované hudbou: při poslechu skladatelů, jako byli Beethoven a Chopin, viděla obrazy, které pak přenášela na papír.",
+    "p4": "Její velký přínos tarotu spočívá v Malé arkáně. Ve většině starších sad nesly číslované karty jen symboly barev, například poháry nebo meče seřazené vedle sebe. Pamela proměnila každou z nich v malou scénu s postavami, gesty a krajinami, možná inspirovanou italským tarotem Sola Busca z 15. století. Zkušenost z divadla je patrná v kompozici záběrů a v pózách a některé postavy mohly být inspirovány přítelkyněmi, jako Ellen Terry v Královně holí.",
+    "p5": "Za práci dostala skromnou odměnu bez podílu na prodeji a po desetiletí sada kolovala pod jmény vydavatele a Waitea, zatímco to její zůstávalo v pozadí. Pamela zemřela v roce 1951 v Bude v Cornwallu. Dnes její obrazy patří k nejznámějším v tarotu a její jméno se vrací na místo, které mu náleží. Tato sada spojuje historické desky z roku 1909, restaurované a dnes již volné dílo, s originální, stále se proměňující hudbou.",
+    "sourcesTitle": "Zdroje a literatura",
+    "source1": "Wikipedie, heslo „Pamela Colman Smith“.",
+    "source2": "Stuart R. Kaplan, spolu s Mary K. Greer, Elizabeth Foley O'Connor a Melindou Boyd Parsons. Pamela Colman Smith: The Untold Story. U.S. Games Systems, 2018.",
+    "source3": "Elizabeth Foley O'Connor. Pamela Colman Smith: Artist, Feminist, and Mystic. Clemson University Press, 2021."
+  },
   "advantages": {
     "eyebrow": "PROČ STÁHNOUT",
     "title": "Zde jedna karta. V aplikaci celý stůl.",

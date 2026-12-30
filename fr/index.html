@@ -70,7 +70,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261229-mys129">
+  <link rel="stylesheet" href="/css/style.css?v=20261230-mys131">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -850,6 +850,32 @@ iOS, Android, Mac et Windows.</a>
   </div>
 
 
+  <!-- History of the Pamela Colman Smith deck: opened by the link in its card (js/history-popup.js); texts in i18n/<lang>.json, "pamelaHistory" -->
+  <div class="world-modal history-modal" id="history-modal" hidden>
+    <div class="world-modal-backdrop" data-history-close></div>
+    <div class="world-modal-panel history-panel" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+      <div class="world-modal-head history-head">
+        <h2 id="history-modal-title" data-i18n="pamelaHistory.title">Pamela Colman Smith et le tarot de 1909</h2>
+        <button type="button" class="world-modal-close presskit-close history-close" data-history-close data-i18n-aria="world.close" aria-label="Fermer">&times;</button>
+      </div>
+      <div class="history-body" role="region" aria-labelledby="history-modal-title" tabindex="0">
+        <p data-i18n="pamelaHistory.p1">En décembre 1909, l’éditeur William Rider &amp; Son fit paraître à Londres un jeu de tarot qui allait changer la façon dont le monde imagine ces cartes. La conception symbolique revenait à l’érudit Arthur Edward Waite, mais les 78 images sont nées des mains d’une artiste de 31 ans, Pamela Colman Smith, qui les dessina et les peignit en six mois environ, entre avril et octobre de cette année-là.</p>
+        <p data-i18n="pamelaHistory.p2">Pamela naquit à Londres en 1878 de parents américains et passa une partie de son enfance en Jamaïque, où elle s’éprit des contes populaires qu’elle réunirait plus tard dans des livres. À 15 ans, elle entra au Pratt Institute, à Brooklyn, et étudia auprès du peintre Arthur Wesley Dow, qui enseignait à composer des images à partir de la ligne, de la forme et de la couleur. Surnommée Pixie par ses amis, elle fut illustratrice, écrivaine, éditrice, décoratrice de théâtre et costumière.</p>
+        <p data-i18n="pamelaHistory.p3">De retour à Londres, elle côtoya des gens de théâtre et de lettres, comme l’actrice Ellen Terry, l’écrivain Bram Stoker et le poète W. B. Yeats. C’est Yeats qui lui fit connaître l’Ordre hermétique de l’Aube dorée, une société vouée à l’étude de l’ésotérisme, qu’elle rejoignit en 1901 et où elle rencontra Waite. À la même époque, Pamela se fit connaître par des peintures inspirées de la musique : en écoutant des compositeurs comme Beethoven et Chopin, elle voyait des images qu’elle couchait ensuite sur le papier.</p>
+        <p data-i18n="pamelaHistory.p4">Sa grande contribution au tarot réside dans les Arcanes Mineurs. Dans la plupart des jeux antérieurs, les cartes numérotées ne portaient que les symboles des couleurs, par exemple des coupes ou des épées alignées. Pamela fit de chacune une petite scène, avec des personnages, des gestes et des paysages, peut-être inspirée par le tarot italien Sola Busca, du XVe siècle. Son expérience du théâtre transparaît dans les cadrages et les poses, et certaines figures ont pu être inspirées par des amies, comme Ellen Terry pour la Reine de Bâtons.</p>
+        <p data-i18n="pamelaHistory.p5">Elle reçut une rémunération modeste pour ce travail, sans pourcentage sur les ventes, et pendant des décennies le jeu circula sous les noms de l’éditeur et de Waite, tandis que le sien restait au second plan. Pamela mourut en 1951 à Bude, en Cornouailles. Aujourd’hui, ses images comptent parmi les plus connues du tarot, et son nom retrouve la place qui lui revient. Ce jeu réunit les planches historiques de 1909, restaurées et du domaine public, accompagnées d’une musique originale en évolution permanente.</p>
+        <div class="history-sources">
+          <h3 data-i18n="pamelaHistory.sourcesTitle">Sources et lectures</h3>
+          <ul>
+            <li data-i18n="pamelaHistory.source1">Wikipédia, article « Pamela Colman Smith ».</li>
+            <li data-i18n="pamelaHistory.source2">Stuart R. Kaplan, avec Mary K. Greer, Elizabeth Foley O'Connor et Melinda Boyd Parsons. Pamela Colman Smith: The Untold Story. U.S. Games Systems, 2018.</li>
+            <li dir="ltr" data-i18n="pamelaHistory.source3">Elizabeth Foley O'Connor. Pamela Colman Smith: Artist, Feminist, and Mystic. Clemson University Press, 2021.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- PressKit modal: language dropdown (30 languages) + Press Kit PDF and complete press kit .zip of the selected language, on media.tecnotarot.com (Cloudflare R2), 25/12/2026 -->
   <div class="world-modal presskit-modal" id="presskit-modal" hidden>
     <div class="world-modal-backdrop" data-presskit-close></div>
@@ -942,16 +968,17 @@ iOS, Android, Mac et Windows.</a>
 
   <script src="/js/starfield.js?v=20261227-mys103" defer></script>
   <script src="/js/daily-starfield.js" defer></script>
-  <script src="/js/i18n.js?v=20261229-mys129" defer></script>
+  <script src="/js/i18n.js?v=20261230-mys131" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js?v=20261227-mys109b" defer></script>
   <script src="/js/bauhaus-card-back.js?v=20261227-mys100" defer></script>
   <script src="/js/daily-draw.js?v=20261227-mys109b" defer></script>
   <script src="/js/reading-typography.js?v=20261227-mys109b" defer></script>
   <script src="/js/audio.js?v=20261229-mys129" defer></script>
-  <script src="/js/decks-catalog.js?v=20261230-mys130" defer></script>
+  <script src="/js/decks-catalog.js?v=20261230-mys131" defer></script>
   <script src="/js/world-map.js?v=20261229-mys124b" defer></script>
   <script src="/js/presskit.js?v=20261225-mys88" defer></script>
+  <script src="/js/history-popup.js?v=20261230-mys131" defer></script>
   <script src="/js/langs-popup.js?v=20261228-mys117" defer></script>
   <script src="/js/waitlist.js?v=20261226-mys96" defer></script>
   <script src="/js/main.js?v=20261229-mys129" defer></script>

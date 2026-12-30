@@ -126,6 +126,18 @@ for (const lang of languages) {
   }
 }
 
+// History popup of the Pamela Colman Smith deck. "William Rider & Son" and "Waite" are historical names and never appear together as a deck name.
+for (const lang of languages) {
+  const { pamelaHistory } = JSON.parse(readFileSync(resolve(ROOT, `i18n/${lang.code}.json`), "utf8"));
+  for (const [key, text] of Object.entries(pamelaHistory || {})) {
+    if (!text.trim()) errors.push(`[${lang.code}] pamelaHistory.${key} is empty`);
+    if (GENERATIVE_ALL.test(text)) errors.push(`[${lang.code}] pamelaHistory.${key} describes generated content`);
+    if (/cc0/i.test(text)) errors.push(`[${lang.code}] pamelaHistory.${key} mentions CC0`);
+    if (/https?:|www\./i.test(text)) errors.push(`[${lang.code}] pamelaHistory.${key} has an external link`);
+    if (lang.code === "pt-BR" && text.includes("—")) errors.push(`[pt-BR] em-dash in pamelaHistory.${key}`);
+  }
+}
+
 // Sitemap checks
 const sitemap = readFileSync(resolve(ROOT, "sitemap.xml"), "utf8");
 const urlBlocks = sitemap.match(/<url>[\s\S]*?<\/url>/g) || [];

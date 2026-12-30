@@ -67,6 +67,13 @@ window.TecnoDecks = (() => {
           </div>`;
   }
 
+  // Only the Pamela Colman Smith deck: link right below its text that opens the history popup (js/history-popup.js).
+  const HISTORY_DECK = "classic";
+  function historyLinkMarkup(t) {
+    return `
+            <button type="button" class="deck-history-link" aria-haspopup="dialog" aria-controls="history-modal">${esc(t("pamelaHistory.link"))}</button>`;
+  }
+
   // Decks without live music (reserve tiers) keep the small pill that plays a static file.
   function filePreviewMarkup(deck, name, t) {
     const label = esc(t("decks.previewPlay"));
@@ -102,7 +109,7 @@ window.TecnoDecks = (() => {
               <h4>${esc(name)}</h4>
               ${tier === "included" ? "" : `<span class="badge ${badgeClass}">${esc(badgeLabel)}</span>`}
             </div>
-            <p class="deck-tagline">${esc(tagline)}</p>
+            <p class="deck-tagline">${esc(tagline)}</p>${deck.id === HISTORY_DECK ? historyLinkMarkup(t) : ""}
           </div>
           ${deck.liveMusic ? liveMusicMarkup(deck, t) : deck.audioPreview ? filePreviewMarkup(deck, name, t) : ""}
         </div>

@@ -120,6 +120,19 @@
     "playChinese": "Kuuntele näyte kiinalaisen pakan musiikista",
     "stopChinese": "Keskeytä kiinalaisen pakan musiikki"
   },
+  "pamelaHistory": {
+    "link": "Historiallista tietoa",
+    "title": "Pamela Colman Smith ja vuoden 1909 tarot",
+    "p1": "Joulukuussa 1909 kustantamo William Rider & Son julkaisi Lontoossa tarotpakan, joka muutti tavan, jolla maailma kuvittelee nämä kortit. Symbolinen suunnitelma oli oppineen Arthur Edward Waiten, mutta 78 kuvaa syntyivät 31-vuotiaan taiteilijan, Pamela Colman Smithin, käsissä. Hän piirsi ja maalasi ne noin kuudessa kuukaudessa, saman vuoden huhtikuun ja lokakuun välillä.",
+    "p2": "Pamela syntyi Lontoossa vuonna 1878 yhdysvaltalaisten vanhempien tyttärenä ja vietti osan lapsuudestaan Jamaikalla, missä hän ihastui kansantarinoihin, joita hän myöhemmin kokosi kirjoiksi. 15-vuotiaana hän aloitti opinnot Pratt Institutessa Brooklynissa ja opiskeli taidemaalari Arthur Wesley Dow’n johdolla. Dow opetti rakentamaan kuvan viivasta, muodosta ja väristä. Ystävilleen Pamela oli Pixie, ja hän oli kuvittaja, kirjailija, kustantaja, lavastaja ja pukusuunnittelija.",
+    "p3": "Palattuaan Lontooseen hän liikkui teatterin ja kirjallisuuden piireissä, joihin kuuluivat näyttelijä Ellen Terry, kirjailija Bram Stoker ja runoilija W. B. Yeats. Juuri Yeats tutustutti hänet Kultaisen aamunkoiton hermeettiseen veljeskuntaan, esoterian tutkimiseen omistautuneeseen seuraan, johon hän liittyi vuonna 1901 ja jossa hän tapasi Waiten. Samoihin aikoihin Pamela sai tunnustusta musiikin innoittamista maalauksistaan: kuunnellessaan Beethovenin ja Chopinin kaltaisia säveltäjiä hän näki kuvia, jotka hän sitten siirsi paperille.",
+    "p4": "Hänen suuri panoksensa tarotiin on Pienessä arkanassa. Useimmissa aiemmissa pakoissa numerokorteissa oli vain maiden symboleja, kuten riviin aseteltuja maljoja tai miekkoja. Pamela teki jokaisesta pienen kohtauksen henkilöineen, eleineen ja maisemineen, mahdollisesti italialaisen 1400-luvun Sola Busca -tarotin innoittamana. Teatterikokemus näkyy rajauksissa ja asennoissa, ja joidenkin hahmojen esikuvina saattoivat olla hänen ystävättärensä, kuten Ellen Terry Sauvojen kuningattaressa.",
+    "p5": "Hän sai työstä vaatimattoman palkkion ilman osuutta myynnistä, ja vuosikymmenten ajan pakka kiersi maailmaa kustantajan ja Waiten nimillä, kun taas hänen nimensä jäi taka-alalle. Pamela kuoli vuonna 1951 Budessa Cornwallissa. Nykyään hänen kuvansa kuuluvat tarotin tunnetuimpiin, ja hänen nimensä on palaamassa sille kuuluvalle paikalle. Tämä pakka kokoaa yhteen vuoden 1909 historialliset kuvat, restauroituina ja tekijänoikeuksista vapaina, alati muuttuvan alkuperäismusiikin säestyksellä.",
+    "sourcesTitle": "Lähteet ja lukemista",
+    "source1": "Wikipedia, artikkeli ”Pamela Colman Smith”.",
+    "source2": "Stuart R. Kaplan sekä Mary K. Greer, Elizabeth Foley O'Connor ja Melinda Boyd Parsons. Pamela Colman Smith: The Untold Story. U.S. Games Systems, 2018.",
+    "source3": "Elizabeth Foley O'Connor. Pamela Colman Smith: Artist, Feminist, and Mystic. Clemson University Press, 2021."
+  },
   "advantages": {
     "eyebrow": "MIKSI LADATA",
     "title": "Täällä yksi kortti. Sovelluksessa koko pöytä.",

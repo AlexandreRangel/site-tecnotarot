@@ -33,3 +33,9 @@ This affects only the privacy policies. The iOS button on the home pages remains
 AppCoinsSDK v5.0.1 starts when the Aptoide version opens and can send installation and session data even without a purchase. The published text describes this behavior.
 
 Test: `node --test tests/aptoide-privacy.test.mjs`.
+
+## History popup of the Pamela Colman Smith deck
+
+Each `<locale>.json` has a `pamelaHistory` block: `link` (link below the deck text), `title`, `p1` to `p5`, `sourcesTitle` and `source1` to `source3`. The Portuguese text is the approved original. Run `node scripts/build-i18n-pages.mjs` after editing, because the popup is pre-rendered in the home page of each language. In `ar.json` and `he.json`, `source2` uses invisible direction marks (U+2068/U+2069) around names in Latin letters: keep them.
+
+Test: `node --test tests/pamela-history.test.mjs`.

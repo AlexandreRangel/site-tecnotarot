@@ -7019,3 +7019,137 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
 .tier-head:not(.tier-head--additional) h3 {
   margin-bottom: 0.225rem;
 }
+
+/* ==========================================================================
+   Pamela Colman Smith deck: "Historical info" link below the deck text and its popup.
+   The head stays in place and only the text scrolls, on every screen size.
+   ========================================================================== */
+.deck-history-link {
+  align-self: flex-start;
+  margin: 0.15rem 0 0;
+  padding: 0.3rem 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--gold);
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 193, 77, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  cursor: pointer;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.deck-history-link:hover {
+  color: var(--accent-aquamarine);
+  text-decoration-color: currentColor;
+}
+.deck-history-link:focus-visible {
+  outline: 2px solid var(--accent-aquamarine);
+  outline-offset: 3px;
+}
+.history-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 100%);
+  max-height: min(calc(100dvh - 2rem), 860px);
+  padding: 0;
+  overflow: hidden;
+}
+.history-head {
+  flex: 0 0 auto;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0;
+  padding: clamp(1.2rem, 3vw, 1.8rem) clamp(1.2rem, 4vw, 2.4rem) clamp(0.9rem, 2vw, 1.15rem);
+  border-bottom: 1px solid rgba(255, 193, 77, 0.2);
+}
+.history-head h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+  line-height: 1.3;
+  text-wrap: balance;
+  word-break: auto-phrase; /* Japanese: no line break inside a name */
+}
+.history-close:focus-visible {
+  outline: 2px solid var(--accent-aquamarine);
+  outline-offset: 2px;
+}
+.history-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: clamp(1.1rem, 2.6vw, 1.6rem) clamp(1.2rem, 4vw, 2.4rem) clamp(1.4rem, 3.4vw, 2.2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 193, 77, 0.4) transparent;
+}
+.history-body:focus {
+  outline: none;
+}
+.history-body:focus-visible {
+  outline: 2px solid rgba(127, 255, 212, 0.55);
+  outline-offset: -3px;
+  border-radius: var(--radius-sm);
+}
+.history-body p {
+  margin: 0 0 1.05em;
+  color: rgba(244, 232, 200, 0.9);
+  font-size: 1rem;
+  line-height: 1.72;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.history-sources {
+  margin-top: 1.6rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(255, 193, 77, 0.2);
+  color: var(--cream-dim);
+}
+.history-sources h3 {
+  margin: 0 0 0.5rem;
+  color: var(--cream-muted);
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.history-sources ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.history-sources li {
+  margin: 0 0 0.45rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+/* The Latin-only entry (dir="ltr") stays on the right edge of RTL pages */
+html[dir="rtl"] .history-sources li {
+  text-align: right;
+}
+html[dir="rtl"] .history-close {
+  left: auto;
+}
+.history-sources li:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 640px) {
+  .history-modal {
+    align-items: center;
+    padding: 0.75rem;
+  }
+  .history-panel {
+    max-height: calc(100dvh - 1.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-history-link {
+    transition: none;
+  }
+}
