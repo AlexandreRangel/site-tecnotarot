@@ -91,7 +91,7 @@
   "sound": {
     "eyebrow": "LOPUTON AMBIENT-ÄÄNIMAISEMA",
     "title": "Alati muuttuva loputon ambient-musiikki & tilaääni",
-    "subtitle": "Alexandre Rangelin alkuperäissävellykset: alati muuttuvat loputtoman ambient-musiikin sviitit, jotka eivät koskaan toistu ja muotoutuvat reaaliajassa jokaisen pakan ja hetken tunnelman mukaan. Tilallinen ääni täyttää tilan lämpimästi myös puhelimen ja kannettavan kaiuttimista ilman kuulokkeita.",
+    "subtitle": "Alexandre Rangelin alkuperäissävellykset: alati muuttuvat loputtoman ambient-musiikin sviitit, jotka eivät koskaan toistu ja muotoutuvat reaaliajassa jokaisen pakan ja hetken tunnelman mukaan. Tilallinen ääni täyttää tilan lämpimästi myös puhelimen ja kannettavan kaiuttimista ilman kuulokkeita. Sovelluksen taustatoiston ansiosta musiikki soi edelleen, vaikka näyttö olisi sammutettuna tai käyttäisit muita sovelluksia.",
     "playLive": "Kuuntele näyte Bauhaus-pakan musiikista",
     "stopLive": "Keskeytä Bauhaus-pakan musiikki",
     "liveStatusIdle": "Valmis — klikkaa soittaaksesi Bauhaus-äänimaiseman livenä",
