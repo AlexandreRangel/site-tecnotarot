@@ -44,6 +44,8 @@
     "dlTip_windowsInfo": "Mai multe informații despre descărcarea pentru Windows",
     "directDownload": "Descărcare directă",
     "comingSoon": "În curând",
+    "releaseJanuary1": "Lansare pe 1 ianuarie!",
+    "comingJanuary2027": "Vine în ianuarie 2027",
     "availableNow": "Disponibil acum!",
     "downloadCount": {
       "one": "{n} descărcare",
@@ -163,7 +165,7 @@
         "body": "Adaugă seturi noi cu o achiziție unică, direct din aplicație."
       }
     ],
-    "comingSoonBanner": "1 ianuarie 2027 pentru\niOS, Android, Mac și Windows.",
+    "comingSoonBanner": "1 ianuarie 2027 pentru Mac și Windows.\niOS și Android vin în ianuarie 2027.",
     "algorithmTitle": "Algoritm exclusiv de selecție a cărților",
     "algorithmText": "O extragere legată de momentul tău. Algoritmul exclusiv Tecno Tarot combină semnale precum data nașterii, faza lunii, ora exactă și giroscopul telefonului. Totul este procesat pe dispozitivul tău."
   },

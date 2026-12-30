@@ -146,12 +146,21 @@ function setLaunchText(el, key) {
   if (typeof v === "string" && v !== key && el.textContent !== v) el.textContent = v;
 }
 
+function pendingDownloadKey(btn) {
+  const platform = btn.getAttribute("data-platform");
+  if (platform === "macos" || platform === "windows") return "hero.releaseJanuary1";
+  // The Russian Android badge opens at Moscow New Year (data-release-at).
+  if (platform === "android" && btn.hasAttribute("data-release-at")) return "hero.releaseJanuary1";
+  if (platform === "ios" || platform === "android") return "hero.comingJanuary2027";
+  return "hero.comingSoon";
+}
+
 // A badge with a release link turns "available-now" at launch: status, label and style together.
 function setReleaseStatus(btn, available) {
   const status = available ? "available-now" : "coming-soon";
   if (btn.getAttribute("data-status") !== status) btn.setAttribute("data-status", status);
   const label = btn.querySelector(".dl-status");
-  const key = available ? "hero.availableNow" : "hero.comingSoon";
+  const key = available ? "hero.availableNow" : pendingDownloadKey(btn);
   // Until the dictionary loads, keep the pre-rendered label; "tecnotarot:langchange" runs this again.
   if (!label || !window.TecnoI18n || window.TecnoI18n.t(key) === key) return;
   label.classList.toggle("is-available-now", available);
@@ -380,8 +389,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         const status = btn.querySelector(".dl-status");
         if (!status) return;
         const available = btn.dataset.status === "available-now";
-        const key = available ? "hero.availableNow" : "hero.comingSoon";
-        const value = tr(key, available ? "Available Now!" : "Coming soon");
+        const key = available ? "hero.availableNow" : pendingDownloadKey(btn);
+        const fallback = available ? "Available Now!" : key === "hero.releaseJanuary1" ? "Release on January 1st!" : key === "hero.comingJanuary2027" ? "Coming in January 2027" : "Coming soon";
+        const value = tr(key, fallback);
         status.classList.toggle("is-available-now", available);
         status.setAttribute("data-i18n", key);
         if (status.textContent !== value) status.textContent = value;

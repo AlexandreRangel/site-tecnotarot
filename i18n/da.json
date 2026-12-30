@@ -44,6 +44,8 @@
     "dlTip_windowsInfo": "Flere oplysninger om download til Windows",
     "directDownload": "Direkte download",
     "comingSoon": "Kommer snart",
+    "releaseJanuary1": "Udkommer 1. januar!",
+    "comingJanuary2027": "Kommer i januar 2027",
     "availableNow": "Tilgængelig nu!",
     "downloadCount": {
       "one": "{n} download",
@@ -163,7 +165,7 @@
         "body": "Tilføj nye kortspil med et engangskøb direkte i appen."
       }
     ],
-    "comingSoonBanner": "1. januar 2027 for\niOS, Android, Mac og Windows.",
+    "comingSoonBanner": "1. januar 2027 til Mac og Windows.\niOS og Android kommer i januar 2027.",
     "algorithmTitle": "Eksklusiv algoritme til kortvalg",
     "algorithmText": "Et træk forbundet med dit øjeblik. Tecno Tarots eksklusive algoritme kombinerer signaler som din fødselsdato, månens fase, det præcise tidspunkt og telefonens gyroskop. Alt behandles på din enhed."
   },

@@ -44,6 +44,8 @@
     "dlTip_windowsInfo": "Maklumat lanjut tentang muat turun untuk Windows",
     "directDownload": "Muat turun terus",
     "comingSoon": "Akan datang",
+    "releaseJanuary1": "Dilancarkan 1 Januari!",
+    "comingJanuary2027": "Tiba Januari 2027",
     "availableNow": "Tersedia sekarang!",
     "downloadCount": {
       "one": "{n} muat turun",
@@ -163,7 +165,7 @@
         "body": "Tambah dek baharu dengan pembelian sekali sahaja, terus dalam aplikasi."
       }
     ],
-    "comingSoonBanner": "1 Januari 2027 untuk\niOS, Android, Mac dan Windows.",
+    "comingSoonBanner": "1 Januari 2027 untuk Mac dan Windows.\niOS dan Android tiba pada Januari 2027.",
     "algorithmTitle": "Algoritma eksklusif pemilihan kad",
     "algorithmText": "Cabutan yang berkait dengan detik anda. Algoritma eksklusif Tecno Tarot menggabungkan isyarat seperti tarikh lahir anda, fasa bulan, masa tepat dan giroskop telefon anda. Semuanya diproses pada peranti anda."
   },

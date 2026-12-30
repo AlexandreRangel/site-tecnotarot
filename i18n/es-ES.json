@@ -44,6 +44,8 @@
     "dlTip_windowsInfo": "Más información sobre la descarga para Windows",
     "directDownload": "Descarga directa",
     "comingSoon": "Próximamente",
+    "releaseJanuary1": "¡Lanzamiento el 1 de enero!",
+    "comingJanuary2027": "Llega en enero de 2027",
     "availableNow": "¡Ya disponible!",
     "downloadCount": {
       "one": "{n} descarga",
@@ -163,7 +165,7 @@
         "body": "Nuevas barajas que se pagan una sola vez, directamente en la aplicación."
       }
     ],
-    "comingSoonBanner": "1 de enero de 2027 para\niOS, Android, Mac y Windows.",
+    "comingSoonBanner": "El 1 de enero de 2027 para Mac y Windows.\niOS y Android llegan en enero de 2027.",
     "algorithmTitle": "Algoritmo exclusivo para elegir las cartas",
     "algorithmText": "Un sorteo ligado a tu momento. El algoritmo exclusivo de Tecno Tarot combina datos como tu fecha de nacimiento, la fase lunar, la hora exacta y el giroscopio del móvil. Todo se procesa en tu dispositivo."
   },

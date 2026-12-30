@@ -44,6 +44,8 @@
     "dlTip_windowsInfo": "Meer informatie over de download voor Windows",
     "directDownload": "Directe download",
     "comingSoon": "Binnenkort beschikbaar",
+    "releaseJanuary1": "Release op 1 januari!",
+    "comingJanuary2027": "Komt in januari 2027",
     "availableNow": "Nu beschikbaar!",
     "downloadCount": {
       "one": "{n} download",
@@ -163,7 +165,7 @@
         "body": "Voeg nieuwe sets toe met een eenmalige aankoop, direct in de app."
       }
     ],
-    "comingSoonBanner": "1 januari 2027 voor\niOS, Android, Mac en Windows.",
+    "comingSoonBanner": "1 januari 2027 voor Mac en Windows.\niOS en Android volgen in januari 2027.",
     "algorithmTitle": "Exclusief algoritme voor kaartselectie",
     "algorithmText": "Een trekking verbonden met jouw moment. Het exclusieve algoritme van Tecno Tarot combineert signalen zoals je geboortedatum, de maanfase, het exacte tijdstip en de gyroscoop van je telefoon. Alles wordt op je apparaat verwerkt."
   },

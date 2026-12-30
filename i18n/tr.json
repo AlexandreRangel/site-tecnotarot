@@ -44,6 +44,8 @@
     "dlTip_windowsInfo": "Windows indirmesi hakkında daha fazla bilgi",
     "directDownload": "Doğrudan indirme",
     "comingSoon": "Çok yakında",
+    "releaseJanuary1": "1 Ocak'ta çıkıyor!",
+    "comingJanuary2027": "Ocak 2027'de geliyor",
     "availableNow": "Şimdi kullanılabilir!",
     "downloadCount": {
       "one": "{n} indirme",
@@ -163,7 +165,7 @@
         "body": "Yeni desteleri uygulama içinden tek seferlik satın almayla ekleyin."
       }
     ],
-    "comingSoonBanner": "1 Ocak 2027’de\niOS, Android, Mac ve Windows’ta.",
+    "comingSoonBanner": "Mac ve Windows için 1 Ocak 2027'de.\niOS ve Android için Ocak 2027'de.",
     "algorithmTitle": "Özel kart seçme algoritması",
     "algorithmText": "Anınıza bağlı bir çekiliş. Tecno Tarot’un özel algoritması; doğum tarihiniz, ayın evresi, tam saat ve telefonunuzun jiroskopu gibi sinyalleri birleştirir. Her şey yalnızca cihazınızda işlenir."
   },

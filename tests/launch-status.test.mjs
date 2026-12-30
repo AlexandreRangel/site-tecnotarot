@@ -156,7 +156,6 @@ async function load({ now, code = "en", dictionaryReady = true }) {
 
 const locked = (label) => ({ href: "#waitlist", status: "coming-soon", label, styled: false, sparkles: [] });
 const launched = (label) => ({ href: MACOS, status: "available-now", label, styled: true, sparkles: [9] });
-const comingSoon = (code) => JSON.parse(read(`i18n/${code}.json`)).hero.comingSoon;
 
 function assertOthersComingSoon(site, code, href) {
   for (const platform of OTHERS) {
@@ -167,22 +166,25 @@ function assertOthersComingSoon(site, code, href) {
       continue;
     }
     assert.deepEqual(site.state(platform),
-      { href: platform === "ios" ? "#waitlist" : href, status: null, label: comingSoon(code), styled: false, sparkles: [] }, `${code} ${platform}`);
+      { href: platform === "ios" ? "#waitlist" : href, status: null, label: (code === "ru" && platform === "android" || platform === "windows" ? JSON.parse(read('i18n/' + code + '.json')).hero.releaseJanuary1 : JSON.parse(read('i18n/' + code + '.json')).hero.comingJanuary2027), styled: false, sparkles: [] }, `${code} ${platform}`);
   }
 }
 
 test("the expected labels cover the 32 languages and match i18n/", () => {
   assert.deepEqual(Object.keys(AVAILABLE).sort(), languages.map((l) => l.code).sort());
   for (const { code } of languages) assert.equal(JSON.parse(read(`i18n/${code}.json`)).hero.availableNow, AVAILABLE[code], code);
-  assert.equal(comingSoon("en"), "Coming soon");
-  assert.equal(comingSoon("pt-BR"), "Em breve");
+  assert.equal(JSON.parse(read("i18n/en.json")).hero.releaseJanuary1, "Release on January 1st!");
+  assert.equal(JSON.parse(read("i18n/en.json")).hero.comingJanuary2027, "Coming in January 2027");
+  assert.equal(JSON.parse(read("i18n/pt-BR.json")).hero.releaseJanuary1, "Lançamento em 1º de janeiro!");
+  assert.equal(JSON.parse(read("i18n/pt-PT.json")).hero.releaseJanuary1, "Lançamento a 1 de janeiro!");
+  for (const code of ["pt-BR", "pt-PT"]) assert.equal(JSON.parse(read("i18n/" + code + ".json")).hero.comingJanuary2027, "Chega em janeiro de 2027");
 });
 
 test("at 02:59:59Z macOS still says coming soon in all 32 languages", async () => {
   for (const { code } of languages) {
     const site = await load({ now: BEFORE, code });
     await site.start();
-    assert.deepEqual(site.state("macos"), locked(comingSoon(code)), code);
+    assert.deepEqual(site.state("macos"), locked(JSON.parse(read(`i18n/${code}.json`)).hero.releaseJanuary1), code);
     assertOthersComingSoon(site, code, "#waitlist");
   }
 });
@@ -192,7 +194,7 @@ test("an open page switches macOS link, label, style and sparkles exactly at 03:
     const site = await load({ now: BEFORE, code });
     await site.start();
     mock.timers.tick(999);
-    assert.deepEqual(site.state("macos"), locked(comingSoon(code)), code);
+    assert.deepEqual(site.state("macos"), locked(JSON.parse(read(`i18n/${code}.json`)).hero.releaseJanuary1), code);
     mock.timers.tick(1);
     await flush();
     assert.deepEqual(site.state("macos"), launched(AVAILABLE[code]), code);
@@ -235,7 +237,7 @@ test("a clock moved back before launch restores coming soon", async () => {
   mock.timers.setTime(Date.parse(BEFORE));
   site.emit(site.win, "focus");
   await flush();
-  assert.deepEqual(site.state("macos"), locked("Coming soon"));
+  assert.deepEqual(site.state("macos"), locked("Release on January 1st!"));
 });
 
 test("download status sparkles are 9, with 3 yellow, 2 aquamarine, 2 blue and 2 green", async () => {

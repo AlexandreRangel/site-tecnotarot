@@ -44,6 +44,8 @@
     "dlTip_windowsInfo": "Windows版のダウンロードについて詳しく見る",
     "directDownload": "直接ダウンロード",
     "comingSoon": "近日公開",
+    "releaseJanuary1": "1月1日リリース！",
+    "comingJanuary2027": "2027年1月登場予定",
     "availableNow": "今すぐ利用できます！",
     "downloadCount": {
       "one": "{n}件のダウンロード",
@@ -163,7 +165,7 @@
         "body": "アプリ内で買い切りの新しいデッキを追加できます。"
       }
     ],
-    "comingSoonBanner": "2027年1月1日より\niOS・Android・Mac・Windows対応。",
+    "comingSoonBanner": "2027年1月1日、Mac版とWindows版を公開。\niOS版とAndroid版は2027年1月に登場予定。",
     "algorithmTitle": "専用のカード選択アルゴリズム",
     "algorithmText": "今この瞬間とつながるドロー。Tecno Tarotの専用アルゴリズムは、生年月日、月の満ち欠け、正確な時刻、端末のジャイロスコープなどの情報を組み合わせ、すべて端末内で処理します。"
   },

@@ -44,6 +44,8 @@
     "dlTip_windowsInfo": "Thông tin thêm về bản tải xuống cho Windows",
     "directDownload": "Tải trực tiếp",
     "comingSoon": "Sắp ra mắt",
+    "releaseJanuary1": "Ra mắt 1 tháng 1!",
+    "comingJanuary2027": "Ra mắt tháng 1/2027",
     "availableNow": "Có sẵn ngay bây giờ!",
     "downloadCount": {
       "one": "{n} lượt tải",
@@ -163,7 +165,7 @@
         "body": "Thêm bộ bài mới chỉ với một lần mua, ngay trong ứng dụng."
       }
     ],
-    "comingSoonBanner": "Ngày 1 tháng 1 năm 2027 cho\niOS, Android, Mac và Windows.",
+    "comingSoonBanner": "Ngày 1/1/2027 cho Mac và Windows.\niOS và Android ra mắt trong tháng 1/2027.",
     "algorithmTitle": "Thuật toán chọn lá bài độc quyền",
     "algorithmText": "Một lần rút gắn với khoảnh khắc của bạn. Thuật toán độc quyền của Tecno Tarot kết hợp các tín hiệu như ngày sinh, pha mặt trăng, thời điểm chính xác và cảm biến chuyển động của điện thoại. Mọi thứ xử lý ngay trên thiết bị của bạn."
   },

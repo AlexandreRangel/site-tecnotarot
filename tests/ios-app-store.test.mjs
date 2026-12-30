@@ -156,7 +156,7 @@ async function load({ now, code = "en", dictionaryReady = true, source = main })
 
 const locked = (label) => ({ href: "#waitlist", status: "coming-soon", label, styled: false, sparkles: [] });
 const launched = (label) => ({ href: MACOS, status: "available-now", label, styled: true, sparkles: [9] });
-const comingSoon = (code) => JSON.parse(read(`i18n/${code}.json`)).hero.comingSoon;
+const comingSoon = (code) => JSON.parse(read(`i18n/${code}.json`)).hero.comingJanuary2027;
 
 function assertOthersComingSoon(site, code, href) {
   for (const platform of OTHERS) {
@@ -167,7 +167,7 @@ function assertOthersComingSoon(site, code, href) {
       continue;
     }
     assert.deepEqual(site.state(platform),
-      { href: platform === "ios" ? "#waitlist" : href, status: null, label: comingSoon(code), styled: false, sparkles: [] }, `${code} ${platform}`);
+      { href: platform === "ios" ? "#waitlist" : href, status: null, label: (code === "ru" && platform === "android" || platform === "windows" ? JSON.parse(read('i18n/' + code + '.json')).hero.releaseJanuary1 : JSON.parse(read('i18n/' + code + '.json')).hero.comingJanuary2027), styled: false, sparkles: [] }, `${code} ${platform}`);
   }
 }
 

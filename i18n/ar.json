@@ -44,6 +44,8 @@
     "dlTip_windowsInfo": "مزيد من المعلومات حول التنزيل لنظام Windows",
     "directDownload": "تنزيل مباشر",
     "comingSoon": "قريبًا",
+    "releaseJanuary1": "الإطلاق في 1 يناير!",
+    "comingJanuary2027": "قريبًا في يناير 2027",
     "availableNow": "متاح الآن!",
     "downloadCount": {
       "one": "تنزيل واحد",
@@ -163,7 +165,7 @@
         "body": "أضف مجموعات جديدة بشراء لمرة واحدة من داخل التطبيق."
       }
     ],
-    "comingSoonBanner": "1 يناير 2027 على\niOS وAndroid وMac وWindows.",
+    "comingSoonBanner": "في 1 يناير 2027 على Mac وWindows.\nويصل إلى iOS وAndroid في يناير 2027.",
     "algorithmTitle": "خوارزمية حصرية لاختيار البطاقات",
     "algorithmText": "سحب مرتبط بلحظتك. تجمع خوارزمية Tecno Tarot الحصرية إشارات مثل تاريخ ميلادك، طور القمر، الوقت الدقيق وجيروسكوب الهاتف. كل شيء يُعالج على جهازك."
   },

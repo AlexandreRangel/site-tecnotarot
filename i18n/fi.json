@@ -44,6 +44,8 @@
     "dlTip_windowsInfo": "Lisätietoja latauksesta alustalle Windows",
     "directDownload": "Suora lataus",
     "comingSoon": "Tulossa pian",
+    "releaseJanuary1": "Julkaisu 1. tammikuuta!",
+    "comingJanuary2027": "Tulossa tammikuussa 2027",
     "availableNow": "Saatavilla nyt!",
     "downloadCount": {
       "one": "{n} lataus",
@@ -163,7 +165,7 @@
         "body": "Lisää uusia pakkoja kertamaksulla suoraan sovelluksessa."
       }
     ],
-    "comingSoonBanner": "1. tammikuuta 2027\niOS:lle, Androidille, Macille ja Windowsille.",
+    "comingSoonBanner": "Macille ja Windowsille 1. tammikuuta 2027.\niOS ja Android tulossa tammikuussa 2027.",
     "algorithmTitle": "Eksklusiivinen korttivalinta-algoritmi",
     "algorithmText": "Nosto, joka liittyy hetkeesi. Tecno Tarotin oma algoritmi yhdistää signaaleja, kuten syntymäaikasi, kuun vaiheen, tarkan ajan ja puhelimen gyroskoopin. Kaikki käsitellään laitteellasi."
   },

@@ -44,6 +44,8 @@
     "dlTip_windowsInfo": "מידע נוסף על ההורדה עבור Windows",
     "directDownload": "הורדה ישירה",
     "comingSoon": "בקרוב",
+    "releaseJanuary1": "השקה ב-1 בינואר!",
+    "comingJanuary2027": "מגיע בינואר 2027",
     "availableNow": "זמין עכשיו!",
     "downloadCount": {
       "one": "הורדה אחת",
@@ -163,7 +165,7 @@
         "body": "הוסיפו חפיסות חדשות ברכישה חד-פעמית, ישירות באפליקציה."
       }
     ],
-    "comingSoonBanner": "1 בינואר 2027\nל-iOS, Android, Mac ו-Windows.",
+    "comingSoonBanner": "ב-1 בינואר 2027 ל-Mac ול-Windows.\nל-iOS ול-Android בינואר 2027.",
     "algorithmTitle": "אלגוריתם בלעדי לבחירת קלפים",
     "algorithmText": "שליפה הקשורה לרגע שלכם. האלגוריתם הבלעדי של Tecno Tarot משלב נתונים כמו תאריך הלידה, מופע הירח, השעה המדויקת והג'ירוסקופ של הטלפון. הכול מעובד במכשיר שלכם."
   },

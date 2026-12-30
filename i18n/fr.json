@@ -44,6 +44,8 @@
     "dlTip_windowsInfo": "En savoir plus sur le téléchargement pour Windows",
     "directDownload": "Téléchargement direct",
     "comingSoon": "Bientôt disponible",
+    "releaseJanuary1": "Sortie le 1er janvier !",
+    "comingJanuary2027": "Arrive en janvier 2027",
     "availableNow": "Disponible dès maintenant !",
     "downloadCount": {
       "one": "{n} téléchargement",
@@ -163,7 +165,7 @@
         "body": "Ajoutez de nouveaux jeux par achat ponctuel, directement dans l’application."
       }
     ],
-    "comingSoonBanner": "1er janvier 2027 pour\niOS, Android, Mac et Windows.",
+    "comingSoonBanner": "Le 1er janvier 2027 sur Mac et Windows.\niOS et Android arrivent en janvier 2027.",
     "algorithmTitle": "Algorithme exclusif de sélection des cartes",
     "algorithmText": "Un tirage lié à votre moment. L’algorithme exclusif de Tecno Tarot combine des signaux comme votre date de naissance, la phase de la lune, l’heure exacte et le gyroscope du téléphone. Tout est traité sur votre appareil."
   },

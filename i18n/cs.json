@@ -44,6 +44,8 @@
     "dlTip_windowsInfo": "Další informace o stažení pro Windows",
     "directDownload": "Přímé stažení",
     "comingSoon": "Již brzy",
+    "releaseJanuary1": "Vychází 1. ledna!",
+    "comingJanuary2027": "Přijde v lednu 2027",
     "availableNow": "Dostupné nyní!",
     "downloadCount": {
       "one": "{n} stažení",
@@ -163,7 +165,7 @@
         "body": "Přidávejte nové sady jednorázovým nákupem přímo v aplikaci."
       }
     ],
-    "comingSoonBanner": "1. ledna 2027 pro\niOS, Android, Mac a Windows.",
+    "comingSoonBanner": "1. ledna 2027 pro Mac a Windows.\niOS a Android dorazí v lednu 2027.",
     "algorithmTitle": "Exkluzivní algoritmus výběru karet",
     "algorithmText": "Tah propojený s vaším okamžikem. Exkluzivní algoritmus Tecno Tarot kombinuje signály jako vaše datum narození, fázi měsíce, přesný čas a gyroskop telefonu. Vše se zpracovává přímo ve vašem zařízení."
   },

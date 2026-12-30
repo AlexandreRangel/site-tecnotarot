@@ -271,7 +271,10 @@ function renderForLang(lang) {
   html = html.replace(/<a\b[^>]*\bclass="dl-platform"[^>]*>[\s\S]*?<\/a>/g, (block) => {
     const open = block.slice(0, block.indexOf(">") + 1);
     const available = /\bdata-status="available-now"/.test(open);
-    const key = available ? "hero.availableNow" : "hero.comingSoon";
+    const platform = (open.match(/\bdata-platform="([^"]+)"/) || [])[1];
+    const january1 = platform === "macos" || platform === "windows" || (platform === "android" && lang.code === "ru");
+    const pending = january1 ? "hero.releaseJanuary1" : (platform === "ios" || platform === "android") ? "hero.comingJanuary2027" : "hero.comingSoon";
+    const key = available ? "hero.availableNow" : pending;
     const cls = available ? "dl-status is-available-now" : "dl-status";
     return block.replace(/<span class="dl-status[^"]*"[^>]*>[^<]*<\/span>/,
       () => '<span class="' + cls + '" data-i18n="' + key + '">' + escapeHtml(t(key)) + '</span>');

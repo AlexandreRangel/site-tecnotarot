@@ -44,6 +44,8 @@
     "dlTip_windowsInfo": "Windows के डाउनलोड के बारे में अधिक जानकारी",
     "directDownload": "सीधा डाउनलोड",
     "comingSoon": "जल्द आ रहा है",
+    "releaseJanuary1": "1 जनवरी को रिलीज़!",
+    "comingJanuary2027": "जनवरी 2027 में आ रहा है",
     "availableNow": "अब उपलब्ध है!",
     "downloadCount": {
       "one": "{n} डाउनलोड",
@@ -163,7 +165,7 @@
         "body": "ऐप में ही एकमुश्त खरीद से नए डेक जोड़ें।"
       }
     ],
-    "comingSoonBanner": "1 जनवरी 2027 को\niOS, Android, Mac और Windows पर।",
+    "comingSoonBanner": "Mac और Windows के लिए 1 जनवरी 2027 को।\niOS और Android पर जनवरी 2027 में।",
     "algorithmTitle": "विशेष कार्ड चयन एल्गोरिद्म",
     "algorithmText": "आपके पल से जुड़ा एक ड्रॉ। Tecno Tarot का विशेष एल्गोरिद्म आपकी जन्म तिथि, चंद्र चरण, सटीक समय और फोन के जायरोस्कोप जैसी जानकारियों को जोड़ता है। सब कुछ आपके डिवाइस पर ही प्रोसेस होता है।"
   },

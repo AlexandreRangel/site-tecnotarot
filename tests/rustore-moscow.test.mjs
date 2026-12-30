@@ -149,12 +149,12 @@ async function load({ now, code = "en" }) {
 
 const lockedBadge = (label, status) => ({ href: "#waitlist", waitlist: true, target: null, rel: null, status, label, styled: false, sparkles: [] });
 const ruStoreOpen = () => ({ href: RUSTORE, waitlist: false, target: "_blank", rel: "noopener", status: "available-now", label: dict("ru").hero.availableNow, styled: true, sparkles: [9] });
-const macLocked = (code) => lockedBadge(dict(code).hero.comingSoon, "coming-soon");
+const macLocked = (code) => lockedBadge(dict(code).hero.releaseJanuary1, "coming-soon");
 const macOpen = (code) => ({ href: MACOS, waitlist: false, target: null, rel: null, status: "available-now", label: dict(code).hero.availableNow, styled: true, sparkles: [9] });
 
 function assertLockedSite(site, code, { androidStatus = null } = {}) {
   for (const platform of ["ios", "android", "windows"]) {
-    assert.deepEqual(site.state(platform), lockedBadge(dict(code).hero.comingSoon, platform === "android" ? androidStatus : null), `${code} ${platform}`);
+    assert.deepEqual(site.state(platform), lockedBadge(platform === "windows" || (code === "ru" && platform === "android") ? dict(code).hero.releaseJanuary1 : dict(code).hero.comingJanuary2027, platform === "android" ? androidStatus : null), `${code} ${platform}`);
   }
   assert.deepEqual(site.state("macos"), macLocked(code), `${code} macos`);
   assert.equal(site.cta.getAttribute("href"), "#waitlist", code);
@@ -180,7 +180,7 @@ test("only the Android badge of /ru/ carries the Moscow release time and the RuS
 test("/ru/ at 2026-12-31T20:59:59Z: Android / RuStore still locked on the waitlist, coming soon in Russian", async () => {
   const site = await load({ now: MOSCOW_BEFORE, code: "ru" });
   assertLockedSite(site, "ru", { androidStatus: "coming-soon" });
-  assert.equal(dict("ru").hero.comingSoon, "Скоро");
+  assert.equal(dict("ru").hero.releaseJanuary1, "Выпуск 1 января!");
   assert.equal(site.click(site.badge("android")), "#waitlist");
   for (const code of ["en", "pt-BR"]) assertLockedSite(await load({ now: MOSCOW_BEFORE, code }), code);
 });
@@ -190,7 +190,8 @@ test("/ru/ at 2026-12-31T21:00:00Z: Android / RuStore opens with the RuStore lin
   assert.deepEqual(site.state("android"), ruStoreOpen());
   assert.equal(dict("ru").hero.availableNow, "Уже доступно!");
   assert.equal(site.click(site.badge("android")), RUSTORE);
-  for (const platform of ["ios", "windows"]) assert.deepEqual(site.state(platform), lockedBadge("Скоро", null), platform);
+  assert.deepEqual(site.state("ios"), lockedBadge(dict("ru").hero.comingJanuary2027, null));
+  assert.deepEqual(site.state("windows"), lockedBadge(dict("ru").hero.releaseJanuary1, null));
   assert.deepEqual(site.state("macos"), macLocked("ru"));
   assert.equal(site.click(site.badge("macos")), "#waitlist");
   assert.equal(site.cta.getAttribute("href"), "#waitlist");
@@ -208,7 +209,7 @@ test("a /ru/ page left open unlocks Android / RuStore exactly at 21:00:00Z, then
   const site = await load({ now: "2026-12-31T20:58:00Z", code: "ru" });
   mock.timers.tick(119999);
   await flush();
-  assert.deepEqual(site.state("android"), lockedBadge("Скоро", "coming-soon"));
+  assert.deepEqual(site.state("android"), lockedBadge(dict("ru").hero.releaseJanuary1, "coming-soon"));
   mock.timers.tick(1);
   await flush();
   assert.deepEqual(site.state("android"), ruStoreOpen());
@@ -251,5 +252,5 @@ test("a clock moved back before Moscow New Year locks the /ru/ Android badge aga
   mock.timers.setTime(Date.parse(MOSCOW_BEFORE));
   assert.equal(site.click(site.badge("android")), "#waitlist");
   await flush();
-  assert.deepEqual(site.state("android"), lockedBadge("Скоро", "coming-soon"));
+  assert.deepEqual(site.state("android"), lockedBadge(dict("ru").hero.releaseJanuary1, "coming-soon"));
 });

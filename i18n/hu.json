@@ -44,6 +44,8 @@
     "dlTip_windowsInfo": "További információ a(z) Windows letöltéséről",
     "directDownload": "Közvetlen letöltés",
     "comingSoon": "Hamarosan",
+    "releaseJanuary1": "Megjelenés január 1-jén!",
+    "comingJanuary2027": "Érkezik 2027 januárjában",
     "availableNow": "Már elérhető!",
     "downloadCount": {
       "one": "{n} letöltés",
@@ -163,7 +165,7 @@
         "body": "Új paklik hozzáadása egyszeri vásárlással, közvetlenül az alkalmazásban."
       }
     ],
-    "comingSoonBanner": "2027. január 1-jén\niOS-re, Androidra, Macre és Windowsra.",
+    "comingSoonBanner": "2027. január 1-jén Macre és Windowsra.\niOS-re és Androidra 2027 januárjában érkezik.",
     "algorithmTitle": "Exkluzív kártyaválasztó algoritmus",
     "algorithmText": "A húzás a pillanatodhoz kapcsolódik. A Tecno Tarot exkluzív algoritmusa olyan jeleket kombinál, mint a születési dátumod, a holdfázis, a pontos idő és a telefonod giroszkópja. Minden a készülékeden történik."
   },
