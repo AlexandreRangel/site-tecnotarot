@@ -21,7 +21,7 @@ the app repository (`docs/deck-packs.lock.json`). Rules of composition: `docs/mu
 
 | Deck | Pack | Content version | Folder | Chapters | Samples | Size |
 | --- | --- | --- | --- | --- | --- | --- |
-| Bauhaus | `bauhaus` | 22 | `bauhaus-gen` | 16 of 16 | 126 | 8.78 MB |
+| Bauhaus | `bauhaus` | 23 | `bauhaus-live` | 16 of 16 | 135 | 10.89 MB |
 | Gaia Goddesses | `deusas-da-natureza-3d` | 28 | `gaia-live` | 8 of 16 | 93 | 9.27 MB |
 | Pamela Colman Smith | `rws-pam-a` | 16 | `classic-live` | 8 of 16 | 100 | 9.47 MB |
 | Chinese | `chinese` | 15 | `chinese-live` | 8 of 16 | 99 | 9.43 MB |
@@ -62,6 +62,22 @@ Same arithmetic as the app (FNV-1a 32 bits as seed, mulberry32 as generator), ch
 
 Everything after the opening is drawn at random, so two plays on the same day share chapter and key but not notes.
 
+### Slow cycles (Bauhaus)
+
+A deck with `cycles: true` in `DECKS` (`js/audio.js`) also follows the app's slow cycles, computed from the local date when the
+session starts (`TecnoAudio.dayCycles`, same formulas as `docs/musica-ever-changing.md` in the app repository):
+
+| Cycle | Source | What it changes |
+| --- | --- | --- |
+| 24 h | ring, key and starting degree of the day | order of the 16 chapters, opening |
+| 48 h | tide: two days pull to opposite sides | period of the breathing (0.88 to 1.12), level of the landscape groups |
+| Moon, 29.53 days | mean lunation | tempo, length of the rests (up to +10%), depth of the breathing (up to +15%) |
+| Seasons | Sun's ecliptic longitude: solstices and equinoxes | tempo, balance between identity and landscape groups (up to 0.75 dB) |
+
+They only slow down, soften or lengthen rests: never more notes, never louder. The same flag turns on the pack's `silence` block:
+rests per group, number of active groups, lulls, breathing (`drift`), minimum gap between notes and `voice_cap`. The other decks do not
+have the flag, so they sound as before.
+
 ## 5. Orchestration
 
 - **Groups.** `base` groups always sound. `group` ones rotate in sections of 35 to 85 s with crossfades, respecting the
@@ -73,8 +89,9 @@ Everything after the opening is drawn at random, so two plays on the same day sh
 - **Chapters** last 8 to 9 minutes, change with a long crossfade and follow the ring of the day.
 
 Preview adaptations, because a preview is short: identity loops enter within seconds, pitched notes skip the start holds, and
-sessions open with a 6 s swell. Not carried over from the app: the silence and breathing plan, moving sources, slow
-modulation cycles, and everything that depends on a card on the table.
+sessions open with a 6 s swell. Not carried over from the app: moving sources, the 2 h rest saved between visits (each visit opens
+at the day's first chapter) and everything that depends on a card on the table. The rests and breathing plan and the slow
+modulation cycles only run in decks with `cycles: true` (section 4).
 
 ## 6. Signal path and loudness
 
@@ -86,7 +103,7 @@ deck input -> high-pass -> compressor -> makeup + trim -> EQ -> limiter -> soft 
 ```
 
 Master values come from `effects.master` in `engine.json`. Browser compressors add makeup gain of their own, so each
-deck has a `trimDb` in `DECKS` (`js/audio.js`): Bauhaus -8.5, Gaia -9, Pamela Colman Smith -8.5, Chinese -10.
+deck has a `trimDb` in `DECKS` (`js/audio.js`): Bauhaus -7.5, Gaia -9, Pamela Colman Smith -8.5, Chinese -10.
 
 Reference: the previous Bauhaus preview measured -11.7 to -13.8 LUFS integrated at full volume. Every deck should stay
 around that range (-10.5 to -14.5 LUFS depending on the chapter) with true peak below -3 dBTP. To calibrate, capture the

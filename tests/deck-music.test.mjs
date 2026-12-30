@@ -13,13 +13,13 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const json = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
 const firstExisting = (...paths) => paths.find((p) => p && existsSync(p));
 const pwPath = firstExisting(process.env.PLAYWRIGHT_PATH, "/workspace/mys23/node_modules/playwright/index.mjs");
-const chromePath = firstExisting(process.env.CHROME_PATH, "/usr/bin/google-chrome", "C:/Program Files/Google/Chrome/Application/chrome.exe");
+const chromePath = firstExisting(process.env.CHROME_PATH, "/usr/bin/google-chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "C:/Program Files/Google/Chrome/Application/chrome.exe");
 assert.ok(pwPath, "Playwright not found: set PLAYWRIGHT_PATH to its index.mjs");
 const { chromium } = await import(pathToFileURL(pwPath).href);
 
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png", ".m4a": "audio/mp4", ".webp": "image/webp" };
 const DECKS = ["bauhaus", "gaia", "classic", "chinese"];
-const BASE = { bauhaus: "bauhaus-gen", gaia: "gaia-live", classic: "classic-live", chinese: "chinese-live" };
+const BASE = { bauhaus: "bauhaus-live", gaia: "gaia-live", classic: "classic-live", chinese: "chinese-live" };
 
 let server, base, browser;
 before(async () => {
@@ -302,6 +302,90 @@ test("chapters of the day follow the app's reference vectors", async () => {
   await ctx.close();
 });
 
+test("day, 48 h, Moon and season cycles follow the app's reference vectors", async () => {
+  // MusicVectors/ever_changing.vectors.json in the app repository: new and full moons, solstices, equinoxes, leap days
+  const keys = ["tide", "moonPhase", "moonLight", "sunLongitude", "sunHeight", "tempoMult", "restMult", "driftDepthMult", "driftPeriodMult", "baseGainDb", "groupGainDb"];
+  const vectors = [
+    ["ever-changing-120", "1999-12-31", [0.90945, 0.788026, 0.381672, 279.356451, -0.986696, 0.984633, 1.061833, 1.057251, 1.109134, -0.004989, -0.767649]],
+    ["ever-changing-120", "2000-01-06", [0.889636, 0.991205, 0.000763, 285.472011, -0.963761, 0.980154, 1.099924, 1.000114, 1.106756, -0.01359, -0.764001]],
+    ["ever-changing-120", "2000-02-29", [0.626015, 0.819817, 0.28763, 340.213395, -0.338518, 0.986097, 1.071237, 1.043144, 1.075122, -0.248056, -0.59544]],
+    ["ever-changing-120", "2024-02-29", [0.831495, 0.664558, 0.755714, 340.394256, -0.335546, 0.991726, 1.024429, 1.113357, 1.099779, -0.24917, -0.542956]],
+    ["ever-changing-120", "2024-03-01", [-0.831495, 0.698422, 0.659217, 341.398094, -0.318991, 0.990635, 1.034078, 1.098883, 0.900221, -0.255378, -0.952495]],
+    ["ever-changing-120", "2026-03-20", [0.863095, 0.061952, 0.037405, 359.890759, -0.001907, 0.984441, 1.09626, 1.005611, 1.103571, -0.374285, -0.409941]],
+    ["ever-changing-120", "2026-06-21", [-0.97522, 0.211229, 0.379399, 90.143032, 0.999997, 0.992553, 1.06206, 1.05691, 0.882974, -0.749999, -0.493806]],
+    ["ever-changing-120", "2026-09-23", [-0.535076, 0.394369, 0.89386, 180.47789, -0.008341, 0.994693, 1.010614, 1.134079, 0.935791, -0.371872, -0.761897]],
+    ["ever-changing-120", "2026-12-21", [0.568606, 0.408193, 0.919096, 269.62226, -0.999978, 0.991029, 1.00809, 1.137864, 1.068233, -8e-06, -0.85784]],
+    ["ever-changing-120", "2026-12-24", [-0.867131, 0.509783, 0.999056, 272.677802, -0.998908, 0.991993, 1.000094, 1.149858, 0.895944, -0.000409, -1.216373]],
+    ["ever-changing-120", "2026-12-26", [-0.977135, 0.577509, 0.941869, 274.715398, -0.996615, 0.991316, 1.005813, 1.14128, 0.882744, -0.001269, -1.243014]],
+    ["ever-changing-120", "2026-12-27", [0.504891, 0.611372, 0.882494, 275.734336, -0.994996, 0.99061, 1.011751, 1.132374, 1.060587, -0.001877, -0.871901]],
+    ["ever-changing-120", "2026-12-28", [-0.504891, 0.645236, 0.805868, 276.753354, -0.993062, 0.989698, 1.019413, 1.12088, 0.939413, -0.002602, -1.123621]],
+    ["ever-changing-120", "2026-12-31", [0.649743, 0.746825, 0.509973, 279.810775, -0.985376, 0.986178, 1.049003, 1.076496, 1.077969, -0.005484, -0.83208]],
+    ["ever-changing-120", "2027-01-01", [-0.649743, 0.780688, 0.404186, 280.830004, -0.982189, 0.984921, 1.059581, 1.060628, 0.922031, -0.006679, -1.155757]],
+    ["ever-changing-120", "2100-03-01", [-0.510901, 0.672905, 0.73284, 340.96681, -0.326116, 0.99149, 1.026716, 1.109926, 0.938692, -0.252707, -0.875019]],
+    ["deusas-da-natureza-3d", "1999-12-31", [0.756444, 0.788026, 0.381672, 279.356451, -0.986696, 0.984633, 1.061833, 1.057251, 1.090773, -0.004989, -0.8059]],
+    ["deusas-da-natureza-3d", "2000-01-06", [0.695613, 0.991205, 0.000763, 285.472011, -0.963761, 0.980154, 1.099924, 1.000114, 1.083474, -0.01359, -0.812507]],
+    ["deusas-da-natureza-3d", "2000-02-29", [0.592329, 0.819817, 0.28763, 340.213395, -0.338518, 0.986097, 1.071237, 1.043144, 1.07108, -0.248056, -0.603862]],
+    ["deusas-da-natureza-3d", "2024-02-29", [0.636227, 0.664558, 0.755714, 340.394256, -0.335546, 0.991726, 1.024429, 1.113357, 1.076347, -0.24917, -0.591773]],
+    ["deusas-da-natureza-3d", "2024-03-01", [-0.636227, 0.698422, 0.659217, 341.398094, -0.318991, 0.990635, 1.034078, 1.098883, 0.923653, -0.255378, -0.903678]],
+    ["deusas-da-natureza-3d", "2026-03-20", [0.532424, 0.061952, 0.037405, 359.890759, -0.001907, 0.984441, 1.09626, 1.005611, 1.063891, -0.374285, -0.492609]],
+    ["deusas-da-natureza-3d", "2026-06-21", [-0.761529, 0.211229, 0.379399, 90.143032, 0.999997, 0.992553, 1.06206, 1.05691, 0.908616, -0.749999, -0.440383]],
+    ["deusas-da-natureza-3d", "2026-09-23", [-0.624358, 0.394369, 0.89386, 180.47789, -0.008341, 0.994693, 1.010614, 1.134079, 0.925077, -0.371872, -0.784217]],
+    ["deusas-da-natureza-3d", "2026-12-21", [0.544815, 0.408193, 0.919096, 269.62226, -0.999978, 0.991029, 1.00809, 1.137864, 1.065378, -8e-06, -0.863788]],
+    ["deusas-da-natureza-3d", "2026-12-24", [-0.723728, 0.509783, 0.999056, 272.677802, -0.998908, 0.991993, 1.000094, 1.149858, 0.913153, -0.000409, -1.180523]],
+    ["deusas-da-natureza-3d", "2026-12-26", [-0.939172, 0.577509, 0.941869, 274.715398, -0.996615, 0.991316, 1.005813, 1.14128, 0.887299, -0.001269, -1.233524]],
+    ["deusas-da-natureza-3d", "2026-12-27", [0.695648, 0.611372, 0.882494, 275.734336, -0.994996, 0.99061, 1.011751, 1.132374, 1.083478, -0.001877, -0.824211]],
+    ["deusas-da-natureza-3d", "2026-12-28", [-0.695648, 0.645236, 0.805868, 276.753354, -0.993062, 0.989698, 1.019413, 1.12088, 0.916522, -0.002602, -1.17131]],
+    ["deusas-da-natureza-3d", "2026-12-31", [0.605359, 0.746825, 0.509973, 279.810775, -0.985376, 0.986178, 1.049003, 1.076496, 1.072643, -0.005484, -0.843176]],
+    ["deusas-da-natureza-3d", "2027-01-01", [-0.605359, 0.780688, 0.404186, 280.830004, -0.982189, 0.984921, 1.059581, 1.060628, 0.927357, -0.006679, -1.144661]],
+    ["deusas-da-natureza-3d", "2100-03-01", [-0.586926, 0.672905, 0.73284, 340.96681, -0.326116, 0.99149, 1.026716, 1.109926, 0.929569, -0.252707, -0.894025]]
+  ];
+  const { ctx, page } = await open();
+  const got = await page.evaluate((v) => v.map(([deck, date]) => TecnoAudio.dayCycles(deck, new Date(date + "T12:00:00"))), vectors);
+  vectors.forEach(([deck, date, want], i) => {
+    assert.equal(got[i].date, date);
+    keys.forEach((k, j) => assert.ok(Math.abs(got[i][k] - want[j]) < 1.5e-6, `${deck} ${date} ${k}: ${got[i][k]} != ${want[j]}`));
+  });
+  await ctx.close();
+});
+
+test("Bauhaus: the 16 chapters in the order of the day, with the cycles of the date and no pencil sample", async () => {
+  const { ctx, page, errors, audio } = await open();
+  await page.clock.setFixedTime(new Date("2027-01-08T12:00:00"));
+  // Chapter timers (7 to 9 min) run 200 times faster; notes, sections and rests keep their real time
+  await page.evaluate(() => { const real = window.setTimeout; window.setTimeout = (fn, ms, ...a) => real(fn, ms > 400000 ? ms / 200 : ms, ...a); });
+  const seen = await page.evaluate(() => new Promise((done) => {
+    const out = [];
+    const timer = setInterval(() => {
+      const s = TecnoAudio.getState();
+      if (s.playing && out[out.length - 1] !== s.chapterId) out.push(s.chapterId);
+      if (out.length === 17) { clearInterval(timer); done(out); }
+    }, 50);
+    TecnoAudio.toggleDeck("bauhaus");
+  }));
+  const s = await page.evaluate(() => TecnoAudio.getState());
+  const engine = json("assets/audio/bauhaus-live/engine.json");
+  assert.equal(engine.contentVersion, 23);
+  assert.deepEqual([...new Set(seen)].sort(), engine.chapters.list.map((c) => c.id).sort());
+  assert.deepEqual(seen, [...s.chapters, s.chapters[0]]);
+  assert.deepEqual(s.cycles, await page.evaluate(() => TecnoAudio.dayCycles("bauhaus-tarot", new Date("2027-01-08T12:00:00"))));
+  await page.waitForTimeout(1500);
+  const files = new Set(audio.filter((p) => p.endsWith(".m4a")).map((p) => p.split("/").pop()));
+  assert.ok(files.size > 100, `${files.size} samples requested`);
+  for (const f of files) assert.doesNotMatch(f, /683677|wheel|loom|drawpaper|type_b|noise_hit/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("only Bauhaus follows the slow cycles; the other decks play as before", async () => {
+  const { ctx, page } = await open();
+  for (const deck of DECKS) {
+    await page.click(cardBtn(deck));
+    await playing(page, deck);
+    assert.equal(await page.evaluate(() => Boolean(TecnoAudio.getState().cycles)), deck === "bauhaus", deck);
+  }
+  await ctx.close();
+});
+
 test("a catalog re-render keeps the music and the state of the new buttons", async () => {
   const { ctx, page, errors } = await open("/pt-br/");
   await page.click(cardBtn("gaia"));
@@ -424,7 +508,7 @@ test("copy: labels in the 32 languages, exact English and Portuguese texts", () 
     // Daily card: the two sentences are two blocks, one per line
     assert.ok(html.includes(`<span data-i18n="daily.subtitle">${d.daily.subtitle}</span> <span data-i18n="daily.subtitleAction">${d.daily.subtitleAction}</span>`), `${code}: daily subtitle`);
     for (const asset of ["css/style.css", "js/audio.js", "js/decks-catalog.js", "js/i18n.js", "js/main.js"]) {
-      const version = asset === "css/style.css" || asset === "js/decks-catalog.js" ? "20261230-mys138b" : asset === "js/main.js" ? "20261230-mys137" : asset === "js/audio.js" ? "20261229-mys129" : "20261230-mys138";
+      const version = asset === "css/style.css" || asset === "js/decks-catalog.js" ? "20261230-mys138b" : asset === "js/main.js" ? "20261230-mys137" : asset === "js/audio.js" ? "20261230-bauhaus23" : "20261230-mys138";
       assert.ok(html.includes(`${asset}?v=${version}`), `${code}: ${asset} version`);
     }
   }
@@ -445,6 +529,7 @@ test("audio packs: every listed sample exists and every chapter can play", () =>
     const dir = `assets/audio/${BASE[deck]}`;
     const engine = json(`${dir}/engine.json`);
     for (const s of engine.samples) assert.ok(existsSync(join(root, dir, s.file)), `${deck}: ${s.file}`);
+    assert.ok(!JSON.stringify(engine).includes("683677"), `${deck}: pencil sample`);
     for (const c of engine.chapters.list) assert.ok(engine.samples.some((s) => !s.chapters || s.chapters.includes(c.id)), `${deck}: ${c.id}`);
   }
 });

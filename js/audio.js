@@ -8,8 +8,9 @@
 window.TecnoAudio = (() => {
   // trimDb: Web Audio's compressor/limiter differ from the app's offline-measured chain, so each deck's
   // makeup gain is trimmed to give the same loudness as the Bauhaus preview (measured, see the docs).
+  // cycles: the deck follows the day, 48 h, Moon and season cycles and the pack's plan of rests and breathing.
   const DECKS = {
-    bauhaus: { base: "/assets/audio/bauhaus-gen/", trimDb: -8.5, labels: ["sound.playLive", "sound.stopLive"] },
+    bauhaus: { base: "/assets/audio/bauhaus-live/", trimDb: -7.5, cycles: true, labels: ["sound.playLive", "sound.stopLive"] },
     gaia: { base: "/assets/audio/gaia-live/", trimDb: -9, labels: ["decks.playGaia", "decks.stopGaia"] },
     classic: { base: "/assets/audio/classic-live/", trimDb: -8.5, labels: ["decks.playClassic", "decks.stopClassic"] },
     chinese: { base: "/assets/audio/chinese-live/", trimDb: -10, labels: ["decks.playChinese", "decks.stopChinese"] }
@@ -114,6 +115,38 @@ window.TecnoAudio = (() => {
     const uDegree = rng();
     const [a, b] = day % 2 === 0 ? [Math.ceil((lo + hi) / 2), hi] : [lo, Math.floor((lo + hi) / 2)];
     return { transpose: transpose[Math.floor(uKey * transpose.length)], startDegree: a + Math.floor(uDegree * (b - a + 1)) };
+  }
+
+  // Slow cycles of a local date, with the app's formulas and limits (MusicEverChanging): a 48 h tide, the mean
+  // lunation and the Sun's ecliptic longitude (solstices and equinoxes). They only slow down, soften or lengthen
+  // rests, so the music never gets busier or louder than written.
+  const NO_CYCLES = { tempoMult: 1, restMult: 1, driftDepthMult: 1, driftPeriodMult: 1, baseGainDb: 0, groupGainDb: 0 };
+  const LUNATION_DAYS = 29.530588853;
+  const NEW_MOON_DAY = 10962 + (18 * 60 + 14) / 1440; // 2000-01-06 18:14 UTC, in days since 1970-01-01
+  const J2000_DAY = 10957;
+
+  function dayCycles(deck, date = new Date()) {
+    const r6 = (x) => Math.floor(x * 1e6 + 0.5) / 1e6;
+    const day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+    const pull = fnv1a32(`${deck}|${Math.floor(day / 2)}|slow48`) / 4294967296;
+    const tide = (mod(day, 2) === 0 ? 1 : -1) * (0.5 + 0.5 * pull);
+    const moonPhase = mod((day + 0.5 - NEW_MOON_DAY) / LUNATION_DAYS, 1); // 0 new, 0.5 full
+    const moonLight = (1 - Math.cos(2 * Math.PI * moonPhase)) / 2;
+    const n = day - J2000_DAY;
+    const g = ((357.528 + 0.9856003 * n) * Math.PI) / 180;
+    // 0 March equinox, 90 June solstice, 180 September equinox, 270 December solstice
+    const sunLongitude = mod(280.46 + 0.9856474 * n + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g), 360);
+    const sunHeight = Math.sin((sunLongitude * Math.PI) / 180);
+    return {
+      date: dateKey(date), tide: r6(tide), moonPhase: r6(moonPhase), moonLight: r6(moonLight),
+      sunLongitude: r6(sunLongitude), sunHeight: r6(sunHeight),
+      tempoMult: r6(1 - 0.012 * (1 - moonLight) - (0.008 * (1 - sunHeight)) / 2),
+      restMult: r6(1 + 0.1 * (1 - moonLight)),
+      driftDepthMult: r6(1 + 0.15 * moonLight),
+      driftPeriodMult: r6(1 + 0.12 * tide),
+      baseGainDb: r6((-0.75 * (1 + sunHeight)) / 2),
+      groupGainDb: r6((-0.75 * (1 - sunHeight)) / 2 - (0.5 * (1 - tide)) / 2)
+    };
   }
 
   // ---------------------------------------------------------------- shared output
@@ -376,12 +409,12 @@ window.TecnoAudio = (() => {
 
   function createSession(deckId) {
     return {
-      deckId, engine: null, graph: null, buses: new Map(), cache: useSampleCache(deckId),
+      deckId, engine: null, graph: null, buses: new Map(), gates: new Map(), cache: useSampleCache(deckId),
       loading: true, playing: false, stopped: false,
       timers: new Set(), nodes: new Set(), voices: 0,
       chapters: [], chapterPos: 0, chapterId: null, dayFiles: new Set(),
       active: new Set(), density: 0.75, octaveShift: 0, rotation: 0, sectionTimer: null,
-      transpose: 0, startDegree: 0,
+      transpose: 0, startDegree: 0, cycles: NO_CYCLES, rests: null,
       holds: new Map(), familyLast: new Map(), familySample: new Map(), recordings: new Map()
     };
   }
@@ -502,11 +535,92 @@ window.TecnoAudio = (() => {
     return nodes;
   }
 
+  // Level of a group under the slow cycles: identity against landscape groups, only ever down
+  const cycleDb = (s, group) => (group.role === "base" ? s.cycles.baseGainDb : s.cycles.groupGainDb);
+
+  // ---------------------------------------------------------------- rests and breathing (pack `silence`)
+
+  // Live version of the app's silence plan: each group plays, rests and breathes on its own; at most `active`
+  // landscape groups at once; short lulls keep only the identity; never quiet for longer than `max_quiet_s`.
+  function startRests(s) {
+    const cfg = s.engine.silence;
+    const drift = cfg.drift;
+    const nextRest = (c, from) => {
+      if (!c.rest_prob) return [Infinity, Infinity];
+      let at = from;
+      do at += between(c.play_s); while (Math.random() >= c.rest_prob);
+      return [at, at + between(c.rest_s) * s.cycles.restMult];
+    };
+    s.rests = new Map(s.engine.groups.map((g) => {
+      const c = (cfg.groups && cfg.groups[g.id]) || (cfg.roles && cfg.roles[g.role]) || {};
+      return [g.id, {
+        cfg: c, role: g.role, bus: s.gates.get(g.id), rest: nextRest(c, 0), woken: false, on: false, open: null, gate: 1, lastNote: -Infinity,
+        fadeIn: c.fade_in_s ?? cfg.fade_in_s ?? 3, fadeOut: c.fade_out_s ?? cfg.fade_out_s ?? 6,
+        depth: drift ? drift.depth_db * s.cycles.driftDepthMult : 0,
+        period: drift ? between(drift.period_s) * s.cycles.driftPeriodMult : 1, phase: Math.random()
+      }];
+    }));
+    const lullFrom = (t) => { const at = t + between(cfg.lull.gap_s); return [at, at + between(cfg.lull.len_s)]; };
+    let lull = cfg.lull ? lullFrom(0) : null;
+    const activePhase = Math.random();
+    const start = ctx.currentTime;
+    let last = 0;
+    let quiet = 0;
+    const tick = () => {
+      const t = ctx.currentTime - start;
+      const dt = t - last;
+      last = t;
+      if (lull && t >= lull[1]) lull = lullFrom(t);
+      const inLull = Boolean(lull && t >= lull[0]);
+      const wake = !inLull && cfg.max_quiet_s != null && quiet >= cfg.max_quiet_s;
+      const candidates = [];
+      for (const [id, g] of s.rests) {
+        while (t >= g.rest[1]) {
+          g.rest = nextRest(g.cfg, g.rest[1]);
+          g.woken = false;
+        }
+        const member = s.active.has(id);
+        const resting = t >= g.rest[0];
+        if (resting && wake && member && g.role !== "base") g.woken = true;
+        g.want = member && (!resting || g.woken) && !(inLull && !(cfg.lull.keep_roles || ["base"]).includes(g.role));
+        if (g.want && g.role !== "base") candidates.push(g);
+      }
+      if (cfg.active) {
+        const { min, max, period_s: period } = cfg.active;
+        const wave = 0.5 - 0.5 * Math.cos(2 * Math.PI * (t / period + activePhase));
+        const cap = Math.min(max, min + Math.floor(wave * (max - min + 1)));
+        candidates.sort((a, b) => Number(b.on) - Number(a.on)).slice(cap).forEach((g) => { g.want = false; });
+      }
+      quiet = candidates.some((g) => g.want) ? 0 : quiet + dt;
+      for (const g of s.rests.values()) {
+        const target = g.want ? 1 : 0;
+        g.open = g.open == null ? target : g.open + clamp(target - g.open, -dt / g.fadeOut, dt / g.fadeIn);
+        g.on = g.want;
+        g.gate = (1 - Math.cos(Math.PI * g.open)) / 2;
+        const breath = (-g.depth * (1 - Math.cos(2 * Math.PI * (t / g.period + g.phase)))) / 2;
+        g.bus.gain.setTargetAtTime(g.gate * dbToGain(breath), ctx.currentTime, 0.15);
+      }
+      later(s, tick, 250);
+    };
+    tick();
+  }
+
+  // A resting group composes nothing, notes of a group keep a minimum distance, and few notes overlap
+  function restsAllow(s, group, layer) {
+    if (!s.rests) return true;
+    const cfg = s.engine.silence;
+    const g = s.rests.get(group.id);
+    if (g.gate < (cfg.gate_floor ?? 0.05)) return false;
+    if (cfg.voice_cap && s.voices >= cfg.voice_cap) return false;
+    if (layer.type === "chords") return true;
+    return ctx.currentTime - g.lastNote >= (g.cfg.min_gap_s || 0);
+  }
+
   // One note (dur in seconds) or one-shot recording (dur null)
   function playVoice(s, group, layer, inst, { midi = null, detune = 0, velocity, dur = null, pan = 0, extraDb = 0, delay = 0 }) {
     if (!s.playing || !s.active.has(group.id) || s.voices >= (s.engine.max_voices || 24)) return;
     const pool = samplePool(s, inst);
-    if (!pool.length || !varietyAllows(s, inst, midi != null)) return;
+    if (!pool.length || !varietyAllows(s, inst, midi != null) || !restsAllow(s, group, layer)) return;
 
     const ins = s.engine.instruments[inst] || {};
     let sample;
@@ -534,9 +648,10 @@ window.TecnoAudio = (() => {
     }
     if (!sample) return;
     noteVariety(s, inst, sample);
+    if (s.rests && layer.type !== "chords") s.rests.get(group.id).lastNote = ctx.currentTime;
 
     const buf = s.cache.buffers.get(sample.file);
-    const db = (layer.gain_db || 0) + (ins.gain_db || 0) + (sample.gainDb || 0) + extraDb;
+    const db = (layer.gain_db || 0) + (ins.gain_db || 0) + (sample.gainDb || 0) + cycleDb(s, group) + extraDb;
     const level = clamp(velocity * dbToGain(db), 0.0001, 1.5);
     const limit = s.engine.pan_limit ?? 0.8;
     const at = ctx.currentTime + delay;
@@ -593,7 +708,7 @@ window.TecnoAudio = (() => {
         const length = buf.duration - offset;
         const xf = Math.min(layer.crossfade_s ?? 3, length / 4);
         const at = Math.max(ctx.currentTime + 0.02, nextAt);
-        const level = share * dbToGain((layer.gain_db || 0) + (ins.gain_db || 0) + (sample.gainDb || 0));
+        const level = share * dbToGain((layer.gain_db || 0) + (ins.gain_db || 0) + (sample.gainDb || 0) + cycleDb(s, group));
         const env = ctx.createGain();
         const up = FADE_CURVE.map((v) => v * level);
         env.gain.setValueAtTime(0, ctx.currentTime);
@@ -625,7 +740,7 @@ window.TecnoAudio = (() => {
   const spread = (amount) => (Math.random() * 2 - 1) * amount;
 
   function startLayer(s, group, layer) {
-    const beatS = 60 / s.engine.tempo_bpm;
+    const beatS = 60 / s.engine.tempo_bpm / s.cycles.tempoMult;
     const insts = layer.instruments || [];
     if (!insts.length) return;
     const velocity = () => between(layer.velocity || [0.5, 0.9]);
@@ -637,7 +752,7 @@ window.TecnoAudio = (() => {
       startBed(s, group, layer);
     } else if (layer.type === "eno_loops") {
       for (const v of layer.voices || []) {
-        const period = v.period_s * 1000;
+        const period = (v.period_s * 1000) / s.cycles.tempoMult;
         const tick = () => {
           if (Math.random() < clamp((layer.play_prob ?? 1) * s.density, 0, 1)) {
             playVoice(s, group, layer, insts[0], {
@@ -801,6 +916,7 @@ window.TecnoAudio = (() => {
       s.chapters = dailyChapters(engine.deck, engine.chapters.list);
       s.chapterId = s.chapters[0];
       Object.assign(s, dailyOpening(engine));
+      if (DECKS[deckId].cycles) s.cycles = dayCycles(engine.deck);
 
       const day = samplesForChapter(engine, s.chapterId);
       s.dayFiles = new Set(day.map((x) => x.file));
@@ -813,8 +929,12 @@ window.TecnoAudio = (() => {
       for (const g of engine.groups) {
         const bus = forceStereo(ctx.createGain());
         bus.gain.value = g.role === "base" ? 1 : 0;
-        bus.connect(s.graph.input);
         s.buses.set(g.id, bus);
+        if (DECKS[deckId].cycles && engine.silence) {
+          const gate = forceStereo(ctx.createGain());
+          s.gates.set(g.id, gate);
+          chain(bus, gate, s.graph.input);
+        } else bus.connect(s.graph.input);
       }
 
       s.loading = false;
@@ -833,6 +953,7 @@ window.TecnoAudio = (() => {
       gain.exponentialRampToValueAtTime(1, now + 6);
 
       nextSection(s, null);
+      if (s.gates.size) startRests(s);
       for (const g of engine.groups) for (const l of g.layers) startLayer(s, g, l);
       scheduleChapter(s);
       syncUi();
@@ -1214,6 +1335,8 @@ window.TecnoAudio = (() => {
       playing: Boolean(session && session.playing),
       loading: Boolean(session && session.loading),
       chapterId: session ? session.chapterId : null,
+      chapters: session ? [...session.chapters] : [],
+      cycles: session && session.cycles !== NO_CYCLES ? { ...session.cycles } : null,
       loadedSamples: sampleCache.buffers.size,
       totalDaySamples: session ? session.dayFiles.size : 0,
       activeGroups: session ? [...session.active] : [],
@@ -1224,5 +1347,5 @@ window.TecnoAudio = (() => {
     };
   }
 
-  return { init, toggleDeck, stopAll, togglePreview, syncUi, getState, dailyChapters, dailyOpening };
+  return { init, toggleDeck, stopAll, togglePreview, syncUi, getState, dailyChapters, dailyOpening, dayCycles };
 })();

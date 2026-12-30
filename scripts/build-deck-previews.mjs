@@ -17,13 +17,14 @@ const run = promisify(execFile);
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 // One chapter per musical theme: the pack has 8 themes, each in two variants ("_1" and "_2").
-// Bauhaus is not exported here: its 16 chapters are already in assets/audio/bauhaus-gen.
+// Bauhaus samples are lighter, so its 16 chapters stay.
 const DECKS = {
+  bauhaus: { pack: "bauhaus", out: "bauhaus-live", allChapters: true },
   gaia: { pack: "deusas-da-natureza-3d", out: "gaia-live" },
   classic: { pack: "rws-pam-a", out: "classic-live" },
   chinese: { pack: "chinese", out: "chinese-live" }
 };
-const keepChapter = (c) => c.id.endsWith("_1");
+const keepChapter = (cfg) => (c) => cfg.allChapters || c.id.endsWith("_1");
 
 const TOP_KEYS = [
   "schema", "engine_spec", "engine_spec_minor", "deck", "contentVersion", "tempo_bpm", "beats_per_bar", "max_voices",
@@ -34,8 +35,8 @@ const SAMPLE_KEYS = [
 ];
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] != null).map((k) => [k, o[k]]));
 
-function slice(engine) {
-  const chapters = engine.chapters.list.filter(keepChapter);
+function slice(engine, cfg) {
+  const chapters = engine.chapters.list.filter(keepChapter(cfg));
   const ids = new Set(chapters.map((c) => c.id));
   // "card" groups only sound when a card is on the table, so a preview never reaches them.
   const groups = engine.groups
@@ -68,7 +69,7 @@ async function exportDeck(root, id) {
   const cfg = DECKS[id];
   const src = resolve(root, cfg.pack, "music");
   const out = resolve(ROOT, "assets/audio", cfg.out);
-  const engine = slice(JSON.parse(readFileSync(resolve(src, "engine.json"), "utf8")));
+  const engine = slice(JSON.parse(readFileSync(resolve(src, "engine.json"), "utf8")), cfg);
   mkdirSync(out, { recursive: true });
   const wanted = new Set(["engine.json", ...engine.samples.map((s) => s.file)]);
   for (const f of readdirSync(out)) if (!wanted.has(f)) rmSync(resolve(out, f));
@@ -84,7 +85,7 @@ async function exportDeck(root, id) {
 
 const [root, ...ids] = process.argv.slice(2);
 if (!root || !existsSync(root)) {
-  console.error("Usage: node scripts/build-deck-previews.mjs <packs root> [gaia classic chinese]");
+  console.error("Usage: node scripts/build-deck-previews.mjs <packs root> [bauhaus gaia classic chinese]");
   process.exit(1);
 }
 for (const id of ids.length ? ids : Object.keys(DECKS)) {
