@@ -111,6 +111,7 @@ Stopping fades out in 0.45 s, then every node is stopped and disconnected. A ses
   Bauhaus FFTs match. The top one has 72 bars from 768 px up and 48 below. Cards have 72, 48 or 32 depending on their width.
 - The loop only runs with a playing deck (or bars still settling after a stop), a visible tab (`document.hidden`) and at least one
   of its canvases on screen (`IntersectionObserver`). Otherwise no frame is scheduled.
+- Bars never touch the border: the space between the border and the bars, on the four sides, is at least the gap between two bars.
 - Canvases use whole device pixels (`ResizeObserver`, up to 3x). No layout is read inside the loop.
 - `prefers-reduced-motion`: four updates per second, no transitions, no moving sparkles.
 - Canvases in the cards are decorative (`aria-hidden="true"`). The buttons carry the state and the localized label.
@@ -118,7 +119,7 @@ Stopping fades out in 0.45 s, then every node is stopped and disconnected. A ses
 
 ## 9. Copy
 
-- Labels live in `i18n/<lang>.json`: `sound.playLive`, `sound.stopLive`, `decks.play*`, `decks.stop*`, `decks.musicNote`. All 30 languages change together.
+- Labels live in `i18n/<lang>.json`: `sound.playLive`, `sound.stopLive`, `decks.play*`, `decks.stop*`. All 30 languages change together.
 - Describe the music as ever-changing, or as music that never repeats. `scripts/audit-i18n-seo.mjs` checks the vocabulary.
 
 ## 10. Refreshing or adding a deck

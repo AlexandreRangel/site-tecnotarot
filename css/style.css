@@ -6409,8 +6409,8 @@ html[dir="rtl"] .presskit-lang-select,
   }
 }
 
-/* MYS-115c: 48 bars + 47 gaps need 95 device px; on narrow low-density screens keep the
-   visualizer at least 97px wide (95px canvas + 1px borders). Phones (2x/3x) are unaffected. */
+/* MYS-115c: 48 bars + 49 gaps need 97 device px; on narrow low-density screens keep the
+   visualizer at least 99px wide (97px canvas + 1px borders). Phones (2x/3x) are unaffected. */
 @media (max-width: 767.98px) and (max-resolution: 1.49dppx) {
   .sound-player .gen-play-row {
     grid-template-columns: minmax(0, 1fr) 121px;
@@ -6838,13 +6838,6 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
   width: 100%;
   min-width: 0;
   margin-top: 0.35rem;
-}
-.deck-music-note {
-  margin: 0 0 0.5rem;
-  font-size: 0.86rem;
-  line-height: 1.35;
-  color: var(--accent-aquamarine);
-  text-wrap: balance;
 }
 .deck-music .music-btn {
   display: flex;

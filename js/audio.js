@@ -1119,10 +1119,11 @@ window.TecnoAudio = (() => {
     const live = view.deckId === vizDeck ? spectra.get(bars) : null;
     const silhouette = !startedDecks.has(view.deckId);
 
-    // Edge to edge on whole device pixels: the first bar starts at 0, the last one ends at cw,
-    // and the rounding remainder is spread evenly across the gaps (they differ by 1px at most)
-    const barW = Math.max(1, Math.min(Math.round(2 * dpr), Math.floor(cw / (bars * 2 - 1))));
-    const step = (cw - barW) / (bars - 1);
+    // The canvas is the area inside the border. On whole device pixels, `inset` keeps the bars off the border on the
+    // four sides: it equals the gap between two bars (the rounding remainder makes some inner gaps 1px narrower)
+    const barW = Math.max(1, Math.min(Math.round(2 * dpr), Math.floor(cw / (bars * 2 + 1))));
+    const inset = Math.max(1, Math.ceil((cw - bars * barW) / (bars + 1)));
+    const step = (cw - 2 * inset - barW) / (bars - 1);
     const radius = barW >= 4 ? barW / 2 : 0; // rounding very thin bars only softens them
     const minH = 2.5 * dpr;
 
@@ -1137,8 +1138,8 @@ window.TecnoAudio = (() => {
         const hi = Math.min(IDLE_PROFILE.length - 1, lo + 1);
         level = IDLE_PROFILE[lo] + (IDLE_PROFILE[hi] - IDLE_PROFILE[lo]) * (pos - lo);
       }
-      const h = Math.round(Math.max(minH, level * ch * 0.66));
-      const x = Math.round(i * step);
+      const h = Math.min(ch - 2 * inset, Math.round(Math.max(minH, level * ch * 0.66)));
+      const x = inset + Math.round(i * step);
       const y = Math.round(ch / 2 - h / 2);
       if (radius && c2d.roundRect) c2d.roundRect(x, y, barW, h, Math.min(radius, h / 2));
       else c2d.rect(x, y, barW, h);

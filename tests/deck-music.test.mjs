@@ -90,10 +90,9 @@ test("Bauhaus: top button and card control one instance, with both FFTs in sync"
       const { width: w, height: h } = cv;
       const px = cv.getContext("2d").getImageData(0, 0, w, h).data;
       const inked = (x) => px[4 * ((h >> 1) * w + x) + 3] > 60;
-      let barW = 0;
-      while (inked(barW)) barW++;
-      return Array.from({ length: 72 }, (_, i) => {
-        const x = Math.round(i * (w - barW) / 71) + (barW >> 1);
+      const starts = [];
+      for (let x = 0; x < w; x++) if (inked(x) && !(x && inked(x - 1))) starts.push(x);
+      return starts.map((x) => {
         let n = 0;
         for (let y = 0; y < h; y++) if (px[4 * (y * w + x) + 3] > 60) n++;
         return n / h;
@@ -101,12 +100,13 @@ test("Bauhaus: top button and card control one instance, with both FFTs in sync"
     };
     const a = levels(document.getElementById("hero-music-viz"));
     const b = levels(document.querySelector('.deck-fft canvas[data-fft-deck="bauhaus"]'));
-    return { peak: Math.max(...a), diff: Math.max(...a.map((v, i) => Math.abs(v - b[i]))) };
+    return { bars: [a.length, b.length], peak: Math.max(...a), diff: Math.max(...a.map((v, i) => Math.abs(v - b[i]))) };
   });
   let peak = 0;
   for (let i = 0; i < 12; i++) {
     const r = await compare();
     peak = Math.max(peak, r.peak);
+    assert.deepEqual(r.bars, [72, 72]);
     assert.ok(r.diff < 0.06, `bars differ by ${r.diff}`);
     await page.waitForTimeout(150);
   }
@@ -270,6 +270,40 @@ for (const [name, opts] of [["desktop 1440", { viewport: { width: 1440, height: 
   });
 }
 
+for (const [name, opts] of [["desktop 1x", { deviceScaleFactor: 1 }], ["desktop 2x", { deviceScaleFactor: 2 }], ["mobile 2x", { viewport: { width: 390, height: 9000 }, deviceScaleFactor: 2, isMobile: true }], ["mobile 3x", { viewport: { width: 390, height: 9000 }, deviceScaleFactor: 3, isMobile: true }]]) {
+  test(`FFT bars stay off the border on ${name}`, async () => {
+    const { ctx, page } = await open("/", opts);
+    assert.equal(await page.locator(".deck-music-note").count(), 0);
+    for (const deck of DECKS) {
+      await page.click(cardBtn(deck));
+      await playing(page, deck);
+      await page.waitForTimeout(600);
+      // Loudest possible spectrum: every bar at its maximum height
+      await page.evaluate(() => { AnalyserNode.prototype.getByteFrequencyData = (d) => d.fill(255); });
+      await page.waitForTimeout(500);
+      const views = await page.evaluate((d) => [...document.querySelectorAll(`canvas[data-fft-deck="${d}"]`)].map((cv) => {
+        const { width: w, height: h } = cv;
+        const px = cv.getContext("2d").getImageData(0, 0, w, h).data;
+        const ink = (x, y) => px[4 * (y * w + x) + 3] > 0;
+        const runs = [];
+        for (let x = 0; x < w; x++) if (ink(x, h >> 1)) (x && ink(x - 1, h >> 1) ? runs[runs.length - 1][1]++ : runs.push([x, x + 1]));
+        const rows = Array.from({ length: h }, (_, y) => y).filter((y) => runs.some(([a, b]) => ink((a + b) >> 1, y)));
+        const gaps = runs.slice(1).map((r, i) => r[0] - runs[i][1]);
+        return { bars: runs.length, left: runs[0][0], right: w - runs[runs.length - 1][1], top: rows[0], bottom: h - 1 - rows[rows.length - 1], min: Math.min(...gaps), max: Math.max(...gaps) };
+      }), deck);
+      assert.equal(views.length, deck === "bauhaus" ? 2 : 1);
+      for (const v of views) {
+        const info = `${deck} ${JSON.stringify(v)}`;
+        assert.ok([72, 48, 32].includes(v.bars), info);
+        assert.equal(v.left, v.right, info);
+        assert.ok(v.min >= 1 && v.left >= v.max && v.left - v.min <= 1, info);
+        assert.ok(v.top >= v.left && v.bottom >= v.left, info);
+      }
+    }
+    await ctx.close();
+  });
+}
+
 test("reduced motion: a few quiet updates per second and no panel transition", async () => {
   const { ctx, page } = await open("/", { reducedMotion: "reduce" });
   await page.click("#gen-play-btn");
@@ -285,7 +319,7 @@ test("reduced motion: a few quiet updates per second and no panel transition", a
 test("copy: labels in the 30 languages, exact English and Portuguese texts", () => {
   const languages = json("i18n/languages.json");
   assert.equal(languages.length, 30);
-  const keys = ["musicNote", "tierUpcoming", "playGaia", "stopGaia", "playClassic", "stopClassic", "playChinese", "stopChinese"];
+  const keys = ["tierUpcoming", "playGaia", "stopGaia", "playClassic", "stopClassic", "playChinese", "stopChinese"];
   const en = json("i18n/en.json");
   const pt = json("i18n/pt-BR.json");
   const catalog = json("data/decks.json").tiers;
@@ -302,15 +336,15 @@ test("copy: labels in the 30 languages, exact English and Portuguese texts", () 
     assert.ok(pamela.tagline[code]?.includes("1909"), code);
     const html = readFileSync(join(root, code === "en" ? "" : code.toLowerCase(), "index.html"), "utf8");
     for (const asset of ["css/style.css", "js/audio.js", "js/decks-catalog.js", "js/i18n.js", "js/main.js"]) {
-      assert.ok(html.includes(`${asset}?v=20261229-mys127`), `${code}: ${asset} version`);
+      assert.ok(html.includes(`${asset}?v=20261229-mys128`), `${code}: ${asset} version`);
     }
   }
   assert.deepEqual([en.sound.playLive, en.decks.playGaia, en.decks.playClassic, en.decks.playChinese], ["Bauhaus", "Gaia", "Pamela Colman", "Chinese"].map((n) => `Preview the ${n} Deck Music`));
   assert.deepEqual([pt.sound.playLive, pt.decks.playGaia, pt.decks.playClassic, pt.decks.playChinese], ["Bauhaus", "Gaia", "Pamela Colman", "Chinês"].map((n) => `Ouvir prévia da música do baralho ${n}`));
   assert.equal(en.decks.tierUpcoming, "First Additional Deck");
   assert.equal(pt.decks.tierUpcoming, "Primeiro Baralho Adicional");
-  assert.equal(pamela.tagline.en, "Restored historical 1909 public domain plates. Enjoy with quiet chamber sound, generated on the fly.");
-  assert.equal(pamela.tagline["pt-BR"], "Lâminas históricas de 1909 restauradas, em domínio público. Aproveite com um som de câmara sereno, criado na hora.");
+  assert.equal(pamela.tagline.en, "Restored historical 1909 public domain plates. Enjoy with original ever-changing music.");
+  assert.equal(pamela.tagline["pt-BR"], "Lâminas históricas de 1909 restauradas, em domínio público. Aproveite com música original em constante transformação.");
 });
 
 test("audio packs: every listed sample exists and every chapter can play", () => {

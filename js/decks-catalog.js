@@ -44,12 +44,11 @@ window.TecnoDecks = (() => {
 
   // Live music: large button + FFT panel right below it (shown by js/audio.js only while this deck plays).
   // Icon, label and state are filled in by TecnoAudio.syncUi(), shared with the top Bauhaus button.
-  function liveMusicMarkup(deck, t) {
+  function liveMusicMarkup(deck) {
     const id = esc(deck.id);
     return `
           <div class="deck-music">
-            <p class="deck-music-note" id="deck-music-note-${id}">${esc(t("decks.musicNote"))}</p>
-            <button type="button" class="btn btn-secondary music-btn" data-music-deck="${id}" aria-pressed="false" aria-describedby="deck-music-note-${id}"><svg class="gen-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg><span class="gen-play-label"><span class="gen-play-text"></span></span></button>
+            <button type="button" class="btn btn-secondary music-btn" data-music-deck="${id}" aria-pressed="false"><svg class="gen-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg><span class="gen-play-label"><span class="gen-play-text"></span></span></button>
             <div class="deck-fft" data-fft-deck="${id}" aria-hidden="true">
               <div class="deck-fft-clip"><div class="deck-fft-panel"><canvas data-fft-deck="${id}" aria-hidden="true"></canvas></div></div>
             </div>
@@ -93,7 +92,7 @@ window.TecnoDecks = (() => {
             </div>
             <p class="deck-tagline">${esc(tagline)}</p>
           </div>
-          ${deck.liveMusic ? liveMusicMarkup(deck, t) : deck.audioPreview ? filePreviewMarkup(deck, name, t) : ""}
+          ${deck.liveMusic ? liveMusicMarkup(deck) : deck.audioPreview ? filePreviewMarkup(deck, name, t) : ""}
         </div>
       </article>
     `;
@@ -349,7 +348,7 @@ window.TecnoDecks = (() => {
 
   async function init() {
     try {
-      const res = await fetch("/data/decks.json?v=20261229-mys127");
+      const res = await fetch("/data/decks.json?v=20261229-mys128");
       if (res.ok) catalog = await res.json();
     } catch {
       return;
