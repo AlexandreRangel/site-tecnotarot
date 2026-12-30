@@ -20,11 +20,12 @@
       "linkAptoide": "política de privacidade da Aptoide",
       "linkAppCoins": "política de privacidade da carteira AppCoins",
       "linkGoogle": "política de privacidade do Google",
-      "altApp": "Não coletamos, armazenamos, vendemos nem compartilhamos dados pessoais, diários de tiragens ou telemetria de uso, exceto os dados descritos na seção sobre a versão da Aptoide para iPhone e iPad.",
+      "altApp": "Não coletamos, armazenamos, vendemos nem compartilhamos dados pessoais, diários de tiragens ou telemetria de uso, exceto os dados descritos na seção sobre a versão da Aptoide para iPhone e iPad e as estatísticas de downloads do site descritas abaixo.",
       "altHeading": "O Aplicativo Tecno Tarot e Sua Privacidade",
       "altIntro": "O Tecno Tarot foi concebido como um aplicativo de tarô de artista, privado, para iOS, Android, Mac e Windows. Ele funciona sem conexão com a internet, exceto nos recursos descritos nas seções sobre compras e sobre a versão da Aptoide.",
       "altPurchases": "Baralhos opcionais são processados pela Apple App Store, Google Play, Microsoft Store ou Aptoide (AppCoins), conforme a versão do aplicativo. Para a versão da Aptoide, consulte a seção abaixo. O Quase-Cinema Lab nunca tem acesso aos seus dados de pagamento.",
       "altDescription": "Política de Privacidade do aplicativo Tecno Tarot e do site tecnotarot.com. Saiba como o aplicativo, suas compras e o site tratam os dados."
     }
-  }
+  },
+  "download_counting": "<strong>Contagem de downloads.</strong> Contamos de forma agregada os downloads feitos pelo site: o download direto do aplicativo para Mac e os arquivos do Press Kit (PDF e ZIP). Para o Press Kit, guardamos apenas o número de cliques por dia, idioma e formato do arquivo. Para cada download direto do aplicativo para Mac, guardamos a data e a hora, a versão do aplicativo e, quando disponíveis, a localização aproximada (país, região e cidade), o idioma, os parâmetros de campanha do link e o domínio do site de origem. Guardamos também um código (hash) calculado a partir do endereço IP, das informações do navegador, do dia e de uma chave secreta do servidor. Esse código muda a cada dia e serve apenas para estimar quantos visitantes baixaram o aplicativo no mesmo dia; ele continua armazenado junto com o registro do download. Nessas contagens, não guardamos dados pessoais, como seu nome, e-mail ou endereço IP. O endereço IP é usado apenas para gerar esse código e, por um curto período, para limitar abusos."
 }

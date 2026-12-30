@@ -20,7 +20,7 @@
       "linkAptoide": "Aptoide privacy notice",
       "linkAppCoins": "AppCoins wallet privacy notice",
       "linkGoogle": "Google privacy notice",
-      "altApp": "We do not collect, store, sell, or share personal data, reading journals, or usage analytics, except for the data described in the section on the Aptoide version for iPhone and iPad.",
+      "altApp": "We do not collect, store, sell, or share personal data, reading journals, or usage analytics, except for the data described in the section on the Aptoide version for iPhone and iPad and the website download statistics described below.",
       "altHeading": "The Tecno Tarot App and Your Privacy",
       "altIntro": "Tecno Tarot is designed as a private artist's tarot application for iOS, Android, Mac, and Windows. It works without an internet connection, except for the features described in the sections on purchases and on the Aptoide version.",
       "altPurchases": "Optional decks are processed by Apple App Store, Google Play, Microsoft Store, or Aptoide (AppCoins), depending on the version of the app. For the Aptoide version, see the section below. Quase-Cinema Lab never receives your payment details.",
@@ -29,9 +29,10 @@
     "original": {
       "intro": "Tecno Tarot is designed from the ground up as a private, 100% offline artist's tarot application for iOS, Android, Mac, and Windows.",
       "heading": "The Tecno Tarot App: Zero Data Collection",
-      "app": "We do not collect, store, sell, or share personal data, reading journals, or usage analytics.",
+      "app": "We do not collect, store, sell, or share personal data, reading journals, or usage analytics, except for the website download statistics described below.",
       "purchases": "Optional decks are processed exclusively by Apple App Store, Google Play, or Microsoft Store. Quase-Cinema Lab never receives your payment details.",
       "description": "Privacy Policy for the Tecno Tarot app and the tecnotarot.com website. The app is fully offline with zero ads and zero tracking; the website uses privacy-minded, aggregated analytics and the Reddit Pixel for visit measurement."
     }
-  }
+  },
+  "download_counting": "<strong>Download counting.</strong> We count downloads made through the website in aggregate: the direct download of the Mac app and the Press Kit files (PDF and ZIP). For the Press Kit, we store only the number of clicks per day, language, and file format. For each direct download of the Mac app, we store the date and time, the app version and, when available, the approximate location (country, region, and city), the language, the campaign parameters of the link, and the domain of the referring site. We also store a code (hash) calculated from the IP address, the browser information, the day, and a secret key on the server. This code changes every day and is used only to estimate how many visitors downloaded the app on the same day; it remains stored with the download record. In these counts, we do not store personal data such as your name, email address, or IP address. The IP address is used only to generate this code and, for a short time, to limit abuse."
 }
