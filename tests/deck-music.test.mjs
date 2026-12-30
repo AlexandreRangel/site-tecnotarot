@@ -1,0 +1,323 @@
+// Live deck music (29/12/2026, Alexandre): four decks, one engine, one AnalyserNode, one animation loop.
+// Architecture and rules: docs/dynamic-music-previews.md
+// PLAYWRIGHT_PATH / CHROME_PATH override the default locations of Playwright and Chrome.
+import test, { before, after } from "node:test";
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { existsSync, readFileSync } from "node:fs";
+import { extname, join, normalize } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const json = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
+const firstExisting = (...paths) => paths.find((p) => p && existsSync(p));
+const pwPath = firstExisting(process.env.PLAYWRIGHT_PATH, "/workspace/mys23/node_modules/playwright/index.mjs");
+const chromePath = firstExisting(process.env.CHROME_PATH, "/usr/bin/google-chrome", "C:/Program Files/Google/Chrome/Application/chrome.exe");
+assert.ok(pwPath, "Playwright not found: set PLAYWRIGHT_PATH to its index.mjs");
+const { chromium } = await import(pathToFileURL(pwPath).href);
+
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png", ".m4a": "audio/mp4", ".webp": "image/webp" };
+const DECKS = ["bauhaus", "gaia", "classic", "chinese"];
+const BASE = { bauhaus: "bauhaus-gen", gaia: "gaia-live", classic: "classic-live", chinese: "chinese-live" };
+
+let server, base, browser;
+before(async () => {
+  server = createServer(async (req, res) => {
+    let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    if (p.endsWith("/")) p += "index.html";
+    try {
+      const data = await readFile(join(root, normalize(p)));
+      res.writeHead(200, { "content-type": MIME[extname(p)] || "application/octet-stream" });
+      res.end(data);
+    } catch { res.writeHead(404); res.end(); }
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  base = "http://127.0.0.1:" + server.address().port;
+  browser = await chromium.launch({ executablePath: chromePath, headless: true, args: ["--autoplay-policy=no-user-gesture-required", "--mute-audio"] });
+});
+after(async () => { await browser?.close(); server?.close(); });
+
+// The tall default viewport keeps the top player and all the cards on screen, so every FFT may draw at once.
+async function open(path = "/", opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 7000 }, ...opts });
+  await ctx.route((url) => !url.href.startsWith(base), (r) => r.abort());
+  const page = await ctx.newPage();
+  const errors = [];
+  const audio = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("request", (r) => { if (r.url().includes("/assets/audio/")) audio.push(new URL(r.url()).pathname); });
+  await page.addInitScript(() => {
+    const m = (window.__m = { analysers: 0, contexts: 0, reads: [], pending: 0, maxPending: 0 });
+    const create = BaseAudioContext.prototype.createAnalyser;
+    BaseAudioContext.prototype.createAnalyser = function () { m.analysers++; return create.call(this); };
+    const AC = window.AudioContext;
+    window.AudioContext = class extends AC { constructor(...a) { super(...a); m.contexts++; } };
+    const read = AnalyserNode.prototype.getByteFrequencyData;
+    AnalyserNode.prototype.getByteFrequencyData = function (d) { m.reads.push(document.timeline.currentTime); return read.call(this, d); };
+    const raf = window.requestAnimationFrame;
+    window.requestAnimationFrame = (cb) => {
+      if (!new Error().stack.includes("/js/audio.js")) return raf.call(window, cb);
+      m.maxPending = Math.max(m.maxPending, ++m.pending);
+      return raf.call(window, (t) => { m.pending--; cb(t); });
+    };
+  });
+  await page.goto(base + path, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector(".deck-card.tier-upcoming .music-btn");
+  return { ctx, page, errors, audio };
+}
+
+const cardBtn = (deck) => `.deck-card .music-btn[data-music-deck="${deck}"]`;
+const playing = (page, deck) => page.waitForFunction((d) => { const s = TecnoAudio.getState(); return s.playing && s.deck === d; }, deck, { timeout: 20000 });
+const settled = (page) => page.waitForFunction(() => !TecnoAudio.getState().visualizerRunning, null, { timeout: 5000 });
+const ui = (page) => page.evaluate(() => ({
+  pressed: [...document.querySelectorAll("[data-music-deck]")].filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.id || "card-" + b.dataset.musicDeck),
+  panels: [...document.querySelectorAll(".deck-fft.is-visible")].map((p) => p.dataset.fftDeck),
+  shown: [...document.querySelectorAll(".deck-fft")].filter((p) => p.getBoundingClientRect().height > 5 && getComputedStyle(p).visibility === "visible").map((p) => p.dataset.fftDeck),
+  topPlaying: document.getElementById("gen-music-viz-btn").classList.contains("is-playing")
+}));
+
+test("Bauhaus: top button and card control one instance, with both FFTs in sync", async () => {
+  const { ctx, page, errors } = await open();
+  await page.click("#gen-play-btn");
+  await playing(page, "bauhaus");
+  await page.waitForTimeout(700);
+  assert.deepEqual(await ui(page), { pressed: ["gen-play-btn", "gen-music-viz-btn", "card-bauhaus"], panels: ["bauhaus"], shown: ["bauhaus"], topPlaying: true });
+
+  // Bar heights read back from the pixels of both canvases, in the same instant
+  const compare = () => page.evaluate(() => {
+    const levels = (cv) => {
+      const { width: w, height: h } = cv;
+      const px = cv.getContext("2d").getImageData(0, 0, w, h).data;
+      const inked = (x) => px[4 * ((h >> 1) * w + x) + 3] > 60;
+      let barW = 0;
+      while (inked(barW)) barW++;
+      return Array.from({ length: 72 }, (_, i) => {
+        const x = Math.round(i * (w - barW) / 71) + (barW >> 1);
+        let n = 0;
+        for (let y = 0; y < h; y++) if (px[4 * (y * w + x) + 3] > 60) n++;
+        return n / h;
+      });
+    };
+    const a = levels(document.getElementById("hero-music-viz"));
+    const b = levels(document.querySelector('.deck-fft canvas[data-fft-deck="bauhaus"]'));
+    return { peak: Math.max(...a), diff: Math.max(...a.map((v, i) => Math.abs(v - b[i]))) };
+  });
+  let peak = 0;
+  for (let i = 0; i < 12; i++) {
+    const r = await compare();
+    peak = Math.max(peak, r.peak);
+    assert.ok(r.diff < 0.06, `bars differ by ${r.diff}`);
+    await page.waitForTimeout(150);
+  }
+  assert.ok(peak > 0.12, `bars should move with the music (peak ${peak})`);
+
+  // The card button stops what the top button started, and the other way around
+  await page.click(cardBtn("bauhaus"));
+  await page.waitForTimeout(600);
+  assert.deepEqual(await ui(page), { pressed: [], panels: [], shown: [], topPlaying: false });
+  await page.click(cardBtn("bauhaus"));
+  await playing(page, "bauhaus");
+  await page.click("#gen-play-btn");
+  assert.equal((await ui(page)).pressed.length, 0);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("exclusivity: each deck stops the previous one, and only its own FFT shows", async () => {
+  const { ctx, page, errors, audio } = await open();
+  assert.deepEqual((await ui(page)).shown, [], "no FFT panel before playing");
+  for (const deck of DECKS) {
+    await page.click(cardBtn(deck));
+    await playing(page, deck);
+    await page.waitForTimeout(600);
+    const s = await ui(page);
+    assert.deepEqual(s.panels, [deck]);
+    assert.deepEqual(s.shown, [deck]);
+    assert.deepEqual(s.pressed, deck === "bauhaus" ? ["gen-play-btn", "gen-music-viz-btn", "card-bauhaus"] : ["card-" + deck]);
+    assert.equal(s.topPlaying, deck === "bauhaus");
+    assert.ok(audio.some((p) => p.startsWith(`/assets/audio/${BASE[deck]}/`)));
+  }
+  // Quick clicks: only the last deck survives, even while the others are still loading
+  await page.evaluate(() => { for (const d of ["gaia", "classic", "bauhaus", "gaia"]) TecnoAudio.toggleDeck(d); });
+  await playing(page, "gaia");
+  await page.waitForTimeout(600);
+  assert.deepEqual((await ui(page)).shown, ["gaia"]);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("one AnalyserNode, one loop, one read per frame; idle when stopped, hidden or off screen", async () => {
+  const { ctx, page, errors } = await open();
+  assert.equal(await page.evaluate(() => TecnoAudio.getState().visualizerRunning), false);
+  await page.click("#gen-play-btn");
+  await playing(page, "bauhaus");
+  await page.waitForTimeout(1200);
+  await page.click(cardBtn("chinese"));
+  await playing(page, "chinese");
+  await page.waitForTimeout(800);
+  const m = await page.evaluate(() => ({ ...__m, frames: new Set(__m.reads).size, reads: __m.reads.length }));
+  assert.equal(m.contexts, 1);
+  assert.equal(m.analysers, 1);
+  assert.equal(m.maxPending, 1, "a single loop");
+  assert.ok(m.reads > 20, `reads: ${m.reads}`);
+  assert.equal(m.reads, m.frames, "one frequency read per frame, whatever the number of canvases");
+
+  const quiet = async (label) => {
+    await settled(page);
+    const n = await page.evaluate(() => __m.reads.length);
+    await page.waitForTimeout(400);
+    assert.equal(await page.evaluate(() => __m.reads.length), n, label);
+  };
+  const setHidden = (v) => page.evaluate((v) => {
+    Object.defineProperty(document, "hidden", { configurable: true, get: () => v });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, v);
+  await setHidden(true);
+  await quiet("hidden tab");
+  await setHidden(false);
+  await page.waitForFunction(() => TecnoAudio.getState().visualizerRunning);
+
+  await page.setViewportSize({ width: 1440, height: 700 });
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await quiet("off screen");
+  assert.equal(await page.evaluate(() => TecnoAudio.getState().playing), true, "the music goes on");
+  await page.locator(cardBtn("chinese")).scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => TecnoAudio.getState().visualizerRunning);
+
+  await page.click(cardBtn("chinese"));
+  await quiet("stopped");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("audio is lazy: nothing before a click, then only the samples of today's chapter", async () => {
+  const { ctx, page, audio } = await open();
+  await page.waitForTimeout(1200);
+  assert.deepEqual(audio, []);
+  await page.click(cardBtn("classic"));
+  await playing(page, "classic");
+  await page.waitForFunction(() => { const s = TecnoAudio.getState(); return s.loadedSamples === s.totalDaySamples; }, null, { timeout: 30000 });
+  const { chapterId, totalDaySamples } = await page.evaluate(() => TecnoAudio.getState());
+  const engine = json("assets/audio/classic-live/engine.json");
+  const chaptersOf = new Map(engine.samples.map((s) => [s.file, s.chapters]));
+  const files = audio.filter((p) => p.endsWith(".m4a")).map((p) => p.split("/").pop());
+  assert.equal(new Set(files).size, totalDaySamples);
+  assert.ok(files.length < engine.samples.length * 0.7, `${files.length} of ${engine.samples.length}`);
+  for (const f of files) assert.ok(!chaptersOf.get(f) || chaptersOf.get(f).includes(chapterId), f);
+  await ctx.close();
+});
+
+test("chapters of the day follow the app's reference vectors", async () => {
+  const ids = "orvalho gruta papel vidro sino mare brasa neblina corda trovao lua relva poeira rio ferro aurora".split(" ");
+  const list = ids.map((id) => ({ id, opening: !["gruta", "trovao", "ferro"].includes(id) }));
+  const expected = {
+    "2026-12-01": "corda sino poeira relva trovao neblina brasa rio papel orvalho lua vidro gruta aurora mare ferro",
+    "2026-12-02": "orvalho lua brasa rio gruta poeira papel relva ferro neblina mare vidro trovao aurora corda sino",
+    "2026-12-03": "brasa trovao relva neblina corda ferro aurora poeira vidro rio lua mare orvalho gruta papel sino",
+    "2026-12-04": "rio mare aurora sino trovao corda neblina poeira vidro papel ferro brasa relva orvalho gruta lua"
+  };
+  const { ctx, page } = await open();
+  const got = await page.evaluate(({ list, days }) => Object.fromEntries(days.map((d) => [d, TecnoAudio.dailyChapters("ever-changing-120", list, new Date(d + "T12:00:00")).join(" ")])), { list, days: Object.keys(expected) });
+  assert.deepEqual(got, expected);
+  await ctx.close();
+});
+
+test("a catalog re-render keeps the music and the state of the new buttons", async () => {
+  const { ctx, page, errors } = await open("/pt-br/");
+  await page.click(cardBtn("gaia"));
+  await playing(page, "gaia");
+  await page.evaluate(() => TecnoDecks.render());
+  await page.waitForTimeout(600);
+  assert.deepEqual((await ui(page)).shown, ["gaia"]);
+  assert.equal(await page.innerText(cardBtn("gaia")), "Pausar a música do baralho Gaia");
+  await page.click(cardBtn("gaia"));
+  assert.equal(await page.innerText(cardBtn("gaia")), "Ouvir prévia da música do baralho Gaia");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+for (const [name, opts] of [["desktop 1440", { viewport: { width: 1440, height: 900 } }], ["mobile 390", { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]]) {
+  test(`layout on ${name}: full-width buttons, FFT as wide as the button, no horizontal scroll`, async () => {
+    for (const path of ["/", "/pt-br/", "/de/", "/ar/"]) {
+      const { ctx, page } = await open(path, opts);
+      await page.click(cardBtn("gaia"));
+      await playing(page, "gaia");
+      await page.waitForTimeout(500);
+      const r = await page.evaluate(() => {
+        const box = (e) => e.getBoundingClientRect();
+        const h3 = document.querySelector(".tier-head--additional h3");
+        return {
+          overflow: document.documentElement.scrollWidth - innerWidth,
+          topFft: Math.round(box(document.getElementById("gen-music-viz-btn")).width),
+          gap: box(document.querySelector(".deck-card.tier-upcoming")).top - box(h3).bottom,
+          line: getComputedStyle(h3.parentElement).borderBottomWidth,
+          cards: [...document.querySelectorAll(".deck-music")].map((m) => ({ col: box(m).width, btn: box(m.querySelector(".music-btn")).width, fft: box(m.querySelector(".deck-fft-panel")).width })),
+          canvas: (() => { const c = document.querySelector('.deck-fft.is-visible canvas'); return c.width / c.clientWidth; })()
+        };
+      });
+      assert.ok(r.overflow <= 0, `${path} overflow ${r.overflow}`);
+      assert.equal(r.topFft, opts.isMobile ? 89 : 285, `${path} top FFT width`);
+      assert.ok(Math.abs(r.gap - 19.7) < 1, `${path} heading gap ${r.gap}`);
+      assert.equal(r.line, "0px");
+      assert.equal(r.cards.length, 4);
+      for (const c of r.cards) {
+        assert.ok(Math.abs(c.btn - c.col) < 1 && Math.abs(c.fft - c.btn) < 1, `${path} ${JSON.stringify(c)}`);
+      }
+      assert.ok(Math.abs(r.canvas - (opts.deviceScaleFactor || 1)) < 0.05, `HiDPI canvas ratio ${r.canvas}`);
+      await ctx.close();
+    }
+  });
+}
+
+test("reduced motion: a few quiet updates per second and no panel transition", async () => {
+  const { ctx, page } = await open("/", { reducedMotion: "reduce" });
+  await page.click("#gen-play-btn");
+  await playing(page, "bauhaus");
+  const n = await page.evaluate(() => __m.reads.length);
+  await page.waitForTimeout(2000);
+  const reads = (await page.evaluate(() => __m.reads.length)) - n;
+  assert.ok(reads >= 2 && reads <= 10, `reads in 2 s: ${reads}`);
+  assert.equal(await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector(".deck-fft")).transitionDuration)), 0);
+  await ctx.close();
+});
+
+test("copy: labels in the 30 languages, exact English and Portuguese texts", () => {
+  const languages = json("i18n/languages.json");
+  assert.equal(languages.length, 30);
+  const keys = ["musicNote", "tierUpcoming", "playGaia", "stopGaia", "playClassic", "stopClassic", "playChinese", "stopChinese"];
+  const en = json("i18n/en.json");
+  const pt = json("i18n/pt-BR.json");
+  const catalog = json("data/decks.json").tiers;
+  const pamela = catalog.included.find((d) => d.id === "classic");
+  const live = [...catalog.included, ...catalog.upcoming].filter((d) => d.liveMusic).map((d) => d.id);
+  assert.deepEqual(live.sort(), [...DECKS].sort());
+  for (const { code } of languages) {
+    const d = json(`i18n/${code}.json`);
+    const labels = [d.sound.playLive, d.sound.stopLive, ...keys.map((k) => d.decks[k])];
+    assert.ok(labels.every((s) => typeof s === "string" && s.trim()), code);
+    assert.equal(new Set(labels).size, labels.length, `${code}: every label is different`);
+    if (code !== "en") assert.ok(!labels.some((s) => /\b(Preview the|Pause the|Deck Music)\b/.test(s)), `${code}: English left`);
+    if (code !== "en") assert.notEqual(pamela.tagline[code], pamela.tagline.en, code);
+    assert.ok(pamela.tagline[code]?.includes("1909"), code);
+    const html = readFileSync(join(root, code === "en" ? "" : code.toLowerCase(), "index.html"), "utf8");
+    for (const asset of ["css/style.css", "js/audio.js", "js/decks-catalog.js", "js/i18n.js", "js/main.js"]) {
+      assert.ok(html.includes(`${asset}?v=20261229-mys127`), `${code}: ${asset} version`);
+    }
+  }
+  assert.deepEqual([en.sound.playLive, en.decks.playGaia, en.decks.playClassic, en.decks.playChinese], ["Bauhaus", "Gaia", "Pamela Colman", "Chinese"].map((n) => `Preview the ${n} Deck Music`));
+  assert.deepEqual([pt.sound.playLive, pt.decks.playGaia, pt.decks.playClassic, pt.decks.playChinese], ["Bauhaus", "Gaia", "Pamela Colman", "Chinês"].map((n) => `Ouvir prévia da música do baralho ${n}`));
+  assert.equal(en.decks.tierUpcoming, "First Additional Deck");
+  assert.equal(pt.decks.tierUpcoming, "Primeiro Baralho Adicional");
+  assert.equal(pamela.tagline.en, "Restored historical 1909 public domain plates. Enjoy with quiet chamber sound, generated on the fly.");
+  assert.equal(pamela.tagline["pt-BR"], "Lâminas históricas de 1909 restauradas, em domínio público. Aproveite com um som de câmara sereno, criado na hora.");
+});
+
+test("audio packs: every listed sample exists and every chapter can play", () => {
+  for (const deck of DECKS) {
+    const dir = `assets/audio/${BASE[deck]}`;
+    const engine = json(`${dir}/engine.json`);
+    for (const s of engine.samples) assert.ok(existsSync(join(root, dir, s.file)), `${deck}: ${s.file}`);
+    for (const c of engine.chapters.list) assert.ok(engine.samples.some((s) => !s.chapters || s.chapters.includes(c.id)), `${deck}: ${c.id}`);
+  }
+});

@@ -91,8 +91,8 @@
     "eyebrow": "NHẠC NỀN BẤT TẬN",
     "title": "Nhạc nền ambient bất tận luôn biến đổi & âm thanh không gian",
     "subtitle": "Những sáng tác nguyên bản của Alexandre Rangel: các tổ khúc nhạc nền ambient bất tận luôn biến đổi, không bao giờ lặp lại, được tạo theo thời gian thực cho từng bộ bài và cảm xúc khoảnh khắc. Âm thanh không gian lan tỏa ấm áp ngay cả trên loa điện thoại, laptop, không cần tai nghe.",
-    "playLive": "Nghe nhạc bộ Bauhaus",
-    "stopLive": "Tạm dừng nhạc bộ Bauhaus",
+    "playLive": "Nghe thử nhạc bộ bài Bauhaus",
+    "stopLive": "Tạm dừng nhạc bộ bài Bauhaus",
     "liveStatusIdle": "Sẵn sàng — nhấn để nghe không gian âm thanh Bauhaus trực tiếp",
     "liveStatusPlaying": "Đang phát trực tiếp bằng Web Audio…",
     "spatialNote": "Trường âm stereo không gian — nghe rõ trên loa, không cần tai nghe."
@@ -106,12 +106,19 @@
     "tierIncludedSub": "Sẵn sàng dùng offline ngay khi cài Tecno Tarot.",
     "tierReleased": "Bộ bài tùy chọn để mua",
     "tierReleasedSub": "78 lá bài nguyên bản với 3D parallax và nhạc nền ambient bất tận riêng.",
-    "tierUpcoming": "Bộ bài sắp ra mắt",
+    "tierUpcoming": "Bộ bài bổ sung đầu tiên",
     "chineseRelease": "Ngày 1 tháng 1 năm 2027",
     "cardsCount": "78 lá",
     "previewPlay": "Nghe thử nhạc",
     "previewPause": "Tạm dừng nghe thử",
-    "appleUniversal": "Trên thiết bị Apple, bộ bài tùy chọn mua một lần dùng chung cho iPhone, iPad và Mac."
+    "appleUniversal": "Trên thiết bị Apple, bộ bài tùy chọn mua một lần dùng chung cho iPhone, iPad và Mac.",
+    "musicNote": "Âm nhạc biến đổi không ngừng, không bao giờ lặp lại",
+    "playGaia": "Nghe thử nhạc bộ bài Gaia",
+    "stopGaia": "Tạm dừng nhạc bộ bài Gaia",
+    "playClassic": "Nghe thử nhạc bộ bài Pamela Colman",
+    "stopClassic": "Tạm dừng nhạc bộ bài Pamela Colman",
+    "playChinese": "Nghe thử nhạc bộ bài Trung Hoa",
+    "stopChinese": "Tạm dừng nhạc bộ bài Trung Hoa"
   },
   "advantages": {
     "eyebrow": "VÌ SAO NÊN TẢI",

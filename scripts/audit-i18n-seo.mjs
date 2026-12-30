@@ -29,6 +29,11 @@ const titlesSeen = new Map();
 const descsSeen = new Map();
 
 const FORBIDDEN_EN_PT = /\b(authorial|autoral|unique|único|única|first|primeiro|primeira|prediction|previsão|previsões|destiny|destino|rider[- ]waite|pack|packs|dolby|vj xorume)\b/gi;
+// Requested heading above the Chinese deck: only this exact text, in this exact key, may say "First"/"Primeiro".
+const FIRST_HEADING = { en: "First Additional Deck", "pt-BR": "Primeiro Baralho Adicional" };
+// Music is never described as generated, in any language. Single exception: the exact Pamela Colman Smith text in English.
+const GENERATIVE_ALL = /generat|gerativ|génér|gener(?:ad|ar|iert|ier|oitu)|генератив|генер[иу]|生成|생성|genererad|genereret|generert|gegenereerd/i;
+const PAMELA_EN = "Restored historical 1909 public domain plates. Enjoy with quiet chamber sound, generated on the fly.";
 const BRAND_FORBIDDEN_ALL = /\b(rider[- ]waite|dolby|vj xorume)\b/gi;
 
 for (const lang of languages) {
@@ -45,6 +50,7 @@ for (const lang of languages) {
     errors.push(`[${lang.code}] Key parity mismatch: missing=${missing.length}, extra=${extra.length}`);
   }
 
+  if (dict.decks?.tierUpcoming === FIRST_HEADING[lang.code]) dict.decks.tierUpcoming = "";
   // "First name" is the standard form-field label (waitlist), not a marketing claim; exempt only that phrase.
   const rawText = JSON.stringify(dict).replace(/\bfirst([- ])name\b/gi, "given$1name");
   if (lang.code === "en" || lang.code === "pt-BR") {
@@ -96,6 +102,28 @@ for (const lang of languages) {
     const dv = descMatch[1];
     if (descsSeen.has(dv)) errors.push(`[${lang.code}] Duplicate meta description with [${descsSeen.get(dv)}]`);
     descsSeen.set(dv, lang.code);
+  }
+}
+
+// Deck catalog and music labels
+const decksJson = JSON.parse(readFileSync(resolve(ROOT, "data/decks.json"), "utf8"));
+for (const deck of [...(decksJson.tiers.included || []), ...(decksJson.tiers.upcoming || [])]) {
+  for (const field of ["name", "tagline"]) {
+    for (const lang of languages) {
+      const text = deck[field]?.[lang.code];
+      if (!text) { errors.push(`decks.json: ${deck.id}.${field} missing [${lang.code}]`); continue; }
+      if (text !== PAMELA_EN && GENERATIVE_ALL.test(text)) errors.push(`decks.json: ${deck.id}.${field} [${lang.code}] describes generated content: ${text}`);
+      if (BRAND_FORBIDDEN_ALL.test(text) || ((lang.code === "en" || lang.code === "pt-BR") && FORBIDDEN_EN_PT.test(text))) errors.push(`decks.json: ${deck.id}.${field} [${lang.code}] forbidden word: ${text}`);
+      BRAND_FORBIDDEN_ALL.lastIndex = FORBIDDEN_EN_PT.lastIndex = 0;
+      if (lang.code === "pt-BR" && text.includes("—")) errors.push(`decks.json: ${deck.id}.${field} [pt-BR] em-dash`);
+    }
+  }
+}
+for (const lang of languages) {
+  const { sound, decks } = JSON.parse(readFileSync(resolve(ROOT, `i18n/${lang.code}.json`), "utf8"));
+  for (const text of [sound.playLive, sound.stopLive, ...Object.entries(decks).filter(([k]) => /^(musicNote|(play|stop)[A-Z])/.test(k)).map(([, v]) => v)]) {
+    if (GENERATIVE_ALL.test(text)) errors.push(`[${lang.code}] Music label describes generated content: ${text}`);
+    if (lang.code === "pt-BR" && text.includes("—")) errors.push(`[pt-BR] em-dash in music label: ${text}`);
   }
 }
 

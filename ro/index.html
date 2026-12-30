@@ -70,7 +70,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20261229-mys124b">
+  <link rel="stylesheet" href="/css/style.css?v=20261229-mys127">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -656,7 +656,7 @@
         </div>
       </section>
 
-      <!-- EVER-CHANGING INFINITE AMBIENT MUSIC: Bauhaus Live Web Audio Engine -->
+      <!-- EVER-CHANGING INFINITE AMBIENT MUSIC: live Bauhaus preview (same instance as its deck card) -->
       <section class="section" id="sound">
         <div class="container">
           <div class="section-header">
@@ -667,8 +667,8 @@
           <div class="sound-player">
             <div class="audio-controls-row">
               <div class="gen-play-row">
-                <button type="button" class="btn btn-secondary" id="gen-play-btn" aria-pressed="false"><svg class="gen-play-icon" data-icon="play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.8v12.4c0 .65.7 1.05 1.26.72l10.1-6.2a.85.85 0 0 0 0-1.44l-10.1-6.2A.84.84 0 0 0 8 5.8Z" fill="currentColor" fill-opacity="0.16"/></svg><span class="gen-play-label"><span class="gen-play-text" data-i18n="sound.playLive">Ascultă muzica setului Bauhaus</span></span></button>
-                <button type="button" class="btn btn-secondary gen-music-viz-btn" id="gen-music-viz-btn" aria-pressed="false" data-i18n-aria="sound.playLive" aria-label="Ascultă muzica setului Bauhaus"><canvas class="hero-music-viz" id="hero-music-viz" width="112" height="58" aria-hidden="true"></canvas></button>
+                <button type="button" class="btn btn-secondary" id="gen-play-btn" data-music-deck="bauhaus" aria-pressed="false"><svg class="gen-play-icon" data-icon="play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.8v12.4c0 .65.7 1.05 1.26.72l10.1-6.2a.85.85 0 0 0 0-1.44l-10.1-6.2A.84.84 0 0 0 8 5.8Z" fill="currentColor" fill-opacity="0.16"/></svg><span class="gen-play-label"><span class="gen-play-text" data-i18n="sound.playLive">Ascultă un fragment din muzica setului Bauhaus</span></span></button>
+                <button type="button" class="btn btn-secondary gen-music-viz-btn" id="gen-music-viz-btn" data-music-deck="bauhaus" aria-pressed="false" data-i18n-aria="sound.playLive" aria-label="Ascultă un fragment din muzica setului Bauhaus"><canvas class="hero-music-viz" id="hero-music-viz" data-fft-deck="bauhaus" width="140" height="58" aria-hidden="true"></canvas></button>
               </div>
               <label class="volume-wrap">
                 <span aria-hidden="true">🔊</span>
@@ -942,18 +942,18 @@ iOS, Android, Mac și Windows.</a>
 
   <script src="/js/starfield.js?v=20261227-mys103" defer></script>
   <script src="/js/daily-starfield.js" defer></script>
-  <script src="/js/i18n.js?v=20261229-mys125" defer></script>
+  <script src="/js/i18n.js?v=20261229-mys127" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js?v=20261227-mys109b" defer></script>
   <script src="/js/bauhaus-card-back.js?v=20261227-mys100" defer></script>
   <script src="/js/daily-draw.js?v=20261227-mys109b" defer></script>
   <script src="/js/reading-typography.js?v=20261227-mys109b" defer></script>
-  <script src="/js/audio.js?v=20261228-mys115c" defer></script>
-  <script src="/js/decks-catalog.js?v=20261228-mys116f" defer></script>
+  <script src="/js/audio.js?v=20261229-mys127" defer></script>
+  <script src="/js/decks-catalog.js?v=20261229-mys127" defer></script>
   <script src="/js/world-map.js?v=20261229-mys124b" defer></script>
   <script src="/js/presskit.js?v=20261225-mys88" defer></script>
   <script src="/js/langs-popup.js?v=20261228-mys117" defer></script>
   <script src="/js/waitlist.js?v=20261226-mys96" defer></script>
-  <script src="/js/main.js?v=20261229-mys125" defer></script>
+  <script src="/js/main.js?v=20261229-mys127" defer></script>
 </body>
 </html>

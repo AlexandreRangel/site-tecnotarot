@@ -1,0 +1,133 @@
+# Dynamic deck music previews
+
+How the live music of the four decks (Bauhaus, Gaia Goddesses, Pamela Colman Smith, Chinese) works on tecnotarot.com,
+and the rules to follow when it is refreshed or a deck is added.
+
+The site does not play a recording. It loads small samples and an orchestration file (`engine.json`) and plays the
+composition live with Web Audio, following the same rules as the app. That is why it never repeats.
+
+| File | Role |
+| --- | --- |
+| `js/audio.js` | Engine, playback state, buttons and FFT visualizers (`window.TecnoAudio`) |
+| `js/decks-catalog.js` | Deck cards: button and FFT panel for decks with `"liveMusic": true` in `data/decks.json` |
+| `assets/audio/<deck>/` | `engine.json` + AAC samples of each deck |
+| `scripts/build-deck-previews.mjs` | Exports a deck's web slice from the app's music pack |
+| `tests/deck-music.test.mjs` | Automated tests |
+
+## 1. Source and chapter selection
+
+The source is the deck's published music pack in the app (`<pack>/music/engine.json` + `samples/`), at the version locked in
+the app repository (`docs/deck-packs.lock.json`). Rules of composition: `docs/musica-ever-changing.md` in the app repository.
+
+| Deck | Pack | Content version | Folder | Chapters | Samples | Size |
+| --- | --- | --- | --- | --- | --- | --- |
+| Bauhaus | `bauhaus` | 22 | `bauhaus-gen` | 16 of 16 | 126 | 8.78 MB |
+| Gaia Goddesses | `deusas-da-natureza-3d` | 28 | `gaia-live` | 8 of 16 | 93 | 9.27 MB |
+| Pamela Colman Smith | `rws-pam-a` | 16 | `classic-live` | 8 of 16 | 100 | 9.47 MB |
+| Chinese | `chinese` | 15 | `chinese-live` | 8 of 16 | 99 | 9.43 MB |
+
+- Each pack has 8 musical themes in two variants (`_1`, `_2`). The web slice keeps **one chapter per theme** (`_1`), so
+  every theme is present at about 9 MB per deck. Bauhaus samples are lighter, so its 16 chapters stay.
+- Groups with `role: "card"` are dropped: they only sound with a card on the table.
+- A sample is kept when some kept group uses its instrument and it is common to all chapters or belongs to a kept one.
+- `engine.json` is reduced to the fields the web engine reads. Musical values are never edited by hand.
+
+## 2. Sample conversion
+
+AAC-LC, 128 kbps target, 48 kHz, original channel count, no metadata, index at the start of the file:
+
+```
+ffmpeg -v error -y -i in -vn -map_metadata -1 -c:a aac -b:a 128k -ar 48000 -movflags +faststart out.m4a
+```
+
+Loop points and gains (`loopStartSample`, `loopEndSample`, `gainDb`) come from the pack unchanged.
+
+## 3. Lazy loading
+
+1. **Page load: no audio request at all**, not even `engine.json`.
+2. **Click:** the `AudioContext` is created and resumed synchronously inside the click (required by iOS), then `engine.json` loads.
+3. **Chapter of the day** (section 4) is chosen. Only the samples that can sound in it are requested: about 47 to 57 files.
+4. **First notes:** playback starts as soon as the identity (`base`) beds, pads and gestures are decoded. The rest of the day's
+   samples follow in the background, six at a time, chapter samples before common ones.
+5. **Next chapter:** its samples load about 45 s before the change, which only happens after 8 to 9 minutes.
+6. Decoded audio is large, so only the current deck is kept in memory. Files stay in the browser's HTTP cache.
+
+## 4. Chapter, key and starting note of the day
+
+Same arithmetic as the app (FNV-1a 32 bits as seed, mulberry32 as generator), checked in the tests against the app's vectors:
+
+- Ring: a shuffle of the chapters seeded with `"{deck}|{YYYY-MM-DD}|chapters"` (local date).
+- Opening chapter: the earliest in the ring that has `opening` other than `false` and was not among yesterday's opening three.
+- Key and starting degree: drawn with `"{deck}|{date}|opening|0"` inside `variety.opening`.
+
+Everything after the opening is drawn at random, so two plays on the same day share chapter and key but not notes.
+
+## 5. Orchestration
+
+- **Groups.** `base` groups always sound. `group` ones rotate in sections of 35 to 85 s with crossfades, respecting the
+  `chapters` and `excludes` of each group. Each section also draws density, octave shift and progression start.
+- **Layers.** `bed`, `eno_loops`, `chords`, `scatter`, `random_walk` and `pattern` (Euclidean rhythms).
+- **Pitch.** Scale, key of the day, instrument range, `register` ceiling (high notes fold down an octave, a few pass, quieter
+  and shorter) and `tuning` in cents. The nearest sample is resampled to the note.
+- **Variety.** Minimum gap per family, no immediate repeat, cooldown per recording. Start holds apply to unpitched recordings only.
+- **Chapters** last 8 to 9 minutes, change with a long crossfade and follow the ring of the day.
+
+Preview adaptations, because a preview is short: identity loops enter within seconds, pitched notes skip the start holds, and
+sessions open with a 6 s swell. Not carried over from the app: the silence and breathing plan, moving sources, slow
+modulation cycles, and everything that depends on a card on the table.
+
+## 6. Signal path and loudness
+
+```
+voice (envelope, low-pass, pan) -> group bus -> deck input
+  sends: reverb (stereo impulse response from a fixed seed) and ping-pong delay -> deck input
+deck input -> high-pass -> compressor -> makeup + trim -> EQ -> limiter -> soft clip -> session fade
+  -> user volume -> ONE AnalyserNode -> speakers
+```
+
+Master values come from `effects.master` in `engine.json`. Browser compressors add makeup gain of their own, so each
+deck has a `trimDb` in `DECKS` (`js/audio.js`): Bauhaus -8.5, Gaia -9, Pamela Colman Smith -8.5, Chinese -10.
+
+Reference: the previous Bauhaus preview measured -11.7 to -13.8 LUFS integrated at full volume. Every deck should stay
+around that range (-10.5 to -14.5 LUFS depending on the chapter) with true peak below -3 dBTP. To calibrate, capture the
+output at full volume for at least 45 s, on two or more dates per deck, and measure with `ffmpeg -af ebur128=peak=true`.
+
+Stopping fades out in 0.45 s, then every node is stopped and disconnected. A session limits simultaneous notes with
+`max_voices`.
+
+## 7. Playback state
+
+- One session at a time. Starting a deck stops the previous one, including one that is still loading.
+- Every element with `data-music-deck="<id>"` controls and reflects the same session. The top Bauhaus button, the top FFT and
+  the Bauhaus card are three views of one instance.
+- `TecnoAudio.syncUi()` is the only place that writes labels, icons, `aria-pressed`, `aria-busy` and panel visibility. It runs on
+  every state change, language change and catalog render.
+- Decks without `liveMusic` (hidden reserve tiers) may still use a static `audioPreview` file.
+
+## 8. FFT visualizers
+
+- Every `canvas[data-fft-deck]` is a view. **One `AnalyserNode`, one read per frame, one `requestAnimationFrame` loop** feed all of them.
+- Bars are logarithmic bands from 45 Hz to 12 kHz. Views with the same number of bars share the same values, so the two
+  Bauhaus FFTs match. The top one has 72 bars from 768 px up and 48 below. Cards have 72, 48 or 32 depending on their width.
+- The loop only runs with a playing deck (or bars still settling after a stop), a visible tab (`document.hidden`) and at least one
+  of its canvases on screen (`IntersectionObserver`). Otherwise no frame is scheduled.
+- Canvases use whole device pixels (`ResizeObserver`, up to 3x). No layout is read inside the loop.
+- `prefers-reduced-motion`: four updates per second, no transitions, no moving sparkles.
+- Canvases in the cards are decorative (`aria-hidden="true"`). The buttons carry the state and the localized label.
+- A card's panel opens below its button, with the same width, only while that deck plays.
+
+## 9. Copy
+
+- Labels live in `i18n/<lang>.json`: `sound.playLive`, `sound.stopLive`, `decks.play*`, `decks.stop*`, `decks.musicNote`. All 30 languages change together.
+- Describe the music as ever-changing, or as music that never repeats. `scripts/audit-i18n-seo.mjs` checks the vocabulary.
+
+## 10. Refreshing or adding a deck
+
+1. Check the pack version against the app's lock file.
+2. Add the deck to `DECKS` in `scripts/build-deck-previews.mjs` if it is new, then run
+   `node scripts/build-deck-previews.mjs <packs root> <deck>` (needs `ffmpeg`; only reads the packs).
+3. New deck: add it to `DECKS` in `js/audio.js` (folder, labels, `trimDb`), set `"liveMusic": true` in `data/decks.json`, add the two labels in the 30 languages.
+4. Calibrate `trimDb` (section 6).
+5. Bump the `?v=` of the changed assets and run `node scripts/build-i18n-pages.mjs`.
+6. Run `node --test tests/deck-music.test.mjs` (set `PLAYWRIGHT_PATH` and `CHROME_PATH` if they are not in the default
+   locations) and `node scripts/audit-i18n-seo.mjs`.

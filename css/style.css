@@ -6309,7 +6309,7 @@ html[dir="rtl"] .presskit-lang-select,
 }
 .sound-player .gen-play-row {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 89px; /* phones: FFT 25% wider (was ~71px) */
   align-items: stretch;
   gap: var(--gen-play-gap);
   max-width: 100%;
@@ -6366,18 +6366,20 @@ html[dir="rtl"] .presskit-lang-select,
   pointer-events: none;
 }
 /* MYS-115c: sparkles over the FFT bars, only while music is actually playing */
-.sound-player .gen-music-viz-btn .viz-sparkles {
+.sound-player .gen-music-viz-btn .viz-sparkles,
+.deck-fft .viz-sparkles {
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.35s ease, visibility 0s linear 0.35s;
 }
-.sound-player .gen-music-viz-btn.is-playing:not(.is-loading) .viz-sparkles {
+.sound-player .gen-music-viz-btn.is-playing:not(.is-loading) .viz-sparkles,
+.deck-fft.is-visible .viz-sparkles {
   opacity: 1;
   visibility: visible;
   transition: opacity 0.35s ease, visibility 0s;
 }
 .sound-player .audio-controls-row .volume-wrap {
-  width: calc((100% - var(--gen-play-gap)) * 0.75);
+  width: calc(100% - var(--gen-play-gap) - 89px);
   align-self: flex-start;
 }
 
@@ -6394,16 +6396,16 @@ html[dir="rtl"] .presskit-lang-select,
 }
 
 /* MYS-111c: on desktop and wide screens (>= 768px) the FFT visualizer beside
-   Play Music doubles in width (~114px -> ~228px), same height, same line.
+   Play Music doubles in width (~114px -> ~228px), same height, same line; then 25% wider (285px).
    Mobile portrait keeps the compact 1/3-width visualizer. */
 @media (min-width: 768px) {
   .sound-player .gen-play-row {
-    grid-template-columns: minmax(0, max-content) 228px;
+    grid-template-columns: minmax(0, max-content) 285px;
     width: max-content;
     max-width: 100%;
   }
   .sound-player .audio-controls-row .volume-wrap {
-    width: calc(100% - var(--gen-play-gap) - 228px);
+    width: calc(100% - var(--gen-play-gap) - 285px);
   }
 }
 
@@ -6411,10 +6413,10 @@ html[dir="rtl"] .presskit-lang-select,
    visualizer at least 97px wide (95px canvas + 1px borders). Phones (2x/3x) are unaffected. */
 @media (max-width: 767.98px) and (max-resolution: 1.49dppx) {
   .sound-player .gen-play-row {
-    grid-template-columns: minmax(0, 3fr) minmax(97px, 1fr);
+    grid-template-columns: minmax(0, 1fr) 121px;
   }
   .sound-player .audio-controls-row .volume-wrap {
-    width: min(calc((100% - var(--gen-play-gap)) * 0.75), calc(100% - var(--gen-play-gap) - 97px));
+    width: calc(100% - var(--gen-play-gap) - 121px);
   }
 }
 
@@ -6436,32 +6438,39 @@ html[dir="rtl"] .presskit-lang-select,
   box-shadow: 0 10px 28px rgba(6, 4, 18, 0.4), inset 0 1px 0 rgba(255, 224, 160, 0.18);
   overflow: visible;
 }
-.sound-player .audio-controls-row .gen-play-row #gen-play-btn:hover {
+.sound-player .audio-controls-row .gen-play-row #gen-play-btn:hover,
+.deck-music .music-btn:hover {
   color: #ffe0a0;
   background: linear-gradient(180deg, rgba(255, 193, 77, 0.22), rgba(42, 33, 96, 0.92));
   border-color: var(--gold);
   box-shadow: 0 14px 34px rgba(255, 193, 77, 0.22);
 }
 .sound-player .audio-controls-row .gen-play-row #gen-play-btn.is-playing,
-.sound-player .audio-controls-row .gen-play-row #gen-play-btn.is-loading {
+.sound-player .audio-controls-row .gen-play-row #gen-play-btn.is-loading,
+.deck-music .music-btn.is-playing,
+.deck-music .music-btn.is-loading {
   color: var(--gold);
   background: linear-gradient(180deg, rgba(138, 240, 212, 0.12), rgba(26, 22, 68, 0.86));
   border-color: rgba(138, 240, 212, 0.58);
   box-shadow: 0 10px 26px rgba(138, 240, 212, 0.14), inset 0 1px 0 rgba(138, 240, 212, 0.18);
 }
-.sound-player .audio-controls-row .gen-play-row #gen-play-btn.is-playing:hover {
+.sound-player .audio-controls-row .gen-play-row #gen-play-btn.is-playing:hover,
+.deck-music .music-btn.is-playing:hover {
   background: linear-gradient(180deg, rgba(138, 240, 212, 0.18), rgba(36, 28, 84, 0.92));
   border-color: rgba(138, 240, 212, 0.8);
 }
-.sound-player .audio-controls-row .gen-play-row #gen-play-btn:active {
+.sound-player .audio-controls-row .gen-play-row #gen-play-btn:active,
+.deck-music .music-btn:active {
   transform: translateY(1px);
   border-color: rgba(138, 240, 212, 0.8);
 }
-.sound-player .audio-controls-row .gen-play-row #gen-play-btn:focus-visible {
+.sound-player .audio-controls-row .gen-play-row #gen-play-btn:focus-visible,
+.deck-music .music-btn:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
-#gen-play-btn .gen-play-icon {
+#gen-play-btn .gen-play-icon,
+.music-btn .gen-play-icon {
   display: block;
   flex: 0 0 20px;
   width: 20px;
@@ -6469,7 +6478,8 @@ html[dir="rtl"] .presskit-lang-select,
   margin: 0;
   align-self: center;
 }
-#gen-play-btn.is-playing .gen-play-icon {
+#gen-play-btn.is-playing .gen-play-icon,
+.music-btn.is-playing .gen-play-icon {
   color: #8af0d4;
 }
 #gen-play-btn .gen-play-label {
@@ -6490,7 +6500,8 @@ html[dir="rtl"] .presskit-lang-select,
 @keyframes gen-music-loading {
   to { transform: rotate(360deg); }
 }
-#gen-play-btn.is-loading .gen-play-icon {
+#gen-play-btn.is-loading .gen-play-icon,
+.music-btn.is-loading .gen-play-icon {
   animation: gen-music-loading 1.1s linear infinite;
 }
 @media (max-width: 520px) {
@@ -6506,7 +6517,8 @@ html[dir="rtl"] .presskit-lang-select,
     transition: none;
     transform: none;
   }
-  #gen-play-btn.is-loading .gen-play-icon {
+  #gen-play-btn.is-loading .gen-play-icon,
+  .music-btn.is-loading .gen-play-icon {
     animation: none;
   }
 }
@@ -6809,4 +6821,149 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
 .world-map-wrap:focus-visible {
   outline: 2px solid rgba(255, 193, 77, 0.55);
   outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Live deck music: large preview button in every deck card (same style as the
+   top Bauhaus button) + FFT panel right below it, only while that deck plays
+   ========================================================================== */
+.deck-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.deck-music {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0.35rem;
+}
+.deck-music-note {
+  margin: 0 0 0.5rem;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: var(--accent-aquamarine);
+  text-wrap: balance;
+}
+.deck-music .music-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 59.4px;
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border-radius: 16px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.22;
+  white-space: normal;
+  text-align: center;
+  color: var(--gold);
+  background: linear-gradient(180deg, rgba(255, 193, 77, 0.14), rgba(28, 22, 68, 0.78));
+  border: 1px solid rgba(255, 193, 77, 0.58);
+  box-shadow: 0 10px 28px rgba(6, 4, 18, 0.4), inset 0 1px 0 rgba(255, 224, 160, 0.18);
+}
+.music-btn .gen-play-label {
+  position: relative;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.deck-fft {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s ease, margin-top 0.35s ease, opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+.deck-fft.is-visible {
+  grid-template-rows: 1fr;
+  margin-top: 0.6rem;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 0.35s ease, margin-top 0.35s ease, opacity 0.35s ease, visibility 0s;
+}
+.deck-fft-clip {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.deck-fft-panel {
+  position: relative;
+  box-sizing: border-box;
+  height: 59.4px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(138, 240, 212, 0.14), rgba(26, 22, 68, 0.86));
+  border: 1px solid rgba(138, 240, 212, 0.65);
+  box-shadow: inset 0 1px 0 rgba(138, 240, 212, 0.2);
+}
+.deck-fft-panel canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (min-width: 601px) {
+  /* Three cards side by side share their rows (image / text / music), so the buttons stay aligned
+     and none of them moves when the FFT of a neighbour opens. */
+  @supports (grid-template-rows: subgrid) {
+    #decks .decks-grid {
+      grid-template-rows: auto auto auto;
+      row-gap: 0;
+    }
+    #decks .decks-grid .deck-card:not(.tier-upcoming) {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
+    #decks .decks-grid .deck-card:not(.tier-upcoming) .deck-body {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+    #decks .decks-grid .deck-card:not(.tier-upcoming) .deck-thumb-wrap {
+      justify-self: center;
+    }
+    #decks .decks-grid .deck-music {
+      align-self: start;
+      margin-top: 0.9rem;
+    }
+  }
+}
+@media (max-width: 980px) {
+  .deck-text {
+    gap: 0.3rem;
+  }
+  .deck-music .music-btn {
+    min-height: 55.8px;
+    padding: 0.6rem 0.7rem;
+    gap: 0.55rem;
+    font-size: 0.95rem;
+  }
+  .deck-fft-panel {
+    height: 55.8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-fft,
+  .deck-fft.is-visible,
+  .deck-music .music-btn {
+    transition: none;
+  }
+}
+
+/* Heading above the additional (Chinese) deck: no divider, half the distance to the card
+   (39.4px before, 19.7px now, measured from the heading box) */
+.tier-head--additional {
+  margin-bottom: 0.78rem;
+  padding-bottom: 0;
+  border-bottom: 0;
 }

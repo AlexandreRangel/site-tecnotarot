@@ -1,76 +1,51 @@
-// Bauhaus Day 1 Live Web Audio Engine + Deck Preview Audio Coordinator
-// Strict stereo effects chain (StereoPannerNode, decorrelated stereo ConvolverNode IR,
-// true L/R ping-pong delay, explicit 2-channel stereo master bus & post-master AnalyserNode).
+// Live deck music: one Web Audio engine for the four decks + FFT visualizers.
+// Rules and architecture: docs/dynamic-music-previews.md
+//
+//   deck session (samples -> group buses -> deck master chain -> fade) -> user volume -> ONE AnalyserNode -> output
+//
+// Only one session sounds at a time. All FFT canvases are drawn from a single analyser read per frame, in a
+// single requestAnimationFrame loop that only runs while there is something to see.
 window.TecnoAudio = (() => {
-  const AUDIO_BASE = "/assets/audio/bauhaus-gen/";
-  const ENGINE_URL = AUDIO_BASE + "engine.json";
+  // trimDb: Web Audio's compressor/limiter differ from the app's offline-measured chain, so each deck's
+  // makeup gain is trimmed to give the same loudness as the Bauhaus preview (measured, see the docs).
+  const DECKS = {
+    bauhaus: { base: "/assets/audio/bauhaus-gen/", trimDb: -8.5, labels: ["sound.playLive", "sound.stopLive"] },
+    gaia: { base: "/assets/audio/gaia-live/", trimDb: -9, labels: ["decks.playGaia", "decks.stopGaia"] },
+    classic: { base: "/assets/audio/classic-live/", trimDb: -8.5, labels: ["decks.playClassic", "decks.stopClassic"] },
+    chinese: { base: "/assets/audio/chinese-live/", trimDb: -10, labels: ["decks.playChinese", "decks.stopChinese"] }
+  };
   const NOTE_PC = { C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, F: 5, "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10, Bb: 10, B: 11 };
+  const STOP_FADE_S = 0.45;
+  const MELODIC = new Set(["eno_loops", "random_walk", "chords", "scatter"]);
 
+  // Shared output
   let ctx = null;
-  let engine = null;
-  let engineFetchPromise = null;
-
-  // Stereo audio graph nodes
-  let masterIn = null;
-  let masterHpf = null;
-  let masterComp = null;
-  let masterMakeup = null;
-  let masterLimiter = null;
-  let masterSoftClip = null;
-  let fadeGain = null;
   let userVolumeGain = null;
   let analyser = null;
-  let reverbSendBus = null;
-  let delaySendBus = null;
-  const groupGains = new Map();
 
-  // Decoded AudioBuffers & in-flight fetches
-  const buffers = new Map();
-  const samplePromises = new Map();
+  // Current session and the samples kept in memory (one deck at a time)
+  let session = null;
+  let sampleCache = { deckId: null, buffers: new Map(), pending: new Map() };
+  const manifests = new Map();
+  const reverbIRs = new Map();
+  const startedDecks = new Set(); // the decorative idle silhouette only shows before the first play
 
-  // Playback state
-  let playing = false;
-  let loading = false;
-  let hasStarted = false; // the decorative idle silhouette only shows before the first play
-  let sessionId = 0;
-  let startTimeCtx = 0;
-  let activeVoices = 0;
-  const activeNodes = new Set();
-  let timers = [];
-
-  // Chapter & section state
-  let chapterOrder = [];
-  let chapterPos = 0;
-  let currentChapter = null;
-  let currentChapterId = null;
-  let activeGroupIds = new Set(["base", "capitulos"]);
-  let sectionVariation = { density: 0.75, octaveShift: 0 };
-  let chapterStartedAtMs = 0;
-  let nextChapterPreloaded = false;
-
-  // Variety / hold / family tracking
-  const holdUntilMs = new Map();
-  const familyLastMs = new Map();
-  const familyLastSample = new Map();
-  const randomWalkDegree = new Map();
-
-  // Day sample tracking (for status/diagnostics)
-  let daySampleFiles = new Set();
-
-  // Deck preview audio element (single instance ensures only 1 audio plays at a time)
+  // Static preview files (decks without live music; single instance so only 1 audio plays at a time)
   const previewAudio = new Audio();
   previewAudio.preload = "none";
   let activePreviewBtn = null;
   let activePreviewSrc = null;
   let previewSessionId = 0;
 
-  function dbToGain(db) {
-    return Math.pow(10, (db || 0) / 20);
-  }
+  const reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
-  function clamp(v, lo, hi) {
-    return Math.max(lo, Math.min(hi, v));
-  }
+  // ---------------------------------------------------------------- helpers
+
+  const dbToGain = (db) => Math.pow(10, (db || 0) / 20);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const mod = (a, n) => ((a % n) + n) % n;
+  const between = (range, u = Math.random()) => range[0] + (range[1] - range[0]) * u;
+  const oneOf = (list) => list[Math.floor(Math.random() * list.length)];
 
   function forceStereo(node) {
     try {
@@ -81,1060 +56,911 @@ window.TecnoAudio = (() => {
     return node;
   }
 
-  function hashString(str) {
-    let h = 2166136261 >>> 0;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619) >>> 0;
-    }
+  // Same hash and generator as the app (FNV-1a 32 bits + mulberry32)
+  function fnv1a32(str) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 0x01000193);
     return h >>> 0;
   }
 
-  function makePrng(seed) {
-    let s = (seed >>> 0) || 1;
+  function mulberry32(seed) {
+    let a = seed >>> 0;
     return () => {
-      s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-      return s / 4294967296;
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), a | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
 
-  function getTodayKey() {
-    const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
+  // ---------------------------------------------------------------- plan of the day (same rules as the app)
+
+  function dateKey(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
 
-  function computeDailyChapterOrder(list) {
-    if (!Array.isArray(list) || !list.length) return [];
-    const key = getTodayKey();
-    const h = hashString("bauhaus|" + key);
-    const firstIdx = h % list.length;
-    const rng = makePrng(h ^ 0x9e3779b9);
-    const rest = list.filter((_, i) => i !== firstIdx);
-    for (let i = rest.length - 1; i > 0; i--) {
-      const j = Math.floor(rng() * (i + 1));
-      const tmp = rest[i];
-      rest[i] = rest[j];
-      rest[j] = tmp;
+  function chapterRing(deck, key, ids) {
+    const out = [...ids];
+    const rng = mulberry32(fnv1a32(`${deck}|${key}|chapters`));
+    for (let i = 0; i < out.length; i++) {
+      const j = i + Math.floor(rng() * (out.length - i));
+      [out[i], out[j]] = [out[j], out[i]];
     }
-    return [list[firstIdx], ...rest];
+    return out;
   }
 
-  function createSoftClipCurve(ceiling) {
-    const n = 2048;
-    const curve = new Float32Array(n);
-    const lim = ceiling || 0.78;
-    for (let i = 0; i < n; i++) {
-      const x = (i * 2) / (n - 1) - 1;
-      curve[i] = lim * Math.tanh(x / lim);
-    }
-    return curve;
+  // Today's ring, turned to the first chapter that may open and was not among yesterday's first three.
+  function dailyChapters(deck, list, date = new Date()) {
+    const ids = list.map((c) => c.id);
+    if (!ids.length) return [];
+    const opens = new Set(list.filter((c) => c.opening !== false).map((c) => c.id));
+    const yesterday = new Date(date.getFullYear(), date.getMonth(), date.getDate() - 1);
+    const today = chapterRing(deck, dateKey(date), ids);
+    const recent = chapterRing(deck, dateKey(yesterday), ids).slice(0, 3);
+    let first = today.findIndex((id) => opens.has(id) && !recent.includes(id));
+    if (first < 0) first = Math.max(0, today.findIndex((id) => opens.has(id)));
+    return [...today.slice(first), ...today.slice(0, first)];
   }
 
-  function createStereoReverbIR(audioCtx, t60s, predelayMs) {
-    const sr = audioCtx.sampleRate;
-    const dur = Math.max(2, Math.min(8.5, t60s || 7));
-    const preSamples = Math.floor(((predelayMs || 18) / 1000) * sr);
-    const total = Math.floor(dur * sr) + preSamples;
-    const buf = audioCtx.createBuffer(2, total, sr);
-    const decay = Math.log(1000) / dur; // -60 dB at t = t60s
-
-    // Two strictly decorrelated exponential-decay stereo channels with gentle HF damping
-    for (let ch = 0; ch < 2; ch++) {
-      const out = buf.getChannelData(ch);
-      const rng = makePrng(ch === 0 ? 0x51a7b3c1 : 0x8f2d9e47);
-      let lp = 0;
-      let energy = 0;
-      for (let i = preSamples; i < total; i++) {
-        const t = (i - preSamples) / sr;
-        // Box-Muller Gaussian noise for smooth hall density
-        const u1 = Math.max(1e-6, rng());
-        const u2 = rng();
-        const g = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
-        const env = Math.exp(-decay * t);
-        // Subtle time-varying lowpass damping to mimic 6.5 kHz hall absorption
-        const alpha = 0.35 + 0.45 * Math.exp(-t * 0.4);
-        lp = lp + alpha * (g - lp);
-        const sample = lp * env;
-        out[i] = sample;
-        energy += sample * sample;
-      }
-      const norm = energy > 0 ? 1 / Math.sqrt(energy) : 1;
-      for (let i = preSamples; i < total; i++) {
-        out[i] *= norm;
-      }
-    }
-    return buf;
+  // Key and starting degree of the day, inside the options each deck allows.
+  function dailyOpening(engine, date = new Date()) {
+    const cfg = (engine.variety && engine.variety.opening) || {};
+    const key = dateKey(date);
+    const transpose = cfg.transpose || [0];
+    const [lo, hi] = cfg.start_degree || [-2, 2];
+    const day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+    const rng = mulberry32(fnv1a32(`${engine.deck}|${key}|opening|0`));
+    const uKey = rng();
+    const uDegree = rng();
+    const [a, b] = day % 2 === 0 ? [Math.ceil((lo + hi) / 2), hi] : [lo, Math.floor((lo + hi) / 2)];
+    return { transpose: transpose[Math.floor(uKey * transpose.length)], startDegree: a + Math.floor(uDegree * (b - a + 1)) };
   }
+
+  // ---------------------------------------------------------------- shared output
 
   function ensureContext() {
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       ctx = new AC();
-      buildAudioGraph();
+      ctx.addEventListener("statechange", wakeVisualizers);
+
+      userVolumeGain = forceStereo(ctx.createGain());
+      userVolumeGain.gain.value = sliderVolume();
+
+      // The only AnalyserNode of the page: post-master, post-volume, shared by every FFT
+      analyser = forceStereo(ctx.createAnalyser());
+      analyser.fftSize = 1024;
+      analyser.smoothingTimeConstant = 0.45;
+      analyser.minDecibels = -85;
+      analyser.maxDecibels = -15;
+
+      userVolumeGain.connect(analyser);
+      analyser.connect(ctx.destination);
     }
-    if (ctx.state === "suspended") return ctx.resume();
-    return Promise.resolve();
+    return ctx.state === "suspended" ? ctx.resume() : Promise.resolve();
   }
 
-  function buildAudioGraph() {
-    const revCfg = (engine && engine.effects && engine.effects.reverb) || {};
-    const dlyCfg = (engine && engine.effects && engine.effects.delay) || {};
-    const mstCfg = (engine && engine.effects && engine.effects.master) || {};
-    const beatS = 60 / ((engine && engine.tempo_bpm) || 64);
+  function sliderVolume() {
+    const slider = document.getElementById("audio-volume");
+    return slider ? clamp(parseFloat(slider.value), 0, 1) : 0.5;
+  }
 
-    // Stereo master input bus
-    masterIn = forceStereo(ctx.createGain());
-    masterIn.gain.value = 1;
+  // ---------------------------------------------------------------- deck master chain, reverb and delay
 
-    // 1. Master HPF 70 Hz (stereo)
-    masterHpf = forceStereo(ctx.createBiquadFilter());
-    masterHpf.type = "highpass";
-    masterHpf.frequency.value = mstCfg.highpass_hz || 70;
-    masterHpf.Q.value = 0.707;
-
-    // 2. Soft Bus Compressor (stereo)
-    masterComp = forceStereo(ctx.createDynamicsCompressor());
-    const compCfg = mstCfg.compressor || {};
-    masterComp.threshold.value = compCfg.threshold_dbfs ?? -25;
-    masterComp.knee.value = compCfg.knee_db ?? 6;
-    masterComp.ratio.value = compCfg.ratio ?? 2;
-    masterComp.attack.value = (compCfg.attack_ms ?? 30) / 1000;
-    masterComp.release.value = (compCfg.release_ms ?? 350) / 1000;
-
-    // 3. Makeup Gain (engine.json layers sit around -35 dB; makeup brings to -14 LUFS)
-    masterMakeup = forceStereo(ctx.createGain());
-    const makeupDb = (mstCfg.makeup_db ?? (engine && engine.measured && engine.measured.makeup_db) ?? 38.99);
-    // Slightly conservative (-4 dB headroom) on Web Audio where convolver + limiter differ from offline LUFS
-    masterMakeup.gain.value = dbToGain(makeupDb - 4);
-
-    // 4. Master EQ chain (stereo): low-shelf 180 Hz +0.5 dB, peaking 1200 Hz -0.5 dB, high-shelf 5000 Hz -3 dB
-    let eqTail = masterMakeup;
-    const eqBands = Array.isArray(mstCfg.eq) && mstCfg.eq.length ? mstCfg.eq : [
-      { type: "low_shelf", freq_hz: 180, gain_db: 0.5 },
-      { type: "peaking", freq_hz: 1200, gain_db: -0.5, q: 0.7 },
-      { type: "high_shelf", freq_hz: 5000, gain_db: -3 }
-    ];
-    for (const band of eqBands) {
-      const f = forceStereo(ctx.createBiquadFilter());
-      f.type = band.type === "low_shelf" ? "lowshelf" : band.type === "high_shelf" ? "highshelf" : "peaking";
-      f.frequency.value = band.freq_hz || 1000;
-      f.gain.value = band.gain_db || 0;
-      if (band.q) f.Q.value = band.q;
-      eqTail.connect(f);
-      eqTail = f;
+  function softClipCurve(ceiling) {
+    const n = 2048;
+    const curve = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const x = (i * 2) / (n - 1) - 1;
+      curve[i] = ceiling * Math.tanh(x / ceiling);
     }
+    return curve;
+  }
 
-    // 5. Soft Limiter + Safety Soft Clipper (stereo)
-    masterLimiter = forceStereo(ctx.createDynamicsCompressor());
-    const limCfg = mstCfg.limiter || {};
-    masterLimiter.threshold.value = limCfg.ceiling_dbfs ?? -2.5;
-    masterLimiter.knee.value = 3;
-    masterLimiter.ratio.value = 20;
-    masterLimiter.attack.value = (limCfg.attack_ms ?? 1) / 1000;
-    masterLimiter.release.value = (limCfg.release_ms ?? 200) / 1000;
+  // Two strictly decorrelated exponential-decay channels, energy-normalized, with gentle HF damping
+  function stereoReverbIR(t60, predelayMs) {
+    const key = `${t60}|${predelayMs}`;
+    if (reverbIRs.has(key)) return reverbIRs.get(key);
+    const sr = ctx.sampleRate;
+    const dur = clamp(t60, 2, 9.5);
+    const pre = Math.floor((predelayMs / 1000) * sr);
+    const total = Math.floor(dur * sr) + pre;
+    const buf = ctx.createBuffer(2, total, sr);
+    const decay = Math.log(1000) / dur; // -60 dB at t = t60
+    for (let ch = 0; ch < 2; ch++) {
+      const out = buf.getChannelData(ch);
+      const rng = mulberry32(ch === 0 ? 0x51a7b3c1 : 0x8f2d9e47);
+      let lp = 0;
+      let energy = 0;
+      for (let i = pre; i < total; i++) {
+        const t = (i - pre) / sr;
+        // Box-Muller Gaussian noise for smooth hall density
+        const g = Math.sqrt(-2 * Math.log(Math.max(1e-6, rng()))) * Math.cos(2 * Math.PI * rng());
+        lp += (0.35 + 0.45 * Math.exp(-t * 0.4)) * (g - lp);
+        const s = lp * Math.exp(-decay * t);
+        out[i] = s;
+        energy += s * s;
+      }
+      const norm = energy > 0 ? 1 / Math.sqrt(energy) : 1;
+      for (let i = pre; i < total; i++) out[i] *= norm;
+    }
+    reverbIRs.set(key, buf);
+    return buf;
+  }
 
-    masterSoftClip = forceStereo(ctx.createWaveShaper());
-    masterSoftClip.curve = createSoftClipCurve(dbToGain(limCfg.ceiling_dbfs ?? -2.0));
-    masterSoftClip.oversample = "2x";
+  function filter(type, hz, q) {
+    const f = forceStereo(ctx.createBiquadFilter());
+    f.type = type;
+    f.frequency.value = hz;
+    if (q) f.Q.value = q;
+    return f;
+  }
 
-    // 6. Fade envelope gain (6s fade-in from -12 dB, smooth fade-out on pause)
-    fadeGain = forceStereo(ctx.createGain());
-    fadeGain.gain.value = 0.0001;
+  function chain(...nodes) {
+    for (let i = 1; i < nodes.length; i++) nodes[i - 1].connect(nodes[i]);
+    return nodes[nodes.length - 1];
+  }
 
-    // 7. User volume slider (#audio-volume, default 0.5)
-    userVolumeGain = forceStereo(ctx.createGain());
-    const volSlider = document.getElementById("audio-volume");
-    userVolumeGain.gain.value = volSlider ? parseFloat(volSlider.value) : 0.5;
+  function buildDeckGraph(engine, trimDb) {
+    const fx = engine.effects || {};
+    const rev = fx.reverb || {};
+    const dly = fx.delay || {};
+    const mst = fx.master || {};
+    const beatS = 60 / (engine.tempo_bpm || 64);
 
-    // 8. Post-master AnalyserNode (stereo)
-    analyser = forceStereo(ctx.createAnalyser());
-    analyser.fftSize = 1024;
-    analyser.smoothingTimeConstant = 0.45;
-    analyser.minDecibels = -85;
-    analyser.maxDecibels = -15;
+    const input = forceStereo(ctx.createGain());
 
-    // Wire Master Chain
-    masterIn.connect(masterHpf);
-    masterHpf.connect(masterComp);
-    masterComp.connect(masterMakeup);
-    eqTail.connect(masterLimiter);
-    masterLimiter.connect(masterSoftClip);
-    masterSoftClip.connect(fadeGain);
-    fadeGain.connect(userVolumeGain);
-    userVolumeGain.connect(analyser);
-    analyser.connect(ctx.destination);
+    const comp = forceStereo(ctx.createDynamicsCompressor());
+    const c = mst.compressor || {};
+    comp.threshold.value = c.threshold_dbfs ?? -25;
+    comp.knee.value = c.knee_db ?? 6;
+    comp.ratio.value = c.ratio ?? 2;
+    comp.attack.value = (c.attack_ms ?? 30) / 1000;
+    comp.release.value = (c.release_ms ?? 350) / 1000;
 
-    // === REVERB (Stereo Convolver, 7s decorrelated IR, 18ms predelay, 220Hz 4th-order HPF send, 6.5kHz LPF return) ===
-    reverbSendBus = forceStereo(ctx.createGain());
-    reverbSendBus.gain.value = 1;
-    const revHp1 = forceStereo(ctx.createBiquadFilter());
-    revHp1.type = "highpass";
-    revHp1.frequency.value = revCfg.send_highpass_hz || 220;
-    revHp1.Q.value = 0.707;
-    const revHp2 = forceStereo(ctx.createBiquadFilter());
-    revHp2.type = "highpass";
-    revHp2.frequency.value = revCfg.send_highpass_hz || 220;
-    revHp2.Q.value = 0.707;
+    // Layers sit around -35 dB; the pack's makeup brings them to -14 LUFS
+    const makeup = forceStereo(ctx.createGain());
+    makeup.gain.value = dbToGain((mst.makeup_db ?? 0) + trimDb);
 
+    const eq = (mst.eq || []).map((band) => {
+      const type = band.type === "low_shelf" ? "lowshelf" : band.type === "high_shelf" ? "highshelf" : "peaking";
+      const f = filter(type, band.freq_hz || 1000, band.q);
+      f.gain.value = band.gain_db || 0;
+      return f;
+    });
+
+    const ceiling = (mst.limiter && mst.limiter.ceiling_dbfs) ?? -2.5;
+    const limiter = forceStereo(ctx.createDynamicsCompressor());
+    limiter.threshold.value = ceiling;
+    limiter.knee.value = 3;
+    limiter.ratio.value = 20;
+    limiter.attack.value = ((mst.limiter && mst.limiter.attack_ms) ?? 1) / 1000;
+    limiter.release.value = ((mst.limiter && mst.limiter.release_ms) ?? 200) / 1000;
+
+    const clip = forceStereo(ctx.createWaveShaper());
+    clip.curve = softClipCurve(dbToGain(ceiling));
+    clip.oversample = "2x";
+
+    const fade = forceStereo(ctx.createGain());
+    fade.gain.value = 0.0001;
+
+    chain(input, filter("highpass", mst.highpass_hz || 70, 0.707), comp, makeup, ...eq, limiter, clip, fade, userVolumeGain);
+
+    // Reverb: 4th-order high-pass send -> stereo hall IR -> low-pass return
+    const reverbSend = forceStereo(ctx.createGain());
     const convolver = ctx.createConvolver();
     convolver.normalize = false;
-    convolver.buffer = createStereoReverbIR(ctx, revCfg.t60_s || 7, 18);
+    convolver.buffer = stereoReverbIR(rev.t60_s || 7, rev.predelay_ms ?? 18);
+    const reverbReturn = forceStereo(ctx.createGain());
+    reverbReturn.gain.value = dbToGain(rev.return_db ?? -1);
+    const revHp = rev.send_highpass_hz || 220;
+    chain(reverbSend, filter("highpass", revHp, 0.707), filter("highpass", revHp, 0.707), convolver,
+      filter("lowpass", rev.return_lowpass_hz || 6500, 0.707), reverbReturn, input);
 
-    const revLp = forceStereo(ctx.createBiquadFilter());
-    revLp.type = "lowpass";
-    revLp.frequency.value = revCfg.return_lowpass_hz || 6500;
-    revLp.Q.value = 0.707;
-
-    const revRet = forceStereo(ctx.createGain());
-    revRet.gain.value = dbToGain(revCfg.return_db ?? -1);
-
-    reverbSendBus.connect(revHp1);
-    revHp1.connect(revHp2);
-    revHp2.connect(convolver);
-    convolver.connect(revLp);
-    revLp.connect(revRet);
-    revRet.connect(masterIn);
-
-    // === PING-PONG DELAY (True Stereo L/R, 0.3477 beat ≈ 326ms, feedback 0.55, LPF 2800Hz, HPF 220Hz) ===
-    delaySendBus = forceStereo(ctx.createGain());
-    delaySendBus.gain.value = 1;
-    const dlyHp1 = forceStereo(ctx.createBiquadFilter());
-    dlyHp1.type = "highpass";
-    dlyHp1.frequency.value = dlyCfg.highpass_hz || 220;
-    dlyHp1.Q.value = 0.707;
-    const dlyHp2 = forceStereo(ctx.createBiquadFilter());
-    dlyHp2.type = "highpass";
-    dlyHp2.frequency.value = dlyCfg.highpass_hz || 220;
-    dlyHp2.Q.value = 0.707;
-
-    const delayTimeS = clamp((dlyCfg.time_beats || 0.3477) * beatS, 0.05, 1.5);
-    const fbAmt = clamp(dlyCfg.feedback ?? 0.55, 0, 0.88);
-    const lpHz = dlyCfg.lowpass_hz || 2800;
-
-    const delayL = ctx.createDelay(2.0);
-    delayL.delayTime.value = delayTimeS;
-    const delayR = ctx.createDelay(2.0);
-    delayR.delayTime.value = delayTimeS;
-
-    const dlyLpL = ctx.createBiquadFilter();
-    dlyLpL.type = "lowpass";
-    dlyLpL.frequency.value = lpHz;
-    const dlyLpR = ctx.createBiquadFilter();
-    dlyLpR.type = "lowpass";
-    dlyLpR.frequency.value = lpHz;
-
-    const fbL = ctx.createGain();
-    fbL.gain.value = fbAmt;
-    const fbR = ctx.createGain();
-    fbR.gain.value = fbAmt;
-
+    // True L/R ping-pong delay: left tap -> right tap -> left tap
+    const delaySend = forceStereo(ctx.createGain());
+    const dlyHp = dly.highpass_hz || 220;
+    const time = clamp((dly.time_beats || 0.3477) * beatS, 0.05, 1.9);
+    const feedback = clamp(dly.feedback ?? 0.55, 0, 0.88);
+    const tap = () => {
+      const d = ctx.createDelay(2);
+      d.delayTime.value = time;
+      const lp = ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = dly.lowpass_hz || 2800;
+      const fb = ctx.createGain();
+      fb.gain.value = feedback;
+      chain(d, lp, fb);
+      return { d, lp, fb };
+    };
+    const left = tap();
+    const right = tap();
     const merger = ctx.createChannelMerger(2);
-    const dlyRet = forceStereo(ctx.createGain());
-    dlyRet.gain.value = 0.85;
+    const delayReturn = forceStereo(ctx.createGain());
+    delayReturn.gain.value = 0.85;
+    chain(delaySend, filter("highpass", dlyHp, 0.707), filter("highpass", dlyHp, 0.707), left.d);
+    left.fb.connect(right.d);
+    right.fb.connect(left.d);
+    left.lp.connect(merger, 0, 0);
+    right.lp.connect(merger, 0, 1);
+    chain(merger, delayReturn, input);
 
-    // Input enters Left tap -> bounces to Right tap -> bounces back to Left tap
-    delaySendBus.connect(dlyHp1);
-    dlyHp1.connect(dlyHp2);
-    dlyHp2.connect(delayL);
-
-    delayL.connect(dlyLpL);
-    dlyLpL.connect(merger, 0, 0); // Left channel output
-    dlyLpL.connect(fbL);
-    fbL.connect(delayR);
-
-    delayR.connect(dlyLpR);
-    dlyLpR.connect(merger, 0, 1); // Right channel output
-    dlyLpR.connect(fbR);
-    fbR.connect(delayL);
-
-    merger.connect(dlyRet);
-    dlyRet.connect(masterIn);
+    return {
+      input, reverbSend, delaySend, fade,
+      dispose() {
+        fade.disconnect();
+        right.fb.disconnect(); // opens the feedback loop so the graph can be collected
+        left.fb.disconnect();
+      }
+    };
   }
 
-  function ensureGroupBuses() {
-    if (!ctx || !engine || !masterIn) return;
+  // ---------------------------------------------------------------- samples (lazy: nothing before the first click)
+
+  function loadManifest(deckId) {
+    if (!manifests.has(deckId)) {
+      const p = fetch(DECKS[deckId].base + "engine.json").then((r) => {
+        if (!r.ok) throw new Error(`engine.json: ${r.status}`);
+        return r.json();
+      });
+      p.catch(() => manifests.delete(deckId)); // a failed download can be retried with another click
+      manifests.set(deckId, p);
+    }
+    return manifests.get(deckId);
+  }
+
+  function useSampleCache(deckId) {
+    // Decoded PCM is heavy: only the current deck stays in memory (the browser's HTTP cache keeps the files)
+    if (sampleCache.deckId !== deckId) sampleCache = { deckId, buffers: new Map(), pending: new Map() };
+    return sampleCache;
+  }
+
+  function loadSample(cache, file) {
+    if (cache.buffers.has(file)) return Promise.resolve();
+    if (!cache.pending.has(file)) {
+      const p = fetch(DECKS[cache.deckId].base + file)
+        .then((res) => (res.ok ? res.arrayBuffer() : Promise.reject(new Error(String(res.status)))))
+        .then((ab) => ctx.decodeAudioData(ab))
+        .then((buf) => { cache.buffers.set(file, buf); })
+        .catch(() => {})
+        .finally(() => cache.pending.delete(file));
+      cache.pending.set(file, p);
+    }
+    return cache.pending.get(file);
+  }
+
+  async function loadSamples(s, files, concurrency = 6) {
+    const queue = [...new Set(files)].filter((f) => !s.cache.buffers.has(f));
+    await Promise.all(Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
+      while (queue.length && !s.stopped) await loadSample(s.cache, queue.shift());
+    }));
+  }
+
+  // ---------------------------------------------------------------- deck session (one play → one stop)
+
+  const groupPlaysIn = (g, chapterId) => !g.chapters || g.chapters.includes(chapterId);
+
+  // Samples that can sound in a chapter: identity ones plus the chapter's own, of the groups the chapter allows
+  function samplesForChapter(engine, chapterId) {
+    const insts = new Set(engine.groups.filter((g) => groupPlaysIn(g, chapterId)).flatMap((g) => g.layers.flatMap((l) => l.instruments || [])));
+    return engine.samples.filter((s) => insts.has(s.instrument) && (!s.chapters || s.chapters.includes(chapterId)));
+  }
+
+  // What must be decoded before the first note: the identity beds, pads and gestures. Everything else follows in
+  // the background (chapter samples first: the pack holds them for the first seconds anyway).
+  function splitForStart(engine, daySamples) {
+    const first = new Set();
     for (const g of engine.groups) {
-      if (!groupGains.has(g.id)) {
-        const gg = forceStereo(ctx.createGain());
-        gg.gain.value = (g.id === "base" || g.id === "capitulos") ? 1 : 0.0001;
-        gg.connect(masterIn);
-        groupGains.set(g.id, gg);
+      if (g.role !== "base") continue;
+      for (const l of g.layers) {
+        if (l.type === "scatter") continue;
+        const own = daySamples.filter((s) => !s.chapters && l.instruments.includes(s.instrument));
+        for (const s of l.type === "bed" && own.length ? [oneOf(own)] : own) first.add(s.file);
       }
     }
+    const rest = daySamples.filter((s) => !first.has(s.file));
+    return {
+      first: [...first],
+      rest: [...rest.filter((s) => s.chapters), ...rest.filter((s) => !s.chapters)].map((s) => s.file)
+    };
   }
 
-  async function loadEngineManifest() {
-    if (engine) return engine;
-    if (!engineFetchPromise) {
-      engineFetchPromise = fetch(ENGINE_URL)
-        .then((r) => {
-          if (!r.ok) throw new Error("Failed to fetch engine.json: " + r.status);
-          return r.json();
-        })
-        .then((data) => {
-          engine = data;
-          return engine;
-        });
+  function createSession(deckId) {
+    return {
+      deckId, engine: null, graph: null, buses: new Map(), cache: useSampleCache(deckId),
+      loading: true, playing: false, stopped: false,
+      timers: new Set(), nodes: new Set(), voices: 0,
+      chapters: [], chapterPos: 0, chapterId: null, dayFiles: new Set(),
+      active: new Set(), density: 0.75, octaveShift: 0, rotation: 0, sectionTimer: null,
+      transpose: 0, startDegree: 0,
+      holds: new Map(), familyLast: new Map(), familySample: new Map(), recordings: new Map()
+    };
+  }
+
+  function later(s, fn, ms) {
+    const id = setTimeout(() => {
+      s.timers.delete(id);
+      if (s.playing) fn();
+    }, Math.max(20, ms));
+    s.timers.add(id);
+    return id;
+  }
+
+  function samplePool(s, inst) {
+    return s.engine.samples.filter((x) =>
+      x.instrument === inst && (!x.chapters || x.chapters.includes(s.chapterId)) && s.cache.buffers.has(x.file));
+  }
+
+  function nearestSample(pool, midi) {
+    let best = null;
+    for (const x of pool) if (!best || Math.abs(x.root - midi) < Math.abs(best.root - midi)) best = x;
+    return best;
+  }
+
+  // Start holds and family gaps (pack `variety`): true when the instrument may sound now.
+  // A preview is short, so pitched notes skip the start holds: there is melody from the first seconds.
+  function varietyAllows(s, inst, pitched) {
+    const now = performance.now();
+    if (!pitched && now < (s.holds.get(inst) || 0)) return false;
+    const fam = familyOf(s, inst);
+    if (fam && now - (s.familyLast.get(fam.id) ?? -Infinity) < (fam.min_gap_s || 0) * 1000) return false;
+    return true;
+  }
+
+  function familyOf(s, inst) {
+    const families = (s.engine.variety && s.engine.variety.families) || [];
+    return families.find((f) => f.instruments.includes(inst));
+  }
+
+  // Unpitched recordings: no immediate repeat and a cooldown per recording
+  function pickVariant(s, inst, pool) {
+    const fam = familyOf(s, inst);
+    if (!fam) return oneOf(pool);
+    const now = performance.now();
+    let options = pool;
+    if (fam.sample_cooldown_s) {
+      options = options.filter((x) => now - (s.recordings.get(x.id) ?? -Infinity) >= fam.sample_cooldown_s * 1000);
     }
-    return engineFetchPromise;
+    if (fam.no_repeat && options.length > 1) options = options.filter((x) => x.id !== s.familySample.get(fam.id));
+    return options.length ? oneOf(options) : null;
   }
 
-  function loadOneSample(file) {
-    if (buffers.has(file)) return Promise.resolve(buffers.get(file));
-    if (samplePromises.has(file)) return samplePromises.get(file);
-    const p = fetch(AUDIO_BASE + file)
-      .then((res) => {
-        if (!res.ok) return null;
-        return res.arrayBuffer();
-      })
-      .then((ab) => {
-        if (!ab || !ctx) return null;
-        return ctx.decodeAudioData(ab);
-      })
-      .then((decoded) => {
-        if (decoded) buffers.set(file, decoded);
-        return decoded;
-      })
-      .catch(() => null);
-    samplePromises.set(file, p);
-    return p;
+  function noteVariety(s, inst, sample) {
+    const fam = familyOf(s, inst);
+    if (!fam) return;
+    const now = performance.now();
+    s.familyLast.set(fam.id, now);
+    s.familySample.set(fam.id, sample.id);
+    s.recordings.set(sample.id, now);
   }
 
-  async function loadBatch(files, concurrency = 6) {
-    const queue = [...new Set(files)].filter((f) => f && !buffers.has(f));
-    if (!queue.length) return;
-    let idx = 0;
-    const workers = Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
-      while (idx < queue.length) {
-        const file = queue[idx++];
-        await loadOneSample(file);
-      }
-    });
-    await Promise.all(workers);
+  function degreeToMidi(s, layer, degree, octave) {
+    const scale = s.engine.scales[s.engine.key.mode];
+    const turns = Math.floor(degree / scale.length);
+    const shift = MELODIC.has(layer.type) ? s.octaveShift : 0;
+    const root = mod((NOTE_PC[s.engine.key.root] ?? 0) + s.transpose, 12);
+    return 12 * (octave + shift + 1 + turns) + root + scale[mod(degree, scale.length)];
   }
 
-  function getSamplesForChapter(chapterId) {
-    if (!engine) return { baseSamples: [], chapterSamples: [] };
-    const baseSamples = [];
-    const chapterSamples = [];
-    for (const s of engine.samples) {
-      if (!s.chapters || !s.chapters.length) {
-        baseSamples.push(s);
-      } else if (s.chapters.includes(chapterId)) {
-        chapterSamples.push(s);
-      }
-    }
-    return { baseSamples, chapterSamples };
+  function tuningCents(s, midi) {
+    const t = s.engine.tuning;
+    return t && t.cents && t.cents.length ? t.cents[mod(midi - t.tonic_pc, 12)] || 0 : 0;
   }
 
-  function pickSamplesForInstrument(instName, chapterId) {
-    if (!engine) return [];
-    const matches = engine.samples.filter((s) => {
-      if (s.instrument !== instName) return false;
-      if (s.chapters && s.chapters.length) {
-        return chapterId ? s.chapters.includes(chapterId) : false;
-      }
-      return true;
-    });
-    return matches.filter((s) => buffers.has(s.file));
+  function track(s, src, nodes) {
+    s.voices++;
+    s.nodes.add(src);
+    src.onended = () => {
+      s.voices--;
+      s.nodes.delete(src);
+      for (const n of nodes) n.disconnect();
+    };
   }
 
-  function midiFromDegree(degree, octave) {
-    const rootPc = NOTE_PC[engine.key.root] ?? 9;
-    const scale = engine.scales[engine.key.mode] || [0, 9, 10, 11, 7, 8, 2, 1, 5, 4, 3, 6];
-    const len = scale.length;
-    const octShift = Math.floor(degree / len);
-    const idx = ((degree % len) + len) % len;
-    const oct = (octave ?? 3) + octShift + (sectionVariation.octaveShift || 0);
-    return 12 * (oct + 1) + rootPc + scale[idx];
-  }
-
-  function applyRegister(midi) {
-    const reg = engine.register || { ceiling_midi: 69, rare_prob: 0.05, rare_max_midi: 79, rare_db: -6, rare_max_dur_s: 1.5 };
-    let m = midi;
-    let extraDb = 0;
-    let maxDur = null;
-    if (m > reg.ceiling_midi) {
-      if (Math.random() < (reg.rare_prob || 0.05)) {
-        while (m > reg.rare_max_midi) m -= 12;
-        extraDb = reg.rare_db || -6;
-        maxDur = reg.rare_max_dur_s || 1.5;
-      } else {
-        while (m > reg.ceiling_midi) m -= 12;
-      }
-    }
-    while (m < 28) m += 12;
-    return { midi: m, extraDb, maxDur };
-  }
-
-  function tuningCents(midi) {
-    const tun = engine.tuning;
-    if (!tun || !Array.isArray(tun.cents) || !tun.cents.length) return 0;
-    const idx = (((midi - (tun.tonic_pc ?? 9)) % 12) + 12) % 12;
-    return tun.cents[idx] || 0;
-  }
-
-  function euclidMask(k, n, rot) {
-    const out = new Array(n).fill(false);
-    if (n <= 0 || k <= 0) return out;
-    for (let i = 0; i < n; i++) {
-      if (Math.floor((i * k) / n) !== Math.floor(((i - 1) * k) / n)) {
-        out[(i + (rot || 0) + n) % n] = true;
-      }
-    }
-    return out;
-  }
-
-  function checkVarietyAndFamily(instName, pool) {
-    const nowMs = performance.now();
-    const hold = holdUntilMs.get(instName) || 0;
-    if (nowMs < hold) return null;
-
-    if (engine.variety && Array.isArray(engine.variety.families)) {
-      for (const fam of engine.variety.families) {
-        if (fam.instruments && fam.instruments.includes(instName)) {
-          const last = familyLastMs.get(fam.id) || 0;
-          if (nowMs - last < (fam.min_gap_s || 0) * 1000) return null;
-          familyLastMs.set(fam.id, nowMs);
-          if (fam.no_repeat && pool.length > 1) {
-            const prevId = familyLastSample.get(fam.id);
-            const filtered = pool.filter((s) => s.id !== prevId);
-            if (filtered.length) {
-              const chosen = filtered[Math.floor(Math.random() * filtered.length)];
-              familyLastSample.set(fam.id, chosen.id);
-              return chosen;
-            }
-          }
-          const chosen = pool[Math.floor(Math.random() * pool.length)];
-          familyLastSample.set(fam.id, chosen.id);
-          return chosen;
-        }
-      }
-    }
-    return pool[Math.floor(Math.random() * pool.length)];
-  }
-
-  function triggerVoice({ groupId, layer, instName, midi, velocity, durS, pan, detuneSemis = 0, extraDb = 0 }) {
-    if (!playing || !ctx || !engine) return;
-    if (!activeGroupIds.has(groupId)) return;
-    const maxVoices = engine.max_voices || 24;
-    if (activeVoices >= maxVoices) return;
-
-    const pool = pickSamplesForInstrument(instName, currentChapterId);
-    if (!pool.length) return;
-
-    let sample = null;
-    if (midi != null && pool.some((s) => s.pitched && s.root != null)) {
-      let bestDist = Infinity;
-      for (const s of pool) {
-        const d = Math.abs((s.root ?? 60) - midi);
-        if (d < bestDist) {
-          bestDist = d;
-          sample = s;
-        }
-      }
-    } else {
-      sample = checkVarietyAndFamily(instName, pool);
-    }
-    if (!sample) return;
-
-    const buf = buffers.get(sample.file);
-    if (!buf) return;
-
-    const insMeta = (engine.instruments && engine.instruments[instName]) || {};
-    let rate = 1;
-    let regExtraDb = extraDb;
-    let regMaxDur = null;
-
-    if (sample.pitched && sample.root != null && midi != null) {
-      const reg = applyRegister(midi);
-      regExtraDb += reg.extraDb;
-      regMaxDur = reg.maxDur;
-      const cents = tuningCents(reg.midi) + detuneSemis * 100;
-      const semis = reg.midi - sample.root + cents / 100;
-      rate = clamp(Math.pow(2, semis / 12), 0.25, 4.0);
-    } else if (detuneSemis) {
-      rate = clamp(Math.pow(2, detuneSemis / 12), 0.5, 2.0);
-    }
-
-    const totalDb = (layer.gain_db ?? -32) + (insMeta.gain_db ?? 0) + (sample.gainDb ?? 0) + regExtraDb;
-    const gainLin = clamp(dbToGain(totalDb) * clamp(velocity ?? 0.5, 0.05, 1.0), 0.0001, 1.5);
-
-    const panLim = engine.pan_limit ?? 0.6;
-    const clampedPan = insMeta.lowsCentered ? 0 : clamp(pan ?? 0, -panLim, panLim);
-
-    const now = ctx.currentTime;
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-    src.playbackRate.value = rate;
-
-    const attackS = Math.max(0.012, layer.attack_s ?? 0.03);
-    const naturalDur = buf.duration / rate;
-    const targetDur = Math.min(naturalDur, regMaxDur || durS || naturalDur);
-    const releaseS = Math.min(0.6, Math.max(0.06, targetDur * 0.25));
-
-    const env = ctx.createGain();
-    env.gain.setValueAtTime(0.0001, now);
-    env.gain.linearRampToValueAtTime(gainLin, now + Math.min(attackS, targetDur * 0.45));
-    if (targetDur < naturalDur - 0.05) {
-      const relStart = Math.max(now + attackS, now + targetDur - releaseS);
-      env.gain.setValueAtTime(gainLin, relStart);
-      env.gain.linearRampToValueAtTime(0.0001, relStart + releaseS);
-    }
-
-    let postEnv = env;
+  // Voice tail shared by notes and beds: low-pass, pan, group bus, and pre-pan, post-envelope effect sends
+  function connectVoice(s, group, layer, env, pan, monoTail) {
+    const nodes = [env];
+    let out = env;
     if (layer.lowpass_hz && layer.lowpass_hz < 18000) {
       const lp = ctx.createBiquadFilter();
       lp.type = "lowpass";
       lp.frequency.value = layer.lowpass_hz;
       lp.Q.value = 0.707;
       env.connect(lp);
-      postEnv = lp;
+      out = lp;
+      nodes.push(lp);
     }
+    if (pan == null) {
+      out.connect(s.buses.get(group.id)); // mono source on both channels
+    } else {
+      const panner = ctx.createStereoPanner();
+      panner.pan.value = pan;
+      chain(out, panner, s.buses.get(group.id));
+      nodes.push(panner);
+    }
+    const rev = s.engine.effects && s.engine.effects.reverb;
+    const sends = [
+      [Math.max(layer.reverb_send || 0, monoTail ? (rev && rev.mono_tail_send) || 0 : 0), s.graph.reverbSend],
+      [layer.delay_send || 0, s.graph.delaySend]
+    ];
+    for (const [amount, bus] of sends) {
+      if (amount <= 0.001) continue;
+      const send = ctx.createGain();
+      send.gain.value = Math.min(1, amount);
+      chain(out, send, bus);
+      nodes.push(send);
+    }
+    return nodes;
+  }
 
-    // Strict StereoPannerNode for every voice, clamped to [-0.6, 0.6]
-    const panner = ctx.createStereoPanner();
-    panner.pan.value = clampedPan;
+  // One note (dur in seconds) or one-shot recording (dur null)
+  function playVoice(s, group, layer, inst, { midi = null, detune = 0, velocity, dur = null, pan = 0, extraDb = 0, delay = 0 }) {
+    if (!s.playing || !s.active.has(group.id) || s.voices >= (s.engine.max_voices || 24)) return;
+    const pool = samplePool(s, inst);
+    if (!pool.length || !varietyAllows(s, inst, midi != null)) return;
+
+    const ins = s.engine.instruments[inst] || {};
+    let sample;
+    let rate = 1;
+    if (midi != null) {
+      let m = midi;
+      if (ins.range) {
+        while (m < ins.range[0]) m += 12;
+        while (m > ins.range[1]) m -= 12;
+      }
+      const reg = s.engine.register;
+      if (reg && m >= reg.ceiling_midi) {
+        if (Math.random() < reg.rare_prob && m <= reg.rare_max_midi) {
+          extraDb += reg.rare_db;
+          if (dur != null) dur = Math.min(dur, reg.rare_max_dur_s);
+        } else {
+          while (m >= reg.ceiling_midi) m -= 12;
+        }
+      }
+      sample = nearestSample(pool, m);
+      rate = Math.pow(2, (m - sample.root + tuningCents(s, m) / 100) / 12);
+    } else {
+      sample = pickVariant(s, inst, pool);
+      rate = Math.pow(2, detune / 12);
+    }
+    if (!sample) return;
+    noteVariety(s, inst, sample);
+
+    const buf = s.cache.buffers.get(sample.file);
+    const db = (layer.gain_db || 0) + (ins.gain_db || 0) + (sample.gainDb || 0) + extraDb;
+    const level = clamp(velocity * dbToGain(db), 0.0001, 1.5);
+    const limit = s.engine.pan_limit ?? 0.8;
+    const at = ctx.currentTime + delay;
+
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.playbackRate.value = rate;
+    const loops = dur != null && ins.sustainLoop && sample.loopEndSample > sample.loopStartSample;
+    if (loops) {
+      src.loop = true;
+      src.loopStart = sample.loopStartSample / sample.sampleRate;
+      src.loopEnd = sample.loopEndSample / sample.sampleRate;
+    }
+    const natural = buf.duration / rate;
+    const hold = dur == null ? natural : dur;
+    const release = dur == null ? 0 : Math.max(0.06, ins.release_s ?? 1);
+    const end = loops ? hold + release : Math.min(natural, hold + release);
+    const attack = Math.min(Math.max(0.005, layer.attack_s ?? ins.attack_s ?? 0.005), Math.min(hold, end) * 0.5);
+
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0, at);
+    env.gain.linearRampToValueAtTime(level, at + attack);
+    if (hold < end) {
+      env.gain.setValueAtTime(level, at + hold);
+      env.gain.linearRampToValueAtTime(0, at + end);
+    }
 
     src.connect(env);
-    postEnv.connect(panner);
+    track(s, src, [src, ...connectVoice(s, group, layer, env, ins.lowsCentered ? 0 : clamp(pan, -limit, limit), true)]);
+    src.start(at);
+    src.stop(at + end + 0.05);
+  }
 
-    const groupBus = groupGains.get(groupId) || masterIn;
-    panner.connect(groupBus);
+  const FADE_CURVE = Float32Array.from({ length: 33 }, (_, i) => Math.sin((i / 32) * Math.PI / 2));
 
-    // Pre-pan, post-envelope sends to stereo Reverb & Ping-Pong Delay
-    const revAmt = clamp(layer.reverb_send ?? 0, 0, 1);
-    if (revAmt > 0.001 && reverbSendBus) {
-      const rs = ctx.createGain();
-      rs.gain.value = revAmt;
-      postEnv.connect(rs);
-      rs.connect(reverbSendBus);
-    }
-    const dlyAmt = clamp(layer.delay_send ?? 0, 0, 1);
-    if (dlyAmt > 0.001 && delaySendBus) {
-      const ds = ctx.createGain();
-      ds.gain.value = dlyAmt;
-      postEnv.connect(ds);
-      ds.connect(delaySendBus);
-    }
-
-    activeVoices++;
-    activeNodes.add(src);
-    src.onended = () => {
-      activeVoices = Math.max(0, activeVoices - 1);
-      activeNodes.delete(src);
-      try {
-        src.disconnect();
-        env.disconnect();
-        panner.disconnect();
-      } catch {}
-    };
-
-    src.start(now);
-    if (targetDur < naturalDur - 0.05) {
-      try { src.stop(now + targetDur + 0.08); } catch {}
+  // Endless bed: three decorrelated chains (both channels, left, right) of overlapping equal-power segments
+  function startBed(s, group, layer) {
+    const width = layer.width ?? 0.5;
+    const inst = layer.instruments[0];
+    const ins = s.engine.instruments[inst] || {};
+    const routes = [[null, Math.sqrt(1 - width / 2)], [-1, Math.sqrt(width / 2)], [1, Math.sqrt(width / 2)]];
+    for (const [pan, share] of routes) {
+      let nextAt = 0;
+      const tick = () => {
+        const pool = s.active.has(group.id) ? samplePool(s, inst) : [];
+        if (!pool.length) {
+          nextAt = 0;
+          later(s, tick, 1000);
+          return;
+        }
+        const sample = oneOf(pool);
+        const buf = s.cache.buffers.get(sample.file);
+        const offset = (Math.random() * buf.duration) / 3;
+        const length = buf.duration - offset;
+        const xf = Math.min(layer.crossfade_s ?? 3, length / 4);
+        const at = Math.max(ctx.currentTime + 0.02, nextAt);
+        const level = share * dbToGain((layer.gain_db || 0) + (ins.gain_db || 0) + (sample.gainDb || 0));
+        const env = ctx.createGain();
+        const up = FADE_CURVE.map((v) => v * level);
+        env.gain.setValueAtTime(0, ctx.currentTime);
+        // The opening envelope already fades the session in, so the very first segment does not fade again
+        env.gain.setValueCurveAtTime(up, at, nextAt ? xf : Math.min(xf, 0.6));
+        env.gain.setValueCurveAtTime(up.slice().reverse(), at + length - xf, xf);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(env);
+        track(s, src, [src, ...connectVoice(s, group, layer, env, pan, false)]);
+        s.voices--; // beds are continuous and few: they do not compete with notes for the voice limit
+        const ended = src.onended;
+        src.onended = () => { s.voices++; ended(); };
+        src.start(at, offset);
+        nextAt = at + length - xf;
+        later(s, tick, (nextAt - ctx.currentTime - 0.5) * 1000);
+      };
+      tick();
     }
   }
 
-  function scheduleTimer(fn, delayMs, sid) {
-    const id = setTimeout(() => {
-      if (!playing || sid !== sessionId) return;
-      fn();
-    }, Math.max(30, delayMs));
-    timers.push(id);
-    return id;
+  // Slow pan movement of a layer (evaluated at note onset)
+  function layerPan(layer) {
+    const ap = layer.autopan;
+    const move = ap && ap.depth && ap.period_s ? ap.depth * Math.sin(2 * Math.PI * (ctx.currentTime / ap.period_s + (ap.phase || 0))) : 0;
+    return (layer.pan || 0) + move;
   }
 
-  function startLayerSchedulers(sid) {
-    const beatS = 60 / (engine.tempo_bpm || 64);
+  const spread = (amount) => (Math.random() * 2 - 1) * amount;
 
-    for (const g of engine.groups) {
-      for (const layer of g.layers) {
-        const insts = layer.instruments || [];
-        if (!insts.length) continue;
+  function startLayer(s, group, layer) {
+    const beatS = 60 / s.engine.tempo_bpm;
+    const insts = layer.instruments || [];
+    if (!insts.length) return;
+    const velocity = () => between(layer.velocity || [0.5, 0.9]);
+    const restProb = () => clamp(1 - (1 - (layer.rest_prob ?? 0.5)) * s.density, 0, 1);
+    const [k, n, rot] = [...(layer.euclid || []), 0, 0, 0];
+    const euclidHit = (i) => n > 0 && (mod(i + rot, n) * k) % n < k;
 
-        if (layer.type === "eno_loops") {
-          const voices = layer.voices || [{ degree: 0, period_s: 14 }];
-          voices.forEach((v, vi) => {
-            const periodMs = Math.max(2500, (v.period_s || 14) * 1000);
-            const initialOffset = vi * 1400 + Math.random() * 2000;
-            const tick = () => {
-              if (!playing || sid !== sessionId) return;
-              const prob = clamp((layer.play_prob ?? 0.8) * sectionVariation.density, 0.1, 1);
-              if (Math.random() < prob) {
-                const inst = insts[Math.floor(Math.random() * insts.length)];
-                const velRange = layer.velocity || [0.3, 0.5];
-                const vel = velRange[0] + Math.random() * (velRange[1] - velRange[0]);
-                const pan = (layer.pan || 0) + (Math.random() * 2 - 1) * (layer.pan_jitter || 0.15);
-                const midi = midiFromDegree(v.degree || 0, layer.octave ?? 2);
-                triggerVoice({ groupId: g.id, layer, instName: inst, midi, velocity: vel, durS: layer.dur_s || 10, pan });
-              }
-              scheduleTimer(tick, periodMs * (0.9 + Math.random() * 0.2), sid);
-            };
-            scheduleTimer(tick, initialOffset, sid);
-          });
-        } else if (layer.type === "bed") {
-          const xf = Math.max(1.5, layer.crossfade_s || 2.5);
-          const loopBed = () => {
-            if (!playing || sid !== sessionId) return;
-            const inst = insts[0];
-            const pool = pickSamplesForInstrument(inst, currentChapterId);
-            const buf = pool.length ? buffers.get(pool[0].file) : null;
-            const durS = buf ? buf.duration : 12;
-            const width = clamp(layer.width ?? 0.5, 0, 0.6);
-            triggerVoice({
-              groupId: g.id,
-              layer: { ...layer, attack_s: Math.min(xf, durS * 0.35) },
-              instName: inst,
-              midi: null,
-              velocity: 0.85,
-              durS,
-              pan: (Math.random() < 0.5 ? -1 : 1) * width * 0.45
+    if (layer.type === "bed") {
+      startBed(s, group, layer);
+    } else if (layer.type === "eno_loops") {
+      for (const v of layer.voices || []) {
+        const period = v.period_s * 1000;
+        const tick = () => {
+          if (Math.random() < clamp((layer.play_prob ?? 1) * s.density, 0, 1)) {
+            playVoice(s, group, layer, insts[0], {
+              midi: degreeToMidi(s, layer, v.degree, layer.octave ?? 4), velocity: velocity(), dur: layer.dur_s ?? 4,
+              pan: layerPan(layer) + spread(layer.pan_jitter ?? 0.1)
             });
-            scheduleTimer(loopBed, Math.max(3000, (durS - xf) * 1000), sid);
-          };
-          scheduleTimer(loopBed, 250, sid);
-        } else if (layer.type === "scatter") {
-          const perMin = Math.max(0.05, layer.per_min || 1.0);
-          const meanMs = (60 / perMin) * 1000;
-          const nextScatter = () => {
-            if (!playing || sid !== sessionId) return;
-            const inst = insts[Math.floor(Math.random() * insts.length)];
-            const velRange = layer.velocity || [0.4, 0.8];
-            const vel = velRange[0] + Math.random() * (velRange[1] - velRange[0]);
-            const pan = (layer.pan || 0) + (Math.random() * 2 - 1) * (layer.pan_range || 0.4);
-            const degRange = layer.degree_range || [0, 11];
-            const deg = degRange[0] + Math.floor(Math.random() * (degRange[1] - degRange[0] + 1));
-            const midi = layer.octave != null ? midiFromDegree(deg, layer.octave) : null;
-            const detuneSd = layer.detune_semitones_sd || 0;
-            const detune = detuneSd ? ((Math.random() + Math.random() + Math.random() - 1.5) * detuneSd) : 0;
-            triggerVoice({ groupId: g.id, layer, instName: inst, midi, velocity: vel, durS: layer.dur_s || null, pan, detuneSemis: detune });
-            const expWait = -Math.log(Math.max(0.05, Math.random())) * (meanMs / Math.max(0.45, sectionVariation.density));
-            scheduleTimer(nextScatter, clamp(expWait, 1200, 90000), sid);
-          };
-          scheduleTimer(nextScatter, 1200 + Math.random() * Math.min(meanMs, 8000), sid);
-        } else if (layer.type === "random_walk") {
-          const stepBeats = layer.step_beats || 1;
-          const stepMs = Math.max(220, stepBeats * beatS * 1000);
-          const euc = layer.euclid || [1, 4, 0];
-          const mask = euclidMask(euc[0], euc[1], euc[2]);
-          const range = layer.range || [0, 7];
-          const weights = layer.step_weights || [[-1, 3], [0, 1], [1, 3]];
-          const wTotal = weights.reduce((a, w) => a + w[1], 0);
-          let stepIdx = 0;
-          randomWalkDegree.set(layer.id, layer.start_degree ?? range[0]);
-
-          const tickWalk = () => {
-            if (!playing || sid !== sessionId) return;
-            const hit = mask[stepIdx % mask.length];
-            stepIdx++;
-            const restProb = clamp((layer.rest_prob ?? 0.3) + (1 - sectionVariation.density) * 0.25, 0, 0.92);
-            if (hit && Math.random() > restProb) {
-              let deg = randomWalkDegree.get(layer.id) ?? 0;
-              let r = Math.random() * wTotal;
-              for (const [delta, w] of weights) {
-                r -= w;
-                if (r <= 0) {
-                  deg += delta;
-                  break;
-                }
-              }
-              deg = clamp(deg, range[0], range[1]);
-              randomWalkDegree.set(layer.id, deg);
-
-              const inst = insts[Math.floor(Math.random() * insts.length)];
-              const velRange = layer.velocity || [0.35, 0.6];
-              const vel = velRange[0] + Math.random() * (velRange[1] - velRange[0]);
-              const pan = (layer.pan || 0) + (Math.random() * 2 - 1) * (layer.pan_spread || 0.35);
-              const midi = midiFromDegree(deg, layer.octave ?? 3);
-              const durS = (layer.dur_beats || stepBeats) * beatS;
-              const hum = (layer.humanize_s || 0) * Math.random() * 1000;
-              scheduleTimer(() => {
-                triggerVoice({ groupId: g.id, layer, instName: inst, midi, velocity: vel, durS, pan });
-              }, hum, sid);
-            }
-            scheduleTimer(tickWalk, stepMs, sid);
-          };
-          scheduleTimer(tickWalk, 900 + Math.random() * 1500, sid);
-        } else if (layer.type === "pattern") {
-          const stepBeats = layer.step_beats || 0.5;
-          const stepMs = Math.max(180, stepBeats * beatS * 1000);
-          const euc = layer.euclid || [5, 12, 0];
-          const mask = euclidMask(euc[0], euc[1], euc[2]);
-          let stepIdx = 0;
-
-          const tickPat = () => {
-            if (!playing || sid !== sessionId) return;
-            const pos = stepIdx % mask.length;
-            const hit = mask[pos];
-            stepIdx++;
-            const restProb = clamp((layer.rest_prob ?? 0.5) + (1 - sectionVariation.density) * 0.2, 0, 0.94);
-            if (hit && Math.random() > restProb) {
-              const inst = insts[Math.floor(Math.random() * insts.length)];
-              const velRange = layer.velocity || [0.3, 0.55];
-              const vel = velRange[0] + Math.random() * (velRange[1] - velRange[0]);
-              const accent = pos === 0 ? (layer.accent_db || 0) : 0;
-              const pan = (layer.pan || 0) + (Math.random() * 2 - 1) * (layer.pan_spread || 0.45);
-              triggerVoice({ groupId: g.id, layer, instName: inst, midi: null, velocity: vel, durS: null, pan, extraDb: accent });
-            }
-            scheduleTimer(tickPat, stepMs, sid);
-          };
-          scheduleTimer(tickPat, 1600 + Math.random() * 1600, sid);
+          }
+          later(s, tick, period);
+        };
+        // Identity loops enter within seconds, so a preview has notes right away; the others anywhere in their period
+        later(s, tick, group.role === "base" ? 1400 * layer.voices.indexOf(v) + Math.random() * 2500 : Math.random() * period);
+      }
+    } else if (layer.type === "chords") {
+      const chordS = (layer.bars_per_chord ?? 4) * s.engine.beats_per_bar * beatS;
+      const prog = layer.progression || [];
+      const voicing = layer.voicing || [0, 2, 4];
+      if (!prog.length) return;
+      let i = 0;
+      const tick = () => {
+        const degree = layer.random_order ? oneOf(prog) : prog[(i + Math.floor(s.rotation * prog.length)) % prog.length];
+        i++;
+        voicing.forEach((step, j) => {
+          if (Math.random() >= clamp((layer.note_prob ?? 1) * s.density, 0, 1)) return;
+          const side = voicing.length > 1 ? (layer.voice_pan_spread || 0) * (-1 + (2 * j) / (voicing.length - 1)) : 0;
+          playVoice(s, group, layer, insts[0], {
+            midi: degreeToMidi(s, layer, degree + step, layer.octave ?? 3), velocity: velocity(), dur: chordS * (layer.sustain ?? 1),
+            pan: layerPan(layer) + side, delay: j * (layer.strum_s || 0) + Math.random() * (layer.humanize_s || 0)
+          });
+        });
+        later(s, tick, chordS * 1000);
+      };
+      later(s, tick, 300 + Math.random() * 1500);
+    } else if (layer.type === "scatter") {
+      const wait = () => {
+        const perMin = Math.max(0.01, (layer.per_min || 0) * s.density);
+        return clamp(-Math.log(1 - Math.random()) * (60000 / perMin), 400, 240000);
+      };
+      const tick = () => {
+        const inst = oneOf(insts);
+        const pitched = (s.engine.instruments[inst] || {}).pitched !== false;
+        const [lo, hi] = layer.degree_range || [0, 7];
+        const voice = { velocity: velocity(), pan: layerPan(layer) + spread(layer.pan_range ?? 0.55) };
+        if (layer.scale_random && pitched) {
+          voice.midi = degreeToMidi(s, layer, lo + Math.floor(Math.random() * (hi - lo + 1)), layer.octave ?? 4);
+        } else {
+          const gauss = Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+          voice.detune = clamp((layer.detune_semitones_sd || 0) * gauss, -6, 6);
         }
-      }
-    }
-  }
-
-  function scheduleSections(sid) {
-    const secCfg = engine.sections || { length_s: [40, 80], crossfade_s: [10, 16], min_groups: 2, max_groups: 3 };
-    const optionalGroups = engine.groups.map((g) => g.id).filter((id) => id !== "base" && id !== "capitulos");
-
-    const rotateSection = (isFirst) => {
-      if (!playing || sid !== sessionId) return;
-      const minG = secCfg.min_groups || 2;
-      const maxG = Math.min(optionalGroups.length, secCfg.max_groups || 3);
-      const count = minG + Math.floor(Math.random() * (maxG - minG + 1));
-      const shuffled = [...optionalGroups].sort(() => Math.random() - 0.5);
-      const nextActive = new Set(["base", "capitulos", ...shuffled.slice(0, count)]);
-      activeGroupIds = nextActive;
-
-      const dens = (secCfg.variation && secCfg.variation.density) || [0.5, 0.9];
-      sectionVariation.density = dens[0] + Math.random() * (dens[1] - dens[0]);
-      const octs = (secCfg.variation && secCfg.variation.octave_shift) || [0];
-      sectionVariation.octaveShift = octs[Math.floor(Math.random() * octs.length)] || 0;
-
-      const xfRange = secCfg.crossfade_s || [10, 16];
-      const xfS = isFirst ? 3.5 : (xfRange[0] + Math.random() * (xfRange[1] - xfRange[0]));
-      const now = ctx.currentTime;
-      for (const [gid, gnode] of groupGains.entries()) {
-        const target = nextActive.has(gid) ? 1.0 : 0.0001;
-        gnode.gain.cancelScheduledValues(now);
-        gnode.gain.setValueAtTime(Math.max(0.0001, gnode.gain.value), now);
-        gnode.gain.linearRampToValueAtTime(target, now + xfS);
-      }
-
-      const lenRange = secCfg.length_s || [40, 80];
-      const lenMs = (lenRange[0] + Math.random() * (lenRange[1] - lenRange[0])) * 1000;
-      scheduleTimer(() => rotateSection(false), lenMs, sid);
-    };
-
-    rotateSection(true);
-  }
-
-  function scheduleChapterProgression(sid) {
-    const chCfg = engine.chapters || { length_s: [480, 540], crossfade_s: [20, 40] };
-    const lenRange = chCfg.length_s || [480, 540];
-    const xfRange = chCfg.crossfade_s || [20, 40];
-    const durMs = (lenRange[0] + Math.random() * (lenRange[1] - lenRange[0])) * 1000;
-    const preloadAheadMs = Math.max(30000, durMs - 45000);
-
-    // Preload next chapter's 3-5 samples ~45s before chapter crossfade
-    scheduleTimer(() => {
-      if (!playing || sid !== sessionId || chapterOrder.length < 2) return;
-      const nextCh = chapterOrder[(chapterPos + 1) % chapterOrder.length];
-      const { chapterSamples } = getSamplesForChapter(nextCh.id);
-      nextChapterPreloaded = true;
-      loadBatch(chapterSamples.map((s) => s.file), 4);
-    }, preloadAheadMs, sid);
-
-    // Crossfade cleanly to next chapter
-    scheduleTimer(() => {
-      if (!playing || sid !== sessionId || chapterOrder.length < 2) return;
-      chapterPos = (chapterPos + 1) % chapterOrder.length;
-      currentChapter = chapterOrder[chapterPos];
-      currentChapterId = currentChapter.id;
-      chapterStartedAtMs = performance.now();
-      nextChapterPreloaded = false;
-
-      const capGain = groupGains.get("capitulos");
-      if (capGain && ctx) {
-        const xfS = xfRange[0] + Math.random() * (xfRange[1] - xfRange[0]);
-        const now = ctx.currentTime;
-        capGain.gain.cancelScheduledValues(now);
-        capGain.gain.setValueAtTime(Math.max(0.0001, capGain.gain.value), now);
-        capGain.gain.linearRampToValueAtTime(0.35, now + xfS * 0.45);
-        capGain.gain.linearRampToValueAtTime(1.0, now + xfS);
-      }
-      scheduleChapterProgression(sid);
-    }, durMs, sid);
-  }
-
-  function initStartHolds() {
-    holdUntilMs.clear();
-    familyLastMs.clear();
-    familyLastSample.clear();
-    if (!engine || !engine.variety || !Array.isArray(engine.variety.start_holds)) return;
-    const nowMs = performance.now();
-    for (const h of engine.variety.start_holds) {
-      const range = h.hold_s || [0, 0];
-      const waitS = range[0] + Math.random() * Math.max(0, range[1] - range[0]);
-      for (const inst of h.instruments || []) {
-        const prev = holdUntilMs.get(inst) || 0;
-        holdUntilMs.set(inst, Math.max(prev, nowMs + waitS * 1000));
-      }
-    }
-  }
-
-  function updateGenUi() {
-    const t = window.TecnoI18n ? window.TecnoI18n.t : (k) => k;
-    const playLabel = t("sound.playLive");
-    const stopLabel = t("sound.stopLive");
-
-    const btn = document.getElementById("gen-play-btn");
-    const status = document.getElementById("gen-status");
-    if (btn) {
-      const iconName = playing ? "pause" : loading ? "loading" : "play";
-      const icon = btn.querySelector(":scope > .gen-play-icon");
-      const text = btn.querySelector(":scope > .gen-play-label > .gen-play-text");
-      if (icon && text) {
-        const key = playing ? "sound.stopLive" : "sound.playLive";
-        const value = playing ? stopLabel : playLabel;
-        text.setAttribute("data-i18n", key);
-        if (text.textContent !== value) text.textContent = value;
-        if (icon.getAttribute("data-icon") !== iconName) {
-          icon.setAttribute("data-icon", iconName);
-          const shapes = {
-            play: '<path d="M8 5.8v12.4c0 .65.7 1.05 1.26.72l10.1-6.2a.85.85 0 0 0 0-1.44l-10.1-6.2A.84.84 0 0 0 8 5.8Z" fill="currentColor" fill-opacity="0.16"/>',
-            pause: '<rect x="6.5" y="5.5" width="3.5" height="13" rx="1.2" fill="currentColor" fill-opacity="0.16"/><rect x="14" y="5.5" width="3.5" height="13" rx="1.2" fill="currentColor" fill-opacity="0.16"/>',
-            loading: '<path d="M20 12a8 8 0 1 1-8-8" />'
-          };
-          icon.innerHTML = shapes[iconName];
+        playVoice(s, group, layer, inst, voice);
+        later(s, tick, wait());
+      };
+      later(s, tick, wait());
+    } else if (layer.type === "random_walk") {
+      const stepS = Math.max(0.1, (layer.step_beats || 1) * beatS);
+      const [lo, hi] = layer.range || [-3, 9];
+      const weights = layer.step_weights || [[-1, 3], [0, 1], [1, 3]];
+      const total = weights.reduce((a, w) => a + w[1], 0);
+      let degree = clamp((layer.start_degree || 0) + s.startDegree, lo, hi);
+      let i = 0;
+      const tick = () => {
+        if (euclidHit(i++)) {
+          let r = Math.random() * total;
+          const step = weights.find((w) => (r -= w[1]) < 0) || weights[weights.length - 1];
+          degree += step[0];
+          if (degree < lo) degree = 2 * lo - degree;
+          if (degree > hi) degree = 2 * hi - degree;
+          degree = clamp(degree, lo, hi);
+          if (Math.random() >= restProb()) {
+            playVoice(s, group, layer, insts[0], {
+              midi: degreeToMidi(s, layer, degree, layer.octave ?? 5), velocity: velocity(), dur: (layer.dur_beats ?? 2) * beatS,
+              pan: layerPan(layer) + spread(layer.pan_spread || 0), delay: Math.random() * (layer.humanize_s || 0)
+            });
+          }
         }
-        btn.setAttribute("aria-busy", String(loading));
-        btn.dispatchEvent(new Event("tecnotarot:musiclabel"));
-      }
-      btn.setAttribute("aria-pressed", String(playing));
-      btn.classList.toggle("is-playing", playing);
-      btn.classList.toggle("is-loading", loading);
+        later(s, tick, stepS * 1000);
+      };
+      later(s, tick, 900 + Math.random() * 1500);
+    } else if (layer.type === "pattern") {
+      const stepS = Math.max(0.1, (layer.step_beats || 0.5) * beatS);
+      const stepsPerBar = Math.max(1, Math.round((s.engine.beats_per_bar * beatS) / stepS));
+      let i = 0;
+      const tick = () => {
+        if (euclidHit(i) && Math.random() >= restProb()) {
+          playVoice(s, group, layer, oneOf(insts), {
+            velocity: velocity(), pan: layerPan(layer) + spread(layer.pan_spread || 0), extraDb: i % stepsPerBar === 0 ? layer.accent_db || 0 : 0
+          });
+        }
+        i++;
+        later(s, tick, stepS * 1000);
+      };
+      later(s, tick, 1600 + Math.random() * 1600);
     }
-    if (status) {
-      status.textContent = playing ? t("sound.liveStatusPlaying") : t("sound.liveStatusIdle");
-    }
-
-    const heroBtn = document.getElementById("gen-music-viz-btn");
-    if (heroBtn) {
-      const activeLabel = playing ? stopLabel : playLabel;
-      heroBtn.setAttribute("aria-pressed", String(playing));
-      heroBtn.setAttribute("aria-label", activeLabel);
-      heroBtn.setAttribute("title", activeLabel);
-      heroBtn.setAttribute("data-i18n-aria", playing ? "sound.stopLive" : "sound.playLive");
-      heroBtn.classList.toggle("is-playing", playing);
-      heroBtn.classList.toggle("is-loading", loading);
-    }
-
-    // Bauhaus deck card button(s): same engine, same state
-    const deckLabel = playing ? t("decks.previewPause") : t("decks.previewPlay");
-    const deckIcon = playing ? "❚❚" : loading ? "…" : "▶";
-    document.querySelectorAll('.deck-audio-btn[data-audio-mode="generative"]').forEach((deckBtn) => {
-      deckBtn.classList.toggle("playing", playing);
-      deckBtn.classList.toggle("is-playing", playing);
-      deckBtn.classList.toggle("is-loading", loading);
-      deckBtn.setAttribute("aria-pressed", String(playing));
-      deckBtn.setAttribute("aria-busy", String(loading));
-      setPreviewLabel(deckBtn, deckIcon, deckLabel);
-      const deckName = deckBtn.getAttribute("data-deck-name");
-      if (deckName) deckBtn.setAttribute("aria-label", `${deckLabel} — ${deckName}`);
-    });
   }
 
-  async function startGenerative() {
-    if (playing || loading) return;
-    stopPreview();
+  // Draws the groups of a section: identity groups always sound; the others rotate, respecting `excludes`
+  // and the chapters each group belongs to.
+  function nextSection(s, crossfadeS) {
+    const cfg = s.engine.sections;
+    const base = s.engine.groups.filter((g) => g.role === "base");
+    const pool = s.engine.groups.filter((g) => g.role === "group" && groupPlaysIn(g, s.chapterId));
+    const count = cfg.min_groups + Math.floor(Math.random() * (cfg.max_groups - cfg.min_groups + 1));
+    const chosen = [];
+    for (const g of pool.map((g) => [Math.random(), g]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, count)) {
+      if (chosen.some((c) => (c.excludes || []).includes(g.id) || (g.excludes || []).includes(c.id))) continue;
+      chosen.push(g);
+    }
+    s.active = new Set([...base, ...chosen].map((g) => g.id));
+
+    const variation = cfg.variation || {};
+    s.density = between(variation.density || [0.5, 0.9]);
+    if (crossfadeS == null) s.density = Math.min(1, s.density); // a session never opens busier than written
+    s.octaveShift = oneOf(variation.octave_shift || [0]);
+    s.rotation = variation.progression_rotate ? Math.random() : 0;
+
+    const now = ctx.currentTime;
+    const xf = crossfadeS ?? 3.5;
+    for (const [id, bus] of s.buses) {
+      bus.gain.cancelScheduledValues(now);
+      bus.gain.setValueAtTime(bus.gain.value, now);
+      bus.gain.linearRampToValueAtTime(s.active.has(id) ? 1 : 0, now + xf);
+    }
+    clearTimeout(s.sectionTimer);
+    s.sectionTimer = later(s, () => nextSection(s, between(cfg.crossfade_s)), between(cfg.length_s) * 1000);
+  }
+
+  // A chapter lasts 8 to 9 minutes; the samples of the next one load ~45 s before the change
+  function scheduleChapter(s) {
+    if (s.chapters.length < 2) return;
+    const cfg = s.engine.chapters;
+    const lengthMs = between(cfg.length_s) * 1000;
+    const next = (s.chapterPos + 1) % s.chapters.length;
+    later(s, () => {
+      const files = samplesForChapter(s.engine, s.chapters[next]).map((x) => x.file);
+      loadSamples(s, files, 4);
+    }, lengthMs - 45000);
+    later(s, () => {
+      s.chapterPos = next;
+      s.chapterId = s.chapters[next];
+      nextSection(s, between(cfg.crossfade_s));
+      scheduleChapter(s);
+    }, lengthMs);
+  }
+
+  async function startDeck(deckId) {
+    if (!DECKS[deckId]) return;
+    stopAll();
     muteHeroVideo();
 
-    const sid = ++sessionId;
-    loading = true;
-    hasStarted = true;
-    updateGenUi();
+    const s = createSession(deckId);
+    session = s;
+    startedDecks.add(deckId);
+    syncUi();
 
     try {
-      await loadEngineManifest();
-      if (sid !== sessionId) return;
+      // Created and resumed inside the click, before any await (required by iOS/Safari)
+      const resumed = ensureContext();
+      s.engine = await loadManifest(deckId);
+      await resumed;
+      if (s.stopped) return;
 
-      await ensureContext();
-      if (sid !== sessionId) return;
-      ensureGroupBuses();
+      const { engine } = s;
+      s.chapters = dailyChapters(engine.deck, engine.chapters.list);
+      s.chapterId = s.chapters[0];
+      Object.assign(s, dailyOpening(engine));
 
-      if (!chapterOrder.length && engine.chapters && Array.isArray(engine.chapters.list)) {
-        chapterOrder = computeDailyChapterOrder(engine.chapters.list);
-        chapterPos = 0;
+      const day = samplesForChapter(engine, s.chapterId);
+      s.dayFiles = new Set(day.map((x) => x.file));
+      const { first, rest } = splitForStart(engine, day);
+      await loadSamples(s, first);
+      if (s.stopped) return;
+      if (!first.some((f) => s.cache.buffers.has(f))) throw new Error("no samples");
+
+      s.graph = buildDeckGraph(engine, DECKS[deckId].trimDb);
+      for (const g of engine.groups) {
+        const bus = forceStereo(ctx.createGain());
+        bus.gain.value = g.role === "base" ? 1 : 0;
+        bus.connect(s.graph.input);
+        s.buses.set(g.id, bus);
       }
-      currentChapter = chapterOrder[chapterPos] || { id: "campo_branco_1", title: "Campo Branco I" };
-      currentChapterId = currentChapter.id;
 
-      // Select ONLY non-chapter (base, 63) + today's chapter (4-5) samples (~3.3-3.6 MB, never all 126)
-      const { baseSamples, chapterSamples } = getSamplesForChapter(currentChapterId);
-      const allDaySamples = [...baseSamples, ...chapterSamples];
-      daySampleFiles = new Set(allDaySamples.map((s) => s.file));
+      s.loading = false;
+      s.playing = true;
+      const nowMs = performance.now();
+      for (const h of (engine.variety && engine.variety.start_holds) || []) {
+        const until = nowMs + between(h.hold_s) * 1000;
+        for (const inst of h.instruments) s.holds.set(inst, Math.max(s.holds.get(inst) || 0, until));
+      }
 
-      // Priority bootstrap batch: essential base drones/pads/gestures + today's chapter samples
-      const priorityInsts = new Set(["drone", "overtone", "gesture", "cap_cama_base", "bell", "t7pad_bauhau"]);
-      const bootstrapFiles = [
-        ...baseSamples.filter((s) => priorityInsts.has(s.instrument)).map((s) => s.file),
-        ...chapterSamples.map((s) => s.file)
-      ];
-      const remainingFiles = allDaySamples
-        .map((s) => s.file)
-        .filter((f) => !bootstrapFiles.includes(f));
-
-      await loadBatch(bootstrapFiles, 6);
-      if (sid !== sessionId) return;
-
-      loading = false;
-      playing = true;
-      startTimeCtx = ctx.currentTime;
-      chapterStartedAtMs = performance.now();
-      initStartHolds();
-      updateGenUi();
-
-      // Smooth 6s fade-in starting from -12 dB (0.251 linear) with click-free 60ms ramp from 0
+      // Soft opening: 6 s from -12 dB, after a click-free 60 ms ramp
       const now = ctx.currentTime;
-      const startGain = dbToGain(-12);
-      fadeGain.gain.cancelScheduledValues(now);
-      fadeGain.gain.setValueAtTime(0.0001, now);
-      fadeGain.gain.linearRampToValueAtTime(startGain, now + 0.06);
-      fadeGain.gain.exponentialRampToValueAtTime(1.0, now + 6.0);
+      const { gain } = s.graph.fade;
+      gain.setValueAtTime(0.0001, now);
+      gain.linearRampToValueAtTime(dbToGain(-12), now + 0.06);
+      gain.exponentialRampToValueAtTime(1, now + 6);
 
-      if (typeof gtag === "function") {
-        gtag("event", "audio_play", { deck: "bauhaus", chapter: currentChapterId });
-      }
+      nextSection(s, null);
+      for (const g of engine.groups) for (const l of g.layers) startLayer(s, g, l);
+      scheduleChapter(s);
+      syncUi();
 
-      scheduleSections(sid);
-      startLayerSchedulers(sid);
-      scheduleChapterProgression(sid);
+      if (typeof gtag === "function") gtag("event", "audio_play", { deck: deckId, chapter: s.chapterId });
 
-      // Finish decoding the remaining base samples for today in the background
-      loadBatch(remainingFiles, 6);
+      loadSamples(s, rest); // the rest of today's samples decode while the music opens
     } catch {
-      if (sid === sessionId) {
-        loading = false;
-        playing = false;
-        updateGenUi();
-      }
+      if (session === s) stopDeck();
     }
   }
 
-  function stopGenerative() {
-    sessionId++;
-    const wasPlaying = playing;
-    playing = false;
-    loading = false;
-    timers.forEach(clearTimeout);
-    timers = [];
-
-    if (ctx && fadeGain && wasPlaying) {
+  function stopDeck() {
+    const s = session;
+    if (!s) return;
+    session = null;
+    s.stopped = true;
+    s.playing = false;
+    s.loading = false;
+    s.timers.forEach(clearTimeout);
+    s.timers.clear();
+    if (s.graph) {
       const now = ctx.currentTime;
-      fadeGain.gain.cancelScheduledValues(now);
-      fadeGain.gain.setValueAtTime(Math.max(0.0001, fadeGain.gain.value), now);
-      fadeGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-      const nodesToStop = [...activeNodes];
-      activeNodes.clear();
+      const { gain } = s.graph.fade;
+      const from = Math.max(0.0001, gain.value);
+      gain.cancelScheduledValues(now);
+      gain.setValueAtTime(from, now);
+      gain.exponentialRampToValueAtTime(0.0001, now + STOP_FADE_S);
       setTimeout(() => {
-        for (const node of nodesToStop) {
-          try { node.stop(); } catch {}
-        }
-        activeVoices = 0;
-      }, 480);
-    } else {
-      for (const node of activeNodes) {
-        try { node.stop(); } catch {}
-      }
-      activeNodes.clear();
-      activeVoices = 0;
+        for (const node of s.nodes) try { node.stop(); } catch {}
+        s.graph.dispose();
+      }, STOP_FADE_S * 1000 + 40);
     }
-
-    updateGenUi();
+    syncUi();
   }
 
-  function toggleGenerative() {
-    if (playing || loading) stopGenerative();
-    else startGenerative();
+  function toggleDeck(deckId) {
+    if (session && session.deckId === deckId) stopDeck();
+    else startDeck(deckId);
   }
 
-  function setPreviewLabel(btnEl, icon, label) {
-    btnEl.textContent = "";
-    const ic = document.createElement("span");
-    ic.className = "deck-audio-icon";
-    ic.setAttribute("aria-hidden", "true");
-    ic.textContent = icon;
-    const tx = document.createElement("span");
-    tx.className = "deck-audio-label";
-    tx.textContent = label;
-    btnEl.appendChild(ic);
-    btnEl.appendChild(tx);
+  function stopAll() {
+    stopDeck();
+    stopPreview();
   }
 
-  function normalizePreviewSrc(src) {
-    return src && !src.startsWith("/") && !/^https?:/.test(src) ? "/" + src : src;
+  // ---------------------------------------------------------------- buttons
+
+  const t = (key) => (window.TecnoI18n ? window.TecnoI18n.t(key) : key);
+
+  const ICONS = {
+    play: '<path d="M8 5.8v12.4c0 .65.7 1.05 1.26.72l10.1-6.2a.85.85 0 0 0 0-1.44l-10.1-6.2A.84.84 0 0 0 8 5.8Z" fill="currentColor" fill-opacity="0.16"/>',
+    pause: '<rect x="6.5" y="5.5" width="3.5" height="13" rx="1.2" fill="currentColor" fill-opacity="0.16"/><rect x="14" y="5.5" width="3.5" height="13" rx="1.2" fill="currentColor" fill-opacity="0.16"/>',
+    loading: '<path d="M20 12a8 8 0 1 1-8-8" />'
+  };
+
+  // Every element with data-music-deck reflects (and controls) the same deck session
+  function syncUi() {
+    document.querySelectorAll("[data-music-deck]").forEach((btn) => {
+      const deckId = btn.getAttribute("data-music-deck");
+      const mine = session && session.deckId === deckId ? session : null;
+      const playing = Boolean(mine && mine.playing);
+      const loading = Boolean(mine && mine.loading);
+      const key = DECKS[deckId].labels[playing ? 1 : 0];
+      btn.setAttribute("aria-pressed", String(playing));
+      btn.setAttribute("aria-busy", String(loading));
+      btn.classList.toggle("is-playing", playing);
+      btn.classList.toggle("is-loading", loading);
+
+      const icon = btn.querySelector(".gen-play-icon");
+      const text = btn.querySelector(".gen-play-text");
+      if (icon && text) {
+        const name = playing ? "pause" : loading ? "loading" : "play";
+        text.setAttribute("data-i18n", key);
+        if (text.textContent !== t(key)) text.textContent = t(key);
+        if (icon.getAttribute("data-icon") !== name) {
+          icon.setAttribute("data-icon", name);
+          icon.innerHTML = ICONS[name];
+        }
+        btn.dispatchEvent(new Event("tecnotarot:musiclabel"));
+      } else {
+        btn.setAttribute("data-i18n-aria", key);
+        btn.setAttribute("aria-label", t(key));
+        btn.setAttribute("title", t(key));
+      }
+    });
+    document.querySelectorAll(".deck-fft").forEach((panel) => {
+      const on = Boolean(session && session.playing && session.deckId === panel.getAttribute("data-fft-deck"));
+      panel.classList.toggle("is-visible", on);
+    });
+    syncPreviewUi();
+    registerCanvases();
+    wakeVisualizers();
   }
 
-  function setPreviewBtnState(btnEl, active) {
-    const key = active ? "decks.previewPause" : "decks.previewPlay";
-    const label = window.TecnoI18n ? window.TecnoI18n.t(key) : active ? "Pause preview" : "Preview music";
-    btnEl.classList.toggle("playing", active);
-    btnEl.setAttribute("aria-pressed", String(active));
-    setPreviewLabel(btnEl, active ? "❚❚" : "▶", label);
-    const deckName = btnEl.getAttribute("data-deck-name");
-    if (deckName) btnEl.setAttribute("aria-label", `${label} — ${deckName}`);
+  // ---------------------------------------------------------------- static preview files (reserve decks)
+
+  function setPreviewBtnState(btn, active) {
+    const label = t(active ? "decks.previewPause" : "decks.previewPlay");
+    btn.classList.toggle("playing", active);
+    btn.setAttribute("aria-pressed", String(active));
+    btn.querySelector(".deck-audio-icon").textContent = active ? "❚❚" : "▶";
+    btn.querySelector(".deck-audio-label").textContent = label;
+    btn.setAttribute("aria-label", `${label}: ${btn.getAttribute("data-deck-name")}`);
   }
 
   // Rebinds the active preview to its button after the deck catalog is re-rendered (language change)
   function syncPreviewUi() {
     if (!activePreviewSrc) return;
-    const match = Array.from(document.querySelectorAll(".deck-audio-btn[data-audio]"))
-      .find((b) => normalizePreviewSrc(b.getAttribute("data-audio")) === activePreviewSrc);
-    if (match) activePreviewBtn = match;
-    if (activePreviewBtn) setPreviewBtnState(activePreviewBtn, true);
-  }
-
-  function syncUi() {
-    updateGenUi();
-    syncPreviewUi();
-  }
-
-  function syncPreviewVolume() {
-    const volSlider = document.getElementById("audio-volume");
-    previewAudio.volume = volSlider ? clamp(parseFloat(volSlider.value), 0, 1) : 0.5;
+    activePreviewBtn = [...document.querySelectorAll(".deck-audio-btn")].find((b) => b.getAttribute("data-audio") === activePreviewSrc) || activePreviewBtn;
+    setPreviewBtnState(activePreviewBtn, true);
   }
 
   function stopPreview() {
     previewSessionId++; // invalidates any play() still pending
+    if (!activePreviewSrc) return;
     previewAudio.pause();
     previewAudio.currentTime = 0;
     activePreviewSrc = null;
-    if (activePreviewBtn) {
-      setPreviewBtnState(activePreviewBtn, false);
-      activePreviewBtn = null;
-    }
+    setPreviewBtnState(activePreviewBtn, false);
+    activePreviewBtn = null;
   }
 
-  function togglePreview(src, btnEl) {
-    const nextSrc = normalizePreviewSrc(src);
-    if (!nextSrc) return;
-    if (activePreviewSrc === nextSrc && !previewAudio.paused) {
-      stopPreview();
-      return;
-    }
-    stopGenerative();
+  function togglePreview(src, btn) {
+    const same = activePreviewSrc === src;
+    stopAll();
+    if (!src || same) return;
     muteHeroVideo();
-    stopPreview();
-
-    const sid = ++previewSessionId;
-    activePreviewBtn = btnEl;
-    activePreviewSrc = nextSrc;
-    syncPreviewVolume();
-    previewAudio.src = nextSrc;
-    previewAudio.play().catch(() => {
-      if (sid === previewSessionId) stopPreview();
-    });
-    if (typeof gtag === "function") {
-      const deck = (String(src).split("/").pop() || "").replace(/\.[a-z0-9]+$/i, "") || "unknown";
-      gtag("event", "audio_play", { deck, engine: "preview" });
-    }
-    setPreviewBtnState(btnEl, true);
+    const id = ++previewSessionId;
+    activePreviewBtn = btn;
+    activePreviewSrc = src;
+    previewAudio.volume = sliderVolume();
+    previewAudio.src = src;
+    previewAudio.play().catch(() => { if (id === previewSessionId) stopPreview(); });
+    if (typeof gtag === "function") gtag("event", "audio_play", { deck: btn.getAttribute("data-deck-id"), engine: "preview" });
+    setPreviewBtnState(btn, true);
   }
 
   function muteHeroVideo() {
@@ -1142,32 +968,90 @@ window.TecnoAudio = (() => {
     const muteBtn = document.getElementById("hero-sound-btn");
     if (vid && !vid.muted) {
       vid.muted = true;
-      if (muteBtn && window.TecnoI18n) {
-        muteBtn.textContent = `🔇 ${window.TecnoI18n.t("hero.videoSoundOff")}`;
-      }
+      if (muteBtn) muteBtn.textContent = `🔇 ${t("hero.videoSoundOff")}`;
     }
   }
 
-  function drawRoundedBar(c2d, x, y, w, h, r) {
-    const rad = Math.min(r, w / 2, h / 2);
-    c2d.beginPath();
-    c2d.moveTo(x + rad, y);
-    c2d.lineTo(x + w - rad, y);
-    c2d.quadraticCurveTo(x + w, y, x + w, y + rad);
-    c2d.lineTo(x + w, y + h - rad);
-    c2d.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
-    c2d.lineTo(x + rad, y + h);
-    c2d.quadraticCurveTo(x, y + h, x, y + h - rad);
-    c2d.lineTo(x, y + rad);
-    c2d.quadraticCurveTo(x, y, x + rad, y);
-    c2d.closePath();
-    c2d.fill();
+  // ---------------------------------------------------------------- FFT visualizers
+  // views: every canvas[data-fft-deck]. One analyser read per frame feeds all the visible ones; canvases with the
+  // same number of bars share the same band values, so the two Bauhaus FFTs are identical by construction.
+
+  const views = [];
+  const spectra = new Map(); // number of bars -> { bands, smooth }
+  let freqData = null;
+  let timeData = null;
+  let frameId = 0;
+  let lastFrameMs = 0;
+  let vizDeck = null; // deck whose sound (or fading tail) is being drawn
+
+  // Idle bar heights shaped gently like a subtle minimalist soundwave silhouette
+  const IDLE_PROFILE = [0.16, 0.28, 0.42, 0.56, 0.44, 0.34, 0.26, 0.22, 0.18, 0.14, 0.11];
+
+  const viewIO = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const view = views.find((v) => v.canvas === e.target);
+        if (view) view.onScreen = e.isIntersecting;
+      }
+      wakeVisualizers();
+    }, { rootMargin: "40px" })
+    : null;
+
+  // Exact device-pixel size where supported, so 1px bars are not resampled. Layout is only read here, never per frame.
+  const viewRO = window.ResizeObserver
+    ? new ResizeObserver((entries) => {
+      for (const e of entries) {
+        const view = views.find((v) => v.canvas === e.target);
+        if (view) measureView(view, e.devicePixelContentBoxSize && e.devicePixelContentBoxSize[0]);
+      }
+    })
+    : null;
+
+  function measureView(view, exact) {
+    const w = view.canvas.clientWidth;
+    const h = view.canvas.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const width = exact && Math.abs(exact.inlineSize - w * dpr) <= 1 ? exact.inlineSize : Math.round(w * dpr);
+    const height = Math.round(h * dpr);
+    // Top FFT: 72 bars on wide screens, 48 on compact ones. Deck cards: whatever fits their column cleanly.
+    view.bars = view.top ? (window.innerWidth >= 768 ? 72 : 48) : w >= 288 ? 72 : w >= 140 ? 48 : 32;
+    view.dpr = dpr;
+    if (view.canvas.width !== width || view.canvas.height !== height) {
+      view.canvas.width = width;
+      view.canvas.height = height;
+    }
+    view.gradients = {};
+    drawView(view);
+  }
+
+  function registerCanvases() {
+    for (let i = views.length - 1; i >= 0; i--) {
+      if (views[i].canvas.isConnected) continue;
+      if (viewIO) viewIO.unobserve(views[i].canvas);
+      if (viewRO) viewRO.unobserve(views[i].canvas);
+      views.splice(i, 1);
+    }
+    document.querySelectorAll("canvas[data-fft-deck]").forEach((canvas) => {
+      if (views.some((v) => v.canvas === canvas)) return;
+      const view = {
+        canvas, c2d: canvas.getContext("2d"), deckId: canvas.getAttribute("data-fft-deck"),
+        top: !canvas.closest(".deck-fft"), onScreen: !viewIO, bars: 48, dpr: 1, gradients: {}
+      };
+      views.push(view);
+      if (viewIO) viewIO.observe(canvas);
+      if (viewRO) {
+        try { viewRO.observe(canvas, { box: "device-pixel-content-box" }); } catch { viewRO.observe(canvas); }
+      }
+      measureView(view);
+    });
   }
 
   // Splits ~45 Hz..12 kHz into logarithmic bands and returns the peak (0..1) of each one.
   // Band edges only move forward, so no FFT bin is shared between two bars.
-  function readLogBands(data, bars, out) {
-    const binHz = (ctx ? ctx.sampleRate : 48000) / (data.length * 2);
+  function readLogBands(data, out) {
+    const bars = out.length;
+    const binHz = ctx.sampleRate / (data.length * 2);
     const minHz = 45;
     const maxHz = 12000;
     let lo = Math.max(1, Math.round(minHz / binHz));
@@ -1175,212 +1059,167 @@ window.TecnoAudio = (() => {
       const edgeHz = minHz * Math.pow(maxHz / minHz, (i + 1) / bars);
       const hi = Math.min(data.length, Math.max(lo + 1, Math.round(edgeHz / binHz)));
       let peak = 0;
-      for (let b = lo; b < hi; b++) {
-        if (data[b] > peak) peak = data[b];
-      }
+      for (let b = lo; b < hi; b++) if (data[b] > peak) peak = data[b];
       out[i] = peak / 255;
       lo = hi;
     }
   }
 
-  function startVisualizers() {
-    const soundCanvas = document.getElementById("audio-viz");
-    const heroCanvas = document.getElementById("hero-music-viz");
-    if (!soundCanvas && !heroCanvas) return;
-
-    const soundCtx = soundCanvas ? soundCanvas.getContext("2d") : null;
-    const heroCtx = heroCanvas ? heroCanvas.getContext("2d") : null;
-    let freqData = new Uint8Array(512);
-    let timeData = new Float32Array(1024);
-    const heroSmooth = new Float32Array(72);
-    const bands = new Float32Array(72);
-
-    // Exact device-pixel width of the hero canvas box (where supported), so 1px bars are not resampled
-    let heroDeviceWidth = 0;
-    if (heroCanvas && window.ResizeObserver) {
-      try {
-        new ResizeObserver((entries) => {
-          const size = entries[0].devicePixelContentBoxSize;
-          heroDeviceWidth = size && size[0] ? size[0].inlineSize : 0;
-        }).observe(heroCanvas, { box: "device-pixel-content-box" });
-      } catch (e) { /* unsupported: fall back to rect.width * dpr */ }
+  // The single analyser read of the frame. Bars move only with real audio.
+  function readAnalyser() {
+    if (!freqData) {
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      timeData = new Float32Array(analyser.fftSize);
     }
-
-    // Idle bar heights shaped gently like a subtle minimalist soundwave/play silhouette (no circle)
-    const IDLE_PROFILE = [0.16, 0.28, 0.42, 0.56, 0.44, 0.34, 0.26, 0.22, 0.18, 0.14, 0.11];
-    function frame() {
-      if (analyser && freqData.length !== analyser.frequencyBinCount) {
-        freqData = new Uint8Array(analyser.frequencyBinCount);
-      }
-      // Bars move only with real audio: no synthetic data while loading, idle or suspended
-      if (analyser && playing && !loading && ctx && ctx.state === "running") {
-        analyser.getByteFrequencyData(freqData);
-        // The analyser can retain smoothed frequency data after playback stops.
-        // Ignore that stale spectrum when the current output is actually silent.
-        if (timeData.length !== analyser.fftSize) timeData = new Float32Array(analyser.fftSize);
-        analyser.getFloatTimeDomainData(timeData);
-        let audible = false;
-        for (let i = 0; i < timeData.length; i++) {
-          if (Math.abs(timeData[i]) > 0.000001) { audible = true; break; }
-        }
-        if (!audible) freqData.fill(0);
-      } else {
-        freqData.fill(0);
-      }
-
-      // 1. Sound section visualizer (#audio-viz)
-      if (soundCanvas && soundCtx) {
-        const rect = soundCanvas.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          const cw = Math.max(200, Math.floor(rect.width * dpr));
-          const ch = Math.max(40, Math.floor(rect.height * dpr));
-          if (soundCanvas.width !== cw || soundCanvas.height !== ch) {
-            soundCanvas.width = cw;
-            soundCanvas.height = ch;
-          }
-          soundCtx.clearRect(0, 0, cw, ch);
-          const cy = ch / 2;
-          const bars = 32;
-          const step = cw / (bars + 2);
-          readLogBands(freqData, bars, bands);
-          for (let i = 0; i < bars; i++) {
-            const h = Math.max(2.5 * dpr, bands[i] * ch * 0.68);
-            const x = (i + 1.5) * step;
-            soundCtx.fillStyle = i % 3 === 0 ? "rgba(255, 193, 77, 0.85)" : "rgba(244, 232, 200, 0.42)";
-            soundCtx.fillRect(x - 2 * dpr, cy - h / 2, 4 * dpr, h);
-          }
-          // Ring follows the average level between ~190 and ~750 Hz
-          const binHz = (ctx ? ctx.sampleRate : 48000) / (freqData.length * 2);
-          const from = Math.round(190 / binHz);
-          const to = Math.max(from + 1, Math.round(750 / binHz));
-          let sum = 0;
-          for (let b = from; b < to; b++) sum += freqData[b];
-          const energy = sum / ((to - from) * 255);
-          soundCtx.strokeStyle = "rgba(255, 193, 77, 0.55)";
-          soundCtx.lineWidth = 1.6 * dpr;
-          soundCtx.beginPath();
-          soundCtx.arc(cw / 2, cy, (22 + energy * 48) * dpr, 0, Math.PI * 2);
-          soundCtx.stroke();
-        }
-      }
-
-      // 2. Music section discrete FFT visualizer (#hero-music-viz) — thin adaptive bars, NO circle
-      if (heroCanvas && heroCtx) {
-        const rect = heroCanvas.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          const dpr = Math.min(window.devicePixelRatio || 1, 3);
-          // Round (not floor) keeps the backing store 1:1 with the device pixels it covers
-          const estimated = Math.round(rect.width * dpr);
-          const exact = Math.abs(heroDeviceWidth - estimated) <= 1 ? heroDeviceWidth : estimated;
-          const cw = Math.max(36, exact);
-          const ch = Math.max(24, Math.round(rect.height * dpr));
-          if (heroCanvas.width !== cw || heroCanvas.height !== ch) {
-            heroCanvas.width = cw;
-            heroCanvas.height = ch;
-          }
-          heroCtx.clearRect(0, 0, cw, ch);
-
-          // Fixed bar counts: 72 on wide screens (>= 768px), 48 on compact ones
-          const bars = window.innerWidth >= 768 ? 72 : 48;
-          // Edge to edge on whole device pixels: the first bar starts at 0, the last one ends at cw,
-          // and the rounding remainder is spread evenly across the gaps (they differ by 1px at most)
-          const barW = Math.max(1, Math.min(Math.round(2 * dpr), Math.floor(cw / (bars * 2 - 1))));
-          const step = (cw - barW) / (bars - 1);
-          const radius = barW >= 4 ? barW / 2 : 0; // rounding very thin bars only softens them
-          const maxH = ch * 0.66;
-          const minH = 2.5 * dpr;
-          const cy = ch / 2;
-
-          const gradient = heroCtx.createLinearGradient(0, 0, cw, 0);
-          if (playing) {
-            gradient.addColorStop(0, "rgba(255, 211, 120, 0.94)");
-            gradient.addColorStop(0.5, "rgba(205, 230, 164, 0.94)");
-            gradient.addColorStop(1, "rgba(138, 240, 212, 0.94)");
-          } else if (loading) {
-            gradient.addColorStop(0, "rgba(255, 211, 120, 0.7)");
-            gradient.addColorStop(1, "rgba(138, 240, 212, 0.7)");
-          } else {
-            gradient.addColorStop(0, "rgba(255, 211, 120, 0.72)");
-            gradient.addColorStop(1, "rgba(138, 240, 212, 0.48)");
-          }
-          heroCtx.fillStyle = gradient;
-
-          const idle = !hasStarted && !playing && !loading;
-          readLogBands(freqData, bars, bands);
-
-          for (let i = 0; i < bars; i++) {
-            if (idle) {
-              // Static silhouette, drawn as is (no easing)
-              const pos = (i / (bars - 1)) * (IDLE_PROFILE.length - 1);
-              const lo = Math.floor(pos);
-              const hi = Math.min(IDLE_PROFILE.length - 1, lo + 1);
-              heroSmooth[i] = IDLE_PROFILE[lo] + (IDLE_PROFILE[hi] - IDLE_PROFILE[lo]) * (pos - lo);
-            } else if (loading) {
-              heroSmooth[i] = 0;
-            } else {
-              const target = Math.pow(bands[i], 1.35) * 0.96;
-              const current = heroSmooth[i];
-              const next = current + (target - current) * (target > current ? 0.65 : 0.28);
-              heroSmooth[i] = target === 0 && next < 0.01 ? 0 : next;
-            }
-
-            const h = Math.round(Math.max(minH, heroSmooth[i] * maxH));
-            const x = Math.round(i * step);
-            const y = Math.round(cy - h / 2);
-            drawRoundedBar(heroCtx, x, y, barW, h, radius);
-          }
-        }
-      }
-
-      requestAnimationFrame(frame);
+    if (!session || !session.playing || ctx.state !== "running") {
+      freqData.fill(0);
+      return;
     }
-    requestAnimationFrame(frame);
+    analyser.getByteFrequencyData(freqData);
+    // The analyser can retain smoothed data after the output goes silent: ignore that stale spectrum
+    analyser.getFloatTimeDomainData(timeData);
+    if (!timeData.some((v) => Math.abs(v) > 0.000001)) freqData.fill(0);
   }
 
+  // Returns true while any bar is still above rest
+  function updateSpectrum(bars, eased) {
+    let sp = spectra.get(bars);
+    if (!sp) spectra.set(bars, (sp = { bands: new Float32Array(bars), smooth: new Float32Array(bars) }));
+    readLogBands(freqData, sp.bands);
+    let moving = false;
+    for (let i = 0; i < bars; i++) {
+      const target = Math.pow(sp.bands[i], 1.35) * 0.96;
+      const current = sp.smooth[i];
+      const next = current + (target - current) * (eased ? (target > current ? 0.65 : 0.28) : 0.5);
+      sp.smooth[i] = target === 0 && next < 0.01 ? 0 : next;
+      if (sp.smooth[i] > 0) moving = true;
+    }
+    return moving;
+  }
+
+  function viewGradient(view, state) {
+    if (!view.gradients[state]) {
+      const g = view.c2d.createLinearGradient(0, 0, view.canvas.width, 0);
+      const stops = {
+        playing: [[0, "rgba(255, 211, 120, 0.94)"], [0.5, "rgba(205, 230, 164, 0.94)"], [1, "rgba(138, 240, 212, 0.94)"]],
+        loading: [[0, "rgba(255, 211, 120, 0.7)"], [1, "rgba(138, 240, 212, 0.7)"]],
+        idle: [[0, "rgba(255, 211, 120, 0.72)"], [1, "rgba(138, 240, 212, 0.48)"]]
+      };
+      stops[state].forEach(([at, color]) => g.addColorStop(at, color));
+      view.gradients[state] = g;
+    }
+    return view.gradients[state];
+  }
+
+  function drawView(view) {
+    const { c2d, canvas, bars, dpr } = view;
+    const cw = canvas.width;
+    const ch = canvas.height;
+    const mine = session && session.deckId === view.deckId ? session : null;
+    const live = view.deckId === vizDeck ? spectra.get(bars) : null;
+    const silhouette = !startedDecks.has(view.deckId);
+
+    // Edge to edge on whole device pixels: the first bar starts at 0, the last one ends at cw,
+    // and the rounding remainder is spread evenly across the gaps (they differ by 1px at most)
+    const barW = Math.max(1, Math.min(Math.round(2 * dpr), Math.floor(cw / (bars * 2 - 1))));
+    const step = (cw - barW) / (bars - 1);
+    const radius = barW >= 4 ? barW / 2 : 0; // rounding very thin bars only softens them
+    const minH = 2.5 * dpr;
+
+    c2d.clearRect(0, 0, cw, ch);
+    c2d.fillStyle = viewGradient(view, mine && mine.playing ? "playing" : mine ? "loading" : "idle");
+    c2d.beginPath();
+    for (let i = 0; i < bars; i++) {
+      let level = live ? live.smooth[i] : 0;
+      if (silhouette) {
+        const pos = (i / (bars - 1)) * (IDLE_PROFILE.length - 1);
+        const lo = Math.floor(pos);
+        const hi = Math.min(IDLE_PROFILE.length - 1, lo + 1);
+        level = IDLE_PROFILE[lo] + (IDLE_PROFILE[hi] - IDLE_PROFILE[lo]) * (pos - lo);
+      }
+      const h = Math.round(Math.max(minH, level * ch * 0.66));
+      const x = Math.round(i * step);
+      const y = Math.round(ch / 2 - h / 2);
+      if (radius && c2d.roundRect) c2d.roundRect(x, y, barW, h, Math.min(radius, h / 2));
+      else c2d.rect(x, y, barW, h);
+    }
+    c2d.fill();
+  }
+
+  const isDrawn = (v) => v.onScreen && v.deckId === vizDeck;
+
+  function canAnimate() {
+    return Boolean(analyser && vizDeck && !document.hidden && views.some(isDrawn));
+  }
+
+  function wakeVisualizers() {
+    if (session && session.playing && vizDeck !== session.deckId) {
+      vizDeck = session.deckId;
+      spectra.clear();
+    }
+    if (!frameId && canAnimate()) frameId = requestAnimationFrame(frame);
+    // Static states (idle silhouette, loading) are drawn once, outside the loop
+    for (const v of views) if (v.deckId !== vizDeck) drawView(v);
+  }
+
+  function frame(ms) {
+    frameId = 0;
+    if (!canAnimate()) return;
+    const playing = Boolean(session && session.playing);
+    const calm = Boolean(reduceMotion && reduceMotion.matches);
+    // Reduced motion: four quiet updates per second instead of a full-rate animation
+    if (!calm || !playing || ms - lastFrameMs >= 250) {
+      lastFrameMs = ms;
+      readAnalyser();
+      const drawn = views.filter(isDrawn);
+      let moving = false;
+      for (const bars of new Set(drawn.map((v) => v.bars))) moving = updateSpectrum(bars, !calm) || moving;
+      drawn.forEach(drawView);
+      if (!playing && !moving) { // the bars have settled after a stop: nothing left to animate
+        vizDeck = null;
+        return;
+      }
+    }
+    if (playing ? ctx.state === "running" : true) frameId = requestAnimationFrame(frame);
+  }
+
+  // ---------------------------------------------------------------- init
+
   function init() {
-    const playBtn = document.getElementById("gen-play-btn");
-    const heroBtn = document.getElementById("gen-music-viz-btn");
-    const volSlider = document.getElementById("audio-volume");
-    if (playBtn) playBtn.addEventListener("click", toggleGenerative);
-    if (heroBtn) heroBtn.addEventListener("click", toggleGenerative);
-    if (volSlider) {
-      volSlider.addEventListener("input", () => {
-        syncPreviewVolume();
-        if (userVolumeGain && ctx) {
-          userVolumeGain.gain.setTargetAtTime(parseFloat(volSlider.value), ctx.currentTime, 0.05);
-        }
+    document.querySelectorAll("#sound [data-music-deck]").forEach((btn) => {
+      btn.addEventListener("click", () => toggleDeck(btn.getAttribute("data-music-deck")));
+    });
+    const slider = document.getElementById("audio-volume");
+    if (slider) {
+      slider.addEventListener("input", () => {
+        previewAudio.volume = sliderVolume();
+        if (userVolumeGain) userVolumeGain.gain.setTargetAtTime(sliderVolume(), ctx.currentTime, 0.05);
       });
     }
     previewAudio.addEventListener("ended", stopPreview);
     // If the hero video is ever unmuted, it becomes the only audio source
     const heroVideo = document.getElementById("hero-logo-video");
-    if (heroVideo) {
-      heroVideo.addEventListener("volumechange", () => {
-        if (heroVideo.muted) return;
-        stopGenerative();
-        stopPreview();
-      });
-    }
+    if (heroVideo) heroVideo.addEventListener("volumechange", () => { if (!heroVideo.muted) stopAll(); });
+    document.addEventListener("visibilitychange", wakeVisualizers);
     window.addEventListener("tecnotarot:langchange", syncUi);
     syncUi();
-    startVisualizers();
   }
 
   function getState() {
     return {
-      playing,
-      loading,
-      chapterId: currentChapterId,
-      chapterTitle: currentChapter ? currentChapter.title : null,
-      loadedSamples: buffers.size,
-      totalDaySamples: daySampleFiles.size,
+      deck: session ? session.deckId : null,
+      playing: Boolean(session && session.playing),
+      loading: Boolean(session && session.loading),
+      chapterId: session ? session.chapterId : null,
+      loadedSamples: sampleCache.buffers.size,
+      totalDaySamples: session ? session.dayFiles.size : 0,
+      activeGroups: session ? [...session.active] : [],
+      activeVoices: session ? session.voices : 0,
       audioState: ctx ? ctx.state : "uninitialized",
-      activeVoices,
-      previewPlaying: Boolean(activePreviewSrc) && !previewAudio.paused,
-      activePreviewSrc
+      visualizerRunning: Boolean(frameId),
+      previewPlaying: Boolean(activePreviewSrc) && !previewAudio.paused
     };
   }
 
-  return { init, togglePreview, stopPreview, stopGenerative, toggleGenerative, syncUi, getState };
+  return { init, toggleDeck, stopAll, togglePreview, syncUi, getState, dailyChapters, dailyOpening };
 })();

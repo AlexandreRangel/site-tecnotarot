@@ -42,6 +42,29 @@ window.TecnoDecks = (() => {
     return `${CAROUSEL_BASE}/${carouselLang(lang)}/${CAROUSEL_DECKS[deckId]}/${String(i).padStart(2, "0")}.webp`;
   }
 
+  // Live music: large button + FFT panel right below it (shown by js/audio.js only while this deck plays).
+  // Icon, label and state are filled in by TecnoAudio.syncUi(), shared with the top Bauhaus button.
+  function liveMusicMarkup(deck, t) {
+    const id = esc(deck.id);
+    return `
+          <div class="deck-music">
+            <p class="deck-music-note" id="deck-music-note-${id}">${esc(t("decks.musicNote"))}</p>
+            <button type="button" class="btn btn-secondary music-btn" data-music-deck="${id}" aria-pressed="false" aria-describedby="deck-music-note-${id}"><svg class="gen-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg><span class="gen-play-label"><span class="gen-play-text"></span></span></button>
+            <div class="deck-fft" data-fft-deck="${id}" aria-hidden="true">
+              <div class="deck-fft-clip"><div class="deck-fft-panel"><canvas data-fft-deck="${id}" aria-hidden="true"></canvas></div></div>
+            </div>
+          </div>`;
+  }
+
+  // Decks without live music (reserve tiers) keep the small pill that plays a static file.
+  function filePreviewMarkup(deck, name, t) {
+    const label = esc(t("decks.previewPlay"));
+    return `
+          <button type="button" class="deck-audio-btn" data-deck-id="${esc(deck.id)}" data-audio="${esc(assetUrl(deck.audioPreview))}" aria-pressed="false" data-deck-name="${esc(name)}" aria-label="${label}: ${esc(name)}">
+            <span class="deck-audio-icon" aria-hidden="true">▶</span><span class="deck-audio-label">${label}</span>
+          </button>`;
+  }
+
   function cardMarkup(deck, tier, lang, t) {
     const name = pickLoc(deck.name, lang);
     const tagline = pickLoc(deck.tagline, lang);
@@ -57,27 +80,20 @@ window.TecnoDecks = (() => {
     const isCarousel = Boolean(CAROUSEL_DECKS[deck.id]);
     const carousel = isCarousel ? ` deck-carousel" data-carousel-deck="${esc(deck.id)}" data-carousel-lang="${esc(carouselLang(lang))}` : "";
     const initialSrc = isCarousel ? carouselSrc(deck.id, 0, lang) : assetUrl(deck.thumb);
-    // Bauhaus plays the live Web Audio engine; every other deck plays its static preview file.
-    const audioAttrs = deck.generativeLive
-      ? 'data-audio-mode="generative"'
-      : `data-audio-mode="preview" data-audio="${esc(assetUrl(deck.audioPreview || ""))}"`;
-
     return `
       <article class="deck-card tier-${tier}">
         <div class="deck-thumb-wrap${carousel}">
           <img class="deck-slide is-current" src="${esc(initialSrc)}" alt="${esc(name)}" loading="lazy" decoding="async">
         </div>
         <div class="deck-body">
-          <div class="deck-title-row">
-            <h4>${esc(name)}</h4>
-            ${tier === "included" ? "" : `<span class="badge ${badgeClass}">${esc(badgeLabel)}</span>`}
+          <div class="deck-text">
+            <div class="deck-title-row">
+              <h4>${esc(name)}</h4>
+              ${tier === "included" ? "" : `<span class="badge ${badgeClass}">${esc(badgeLabel)}</span>`}
+            </div>
+            <p class="deck-tagline">${esc(tagline)}</p>
           </div>
-          <p class="deck-tagline">${esc(tagline)}</p>
-          ${deck.generativeLive || deck.audioPreview ? `
-            <button type="button" class="deck-audio-btn" data-deck-id="${esc(deck.id)}" ${audioAttrs} aria-pressed="false" data-deck-name="${esc(name)}" aria-label="${esc(t("decks.previewPlay"))} — ${esc(name)}">
-              <span class="deck-audio-icon" aria-hidden="true">▶</span><span class="deck-audio-label">${esc(t("decks.previewPlay"))}</span>
-            </button>
-          ` : ""}
+          ${deck.liveMusic ? liveMusicMarkup(deck, t) : deck.audioPreview ? filePreviewMarkup(deck, name, t) : ""}
         </div>
       </article>
     `;
@@ -309,7 +325,7 @@ window.TecnoDecks = (() => {
       */}
 
       ${(tiers.upcoming || []).length ? `<div class="deck-tier">
-        <div class="tier-head">
+        <div class="tier-head tier-head--additional">
           <h3>${esc(t("decks.tierUpcoming"))}</h3>
         </div>
         <div>
@@ -318,25 +334,22 @@ window.TecnoDecks = (() => {
       </div>` : ""}
     `;
 
+    root.querySelectorAll(".music-btn").forEach((btn) => {
+      btn.addEventListener("click", () => window.TecnoAudio.toggleDeck(btn.getAttribute("data-music-deck")));
+    });
     root.querySelectorAll(".deck-audio-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (!window.TecnoAudio) return;
-        if (btn.getAttribute("data-audio-mode") === "generative") {
-          window.TecnoAudio.toggleGenerative();
-        } else {
-          window.TecnoAudio.togglePreview(btn.getAttribute("data-audio"), btn);
-        }
-      });
+      btn.addEventListener("click", () => window.TecnoAudio.togglePreview(btn.getAttribute("data-audio"), btn));
     });
 
     setupCarousels(root);
     // New buttons must show the real playback state (e.g. language change while music plays)
-    if (window.TecnoAudio && window.TecnoAudio.syncUi) window.TecnoAudio.syncUi();
+    window.TecnoAudio.syncUi();
+    window.dispatchEvent(new Event("tecnotarot:decksrendered"));
   }
 
   async function init() {
     try {
-      const res = await fetch("/data/decks.json");
+      const res = await fetch("/data/decks.json?v=20261229-mys127");
       if (res.ok) catalog = await res.json();
     } catch {
       return;

@@ -91,8 +91,8 @@
     "eyebrow": "ENDLESS AMBIENT SOUNDTRACK",
     "title": "Ever-changing infinite ambient music & spatial audio",
     "subtitle": "Original compositions by Alexandre Rangel: ever-changing infinite ambient music suites that never repeat, shaped in real time by each deck and the mood of the moment. Spatial sound fills the room warmly even on phone and laptop speakers without headphones.",
-    "playLive": "Hear the Bauhaus deck music",
-    "stopLive": "Pause the Bauhaus deck music",
+    "playLive": "Preview the Bauhaus Deck Music",
+    "stopLive": "Pause the Bauhaus Deck Music",
     "liveStatusIdle": "Ready — click to play the live Bauhaus soundscape",
     "liveStatusPlaying": "Playing live in Web Audio…",
     "spatialNote": "Spatial stereo field — plays clearly on speakers, no headphones required."
@@ -106,12 +106,19 @@
     "tierIncludedSub": "Ready offline the moment you install Tecno Tarot.",
     "tierReleased": "Optional decks for purchase",
     "tierReleasedSub": "Original 78-card worlds with dedicated 3D parallax and endless ambient soundtracks.",
-    "tierUpcoming": "Next deck release",
+    "tierUpcoming": "First Additional Deck",
     "chineseRelease": "January 1st, 2027",
     "cardsCount": "78 cards",
     "previewPlay": "Preview music",
     "previewPause": "Pause preview",
-    "appleUniversal": "On Apple devices, optional decks include universal purchase across iPhone, iPad, and Mac."
+    "appleUniversal": "On Apple devices, optional decks include universal purchase across iPhone, iPad, and Mac.",
+    "musicNote": "Dynamic music that never repeats",
+    "playGaia": "Preview the Gaia Deck Music",
+    "stopGaia": "Pause the Gaia Deck Music",
+    "playClassic": "Preview the Pamela Colman Deck Music",
+    "stopClassic": "Pause the Pamela Colman Deck Music",
+    "playChinese": "Preview the Chinese Deck Music",
+    "stopChinese": "Pause the Chinese Deck Music"
   },
   "advantages": {
     "eyebrow": "WHY DOWNLOAD",

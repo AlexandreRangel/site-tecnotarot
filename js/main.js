@@ -462,6 +462,41 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     }
 
+    // The 12 four-tone sparkles of the music buttons and FFTs.
+    const musicSparkles = (className) => {
+      const ns = "http://www.w3.org/2000/svg";
+      const wrap = document.createElement("span");
+      wrap.className = "dl-sparkles " + className;
+      wrap.setAttribute("aria-hidden", "true");
+      sparkleTones.forEach((tone, i) => {
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 12 12");
+        svg.setAttribute("focusable", "false");
+        svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + tone);
+        svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 5.2)).toFixed(2) + "s");
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z");
+        path.setAttribute("fill", "currentColor");
+        svg.appendChild(path);
+        wrap.appendChild(svg);
+      });
+      wrap.addEventListener("animationiteration", (event) => {
+        if (sparkleReduceMotion && sparkleReduceMotion.matches) return;
+        const svg = event.target;
+        if (!svg || !svg.classList || !svg.classList.contains("dl-sparkle")) return;
+        if (event.animationName && event.animationName !== "dl-available-sparkle") return;
+        placeSparkle(svg, wrap, true);
+      });
+      return wrap;
+    };
+    const addSparkleOverlay = (host, className) => {
+      const wrap = musicSparkles(className);
+      host.appendChild(wrap);
+      const placeAll = () => [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
+      placeAll();
+      if (window.ResizeObserver) new ResizeObserver(placeAll).observe(wrap);
+    };
+
     // MYS-111b: the same 12 dynamic sparkles around the Play / Pause Music label.
     const musicBtn = document.getElementById("gen-play-btn");
     // MYS-113: keep the larger music label on two balanced lines in every language.
@@ -520,33 +555,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (!label) return;
       fitMusicLabel();
       let wrap = label.querySelector(":scope > .music-sparkles");
-      if (!wrap) {
-        const ns = "http://www.w3.org/2000/svg";
-        wrap = document.createElement("span");
-        wrap.className = "dl-sparkles music-sparkles";
-        wrap.setAttribute("aria-hidden", "true");
-        for (let i = 0; i < 12; i++) {
-          const svg = document.createElementNS(ns, "svg");
-          svg.setAttribute("viewBox", "0 0 12 12");
-          svg.setAttribute("focusable", "false");
-          svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + sparkleTones[i]);
-          svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 5.2)).toFixed(2) + "s");
-          const path = document.createElementNS(ns, "path");
-          path.setAttribute("d", "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z");
-          path.setAttribute("fill", "currentColor");
-          svg.appendChild(path);
-          wrap.appendChild(svg);
-        }
-        label.appendChild(wrap);
-        const currentWrap = wrap;
-        wrap.addEventListener("animationiteration", (event) => {
-          if (sparkleReduceMotion && sparkleReduceMotion.matches) return;
-          const svg = event.target;
-          if (!svg || !svg.classList || !svg.classList.contains("dl-sparkle")) return;
-          if (event.animationName && event.animationName !== "dl-available-sparkle") return;
-          placeSparkle(svg, currentWrap, true);
-        });
-      }
+      if (!wrap) label.appendChild(wrap = musicSparkles("music-sparkles"));
       [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
     };
     decorateMusicButton();
@@ -564,34 +573,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     // MYS-115c: the same 12 sparkles over the FFT bars; CSS shows them only while playing.
     const vizBtn = document.getElementById("gen-music-viz-btn");
     if (vizBtn) {
-      const ns = "http://www.w3.org/2000/svg";
-      const wrap = document.createElement("span");
-      wrap.className = "dl-sparkles viz-sparkles";
-      wrap.setAttribute("aria-hidden", "true");
-      for (let i = 0; i < 12; i++) {
-        const svg = document.createElementNS(ns, "svg");
-        svg.setAttribute("viewBox", "0 0 12 12");
-        svg.setAttribute("focusable", "false");
-        svg.setAttribute("class", "dl-sparkle dl-sparkle--" + (i + 1) + " dl-sparkle--" + sparkleTones[i]);
-        svg.style.setProperty("--sparkle-delay", (-sparkleRand(0, 5.2)).toFixed(2) + "s");
-        const path = document.createElementNS(ns, "path");
-        path.setAttribute("d", "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z");
-        path.setAttribute("fill", "currentColor");
-        svg.appendChild(path);
-        wrap.appendChild(svg);
-      }
-      vizBtn.appendChild(wrap);
-      const placeAll = () => [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
-      placeAll();
-      if (window.ResizeObserver) new ResizeObserver(placeAll).observe(wrap);
-      wrap.addEventListener("animationiteration", (event) => {
-        if (sparkleReduceMotion && sparkleReduceMotion.matches) return;
-        const svg = event.target;
-        if (!svg || !svg.classList || !svg.classList.contains("dl-sparkle")) return;
-        if (event.animationName && event.animationName !== "dl-available-sparkle") return;
-        placeSparkle(svg, wrap, true);
-      });
+      addSparkleOverlay(vizBtn, "viz-sparkles");
     }
+
+    // Deck cards: the same sparkles around each button label and over each FFT panel.
+    // The catalog is rendered again on language changes, so this runs after every render.
+    const decorateDeckMusic = () => {
+      document.querySelectorAll(".deck-music").forEach((box) => {
+        addSparkleOverlay(box.querySelector(".gen-play-label"), "music-sparkles");
+        addSparkleOverlay(box.querySelector(".deck-fft-panel"), "viz-sparkles");
+      });
+    };
+    decorateDeckMusic();
+    window.addEventListener("tecnotarot:decksrendered", decorateDeckMusic);
 
     // MYS-119: download counts, with sparkles when a number changes. MYS-121: 9 sparkles.
     const addCountSparkles = (host) => {
