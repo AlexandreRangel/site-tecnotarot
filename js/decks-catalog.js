@@ -23,6 +23,52 @@ window.TecnoDecks = (() => {
     return obj[lang] || obj.en || Object.values(obj)[0] || "";
   }
 
+  // Translations stay plain text; only this subtitle emphasizes the card count.
+  const additionalDeckCardCounts = {
+    "en": "78-card",
+    "pt-BR": "78 cartas",
+    "pt-PT": "78 cartas",
+    "es": "78 cartas",
+    "es-ES": "78 cartas",
+    "fr": "78 cartes",
+    "de": "78 Karten",
+    "it": "78 carte",
+    "nl": "78 kaarten",
+    "ru": "78 карт",
+    "ja": "78枚",
+    "ko": "78장",
+    "zh-Hans": "78张牌",
+    "zh-Hant": "78 張牌",
+    "ar": "78 بطاقة",
+    "tr": "78 kartlık",
+    "pl": "78 kart",
+    "cs": "78 kartách",
+    "da": "78 kort",
+    "el": "78 καρτών",
+    "fi": "78 kortin",
+    "he": "78 קלפים",
+    "hi": "78 कार्ड",
+    "hu": "78 lapos",
+    "id": "78 kartu",
+    "ms": "78 kad",
+    "nb": "78 kort",
+    "ro": "78 de cărți",
+    "sv": "78 kort",
+    "th": "78 ใบ",
+    "uk": "78 карт",
+    "vi": "78 lá"
+  };
+  function additionalDeckSubtitle(text, lang) {
+    const s = String(text);
+    let phrase = additionalDeckCardCounts[lang];
+    if (!phrase || !s.includes(phrase)) {
+      phrase = [...new Set(Object.values(additionalDeckCardCounts))].sort((a, b) => b.length - a.length).find((p) => s.includes(p));
+    }
+    if (!phrase) return esc(s);
+    const i = s.indexOf(phrase);
+    return esc(s.slice(0, i)) + "<strong>" + esc(phrase) + "</strong>" + esc(s.slice(i + phrase.length));
+  }
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
@@ -347,7 +393,7 @@ window.TecnoDecks = (() => {
       ${(tiers.upcoming || []).length ? `<div class="deck-tier">
         <div class="tier-head tier-head--additional">
           <h3>${esc(t("decks.tierUpcoming"))}</h3>
-          <p>${esc(t("decks.tierUpcomingSub"))}</p>
+          <p>${additionalDeckSubtitle(t("decks.tierUpcomingSub"), lang)}</p>
         </div>
         <div>
           ${(tiers.upcoming || []).map((d) => cardMarkup(d, "upcoming", lang, t)).join("")}
