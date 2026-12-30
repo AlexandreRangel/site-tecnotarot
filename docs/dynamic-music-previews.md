@@ -99,7 +99,8 @@ modulation cycles only run in decks with `cycles: true` (section 4).
 voice (envelope, low-pass, pan) -> group bus -> deck input
   sends: reverb (stereo impulse response from a fixed seed) and ping-pong delay -> deck input
 deck input -> high-pass -> compressor -> makeup + trim -> EQ -> limiter -> soft clip -> session fade
-  -> user volume -> ONE AnalyserNode -> speakers
+  -> user volume -> speakers
+user volume -> channel splitter -> TWO AnalyserNodes, left and right (side branch: it only listens)
 ```
 
 Master values come from `effects.master` in `engine.json`. Browser compressors add makeup gain of their own, so each
@@ -128,9 +129,16 @@ Stopping fades out in 0.45 s, then every node is stopped and disconnected. A ses
 
 ## 8. FFT visualizers
 
-- Every `canvas[data-fft-deck]` is a view. **One `AnalyserNode`, one read per frame, one `requestAnimationFrame` loop** feed all of them.
+- Every `canvas[data-fft-deck]` is a view. **One `AnalyserNode` per channel, one analysis pass per frame (one read
+  of each), one `requestAnimationFrame` loop** feed all of them.
+- Stereo: the left channel grows up from the horizontal center line and the right channel grows down. The small letters L (top) and
+  R (bottom) are CSS pseudo-elements in the strip that the bars never reach. They do not change sides in RTL languages.
+- `fftSize` is 4096 (about 12 Hz per bin at 48 kHz), so each bar has bins of its own, down to the bass. The range is -85 to -15 dB.
+- The panels are 1.5x the height of a two-line button: 109.32 px (top, from 768 px up), 99.89 px (top, below), 80.19 px (cards) and
+  75.33 px (cards, up to 980 px). The play button beside the top one keeps its own size, centered.
 - Bars are logarithmic bands from 45 Hz to 12 kHz. Views with the same number of bars share the same values, so the two
-  Bauhaus FFTs match. The top one has 72 bars from 768 px up and 48 below. Cards have 72, 48 or 32 depending on their width.
+  Bauhaus FFTs match. Each view has the most bars (108, 72, 48 or 32) that give each bar and its gap 2.4 CSS px, and at least one
+  device pixel each. The top one never goes below 48: it has 108 from 768 px up and 48 on compact screens.
 - The loop only runs with a playing deck (or bars still settling after a stop), a visible tab (`document.hidden`) and at least one
   of its canvases on screen (`IntersectionObserver`). Otherwise no frame is scheduled.
 - Bars never touch the border: the space between the border and the bars, on the four sides, is at least the gap between two bars.

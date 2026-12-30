@@ -1,4 +1,4 @@
-// Live deck music (29/12/2026, Alexandre): four decks, one engine, one AnalyserNode, one animation loop.
+// Live deck music (29/12/2026, Alexandre): four decks, one engine, one stereo pair of AnalyserNodes, one animation loop.
 // Architecture and rules: docs/dynamic-music-previews.md
 // PLAYWRIGHT_PATH / CHROME_PATH override the default locations of Playwright and Chrome.
 import test, { before, after } from "node:test";
@@ -48,9 +48,15 @@ async function open(path = "/", opts = {}) {
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("request", (r) => { if (r.url().includes("/assets/audio/")) audio.push(new URL(r.url()).pathname); });
   await page.addInitScript(() => {
-    const m = (window.__m = { analysers: 0, contexts: 0, reads: [], pending: 0, maxPending: 0 });
+    const m = (window.__m = { analysers: 0, contexts: 0, reads: [], wires: [], pending: 0, maxPending: 0 });
     const create = BaseAudioContext.prototype.createAnalyser;
     BaseAudioContext.prototype.createAnalyser = function () { m.analysers++; return create.call(this); };
+    const connect = AudioNode.prototype.connect;
+    AudioNode.prototype.connect = function (to, output = 0, ...rest) {
+      const analysis = [this, to].some((n) => n instanceof AnalyserNode || n instanceof ChannelSplitterNode);
+      if (analysis || to instanceof AudioDestinationNode) m.wires.push({ from: this, to, output });
+      return connect.call(this, to, output, ...rest);
+    };
     const AC = window.AudioContext;
     window.AudioContext = class extends AC { constructor(...a) { super(...a); m.contexts++; } };
     const read = AnalyserNode.prototype.getByteFrequencyData;
@@ -84,7 +90,8 @@ test("Bauhaus: top button and card control one instance, with both FFTs in sync"
   await page.waitForTimeout(700);
   assert.deepEqual(await ui(page), { pressed: ["gen-play-btn", "gen-music-viz-btn", "card-bauhaus"], panels: ["bauhaus"], shown: ["bauhaus"], topPlaying: true });
 
-  // Bar heights read back from the pixels of both canvases, in the same instant
+  // Bar heights read back from the pixels of both canvases, in the same instant: left channel above the center line,
+  // right channel below it (every bar has ink on the center row, even at rest)
   const compare = () => page.evaluate(() => {
     const levels = (cv) => {
       const { width: w, height: h } = cv;
@@ -93,20 +100,20 @@ test("Bauhaus: top button and card control one instance, with both FFTs in sync"
       const starts = [];
       for (let x = 0; x < w; x++) if (inked(x) && !(x && inked(x - 1))) starts.push(x);
       return starts.map((x) => {
-        let n = 0;
-        for (let y = 0; y < h; y++) if (px[4 * (y * w + x) + 3] > 60) n++;
-        return n / h;
+        const n = [0, 0];
+        for (let y = 0; y < h; y++) if (px[4 * (y * w + x) + 3] > 60) n[y < h >> 1 ? 0 : 1]++;
+        return n.map((v) => (2 * v) / h);
       });
     };
     const a = levels(document.getElementById("hero-music-viz"));
     const b = levels(document.querySelector('.deck-fft canvas[data-fft-deck="bauhaus"]'));
-    return { bars: [a.length, b.length], peak: Math.max(...a), diff: Math.max(...a.map((v, i) => Math.abs(v - b[i]))) };
+    return { bars: [a.length, b.length], peak: Math.max(...a.flat()), diff: Math.max(...a.flatMap((v, i) => v.map((n, ch) => Math.abs(n - b[i][ch])))) };
   });
   let peak = 0;
   for (let i = 0; i < 12; i++) {
     const r = await compare();
     peak = Math.max(peak, r.peak);
-    assert.deepEqual(r.bars, [72, 72]);
+    assert.deepEqual(r.bars, [108, 108]);
     assert.ok(r.diff < 0.06, `bars differ by ${r.diff}`);
     await page.waitForTimeout(150);
   }
@@ -147,7 +154,7 @@ test("exclusivity: each deck stops the previous one, and only its own FFT shows"
   await ctx.close();
 });
 
-test("one AnalyserNode, one loop, one read per frame; idle when stopped, hidden or off screen", async () => {
+test("one AnalyserNode per channel, one loop, one analysis pass per frame; idle when stopped, hidden or off screen", async () => {
   const { ctx, page, errors } = await open();
   assert.equal(await page.evaluate(() => TecnoAudio.getState().visualizerRunning), false);
   await page.click("#gen-play-btn");
@@ -156,12 +163,12 @@ test("one AnalyserNode, one loop, one read per frame; idle when stopped, hidden 
   await page.click(cardBtn("chinese"));
   await playing(page, "chinese");
   await page.waitForTimeout(800);
-  const m = await page.evaluate(() => ({ ...__m, frames: new Set(__m.reads).size, reads: __m.reads.length }));
+  const m = await page.evaluate(() => ({ analysers: __m.analysers, contexts: __m.contexts, maxPending: __m.maxPending, frames: new Set(__m.reads).size, reads: __m.reads.length }));
   assert.equal(m.contexts, 1);
-  assert.equal(m.analysers, 1);
+  assert.equal(m.analysers, 2);
   assert.equal(m.maxPending, 1, "a single loop");
-  assert.ok(m.reads > 20, `reads: ${m.reads}`);
-  assert.equal(m.reads, m.frames, "one frequency read per frame, whatever the number of canvases");
+  assert.ok(m.frames > 20, `frames: ${m.frames}`);
+  assert.equal(m.reads, 2 * m.frames, "one frequency read per channel and frame, whatever the number of canvases");
 
   const quiet = async (label) => {
     await settled(page);
@@ -190,6 +197,83 @@ test("one AnalyserNode, one loop, one read per frame; idle when stopped, hidden 
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+// Expected bars and heights: [top, card]. The play button keeps its size, centered beside the taller top FFT.
+for (const [name, path, opts, bars, cardHeight] of [
+  ["desktop 1440", "/", {}, [108, 108], 80.19],
+  ["mobile 390", "/", { viewport: { width: 390, height: 9000 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, [48, 72], 75.33],
+  ["narrow low-density screen", "/pt-br/", { viewport: { width: 390, height: 9000 }, deviceScaleFactor: 1 }, [48, 72], 75.33],
+  ["RTL desktop", "/ar/", {}, [108, 108], 80.19],
+  ["RTL mobile", "/ar/", { viewport: { width: 390, height: 9000 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }, [48, 72], 75.33]
+]) {
+  test(`stereo FFT on ${name}: left channel up, right channel down, 1.5x the height`, async () => {
+    const { ctx, page, errors } = await open(path, opts);
+    await page.click("#gen-play-btn");
+    await playing(page, "bauhaus");
+    await page.waitForTimeout(600);
+
+    // One splitter feeds one analyser per channel; the sound itself goes straight from the volume to the output
+    const graph = await page.evaluate(() => {
+      const { wires } = __m;
+      const toOutput = wires.filter((w) => w.to instanceof AudioDestinationNode);
+      const split = wires.filter((w) => w.to instanceof ChannelSplitterNode);
+      const channels = wires.filter((w) => w.from instanceof ChannelSplitterNode);
+      return {
+        toOutput: toOutput.length, split: split.length, sameSource: split[0].from === toOutput[0].from, source: toOutput[0].from.constructor.name,
+        outputs: channels.map((w) => w.output), analysers: new Set(channels.map((w) => w.to)).size, onlyAnalysers: channels.every((w) => w.to instanceof AnalyserNode),
+        fromAnalyser: wires.filter((w) => w.from instanceof AnalyserNode).length, fftSizes: channels.map((w) => w.to.fftSize)
+      };
+    });
+    assert.deepEqual(graph, { toOutput: 1, split: 1, sameSource: true, source: "GainNode", outputs: [0, 1], analysers: 2, onlyAnalysers: true, fromAnalyser: 0, fftSizes: [4096, 4096] });
+
+    const box = await page.evaluate(() => {
+      const rect = (s) => document.querySelector(s).getBoundingClientRect();
+      const [play, top, card] = ["#gen-play-btn", "#gen-music-viz-btn", ".deck-fft.is-visible .deck-fft-panel"].map(rect);
+      return { ratio: top.height / play.height, offset: play.top + play.height / 2 - top.top - top.height / 2, card: card.height, overflow: document.documentElement.scrollWidth - innerWidth };
+    });
+    assert.ok(Math.abs(box.offset) < 1 && Math.abs(box.card - cardHeight) < 0.1 && box.overflow <= 0, JSON.stringify(box));
+    if (name !== "narrow low-density screen") assert.ok(Math.abs(box.ratio - 1.5) < 0.01, JSON.stringify(box)); // the label may take a third line there
+
+    // Only one channel sounds: the ink of the other half is just the resting bars
+    for (const loud of [0, 1]) {
+      await page.evaluate((loud) => {
+        const node = __m.wires.find((w) => w.from instanceof ChannelSplitterNode && w.output === loud).to;
+        AnalyserNode.prototype.getByteFrequencyData = function (d) { __m.reads.push(document.timeline.currentTime); d.fill(this === node ? 255 : 0); };
+        __m.from = new Set(__m.reads).size;
+      }, loud);
+      // Counted in frames, not in time: the bars of the other half need some 20 to come to rest
+      await page.waitForFunction(() => new Set(__m.reads).size >= __m.from + 24, null, { timeout: 15000 });
+      const views = await page.evaluate(() => [...document.querySelectorAll('canvas[data-fft-deck="bauhaus"]')].map((cv) => {
+        const { width: w, height: h } = cv;
+        const px = cv.getContext("2d").getImageData(0, 0, w, h).data;
+        const ink = (x, y) => px[4 * (y * w + x) + 3] > 60;
+        const mid = h >> 1;
+        const xs = Array.from({ length: w }, (_, x) => x);
+        const rows = Array.from({ length: h }, (_, y) => y).filter((y) => xs.some((x) => ink(x, y)));
+        return { bars: xs.filter((x) => ink(x, mid) && !(x && ink(x - 1, mid))).length, up: (mid - rows[0]) / mid, down: (rows[rows.length - 1] + 1 - mid) / mid };
+      }));
+      assert.deepEqual(views.map((v) => v.bars), bars);
+      for (const v of views) {
+        const [on, off] = loud === 0 ? [v.up, v.down] : [v.down, v.up];
+        assert.ok(on > 0.55 && on < 0.7 && off < 0.1, `channel ${loud}: ${JSON.stringify(v)}`);
+      }
+    }
+
+    // Letters: L in the top half, R in the bottom half, on the physical left in every direction, off the bars
+    const letters = await page.evaluate(() => ["#gen-music-viz-btn", ".deck-fft.is-visible .deck-fft-panel"].map((s) => {
+      const host = document.querySelector(s);
+      const free = (host.clientHeight / 2) * (1 - 0.66 * 0.96);
+      return ["::before", "::after"].map((p) => {
+        const c = getComputedStyle(host, p);
+        const [start, size] = [parseFloat(p === "::before" ? c.top : c.bottom), parseFloat(c.fontSize)];
+        return { text: c.content[1], left: c.left, edge: start < 6, clear: start + size <= free };
+      });
+    }));
+    for (const pair of letters) assert.deepEqual(pair, ["L", "R"].map((text) => ({ text, left: "8px", edge: true, clear: true })));
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+}
 
 // Which volume sliders can be seen, their width against the FFT above, and what the Tab key can reach
 const volumes = (page) => page.evaluate(() => [...document.querySelectorAll(".music-volume")].filter((s) => s.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && s.getBoundingClientRect().height > 5
@@ -457,7 +541,7 @@ for (const [name, opts] of [["desktop 1x", { deviceScaleFactor: 1 }], ["desktop 
       assert.equal(views.length, deck === "bauhaus" ? 2 : 1);
       for (const v of views) {
         const info = `${deck} ${JSON.stringify(v)}`;
-        assert.ok([72, 48, 32].includes(v.bars), info);
+        assert.ok([108, 72, 48, 32].includes(v.bars), info);
         assert.equal(v.left, v.right, info);
         assert.ok(v.min >= 1 && v.left >= v.max && v.left - v.min <= 1, info);
         assert.ok(v.top >= v.left && v.bottom >= v.left, info);
@@ -471,10 +555,11 @@ test("reduced motion: a few quiet updates per second and no panel transition", a
   const { ctx, page } = await open("/", { reducedMotion: "reduce" });
   await page.click("#gen-play-btn");
   await playing(page, "bauhaus");
-  const n = await page.evaluate(() => __m.reads.length);
+  const updates = () => page.evaluate(() => new Set(__m.reads).size);
+  const n = await updates();
   await page.waitForTimeout(2000);
-  const reads = (await page.evaluate(() => __m.reads.length)) - n;
-  assert.ok(reads >= 2 && reads <= 10, `reads in 2 s: ${reads}`);
+  const done = (await updates()) - n;
+  assert.ok(done >= 2 && done <= 10, `updates in 2 s: ${done}`);
   assert.equal(await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector(".deck-fft")).transitionDuration)), 0);
   await ctx.close();
 });
@@ -508,7 +593,7 @@ test("copy: labels in the 32 languages, exact English and Portuguese texts", () 
     // Daily card: the two sentences are two blocks, one per line
     assert.ok(html.includes(`<span data-i18n="daily.subtitle">${d.daily.subtitle}</span> <span data-i18n="daily.subtitleAction">${d.daily.subtitleAction}</span>`), `${code}: daily subtitle`);
     for (const asset of ["css/style.css", "js/audio.js", "js/decks-catalog.js", "js/i18n.js", "js/main.js"]) {
-      const version = asset === "css/style.css" || asset === "js/decks-catalog.js" ? "20261230-mys138c" : asset === "js/audio.js" ? "20261230-bauhaus23" : "20261230-mys140";
+      const version = asset === "css/style.css" || asset === "js/audio.js" ? "20261230-mys139" : asset === "js/decks-catalog.js" ? "20261230-mys138c" : "20261230-mys140";
       assert.ok(html.includes(`${asset}?v=${version}`), `${code}: ${asset} version`);
     }
   }

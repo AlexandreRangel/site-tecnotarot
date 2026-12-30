@@ -6307,11 +6307,13 @@ html[dir="rtl"] .presskit-lang-select,
 
 /* ==========================================================================
    MYS-111b (28/12/2026): Discrete music FFT button beside Play Music
-   (same height, 1/3 width, no circle)
+   (1/3 width, no circle). MYS-139: 1.5x its height (stereo: left channel up,
+   right channel down); the play button keeps its size, centered beside it
    ========================================================================== */
 .sound-player .audio-controls-row {
   --gen-play-gap: 0.6rem;
   --gen-viz-w: 89px; /* phones: FFT 25% wider (was ~71px) */
+  --gen-viz-h: 99.89px; /* 1.5x the two-line play button (66.59px) */
 }
 .sound-player .gen-play-row {
   display: grid;
@@ -6325,7 +6327,7 @@ html[dir="rtl"] .presskit-lang-select,
   width: 100%;
   min-width: 0;
   margin: 0;
-  align-self: stretch;
+  align-self: center;
   box-sizing: border-box;
 }
 .sound-player .gen-play-row .gen-music-viz-btn {
@@ -6333,7 +6335,7 @@ html[dir="rtl"] .presskit-lang-select,
   width: 100%;
   min-width: 0;
   height: auto;
-  min-height: 0;
+  min-height: var(--gen-viz-h);
   align-self: stretch;
   box-sizing: border-box;
   padding: 0;
@@ -6370,6 +6372,48 @@ html[dir="rtl"] .presskit-lang-select,
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+/* MYS-139: channel letters, in the strip that the bars never reach. Physical left and no text direction:
+   L is always the top half and R the bottom half, in RTL languages too. */
+
+/* Thin faint center line separating L (above) from R (below), in every state.
+   Overlay, so it crosses the bars without painting the gaps into the canvas bitmap. */
+.fft-center-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: rgba(186, 236, 220, 0.32);
+  pointer-events: none;
+  z-index: 1;
+}
+@media (min-resolution: 1.5dppx) {
+  .fft-center-line { height: 0.5px; }
+}
+.gen-music-viz-btn::before,
+.gen-music-viz-btn::after,
+.deck-fft-panel::before,
+.deck-fft-panel::after {
+  position: absolute;
+  left: 8px;
+  font: 600 8px/1 var(--font-ui);
+  letter-spacing: 0;
+  color: rgba(138, 240, 212, 0.62);
+  pointer-events: none;
+}
+.gen-music-viz-btn::before,
+.deck-fft-panel::before {
+  content: "L";
+  content: "L" / "";
+  top: 4px;
+}
+.gen-music-viz-btn::after,
+.deck-fft-panel::after {
+  content: "R";
+  content: "R" / "";
+  bottom: 4px;
 }
 /* MYS-115c: sparkles over the FFT bars, only while music is actually playing */
 .sound-player .gen-music-viz-btn .viz-sparkles,
@@ -6432,11 +6476,12 @@ html[dir="rtl"] .presskit-lang-select,
 }
 
 /* MYS-111c: on desktop and wide screens (>= 768px) the FFT visualizer beside
-   Play Music doubles in width (~114px -> ~228px), same height, same line; then 25% wider (285px).
+   Play Music doubles in width (~114px -> ~228px), same line; then 25% wider (285px).
    Mobile portrait keeps the compact 1/3-width visualizer. */
 @media (min-width: 768px) {
   .sound-player .audio-controls-row {
     --gen-viz-w: 285px;
+    --gen-viz-h: 109.32px; /* 1.5x the play button (72.88px) */
   }
   .sound-player .gen-play-row {
     grid-template-columns: minmax(0, max-content) var(--gen-viz-w);
@@ -6921,7 +6966,7 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
 .deck-fft-panel {
   position: relative;
   box-sizing: border-box;
-  height: 53.46px;
+  height: 80.19px; /* 1.5x the button above (53.46px) */
   overflow: hidden;
   border-radius: 12.8px;
   background: linear-gradient(180deg, rgba(138, 240, 212, 0.14), rgba(26, 22, 68, 0.86));
@@ -6989,7 +7034,7 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
     font-size: 0.95rem;
   }
   .deck-fft-panel {
-    height: 50.22px;
+    height: 75.33px;
   }
   .deck-fft .volume-wrap {
     margin-top: 0; /* the slider has a 44px touch area here */

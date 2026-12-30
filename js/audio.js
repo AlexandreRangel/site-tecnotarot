@@ -1,10 +1,11 @@
 // Live deck music: one Web Audio engine for the four decks + FFT visualizers.
 // Rules and architecture: docs/dynamic-music-previews.md
 //
-//   deck session (samples -> group buses -> deck master chain -> fade) -> user volume -> ONE AnalyserNode -> output
+//   deck session (samples -> group buses -> deck master chain -> fade) -> user volume -> output
+//   user volume -> channel splitter -> TWO AnalyserNodes, left and right (they only listen)
 //
-// Only one session sounds at a time. All FFT canvases are drawn from a single analyser read per frame, in a
-// single requestAnimationFrame loop that only runs while there is something to see.
+// Only one session sounds at a time. All FFT canvases are drawn from a single analysis pass per frame (one read per
+// channel), in a single requestAnimationFrame loop that only runs while there is something to see.
 window.TecnoAudio = (() => {
   // trimDb: Web Audio's compressor/limiter differ from the app's offline-measured chain, so each deck's
   // makeup gain is trimmed to give the same loudness as the Bauhaus preview (measured, see the docs).
@@ -23,7 +24,7 @@ window.TecnoAudio = (() => {
   let ctx = null;
   let userVolumeGain = null;
   let volume = 0.5;
-  let analyser = null;
+  let analysers = null; // [left, right]
 
   // Current session and the samples kept in memory (one deck at a time)
   let session = null;
@@ -160,15 +161,21 @@ window.TecnoAudio = (() => {
       userVolumeGain = forceStereo(ctx.createGain());
       userVolumeGain.gain.value = volume;
 
-      // The only AnalyserNode of the page: post-master, post-volume, shared by every FFT
-      analyser = forceStereo(ctx.createAnalyser());
-      analyser.fftSize = 1024;
-      analyser.smoothingTimeConstant = 0.45;
-      analyser.minDecibels = -85;
-      analyser.maxDecibels = -15;
+      userVolumeGain.connect(ctx.destination);
 
-      userVolumeGain.connect(analyser);
-      analyser.connect(ctx.destination);
+      // The only two AnalyserNodes of the page, one per channel: post-master, post-volume, shared by every FFT.
+      // They are a side branch that only listens: nothing in it reaches the output.
+      const splitter = ctx.createChannelSplitter(2);
+      userVolumeGain.connect(splitter);
+      analysers = [0, 1].map((channel) => {
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 4096; // ~12 Hz per bin, so the bass bars show real detail
+        analyser.smoothingTimeConstant = 0.45;
+        analyser.minDecibels = -85;
+        analyser.maxDecibels = -15;
+        splitter.connect(analyser, channel);
+        return analyser;
+      });
     }
     return ctx.state === "suspended" ? ctx.resume() : Promise.resolve();
   }
@@ -1109,13 +1116,14 @@ window.TecnoAudio = (() => {
   }
 
   // ---------------------------------------------------------------- FFT visualizers
-  // views: every canvas[data-fft-deck]. One analyser read per frame feeds all the visible ones; canvases with the
+  // views: every canvas[data-fft-deck]. One analysis pass per frame feeds all the visible ones; canvases with the
   // same number of bars share the same band values, so the two Bauhaus FFTs are identical by construction.
+  // Stereo: the left channel grows up from the horizontal center line, the right channel grows down.
 
   const views = [];
-  const spectra = new Map(); // number of bars -> { bands, smooth }
-  let freqData = null;
-  let timeData = null;
+  const spectra = new Map(); // number of bars -> { edges, bands, smooth: [left, right] }
+  let freqData = null; // [left, right]
+  let timeData = null; // scratch buffer, used by one channel at a time
   let frameId = 0;
   let lastFrameMs = 0;
   let vizDeck = null; // deck whose sound (or fading tail) is being drawn
@@ -1147,8 +1155,10 @@ window.TecnoAudio = (() => {
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const width = exact && Math.abs(exact.inlineSize - w * dpr) <= 1 ? exact.inlineSize : Math.round(w * dpr);
     const height = Math.round(h * dpr);
-    // Top FFT: 72 bars on wide screens, 48 on compact ones. Deck cards: whatever fits their column cleanly.
-    view.bars = view.top ? (window.innerWidth >= 768 ? 72 : 48) : w >= 288 ? 72 : w >= 140 ? 48 : 32;
+    // As many bars as fit sharply: at least 2.4 CSS px for each bar and its gap, and 1 device px for each of the two.
+    // The top FFT of compact screens keeps its 48.
+    const fits = (n) => w >= n * 2.4 && width >= n * 2 + 1;
+    view.bars = [108, 72, 48].find(fits) || (view.top ? 48 : 32);
     view.dpr = dpr;
     if (view.canvas.width !== width || view.canvas.height !== height) {
       view.canvas.width = width;
@@ -1172,6 +1182,14 @@ window.TecnoAudio = (() => {
         top: !canvas.closest(".deck-fft"), onScreen: !viewIO, bars: 48, dpr: 1, gradients: {}
       };
       views.push(view);
+      // Center line is a CSS overlay, not canvas pixels, so bar measurements still see the gaps.
+      const host = canvas.parentElement;
+      if (host && !host.querySelector(":scope > .fft-center-line")) {
+        const line = document.createElement("span");
+        line.className = "fft-center-line";
+        line.setAttribute("aria-hidden", "true");
+        host.appendChild(line);
+      }
       if (viewIO) viewIO.observe(canvas);
       if (viewRO) {
         try { viewRO.observe(canvas, { box: "device-pixel-content-box" }); } catch { viewRO.observe(canvas); }
@@ -1180,53 +1198,68 @@ window.TecnoAudio = (() => {
     });
   }
 
-  // Splits ~45 Hz..12 kHz into logarithmic bands and returns the peak (0..1) of each one.
+  // Splits ~45 Hz..12 kHz into logarithmic bands: bar i covers the FFT bins from edges[i] up to edges[i + 1].
   // Band edges only move forward, so no FFT bin is shared between two bars.
-  function readLogBands(data, out) {
-    const bars = out.length;
-    const binHz = ctx.sampleRate / (data.length * 2);
+  function logBandEdges(bars) {
+    const bins = analysers[0].frequencyBinCount;
+    const binHz = ctx.sampleRate / (bins * 2);
     const minHz = 45;
     const maxHz = 12000;
-    let lo = Math.max(1, Math.round(minHz / binHz));
+    const edges = [Math.max(1, Math.round(minHz / binHz))];
     for (let i = 0; i < bars; i++) {
       const edgeHz = minHz * Math.pow(maxHz / minHz, (i + 1) / bars);
-      const hi = Math.min(data.length, Math.max(lo + 1, Math.round(edgeHz / binHz)));
+      edges.push(Math.min(bins, Math.max(edges[i] + 1, Math.round(edgeHz / binHz))));
+    }
+    return edges;
+  }
+
+  // Returns the peak (0..1) of each band
+  function readLogBands(data, edges, out) {
+    for (let i = 0; i < out.length; i++) {
       let peak = 0;
-      for (let b = lo; b < hi; b++) if (data[b] > peak) peak = data[b];
+      for (let b = edges[i]; b < edges[i + 1]; b++) if (data[b] > peak) peak = data[b];
       out[i] = peak / 255;
-      lo = hi;
     }
   }
 
-  // The single analyser read of the frame. Bars move only with real audio.
-  function readAnalyser() {
+  // The single analysis pass of the frame: one read per channel. Bars move only with real audio.
+  function readAnalysers() {
     if (!freqData) {
-      freqData = new Uint8Array(analyser.frequencyBinCount);
-      timeData = new Float32Array(analyser.fftSize);
+      freqData = analysers.map((analyser) => new Uint8Array(analyser.frequencyBinCount));
+      timeData = new Float32Array(analysers[0].fftSize);
     }
-    if (!session || !session.playing || ctx.state !== "running") {
-      freqData.fill(0);
-      return;
-    }
-    analyser.getByteFrequencyData(freqData);
-    // The analyser can retain smoothed data after the output goes silent: ignore that stale spectrum
-    analyser.getFloatTimeDomainData(timeData);
-    if (!timeData.some((v) => Math.abs(v) > 0.000001)) freqData.fill(0);
+    const sounding = session && session.playing && ctx.state === "running";
+    analysers.forEach((analyser, channel) => {
+      const data = freqData[channel];
+      if (!sounding) {
+        data.fill(0);
+        return;
+      }
+      analyser.getByteFrequencyData(data);
+      // The analyser can retain smoothed data after its channel goes silent: ignore that stale spectrum
+      analyser.getFloatTimeDomainData(timeData);
+      if (!timeData.some((v) => Math.abs(v) > 0.000001)) data.fill(0);
+    });
   }
 
   // Returns true while any bar is still above rest
   function updateSpectrum(bars, eased) {
     let sp = spectra.get(bars);
-    if (!sp) spectra.set(bars, (sp = { bands: new Float32Array(bars), smooth: new Float32Array(bars) }));
-    readLogBands(freqData, sp.bands);
-    let moving = false;
-    for (let i = 0; i < bars; i++) {
-      const target = Math.pow(sp.bands[i], 1.35) * 0.96;
-      const current = sp.smooth[i];
-      const next = current + (target - current) * (eased ? (target > current ? 0.65 : 0.28) : 0.5);
-      sp.smooth[i] = target === 0 && next < 0.01 ? 0 : next;
-      if (sp.smooth[i] > 0) moving = true;
+    if (!sp) {
+      sp = { edges: logBandEdges(bars), bands: new Float32Array(bars), smooth: [new Float32Array(bars), new Float32Array(bars)] };
+      spectra.set(bars, sp);
     }
+    let moving = false;
+    sp.smooth.forEach((smooth, channel) => {
+      readLogBands(freqData[channel], sp.edges, sp.bands);
+      for (let i = 0; i < bars; i++) {
+        const target = Math.pow(sp.bands[i], 1.35) * 0.96;
+        const current = smooth[i];
+        const next = current + (target - current) * (eased ? (target > current ? 0.65 : 0.28) : 0.5);
+        smooth[i] = target === 0 && next < 0.01 ? 0 : next;
+        if (smooth[i] > 0) moving = true;
+      }
+    });
     return moving;
   }
 
@@ -1257,16 +1290,18 @@ window.TecnoAudio = (() => {
     const inset = Math.max(1, Math.ceil((cw - bars * barW) / (bars + 1)));
     const step = (cw - 2 * inset - barW) / (bars - 1);
     const radius = barW >= 4 ? barW / 2 : 0; // rounding very thin bars only softens them
-    const minH = 2.5 * dpr;
+    const mid = ch >> 1; // center line: left channel above it, right channel below it
+    const minH = Math.round(1.25 * dpr);
+    const barH = (level) => Math.min(mid - inset, Math.max(minH, Math.round(level * ch * 0.33)));
 
     c2d.clearRect(0, 0, cw, ch);
     c2d.fillStyle = viewGradient(view, mine && mine.playing ? "playing" : mine ? "loading" : "idle");
     c2d.beginPath();
     for (let i = 0; i < bars; i++) {
-      const level = live ? live.smooth[i] : 0;
-      const h = Math.min(ch - 2 * inset, Math.round(Math.max(minH, level * ch * 0.66)));
+      const up = barH(live ? live.smooth[0][i] : 0);
+      const h = up + barH(live ? live.smooth[1][i] : 0);
       const x = inset + Math.round(i * step);
-      const y = Math.round(ch / 2 - h / 2);
+      const y = mid - up;
       if (radius && c2d.roundRect) c2d.roundRect(x, y, barW, h, Math.min(radius, h / 2));
       else c2d.rect(x, y, barW, h);
     }
@@ -1276,7 +1311,7 @@ window.TecnoAudio = (() => {
   const isDrawn = (v) => v.onScreen && v.deckId === vizDeck;
 
   function canAnimate() {
-    return Boolean(analyser && vizDeck && !document.hidden && views.some(isDrawn));
+    return Boolean(analysers && vizDeck && !document.hidden && views.some(isDrawn));
   }
 
   function wakeVisualizers() {
@@ -1297,7 +1332,7 @@ window.TecnoAudio = (() => {
     // Reduced motion: four quiet updates per second instead of a full-rate animation
     if (!calm || !playing || ms - lastFrameMs >= 250) {
       lastFrameMs = ms;
-      readAnalyser();
+      readAnalysers();
       const drawn = views.filter(isDrawn);
       let moving = false;
       for (const bars of new Set(drawn.map((v) => v.bars))) moving = updateSpectrum(bars, !calm) || moving;
