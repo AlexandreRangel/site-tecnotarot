@@ -123,6 +123,8 @@ Stopping fades out in 0.45 s, then every node is stopped and disconnected. A ses
   `.deck-fft`; hidden sliders cannot take keyboard focus. The top player keeps its space, so the page does not move.
 - There is one volume for every deck. All `.music-volume` sliders show and change it, so the two Bauhaus sliders match.
 - Decks without `liveMusic` (hidden reserve tiers) may still use a static `audioPreview` file.
+  `assets/audio/previews/bauhaus.m4a` is a spare: no page uses it. It is the `preview.m4a` of the current Bauhaus pack, lowered to
+  about -17 LUFS like the other static files. Refresh it together with the pack.
 
 ## 8. FFT visualizers
 
