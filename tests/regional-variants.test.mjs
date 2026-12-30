@@ -95,3 +95,12 @@ test("the two regional variants have their own data everywhere", () => {
   assert.match(read("es-es/index.html"), /ordenador/);
   assert.match(read("es/index.html"), /computadora/);
 });
+
+test("press kit: each regional page preselects its own files", () => {
+  for (const [slug, code] of [["pt-pt", "pt-PT"], ["es-es", "es-ES"], ["pt-br", "pt-BR"], ["es", "es"]]) {
+    const html = readFileSync(join(root, slug, "index.html"), "utf8");
+    assert.ok(html.includes(`<option value="${slug}" lang="${code}" selected>`), slug);
+    assert.ok(html.includes(`/press-kit/pdfs/press-kit-tecno-tarot-${slug}.pdf"`), slug);
+    assert.ok(html.includes(`/press-kit/zips/press-kit-tecno-tarot-${slug}.zip"`), slug);
+  }
+});

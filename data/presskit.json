@@ -5,7 +5,9 @@
   "pdfLangs": [
     "en",
     "pt-br",
+    "pt-pt",
     "es",
+    "es-es",
     "fr",
     "de",
     "it",
@@ -37,7 +39,9 @@
   "mediaZipLangs": [
     "en",
     "pt-br",
+    "pt-pt",
     "es",
+    "es-es",
     "fr",
     "de",
     "it",
