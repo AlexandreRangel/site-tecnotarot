@@ -184,7 +184,7 @@ ${head}
       </div>
     </footer>
   </div>
-  <script src="/js/starfield.js?v=20261227-mys103" defer></script>
+  <script src="/js/starfield.js?v=20261230-mys141" defer></script>
 </body>
 </html>
 `;
