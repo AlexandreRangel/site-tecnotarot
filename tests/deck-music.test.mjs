@@ -414,10 +414,17 @@ test("copy: labels in the 32 languages, exact English and Portuguese texts", () 
     if (code !== "en") assert.notEqual(pamela.tagline[code], pamela.tagline.en, code);
     assert.ok(pamela.tagline[code]?.includes("1909"), code);
     const html = readFileSync(join(root, code === "en" ? "" : code.toLowerCase(), "index.html"), "utf8");
+    assert.ok(typeof d.decks.tierUpcomingSub === "string" && d.decks.tierUpcomingSub.includes("78"), code + ": additional deck subtitle");
+    let platformIndex = -1;
+    for (const platform of ["iOS", "Android", "macOS", "Windows"]) {
+      const next = d.decks.tierUpcomingSub.indexOf(platform, platformIndex + 1);
+      assert.ok(next > platformIndex, code + ": " + platform);
+      platformIndex = next;
+    }
     // Daily card: the two sentences are two blocks, one per line
     assert.ok(html.includes(`<span data-i18n="daily.subtitle">${d.daily.subtitle}</span> <span data-i18n="daily.subtitleAction">${d.daily.subtitleAction}</span>`), `${code}: daily subtitle`);
     for (const asset of ["css/style.css", "js/audio.js", "js/decks-catalog.js", "js/i18n.js", "js/main.js"]) {
-      const version = asset === "js/main.js" || asset === "js/i18n.js" ? "20261230-mys137" : asset === "js/audio.js" ? "20261229-mys129" : "20261230-mys134";
+      const version = asset === "js/main.js" ? "20261230-mys137" : asset === "js/audio.js" ? "20261229-mys129" : "20261230-mys138";
       assert.ok(html.includes(`${asset}?v=${version}`), `${code}: ${asset} version`);
     }
   }
@@ -426,6 +433,9 @@ test("copy: labels in the 32 languages, exact English and Portuguese texts", () 
   assert.equal(en.decks.tierIncludedSub, "Ready offline at the moment you install Tecno Tarot.");
   assert.equal(en.decks.tierUpcoming, "First Additional Deck");
   assert.equal(pt.decks.tierUpcoming, "Primeiro Baralho Adicional");
+  assert.equal(en.decks.tierUpcomingSub, "Complete 78-card decks, each with its own art and music, available to purchase inside the app for iOS, Android, macOS and Windows.");
+  assert.equal(pt.decks.tierUpcomingSub, "Baralhos completos de 78 cartas, com arte e música próprias, que podem ser adquiridos dentro do app para iOS, Android, macOS e Windows.");
+  assert.equal(pt.decks.subtitleAdditional, "Baralhos adicionais podem ser adquiridos dentro do app.");
   assert.equal(pamela.tagline.en, "Restored historical 1909 public domain plates. Enjoy with original ever-changing music.");
   assert.equal(pamela.tagline["pt-BR"], "Lâminas históricas de 1909 restauradas, em domínio público. Aproveite com música original em constante transformação.");
 });

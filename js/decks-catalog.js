@@ -347,6 +347,7 @@ window.TecnoDecks = (() => {
       ${(tiers.upcoming || []).length ? `<div class="deck-tier">
         <div class="tier-head tier-head--additional">
           <h3>${esc(t("decks.tierUpcoming"))}</h3>
+          <p>${esc(t("decks.tierUpcomingSub"))}</p>
         </div>
         <div>
           ${(tiers.upcoming || []).map((d) => cardMarkup(d, "upcoming", lang, t)).join("")}

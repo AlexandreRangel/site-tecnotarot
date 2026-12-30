@@ -7011,12 +7011,14 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
 .author-card h2 {
   margin-bottom: 0.425rem;
 }
-.tier-head:not(.tier-head--additional) {
+.tier-head:not(.tier-head--additional),
+.tier-head.tier-head--additional {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.3rem;
 }
-.tier-head:not(.tier-head--additional) h3 {
+.tier-head:not(.tier-head--additional) h3,
+.tier-head.tier-head--additional h3 {
   margin-bottom: 0.225rem;
 }
 
