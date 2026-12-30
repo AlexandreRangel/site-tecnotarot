@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "ÎNCEARCĂ ACUM",
     "title": "Extrage cartea zilei",
-    "subtitle": "Toate cele 78 de cărți ale setului Bauhaus sunt pe masă. Extrage una și citește-o chiar aici.",
+    "subtitle": "Toate cele 78 de cărți ale setului Bauhaus sunt pe masă.",
+    "subtitleAction": "Extrage una și citește-o chiar aici.",
     "backPrompt": "Atinge setul pentru a dezvălui cartea Bauhaus de azi",
     "drawButton": "Extrage cartea zilei",
     "drawnBadge": "Cartea de azi",

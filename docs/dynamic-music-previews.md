@@ -9,7 +9,7 @@ composition live with Web Audio, following the same rules as the app. That is wh
 | File | Role |
 | --- | --- |
 | `js/audio.js` | Engine, playback state, buttons and FFT visualizers (`window.TecnoAudio`) |
-| `js/decks-catalog.js` | Deck cards: button and FFT panel for decks with `"liveMusic": true` in `data/decks.json` |
+| `js/decks-catalog.js` | Deck cards: button, FFT panel and volume for decks with `"liveMusic": true` in `data/decks.json` |
 | `assets/audio/<deck>/` | `engine.json` + AAC samples of each deck |
 | `scripts/build-deck-previews.mjs` | Exports a deck's web slice from the app's music pack |
 | `tests/deck-music.test.mjs` | Automated tests |
@@ -102,6 +102,9 @@ Stopping fades out in 0.45 s, then every node is stopped and disconnected. A ses
   the Bauhaus card are three views of one instance.
 - `TecnoAudio.syncUi()` is the only place that writes labels, icons, `aria-pressed`, `aria-busy` and panel visibility. It runs on
   every state change, language change and catalog render.
+- Only the deck that plays shows its FFT and, right below, its volume slider. `syncUi()` toggles `is-visible` on `.sound-player` and
+  `.deck-fft`; hidden sliders cannot take keyboard focus. The top player keeps its space, so the page does not move.
+- There is one volume for every deck. All `.music-volume` sliders show and change it, so the two Bauhaus sliders match.
 - Decks without `liveMusic` (hidden reserve tiers) may still use a static `audioPreview` file.
 
 ## 8. FFT visualizers

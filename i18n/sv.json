@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "PROVA NU",
     "title": "Dra ditt dagens kort",
-    "subtitle": "Alla 78 kort i Bauhaus-kortleken ligger på bordet. Dra ett och läs det direkt här.",
+    "subtitle": "Alla 78 kort i Bauhaus-kortleken ligger på bordet.",
+    "subtitleAction": "Dra ett och läs det direkt här.",
     "backPrompt": "Tryck på kortleken för att visa dagens Bauhaus-kort",
     "drawButton": "Dra mitt dagliga kort",
     "drawnBadge": "Dagens kort",

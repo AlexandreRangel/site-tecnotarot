@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "TRY IT NOW",
     "title": "Draw your card of the day",
-    "subtitle": "All 78 cards of the Bauhaus Deck are on the table. Draw one and read it right here.",
+    "subtitle": "All 78 cards of the Bauhaus Deck are on the table.",
+    "subtitleAction": "Draw one and read it right here.",
     "backPrompt": "Tap the deck to reveal today's Bauhaus card",
     "drawButton": "Draw my daily card",
     "drawnBadge": "Today's card",
@@ -103,7 +104,7 @@
     "subtitle": "Start with three complete decks. When you want another world, choose the deck that calls you.",
     "subtitleAdditional": "Additional decks can be purchased inside the app.",
     "tierIncluded": "Free decks included in the app",
-    "tierIncludedSub": "Ready offline the moment you install Tecno Tarot.",
+    "tierIncludedSub": "Ready offline at the moment you install Tecno Tarot.",
     "tierReleased": "Optional decks for purchase",
     "tierReleasedSub": "Original 78-card worlds with dedicated 3D parallax and endless ambient soundtracks.",
     "tierUpcoming": "First Additional Deck",

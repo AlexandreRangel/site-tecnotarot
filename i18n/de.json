@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "JETZT AUSPROBIEREN",
     "title": "Ziehe deine Tageskarte",
-    "subtitle": "Alle 78 Karten des Bauhaus-Decks liegen auf dem Tisch. Ziehe eine und lies sie direkt hier.",
+    "subtitle": "Alle 78 Karten des Bauhaus-Decks liegen auf dem Tisch.",
+    "subtitleAction": "Ziehe eine und lies sie direkt hier.",
     "backPrompt": "Tippe auf das Deck, um deine heutige Bauhaus-Karte aufzudecken",
     "drawButton": "Meine Tageskarte ziehen",
     "drawnBadge": "Karte des Tages",

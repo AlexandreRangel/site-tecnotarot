@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "PROVALO ORA",
     "title": "Pesca la tua carta del giorno",
-    "subtitle": "Tutte le 78 carte del Mazzo Bauhaus sono sul tavolo. Pesca una carta e leggila qui.",
+    "subtitle": "Tutte le 78 carte del Mazzo Bauhaus sono sul tavolo.",
+    "subtitleAction": "Pesca una carta e leggila qui.",
     "backPrompt": "Tocca il mazzo per rivelare la carta Bauhaus di oggi",
     "drawButton": "Pesca la mia carta del giorno",
     "drawnBadge": "Carta di oggi",

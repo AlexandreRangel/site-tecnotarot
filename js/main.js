@@ -306,7 +306,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const left = Math.random() < 0.5;
       return { x: left ? sparkleRand(-4, -1) : w + sparkleRand(1, 4), y: sparkleRand(0.15, 0.85) * h };
     };
-    const placeSparkle = (svg, wrap, relocate) => {
+    const placeSparkle = (svg, wrap) => {
       const w = wrap.clientWidth || 100;
       const h = wrap.clientHeight || 14;
       // MYS-115c: the visualizer overlay scatters sparkles inside the bubble (it clips overflow)
@@ -335,7 +335,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       const size = sparkleRand(4, 6.5).toFixed(2) + "px";
       svg.style.width = size;
       svg.style.height = size;
-      if (relocate || !svg.style.getPropertyValue("--sparkle-duration")) {
+      // Set once: a new duration on a running animation makes it skip to another cycle, which fires
+      // "animationiteration" again and turns the slow sparkle into a fast flicker.
+      if (!svg.style.getPropertyValue("--sparkle-duration")) {
         svg.style.setProperty("--sparkle-duration", sparkleRand(3.2, 5.2).toFixed(2) + "s");
       }
     };
@@ -364,13 +366,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         wrap.appendChild(svg);
       }
       status.appendChild(wrap);
-      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
+      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap));
       wrap.addEventListener("animationiteration", (event) => {
         if (sparkleReduceMotion && sparkleReduceMotion.matches) return;
         const svg = event.target;
         if (!svg || !svg.classList || !svg.classList.contains("dl-sparkle")) return;
         if (event.animationName && event.animationName !== "dl-available-sparkle") return;
-        placeSparkle(svg, wrap, true);
+        placeSparkle(svg, wrap);
       });
     };
     const applyDownloadStatus = () => {
@@ -437,27 +439,27 @@ document.addEventListener("DOMContentLoaded", async () => {
         wrap.appendChild(svg);
       }
       label.appendChild(wrap);
-      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
+      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap));
       wrap.addEventListener("animationiteration", (event) => {
         if (sparkleReduceMotion && sparkleReduceMotion.matches) return;
         const svg = event.target;
         if (!svg || !svg.classList || !svg.classList.contains("dl-sparkle")) return;
         if (event.animationName && event.animationName !== "dl-available-sparkle") return;
-        placeSparkle(svg, wrap, true);
+        placeSparkle(svg, wrap);
       });
     };
     decorateDrawButton();
     window.addEventListener("tecnotarot:langchange", () => {
       decorateDrawButton();
       const wrap = drawBtn && drawBtn.querySelector(".draw-sparkles");
-      if (wrap) [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
+      if (wrap) [...wrap.children].forEach((svg) => placeSparkle(svg, wrap));
     });
     if (drawBtn && window.ResizeObserver) {
       const label = drawBtn.querySelector(".draw-cta-label");
       if (label) {
         new ResizeObserver(() => {
           const wrap = label.querySelector(":scope > .draw-sparkles");
-          if (wrap) [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
+          if (wrap) [...wrap.children].forEach((svg) => placeSparkle(svg, wrap));
         }).observe(label);
       }
     }
@@ -485,14 +487,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         const svg = event.target;
         if (!svg || !svg.classList || !svg.classList.contains("dl-sparkle")) return;
         if (event.animationName && event.animationName !== "dl-available-sparkle") return;
-        placeSparkle(svg, wrap, true);
+        placeSparkle(svg, wrap);
       });
       return wrap;
     };
     const addSparkleOverlay = (host, className) => {
       const wrap = musicSparkles(className);
       host.appendChild(wrap);
-      const placeAll = () => [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
+      const placeAll = () => [...wrap.children].forEach((svg) => placeSparkle(svg, wrap));
       placeAll();
       if (window.ResizeObserver) new ResizeObserver(placeAll).observe(wrap);
     };
@@ -556,7 +558,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       fitMusicLabel();
       let wrap = label.querySelector(":scope > .music-sparkles");
       if (!wrap) label.appendChild(wrap = musicSparkles("music-sparkles"));
-      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
+      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap));
     };
     decorateMusicButton();
     if (musicBtn) {
@@ -606,13 +608,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         wrap.appendChild(svg);
       }
       host.appendChild(wrap);
-      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, false));
+      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap));
       wrap.addEventListener("animationiteration", (event) => {
         if (sparkleReduceMotion && sparkleReduceMotion.matches) return;
         const svg = event.target;
         if (!svg || !svg.classList || !svg.classList.contains("dl-sparkle")) return;
         if (event.animationName && event.animationName !== "dl-available-sparkle") return;
-        placeSparkle(svg, wrap, true);
+        placeSparkle(svg, wrap);
       });
       return wrap;
     };

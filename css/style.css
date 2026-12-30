@@ -4924,7 +4924,7 @@ html[dir="rtl"] .waitlist-select {
   padding: 0.72rem 1.15rem 0.78rem;
 }
 .adv-card h3 {
-  margin: 0 0 0.22rem;
+  margin: 0 0 0.11rem;
   line-height: 1.28;
 }
 .adv-card p {
@@ -6100,7 +6100,7 @@ html[dir="rtl"] .presskit-lang-select,
   text-align: center;
 }
 .hero-grid h1 {
-  margin-bottom: calc((var(--hero-gap) + 0.55rem) / 2 - var(--hero-gap));
+  margin-bottom: calc((var(--hero-gap) + 0.55rem) / 4 - var(--hero-gap));
 }
 
 @media (max-width: 359px) {
@@ -6306,12 +6306,13 @@ html[dir="rtl"] .presskit-lang-select,
    ========================================================================== */
 .sound-player .audio-controls-row {
   --gen-play-gap: 0.6rem;
+  --gen-viz-w: 89px; /* phones: FFT 25% wider (was ~71px) */
 }
 .sound-player .gen-play-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 89px; /* phones: FFT 25% wider (was ~71px) */
+  grid-template-columns: minmax(0, 1fr) var(--gen-viz-w);
   align-items: stretch;
-  gap: var(--gen-play-gap);
+  gap: 0.4rem var(--gen-play-gap);
   max-width: 100%;
   min-width: 0;
 }
@@ -6378,9 +6379,36 @@ html[dir="rtl"] .presskit-lang-select,
   visibility: visible;
   transition: opacity 0.35s ease, visibility 0s;
 }
+/* Volume right below the FFT: same width, or a comfortable minimum where the FFT is too narrow */
 .sound-player .audio-controls-row .volume-wrap {
-  width: calc(100% - var(--gen-play-gap) - 89px);
-  align-self: flex-start;
+  width: max(var(--gen-viz-w), 200px);
+  max-width: 100%;
+  grid-column: 1 / -1;
+  justify-self: end;
+  padding-inline: 4px;
+}
+/* The FFT and the volume only show while the deck plays. Their space is kept, so nothing on the page
+   moves; without them the play button sits in the middle of the row. */
+.sound-player .gen-play-row .gen-music-viz-btn,
+.sound-player .audio-controls-row .volume-wrap {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+.sound-player.is-visible .gen-play-row .gen-music-viz-btn,
+.sound-player.is-visible .audio-controls-row .volume-wrap {
+  opacity: 1;
+  visibility: visible;
+  transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease, opacity 0.35s ease, visibility 0s;
+}
+.sound-player .audio-controls-row .gen-play-row #gen-play-btn {
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, translate 0.35s ease;
+}
+.sound-player:not(.is-visible) .audio-controls-row .gen-play-row #gen-play-btn {
+  translate: calc((var(--gen-viz-w) + var(--gen-play-gap)) / 2) 0;
+}
+[dir="rtl"] .sound-player:not(.is-visible) .audio-controls-row .gen-play-row #gen-play-btn {
+  translate: calc((var(--gen-viz-w) + var(--gen-play-gap)) / -2) 0;
 }
 
 @media (max-width: 520px) {
@@ -6390,7 +6418,10 @@ html[dir="rtl"] .presskit-lang-select,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sound-player .gen-play-row .gen-music-viz-btn {
+  .sound-player .gen-play-row .gen-music-viz-btn,
+  .sound-player.is-visible .gen-play-row .gen-music-viz-btn,
+  .sound-player .audio-controls-row .volume-wrap,
+  .sound-player.is-visible .audio-controls-row .volume-wrap {
     transition: none;
   }
 }
@@ -6399,24 +6430,21 @@ html[dir="rtl"] .presskit-lang-select,
    Play Music doubles in width (~114px -> ~228px), same height, same line; then 25% wider (285px).
    Mobile portrait keeps the compact 1/3-width visualizer. */
 @media (min-width: 768px) {
+  .sound-player .audio-controls-row {
+    --gen-viz-w: 285px;
+  }
   .sound-player .gen-play-row {
-    grid-template-columns: minmax(0, max-content) 285px;
+    grid-template-columns: minmax(0, max-content) var(--gen-viz-w);
     width: max-content;
     max-width: 100%;
-  }
-  .sound-player .audio-controls-row .volume-wrap {
-    width: calc(100% - var(--gen-play-gap) - 285px);
   }
 }
 
 /* MYS-115c: 48 bars + 49 gaps need 97 device px; on narrow low-density screens keep the
    visualizer at least 99px wide (97px canvas + 1px borders). Phones (2x/3x) are unaffected. */
 @media (max-width: 767.98px) and (max-resolution: 1.49dppx) {
-  .sound-player .gen-play-row {
-    grid-template-columns: minmax(0, 1fr) 121px;
-  }
-  .sound-player .audio-controls-row .volume-wrap {
-    width: calc(100% - var(--gen-play-gap) - 121px);
+  .sound-player .audio-controls-row {
+    --gen-viz-w: 121px;
   }
 }
 
@@ -6543,10 +6571,10 @@ html[dir="rtl"] .presskit-lang-select,
   width: fit-content;
   min-width: min(68%, 100%);
   max-width: 100%;
-  min-height: 59.4px;
+  min-height: 53.46px;
   margin-inline: auto;
-  padding: 1.008rem 1.55rem;
-  border-radius: 12.8px;
+  padding: 0.765rem 1.55rem;
+  border-radius: 10.24px;
   font-size: 1.23rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -6604,6 +6632,9 @@ html[dir="rtl"] .presskit-lang-select,
   line-height: 1.22;
 }
 @media (max-width: 767px) {
+  .sound-player .gen-play-row {
+    row-gap: 0;
+  }
   .sound-player .audio-controls-row {
     width: 100%;
     box-sizing: border-box;
@@ -6616,8 +6647,8 @@ html[dir="rtl"] .presskit-lang-select,
 }
 @media (max-width: 520px) {
   #daily-draw #daily-draw-btn {
-    min-height: 55.8px;
-    padding: 0.85rem 1.35rem;
+    min-height: 50.22px;
+    padding: 0.635rem 1.35rem;
     font-size: 1.12rem;
   }
 }
@@ -6665,12 +6696,6 @@ html[dir="rtl"] .presskit-lang-select,
   justify-content: center;
   margin-inline: auto;
 }
-#sound .sound-player .audio-controls-row .volume-wrap {
-  align-self: center;
-  justify-content: center;
-  margin-inline: auto;
-  max-width: 100%;
-}
 
 /* MYS-116: deck name and included-deck description on two centered lines */
 #showcase .showcase-meta {
@@ -6701,6 +6726,7 @@ html[dir="rtl"] .presskit-lang-select,
 }
 
 /* MYS-116b: keep the decks introduction and purchase information on separate lines */
+#daily-draw .daily-subtitle > span,
 #decks .decks-subtitle > span {
   display: block;
   text-wrap: balance;
@@ -6830,7 +6856,7 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
 .deck-text {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.275rem;
 }
 .deck-music {
   display: flex;
@@ -6847,13 +6873,13 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: 59.4px;
+  min-height: 53.46px;
   margin: 0;
-  padding: 0.7rem 0.8rem;
-  border-radius: 16px;
+  padding: 0.624rem 0.8rem;
+  border-radius: 12.8px;
   font-size: 1.02rem;
   font-weight: 700;
-  line-height: 1.22;
+  line-height: 1.098;
   white-space: normal;
   text-align: center;
   color: var(--gold);
@@ -6890,12 +6916,24 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
 .deck-fft-panel {
   position: relative;
   box-sizing: border-box;
-  height: 59.4px;
+  height: 53.46px;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 12.8px;
   background: linear-gradient(180deg, rgba(138, 240, 212, 0.14), rgba(26, 22, 68, 0.86));
   border: 1px solid rgba(138, 240, 212, 0.65);
   box-shadow: inset 0 1px 0 rgba(138, 240, 212, 0.2);
+}
+.deck-fft .volume-wrap {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding-inline: 4px;
+}
+.deck-fft .volume-wrap input[type="range"] {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
 }
 .deck-fft-panel canvas {
   position: absolute;
@@ -6933,16 +6971,23 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
 }
 @media (max-width: 980px) {
   .deck-text {
+    gap: 0.15rem;
+  }
+  /* the release date sits between title and text here */
+  .tier-upcoming .deck-text {
     gap: 0.3rem;
   }
   .deck-music .music-btn {
-    min-height: 55.8px;
-    padding: 0.6rem 0.7rem;
+    min-height: 50.22px;
+    padding: 0.534rem 0.7rem;
     gap: 0.55rem;
     font-size: 0.95rem;
   }
   .deck-fft-panel {
-    height: 55.8px;
+    height: 50.22px;
+  }
+  .deck-fft .volume-wrap {
+    margin-top: 0; /* the slider has a 44px touch area here */
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -6959,4 +7004,18 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
   margin-bottom: 0.78rem;
   padding-bottom: 0;
   border-bottom: 0;
+}
+
+/* Section title and its text: half the previous distance, in every section */
+.section-header h2,
+.author-card h2 {
+  margin-bottom: 0.425rem;
+}
+.tier-head:not(.tier-head--additional) {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+.tier-head:not(.tier-head--additional) h3 {
+  margin-bottom: 0.225rem;
 }

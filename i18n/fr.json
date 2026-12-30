@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "ESSAYEZ MAINTENANT",
     "title": "Tirez votre carte du jour",
-    "subtitle": "Les 78 cartes du jeu Bauhaus sont sur la table. Tirez-en une et lisez-la ici même.",
+    "subtitle": "Les 78 cartes du jeu Bauhaus sont sur la table.",
+    "subtitleAction": "Tirez-en une et lisez-la ici même.",
     "backPrompt": "Touchez le jeu pour révéler la carte Bauhaus du jour",
     "drawButton": "Tirer ma carte du jour",
     "drawnBadge": "Carte du jour",

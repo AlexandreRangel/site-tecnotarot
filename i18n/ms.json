@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "CUBA SEKARANG",
     "title": "Tarik kad harian anda",
-    "subtitle": "Semua 78 kad Dek Bauhaus tersedia di atas meja. Tarik satu dan baca di sini.",
+    "subtitle": "Semua 78 kad Dek Bauhaus tersedia di atas meja.",
+    "subtitleAction": "Tarik satu dan baca di sini.",
     "backPrompt": "Ketik dek untuk mendedahkan kad Bauhaus hari ini",
     "drawButton": "Tarik kad harian saya",
     "drawnBadge": "Kad hari ini",

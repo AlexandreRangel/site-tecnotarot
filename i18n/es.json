@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "PRUÉBALO AHORA",
     "title": "Saca tu carta diaria",
-    "subtitle": "Las 78 cartas de la Baraja Bauhaus están sobre la mesa. Saca una y léela aquí mismo.",
+    "subtitle": "Las 78 cartas de la Baraja Bauhaus están sobre la mesa.",
+    "subtitleAction": "Saca una y léela aquí mismo.",
     "backPrompt": "Toca la baraja para revelar tu carta Bauhaus de hoy",
     "drawButton": "Sacar mi carta diaria",
     "drawnBadge": "Carta de hoy",

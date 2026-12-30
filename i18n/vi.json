@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "THỬ NGAY",
     "title": "Rút lá bài hôm nay của bạn",
-    "subtitle": "78 lá của Bộ bài Bauhaus đã sẵn sàng trên bàn. Rút một lá và đọc ngay tại đây.",
+    "subtitle": "78 lá của Bộ bài Bauhaus đã sẵn sàng trên bàn.",
+    "subtitleAction": "Rút một lá và đọc ngay tại đây.",
     "backPrompt": "Chạm vào bộ bài để lật lá Bauhaus hôm nay",
     "drawButton": "Rút lá bài hôm nay",
     "drawnBadge": "Lá bài hôm nay",

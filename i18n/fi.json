@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "KOKEILE NYT",
     "title": "Nosta päivän korttisi",
-    "subtitle": "Kaikki Bauhaus-pakan 78 korttia ovat pöydällä. Nosta yksi ja lue se tässä.",
+    "subtitle": "Kaikki Bauhaus-pakan 78 korttia ovat pöydällä.",
+    "subtitleAction": "Nosta yksi ja lue se tässä.",
     "backPrompt": "Napauta pakkaa paljastaaksesi tämän päivän Bauhaus-kortin",
     "drawButton": "Nosta päivän korttini",
     "drawnBadge": "Päivän kortti",

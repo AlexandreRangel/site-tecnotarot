@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "COBA SEKARANG",
     "title": "Tarik kartu harian Anda",
-    "subtitle": "Semua 78 kartu Dek Bauhaus ada di atas meja. Tarik satu dan baca langsung di sini.",
+    "subtitle": "Semua 78 kartu Dek Bauhaus ada di atas meja.",
+    "subtitleAction": "Tarik satu dan baca langsung di sini.",
     "backPrompt": "Ketuk dek untuk membuka kartu Bauhaus hari ini",
     "drawButton": "Tarik kartu harian saya",
     "drawnBadge": "Kartu hari ini",

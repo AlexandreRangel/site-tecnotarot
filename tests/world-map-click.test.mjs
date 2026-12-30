@@ -38,6 +38,8 @@ async function openPage(mobile = false, path = mobile ? "/world/" : "/#map") {
   await page.goto(base + path, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#world-map-wrap svg.world-map path", { state: "visible" });
   await page.waitForTimeout(600);
+  // The opening animation moves the map: points are only valid once it has finished
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.animationName === "world-rise").map((a) => a.finished)));
   return { ctx, page, errors };
 }
 

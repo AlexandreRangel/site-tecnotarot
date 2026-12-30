@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "VYZKOUŠEJTE NYNÍ",
     "title": "Vytáhněte si kartu dne",
-    "subtitle": "Všech 78 karet sady Bauhaus je na stole. Vytáhněte jednu a přečtěte si ji přímo zde.",
+    "subtitle": "Všech 78 karet sady Bauhaus je na stole.",
+    "subtitleAction": "Vytáhněte jednu a přečtěte si ji přímo zde.",
     "backPrompt": "Klepněte na sadu a odhalte dnešní kartu Bauhaus",
     "drawButton": "Vytáhnout kartu dne",
     "drawnBadge": "Dnešní karta",

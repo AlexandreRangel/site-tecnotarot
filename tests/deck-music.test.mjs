@@ -191,6 +191,85 @@ test("one AnalyserNode, one loop, one read per frame; idle when stopped, hidden 
   await ctx.close();
 });
 
+// Which volume sliders can be seen, their width against the FFT above, and what the Tab key can reach
+const volumes = (page) => page.evaluate(() => [...document.querySelectorAll(".music-volume")].filter((s) => s.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && s.getBoundingClientRect().height > 5
+  && s.closest(".sound-player, .deck-fft").classList.contains("is-visible")).map((s) => {
+  const host = s.closest(".sound-player, .deck-fft");
+  const wrap = s.closest(".volume-wrap").getBoundingClientRect();
+  const fft = host.querySelector(".gen-music-viz-btn, .deck-fft-panel").getBoundingClientRect();
+  s.focus();
+  return { id: s.id || "card-" + host.dataset.fftDeck, value: Number(s.value), below: wrap.top >= fft.bottom, wrap: Math.round(wrap.width), fft: Math.round(fft.width), end: Math.round(wrap.right - fft.right), focus: document.activeElement === s };
+}));
+const focusableSliders = (page) => page.evaluate(() => [...document.querySelectorAll(".music-volume")].filter((s) => { s.focus(); return document.activeElement === s; }).length);
+
+for (const [name, opts] of [["desktop", {}], ["mobile", { viewport: { width: 390, height: 9000 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]]) {
+  test(`volume on ${name}: only under the FFT of the deck that plays, in sync on both Bauhaus players`, async () => {
+    const { ctx, page, errors } = await open("/", opts);
+    assert.equal(await page.locator(".music-volume").count(), 5);
+    const hidden = async (label) => {
+      await page.waitForFunction(() => [...document.querySelectorAll(".music-volume, #gen-music-viz-btn")].every((e) => getComputedStyle(e).visibility === "hidden"), null, { timeout: 3000 });
+      assert.deepEqual(await volumes(page), [], label);
+      assert.equal(await focusableSliders(page), 0, label);
+    };
+    await hidden("before playing");
+    const top = await page.evaluate(() => document.getElementById("daily-draw").getBoundingClientRect().top);
+
+    await page.click("#gen-play-btn");
+    await playing(page, "bauhaus");
+    await page.waitForTimeout(600);
+    let v = await volumes(page);
+    assert.deepEqual(v.map((s) => s.id), ["audio-volume", "card-bauhaus"]);
+    for (const s of v) {
+      assert.ok(s.below && s.focus && s.end === 0, JSON.stringify(s));
+      assert.equal(s.wrap, Math.max(s.fft, s.id === "audio-volume" ? 200 : 0), JSON.stringify(s));
+    }
+    assert.equal(await page.evaluate(() => document.getElementById("daily-draw").getBoundingClientRect().top), top, "the page does not move");
+    await page.locator("#audio-volume").fill("0.2");
+    assert.deepEqual((await volumes(page)).map((s) => s.value), [0.2, 0.2]);
+    await page.locator('.deck-fft[data-fft-deck="bauhaus"] .music-volume').fill("0.8");
+    assert.deepEqual((await volumes(page)).map((s) => s.value), [0.8, 0.8]);
+
+    await page.click(cardBtn("bauhaus"));
+    await hidden("after a pause");
+    for (const deck of ["gaia", "classic", "chinese"]) {
+      await page.click(cardBtn(deck));
+      await playing(page, deck);
+      await page.waitForTimeout(600);
+      v = await volumes(page);
+      assert.deepEqual(v.map((s) => [s.id, s.value]), [["card-" + deck, 0.8]]);
+      assert.equal(await focusableSliders(page), 1);
+      assert.equal(await page.locator("#gen-music-viz-btn").isVisible(), false);
+    }
+    await page.click(cardBtn("chinese"));
+    await hidden("after the last pause");
+    // Pausing from the top FFT hides it: the keyboard focus moves to the play button
+    await page.click("#gen-play-btn");
+    await playing(page, "bauhaus");
+    await page.waitForTimeout(100);
+    await page.focus("#gen-music-viz-btn");
+    await page.keyboard.press("Enter");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "gen-play-btn");
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+}
+
+test("sparkles: one slow cycle each (3.2 to 5.2 s), never a fast flicker", async () => {
+  const { ctx, page } = await open();
+  await page.click(cardBtn("gaia"));
+  await playing(page, "gaia");
+  await page.waitForTimeout(5500); // every sparkle has restarted at least once
+  const r = await page.evaluate(() => new Promise((done) => {
+    const cycles = new Map([...document.querySelectorAll(".dl-sparkle")].map((s) => [s, 0]));
+    document.addEventListener("animationiteration", (e) => { if (cycles.has(e.target)) cycles.set(e.target, cycles.get(e.target) + 1); }, true);
+    setTimeout(() => done([...cycles].map(([s, n]) => ({ n, sec: parseFloat(getComputedStyle(s).animationDuration), set: s.parentElement.className }))), 3000);
+  }));
+  for (const set of ["draw-sparkles", "music-sparkles", "viz-sparkles"]) assert.ok(r.some((s) => s.set.includes(set)), set);
+  // In 3 s a cycle of 3.2 s or more can only end once
+  for (const s of r) assert.ok(s.n <= 1 && s.sec >= 3.2 && s.sec <= 5.2, JSON.stringify(s));
+  await ctx.close();
+});
+
 test("audio is lazy: nothing before a click, then only the samples of today's chapter", async () => {
   const { ctx, page, audio } = await open();
   await page.waitForTimeout(1200);
@@ -335,12 +414,15 @@ test("copy: labels in the 30 languages, exact English and Portuguese texts", () 
     if (code !== "en") assert.notEqual(pamela.tagline[code], pamela.tagline.en, code);
     assert.ok(pamela.tagline[code]?.includes("1909"), code);
     const html = readFileSync(join(root, code === "en" ? "" : code.toLowerCase(), "index.html"), "utf8");
+    // Daily card: the two sentences are two blocks, one per line
+    assert.ok(html.includes(`<span data-i18n="daily.subtitle">${d.daily.subtitle}</span> <span data-i18n="daily.subtitleAction">${d.daily.subtitleAction}</span>`), `${code}: daily subtitle`);
     for (const asset of ["css/style.css", "js/audio.js", "js/decks-catalog.js", "js/i18n.js", "js/main.js"]) {
-      assert.ok(html.includes(`${asset}?v=20261229-mys128`), `${code}: ${asset} version`);
+      assert.ok(html.includes(`${asset}?v=20261229-mys129`), `${code}: ${asset} version`);
     }
   }
   assert.deepEqual([en.sound.playLive, en.decks.playGaia, en.decks.playClassic, en.decks.playChinese], ["Bauhaus", "Gaia", "Pamela Colman", "Chinese"].map((n) => `Preview the ${n} Deck Music`));
   assert.deepEqual([pt.sound.playLive, pt.decks.playGaia, pt.decks.playClassic, pt.decks.playChinese], ["Bauhaus", "Gaia", "Pamela Colman", "Chinês"].map((n) => `Ouvir prévia da música do baralho ${n}`));
+  assert.equal(en.decks.tierIncludedSub, "Ready offline at the moment you install Tecno Tarot.");
   assert.equal(en.decks.tierUpcoming, "First Additional Deck");
   assert.equal(pt.decks.tierUpcoming, "Primeiro Baralho Adicional");
   assert.equal(pamela.tagline.en, "Restored historical 1909 public domain plates. Enjoy with original ever-changing music.");

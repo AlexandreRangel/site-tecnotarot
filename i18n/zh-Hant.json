@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "立即體驗",
     "title": "抽出你的今日之牌",
-    "subtitle": "Bauhaus 牌組的 78 張牌已在桌上。抽一張，立即解讀。",
+    "subtitle": "Bauhaus 牌組的 78 張牌已在桌上。",
+    "subtitleAction": "抽一張，立即解讀。",
     "backPrompt": "點擊牌組，揭曉今日 Bauhaus 牌卡",
     "drawButton": "抽出我的每日一牌",
     "drawnBadge": "今日之牌",

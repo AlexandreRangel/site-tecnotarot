@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "PROBEER HET NU",
     "title": "Trek je kaart van de dag",
-    "subtitle": "Alle 78 kaarten van de Bauhaus-set liggen op tafel. Trek er een en lees hem hier.",
+    "subtitle": "Alle 78 kaarten van de Bauhaus-set liggen op tafel.",
+    "subtitleAction": "Trek er een en lees hem hier.",
     "backPrompt": "Tik op de set om de Bauhaus-kaart van vandaag te onthullen",
     "drawButton": "Trek mijn dagkaart",
     "drawnBadge": "Kaart van vandaag",

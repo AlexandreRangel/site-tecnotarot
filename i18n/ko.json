@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "지금 체험하기",
     "title": "오늘의 카드를 뽑아보세요",
-    "subtitle": "Bauhaus 덱의 78장이 모두 테이블 위에 있습니다. 한 장을 뽑아 바로 여기서 읽어보세요.",
+    "subtitle": "Bauhaus 덱의 78장이 모두 테이블 위에 있습니다.",
+    "subtitleAction": "한 장을 뽑아 바로 여기서 읽어보세요.",
     "backPrompt": "덱을 탭해 오늘의 Bauhaus 카드를 펼쳐보세요",
     "drawButton": "오늘의 카드 뽑기",
     "drawnBadge": "오늘의 카드",

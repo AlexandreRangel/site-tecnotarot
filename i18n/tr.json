@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "HEMEN DENEYİN",
     "title": "Günün kartını çekin",
-    "subtitle": "Bauhaus Destesi’nin 78 kartı masada. Birini çekin ve hemen burada okuyun.",
+    "subtitle": "Bauhaus Destesi’nin 78 kartı masada.",
+    "subtitleAction": "Birini çekin ve hemen burada okuyun.",
     "backPrompt": "Bugünün Bauhaus kartını görmek için desteye dokunun",
     "drawButton": "Günlük kartımı çek",
     "drawnBadge": "Bugünün kartı",

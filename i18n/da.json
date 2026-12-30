@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "PRØV DET NU",
     "title": "Træk dit dagens kort",
-    "subtitle": "Alle 78 kort fra Bauhaus-kortspillet ligger på bordet. Træk et og læs det her.",
+    "subtitle": "Alle 78 kort fra Bauhaus-kortspillet ligger på bordet.",
+    "subtitleAction": "Træk et og læs det her.",
     "backPrompt": "Tryk på kortspillet for at afsløre dagens Bauhaus-kort",
     "drawButton": "Træk mit kort for i dag",
     "drawnBadge": "Dagens kort",

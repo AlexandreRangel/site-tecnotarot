@@ -21,6 +21,7 @@ window.TecnoAudio = (() => {
   // Shared output
   let ctx = null;
   let userVolumeGain = null;
+  let volume = 0.5;
   let analyser = null;
 
   // Current session and the samples kept in memory (one deck at a time)
@@ -28,7 +29,6 @@ window.TecnoAudio = (() => {
   let sampleCache = { deckId: null, buffers: new Map(), pending: new Map() };
   const manifests = new Map();
   const reverbIRs = new Map();
-  const startedDecks = new Set(); // the decorative idle silhouette only shows before the first play
 
   // Static preview files (decks without live music; single instance so only 1 audio plays at a time)
   const previewAudio = new Audio();
@@ -125,7 +125,7 @@ window.TecnoAudio = (() => {
       ctx.addEventListener("statechange", wakeVisualizers);
 
       userVolumeGain = forceStereo(ctx.createGain());
-      userVolumeGain.gain.value = sliderVolume();
+      userVolumeGain.gain.value = volume;
 
       // The only AnalyserNode of the page: post-master, post-volume, shared by every FFT
       analyser = forceStereo(ctx.createAnalyser());
@@ -140,9 +140,18 @@ window.TecnoAudio = (() => {
     return ctx.state === "suspended" ? ctx.resume() : Promise.resolve();
   }
 
-  function sliderVolume() {
-    const slider = document.getElementById("audio-volume");
-    return slider ? clamp(parseFloat(slider.value), 0, 1) : 0.5;
+  // One volume for every deck: all the sliders show and change this same value
+  function setVolume(value) {
+    volume = value;
+    previewAudio.volume = volume;
+    if (userVolumeGain) userVolumeGain.gain.setTargetAtTime(volume, ctx.currentTime, 0.05);
+    syncVolumeSliders();
+  }
+
+  function syncVolumeSliders() {
+    document.querySelectorAll(".music-volume").forEach((slider) => {
+      if (Number(slider.value) !== volume) slider.value = String(volume);
+    });
   }
 
   // ---------------------------------------------------------------- deck master chain, reverb and delay
@@ -779,7 +788,6 @@ window.TecnoAudio = (() => {
 
     const s = createSession(deckId);
     session = s;
-    startedDecks.add(deckId);
     syncUi();
 
     try {
@@ -911,10 +919,17 @@ window.TecnoAudio = (() => {
         btn.setAttribute("title", t(key));
       }
     });
-    document.querySelectorAll(".deck-fft").forEach((panel) => {
+    // FFT + volume (top player and deck cards): only visible while their deck plays
+    const focused = document.activeElement;
+    document.querySelectorAll(".sound-player, .deck-fft").forEach((panel) => {
       const on = Boolean(session && session.playing && session.deckId === panel.getAttribute("data-fft-deck"));
       panel.classList.toggle("is-visible", on);
     });
+    // The top FFT is also a pause button: when it hides itself, keyboard focus goes to the play button beside it
+    if (focused && focused.id === "gen-music-viz-btn" && focused.getAttribute("aria-pressed") !== "true") {
+      document.getElementById("gen-play-btn").focus({ preventScroll: true });
+    }
+    syncVolumeSliders();
     syncPreviewUi();
     registerCanvases();
     wakeVisualizers();
@@ -956,7 +971,7 @@ window.TecnoAudio = (() => {
     const id = ++previewSessionId;
     activePreviewBtn = btn;
     activePreviewSrc = src;
-    previewAudio.volume = sliderVolume();
+    previewAudio.volume = volume;
     previewAudio.src = src;
     previewAudio.play().catch(() => { if (id === previewSessionId) stopPreview(); });
     if (typeof gtag === "function") gtag("event", "audio_play", { deck: btn.getAttribute("data-deck-id"), engine: "preview" });
@@ -983,9 +998,6 @@ window.TecnoAudio = (() => {
   let frameId = 0;
   let lastFrameMs = 0;
   let vizDeck = null; // deck whose sound (or fading tail) is being drawn
-
-  // Idle bar heights shaped gently like a subtle minimalist soundwave silhouette
-  const IDLE_PROFILE = [0.16, 0.28, 0.42, 0.56, 0.44, 0.34, 0.26, 0.22, 0.18, 0.14, 0.11];
 
   const viewIO = "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => {
@@ -1117,7 +1129,6 @@ window.TecnoAudio = (() => {
     const ch = canvas.height;
     const mine = session && session.deckId === view.deckId ? session : null;
     const live = view.deckId === vizDeck ? spectra.get(bars) : null;
-    const silhouette = !startedDecks.has(view.deckId);
 
     // The canvas is the area inside the border. On whole device pixels, `inset` keeps the bars off the border on the
     // four sides: it equals the gap between two bars (the rounding remainder makes some inner gaps 1px narrower)
@@ -1131,13 +1142,7 @@ window.TecnoAudio = (() => {
     c2d.fillStyle = viewGradient(view, mine && mine.playing ? "playing" : mine ? "loading" : "idle");
     c2d.beginPath();
     for (let i = 0; i < bars; i++) {
-      let level = live ? live.smooth[i] : 0;
-      if (silhouette) {
-        const pos = (i / (bars - 1)) * (IDLE_PROFILE.length - 1);
-        const lo = Math.floor(pos);
-        const hi = Math.min(IDLE_PROFILE.length - 1, lo + 1);
-        level = IDLE_PROFILE[lo] + (IDLE_PROFILE[hi] - IDLE_PROFILE[lo]) * (pos - lo);
-      }
+      const level = live ? live.smooth[i] : 0;
       const h = Math.min(ch - 2 * inset, Math.round(Math.max(minH, level * ch * 0.66)));
       const x = inset + Math.round(i * step);
       const y = Math.round(ch / 2 - h / 2);
@@ -1159,7 +1164,7 @@ window.TecnoAudio = (() => {
       spectra.clear();
     }
     if (!frameId && canAnimate()) frameId = requestAnimationFrame(frame);
-    // Static states (idle silhouette, loading) are drawn once, outside the loop
+    // Static states (idle, loading) are drawn once, outside the loop
     for (const v of views) if (v.deckId !== vizDeck) drawView(v);
   }
 
@@ -1190,13 +1195,10 @@ window.TecnoAudio = (() => {
     document.querySelectorAll("#sound [data-music-deck]").forEach((btn) => {
       btn.addEventListener("click", () => toggleDeck(btn.getAttribute("data-music-deck")));
     });
-    const slider = document.getElementById("audio-volume");
-    if (slider) {
-      slider.addEventListener("input", () => {
-        previewAudio.volume = sliderVolume();
-        if (userVolumeGain) userVolumeGain.gain.setTargetAtTime(sliderVolume(), ctx.currentTime, 0.05);
-      });
-    }
+    // Delegated: the catalog is rendered again on language changes
+    document.addEventListener("input", (event) => {
+      if (event.target.matches(".music-volume")) setVolume(Number(event.target.value));
+    });
     previewAudio.addEventListener("ended", stopPreview);
     // If the hero video is ever unmuted, it becomes the only audio source
     const heroVideo = document.getElementById("hero-logo-video");

@@ -42,15 +42,18 @@ window.TecnoDecks = (() => {
     return `${CAROUSEL_BASE}/${carouselLang(lang)}/${CAROUSEL_DECKS[deckId]}/${String(i).padStart(2, "0")}.webp`;
   }
 
-  // Live music: large button + FFT panel right below it (shown by js/audio.js only while this deck plays).
+  // Live music: large button + FFT panel and volume right below it (shown by js/audio.js only while this deck plays).
   // Icon, label and state are filled in by TecnoAudio.syncUi(), shared with the top Bauhaus button.
-  function liveMusicMarkup(deck) {
+  function liveMusicMarkup(deck, t) {
     const id = esc(deck.id);
     return `
           <div class="deck-music">
             <button type="button" class="btn btn-secondary music-btn" data-music-deck="${id}" aria-pressed="false"><svg class="gen-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg><span class="gen-play-label"><span class="gen-play-text"></span></span></button>
-            <div class="deck-fft" data-fft-deck="${id}" aria-hidden="true">
-              <div class="deck-fft-clip"><div class="deck-fft-panel"><canvas data-fft-deck="${id}" aria-hidden="true"></canvas></div></div>
+            <div class="deck-fft" data-fft-deck="${id}">
+              <div class="deck-fft-clip">
+                <div class="deck-fft-panel"><canvas data-fft-deck="${id}" aria-hidden="true"></canvas></div>
+                <label class="volume-wrap"><span aria-hidden="true">🔊</span><input type="range" class="music-volume" min="0" max="1" step="0.02" aria-label="${esc(t("a11y.musicVolume"))}"></label>
+              </div>
             </div>
           </div>`;
   }
@@ -92,7 +95,7 @@ window.TecnoDecks = (() => {
             </div>
             <p class="deck-tagline">${esc(tagline)}</p>
           </div>
-          ${deck.liveMusic ? liveMusicMarkup(deck) : deck.audioPreview ? filePreviewMarkup(deck, name, t) : ""}
+          ${deck.liveMusic ? liveMusicMarkup(deck, t) : deck.audioPreview ? filePreviewMarkup(deck, name, t) : ""}
         </div>
       </article>
     `;

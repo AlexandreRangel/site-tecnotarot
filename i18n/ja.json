@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "今すぐ体験",
     "title": "今日の一枚を引く",
-    "subtitle": "Bauhausデッキの78枚すべてがテーブルに並んでいます。1枚引いて、ここで読み解きましょう。",
+    "subtitle": "Bauhausデッキの78枚すべてがテーブルに並んでいます。",
+    "subtitleAction": "1枚引いて、ここで読み解きましょう。",
     "backPrompt": "デッキをタップして今日のBauhausカードをめくる",
     "drawButton": "今日の一枚を引く",
     "drawnBadge": "今日のカード",

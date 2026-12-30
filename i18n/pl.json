@@ -76,7 +76,8 @@
   "daily": {
     "eyebrow": "WYPRÓBUJ TERAZ",
     "title": "Wyciągnij swoją kartę dnia",
-    "subtitle": "Wszystkie 78 kart talii Bauhaus leży na stole. Wyciągnij jedną i przeczytaj ją tutaj.",
+    "subtitle": "Wszystkie 78 kart talii Bauhaus leży na stole.",
+    "subtitleAction": "Wyciągnij jedną i przeczytaj ją tutaj.",
     "backPrompt": "Dotknij talii, aby odsłonić dzisiejszą kartę Bauhaus",
     "drawButton": "Wyciągnij moją kartę dnia",
     "drawnBadge": "Dzisiejsza karta",
