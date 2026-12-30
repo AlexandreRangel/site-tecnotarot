@@ -62,7 +62,7 @@ test("additional deck subtitle emphasizes only the card count in all 32 language
       otherHeadings: [...document.querySelectorAll(".tier-head:not(.tier-head--additional) p strong")].length
     }));
     assert.equal(result.text, text, code);
-    assert.deepEqual(result.children, [{ tag: "STRONG", text: expected[code], weight: "600" }], code);
+    assert.deepEqual(result.children, [{ tag: "STRONG", text: expected[code], weight: "500" }], code);
     assert.equal(result.weight, "400", code + ": surrounding text");
     assert.equal(result.aria, false, code);
     assert.ok(!result.metadata.includes("<strong>"), code + ": metadata");

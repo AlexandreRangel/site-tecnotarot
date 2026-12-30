@@ -1247,7 +1247,8 @@ h3 {
 }
 
 .tier-head--additional p strong {
-  font-weight: 600;
+  /* Ubuntu loads only 400, 500 and 700; 600 would fall back to bold. */
+  font-weight: 500;
 }
 
 .decks-grid {
