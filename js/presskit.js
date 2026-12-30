@@ -37,6 +37,41 @@
     syncLinks();
   }
 
+  // MYS-133 (30/12/2026): anonymous count of press kit downloads per language, PDF and ZIP apart.
+  // One small POST to the downloads Worker when a download link is clicked (left or middle button).
+  // It never delays or blocks the download, and a failure is ignored. Nothing is sent from automated browsers or local copies.
+  const COUNT_URL = "https://downloads.tecnotarot.com/api/presskit/download";
+  function countable() {
+    if (navigator.webdriver) return false;
+    const h = location.hostname;
+    return h === "tecnotarot.com" || h === "www.tecnotarot.com";
+  }
+  function countDownload(link, format) {
+    try {
+      if (!countable()) return;
+      const slug = (select && select.value) || link.getAttribute("data-presskit-slug") || "";
+      if (!slug) return;
+      const body = JSON.stringify({ slug: slug, format: format });
+      if (navigator.sendBeacon) {
+        try {
+          if (navigator.sendBeacon(COUNT_URL, new Blob([body], { type: "text/plain;charset=UTF-8" }))) return;
+        } catch (e) {}
+      }
+      if (typeof fetch === "function") {
+        fetch(COUNT_URL, { method: "POST", body: body, keepalive: true, mode: "cors", credentials: "omit" }).catch(() => {});
+      }
+    } catch (e) {}
+  }
+  [[pdfLink, "pdf"], [zipLink, "zip"]].forEach(([link, format]) => {
+    if (!link) return;
+    link.addEventListener("click", (e) => {
+      if (e.button === 0) countDownload(link, format);
+    });
+    link.addEventListener("auxclick", (e) => {
+      if (e.button === 1) countDownload(link, format);
+    });
+  });
+
   function focusables() {
     return Array.from(panel.querySelectorAll('button, select, [href], [tabindex]:not([tabindex="-1"])')).filter(
       (el) => !el.disabled && el.offsetParent !== null

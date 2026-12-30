@@ -25,6 +25,15 @@ namespace_id = "3331"
   limit = 20
   period = 60
 
+# MYS-133: slows down abuse of /api/presskit/download. namespace_id must be free in this account.
+[[ratelimits]]
+name = "PRESSKIT_LIMIT"
+namespace_id = "3332"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
 [triggers]
 crons = ["15 3 * * *"] # 00:15 BRT
 

@@ -433,6 +433,82 @@ async function getRustoreInstalls(request, env) {
   return json({ downloads: daily.reduce((s, r) => s + Number(r.opens), 0), daily });
 }
 
+/* ---------- press kit downloads per language (MYS-133) ---------- */
+
+// The site sends one small POST when a visitor clicks the PDF or the ZIP link of the press kit popup.
+// Only day (BRT), language slug, format and a count are stored: no IP, hash, user agent or event.
+// Counted from the day of the deploy, independent of RELEASE_AT. Never added to the app download totals.
+const PRESSKIT_SLUG = /^[a-z]{2,3}(?:-[a-z0-9]{2,8})?$/; // en, pt-br, zh-hans, and the coming pt-pt, es-es, es-419
+const PRESSKIT_FORMATS = new Set(["pdf", "zip"]);
+const PRESSKIT_MAX_BODY = 256;
+const PRESSKIT_HOSTS = new Set(["tecnotarot.com", "www.tecnotarot.com"]);
+
+function presskitCors(request) {
+  return { ...corsHeaders(request), "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" };
+}
+
+// Simple browser check: the request must come from a page of tecnotarot.com (Origin, or Referer when Origin is absent).
+function presskitFromSite(request) {
+  const origin = request.headers.get("Origin");
+  if (origin) return ALLOWED_ORIGINS.has(origin);
+  try {
+    return PRESSKIT_HOSTS.has(new URL(request.headers.get("Referer") || "").hostname);
+  } catch {
+    return false;
+  }
+}
+
+async function postPresskitDownload(request, env) {
+  const cors = presskitCors(request);
+  const noContent = () => new Response(null, { status: 204, headers: { "Cache-Control": "no-store", ...cors } });
+  if (!presskitFromSite(request)) return json({ error: "forbidden" }, 403, cors);
+  const text = await request.text();
+  if (text.length > PRESSKIT_MAX_BODY) return json({ error: "payload_too_large" }, 413, cors);
+  let body;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    return json({ error: "invalid_request" }, 400, cors);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_request" }, 400, cors);
+  const slug = typeof body.slug === "string" ? body.slug.toLowerCase() : "";
+  const format = typeof body.format === "string" ? body.format.toLowerCase() : "";
+  if (!PRESSKIT_SLUG.test(slug) || !PRESSKIT_FORMATS.has(format)) return json({ error: "invalid_request" }, 400, cors);
+  // Robots and automated browsers are answered but not counted.
+  if (!shouldCount(request) || body.automated === true) return noContent();
+  if (env.PRESSKIT_LIMIT) {
+    // The address is only a short-lived counter key against abuse. It is never written to D1 or to a log.
+    const { success } = await env.PRESSKIT_LIMIT.limit({ key: request.headers.get("CF-Connecting-IP") || "" });
+    if (!success) return json({ error: "rate_limited" }, 429, cors);
+  }
+  await env.DB.prepare(
+    "INSERT INTO presskit_downloads (day_brt, slug, format, downloads) VALUES (?, ?, ?, 1) " +
+      "ON CONFLICT(day_brt, slug, format) DO UPDATE SET downloads = downloads + 1"
+  ).bind(dayBrt(Date.now()), slug, format).run();
+  return noContent();
+}
+
+const presskitRows = async (env) =>
+  (await env.DB.prepare("SELECT day_brt AS day, slug, format, downloads FROM presskit_downloads ORDER BY day_brt, slug, format").all()).results;
+
+async function getPresskitDownloads(request, env) {
+  if (!(await isAdmin(request, env))) return json({ error: "unauthorized" }, 401, { "WWW-Authenticate": "Bearer" });
+  const daily = await presskitRows(env);
+  const bySlug = new Map();
+  let pdf = 0, zip = 0;
+  for (const r of daily) {
+    const n = Number(r.downloads);
+    const row = bySlug.get(r.slug) || { slug: r.slug, downloads: 0, pdf: 0, zip: 0 };
+    row.downloads += n;
+    row[r.format] = (row[r.format] || 0) + n;
+    bySlug.set(r.slug, row);
+    if (r.format === "pdf") pdf += n;
+    else if (r.format === "zip") zip += n;
+  }
+  const languages = [...bySlug.values()].sort((a, b) => b.downloads - a.downloads || a.slug.localeCompare(b.slug));
+  return json({ total: pdf + zip, pdf, zip, languages, daily });
+}
+
 /* ---------- daily backup ---------- */
 
 export async function backup(env, now = Date.now()) {
@@ -457,6 +533,7 @@ export async function backup(env, now = Date.now()) {
       cumulative: await macosCounts(env),
       publicDownloadTotals: totals,
       rustoreFirstOpens: await firstOpenRows(env).catch(() => null), // never blocks the backup
+      presskitDownloads: await presskitRows(env).catch(() => null), // never blocks the backup
       events,
     }),
     { httpMetadata: { contentType: "application/json" } }
@@ -479,6 +556,12 @@ export default {
       if (pathname === "/api/stats") return method === "GET" ? await getStats(request, url, env) : notAllowed("GET");
       if (pathname === "/api/rustore/first-open") return method === "POST" ? await postFirstOpen(request, env) : notAllowed("POST");
       if (pathname === "/api/rustore/installs") return method === "GET" ? await getRustoreInstalls(request, env) : notAllowed("GET");
+      if (pathname === "/api/presskit/download") {
+        if (method === "POST") return await postPresskitDownload(request, env);
+        if (method === "OPTIONS") return new Response(null, { status: 204, headers: presskitCors(request) });
+        return notAllowed("POST, OPTIONS");
+      }
+      if (pathname === "/api/presskit/downloads") return method === "GET" ? await getPresskitDownloads(request, env) : notAllowed("GET");
       if (pathname === "/api/public-totals") {
         if (read) return await getPublicTotals(request, env);
         if (method === "POST") return await postPublicTotals(request, env);
