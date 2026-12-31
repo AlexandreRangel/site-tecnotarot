@@ -6386,12 +6386,9 @@ html[dir="rtl"] .presskit-lang-select,
   top: 50%;
   height: 1px;
   transform: translateY(-50%);
-  background: rgba(186, 236, 220, 0.32);
+  background: rgba(255, 241, 61, 0.5); /* 31/12 08:33 (Alexandre): thin yellow at 50%, over the bars, always visible */
   pointer-events: none;
-  z-index: 1;
-}
-@media (min-resolution: 1.5dppx) {
-  .fft-center-line { height: 0.5px; }
+  z-index: 2;
 }
 .gen-music-viz-btn::before,
 .gen-music-viz-btn::after,

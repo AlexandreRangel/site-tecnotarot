@@ -1381,8 +1381,10 @@ window.TecnoAudio = (() => {
       c2d.beginPath();
       for (; i < end; i++) {
         // Always between the resting height and the limit of that bar, so nothing can leave the frame
-        const a = live ? Math.round(minH + Math.max(0, Math.min(1, live.smooth[0][i])) * SPAN * (up[i] - minH)) : minH;
-        const b = live ? Math.round(minH + Math.max(0, Math.min(1, live.smooth[1][i])) * SPAN * (down[i] - minH)) : minH;
+        // 31/12 08:33 (Alexandre): a band with no sound draws nothing (no resting dot); the CSS center line stays.
+        const a = live ? Math.round(Math.max(0, Math.min(1, live.smooth[0][i])) * SPAN * up[i]) : 0;
+        const b = live ? Math.round(Math.max(0, Math.min(1, live.smooth[1][i])) * SPAN * down[i]) : 0;
+        if (a + b < 1) continue;
         if (round && c2d.roundRect) c2d.roundRect(x[i], mid - a, barW, a + b, round);
         else c2d.rect(x[i], mid - a, barW, a + b);
       }
