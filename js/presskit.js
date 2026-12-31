@@ -11,7 +11,7 @@
 
   const PDF_BASE = "https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-";
   const ZIP_BASE = "https://media.tecnotarot.com/press-kit/zips/press-kit-tecno-tarot-";
-  const FILE_QUERY = "?v=20261230-32"; // same as "fileVersion" in data/presskit.json
+  const FILE_QUERY = "?v=20261230-33"; // same as "fileVersion" in data/presskit.json
   const select = modal.querySelector("#presskit-lang-select");
   const pdfLink = modal.querySelector("#presskit-pdf");
   const zipLink = modal.querySelector("#presskit-complete");

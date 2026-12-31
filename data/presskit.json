@@ -2,7 +2,7 @@
   "_comment": "PressKit popup on tecnotarot.com. Files live on Cloudflare R2 (media.tecnotarot.com). pdfLangs = language slugs whose PDF https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-<lang>.pdf returned HTTP 200 (checked 25/12/2026). mediaZipLangs = slugs whose full media zip https://media.tecnotarot.com/press-kit/zips/press-kit-tecno-tarot-<lang>.zip is already uploaded: add the slug here and run node scripts/build-i18n-pages.mjs to list it in the popup. Empty while none is uploaded. fileVersion is appended as ?v= to every PDF and zip link to get past cached copies: keep it equal to FILE_QUERY in js/presskit.js.",
   "pdfBase": "https://media.tecnotarot.com/press-kit/pdfs/press-kit-tecno-tarot-",
   "mediaZipBase": "https://media.tecnotarot.com/press-kit/zips/press-kit-tecno-tarot-",
-  "fileVersion": "20261230-32",
+  "fileVersion": "20261230-33",
   "pdfLangs": [
     "en",
     "pt-br",
