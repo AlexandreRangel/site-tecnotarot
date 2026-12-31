@@ -142,8 +142,11 @@ function flagImgHtml(emoji) {
   if (!cc) return emoji || "";
   return `<img class="wl-flag" src="/assets/flags/${cc}.svg" alt="" width="18" height="12" decoding="async" aria-hidden="true">`;
 }
+// Alexandre 31/12/2026 16:12: menu alphabetical by native name; Latin-script names first, other scripts at the end.
+const menuLatin = (l) => /^\p{Script=Latin}/u.test(l.nativeName);
 function langMenuLinks(currentCode) {
-  return languages
+  return [...languages]
+    .sort((a, b) => (menuLatin(b) - menuLatin(a)) || a.nativeName.localeCompare(b.nativeName, "en", { sensitivity: "base" }))
     .map((l) => {
       const active = l.code === currentCode;
       const href = l.code === "en" ? "/" : `/${langSlug(l.code)}/`;
