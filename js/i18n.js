@@ -366,7 +366,7 @@ window.TecnoI18n = (() => {
 
   async function init() {
     languages = await fetchJson("/i18n/languages.json?v=20261230-mys134");
-    enDict = await fetchJson("/i18n/en.json?v=20261231-mys143");
+    enDict = await fetchJson("/i18n/en.json?v=20261231-mys148");
     dictCache.set("en", enDict);
 
     const picker = document.getElementById("lang-picker");
@@ -381,6 +381,8 @@ window.TecnoI18n = (() => {
   return {
     init,
     t,
+    // Launch labels keep the pre-rendered text in the page language until its dictionary has loaded.
+    hasLoaded: () => currentDict !== null,
     setLanguage,
     langUrl,
     matchLang,

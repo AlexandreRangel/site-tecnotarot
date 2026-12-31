@@ -162,9 +162,17 @@ function createDownloadCounts({ win, doc, buttons, translate, getLang, addSparkl
 
 // Launch gate. Until the launch (isLaunched), download buttons and the post-draw call lead to the email signup;
 // from it, they lead to the app download (data-release-href on the badge, when it has one).
+function launchTranslation(key) {
+  const i18n = window.TecnoI18n;
+  if (!i18n) return null;
+  const lang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+  if (lang && lang !== "en" && i18n.hasLoaded && !i18n.hasLoaded()) return null;
+  return i18n.t(key);
+}
+
 function setLaunchText(el, key) {
   el.setAttribute("data-i18n", key);
-  const v = window.TecnoI18n ? window.TecnoI18n.t(key) : null;
+  const v = launchTranslation(key);
   if (typeof v === "string" && v !== key && el.textContent !== v) el.textContent = v;
 }
 
@@ -183,7 +191,7 @@ function setReleaseStatus(btn, available) {
   const label = btn.querySelector(".dl-status");
   const key = available ? "hero.availableNow" : pendingDownloadKey(btn);
   // Until the dictionary loads, keep the pre-rendered label; "tecnotarot:langchange" runs this again.
-  if (!label || !window.TecnoI18n || window.TecnoI18n.t(key) === key) return;
+  if (!label || !window.TecnoI18n || launchTranslation(key) === null || launchTranslation(key) === key) return;
   label.classList.toggle("is-available-now", available);
   setLaunchText(label, key);
 }
