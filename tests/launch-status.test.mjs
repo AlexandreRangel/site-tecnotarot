@@ -134,6 +134,7 @@ async function load({ now, code = "en", dictionaryReady = true, states = { macos
     setTimeout: (f, d) => setTimeout(f, d),
     clearTimeout: (id) => clearTimeout(id),
     fetch: async (url) => {
+      if (url === "/launch-hold.json") return { ok: true, json: async () => ({ hold: {} }) }; // MYS-157
       requests.push({ url, at: new Date().toISOString() });
       return worker.states ? { ok: true, json: async () => ({ storeStates: { ...worker.states } }) } : { ok: false };
     },

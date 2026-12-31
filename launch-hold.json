@@ -1,0 +1,6 @@
+{
+  "hold": {
+    "tr": ["android", "windows", "macos", "ios"],
+    "ar": ["android", "windows", "macos", "ios"]
+  }
+}

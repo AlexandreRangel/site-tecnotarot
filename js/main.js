@@ -19,6 +19,29 @@ const LANG_LAUNCH_AT = {
   pl: Date.UTC(2026, 11, 31, 23, 0, 0), sv: Date.UTC(2026, 11, 31, 23, 0, 0),
   "pt-pt": Date.UTC(2027, 0, 1, 0, 0, 0),
 };
+// MYS-157 (Alexandre via Tarot App, 31/12/2026 17:09): Turkish and Arabic pages stay "coming soon" on every
+// platform until the 1.0.1 (4508) is up, then open platform by platform (Android first, then Windows and Mac).
+// The live list is /launch-hold.json (fetched with the store states, no cache), so a release needs no cache-bust:
+// /home/box/equipe/_shared/tecnotarot-lang-hold.sh release <lang> <platform>. This default only applies
+// until that file answers (or if it fails), so nothing opens early.
+let langHold = { tr: ["android", "windows", "macos", "ios"], ar: ["android", "windows", "macos", "ios"] };
+function pageLang() {
+  return (document.documentElement.getAttribute("lang") || "").toLowerCase();
+}
+function isLangHeld(btn) {
+  const list = langHold[pageLang()];
+  return Array.isArray(list) && list.includes(btn.getAttribute("data-platform"));
+}
+async function fetchLangHold() {
+  try {
+    const res = await window.fetch("/launch-hold.json", { cache: "no-store" });
+    const data = res.ok ? await res.json() : null;
+    if (data && data.hold && typeof data.hold === "object") langHold = data.hold;
+  } catch {
+    // keep the last known list
+  }
+}
+
 function pageLaunchAt() {
   const lang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
   const at = LANG_LAUNCH_AT[lang];
@@ -248,6 +271,7 @@ function storeOf(btn) {
 
 function isReleased(btn, now) {
   if (now < buttonReleaseAt(btn)) return false;
+  if (isLangHeld(btn)) return false; // MYS-157
   const store = storeOf(btn);
   const state = storeStates[store];
   if (store === "macos") return state === "pending" || state === "released";
@@ -383,7 +407,7 @@ function watchLaunch() {
 
   const ask = async () => {
     const request = ++lastRequest;
-    const states = await fetchStoreStates();
+    const [states] = await Promise.all([fetchStoreStates(), fetchLangHold()]);
     if (!states || request < lastAnswer) return; // failed, or a newer answer already arrived
     lastAnswer = request;
     storeStates = states.states;
