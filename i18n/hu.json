@@ -168,6 +168,8 @@
       }
     ],
     "comingSoonBanner": "Hamarosan Macre, Windowsra, Androidra és iOS-re.",
+    "bannerAvailable": "Már elérhető: {list}.",
+    "bannerComing": "Hamarosan: {list}.",
     "algorithmTitle": "Exkluzív kártyaválasztó algoritmus",
     "algorithmText": "A húzás a pillanatodhoz kapcsolódik. A Tecno Tarot exkluzív algoritmusa olyan jeleket kombinál, mint a születési dátumod, a holdfázis, a pontos idő és a telefonod giroszkópja. Minden a készülékeden történik."
   },

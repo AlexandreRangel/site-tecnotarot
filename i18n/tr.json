@@ -168,6 +168,8 @@
       }
     ],
     "comingSoonBanner": "Mac, Windows, Android ve iOS için çok yakında.",
+    "bannerAvailable": "{list} için şimdi mevcut.",
+    "bannerComing": "{list} için çok yakında.",
     "algorithmTitle": "Özel kart seçme algoritması",
     "algorithmText": "Anınıza bağlı bir çekiliş. Tecno Tarot’un özel algoritması; doğum tarihiniz, ayın evresi, tam saat ve telefonunuzun jiroskopu gibi sinyalleri birleştirir. Her şey yalnızca cihazınızda işlenir."
   },

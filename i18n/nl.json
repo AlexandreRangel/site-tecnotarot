@@ -168,6 +168,8 @@
       }
     ],
     "comingSoonBanner": "Binnenkort beschikbaar voor Mac, Windows, Android en iOS.",
+    "bannerAvailable": "Nu beschikbaar voor {list}.",
+    "bannerComing": "Binnenkort beschikbaar voor {list}.",
     "algorithmTitle": "Exclusief algoritme voor kaartselectie",
     "algorithmText": "Een trekking verbonden met jouw moment. Het exclusieve algoritme van Tecno Tarot combineert signalen zoals je geboortedatum, de maanfase, het exacte tijdstip en de gyroscoop van je telefoon. Alles wordt op je apparaat verwerkt."
   },

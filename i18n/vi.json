@@ -168,6 +168,8 @@
       }
     ],
     "comingSoonBanner": "Sắp ra mắt cho Mac, Windows, Android và iOS.",
+    "bannerAvailable": "Đã có trên {list}.",
+    "bannerComing": "Sắp ra mắt cho {list}.",
     "algorithmTitle": "Thuật toán chọn lá bài độc quyền",
     "algorithmText": "Một lần rút gắn với khoảnh khắc của bạn. Thuật toán độc quyền của Tecno Tarot kết hợp các tín hiệu như ngày sinh, pha mặt trăng, thời điểm chính xác và cảm biến chuyển động của điện thoại. Mọi thứ xử lý ngay trên thiết bị của bạn."
   },

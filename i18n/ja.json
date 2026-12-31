@@ -168,6 +168,8 @@
       }
     ],
     "comingSoonBanner": "Mac版、Windows版、Android版、iOS版を近日公開。",
+    "bannerAvailable": "{list}を配信中。",
+    "bannerComing": "{list}は近日公開。",
     "algorithmTitle": "専用のカード選択アルゴリズム",
     "algorithmText": "今この瞬間とつながるドロー。Tecno Tarotの専用アルゴリズムは、生年月日、月の満ち欠け、正確な時刻、端末のジャイロスコープなどの情報を組み合わせ、すべて端末内で処理します。"
   },

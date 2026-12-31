@@ -168,6 +168,8 @@
       }
     ],
     "comingSoonBanner": "قريبًا على Mac وWindows وAndroid وiOS.",
+    "bannerAvailable": "متوفر الآن على {list}.",
+    "bannerComing": "قريبًا على {list}.",
     "algorithmTitle": "خوارزمية حصرية لاختيار البطاقات",
     "algorithmText": "سحب مرتبط بلحظتك. تجمع خوارزمية Tecno Tarot الحصرية إشارات مثل تاريخ ميلادك، طور القمر، الوقت الدقيق وجيروسكوب الهاتف. كل شيء يُعالج على جهازك."
   },

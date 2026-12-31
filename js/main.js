@@ -263,6 +263,53 @@ async function fetchStoreStates() {
   }
 }
 
+// Alexandre (31/12/2026 14:15): the platform banner always follows the stores open on this page
+// ("Disponível para Android e Mac. Em breve para Windows e iOS."), so it never goes out of date.
+const BANNER_ORDER = ["macos", "windows", "android", "ios"];
+const BANNER_NAMES = { macos: "Mac", windows: "Windows", android: "Android", ios: "iOS" };
+function bannerList(names, lang) {
+  if (lang.toLowerCase() === "ja") names = names.map((n) => n + "版");
+  try {
+    return new Intl.ListFormat(lang, { style: "long", type: "conjunction" }).format(names);
+  } catch {
+    return names.join(", ");
+  }
+}
+function updatePlatformBanner(now) {
+  const banner = document.getElementById("app-coming-note");
+  const i18n = window.TecnoI18n;
+  if (!banner || !i18n) return;
+  const open = [];
+  const soon = [];
+  BANNER_ORDER.forEach((platform) => {
+    const btn = document.querySelector(`.dl-platform[data-platform="${platform}"]`);
+    if (!btn) return;
+    let name = BANNER_NAMES[platform];
+    if (platform === "android" && storeOf(btn) === "rustore") name = "Android (RuStore)";
+    (!iosDisabled(btn) && isReleased(btn, now) ? open : soon).push(name);
+  });
+  if (!open.length) {
+    banner.setAttribute("href", "#waitlist");
+    banner.setAttribute("data-open-waitlist", "");
+    if (!banner.hasAttribute("data-i18n")) {
+      banner.setAttribute("data-i18n", "advantages.comingSoonBanner");
+      setLaunchText(banner, "advantages.comingSoonBanner");
+    }
+    return;
+  }
+  const lang = document.documentElement.getAttribute("lang") || "en";
+  const available = launchTranslation("advantages.bannerAvailable");
+  const coming = launchTranslation("advantages.bannerComing");
+  if (typeof available !== "string" || available === "advantages.bannerAvailable" || typeof coming !== "string") return;
+  const parts = [available.replace("{list}", bannerList(open, lang))];
+  if (soon.length) parts.push(coming.replace("{list}", bannerList(soon, lang)));
+  const text = parts.join(" ");
+  banner.removeAttribute("data-i18n");
+  if (banner.textContent !== text) banner.textContent = text;
+  banner.setAttribute("href", "#downloads");
+  banner.removeAttribute("data-open-waitlist");
+}
+
 function applyLaunchMode() {
   const now = Date.now();
   const before = !isLaunched(now);
@@ -301,6 +348,7 @@ function applyLaunchMode() {
   document.querySelectorAll('#dl-panel-title [data-i18n^="hero.dlPanelTitle"]').forEach((el) => setLaunchText(el, before ? "hero.dlPanelTitle" : "hero.dlPanelTitleLaunched"));
   document.querySelectorAll(".waitlist-title").forEach((el) => setLaunchText(el, before ? "waitlist.title" : "waitlist.titleLaunched"));
   document.querySelectorAll('.waitlist-note [data-i18n^="waitlist.consent"]').forEach((el) => setLaunchText(el, before ? "waitlist.consent" : "waitlist.consentLaunched"));
+  updatePlatformBanner(now);
   const cta = document.getElementById("daily-download-cta");
   if (cta) {
     if (before) {

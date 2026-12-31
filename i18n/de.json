@@ -168,6 +168,8 @@
       }
     ],
     "comingSoonBanner": "Demnächst für Mac, Windows, Android und iOS.",
+    "bannerAvailable": "Jetzt verfügbar für {list}.",
+    "bannerComing": "Demnächst für {list}.",
     "algorithmTitle": "Exklusiver Algorithmus zur Kartenauswahl",
     "algorithmText": "Eine Ziehung, verbunden mit deinem Moment. Der exklusive Algorithmus von Tecno Tarot kombiniert Signale wie dein Geburtsdatum, die Mondphase, die genaue Uhrzeit und das Gyroskop deines Geräts. Alles wird auf deinem Gerät verarbeitet."
   },

@@ -168,6 +168,8 @@
       }
     ],
     "comingSoonBanner": "Tulossa pian Macille, Windowsille, Androidille ja iOS:lle.",
+    "bannerAvailable": "Saatavilla nyt: {list}.",
+    "bannerComing": "Tulossa pian: {list}.",
     "algorithmTitle": "Eksklusiivinen korttivalinta-algoritmi",
     "algorithmText": "Nosto, joka liittyy hetkeesi. Tecno Tarotin oma algoritmi yhdistää signaaleja, kuten syntymäaikasi, kuun vaiheen, tarkan ajan ja puhelimen gyroskoopin. Kaikki käsitellään laitteellasi."
   },

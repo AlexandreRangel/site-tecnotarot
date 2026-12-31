@@ -168,6 +168,8 @@
       }
     ],
     "comingSoonBanner": "Kommer snart for Mac, Windows, Android og iOS.",
+    "bannerAvailable": "Tilgjengelig nå for {list}.",
+    "bannerComing": "Kommer snart for {list}.",
     "algorithmTitle": "Eksklusiv algoritme for kortvalg",
     "algorithmText": "Et trekk knyttet til øyeblikket ditt. Tecno Tarots eksklusive algoritme kombinerer signaler som fødselsdato, månefase, nøyaktig tid og telefonens gyroskop. Alt behandles på enheten din."
   },

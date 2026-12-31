@@ -168,6 +168,8 @@
       }
     ],
     "comingSoonBanner": "Již brzy pro Mac, Windows, Android a iOS.",
+    "bannerAvailable": "Dostupné pro {list}.",
+    "bannerComing": "Již brzy pro {list}.",
     "algorithmTitle": "Exkluzivní algoritmus výběru karet",
     "algorithmText": "Tah propojený s vaším okamžikem. Exkluzivní algoritmus Tecno Tarot kombinuje signály jako vaše datum narození, fázi měsíce, přesný čas a gyroskop telefonu. Vše se zpracovává přímo ve vašem zařízení."
   },

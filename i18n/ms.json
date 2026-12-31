@@ -168,6 +168,8 @@
       }
     ],
     "comingSoonBanner": "Akan datang untuk Mac, Windows, Android dan iOS.",
+    "bannerAvailable": "Kini tersedia untuk {list}.",
+    "bannerComing": "Akan datang untuk {list}.",
     "algorithmTitle": "Algoritma eksklusif pemilihan kad",
     "algorithmText": "Cabutan yang berkait dengan detik anda. Algoritma eksklusif Tecno Tarot menggabungkan isyarat seperti tarikh lahir anda, fasa bulan, masa tepat dan giroskop telefon anda. Semuanya diproses pada peranti anda."
   },

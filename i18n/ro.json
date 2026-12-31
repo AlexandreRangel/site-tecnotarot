@@ -168,6 +168,8 @@
       }
     ],
     "comingSoonBanner": "În curând pentru Mac, Windows, Android și iOS.",
+    "bannerAvailable": "Disponibil pentru {list}.",
+    "bannerComing": "În curând pentru {list}.",
     "algorithmTitle": "Algoritm exclusiv de selecție a cărților",
     "algorithmText": "O extragere legată de momentul tău. Algoritmul exclusiv Tecno Tarot combină semnale precum data nașterii, faza lunii, ora exactă și giroscopul telefonului. Totul este procesat pe dispozitivul tău."
   },

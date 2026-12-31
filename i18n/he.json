@@ -168,6 +168,8 @@
       }
     ],
     "comingSoonBanner": "בקרוב ל-Mac, ל-Windows, ל-Android ול-iOS.",
+    "bannerAvailable": "זמין עכשיו: {list}.",
+    "bannerComing": "בקרוב: {list}.",
     "algorithmTitle": "אלגוריתם בלעדי לבחירת קלפים",
     "algorithmText": "שליפה הקשורה לרגע שלכם. האלגוריתם הבלעדי של Tecno Tarot משלב נתונים כמו תאריך הלידה, מופע הירח, השעה המדויקת והג'ירוסקופ של הטלפון. הכול מעובד במכשיר שלכם."
   },
