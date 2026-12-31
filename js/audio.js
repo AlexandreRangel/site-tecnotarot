@@ -1142,7 +1142,7 @@ window.TecnoAudio = (() => {
   const TAIL_BARS = 0.07;
   // Colors. Every bar goes from yellow at the center line to aquamarine at full height (31/12 02:13, Alexandre: no orange), up and down, so a short bar
   // stays orange. [distance from the center line (0..1 of the full height), hue, lightness]
-  const BAR_STOPS = [[0.08, 48, 60], [0.4, 95, 66], [0.75, 160, 75]]; // yellow to aquamarine #7FFFD4
+  const BAR_STOPS = [[0.08, 57, 62], [0.4, 100, 68], [0.75, 160, 75]]; // clear lemon yellow (no orange cast, 31/12 02:28) to aquamarine #7FFFD4
   const SATURATION_FALL = 0.2; // full saturation on the left (bass), this much less on the right (highs)
   const COLOR_GROUPS = 12; // gradients from left to right, one fill each: about 2% of saturation per step
   const STATE_ALPHA = { playing: 0.96, loading: 0.76, idle: 0.66 };
