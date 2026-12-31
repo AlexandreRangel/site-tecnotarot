@@ -33,6 +33,7 @@
     "badgeNoAds": "広告なし",
     "badgeNoSub": "サブスクなし",
     "dlPanelTitle": "アプリのダウンロード（近日公開）",
+    "dlPanelTitleLaunched": "アプリのダウンロード",
     "dlTip_ios": "App Store からダウンロード",
     "dlTip_android": "Google PlayからAndroidに公式インストールできます。",
     "dlTip_androidRuStore": "Android向けのロシアの公式アプリストアです。",

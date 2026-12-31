@@ -298,6 +298,7 @@ function applyLaunchMode() {
     }
   });
   // MYS-147 (Alexandre, 31/12/2026 10:56): after the page's launch, the signup is for news and additional decks.
+  document.querySelectorAll('#dl-panel-title [data-i18n^="hero.dlPanelTitle"]').forEach((el) => setLaunchText(el, before ? "hero.dlPanelTitle" : "hero.dlPanelTitleLaunched"));
   document.querySelectorAll(".waitlist-title").forEach((el) => setLaunchText(el, before ? "waitlist.title" : "waitlist.titleLaunched"));
   document.querySelectorAll('.waitlist-note [data-i18n^="waitlist.consent"]').forEach((el) => setLaunchText(el, before ? "waitlist.consent" : "waitlist.consentLaunched"));
   const cta = document.getElementById("daily-download-cta");

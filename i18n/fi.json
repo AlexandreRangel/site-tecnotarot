@@ -33,6 +33,7 @@
     "badgeNoAds": "Ei mainoksia",
     "badgeNoSub": "Ei tilausta",
     "dlPanelTitle": "Sovelluksen lataukset (Tulossa pian)",
+    "dlPanelTitleLaunched": "Sovelluksen lataukset",
     "dlTip_ios": "Lataa App Storesta",
     "dlTip_android": "Virallinen Android-asennus Google Playn kautta.",
     "dlTip_androidRuStore": "Venäjän virallinen Android-sovelluskauppa.",
