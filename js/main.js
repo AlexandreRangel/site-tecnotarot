@@ -179,7 +179,8 @@ function setLaunchText(el, key) {
 // MYS-143: no launch date is announced. Both keys keep their old names, but read "Coming soon!" in every language.
 function pendingDownloadKey(btn) {
   const platform = btn.getAttribute("data-platform");
-  if (platform === "android" || platform === "macos" || platform === "windows") return "hero.releaseJanuary1";
+  // Alexandre 31/12 15:32: pt-BR shows "Lançamento 1/JAN" until the launch; a store still closed after it reads "Em breve!".
+  if (platform === "android" || platform === "macos" || platform === "windows") return Date.now() < LAUNCH_AT ? "hero.releaseJanuary1" : "hero.comingJanuary2027";
   if (platform === "ios") return "hero.comingJanuary2027";
   return "hero.comingSoon";
 }
