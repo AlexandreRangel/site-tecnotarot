@@ -134,11 +134,11 @@ window.TecnoDecks = (() => {
   function cardMarkup(deck, tier, lang, t) {
     const name = pickLoc(deck.name, lang);
     const tagline = pickLoc(deck.tagline, lang);
-    // Chinese deck: release date localized in all 32 languages via i18n (decks.chineseRelease); decks.json keeps the same texts as fallback.
+    // Chinese deck: release text ("Coming soon", MYS-143) localized in all 32 languages via i18n (decks.chineseRelease); decks.json keeps the same texts as fallback.
     const i18nRelease = tier === "upcoming" && deck.id === "chinese" ? t("decks.chineseRelease") : "";
     const releaseText = i18nRelease && i18nRelease !== "decks.chineseRelease" ? i18nRelease : pickLoc(deck.releaseDateText, lang);
     const badgeClass = tier === "included" ? "badge-gold" : tier === "released" ? "badge-paid" : "badge-upcoming";
-    // Free decks: no badge pill at all (21 Dec 2026, by request: the pill repeated the deck title). Only the Chinese deck keeps its release-date pill.
+    // Free decks: no badge pill at all (21 Dec 2026, by request: the pill repeated the deck title). Only the Chinese deck keeps its release pill.
     const includedBadge = tier === "included" ? pickLoc(deck.badge, lang) : "";
     const badgeLabel = tier === "included"
       ? (includedBadge || name)
@@ -416,7 +416,7 @@ window.TecnoDecks = (() => {
 
   async function init() {
     try {
-      const res = await fetch("/data/decks.json?v=20261230-mys134");
+      const res = await fetch("/data/decks.json?v=20261231-mys143");
       if (res.ok) catalog = await res.json();
     } catch {
       return;

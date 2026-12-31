@@ -32,7 +32,7 @@
     "badgeFree": "Ingyenes alkalmazás",
     "badgeNoAds": "Nincs reklám",
     "badgeNoSub": "Nincs előfizetés",
-    "dlPanelTitle": "Alkalmazásletöltések (Hamarosan, 2027. január)",
+    "dlPanelTitle": "Alkalmazásletöltések (Hamarosan)",
     "dlTip_ios": "Letölthető az App Store-ból",
     "dlTip_android": "Hivatalos Android-telepítés a Google Playen keresztül.",
     "dlTip_androidRuStore": "Hivatalos orosz alkalmazásbolt Androidra.",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "További információ a(z) Windows letöltéséről",
     "directDownload": "Közvetlen letöltés",
     "comingSoon": "Hamarosan",
-    "releaseJanuary1": "Megjelenés január 1-jén!",
-    "comingJanuary2027": "Érkezik 2027 januárjában",
+    "releaseJanuary1": "Hamarosan!",
+    "comingJanuary2027": "Hamarosan!",
     "availableNow": "Már elérhető!",
     "downloadCount": {
       "one": "{n} letöltés",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "Eredeti, 78 lapos világok saját 3D parallaxszal és végtelen ambient hangsávval.",
     "tierUpcoming": "Első kiegészítő pakli",
     "tierUpcomingSub": "Teljes, 78 lapos paklik, mindegyik saját képi világgal és zenével, megvásárolhatók az iOS, Android, macOS és Windows rendszerre készült alkalmazásban.",
-    "chineseRelease": "2027. január 1.",
+    "chineseRelease": "Hamarosan",
     "cardsCount": "78 lap",
     "previewPlay": "Zenei előzetes",
     "previewPause": "Előzetes szüneteltetése",
@@ -166,7 +166,7 @@
         "body": "Új paklik hozzáadása egyszeri vásárlással, közvetlenül az alkalmazásban."
       }
     ],
-    "comingSoonBanner": "2027. január 1-jén Macre, Windowsra és Androidra.\niOS-re 2027 januárjában érkezik.",
+    "comingSoonBanner": "Hamarosan Macre, Windowsra, Androidra és iOS-re.",
     "algorithmTitle": "Exkluzív kártyaválasztó algoritmus",
     "algorithmText": "A húzás a pillanatodhoz kapcsolódik. A Tecno Tarot exkluzív algoritmusa olyan jeleket kombinál, mint a születési dátumod, a holdfázis, a pontos idő és a telefonod giroszkópja. Minden a készülékeden történik."
   },
@@ -216,7 +216,7 @@
     "langLabel": "Az e-mailek nyelve",
     "submit": "Feliratkozom a listára",
     "sending": "Küldés...",
-    "consent": "Értesítést kapsz a január 1-jei megjelenésről és híreket, amikor új Tecno Tarot paklik érkeznek. Nincs spam, egy kattintással leiratkozhatsz.",
+    "consent": "Értesítést kapsz a megjelenésről és híreket, amikor új Tecno Tarot paklik érkeznek. Nincs spam, egy kattintással leiratkozhatsz.",
     "success": "Sikeres feliratkozás! A feliratkozásodat megerősítettük.",
     "invalidEmail": "Adj meg érvényes e-mail-címet."
   },

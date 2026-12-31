@@ -593,7 +593,7 @@ test("copy: labels in the 32 languages, exact English and Portuguese texts", () 
     // Daily card: the two sentences are two blocks, one per line
     assert.ok(html.includes(`<span data-i18n="daily.subtitle">${d.daily.subtitle}</span> <span data-i18n="daily.subtitleAction">${d.daily.subtitleAction}</span>`), `${code}: daily subtitle`);
     for (const asset of ["css/style.css", "js/audio.js", "js/decks-catalog.js", "js/i18n.js", "js/main.js"]) {
-      const version = asset === "css/style.css" || asset === "js/audio.js" ? "20261230-mys139" : asset === "js/decks-catalog.js" ? "20261230-mys138c" : "20261230-mys140";
+      const version = asset === "css/style.css" || asset === "js/audio.js" ? "20261230-mys139" : "20261231-mys143";
       assert.ok(html.includes(`${asset}?v=${version}`), `${code}: ${asset} version`);
     }
   }

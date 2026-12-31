@@ -32,7 +32,7 @@
     "badgeFree": "Darmowa aplikacja",
     "badgeNoAds": "Bez reklam",
     "badgeNoSub": "Bez subskrypcji",
-    "dlPanelTitle": "Pobieranie aplikacji (Wkrótce, styczeń 2027)",
+    "dlPanelTitle": "Pobieranie aplikacji (Wkrótce)",
     "dlTip_ios": "Pobierz w App Store",
     "dlTip_android": "Oficjalna instalacja na Androida przez Google Play.",
     "dlTip_androidRuStore": "Oficjalny rosyjski sklep z aplikacjami na Androida.",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "Więcej informacji o pobieraniu dla Windows",
     "directDownload": "Pobieranie bezpośrednie",
     "comingSoon": "Wkrótce",
-    "releaseJanuary1": "Premiera 1 stycznia!",
-    "comingJanuary2027": "Już w styczniu 2027",
+    "releaseJanuary1": "Już wkrótce!",
+    "comingJanuary2027": "Już wkrótce!",
     "availableNow": "Dostępne już teraz!",
     "downloadCount": {
       "one": "{n} pobranie",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "Oryginalne światy po 78 kart z dedykowaną paralaksą 3D i niekończącymi się ścieżkami ambient.",
     "tierUpcoming": "Pierwsza dodatkowa talia",
     "tierUpcomingSub": "Pełne talie po 78 kart, każda z własną oprawą graficzną i muzyką, dostępne do kupienia w aplikacji na iOS, Android, macOS i Windows.",
-    "chineseRelease": "1 stycznia 2027",
+    "chineseRelease": "Wkrótce",
     "cardsCount": "78 kart",
     "previewPlay": "Posłuchaj muzyki",
     "previewPause": "Wstrzymaj próbkę",
@@ -166,7 +166,7 @@
         "body": "Dodawaj nowe talie jednorazowym zakupem, bezpośrednio w aplikacji."
       }
     ],
-    "comingSoonBanner": "1 stycznia 2027 na Mac, Windows i Android.\niOS w styczniu 2027.",
+    "comingSoonBanner": "Już wkrótce na Mac, Windows, Android i iOS.",
     "algorithmTitle": "Wyjątkowy algorytm wyboru kart",
     "algorithmText": "Losowanie powiązane z Twoją chwilą. Wyjątkowy algorytm Tecno Tarot łączy sygnały takie jak data urodzenia, faza księżyca, dokładny czas i żyroskop telefonu. Wszystko przetwarzane jest na Twoim urządzeniu."
   },
@@ -216,7 +216,7 @@
     "langLabel": "Język e-maila",
     "submit": "Dołącz do listy",
     "sending": "Wysyłanie...",
-    "consent": "Otrzymuj powiadomienie o premierze 1 stycznia oraz informacje o nowych taliach Tecno Tarot. Bez spamu, wypisanie jednym kliknięciem.",
+    "consent": "Otrzymuj powiadomienie o premierze oraz informacje o nowych taliach Tecno Tarot. Bez spamu, wypisanie jednym kliknięciem.",
     "success": "Gotowe! Twój zapis został potwierdzony.",
     "invalidEmail": "Podaj prawidłowy adres e-mail."
   },

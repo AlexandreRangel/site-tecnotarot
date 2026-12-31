@@ -210,6 +210,18 @@ test("release, hold and reset; automatic checks respect a hold and resume after 
   assert.equal(data.platforms.macos, 0); // counters are not affected
 });
 
+test("MYS-143: with every store held, no check runs and nothing is released, by cron or by visitors", async () => {
+  const env = makeEnv();
+  Object.assign(web, PUBLISHED);
+  for (const s of STORES) await act(env, s, "hold", { now: RUSTORE - MIN });
+  for (const now of [RUSTORE, RELEASE, RELEASE + 60 * MIN, RELEASE + 30 * 24 * 60 * MIN]) {
+    await cron(env, now);
+    const data = await totals(env, now);
+    assert.deepEqual([data.storeStates, data.stores, data.released], [Object.fromEntries(STORES.map((s) => [s, "held"])), only(), false]);
+  }
+  assert.deepEqual(web.calls, []);
+});
+
 test("a hold set while a check is running wins", async () => {
   const env = makeEnv();
   web.windows = () => {
@@ -260,6 +272,7 @@ test("public-totals keeps every old field and its cache rule, for GET and HEAD",
   assert.deepEqual(await res.json(), {
     platforms: { ios: 0, android: 0, macos: 0, windows: 0 }, total: 0, releaseAt: RELEASE_AT, released: false, updatedAt: null,
     stores: only(), storeStates: Object.fromEntries(STORES.map((s) => [s, "pending"])),
+    storeReleaseAt: { android: RELEASE_AT, windows: RELEASE_AT, rustore: RUSTORE_RELEASE_AT, ios: RELEASE_AT, macos: RELEASE_AT },
   });
   assert.equal(await (await call(makeEnv(), "/api/public-totals", { method: "HEAD" })).text(), "");
 });

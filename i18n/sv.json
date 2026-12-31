@@ -32,7 +32,7 @@
     "badgeFree": "Gratis app",
     "badgeNoAds": "Ingen reklam",
     "badgeNoSub": "Ingen prenumeration",
-    "dlPanelTitle": "Nedladdningar av appen (Kommer snart, januari 2027)",
+    "dlPanelTitle": "Nedladdningar av appen (Kommer snart)",
     "dlTip_ios": "Hämta i App Store",
     "dlTip_android": "Officiell installation för Android via Google Play.",
     "dlTip_androidRuStore": "Officiell rysk appbutik för Android.",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "Mer information om nedladdningen för Windows",
     "directDownload": "Direkt nedladdning",
     "comingSoon": "Kommer snart",
-    "releaseJanuary1": "Släpps 1 januari!",
-    "comingJanuary2027": "Kommer i januari 2027",
+    "releaseJanuary1": "Kommer snart!",
+    "comingJanuary2027": "Kommer snart!",
     "availableNow": "Tillgänglig nu!",
     "downloadCount": {
       "one": "{n} nedladdning",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "Originella 78-korts världar med egen 3D-parallax och oändligt ambient soundtrack.",
     "tierUpcoming": "Första extra kortleken",
     "tierUpcomingSub": "Kompletta kortlekar med 78 kort, var och en med egen konst och musik, finns att köpa i appen för iOS, Android, macOS och Windows.",
-    "chineseRelease": "1 januari 2027",
+    "chineseRelease": "Kommer snart",
     "cardsCount": "78 kort",
     "previewPlay": "Lyssna på musiken",
     "previewPause": "Pausa förhandslyssning",
@@ -166,7 +166,7 @@
         "body": "Lägg till nya kortlekar med engångsköp, direkt i appen."
       }
     ],
-    "comingSoonBanner": "1 januari 2027 för Mac, Windows och Android.\niOS kommer i januari 2027.",
+    "comingSoonBanner": "Kommer snart för Mac, Windows, Android och iOS.",
     "algorithmTitle": "Exklusiv algoritm för kortval",
     "algorithmText": "En dragning knuten till ditt ögonblick. Tecno Tarots exklusiva algoritm kombinerar signaler som ditt födelsedatum, månfas, exakt tid och telefonens gyroskop. Allt bearbetas på din enhet."
   },
@@ -216,7 +216,7 @@
     "langLabel": "Språk för e-post",
     "submit": "Gå med i listan",
     "sending": "Skickar...",
-    "consent": "Få lanseringsbesked 1 januari och uppdateringar när nya Tecno Tarot-kortlekar släpps. Ingen skräppost, avsluta med ett klick.",
+    "consent": "Få lanseringsbesked och uppdateringar när nya Tecno Tarot-kortlekar släpps. Ingen skräppost, avsluta med ett klick.",
     "success": "Du är med! Din anmälan är bekräftad.",
     "invalidEmail": "Ange en giltig e-postadress."
   },

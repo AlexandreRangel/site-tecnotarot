@@ -32,7 +32,7 @@
     "badgeFree": "Application gratuite",
     "badgeNoAds": "Sans publicité",
     "badgeNoSub": "Sans abonnement",
-    "dlPanelTitle": "Téléchargements de l’application (Bientôt disponible, janvier 2027)",
+    "dlPanelTitle": "Téléchargements de l’application (Bientôt disponible)",
     "dlTip_ios": "Télécharger dans l'App Store",
     "dlTip_android": "Installation officielle pour Android via Google Play.",
     "dlTip_androidRuStore": "Boutique officielle russe d’applications pour Android.",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "En savoir plus sur le téléchargement pour Windows",
     "directDownload": "Téléchargement direct",
     "comingSoon": "Bientôt disponible",
-    "releaseJanuary1": "Sortie le 1er janvier !",
-    "comingJanuary2027": "Arrive en janvier 2027",
+    "releaseJanuary1": "Bientôt disponible !",
+    "comingJanuary2027": "Bientôt disponible !",
     "availableNow": "Disponible dès maintenant !",
     "downloadCount": {
       "one": "{n} téléchargement",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "Mondes originaux de 78 cartes, avec parallaxe 3D dédiée et bande-son ambient infinie.",
     "tierUpcoming": "Premier jeu supplémentaire",
     "tierUpcomingSub": "Des jeux complets de 78 cartes, chacun avec ses propres illustrations et sa propre musique, à acheter dans l’application pour iOS, Android, macOS et Windows.",
-    "chineseRelease": "1er janvier 2027",
+    "chineseRelease": "Bientôt disponible",
     "cardsCount": "78 cartes",
     "previewPlay": "Écouter un extrait",
     "previewPause": "Mettre l’extrait en pause",
@@ -166,7 +166,7 @@
         "body": "Ajoutez de nouveaux jeux par achat ponctuel, directement dans l’application."
       }
     ],
-    "comingSoonBanner": "Le 1er janvier 2027 sur Mac, Windows et Android.\niOS arrive en janvier 2027.",
+    "comingSoonBanner": "Bientôt disponible sur Mac, Windows, Android et iOS.",
     "algorithmTitle": "Algorithme exclusif de sélection des cartes",
     "algorithmText": "Un tirage lié à votre moment. L’algorithme exclusif de Tecno Tarot combine des signaux comme votre date de naissance, la phase de la lune, l’heure exacte et le gyroscope du téléphone. Tout est traité sur votre appareil."
   },
@@ -216,7 +216,7 @@
     "langLabel": "Langue de l’e-mail",
     "submit": "Rejoindre la liste",
     "sending": "Envoi…",
-    "consent": "Recevez l’alerte du 1er janvier et les nouveautés lors de l’arrivée de nouveaux jeux Tecno Tarot. Pas de spam, désinscription en un clic.",
+    "consent": "Recevez l’alerte de lancement et les nouveautés lors de l’arrivée de nouveaux jeux Tecno Tarot. Pas de spam, désinscription en un clic.",
     "success": "C’est fait ! Votre inscription est confirmée.",
     "invalidEmail": "Veuillez saisir une adresse e-mail valide."
   },

@@ -90,7 +90,8 @@ function badges(code) {
 
 const flush = () => new Promise((r) => setImmediate(r));
 
-async function load({ now, code = "en", dictionaryReady = true, source = main }) {
+// MYS-143: the Worker reports macOS and iOS as released, unless a test says otherwise.
+async function load({ now, code = "en", dictionaryReady = true, source = main, states = { macos: "released", ios: "released" } }) {
   mock.timers.reset();
   mock.timers.enable({ apis: ["Date", "setTimeout"], now: Date.parse(now) });
   const buttons = badges(code);
@@ -126,7 +127,7 @@ async function load({ now, code = "en", dictionaryReady = true, source = main })
   Object.assign(win, {
     setTimeout: (f, d) => setTimeout(f, d),
     clearTimeout: (id) => clearTimeout(id),
-    fetch: async () => ({ ok: false }),
+    fetch: async () => ({ ok: true, json: async () => ({ storeStates: states }) }),
     MutationObserver,
     TecnoI18n: { init: async () => { if (!ready) await setLanguage(lang); }, t, getLang: () => lang },
   });
@@ -292,6 +293,10 @@ test("the App Store URL is prepared and only an explicit switch enables it", asy
   assert.equal(after.state("ios").href, "https://apps.apple.com/app/id6829056214");
   assert.equal(after.badge("ios").getAttribute("target"), "_blank");
   assert.equal(after.state("ios").status, "available-now");
+  // MYS-143: even enabled, iOS waits for its store.
+  const held = await load({ now: "2027-01-01T03:00:01Z", source: enabled, states: { ios: "held" } });
+  await held.start();
+  assert.equal(held.state("ios").href, "#waitlist");
 });
 
 test.after(() => mock.timers.reset());

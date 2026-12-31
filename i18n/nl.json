@@ -32,7 +32,7 @@
     "badgeFree": "Gratis app",
     "badgeNoAds": "Geen advertenties",
     "badgeNoSub": "Geen abonnement",
-    "dlPanelTitle": "Downloads van de app (Binnenkort beschikbaar, januari 2027)",
+    "dlPanelTitle": "Downloads van de app (Binnenkort beschikbaar)",
     "dlTip_ios": "Download in de App Store",
     "dlTip_android": "Officiële installatie voor Android via Google Play.",
     "dlTip_androidRuStore": "Officiële Russische appwinkel voor Android.",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "Meer informatie over de download voor Windows",
     "directDownload": "Directe download",
     "comingSoon": "Binnenkort beschikbaar",
-    "releaseJanuary1": "Release op 1 januari!",
-    "comingJanuary2027": "Komt in januari 2027",
+    "releaseJanuary1": "Binnenkort beschikbaar!",
+    "comingJanuary2027": "Binnenkort beschikbaar!",
     "availableNow": "Nu beschikbaar!",
     "downloadCount": {
       "one": "{n} download",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "Originele werelden van 78 kaarten met eigen 3D-parallax en oneindige ambient soundtracks.",
     "tierUpcoming": "Eerste extra set",
     "tierUpcomingSub": "Complete sets van 78 kaarten, elk met eigen kunst en muziek, te koop in de app voor iOS, Android, macOS en Windows.",
-    "chineseRelease": "1 januari 2027",
+    "chineseRelease": "Binnenkort beschikbaar",
     "cardsCount": "78 kaarten",
     "previewPlay": "Luister naar muziek",
     "previewPause": "Pauzeer fragment",
@@ -166,7 +166,7 @@
         "body": "Voeg nieuwe sets toe met een eenmalige aankoop, direct in de app."
       }
     ],
-    "comingSoonBanner": "1 januari 2027 voor Mac, Windows en Android.\niOS volgt in januari 2027.",
+    "comingSoonBanner": "Binnenkort beschikbaar voor Mac, Windows, Android en iOS.",
     "algorithmTitle": "Exclusief algoritme voor kaartselectie",
     "algorithmText": "Een trekking verbonden met jouw moment. Het exclusieve algoritme van Tecno Tarot combineert signalen zoals je geboortedatum, de maanfase, het exacte tijdstip en de gyroscoop van je telefoon. Alles wordt op je apparaat verwerkt."
   },
@@ -216,7 +216,7 @@
     "langLabel": "Taal van de e-mails",
     "submit": "Op de lijst zetten",
     "sending": "Verzenden...",
-    "consent": "Ontvang op 1 januari een melding van de lancering en updates bij nieuwe Tecno Tarot-sets. Geen spam, afmelden met één klik.",
+    "consent": "Ontvang een melding van de lancering en updates bij nieuwe Tecno Tarot-sets. Geen spam, afmelden met één klik.",
     "success": "Gelukt! Je inschrijving is bevestigd.",
     "invalidEmail": "Vul een geldig e-mailadres in."
   },

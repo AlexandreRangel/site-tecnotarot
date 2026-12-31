@@ -7,7 +7,7 @@ export const RELEASE_AT = "2027-01-01T03:00:00Z"; // 01/01/2027 00:00 BRT
 export const RUSTORE_RELEASE_AT = "2026-12-31T21:00:00Z";
 const RUSTORE_RELEASE_MS = Date.parse(RUSTORE_RELEASE_AT);
 const RELEASE_MS = Date.parse(RELEASE_AT);
-const RELEASE_MESSAGE = "Available January 1st, 2027 at 00:00 BRT";
+const RELEASE_MESSAGE = "Coming soon"; // MYS-143: no date is announced
 
 export const VERSION = "1.0.0-4506";
 export const FILE_NAME = "TecnoTarot-1.0.0-4506.dmg";
@@ -170,8 +170,11 @@ function ifRangeMatches(value, etag, uploaded) {
 async function download(request, url, env, ctx) {
   const now = Date.now();
   const preview = await isPreview(request, env);
-  if (now < RELEASE_MS && !preview) {
-    const body = { available: false, releaseAt: RELEASE_AT, message: RELEASE_MESSAGE };
+  // MYS-143 (correction 31/12 00:59): macOS Direct opens by the clock unless its store is "held".
+  // The instant is RELEASE_AT unless the admin set another one for macos (release_at_utc in D1).
+  const gate = preview ? { open: true } : await macosGate(env, now);
+  if (!gate.open) {
+    const body = { available: false, releaseAt: gate.releaseAt, message: RELEASE_MESSAGE };
     const res = json(body, 403);
     return request.method === "HEAD" ? new Response(null, res) : res;
   }
@@ -256,19 +259,20 @@ function corsHeaders(request) {
 
 async function getPublicTotals(request, env, ctx) {
   const now = Date.now();
-  const released = now >= RELEASE_MS;
   const totals = await readTotals(env);
   const storeRows = await readStoreRows(env);
+  const released = launched(storeRows, now);
   // Fallback for a late or missed cron. It never delays or breaks this answer.
   for (const store of Object.keys(STORE_DETECTORS)) {
     if (storeCheckDue(storeRows[store], store, now, STORE_CHECK_STALE_MS)) ctx.waitUntil(checkStore(env, store, now, STORE_CHECK_STALE_MS));
   }
   const storeStates = Object.fromEntries(STORES.map((s) => [s, storeRows[s].state]));
   const stores = Object.fromEntries(STORES.map((s) => [s, storeStates[s] === "released"]));
-  // Before release every count is published as zero.
+  // Before release, or while no store is released, every count is published as zero.
   const platforms = released ? totals.platforms : Object.fromEntries(PLATFORMS.map((p) => [p, 0]));
   const res = json(
-    { platforms, total: released ? totals.total : 0, releaseAt: RELEASE_AT, released, updatedAt: totals.updatedAt, stores, storeStates },
+    { platforms, total: released ? totals.total : 0, releaseAt: RELEASE_AT, released, updatedAt: totals.updatedAt, stores, storeStates,
+      storeReleaseAt: Object.fromEntries(STORES.map((s) => [s, isoOf(storeReleaseMsOf(storeRows, s))])) },
     200,
     { ...corsHeaders(request), "Cache-Control": "public, max-age=60" }
   );
@@ -385,9 +389,9 @@ async function getStats(request, url, env) {
     daily.push({ day, downloads: byDay.get(day)?.downloads ?? 0, uniques: byDay.get(day)?.uniques ?? 0 });
   }
 
-  const [countries, regions, cities, languages, utmSources, utmMediums, utmCampaigns, referers, totals] = await Promise.all([
+  const [countries, regions, cities, languages, utmSources, utmMediums, utmCampaigns, referers, totals, storeRows] = await Promise.all([
     top(["country"]), top(["country", "region"]), top(["country", "region", "city"]), top(["locale"]),
-    top(["utm_source"]), top(["utm_medium"]), top(["utm_campaign"]), top(["referer_host"]), readTotals(env),
+    top(["utm_source"]), top(["utm_medium"]), top(["utm_campaign"]), top(["referer_host"]), readTotals(env), readStoreRows(env),
   ]);
   const all = totals.actual;
 
@@ -409,7 +413,7 @@ async function getStats(request, url, env) {
       total: totals.total,
       posted: totals.posted,
       updatedAt: totals.updatedAt,
-      released: Date.now() >= RELEASE_MS,
+      released: launched(storeRows, Date.now()),
     },
   });
 }
@@ -420,7 +424,9 @@ async function getStats(request, url, env) {
 async function postFirstOpen(request, env) {
   if (request.headers.get("X-Tecno-Tarot") !== "first-open") return json({ error: "invalid_request" }, 400);
   const now = Date.now();
-  if (now < RUSTORE_RELEASE_MS) return json({ error: "not_released" }, 403); // the app tries again on a later launch
+  // MYS-143: same rule as the RuStore badge of the site, instant passed AND store "released". "release" is accepted
+  // before the instant, so the clock check stays. The app tries again on a later launch.
+  if (now < RUSTORE_RELEASE_MS || !(await isStoreReleased(env, "rustore"))) return json({ error: "not_released" }, 403);
   if (env.FIRST_OPEN_LIMIT) {
     // The address is only a short-lived counter key against abuse. It is never written to D1 or to a log.
     const { success } = await env.FIRST_OPEN_LIMIT.limit({ key: request.headers.get("CF-Connecting-IP") || "" });
@@ -581,14 +587,58 @@ function parseDetail(text) {
 async function readStoreRows(env) {
   let results = [];
   try {
-    ({ results } = await env.DB.prepare("SELECT store, state, source, changed_at_utc, detail FROM store_release_state").all());
+    try {
+      ({ results } = await env.DB.prepare("SELECT store, state, source, changed_at_utc, detail, release_at_utc FROM store_release_state").all());
+    } catch (error) {
+      if (!/no such column/i.test(`${error?.message} ${error?.cause?.message}`)) throw error;
+      // Migration 0005 not applied yet: no store has its own instant.
+      ({ results } = await env.DB.prepare("SELECT store, state, source, changed_at_utc, detail FROM store_release_state").all());
+    }
   } catch (error) {
     if (!missingTable(error)) throw error;
   }
-  const rows = Object.fromEntries(STORES.map((s) => [s, { state: "pending", source: null, changed_at_utc: null, detail: null }]));
+  const rows = Object.fromEntries(STORES.map((s) => [s, { state: "pending", source: null, changed_at_utc: null, detail: null, release_at_utc: null }]));
   for (const row of results) if (Object.hasOwn(rows, row.store)) rows[row.store] = row;
   return rows;
 }
+
+// MYS-143: gate of the /macos download and of the RuStore first opens. Fails closed: without the table, without a row
+// or on any D1 error the store counts as not released.
+async function isStoreReleased(env, store) {
+  try {
+    return (await readStoreRows(env))[store].state === "released";
+  } catch {
+    console.error("store release state unavailable");
+    return false;
+  }
+}
+
+// MYS-143: release instant of a store: its own release_at_utc when set (admin "schedule"), else the fixed one.
+const defaultReleaseMs = (store) => (store === "rustore" ? RUSTORE_RELEASE_MS : RELEASE_MS);
+function storeReleaseMsOf(rows, store) {
+  const own = Date.parse(rows[store]?.release_at_utc || "");
+  return Number.isFinite(own) ? own : defaultReleaseMs(store);
+}
+const isoOf = (ms) => new Date(ms).toISOString().replace(/\.000Z$/, "Z");
+
+// MYS-143: macOS Direct opens when its instant has passed and its state is not "held" (pending or released).
+// Fails closed: if the state cannot be read, the download stays closed.
+async function macosGate(env, now) {
+  try {
+    const rows = await readStoreRows(env);
+    const at = storeReleaseMsOf(rows, "macos");
+    return { open: now >= at && rows.macos.state !== "held", releaseAt: isoOf(at) };
+  } catch {
+    console.error("store release state unavailable");
+    return { open: false, releaseAt: RELEASE_AT };
+  }
+}
+
+// MYS-143: public totals are published once something is open: a store "released" from RELEASE_AT on,
+// or macOS Direct open by the clock (instant passed, not held).
+const launched = (storeRows, now) =>
+  (now >= RELEASE_MS && STORES.some((s) => storeRows[s].state === "released"))
+  || (now >= storeReleaseMsOf(storeRows, "macos") && storeRows.macos.state !== "held");
 
 // Creates the table on the first write if migration 0004 was not applied yet.
 async function writeStoreRow(env, sql, ...args) {
@@ -658,7 +708,7 @@ async function storeReleaseReport(env) {
         state: rows[s].state,
         source: rows[s].source,
         changedAt: rows[s].changed_at_utc,
-        releaseAt: s === "rustore" ? RUSTORE_RELEASE_AT : RELEASE_AT,
+        releaseAt: isoOf(storeReleaseMsOf(rows, s)),
         autoDetect: Object.hasOwn(STORE_DETECTORS, s),
         lastCheck: lastCheckAt && { at: lastCheckAt, published, result },
       }];
@@ -671,6 +721,43 @@ async function getStoreRelease(request, env) {
   return json(await storeReleaseReport(env));
 }
 
+const ISO_UTC = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d{1,3})?Z$/;
+
+async function scheduleStoreRelease(body, env) {
+  const bad = (message) => json({ error: "invalid_payload", message }, 400);
+  if (!hasExactKeys(body, ["store", "action", "releaseAt"]) || !STORES.includes(body.store)) {
+    return bad(`expected exactly {"store":"${STORES.join("|")}","action":"schedule","releaseAt":"<ISO UTC or null>"}`);
+  }
+  let value = null;
+  if (body.releaseAt !== null) {
+    const ms = typeof body.releaseAt === "string" && ISO_UTC.test(body.releaseAt) ? Date.parse(body.releaseAt) : NaN;
+    if (!Number.isFinite(ms)) return bad("releaseAt must be ISO 8601 UTC ending in Z, or null");
+    value = isoOf(ms);
+  }
+  const sql = `INSERT INTO store_release_state (store, state, release_at_utc) VALUES (?, 'pending', ?)
+     ON CONFLICT(store) DO UPDATE SET release_at_utc = excluded.release_at_utc`;
+  try {
+    await env.DB.prepare(sql).bind(body.store, value).run();
+  } catch (error) {
+    const text = `${error?.message} ${error?.cause?.message}`;
+    if (missingTable(error)) {
+      await env.DB.prepare(
+        "CREATE TABLE IF NOT EXISTS store_release_state (store TEXT PRIMARY KEY, " +
+          "state TEXT NOT NULL CHECK (state IN ('pending', 'released', 'held')), source TEXT, changed_at_utc TEXT, detail TEXT)"
+      ).run();
+    } else if (!/no such column|has no column named/i.test(text)) {
+      throw error;
+    }
+    try {
+      await env.DB.prepare("ALTER TABLE store_release_state ADD COLUMN release_at_utc TEXT").run();
+    } catch (again) {
+      if (!/duplicate column/i.test(`${again?.message} ${again?.cause?.message}`)) throw again;
+    }
+    await env.DB.prepare(sql).bind(body.store, value).run();
+  }
+  return json({ ok: true, ...(await storeReleaseReport(env)) });
+}
+
 async function postStoreRelease(request, env) {
   if (!(await isAdmin(request, env))) return json({ error: "unauthorized" }, 401, { "WWW-Authenticate": "Bearer" });
   const text = await readLimited(request);
@@ -681,9 +768,12 @@ async function postStoreRelease(request, env) {
   } catch {
     return json({ error: "invalid_json" }, 400);
   }
+  // MYS-143: {"store":"macos","action":"schedule","releaseAt":"2027-01-05T03:00:00Z"} sets the instant of one store;
+  // releaseAt null goes back to the instant fixed in code. The state is not changed.
+  if (isPlainObject(body) && body.action === "schedule") return scheduleStoreRelease(body, env);
   if (!isPlainObject(body) || !hasExactKeys(body, ["store", "action"]) || !STORES.includes(body.store)
     || typeof body.action !== "string" || !Object.hasOwn(STORE_ACTIONS, body.action)) {
-    return json({ error: "invalid_payload", message: `expected {"store":"${STORES.join("|")}","action":"release|hold|reset"}` }, 400);
+    return json({ error: "invalid_payload", message: `expected {"store":"${STORES.join("|")}","action":"release|hold|reset"} or {"store":"macos","action":"schedule","releaseAt":"<ISO UTC or null>"}` }, 400);
   }
   // The last check stays in detail. A reset clears the source, and automatic checks may release the store again.
   await writeStoreRow(env,

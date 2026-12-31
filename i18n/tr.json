@@ -32,7 +32,7 @@
     "badgeFree": "Ücretsiz uygulama",
     "badgeNoAds": "Reklam yok",
     "badgeNoSub": "Abonelik yok",
-    "dlPanelTitle": "Uygulama indirmeleri (Çok yakında, Ocak 2027)",
+    "dlPanelTitle": "Uygulama indirmeleri (Çok yakında)",
     "dlTip_ios": "App Store'dan indirin",
     "dlTip_android": "Google Play üzerinden resmi Android kurulumu.",
     "dlTip_androidRuStore": "Android için resmi Rus uygulama mağazası.",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "Windows indirmesi hakkında daha fazla bilgi",
     "directDownload": "Doğrudan indirme",
     "comingSoon": "Çok yakında",
-    "releaseJanuary1": "1 Ocak'ta çıkıyor!",
-    "comingJanuary2027": "Ocak 2027'de geliyor",
+    "releaseJanuary1": "Çok yakında!",
+    "comingJanuary2027": "Çok yakında!",
     "availableNow": "Şimdi kullanılabilir!",
     "downloadCount": {
       "one": "{n} indirme",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "Her biri kendine özgü 3D paralaks ve sonsuz ambient müzikle 78 kartlık orijinal dünyalar.",
     "tierUpcoming": "İlk ek deste",
     "tierUpcomingSub": "Her biri kendi görselleri ve müziğiyle gelen 78 kartlık eksiksiz desteler, iOS, Android, macOS ve Windows uygulaması içinden satın alınabilir.",
-    "chineseRelease": "1 Ocak 2027",
+    "chineseRelease": "Çok yakında",
     "cardsCount": "78 kart",
     "previewPlay": "Müziği önizle",
     "previewPause": "Önizlemeyi duraklat",
@@ -166,7 +166,7 @@
         "body": "Yeni desteleri uygulama içinden tek seferlik satın almayla ekleyin."
       }
     ],
-    "comingSoonBanner": "Mac, Windows ve Android için 1 Ocak 2027'de.\niOS için Ocak 2027'de.",
+    "comingSoonBanner": "Mac, Windows, Android ve iOS için çok yakında.",
     "algorithmTitle": "Özel kart seçme algoritması",
     "algorithmText": "Anınıza bağlı bir çekiliş. Tecno Tarot’un özel algoritması; doğum tarihiniz, ayın evresi, tam saat ve telefonunuzun jiroskopu gibi sinyalleri birleştirir. Her şey yalnızca cihazınızda işlenir."
   },
@@ -216,7 +216,7 @@
     "langLabel": "E-posta dili",
     "submit": "Listeye katıl",
     "sending": "Gönderiliyor...",
-    "consent": "1 Ocak’ta çıkış bildirimi ve yeni Tecno Tarot desteleri geldiğinde güncellemeler alın. Spam yok, tek tıkla abonelikten çıkış.",
+    "consent": "Çıkış bildirimi ve yeni Tecno Tarot desteleri geldiğinde güncellemeler alın. Spam yok, tek tıkla abonelikten çıkış.",
     "success": "Kaydınız tamam! Kaydınız onaylandı.",
     "invalidEmail": "Lütfen geçerli bir e-posta adresi girin."
   },

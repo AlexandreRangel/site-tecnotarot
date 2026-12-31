@@ -32,7 +32,7 @@
     "badgeFree": "Kostenlose App",
     "badgeNoAds": "Keine Werbung",
     "badgeNoSub": "Kein Abo",
-    "dlPanelTitle": "Downloads der App (Demnächst verfügbar, Januar 2027)",
+    "dlPanelTitle": "Downloads der App (Demnächst verfügbar)",
     "dlTip_ios": "Laden im App Store",
     "dlTip_android": "Offizielle Installation für Android über Google Play.",
     "dlTip_androidRuStore": "Offizieller russischer App-Store für Android.",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "Weitere Informationen zum Download für Windows",
     "directDownload": "Direkter Download",
     "comingSoon": "Demnächst verfügbar",
-    "releaseJanuary1": "Start am 1. Januar!",
-    "comingJanuary2027": "Kommt im Januar 2027",
+    "releaseJanuary1": "Demnächst verfügbar!",
+    "comingJanuary2027": "Demnächst verfügbar!",
     "availableNow": "Jetzt verfügbar!",
     "downloadCount": {
       "one": "{n} Download",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "Originale 78-Karten-Welten mit eigener 3D-Parallax-Gestaltung und endloser Ambient-Musik.",
     "tierUpcoming": "Erstes zusätzliches Deck",
     "tierUpcomingSub": "Vollständige Decks mit 78 Karten, jedes mit eigener Kunst und Musik, zum Kauf in der App für iOS, Android, macOS und Windows.",
-    "chineseRelease": "1. Januar 2027",
+    "chineseRelease": "Demnächst verfügbar",
     "cardsCount": "78 Karten",
     "previewPlay": "Musik anhören",
     "previewPause": "Hörprobe pausieren",
@@ -166,7 +166,7 @@
         "body": "Neue Decks per Einmalkauf hinzufügen, direkt in der App."
       }
     ],
-    "comingSoonBanner": "Am 1. Januar 2027 für Mac, Windows und Android.\niOS folgt im Januar 2027.",
+    "comingSoonBanner": "Demnächst für Mac, Windows, Android und iOS.",
     "algorithmTitle": "Exklusiver Algorithmus zur Kartenauswahl",
     "algorithmText": "Eine Ziehung, verbunden mit deinem Moment. Der exklusive Algorithmus von Tecno Tarot kombiniert Signale wie dein Geburtsdatum, die Mondphase, die genaue Uhrzeit und das Gyroskop deines Geräts. Alles wird auf deinem Gerät verarbeitet."
   },
@@ -216,7 +216,7 @@
     "langLabel": "Sprache der E-Mails",
     "submit": "Zur Liste anmelden",
     "sending": "Wird gesendet …",
-    "consent": "Erhalte die Benachrichtigung zum Start am 1. Januar und Updates, wenn neue Tecno Tarot Decks erscheinen. Kein Spam, Abmeldung mit 1 Klick.",
+    "consent": "Erhalte die Benachrichtigung zum Start und Updates, wenn neue Tecno Tarot Decks erscheinen. Kein Spam, Abmeldung mit 1 Klick.",
     "success": "Du bist dabei! Deine Anmeldung ist bestätigt.",
     "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein."
   },

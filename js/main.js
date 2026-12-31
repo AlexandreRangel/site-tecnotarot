@@ -138,7 +138,7 @@ function createDownloadCounts({ win, doc, buttons, translate, getLang, addSparkl
 }
 // MYS-119 download counts: end
 
-// Launch gate. Before LAUNCH_AT, download buttons and the post-draw call lead to the email signup;
+// Launch gate. Until the launch (isLaunched), download buttons and the post-draw call lead to the email signup;
 // from it, they lead to the app download (data-release-href on the badge, when it has one).
 function setLaunchText(el, key) {
   el.setAttribute("data-i18n", key);
@@ -146,6 +146,7 @@ function setLaunchText(el, key) {
   if (typeof v === "string" && v !== key && el.textContent !== v) el.textContent = v;
 }
 
+// MYS-143: no launch date is announced. Both keys keep their old names, but read "Coming soon!" in every language.
 function pendingDownloadKey(btn) {
   const platform = btn.getAttribute("data-platform");
   if (platform === "android" || platform === "macos" || platform === "windows") return "hero.releaseJanuary1";
@@ -170,6 +171,9 @@ function setReleaseStatus(btn, available) {
 // (2026-12-31T21:00:00Z). Every other badge and language keeps LAUNCH_AT. MYS-140: the instant alone
 // does not open a store badge; see isReleased.
 function buttonReleaseAt(btn) {
+  // MYS-143: the Worker may set another instant for a store (storeReleaseAt in public-totals).
+  const fromWorker = Date.parse(storeReleaseAt[storeOf(btn)] || "");
+  if (Number.isFinite(fromWorker)) return fromWorker;
   const own = Date.parse(btn.getAttribute("data-release-at") || "");
   return Number.isFinite(own) ? own : LAUNCH_AT;
 }
@@ -180,21 +184,22 @@ function isExternalStore(href) {
 }
 
 // iOS / Apple App Store: aguardando a aprovação da Apple. O iOS não abre automaticamente
-// em 2027-01-01T03:00:00Z e continua em "Coming soon" com a lista de espera.
-// Para ativar depois da aprovação: mude IOS_APP_STORE_ENABLED para true e atualize o cache de js/main.js.
-// A partir do lançamento global (ou imediatamente, se ele já passou), o botão abre esta URL.
+// e continua em "Coming soon!" com a lista de espera.
+// Para ativar depois da aprovação: mude IOS_APP_STORE_ENABLED para true, atualize o cache de js/main.js
+// e libere a loja "ios" no Worker (MYS-143). O botão abre esta URL quando as duas condições valem.
 const IOS_APP_STORE_URL = "https://apps.apple.com/app/id6829056214";
 const IOS_APP_STORE_ENABLED = false;
 
 const iosDisabled = (btn) => btn.getAttribute("data-platform") === "ios" && !IOS_APP_STORE_ENABLED;
 
-// MYS-140: Google Play, Microsoft Store and RuStore publish some time after the release instant, so their
-// badges open only when the instant has passed AND the tecnotarot-downloads Worker reports the store as
-// released. macOS (and iOS, once enabled) opens by the clock, unless the Worker reports a manual hold.
-const GATED_STORES = ["android", "windows", "rustore"];
+// MYS-140 / MYS-143: Android, Windows, RuStore and iOS badges open only when their instant has passed AND the
+// tecnotarot-downloads Worker reports the store as released. Held, pending or unknown (no answer) never opens.
+// Correction (Alexandre, 31/12 00:59): the macOS badge is the only one that opens by the clock, unless its store
+// is "held". An unknown macOS state (no answer yet) does not open.
 const STORE_STATES_URL = "https://downloads.tecnotarot.com/api/public-totals";
 const STORE_POLL_MS = 60000;
 let storeStates = {}; // store -> "pending" | "released" | "held"; the last good answer is kept on failure
+let storeReleaseAt = {}; // store -> ISO instant set in the Worker (MYS-143); empty until the first good answer
 
 function storeOf(btn) {
   const platform = btn.getAttribute("data-platform");
@@ -205,14 +210,24 @@ function storeOf(btn) {
 function isReleased(btn, now) {
   if (now < buttonReleaseAt(btn)) return false;
   const store = storeOf(btn);
-  return GATED_STORES.includes(store) ? storeStates[store] === "released" : storeStates[store] !== "held";
+  const state = storeStates[store];
+  if (store === "macos") return state === "pending" || state === "released";
+  return state === "released";
+}
+
+// MYS-143: the site is launched from LAUNCH_AT on, once at least one badge of the page is open.
+function isLaunched(now) {
+  return now >= LAUNCH_AT && Array.from(document.querySelectorAll(".dl-platform[data-platform]"))
+    .some((btn) => !iosDisabled(btn) && isReleased(btn, now));
 }
 
 async function fetchStoreStates() {
   try {
     const res = await window.fetch(STORE_STATES_URL, { cache: "no-store" });
     const data = res.ok ? await res.json() : null;
-    return data && data.storeStates && typeof data.storeStates === "object" ? data.storeStates : null;
+    if (!data || !data.storeStates || typeof data.storeStates !== "object") return null;
+    const at = data.storeReleaseAt && typeof data.storeReleaseAt === "object" ? data.storeReleaseAt : {};
+    return { states: data.storeStates, releaseAt: at };
   } catch {
     return null;
   }
@@ -220,7 +235,7 @@ async function fetchStoreStates() {
 
 function applyLaunchMode() {
   const now = Date.now();
-  const before = now < LAUNCH_AT;
+  const before = !isLaunched(now);
   document.documentElement.classList.toggle("is-before-launch", before);
   document.documentElement.classList.toggle("is-launched", !before);
   document.querySelectorAll(".dl-platform[data-platform]").forEach((btn) => {
@@ -280,7 +295,8 @@ function watchLaunch() {
     const states = await fetchStoreStates();
     if (!states || request < lastAnswer) return; // failed, or a newer answer already arrived
     lastAnswer = request;
-    storeStates = states;
+    storeStates = states.states;
+    storeReleaseAt = states.releaseAt;
     check();
   };
 
@@ -358,7 +374,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     // The pages ship with data-status="coming-soon"; the launch gate (setReleaseStatus) switches
-    // badges that have a release link to "available-now" at LAUNCH_AT.
+    // badges that have a release link to "available-now" when their store is released.
     // MYS-105c: 12 sparkles (3 aquamarine, 3 blue, 3 green, 3 gold) that move to a new spot on the
     // tight perimeter of the status text whenever their cycle ends while invisible.
     const sparkleTones = ["aqua", "blue", "green", "yellow", "aqua", "green", "blue", "aqua", "yellow", "green", "yellow", "blue"];
@@ -449,7 +465,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (!status) return;
         const available = btn.dataset.status === "available-now";
         const key = available ? "hero.availableNow" : pendingDownloadKey(btn);
-        const fallback = available ? "Available Now!" : key === "hero.releaseJanuary1" ? "Release on January 1st!" : key === "hero.comingJanuary2027" ? "Coming in January 2027" : "Coming soon";
+        const fallback = available ? "Available Now!" : key === "hero.comingSoon" ? "Coming soon" : "Coming soon!";
         const value = tr(key, fallback);
         status.classList.toggle("is-available-now", available);
         status.setAttribute("data-i18n", key);
@@ -861,14 +877,14 @@ function scrollToDownloadPanel() {
   if (first) setTimeout(() => first.focus({ preventScroll: true }), reduce ? 0 : 450);
 }
 
-// B2 (until launch on January 1st, 2027): store badges, the final banner and the
+// B2 (until launch): store badges, the final banner and the
 // post-draw button link to #waitlist. A click opens the email signup panel and
 // focuses the email field (js/waitlist.js exposes window.TecnoWaitlist.open).
 document.addEventListener("click", (e) => {
   const link = e.target instanceof Element ? e.target.closest('a[data-open-waitlist][href="#waitlist"]') : null;
   if (!link) return;
   // After launch, a store badge that still has the waitlist link is not published yet: it opens the signup.
-  if (Date.now() >= LAUNCH_AT && link.id === "daily-download-cta") {
+  if (link.id === "daily-download-cta" && isLaunched(Date.now())) {
     e.preventDefault();
     scrollToDownloadPanel();
     return;
@@ -879,9 +895,9 @@ document.addEventListener("click", (e) => {
   scrollToSignup();
 });
 
-// From launch day, the post-draw call scrolls to the download panel.
+// From the launch on, the post-draw call scrolls to the download panel.
 document.addEventListener("click", (e) => {
-  if (Date.now() < LAUNCH_AT) return;
+  if (!isLaunched(Date.now())) return;
   const link = e.target instanceof Element ? e.target.closest("#daily-download-cta") : null;
   if (!link || link.hasAttribute("data-open-waitlist")) return;
   const href = link.getAttribute("href") || "";

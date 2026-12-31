@@ -90,8 +90,8 @@ function pageParts(code) {
 
 const flush = () => new Promise((r) => setImmediate(r));
 
-// The Worker already reports RuStore as released, unless a test says otherwise.
-async function load({ now, code = "en", states = { rustore: "released" } }) {
+// The Worker already reports RuStore and macOS as released, unless a test says otherwise.
+async function load({ now, code = "en", states = { rustore: "released", macos: "released" } }) {
   const worker = { states };
   const requests = [];
   mock.timers.reset();
@@ -186,7 +186,7 @@ test("only the Android badge of /ru/ carries the Moscow release time and the RuS
 test("/ru/ at 2026-12-31T20:59:59Z: Android / RuStore still locked on the waitlist, coming soon in Russian", async () => {
   const site = await load({ now: MOSCOW_BEFORE, code: "ru" });
   assertLockedSite(site, "ru");
-  assert.equal(dict("ru").hero.releaseJanuary1, "Выпуск 1 января!");
+  assert.equal(dict("ru").hero.releaseJanuary1, "Скоро!");
   assert.equal(site.click(site.badge("android")), "#waitlist");
   for (const code of ["en", "pt-BR"]) assertLockedSite(await load({ now: MOSCOW_BEFORE, code }), code);
 });

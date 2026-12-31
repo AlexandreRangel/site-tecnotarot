@@ -32,7 +32,7 @@
     "badgeFree": "無料アプリ",
     "badgeNoAds": "広告なし",
     "badgeNoSub": "サブスクなし",
-    "dlPanelTitle": "アプリのダウンロード（近日公開、2027年1月）",
+    "dlPanelTitle": "アプリのダウンロード（近日公開）",
     "dlTip_ios": "App Store からダウンロード",
     "dlTip_android": "Google PlayからAndroidに公式インストールできます。",
     "dlTip_androidRuStore": "Android向けのロシアの公式アプリストアです。",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "Windows版のダウンロードについて詳しく見る",
     "directDownload": "直接ダウンロード",
     "comingSoon": "近日公開",
-    "releaseJanuary1": "1月1日リリース！",
-    "comingJanuary2027": "2027年1月登場予定",
+    "releaseJanuary1": "近日公開！",
+    "comingJanuary2027": "近日公開！",
     "availableNow": "今すぐ利用できます！",
     "downloadCount": {
       "one": "{n}件のダウンロード",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "専用の3Dパララックスと終わりのないアンビエントサウンドトラックを備えた、78枚のオリジナル世界。",
     "tierUpcoming": "最初の追加デッキ",
     "tierUpcomingSub": "それぞれのアートと音楽を備えた、78枚揃いのデッキ。iOS、Android、macOS、Windows対応アプリ内で購入できます。",
-    "chineseRelease": "2027年1月1日",
+    "chineseRelease": "近日公開",
     "cardsCount": "78枚",
     "previewPlay": "音楽を試聴",
     "previewPause": "プレビューを一時停止",
@@ -166,7 +166,7 @@
         "body": "アプリ内で買い切りの新しいデッキを追加できます。"
       }
     ],
-    "comingSoonBanner": "2027年1月1日、Mac版、Windows版、Android版を公開。\niOS版は2027年1月に登場予定。",
+    "comingSoonBanner": "Mac版、Windows版、Android版、iOS版を近日公開。",
     "algorithmTitle": "専用のカード選択アルゴリズム",
     "algorithmText": "今この瞬間とつながるドロー。Tecno Tarotの専用アルゴリズムは、生年月日、月の満ち欠け、正確な時刻、端末のジャイロスコープなどの情報を組み合わせ、すべて端末内で処理します。"
   },
@@ -216,7 +216,7 @@
     "langLabel": "メールの言語",
     "submit": "リストに登録",
     "sending": "送信中...",
-    "consent": "2027年1月1日の公開通知と、新しいTecno Tarotデッキの情報をお送りします。スパムはありません。ワンクリックで配信停止できます。",
+    "consent": "公開通知と、新しいTecno Tarotデッキの情報をお送りします。スパムはありません。ワンクリックで配信停止できます。",
     "success": "登録完了！ご登録が確定しました。",
     "invalidEmail": "有効なメールアドレスを入力してください。"
   },

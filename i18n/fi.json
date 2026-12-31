@@ -32,7 +32,7 @@
     "badgeFree": "Ilmainen sovellus",
     "badgeNoAds": "Ei mainoksia",
     "badgeNoSub": "Ei tilausta",
-    "dlPanelTitle": "Sovelluksen lataukset (Tulossa pian, tammikuu 2027)",
+    "dlPanelTitle": "Sovelluksen lataukset (Tulossa pian)",
     "dlTip_ios": "Lataa App Storesta",
     "dlTip_android": "Virallinen Android-asennus Google Playn kautta.",
     "dlTip_androidRuStore": "Venäjän virallinen Android-sovelluskauppa.",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "Lisätietoja latauksesta alustalle Windows",
     "directDownload": "Suora lataus",
     "comingSoon": "Tulossa pian",
-    "releaseJanuary1": "Julkaisu 1. tammikuuta!",
-    "comingJanuary2027": "Tulossa tammikuussa 2027",
+    "releaseJanuary1": "Tulossa pian!",
+    "comingJanuary2027": "Tulossa pian!",
     "availableNow": "Saatavilla nyt!",
     "downloadCount": {
       "one": "{n} lataus",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "Alkuperäisiä 78 kortin maailmoja omalla 3D-parallaksilla ja loputtomalla ambient-ääniraidalla.",
     "tierUpcoming": "Ensimmäinen lisäpakka",
     "tierUpcomingSub": "Täydet 78 kortin pakat, joissa jokaisessa on oma taiteensa ja musiikkinsa, ovat ostettavissa iOS-, Android-, macOS- ja Windows-sovelluksessa.",
-    "chineseRelease": "1. tammikuuta 2027",
+    "chineseRelease": "Tulossa pian",
     "cardsCount": "78 korttia",
     "previewPlay": "Kuuntele musiikkinäyte",
     "previewPause": "Keskeytä näyte",
@@ -166,7 +166,7 @@
         "body": "Lisää uusia pakkoja kertamaksulla suoraan sovelluksessa."
       }
     ],
-    "comingSoonBanner": "Macille, Windowsille ja Androidille 1. tammikuuta 2027.\niOS tulossa tammikuussa 2027.",
+    "comingSoonBanner": "Tulossa pian Macille, Windowsille, Androidille ja iOS:lle.",
     "algorithmTitle": "Eksklusiivinen korttivalinta-algoritmi",
     "algorithmText": "Nosto, joka liittyy hetkeesi. Tecno Tarotin oma algoritmi yhdistää signaaleja, kuten syntymäaikasi, kuun vaiheen, tarkan ajan ja puhelimen gyroskoopin. Kaikki käsitellään laitteellasi."
   },
@@ -216,7 +216,7 @@
     "langLabel": "Sähköpostin kieli",
     "submit": "Liity listalle",
     "sending": "Lähetetään...",
-    "consent": "Saat ilmoituksen 1. tammikuuta julkaisusta ja uutisia uusista Tecno Tarot -pakoista. Ei roskapostia, peruutus yhdellä klikkauksella.",
+    "consent": "Saat ilmoituksen julkaisusta ja uutisia uusista Tecno Tarot -pakoista. Ei roskapostia, peruutus yhdellä klikkauksella.",
     "success": "Olet mukana! Tilauksesi on vahvistettu.",
     "invalidEmail": "Anna kelvollinen sähköpostiosoite."
   },

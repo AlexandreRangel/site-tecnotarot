@@ -267,7 +267,7 @@ function renderForLang(lang) {
     }
   );
 
-  // 6b. Download status, controlled by data-status on the anchor. MYS-140: Android has the same date as macOS and Windows.
+  // 6b. Download status, controlled by data-status on the anchor. MYS-143: both pending keys read "Coming soon!".
   html = html.replace(/<a\b[^>]*\bclass="dl-platform"[^>]*>[\s\S]*?<\/a>/g, (block) => {
     const open = block.slice(0, block.indexOf(">") + 1);
     const available = /\bdata-status="available-now"/.test(open);
@@ -285,7 +285,7 @@ function renderForLang(lang) {
     html = html.replace(/<a\b[^>]*\bclass="dl-platform"[^>]*>[\s\S]*?<\/a>/g, (block) => {
       const open = block.slice(0, block.indexOf(">") + 1);
       if (!/\bdata-platform="android"/.test(open)) return block;
-      // MYS-122: the Russian Android / RuStore badge opens at Moscow New Year, 6 h before LAUNCH_AT.
+      // MYS-122: the Russian Android / RuStore badge has its own instant. MYS-143: it also needs the store "released".
       let nextOpen = open.replace(/\s+data-release-(at|href)="[^"]*"/g, "").replace(/\s+data-status="[^"]*"/, "");
       nextOpen = nextOpen.replace(/>$/, ' data-store="rustore" data-release-at="2026-12-31T21:00:00Z" data-release-href="https://www.rustore.ru/catalog/app/org.quasecinema.tarot" data-status="coming-soon">');
       return (nextOpen + block.slice(open.length)).replace(

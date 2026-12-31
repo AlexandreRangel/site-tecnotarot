@@ -32,7 +32,7 @@
     "badgeFree": "फ्री ऐप",
     "badgeNoAds": "कोई विज्ञापन नहीं",
     "badgeNoSub": "कोई सदस्यता नहीं",
-    "dlPanelTitle": "ऐप डाउनलोड (जल्द आ रहा है, जनवरी 2027)",
+    "dlPanelTitle": "ऐप डाउनलोड (जल्द आ रहा है)",
     "dlTip_ios": "App Store पर डाउनलोड करें",
     "dlTip_android": "Google Play के ज़रिए Android के लिए आधिकारिक इंस्टॉलेशन।",
     "dlTip_androidRuStore": "Android के लिए रूस का आधिकारिक ऐप स्टोर।",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "Windows के डाउनलोड के बारे में अधिक जानकारी",
     "directDownload": "सीधा डाउनलोड",
     "comingSoon": "जल्द आ रहा है",
-    "releaseJanuary1": "1 जनवरी को रिलीज़!",
-    "comingJanuary2027": "जनवरी 2027 में आ रहा है",
+    "releaseJanuary1": "जल्द आ रहा है!",
+    "comingJanuary2027": "जल्द आ रहा है!",
     "availableNow": "अब उपलब्ध है!",
     "downloadCount": {
       "one": "{n} डाउनलोड",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "मौलिक 78-कार्ड दुनियाएँ, समर्पित 3D पैरालैक्स और अनंत एम्बिएंट साउंडट्रैक के साथ।",
     "tierUpcoming": "पहला अतिरिक्त डेक",
     "tierUpcomingSub": "78 कार्ड के पूरे डेक, हर एक की अपनी कला और संगीत के साथ, iOS, Android, macOS और Windows के लिए ऐप के भीतर खरीदे जा सकते हैं।",
-    "chineseRelease": "1 जनवरी 2027",
+    "chineseRelease": "जल्द आ रहा है",
     "cardsCount": "78 कार्ड",
     "previewPlay": "संगीत सुनें",
     "previewPause": "प्रीव्यू रोकें",
@@ -166,7 +166,7 @@
         "body": "ऐप में ही एकमुश्त खरीद से नए डेक जोड़ें।"
       }
     ],
-    "comingSoonBanner": "Mac, Windows और Android के लिए 1 जनवरी 2027 को।\niOS पर जनवरी 2027 में।",
+    "comingSoonBanner": "Mac, Windows, Android और iOS के लिए जल्द आ रहा है।",
     "algorithmTitle": "विशेष कार्ड चयन एल्गोरिद्म",
     "algorithmText": "आपके पल से जुड़ा एक ड्रॉ। Tecno Tarot का विशेष एल्गोरिद्म आपकी जन्म तिथि, चंद्र चरण, सटीक समय और फोन के जायरोस्कोप जैसी जानकारियों को जोड़ता है। सब कुछ आपके डिवाइस पर ही प्रोसेस होता है।"
   },
@@ -216,7 +216,7 @@
     "langLabel": "ईमेल भाषा",
     "submit": "सूची में शामिल हों",
     "sending": "भेजा जा रहा है...",
-    "consent": "1 जनवरी के लॉन्च की सूचना और नए Tecno Tarot डेक के अपडेट पाएँ। कोई स्पैम नहीं, 1 क्लिक में सदस्यता रद्द।",
+    "consent": "लॉन्च की सूचना और नए Tecno Tarot डेक के अपडेट पाएँ। कोई स्पैम नहीं, 1 क्लिक में सदस्यता रद्द।",
     "success": "हो गया! आपके पंजीकरण की पुष्टि हो गई है।",
     "invalidEmail": "कृपया मान्य ईमेल पता दर्ज करें।"
   },

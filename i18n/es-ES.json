@@ -32,7 +32,7 @@
     "badgeFree": "Aplicación gratis",
     "badgeNoAds": "Sin anuncios",
     "badgeNoSub": "Sin suscripción",
-    "dlPanelTitle": "Descarga la aplicación (Próximamente, enero de 2027)",
+    "dlPanelTitle": "Descarga la aplicación (Próximamente)",
     "dlTip_ios": "Descargar en el App Store",
     "dlTip_android": "Instalación oficial para Android desde Google Play.",
     "dlTip_androidRuStore": "Tienda oficial rusa de aplicaciones para Android.",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "Más información sobre la descarga para Windows",
     "directDownload": "Descarga directa",
     "comingSoon": "Próximamente",
-    "releaseJanuary1": "¡Lanzamiento el 1 de enero!",
-    "comingJanuary2027": "Llega en enero de 2027",
+    "releaseJanuary1": "¡Próximamente!",
+    "comingJanuary2027": "¡Próximamente!",
     "availableNow": "¡Ya disponible!",
     "downloadCount": {
       "one": "{n} descarga",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "Mundos originales de 78 cartas, cada uno con su paralaje 3D y su banda sonora infinita.",
     "tierUpcoming": "Primera baraja adicional",
     "tierUpcomingSub": "Barajas completas de 78 cartas, cada una con arte y música propios, que puedes comprar dentro de la aplicación para iOS, Android, macOS y Windows.",
-    "chineseRelease": "1 de enero de 2027",
+    "chineseRelease": "Próximamente",
     "cardsCount": "78 cartas",
     "previewPlay": "Escuchar muestra",
     "previewPause": "Pausar muestra",
@@ -166,7 +166,7 @@
         "body": "Nuevas barajas que se pagan una sola vez, directamente en la aplicación."
       }
     ],
-    "comingSoonBanner": "El 1 de enero de 2027 para Mac, Windows y Android.\niOS llega en enero de 2027.",
+    "comingSoonBanner": "Próximamente para Mac, Windows, Android y iOS.",
     "algorithmTitle": "Algoritmo exclusivo para elegir las cartas",
     "algorithmText": "Un sorteo ligado a tu momento. El algoritmo exclusivo de Tecno Tarot combina datos como tu fecha de nacimiento, la fase lunar, la hora exacta y el giroscopio del móvil. Todo se procesa en tu dispositivo."
   },
@@ -216,7 +216,7 @@
     "langLabel": "Idioma de los correos",
     "submit": "Apuntarme a la lista",
     "sending": "Enviando...",
-    "consent": "Recibe el aviso del 1 de enero y las novedades cuando salgan nuevas barajas de Tecno Tarot. Sin spam, te das de baja con un clic.",
+    "consent": "Recibe el aviso del lanzamiento y las novedades cuando salgan nuevas barajas de Tecno Tarot. Sin spam, te das de baja con un clic.",
     "success": "¡Hecho! Ya estás en la lista.",
     "invalidEmail": "Introduce una dirección de correo electrónico válida."
   },

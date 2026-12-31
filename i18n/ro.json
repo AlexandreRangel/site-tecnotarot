@@ -32,7 +32,7 @@
     "badgeFree": "Aplicație gratuită",
     "badgeNoAds": "Fără reclame",
     "badgeNoSub": "Fără abonament",
-    "dlPanelTitle": "Descărcări ale aplicației (În curând, ianuarie 2027)",
+    "dlPanelTitle": "Descărcări ale aplicației (În curând)",
     "dlTip_ios": "Descărcați de pe App Store",
     "dlTip_android": "Instalare oficială pentru Android prin Google Play.",
     "dlTip_androidRuStore": "Magazin oficial rusesc de aplicații pentru Android.",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "Mai multe informații despre descărcarea pentru Windows",
     "directDownload": "Descărcare directă",
     "comingSoon": "În curând",
-    "releaseJanuary1": "Lansare pe 1 ianuarie!",
-    "comingJanuary2027": "Vine în ianuarie 2027",
+    "releaseJanuary1": "În curând!",
+    "comingJanuary2027": "În curând!",
     "availableNow": "Disponibil acum!",
     "downloadCount": {
       "one": "{n} descărcare",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "Lumi originale de 78 de cărți, cu paralaxă 3D și coloane sonore ambientale dedicate.",
     "tierUpcoming": "Primul set suplimentar",
     "tierUpcomingSub": "Seturi complete de 78 de cărți, fiecare cu artă și muzică proprii, disponibile pentru cumpărare în aplicația pentru iOS, Android, macOS și Windows.",
-    "chineseRelease": "1 ianuarie 2027",
+    "chineseRelease": "În curând",
     "cardsCount": "78 de cărți",
     "previewPlay": "Ascultă previzualizarea",
     "previewPause": "Pune pe pauză previzualizarea",
@@ -166,7 +166,7 @@
         "body": "Adaugă seturi noi cu o achiziție unică, direct din aplicație."
       }
     ],
-    "comingSoonBanner": "1 ianuarie 2027 pentru Mac, Windows și Android.\niOS vine în ianuarie 2027.",
+    "comingSoonBanner": "În curând pentru Mac, Windows, Android și iOS.",
     "algorithmTitle": "Algoritm exclusiv de selecție a cărților",
     "algorithmText": "O extragere legată de momentul tău. Algoritmul exclusiv Tecno Tarot combină semnale precum data nașterii, faza lunii, ora exactă și giroscopul telefonului. Totul este procesat pe dispozitivul tău."
   },
@@ -216,7 +216,7 @@
     "langLabel": "Limba e-mailului",
     "submit": "Înscrie-mă pe listă",
     "sending": "Se trimite...",
-    "consent": "Primește notificarea lansării din 1 ianuarie și noutăți când apar seturi noi Tecno Tarot. Fără spam, dezabonare cu un singur clic.",
+    "consent": "Primește notificarea lansării și noutăți când apar seturi noi Tecno Tarot. Fără spam, dezabonare cu un singur clic.",
     "success": "Ești pe listă! Înscrierea ta a fost confirmată.",
     "invalidEmail": "Te rugăm să introduci o adresă de e-mail validă."
   },

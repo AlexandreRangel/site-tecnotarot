@@ -52,7 +52,7 @@
     });
   }
 
-  // Public hook (B2, until launch on January 1st, 2027): store badges, the final
+  // Public hook (B2, until launch): store badges, the final
   // banner and the post-draw button link to #waitlist and open this panel.
   window.TecnoWaitlist = {
     open: function (focusEmail) {
@@ -82,7 +82,7 @@
 
   function loadDict(code) {
     if (dictCache[code]) return Promise.resolve(dictCache[code]);
-    return fetchJson("/i18n/" + encodeURIComponent(code) + ".json?v=20261230-mys134")
+    return fetchJson("/i18n/" + encodeURIComponent(code) + ".json?v=20261231-mys143")
       .then(function (d) { dictCache[code] = d || {}; return dictCache[code]; })
       .catch(function () { dictCache[code] = {}; return dictCache[code]; });
   }

@@ -3,7 +3,20 @@
 Delivers the macOS Direct installer and publishes download-only counters. Separate from the `tecnotarot-direct` Worker (checkout, licences, paid decks). One self-contained file, `worker.js`; no build step.
 
 - Primary: `https://downloads.tecnotarot.com` · Fallback: `https://tecnotarot-downloads.rangel-ce2.workers.dev`
-- Release: `2027-01-01T03:00:00Z` (01/01/2027 00:00 BRT), fixed in code.
+- Release instant: `2027-01-01T03:00:00Z` (`RELEASE_AT`), fixed in code. It is only the earliest moment: nothing opens by the clock.
+
+## Launch hold (MYS-143, 31/12/2026)
+
+The launch is on hold in every store until build 4507 is approved. All five store states are `held`, and no date is announced. Correction by Alexandre (31/12/2026 00:59 BRT): macOS Direct is the only one that opens by the clock; it opens when its instant has passed and `macos` is not `held`. The other stores need `released`.
+
+| What | Opens when | Otherwise |
+| --- | --- | --- |
+| `/macos`, `/download/macos` without a preview token | macos instant passed AND `macos` not `held` | `403`, "Coming soon" |
+| `POST /api/rustore/first-open` | `rustore` | `403 {"error":"not_released"}` |
+| `released`, `platforms` and `total` in `public-totals` | from `RELEASE_AT` on with at least one store `released`, or macOS Direct open | `false` and zeros |
+| Badges of the site | macOS: instant passed and not `held`; others: instant passed and `released` | "Coming soon!" and the waitlist |
+
+For `/macos`, an unreadable D1 counts as closed; a missing table or row means `pending`, which opens by the clock. For `first-open`, anything other than `released` stays closed. The instant of a store can be changed without a deploy with `{"store":"macos","action":"schedule","releaseAt":"<ISO UTC or null>"}` (column `release_at_utc`, migration 0005); `public-totals` returns `storeReleaseAt`. The 4507 DMG still needs a deploy, because key, size and SHA-256 are fixed in `worker.js`. Automatic checks only act on `pending` stores, so they never undo a hold. **Do not `reset` a store during the hold**: `windows` and `rustore` would go back to `pending` and could be released automatically. Once the instants have passed, `release` opens that store right away (`public-totals` is cached for up to 60 seconds).
 
 ## Deploy
 
@@ -31,13 +44,13 @@ All responses are JSON with `Cache-Control: no-store` unless noted. Errors are `
 
 ### `GET|HEAD /macos` and `/download/macos`
 
-Before release, without a valid preview token: `403`
+Before the macos `releaseAt`, or while the `macos` store is `held`, without a valid preview token: `403`
 
 ```json
-{"available":false,"releaseAt":"2027-01-01T03:00:00Z","message":"Available January 1st, 2027 at 00:00 BRT"}
+{"available":false,"releaseAt":"2027-01-01T03:00:00Z","message":"Coming soon"}
 ```
 
-After release (or with `X-Preview-Token: <PREVIEW_TOKEN or ADMIN_TOKEN>`): the DMG, streamed, with `200`, `206` or `416`; `Content-Type: application/x-apple-diskimage`, `Content-Disposition: attachment; filename="TecnoTarot-1.0.0-4506.dmg"`, `ETag`, `Accept-Ranges: bytes`, `X-Content-SHA256`. Single ranges, suffix ranges and `If-Range` are supported; multiple or malformed ranges are ignored (full file). `503 {"error":"file_unavailable"}` if the object is missing or has the wrong size.
+From the macos `releaseAt` on while the `macos` store is not `held` (or at any time with `X-Preview-Token: <PREVIEW_TOKEN or ADMIN_TOKEN>`): the DMG, streamed, with `200`, `206` or `416`; `Content-Type: application/x-apple-diskimage`, `Content-Disposition: attachment; filename="TecnoTarot-1.0.0-4506.dmg"`, `ETag`, `Accept-Ranges: bytes`, `X-Content-SHA256`. Single ranges, suffix ranges and `If-Range` are supported; multiple or malformed ranges are ignored (full file). `503 {"error":"file_unavailable"}` if the object is missing or has the wrong size.
 
 Optional query parameters, recorded with the event: `lang` or `locale`, `utm_source`, `utm_medium`, `utm_campaign`.
 
@@ -51,7 +64,7 @@ CORS: `https://tecnotarot.com`, `https://www.tecnotarot.com`. `Cache-Control: pu
 {"platforms":{"ios":0,"android":0,"macos":0,"windows":0},"total":0,"releaseAt":"2027-01-01T03:00:00Z","released":false,"updatedAt":null,"stores":{"android":false,"windows":false,"rustore":false,"ios":false,"macos":false},"storeStates":{"android":"pending","windows":"pending","rustore":"pending","ios":"pending","macos":"pending"}}
 ```
 
-`stores` is `true` when the store state is `released`; `storeStates` is `pending`, `released` or `held` (see `/api/store-release`). They do not depend on the release instant: a store released by hand before it is already `true` here, and the site waits for the instant by itself. Before release all counts and `total` are published as `0`, whatever is stored. `updatedAt` is the last accepted POST (`null` if none). After release `macos = max(posted macos, D1 macOS Direct count)`, never a sum.
+`stores` is `true` when the store state is `released`; `storeStates` is `pending`, `released` or `held` (see `/api/store-release`). They do not depend on the release instant: a store released by hand before it is already `true` here, and the site waits for the instant by itself. The top-level `released` is `true` from `releaseAt` on with at least one store `released`, or when macOS Direct is open by the clock (instant passed, `macos` not `held`); until then all counts and `total` are published as `0`, whatever is stored. `updatedAt` is the last accepted POST (`null` if none). After release `macos = max(posted macos, D1 macOS Direct count)`, never a sum.
 
 ### `POST /api/public-totals`
 
@@ -74,7 +87,7 @@ Success: `200`
 
 ### `POST /api/rustore/first-open` (called by the RuStore app)
 
-Header `X-Tecno-Tarot: first-open`, no body. `204` when counted, `403 {"error":"not_released"}` before the RuStore launch (`2026-12-31T21:00:00Z`, 31/12/2026 18:00 BRT; the general `RELEASE_AT` is unchanged), `400` without the header, `429` over the limit. Adds 1 to the BRT day in `rustore_first_opens`; nothing else about the request is stored.
+Header `X-Tecno-Tarot: first-open`, no body. `204` when counted, `403 {"error":"not_released"}` before the RuStore instant (`2026-12-31T21:00:00Z`; the general `RELEASE_AT` is unchanged) or while the `rustore` store is not `released` (the app tries again on a later launch), `400` without the header, `429` over the limit. Adds 1 to the BRT day in `rustore_first_opens`; nothing else about the request is stored.
 
 ### `GET /api/rustore/installs`
 
@@ -98,12 +111,12 @@ Anonymous press kit download count per language, PDF and ZIP apart, since 30/12/
 | `windows` (Microsoft Store) | `2027-01-01T03:00:00Z` | Yes: product `9NRX3ZPSVCS2` in the public catalog |
 | `rustore` | `2026-12-31T21:00:00Z` | Yes: app page answers 200 and contains the app id |
 | `ios` | `2027-01-01T03:00:00Z` | No. The badge is disabled on the site. |
-| `macos` | `2027-01-01T03:00:00Z` | No. The site opens it by the clock, unless it is `held`. |
+| `macos` | `2027-01-01T03:00:00Z` | No, manual only. Gates the badge and the `/macos` download. |
 
 POST body, exactly these fields: `{"store":"android","action":"release"}`
 
 - `release`: `released`, and it stays released. Accepted before the instant, but the site still waits for it.
-- `hold`: `held`, even if it was released (emergencies). Never released automatically. `hold` on `macos` closes the badge on the site, not the `/macos` download.
+- `hold`: `held`, even if it was released (emergencies). Never released automatically. `hold` on `macos` closes the badge on the site and the `/macos` download, except with a preview token.
 - `reset`: back to `pending`; automatic checks may release it again.
 
 ```bash
@@ -155,7 +168,7 @@ Top-level `downloads` and `total` are both the **all-time macOS Direct download 
 }
 ```
 
-`publicTotals` is not gated by the release date.
+The counts in `publicTotals` are not gated; its `released` follows the same rule as in `public-totals`.
 
 ## Backup
 

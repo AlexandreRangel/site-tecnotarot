@@ -32,7 +32,7 @@
     "badgeFree": "تطبيق مجاني",
     "badgeNoAds": "بلا إعلانات",
     "badgeNoSub": "بلا اشتراك",
-    "dlPanelTitle": "تنزيلات التطبيق (قريبًا، يناير 2027)",
+    "dlPanelTitle": "تنزيلات التطبيق (قريبًا)",
     "dlTip_ios": "تنزيل من App Store",
     "dlTip_android": "تثبيت رسمي لنظام Android عبر Google Play.",
     "dlTip_androidRuStore": "متجر التطبيقات الروسي الرسمي لنظام Android.",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "مزيد من المعلومات حول التنزيل لنظام Windows",
     "directDownload": "تنزيل مباشر",
     "comingSoon": "قريبًا",
-    "releaseJanuary1": "الإطلاق في 1 يناير!",
-    "comingJanuary2027": "قريبًا في يناير 2027",
+    "releaseJanuary1": "قريبًا!",
+    "comingJanuary2027": "قريبًا!",
     "availableNow": "متاح الآن!",
     "downloadCount": {
       "one": "تنزيل واحد",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "عوالم أصلية من 78 بطاقة مع بارالاكس ثلاثي الأبعاد وموسيقى محيطية متغيرة بلا نهاية.",
     "tierUpcoming": "أول مجموعة إضافية",
     "tierUpcomingSub": "مجموعات كاملة من 78 بطاقة، لكل منها فنها وموسيقاها الخاصة، متاحة للشراء داخل التطبيق على iOS وAndroid وmacOS وWindows.",
-    "chineseRelease": "1 يناير 2027",
+    "chineseRelease": "قريبًا",
     "cardsCount": "78 بطاقة",
     "previewPlay": "معاينة الموسيقى",
     "previewPause": "إيقاف المعاينة مؤقتًا",
@@ -166,7 +166,7 @@
         "body": "أضف مجموعات جديدة بشراء لمرة واحدة من داخل التطبيق."
       }
     ],
-    "comingSoonBanner": "في 1 يناير 2027 على Mac وWindows وAndroid.\nويصل إلى iOS في يناير 2027.",
+    "comingSoonBanner": "قريبًا على Mac وWindows وAndroid وiOS.",
     "algorithmTitle": "خوارزمية حصرية لاختيار البطاقات",
     "algorithmText": "سحب مرتبط بلحظتك. تجمع خوارزمية Tecno Tarot الحصرية إشارات مثل تاريخ ميلادك، طور القمر، الوقت الدقيق وجيروسكوب الهاتف. كل شيء يُعالج على جهازك."
   },
@@ -216,7 +216,7 @@
     "langLabel": "لغة الرسائل",
     "submit": "انضم إلى القائمة",
     "sending": "جارٍ الإرسال...",
-    "consent": "تلقَّ تنبيه الإطلاق في 1 يناير وأخبار المجموعات الجديدة من Tecno Tarot عند توفرها. بلا رسائل مزعجة، وإلغاء الاشتراك بنقرة واحدة.",
+    "consent": "تلقَّ تنبيه الإطلاق وأخبار المجموعات الجديدة من Tecno Tarot عند توفرها. بلا رسائل مزعجة، وإلغاء الاشتراك بنقرة واحدة.",
     "success": "تم! تم تأكيد اشتراكك.",
     "invalidEmail": "يرجى إدخال بريد إلكتروني صالح."
   },

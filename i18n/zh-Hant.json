@@ -32,7 +32,7 @@
     "badgeFree": "免費 App",
     "badgeNoAds": "無廣告",
     "badgeNoSub": "免訂閱",
-    "dlPanelTitle": "應用程式下載（即將推出，2027 年 1 月）",
+    "dlPanelTitle": "應用程式下載（即將推出）",
     "dlTip_ios": "從 App Store 下載",
     "dlTip_android": "透過 Google Play 進行官方 Android 安裝。",
     "dlTip_androidRuStore": "適用於 Android 的俄羅斯官方應用程式商店。",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "有關 Windows 下載的更多資訊",
     "directDownload": "直接下載",
     "comingSoon": "即將推出",
-    "releaseJanuary1": "1月1日發布！",
-    "comingJanuary2027": "2027年1月推出",
+    "releaseJanuary1": "即將推出！",
+    "comingJanuary2027": "即將推出！",
     "availableNow": "現已推出！",
     "downloadCount": {
       "one": "{n} 次下載",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "原創 78 張牌世界，專屬 3D 視差與無盡氛圍配樂。",
     "tierUpcoming": "首副額外牌組",
     "tierUpcomingSub": "完整的 78 張牌組，每副皆有自己的畫作與音樂，可在 iOS、Android、macOS 與 Windows 版 App 內購買。",
-    "chineseRelease": "2027 年 1 月 1 日",
+    "chineseRelease": "即將推出",
     "cardsCount": "78 張牌",
     "previewPlay": "試聽音樂",
     "previewPause": "暫停試聽",
@@ -166,7 +166,7 @@
         "body": "在 App 內一次購買，新增牌組。"
       }
     ],
-    "comingSoonBanner": "Mac、Windows 與 Android 版於2027年1月1日發布。\niOS 版將於2027年1月推出。",
+    "comingSoonBanner": "Mac、Windows、Android 與 iOS 版即將推出。",
     "algorithmTitle": "專屬選牌演算法",
     "algorithmText": "與你當下時刻相連的抽牌。Tecno Tarot 的專屬演算法結合出生日期、月相、精確時間與手機陀螺儀等訊號。所有運算皆於您的裝置上完成。"
   },
@@ -216,7 +216,7 @@
     "langLabel": "電子郵件語言",
     "submit": "加入名單",
     "sending": "傳送中...",
-    "consent": "收到 1 月 1 日推出通知，以及 Tecno Tarot 新牌組消息。無垃圾郵件，一鍵取消訂閱。",
+    "consent": "收到推出通知，以及 Tecno Tarot 新牌組消息。無垃圾郵件，一鍵取消訂閱。",
     "success": "已加入！您的訂閱已確認。",
     "invalidEmail": "請輸入有效的電子郵件地址。"
   },

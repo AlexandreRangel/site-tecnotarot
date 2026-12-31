@@ -14,8 +14,8 @@ const page = (code) => read(code === "en" ? "index.html" : `${code.toLowerCase()
 const BEFORE = "2027-01-01T02:59:59Z";
 const LAUNCH = "2027-01-01T03:00:00Z";
 const MACOS = "https://downloads.tecnotarot.com/macos";
-// MYS-140: these badges stay on the waitlist until the Worker reports the store as released
-// (the Worker does not answer here; see launch-status.test.mjs and rustore-moscow.test.mjs).
+// MYS-140 / MYS-143: every badge stays on the waitlist until the Worker reports its store as released
+// (only macOS is released here, unless a test says otherwise; see launch-status.test.mjs and rustore-moscow.test.mjs).
 const releaseLink = (code, platform) => ({
   android: code === "ru" ? "https://www.rustore.ru/catalog/app/org.quasecinema.tarot" : "https://play.google.com/store/apps/details?id=org.quasecinema.tarot",
   windows: "https://apps.microsoft.com/detail/9NRX3ZPSVCS2",
@@ -62,7 +62,8 @@ function links(html) {
 
 const flush = () => new Promise((r) => setImmediate(r));
 
-async function load({ now, code = "en", visibility = "visible" }) {
+// states: what the Worker answers in public-totals "storeStates"; null when it does not answer.
+async function load({ now, code = "en", visibility = "visible", states = { macos: "released" } }) {
   mock.timers.reset();
   mock.timers.enable({ apis: ["Date", "setTimeout"], now: Date.parse(now) });
   const { buttons, cta, macos } = links(page(code));
@@ -77,7 +78,7 @@ async function load({ now, code = "en", visibility = "visible" }) {
   Object.assign(win, {
     setTimeout: (f, d) => setTimeout(f, d),
     clearTimeout: (t) => clearTimeout(t),
-    fetch: async () => ({ ok: false }),
+    fetch: async () => (states ? { ok: true, json: async () => ({ storeStates: { ...states } }) } : { ok: false }),
   });
   vm.runInNewContext(main, {
     window: win, document: doc, Element, Date, Intl, navigator: { userAgent: "Macintosh" },
@@ -133,7 +134,7 @@ test("all 32 pages ship locked, with the release links and the new main.js", () 
     for (const link of [...buttons, cta]) assert.equal(link.getAttribute("href"), "#waitlist", code);
     assert.equal(macos.getAttribute("data-release-href"), MACOS, code);
     for (const b of buttons) assert.equal(b.getAttribute("data-release-href"), releaseLink(code, b.dataset.platform), `${code} ${b.dataset.platform}`);
-    assert.ok(page(code).includes("/js/main.js?v=20261230-mys140"), code);
+    assert.ok(page(code).includes("/js/main.js?v=20261231-mys143"), code);
   }
 });
 
@@ -160,7 +161,26 @@ test("a page left open unlocks exactly at launch, without a reload", async () =>
   mock.timers.tick(74999);
   assertLocked(site);
   mock.timers.tick(1);
+  await flush();
   assertLaunched(site);
+});
+
+test("MYS-143: the clock alone never opens a badge or the post-draw call while held, unknown or with no answer", async () => {
+  const all = (state) => Object.fromEntries(["android", "windows", "rustore", "ios", "macos"].map((s) => [s, state]));
+  for (const { code } of languages) {
+    for (const states of [all("held"), {}, null]) {
+      for (const now of ["2026-12-31T21:00:00Z", LAUNCH, "2027-06-01T00:00:00Z"]) {
+        const site = await load({ now, code, states });
+        assertLocked(site);
+        for (const link of [...site.buttons, site.cta]) assert.equal(site.click(link), "#waitlist", `${code} ${now}`);
+        assertLocked(site);
+      }
+    }
+  }
+  const open = await load({ now: BEFORE, states: all("held") }); // a page left open across the instant
+  mock.timers.tick(3600000);
+  await flush();
+  assertLocked(open);
 });
 
 test("returning to a background tab unlocks it", async () => {
@@ -169,13 +189,17 @@ test("returning to a background tab unlocks it", async () => {
     mock.timers.setTime(Date.parse("2027-01-01T05:00:00Z")); // timers did not run
     assertLocked(site);
     site.emit(site[target], type, {});
+    await flush();
     assertLaunched(site);
   }
 });
 
-test("the first click after launch already follows the macOS link", async () => {
+test("a click after launch follows the macOS link only once the Worker has answered", async () => {
   const site = await load({ now: BEFORE });
   mock.timers.setTime(Date.parse(LAUNCH));
+  assert.equal(site.click(site.macos), "#waitlist"); // the store state is still unknown
+  site.emit(site.win, "focus", {});
+  await flush();
   assert.equal(site.click(site.macos), MACOS);
 });
 

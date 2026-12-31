@@ -32,7 +32,7 @@
     "badgeFree": "Aplikasi gratis",
     "badgeNoAds": "Tanpa iklan",
     "badgeNoSub": "Tanpa langganan",
-    "dlPanelTitle": "Unduhan aplikasi (Segera hadir, Januari 2027)",
+    "dlPanelTitle": "Unduhan aplikasi (Segera hadir)",
     "dlTip_ios": "Download di App Store",
     "dlTip_android": "Instalasi resmi untuk Android melalui Google Play.",
     "dlTip_androidRuStore": "Toko aplikasi resmi Rusia untuk Android.",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "Informasi selengkapnya tentang unduhan untuk Windows",
     "directDownload": "Unduhan langsung",
     "comingSoon": "Segera hadir",
-    "releaseJanuary1": "Rilis 1 Januari!",
-    "comingJanuary2027": "Hadir Januari 2027",
+    "releaseJanuary1": "Segera hadir!",
+    "comingJanuary2027": "Segera hadir!",
     "availableNow": "Tersedia sekarang!",
     "downloadCount": {
       "one": "{n} unduhan",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "Dunia orisinal 78 kartu dengan 3D paralaks dan musik ambient tanpa akhir tersendiri.",
     "tierUpcoming": "Dek Tambahan Pertama",
     "tierUpcomingSub": "Dek lengkap berisi 78 kartu, masing-masing dengan seni dan musiknya sendiri, dapat dibeli di dalam aplikasi untuk iOS, Android, macOS, dan Windows.",
-    "chineseRelease": "1 Januari 2027",
+    "chineseRelease": "Segera hadir",
     "cardsCount": "78 kartu",
     "previewPlay": "Dengarkan musik",
     "previewPause": "Jeda cuplikan",
@@ -166,7 +166,7 @@
         "body": "Tambahkan dek baru dengan pembelian satu kali, langsung di aplikasi."
       }
     ],
-    "comingSoonBanner": "1 Januari 2027 untuk Mac, Windows, dan Android.\niOS hadir pada Januari 2027.",
+    "comingSoonBanner": "Segera hadir untuk Mac, Windows, Android, dan iOS.",
     "algorithmTitle": "Algoritma eksklusif pemilihan kartu",
     "algorithmText": "Tarikan yang terhubung dengan momen Anda. Algoritma eksklusif Tecno Tarot menggabungkan sinyal seperti tanggal lahir, fase bulan, waktu tepat, dan giroskop ponsel Anda. Semua diproses di perangkat Anda."
   },
@@ -216,7 +216,7 @@
     "langLabel": "Bahasa email",
     "submit": "Gabung daftar",
     "sending": "Mengirim...",
-    "consent": "Terima pemberitahuan peluncuran 1 Januari dan kabar saat dek Tecno Tarot baru hadir. Tanpa spam, berhenti berlangganan dengan 1 klik.",
+    "consent": "Terima pemberitahuan peluncuran dan kabar saat dek Tecno Tarot baru hadir. Tanpa spam, berhenti berlangganan dengan 1 klik.",
     "success": "Anda sudah terdaftar! Pendaftaran Anda telah dikonfirmasi.",
     "invalidEmail": "Masukkan alamat email yang valid."
   },

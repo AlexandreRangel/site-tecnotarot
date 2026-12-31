@@ -32,7 +32,7 @@
     "badgeFree": "אפליקציה חינמית",
     "badgeNoAds": "ללא פרסומות",
     "badgeNoSub": "ללא מנוי",
-    "dlPanelTitle": "הורדות האפליקציה (בקרוב, ינואר 2027)",
+    "dlPanelTitle": "הורדות האפליקציה (בקרוב)",
     "dlTip_ios": "להורדה ב-App Store",
     "dlTip_android": "התקנה רשמית ל-Android דרך Google Play.",
     "dlTip_androidRuStore": "חנות האפליקציות הרוסית הרשמית ל-Android.",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "מידע נוסף על ההורדה עבור Windows",
     "directDownload": "הורדה ישירה",
     "comingSoon": "בקרוב",
-    "releaseJanuary1": "השקה ב-1 בינואר!",
-    "comingJanuary2027": "מגיע בינואר 2027",
+    "releaseJanuary1": "בקרוב!",
+    "comingJanuary2027": "בקרוב!",
     "availableNow": "זמין עכשיו!",
     "downloadCount": {
       "one": "הורדה אחת",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "עולמות מקוריים של 78 קלפים, עם פרלקסה תלת-ממדית ופסקול אמביינט אינסופי ייחודי.",
     "tierUpcoming": "החפיסה הנוספת הראשונה",
     "tierUpcomingSub": "חפיסות מלאות של 78 קלפים, לכל אחת אמנות ומוזיקה משלה, זמינות לרכישה בתוך האפליקציה ל-iOS, Android, macOS ו-Windows.",
-    "chineseRelease": "1 בינואר 2027",
+    "chineseRelease": "בקרוב",
     "cardsCount": "78 קלפים",
     "previewPlay": "האזנה למוזיקה",
     "previewPause": "השהיית ההאזנה",
@@ -166,7 +166,7 @@
         "body": "הוסיפו חפיסות חדשות ברכישה חד-פעמית, ישירות באפליקציה."
       }
     ],
-    "comingSoonBanner": "ב-1 בינואר 2027 ל-Mac, ל-Windows ול-Android.\nל-iOS בינואר 2027.",
+    "comingSoonBanner": "בקרוב ל-Mac, ל-Windows, ל-Android ול-iOS.",
     "algorithmTitle": "אלגוריתם בלעדי לבחירת קלפים",
     "algorithmText": "שליפה הקשורה לרגע שלכם. האלגוריתם הבלעדי של Tecno Tarot משלב נתונים כמו תאריך הלידה, מופע הירח, השעה המדויקת והג'ירוסקופ של הטלפון. הכול מעובד במכשיר שלכם."
   },
@@ -216,7 +216,7 @@
     "langLabel": "שפת האימיילים",
     "submit": "הצטרפות לרשימה",
     "sending": "שולח...",
-    "consent": "קבלו התראה על ההשקה ב־1 בינואר ועדכונים כשמגיעות חפיסות חדשות של Tecno Tarot. ללא ספאם, הסרה בלחיצה אחת.",
+    "consent": "קבלו התראה על ההשקה ועדכונים כשמגיעות חפיסות חדשות של Tecno Tarot. ללא ספאם, הסרה בלחיצה אחת.",
     "success": "נרשמתם! ההרשמה שלכם אושרה.",
     "invalidEmail": "נא להזין כתובת אימייל תקינה."
   },

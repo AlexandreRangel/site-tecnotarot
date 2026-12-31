@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import worker, { FILE_KEY, FILE_SIZE, FILE_SHA256, RELEASE_AT, RUSTORE_RELEASE_AT, backup, clean, parseRange } from "../worker.js";
 
-const SCHEMA = ["0001_init", "0002_rustore_first_opens"]
+const SCHEMA = ["0001_init", "0002_rustore_first_opens", "0004_store_release_state"]
   .map((f) => readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), "utf8")).join("\n");
 // MYS-140: after the release, public-totals may check the stores. No test here reaches the network.
 globalThis.fetch = async () => new Response("", { status: 404 });
@@ -51,7 +51,19 @@ function r2(size = FILE_SIZE) {
   };
 }
 
-const makeEnv = (extra = {}) => ({ DB: d1(), DOWNLOADS_BUCKET: r2(), ADMIN_TOKEN: "admin-secret", PREVIEW_TOKEN: "preview-secret", DAILY_HASH_SALT: "salt", ...extra });
+const setStates = (env, states) => {
+  for (const [store, state] of Object.entries(states)) {
+    env.DB.raw.prepare("INSERT OR REPLACE INTO store_release_state (store, state, source) VALUES (?, ?, 'manual')").run(store, state);
+  }
+};
+const HELD = { android: "held", windows: "held", rustore: "held", ios: "held", macos: "held" };
+
+// MYS-143: macos and rustore are released here, unless a test says otherwise.
+function makeEnv(extra = {}) {
+  const env = { DB: d1(), DOWNLOADS_BUCKET: r2(), ADMIN_TOKEN: "admin-secret", PREVIEW_TOKEN: "preview-secret", DAILY_HASH_SALT: "salt", ...extra };
+  setStates(env, { macos: "released", rustore: "released" });
+  return env;
+}
 
 async function call(env, path, { method = "GET", headers = {}, body, cf, now = AFTER, ip = IP } = {}) {
   mock.timers.reset();
@@ -79,7 +91,7 @@ test("release gate: 403 before release on both paths and both methods, nothing c
       assert.equal(res.status, 403);
       assert.equal(res.headers.get("Cache-Control"), "no-store");
       const text = await res.text();
-      if (method === "GET") assert.deepEqual(JSON.parse(text), { available: false, releaseAt: RELEASE_AT, message: "Available January 1st, 2027 at 00:00 BRT" });
+      if (method === "GET") assert.deepEqual(JSON.parse(text), { available: false, releaseAt: RELEASE_AT, message: "Coming soon" });
       else assert.equal(text, "");
     }
   }
@@ -103,6 +115,139 @@ test("preview: tokens work before release, never count; bad or missing secrets d
   for (const token of ["undefined", "preview-secret", ""]) {
     assert.equal((await call(bare, "/macos", { now: RELEASE - 1000, headers: { "X-Preview-Token": token } })).status, 403);
   }
+});
+
+// Ways in which the macos store state cannot be read.
+const breakDb = (env) => {
+  const { prepare } = env.DB;
+  env.DB.prepare = (sql) => {
+    if (sql.includes("store_release_state")) throw new Error("D1_ERROR: internal error");
+    return prepare(sql);
+  };
+};
+
+test("MYS-143: after the instant the DMG opens unless macos is held; preview keeps working", async () => {
+  const log = mock.method(console, "error", () => {});
+  // held, or state unreadable: closed, before and after the instant.
+  const CLOSED = {
+    held: (env) => setStates(env, HELD),
+    "D1 error": breakDb,
+  };
+  for (const [name, close] of Object.entries(CLOSED)) {
+    const env = makeEnv();
+    close(env);
+    for (const path of ["/macos", "/download/macos"]) {
+      for (const now of [RELEASE, AFTER, Date.parse("2027-06-01T00:00:00Z")]) {
+        const res = await call(env, path, { now });
+        assert.equal(res.status, 403, name);
+        assert.deepEqual(await res.json(), { available: false, releaseAt: RELEASE_AT, message: "Coming soon" }, name);
+        const head = await call(env, path, { now, method: "HEAD" });
+        assert.deepEqual([head.status, await head.text()], [403, ""], name);
+        assert.equal((await call(env, path, { now, headers: { "X-Preview-Token": "wrong" } })).status, 403, name);
+      }
+    }
+    assert.equal(env.DOWNLOADS_BUCKET.gets.length, 0, name);
+    for (const token of ["preview-secret", "admin-secret"]) {
+      for (const now of [RELEASE - 1, AFTER]) {
+        for (const method of ["GET", "HEAD"]) {
+          assert.equal((await call(env, "/macos", { now, method, headers: { "X-Preview-Token": token } })).status, 200, name);
+        }
+      }
+    }
+    assert.equal(events(env).length, 0, name);
+  }
+  log.mock.restore();
+
+  // Before the instant: closed whatever the state.
+  for (const state of ["pending", "released", "held"]) {
+    const env = makeEnv();
+    setStates(env, { macos: state });
+    assert.equal((await call(env, "/macos", { now: RELEASE - 1 })).status, 403, state);
+  }
+  // From the instant: pending (no row, missing table) or released opens; held stays closed.
+  for (const [name, setup] of Object.entries({
+    pending: (env) => setStates(env, { macos: "pending" }),
+    released: (env) => setStates(env, { macos: "released" }),
+    "no row": (env) => env.DB.raw.exec("DELETE FROM store_release_state"),
+    "missing table": (env) => env.DB.raw.exec("DROP TABLE store_release_state"),
+  })) {
+    const env = makeEnv();
+    setup(env);
+    assert.equal((await call(env, "/macos", { now: RELEASE })).status, 200, name);
+  }
+  const held = makeEnv();
+  setStates(held, { macos: "held" });
+  assert.equal((await call(held, "/macos")).status, 403);
+});
+
+test("MYS-143: the macos instant can be moved in D1 without a deploy; held still closes it", async () => {
+  const env = makeEnv();
+  setStates(env, { macos: "pending", rustore: "pending" });
+  const later = "2027-01-05T03:00:00Z";
+  const set = await call(env, "/api/store-release", { method: "POST", headers: { ...admin, "Content-Type": "application/json" },
+    body: JSON.stringify({ store: "macos", action: "schedule", releaseAt: later }) });
+  assert.equal(set.status, 200);
+  assert.equal((await set.json()).stores.macos.releaseAt, later);
+  assert.equal((await call(env, "/macos", { now: AFTER })).status, 403); // old instant passed, new one not yet
+  assert.deepEqual(await (await call(env, "/macos", { now: AFTER })).json(), { available: false, releaseAt: later, message: "Coming soon" });
+  const totals = await (await call(env, "/api/public-totals", { now: AFTER })).json();
+  assert.equal(totals.storeReleaseAt.macos, later);
+  assert.equal(totals.released, false);
+  assert.equal((await call(env, "/macos", { now: Date.parse(later) })).status, 200);
+  setStates(env, { macos: "held" });
+  assert.equal((await call(env, "/macos", { now: Date.parse(later) })).status, 403);
+  // schedule does not change the state
+  assert.equal(env.DB.raw.prepare("SELECT state FROM store_release_state WHERE store = 'macos'").get().state, "held");
+  // null returns to the instant fixed in code
+  const clear = await call(env, "/api/store-release", { method: "POST", headers: { ...admin, "Content-Type": "application/json" },
+    body: JSON.stringify({ store: "macos", action: "schedule", releaseAt: null }) });
+  assert.equal((await clear.json()).stores.macos.releaseAt, RELEASE_AT);
+  for (const bad of [{ store: "macos", action: "schedule", releaseAt: "2027-01-05" }, { store: "macos", action: "schedule" },
+    { store: "nope", action: "schedule", releaseAt: later }]) {
+    assert.equal((await call(env, "/api/store-release", { method: "POST", headers: { ...admin, "Content-Type": "application/json" }, body: JSON.stringify(bad) })).status, 400);
+  }
+  assert.equal((await call(env, "/api/store-release", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ store: "macos", action: "schedule", releaseAt: later }) })).status, 401);
+  // Column missing (migration 0005 not applied): the fixed instant is used.
+  const old = makeEnv();
+  setStates(old, { macos: "pending" });
+  // (schema without migration 0005)
+  assert.equal((await call(old, "/macos", { now: AFTER })).status, 200);
+});
+
+test("MYS-143: totals stay unpublished while no store is released, in public-totals and in stats", async () => {
+  const env = makeEnv();
+  await post(env, totalsBody());
+  const read = async (now = AFTER) => (await call(env, "/api/public-totals", { now })).json();
+  const stats = async () => (await (await call(env, "/api/stats", { headers: admin })).json()).publicTotals;
+  setStates(env, HELD);
+  const held = await read();
+  assert.deepEqual([held.released, held.platforms, held.total], [false, { ios: 0, android: 0, macos: 0, windows: 0 }, 0]);
+  assert.deepEqual([held.storeStates, held.releaseAt, held.updatedAt], [HELD, RELEASE_AT, "2027-01-02T12:58:00.000Z"]);
+  assert.deepEqual([(await stats()).released, (await stats()).total], [false, 10]);
+  setStates(env, { android: "released" }); // any store is enough
+  assert.deepEqual([(await read()).released, (await read()).total, (await stats()).released], [true, 10, true]);
+  assert.equal((await read(RELEASE - 1)).released, false); // and the instant still counts
+});
+
+const CLOSED = {
+  held: (env) => setStates(env, HELD),
+  pending: (env) => setStates(env, { macos: "pending", rustore: "pending" }),
+  "no row": (env) => env.DB.raw.exec("DELETE FROM store_release_state"),
+  "missing table": (env) => env.DB.raw.exec("DROP TABLE store_release_state"),
+  "D1 error": breakDb,
+};
+
+test("MYS-143: rustore first opens need the rustore store released", async () => {
+  const log = mock.method(console, "error", () => {});
+  for (const [name, close] of Object.entries(CLOSED)) {
+    const env = makeEnv();
+    close(env);
+    const res = await firstOpen(env);
+    assert.deepEqual([res.status, await res.json()], [403, { error: "not_released" }], name);
+    assert.equal(env.DB.raw.prepare("SELECT COUNT(*) n FROM rustore_first_opens").get().n, 0, name);
+  }
+  log.mock.restore();
 });
 
 test("file headers and streaming; missing or wrong-sized object is 503", async () => {
@@ -249,7 +394,7 @@ test("public totals: max for macOS, stale rejection, atomic write, CORS and pre-
   assert.equal((await post(env, totalsBody())).status, 200);
 
   const read = async (opts) => (await call(env, "/api/public-totals", opts)).json();
-  const { stores, storeStates, ...first } = await read(); // MYS-140 fields: see store-release.test.mjs
+  const { stores, storeStates, storeReleaseAt, ...first } = await read(); // MYS-140 and MYS-143 fields: see store-release.test.mjs
   assert.deepEqual([Object.keys(stores), Object.keys(storeStates)], Array(2).fill(["android", "windows", "rustore", "ios", "macos"]));
   let data = first;
   assert.deepEqual(data, { platforms: { ios: 1, android: 2, macos: 5, windows: 4 }, total: 12, releaseAt: RELEASE_AT, released: true, updatedAt: "2027-01-02T12:58:00.000Z" });

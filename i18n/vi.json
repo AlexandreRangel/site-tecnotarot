@@ -32,7 +32,7 @@
     "badgeFree": "Miễn phí",
     "badgeNoAds": "Không quảng cáo",
     "badgeNoSub": "Không thuê bao",
-    "dlPanelTitle": "Tải ứng dụng (Sắp ra mắt, tháng 1 năm 2027)",
+    "dlPanelTitle": "Tải ứng dụng (Sắp ra mắt)",
     "dlTip_ios": "Tải về trên App Store",
     "dlTip_android": "Cài đặt chính thức cho Android qua Google Play.",
     "dlTip_androidRuStore": "Cửa hàng ứng dụng chính thức của Nga dành cho Android.",
@@ -44,8 +44,8 @@
     "dlTip_windowsInfo": "Thông tin thêm về bản tải xuống cho Windows",
     "directDownload": "Tải trực tiếp",
     "comingSoon": "Sắp ra mắt",
-    "releaseJanuary1": "Ra mắt 1 tháng 1!",
-    "comingJanuary2027": "Ra mắt tháng 1/2027",
+    "releaseJanuary1": "Sắp ra mắt!",
+    "comingJanuary2027": "Sắp ra mắt!",
     "availableNow": "Có sẵn ngay bây giờ!",
     "downloadCount": {
       "one": "{n} lượt tải",
@@ -111,7 +111,7 @@
     "tierReleasedSub": "78 lá bài nguyên bản với 3D parallax và nhạc nền ambient bất tận riêng.",
     "tierUpcoming": "Bộ bài bổ sung đầu tiên",
     "tierUpcomingSub": "Các bộ bài đầy đủ 78 lá, mỗi bộ có hình ảnh nghệ thuật và âm nhạc riêng, có thể mua trong ứng dụng dành cho iOS, Android, macOS và Windows.",
-    "chineseRelease": "Ngày 1 tháng 1 năm 2027",
+    "chineseRelease": "Sắp ra mắt",
     "cardsCount": "78 lá",
     "previewPlay": "Nghe thử nhạc",
     "previewPause": "Tạm dừng nghe thử",
@@ -166,7 +166,7 @@
         "body": "Thêm bộ bài mới chỉ với một lần mua, ngay trong ứng dụng."
       }
     ],
-    "comingSoonBanner": "Ngày 1/1/2027 cho Mac, Windows và Android.\niOS ra mắt trong tháng 1/2027.",
+    "comingSoonBanner": "Sắp ra mắt cho Mac, Windows, Android và iOS.",
     "algorithmTitle": "Thuật toán chọn lá bài độc quyền",
     "algorithmText": "Một lần rút gắn với khoảnh khắc của bạn. Thuật toán độc quyền của Tecno Tarot kết hợp các tín hiệu như ngày sinh, pha mặt trăng, thời điểm chính xác và cảm biến chuyển động của điện thoại. Mọi thứ xử lý ngay trên thiết bị của bạn."
   },
@@ -216,7 +216,7 @@
     "langLabel": "Ngôn ngữ email",
     "submit": "Tham gia danh sách",
     "sending": "Đang gửi...",
-    "consent": "Nhận thông báo ra mắt ngày 1 tháng 1 và tin mới khi có bộ bài Tecno Tarot mới. Không spam, hủy đăng ký chỉ với 1 lần nhấp.",
+    "consent": "Nhận thông báo ra mắt và tin mới khi có bộ bài Tecno Tarot mới. Không spam, hủy đăng ký chỉ với 1 lần nhấp.",
     "success": "Đã đăng ký! Đăng ký của bạn đã được xác nhận.",
     "invalidEmail": "Vui lòng nhập địa chỉ email hợp lệ."
   },

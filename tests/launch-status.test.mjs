@@ -94,7 +94,8 @@ function badges(code) {
 const flush = () => new Promise((r) => setImmediate(r));
 
 // worker.states: what the Worker answers in public-totals "storeStates"; null when it does not answer.
-async function load({ now, code = "en", dictionaryReady = true, states = null }) {
+// MYS-143: macOS needs its store released too, so it is released here unless a test says otherwise.
+async function load({ now, code = "en", dictionaryReady = true, states = { macos: "released" } }) {
   const worker = { states };
   const requests = [];
   mock.timers.reset();
@@ -168,7 +169,7 @@ const launched = (label) => ({ href: MACOS, status: "available-now", label, styl
 function assertOthersComingSoon(site, code) {
   const { hero } = JSON.parse(read(`i18n/${code}.json`));
   for (const platform of OTHERS) {
-    // MYS-140: the Worker does not report any store as released here, so nothing but macOS opens.
+    // MYS-140: the Worker reports only macOS as released here, so nothing else opens.
     const ios = platform === "ios";
     assert.deepEqual(site.state(platform),
       { href: "#waitlist", status: ios ? null : "coming-soon", label: ios ? hero.comingJanuary2027 : hero.releaseJanuary1, styled: false, sparkles: [] }, `${code} ${platform}`);
@@ -178,11 +179,33 @@ function assertOthersComingSoon(site, code) {
 test("the expected labels cover the 32 languages and match i18n/", () => {
   assert.deepEqual(Object.keys(AVAILABLE).sort(), languages.map((l) => l.code).sort());
   for (const { code } of languages) assert.equal(JSON.parse(read(`i18n/${code}.json`)).hero.availableNow, AVAILABLE[code], code);
-  assert.equal(JSON.parse(read("i18n/en.json")).hero.releaseJanuary1, "Release on January 1st!");
-  assert.equal(JSON.parse(read("i18n/en.json")).hero.comingJanuary2027, "Coming in January 2027");
-  assert.equal(JSON.parse(read("i18n/pt-BR.json")).hero.releaseJanuary1, "Lançamento em 1º de janeiro!");
-  assert.equal(JSON.parse(read("i18n/pt-PT.json")).hero.releaseJanuary1, "Lançamento a 1 de janeiro!");
-  for (const code of ["pt-BR", "pt-PT"]) assert.equal(JSON.parse(read("i18n/" + code + ".json")).hero.comingJanuary2027, "Chega em janeiro de 2027");
+  // MYS-143: both pending labels read "Coming soon!" while no launch date is announced.
+  for (const { code } of languages) {
+    const { hero } = JSON.parse(read(`i18n/${code}.json`));
+    assert.equal(hero.releaseJanuary1, hero.comingJanuary2027, code);
+    assert.match(hero.releaseJanuary1, /^\D+[!！]$/, code);
+  }
+  for (const [code, label] of [["en", "Coming soon!"], ["pt-BR", "Em breve!"], ["pt-PT", "Brevemente!"], ["ru", "Скоро!"]]) {
+    assert.equal(JSON.parse(read(`i18n/${code}.json`)).hero.releaseJanuary1, label);
+  }
+});
+
+test("MYS-143: no launch date is announced in any language, in llms.txt or on the Chinese deck", () => {
+  const months = /january|janeiro|enero|janvier|januar|gennaio|январ|1\s?月|1월|يناير|ocak|styczni|ledna|leden|Ιανουαρ|tammiku|ינואר|जनवरी|január|ianuarie|มกราคม|січ(ень|н)|tháng 1(?!\d)/i;
+  const chinese = JSON.parse(read("data/decks.json")).tiers.upcoming.find((d) => d.id === "chinese").releaseDateText;
+  for (const { code } of languages) {
+    const { _disabled_ios_aptoide, pamelaHistory, ...dict } = JSON.parse(read(`i18n/${code}.json`));
+    const { releaseJanuary1, comingJanuary2027, ...hero } = dict.hero; // the key names, not the texts
+    const texts = JSON.stringify({ ...dict, hero, pending: [releaseJanuary1, comingJanuary2027] });
+    assert.doesNotMatch(texts, months, code);
+    assert.doesNotMatch(texts, /2027/, code);
+    for (const text of [dict.hero.dlPanelTitle, dict.advantages.comingSoonBanner, dict.decks.chineseRelease]) assert.doesNotMatch(text, /\d/, code);
+    assert.equal(chinese[code], dict.decks.chineseRelease, code);
+    assert.equal(/RuStore/.test(dict.advantages.comingSoonBanner), code === "ru", code);
+    const html = read(code === "en" ? "index.html" : `${code.toLowerCase()}/index.html`).replaceAll("hero.comingJanuary2027", "").replaceAll("hero.releaseJanuary1", "");
+    assert.doesNotMatch(html, /2027/, code);
+  }
+  assert.doesNotMatch(read("llms.txt"), /2027|January|Thursday/i);
 });
 
 test("at 02:59:59Z macOS still says coming soon in all 32 languages", async () => {
@@ -242,7 +265,7 @@ test("a clock moved back before launch restores coming soon", async () => {
   mock.timers.setTime(Date.parse(BEFORE));
   site.emit(site.win, "focus");
   await flush();
-  assert.deepEqual(site.state("macos"), locked("Release on January 1st!"));
+  assert.deepEqual(site.state("macos"), locked("Coming soon!"));
 });
 
 test("download status sparkles are 9, with 3 yellow, 2 aquamarine, 2 blue and 2 green", async () => {
@@ -288,11 +311,11 @@ test("download count sparkles use the same 9-colour set; music, FFT and daily-dr
 
 const PENDING = { android: "pending", windows: "pending", rustore: "pending", ios: "pending", macos: "pending" };
 const open = (href, code = "en") => ({ href, status: "available-now", label: AVAILABLE[code], styled: true, sparkles: [9] });
-const waiting = locked("Release on January 1st!");
+const waiting = locked("Coming soon!");
 const tick = async (ms) => { mock.timers.tick(ms); await flush(); };
 
 test("released in the Worker before the instant: nothing opens and nothing is asked until 03:00:00Z", async () => {
-  const site = await load({ now: "2027-01-01T02:50:00Z", states: { ...PENDING, android: "released", windows: "released" } });
+  const site = await load({ now: "2027-01-01T02:50:00Z", states: { ...PENDING, android: "released", windows: "released", macos: "released" } });
   await flush();
   assert.deepEqual(site.requests, []); // before start(), so without the request of the download counts
   await site.start();
@@ -323,7 +346,7 @@ test("a page loaded after launch opens the released stores in all 32 languages",
 });
 
 test("after the instant a pending badge asks every 60 s, opens when released, and then stops asking", async () => {
-  const site = await load({ now: LAUNCH, states: { ...PENDING } });
+  const site = await load({ now: LAUNCH, states: { ...PENDING, macos: "released" } });
   await flush();
   const times = () => site.requests.map((r) => r.at.slice(11, 19));
   assert.deepEqual(times(), ["03:00:00"]);
@@ -343,13 +366,13 @@ test("after the instant a pending badge asks every 60 s, opens when released, an
 });
 
 test("failures and answers without storeStates keep the badges pending, and never undo a release", async () => {
-  const site = await load({ now: LAUNCH });
+  const site = await load({ now: LAUNCH, states: null });
   await site.start();
   assert.deepEqual(site.state("windows"), waiting);
   site.worker.states = {};
   await tick(60000);
   assert.deepEqual(site.state("windows"), waiting);
-  assert.deepEqual(site.state("macos"), launched("Available Now!"));
+  assert.deepEqual(site.state("macos"), waiting); // MYS-143: an unknown state never opens macOS
   site.worker.states = { windows: "released" };
   await tick(60000);
   assert.deepEqual(site.state("windows"), open(MICROSOFT));
@@ -373,17 +396,19 @@ test("a hidden tab does not ask; coming back asks once, right away", async () =>
   assert.equal(site.state("windows").href, MICROSOFT);
 });
 
-test("a manual hold closes macOS or an open store badge, and clearing it opens them again", async () => {
+test("a manual hold closes macOS or an open store badge, and only a release opens them again", async () => {
   const site = await load({ now: LAUNCH, states: { ...PENDING, android: "released", windows: "released", macos: "held" } });
   await site.start();
   assert.deepEqual(site.state("macos"), waiting);
   site.worker.states.macos = "pending";
   site.worker.states.windows = "held";
   await tick(60000);
-  assert.deepEqual(site.state("macos"), launched("Available Now!"));
+  assert.deepEqual(site.state("macos"), launched("Available Now!")); // correction 31/12 00:59: macOS opens by the clock unless held
   assert.deepEqual(site.state("windows"), waiting);
+  site.worker.states.macos = "released";
   site.worker.states.windows = "released";
   await tick(60000);
+  assert.deepEqual(site.state("macos"), launched("Available Now!"));
   assert.deepEqual(site.state("windows"), open(MICROSOFT));
 });
 
