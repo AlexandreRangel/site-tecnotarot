@@ -76,7 +76,9 @@ function createDownloadCounts({ win, doc, buttons, translate, getLang, addSparkl
   const render = () => {
     buttons.forEach((btn) => {
       const platform = btn.dataset.platform;
-      const n = counts && counts.released ? counts.platforms[platform] : 0;
+      // Alexandre 31/12 15:40: a badge that is not open (e.g. macOS held until 4508) shows no counter.
+      const open = btn.getAttribute("data-status") === "available-now";
+      const n = open && counts && counts.released ? counts.platforms[platform] : 0;
       const label = n > 0 ? format(n) : null;
       let item = items.get(platform);
       if (!item) {
@@ -156,6 +158,10 @@ function createDownloadCounts({ win, doc, buttons, translate, getLang, addSparkl
     if (doc.visibilityState !== "hidden" && dueAt && Date.now() >= dueAt) refresh();
   });
   win.addEventListener("tecnotarot:langchange", render);
+  if (win.MutationObserver) {
+    const statusWatch = new win.MutationObserver(render);
+    buttons.forEach((btn) => statusWatch.observe(btn, { attributes: true, attributeFilter: ["data-status"] }));
+  }
   return refresh();
 }
 // MYS-119 download counts: end
