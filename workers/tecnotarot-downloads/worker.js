@@ -15,6 +15,7 @@ export const FILE_KEY = "macos/1.0.0-4507/TecnoTarot-1.0.0-4507.dmg";
 export const FILE_SIZE = 333177108;
 export const FILE_SHA256 = "531d20d059486498bc43f9086489cf2cdab3c9e57f4d3c1eee05229f354cd466";
 
+const APPCAST_KEY = "macos/appcast.xml"; // update feed of macOS Direct, in DOWNLOADS_BUCKET
 const PLATFORMS = ["ios", "android", "macos", "windows"];
 const ALLOWED_ORIGINS = new Set(["https://tecnotarot.com", "https://www.tecnotarot.com"]);
 const DOWNLOAD_PATHS = new Set(["/macos", "/download/macos"]);
@@ -223,6 +224,24 @@ async function download(request, url, env, ctx) {
     ctx.waitUntil(recordDownload(request, url, env, now).catch(() => console.error("download tracking failed")));
   }
   return new Response(object.body, { status, headers }); // streamed, never buffered
+}
+
+// TA-347: installed apps read the update feed even while macos is held, so there is no gate here. Never counted.
+async function appcast(request, env) {
+  const headOnly = request.method === "HEAD";
+  const object = headOnly ? await env.DOWNLOADS_BUCKET.head(APPCAST_KEY) : await env.DOWNLOADS_BUCKET.get(APPCAST_KEY);
+  if (!object) {
+    const res = json({ error: "not_found" }, 404);
+    return headOnly ? new Response(null, res) : res;
+  }
+  const headers = new Headers({
+    "Content-Type": "application/xml; charset=utf-8",
+    "Cache-Control": "public, max-age=300",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Length": String(object.size),
+  });
+  if (object.httpEtag) headers.set("ETag", object.httpEtag);
+  return new Response(headOnly ? null : object.body, { headers });
 }
 
 /* ---------- totals ---------- */
@@ -827,6 +846,7 @@ export default {
       const notAllowed = (allow) => json({ error: "method_not_allowed" }, 405, { Allow: allow });
 
       if (DOWNLOAD_PATHS.has(pathname)) return read ? await download(request, url, env, ctx) : notAllowed("GET, HEAD");
+      if (pathname === "/macos/appcast.xml") return read ? await appcast(request, env) : notAllowed("GET, HEAD");
       if (pathname === "/api/stats") return method === "GET" ? await getStats(request, url, env) : notAllowed("GET");
       if (pathname === "/api/rustore/first-open") return method === "POST" ? await postFirstOpen(request, env) : notAllowed("POST");
       if (pathname === "/api/rustore/installs") return method === "GET" ? await getRustoreInstalls(request, env) : notAllowed("GET");

@@ -56,6 +56,10 @@ Optional query parameters, recorded with the event: `lang` or `locale`, `utm_sou
 
 **What counts:** a `GET` with no `Range`, or with a valid `bytes=0-…` range. Not counted: `HEAD`, resumes, suffix or invalid ranges, preview requests (dry run, nothing stored), prefetches, empty User-Agent, bots, link previews, and automated clients (including `curl` and `wget`). A count records a started download, not a completed one.
 
+### `GET|HEAD /macos/appcast.xml` (TA-347)
+
+Update feed of macOS Direct: the object `macos/appcast.xml` of `DOWNLOADS_BUCKET`, as stored. Public, never counted, and served **even while `macos` is `held`** or before the release instant. `200` with `Content-Type: application/xml; charset=utf-8`, `Cache-Control: public, max-age=300`, `X-Content-Type-Options: nosniff`, `Content-Length` and `ETag`. `404 {"error":"not_found"}` if the object is missing; `405` for other methods.
+
 ### `GET /api/public-totals` (public)
 
 CORS: `https://tecnotarot.com`, `https://www.tecnotarot.com`. `Cache-Control: public, max-age=60`.
