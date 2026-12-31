@@ -186,6 +186,8 @@ function setLaunchText(el, key) {
 function pendingDownloadKey(btn) {
   const platform = btn.getAttribute("data-platform");
   // Alexandre 31/12 15:32: pt-BR shows "Lançamento 1/JAN" until the launch; a store still closed after it reads "Em breve!".
+  // Alexandre 31/12 15:41: macOS keeps "Lançamento 1/JAN" (pt-BR) while held, until the 4508 is up, even after midnight.
+  if (platform === "macos") return "hero.releaseJanuary1";
   if (platform === "android" || platform === "macos" || platform === "windows") return Date.now() < LAUNCH_AT ? "hero.releaseJanuary1" : "hero.comingJanuary2027";
   if (platform === "ios") return "hero.comingJanuary2027";
   return "hero.comingSoon";
