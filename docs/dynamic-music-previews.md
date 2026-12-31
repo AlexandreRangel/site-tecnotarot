@@ -24,7 +24,7 @@ the app repository (`docs/deck-packs.lock.json`). Rules of composition: `docs/mu
 | Bauhaus | `bauhaus` | 23 | `bauhaus-live` | 16 of 16 | 135 | 10.89 MB |
 | Gaia Goddesses | `deusas-da-natureza-3d` | 28 | `gaia-live` | 8 of 16 | 93 | 9.27 MB |
 | Pamela Colman Smith | `rws-pam-a` | 16 | `classic-live` | 8 of 16 | 100 | 9.47 MB |
-| Chinese | `chinese` | 15 | `chinese-live` | 8 of 16 | 99 | 9.43 MB |
+| Chinese | `chinese` | 17 | `chinese-live` | 8 of 16 | 105 | 10.75 MB |
 
 - Each pack has 8 musical themes in two variants (`_1`, `_2`). The web slice keeps **one chapter per theme** (`_1`), so
   every theme is present at about 9 MB per deck. Bauhaus samples are lighter, so its 16 chapters stay.
