@@ -18,19 +18,30 @@ window.TecnoAudio = (() => {
     chinese: { base: "/assets/audio/chinese-live/", trimDb: -10, kneeHz: 7000, labels: ["decks.playChinese", "decks.stopChinese"] }
   };
   // ---- FFT sparks: the ONE place to tweak them (Alexandre, 31/12/2026). Used by every FFT: top, deck cards, fullscreen.
-  // A spark is a small 4-point sparkle thrown from the tip of a bar by a strong note attack. No attack, no spark.
+  // A spark is a small round glow (now and then a 4-point star) thrown from the tip of a bar by a note attack.
+  // No attack, no spark: the rate below only decides how strong an attack has to be.
   // Lengths and speeds are CSS px on a small FFT (scaleRefPx tall); taller canvases multiply them all by one scale.
   const SPARKS = {
     max: 18, // sparks alive at the same time on each FFT
     burst: 3, // extra ones, for big peaks only, while many of them come close together (see "Big peaks")
     tones: ["#FFD86B", "#7FFFD4", "#7FE8FF", "#85FFB0"], // yellow, aqua, blue, green
+    starChance: 0.07, // each new spark: chance to be the star below instead of the round dot
     shape: "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z", // 12 x 12 box
 
+    // Rate: a steady flow while the music sounds, for common and big peaks together. The threshold moves by itself:
+    // it goes up with each birth and slowly down between them, so it settles where the music gives `perSecond`.
+    perSecond: 3, // births per second it aims for (18 sparks that live 4 to 6 s: more than about 3.5 only fills the pool)
+    maxPerSecond: 4, // hard limit: each birth costs one token, and this many come back per second...
+    tokens: 2, // ...up to this many saved: the largest burst after a quiet stretch
+    warmupS: 0.8, // sound heard before the first birth, to learn the level of each band (at the start everything jumps)
+
     // Birth
-    thresholdDb: 8, // how far a band must jump above its own recent level: higher = fewer sparks
+    thresholdDb: [3, 16], // limits of that threshold: how far a band must jump above its own recent level
+    thresholdStartDb: 8, // where it starts
+    thresholdFall: 2.5, // dB per second it goes down without births: higher = reacts sooner, less even
     minLevel: 0.15, // the bar must also be at least this tall (0..1), so faint noise never sparks
-    trebleBias: 1.6, // chance of a birth = (position from left 0 to right 1) ^ trebleBias: higher = more to the right
-    rareChance: 0.04, // chance left for a strong peak at the far left (bass)
+    trebleBias: 1, // chance of a birth = rareChance at the left (bass), up to 1 at the right: higher = more to the right
+    rareChance: 0.45, // chance of a strong peak at the far left (bass)
     cooldownS: 0.14, // shortest time between two births (or groups of simultaneous births, see `together`)
     recentRiseS: 0.15, // how fast the "recent level" catches up with a louder sound...
     recentFallS: 0.6, // ...and how slowly it forgets it (slower = a trembling note does not spark again)
@@ -41,20 +52,21 @@ window.TecnoAudio = (() => {
     regionWidth: 0.12, // reach of a region to each side of the peak, as a part of the width
     regionShare: 0.4, // most sparks in one region, as a part of the room: 7 of 18 (8 of 21 while the burst is open)
     reserve: 5, // the last free places: only for regions without any spark
-    together: 3, // common sparks that one moment (a chord) may throw, each from a different peak
+    together: 2, // sparks that one moment (a chord) may throw, each from a different peak
 
-    // Big peaks: a very strong attack always gets its spark. No chance, no cooldown; when its region may not
-    // have one more, it takes the place of the most faded spark of that region (or of all, if its region has none).
-    // [far left (bass), far right (treble)]: lower on the right = more treble sparks
-    bigDb: [24, 18], // jump above the band's recent level
-    bigLevel: [0.75, 0.55], // height the bar is heading to (0..1)
+    // Big peaks: a very strong attack goes first. No chance, no cooldown, only the tokens of the rate; when its region
+    // may not have one more, it takes the place of the most faded spark of that region (or of all, if it has none).
+    // [far left (bass), far right (treble)]
+    bigDb: [18, 18], // jump above the band's recent level
+    bigLevel: [0.6, 0.55], // height the bar is heading to (0..1)
     bigWidth: 0.03, // part of the width that counts as the same big peak, on both channels
     bigHoldS: 0.25, // for this long after its spark, a big peak that keeps growing or ringing is still the same one
     denseS: 2, // memory of the dense passage detector...
     densePeaks: 5, // ...and how many big peaks inside it open the `burst` room
 
     // Look
-    sizePx: [4.5, 7], // smallest and largest sparkle
+    sizePx: [4.5, 7], // smallest and largest spark...
+    sizeScale: 0.5, // ...times this, for both shapes
     shrink: 0.25, // part of the size lost by the end of its life
     alpha: 1, // opacity at birth
 
@@ -1540,6 +1552,7 @@ window.TecnoAudio = (() => {
     return { bars, from, to, mix, tilt, level: pair(), peak: pair(), aim: pair(), smooth: pair(), ref: REF_MIN, stamp: 0, moving: false,
       recent: pair(), cooldown: 0, score: pair(), taken: new Uint8Array(bars), crowd: new Uint8Array(bars),
       attackCount: 0, attacks: Array.from({ length: SPARKS.together }, attack),
+      tokens: 0, threshold: SPARKS.thresholdStartDb, warmup: SPARKS.warmupS, sounding: false,
       before: pair(), held: new Float32Array(bars), density: 0, bigCount: 0,
       big: Array.from({ length: SPARKS.max + SPARKS.burst }, attack) };
   }
@@ -1623,19 +1636,33 @@ window.TecnoAudio = (() => {
     for (let i = 0; i < view.sparks.length; i++) view.sparks[i].alive = false;
   }
 
-  // One pre-rendered sparkle per tone, made at the first birth
+  // Pre-rendered dots and stars, one of each per tone, made at the first birth
   let sparkSprites = null;
   function makeSparkSprites() {
-    const shape = new Path2D(SPARKS.shape);
-    return SPARKS.tones.map((tone) => {
+    const star = new Path2D(SPARKS.shape);
+    const sprites = (paint) => SPARKS.tones.map((tone) => {
       const sprite = document.createElement("canvas");
       sprite.width = sprite.height = 64;
       const c2d = sprite.getContext("2d");
       c2d.scale(64 / 12, 64 / 12);
-      c2d.fillStyle = tone;
-      c2d.fill(shape);
+      paint(c2d, tone);
       return sprite;
     });
+    return {
+      dots: sprites((c2d, tone) => { // a solid middle that melts into a soft edge
+        const glow = c2d.createRadialGradient(6, 6, 0, 6, 6, 6);
+        glow.addColorStop(0, tone);
+        glow.addColorStop(0.45, tone);
+        glow.addColorStop(0.7, `${tone}66`);
+        glow.addColorStop(1, `${tone}00`);
+        c2d.fillStyle = glow;
+        c2d.fillRect(0, 0, 12, 12);
+      }),
+      stars: sprites((c2d, tone) => {
+        c2d.fillStyle = tone;
+        c2d.fill(star);
+      })
+    };
   }
 
   // Sparks that may be alive now: big peaks have extra room in dense passages
@@ -1667,14 +1694,24 @@ window.TecnoAudio = (() => {
   }
 
   // Looks for the attacks of this frame: local peaks that jumped well above the recent level of their band.
-  // Big peaks: all of them. Others: the strongest ones, only in regions with room, after the cooldown and with some luck.
-  // `fresh`: the first frame after a pause only learns the levels.
+  // Big peaks first. Others: the strongest ones, only in regions with room, after the cooldown and with some luck.
+  // Both only while there are tokens. `fresh`: the first frame after a pause only learns the levels.
   function detectAttacks(sp, dt, fresh) {
     const { bars, held, taken } = sp;
     sp.attackCount = 0;
     sp.bigCount = 0;
     sp.cooldown = Math.max(0, sp.cooldown - dt);
     sp.density *= Math.exp(-dt / SPARKS.denseS);
+    // Silence and the warm-up earn no tokens and do not lower the threshold
+    if (fresh) sp.warmup = SPARKS.warmupS;
+    else if (sp.sounding && sp.warmup > 0) sp.warmup -= dt;
+    else if (sp.sounding) {
+      sp.tokens = Math.min(SPARKS.tokens, sp.tokens + SPARKS.maxPerSecond * dt);
+      sp.threshold = Math.max(SPARKS.thresholdDb[0], sp.threshold - SPARKS.thresholdFall * dt);
+    }
+    const ready = !fresh && sp.warmup <= 0 && sp.tokens >= 1;
+    const { threshold } = sp;
+    let sounding = false;
     const rise = 1 - Math.exp(-dt / SPARKS.recentRiseS);
     const fall = 1 - Math.exp(-dt / SPARKS.recentFallS);
     let found = false;
@@ -1688,6 +1725,7 @@ window.TecnoAudio = (() => {
       const score = sp.score[channel];
       for (let i = 0; i < bars; i++) {
         score[i] = 0;
+        if (smooth[i] >= SPARKS.minLevel) sounding = true;
         const jump = level[i] - recent[i];
         const bigJump = level[i] - before[i];
         recent[i] += fresh ? jump : jump * (jump > 0 ? rise : fall);
@@ -1697,7 +1735,7 @@ window.TecnoAudio = (() => {
           before[i] = Math.max(before[i], level[i]);
           continue;
         }
-        if (fresh || bigJump < SPARKS.thresholdDb * DB) continue; // never less than `jump`
+        if (!ready || bigJump < threshold * DB) continue; // never less than `jump`
         if ((i > 0 && level[i - 1] > level[i]) || (i < bars - 1 && level[i + 1] > level[i])) continue;
         const across = i / Math.max(1, bars - 1);
         if (bigJump / DB >= between(SPARKS.bigDb, across) && aim[i] >= between(SPARKS.bigLevel, across)) {
@@ -1705,22 +1743,42 @@ window.TecnoAudio = (() => {
           continue;
         }
         const db = jump / DB;
-        if (taken[i] || sp.cooldown > 0 || db < SPARKS.thresholdDb || smooth[i] < SPARKS.minLevel) continue;
+        if (taken[i] || sp.cooldown > 0 || db < threshold || smooth[i] < SPARKS.minLevel) continue;
         score[i] = db * birthOdds(across);
         found = true;
       }
     }
-    if (sp.bigCount) {
-      sp.cooldown = SPARKS.cooldownS; // the big ones speak for this frame
+    sp.sounding = sounding;
+    if (sp.bigCount) { // the big ones speak for this frame
+      keepStrongest(sp, Math.min(SPARKS.together, Math.floor(sp.tokens)));
       sp.density += sp.bigCount;
-      const reach = Math.ceil(bars * SPARKS.bigWidth);
-      for (let n = 0; n < sp.bigCount; n++) {
-        const { bar } = sp.big[n];
-        for (let i = Math.max(0, bar - reach); i <= Math.min(bars - 1, bar + reach); i++) held[i] = SPARKS.bigHoldS;
-      }
+      for (let n = 0; n < sp.bigCount; n++) countBirth(sp, sp.big[n].bar);
       return;
     }
-    for (let n = 0; found && n < SPARKS.together; n++) found = tryAttack(sp);
+    for (let n = 0; found && n < SPARKS.together && sp.tokens >= 1; n++) found = tryAttack(sp);
+  }
+
+  // Only the `most` strongest big peaks of this frame stay, in the first places of the list
+  function keepStrongest(sp, most) {
+    const { big } = sp;
+    const count = Math.min(most, sp.bigCount);
+    for (let n = 0; n < count; n++) {
+      let best = n;
+      for (let i = n + 1; i < sp.bigCount; i++) if (big[i].db > big[best].db) best = i;
+      const strongest = big[best];
+      big[best] = big[n];
+      big[n] = strongest;
+    }
+    sp.bigCount = count;
+  }
+
+  // Pays for a birth. While its bars are held, the same attack may keep growing without a second spark.
+  function countBirth(sp, bar) {
+    sp.tokens -= 1;
+    sp.threshold = Math.min(SPARKS.thresholdDb[1], sp.threshold + SPARKS.thresholdFall / SPARKS.perSecond);
+    sp.cooldown = SPARKS.cooldownS;
+    const reach = Math.ceil(sp.bars * SPARKS.bigWidth);
+    for (let i = Math.max(0, bar - reach); i <= Math.min(sp.bars - 1, bar + reach); i++) sp.held[i] = SPARKS.bigHoldS;
   }
 
   // Chance of a birth, from the far left (0) to the far right (1)
@@ -1751,7 +1809,7 @@ window.TecnoAudio = (() => {
     }
     const odds = birthOdds(bar / Math.max(1, bars - 1));
     if (Math.random() >= odds) return true;
-    sp.cooldown = SPARKS.cooldownS;
+    countBirth(sp, bar);
     const attack = sp.attacks[sp.attackCount++];
     attack.bar = bar;
     attack.channel = channel;
@@ -1800,16 +1858,6 @@ window.TecnoAudio = (() => {
     return big ? fadedNear || faded : null;
   }
 
-  // The start of a big peak may have sparked as a common attack a few frames ago: that is already its spark
-  function hasSparked(view, sp, bar) {
-    const reach = Math.ceil(sp.bars * SPARKS.bigWidth);
-    for (let i = 0; i < view.sparks.length; i++) {
-      const spark = view.sparks[i];
-      if (spark.alive && spark.time < SPARKS.bigHoldS && Math.abs(spark.bar - bar) <= reach) return true;
-    }
-    return false;
-  }
-
   function bearSpark(view, sp, attack, big) {
     const { bar, channel, db } = attack;
     const spark = sparkPlace(view, sp, bar, big);
@@ -1820,8 +1868,8 @@ window.TecnoAudio = (() => {
     const out = channel === 0 ? -1 : 1; // left channel: up, right channel: down
     const height = Math.min(1, attack.height) * SPAN * (channel === 0 ? up[bar] : down[bar]);
     spark.alive = true;
-    spark.sprite = oneOf(sparkSprites);
-    spark.size = (SPARKS.sizePx[0] + (SPARKS.sizePx[1] - SPARKS.sizePx[0]) * Math.random()) * scale;
+    spark.sprite = oneOf(Math.random() < SPARKS.starChance ? sparkSprites.stars : sparkSprites.dots);
+    spark.size = between(SPARKS.sizePx) * SPARKS.sizeScale * scale;
     spark.x = x[bar] + barW / 2;
     spark.y = mid + out * height;
     // Never pushed past the edge of the canvas: with little room above a tall bar it just travels less
@@ -1857,7 +1905,7 @@ window.TecnoAudio = (() => {
       spark.vx *= keep;
       spark.vy *= keep;
     }
-    for (let n = 0; n < sp.bigCount; n++) if (!hasSparked(view, sp, sp.big[n].bar)) bearSpark(view, sp, sp.big[n], true);
+    for (let n = 0; n < sp.bigCount; n++) bearSpark(view, sp, sp.big[n], true);
     for (let n = 0; n < sp.attackCount; n++) bearSpark(view, sp, sp.attacks[n], false);
   }
 

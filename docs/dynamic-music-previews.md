@@ -149,8 +149,9 @@ Stopping fades out in 0.45 s, then every node is stopped and disconnected. A ses
 - Bars never touch the border: the space between the border and the bars, on the four sides, is at least the gap between two bars.
 - Canvases use whole device pixels (`ResizeObserver`, up to 2x). No layout is read inside the loop.
 - `prefers-reduced-motion`: four updates per second, no transitions, no sparks, and the fullscreen stars stand still.
-- **Sparks**: small 4-point sparkles thrown from the tip of a bar by a strong note attack, mostly in the treble. They are drawn on the
-  same canvas after the bars, on every FFT, from a fixed pool of 21 per canvas: up to 18 alive, and 3 more
+- **Sparks**: small round glows (7% are 4-point stars) thrown from the tip of a bar by a note attack, bass included. They flow at a
+  steady rate: the threshold adapts to aim for 3 births per second, never more than 4 per second plus 2 saved, big peaks
+  included, and there are none in the first 0.8 s of sound or in silence. They are drawn on the same canvas after the bars, on every FFT, from a fixed pool of 21 per canvas: up to 18 alive, and 3 more
   for big peaks in dense passages. One frequency region (12% of the width to each side of a peak) gets at most
   40% of them (7 of 18), and the last 5 free places are only for regions without sparks. All their settings are in `SPARKS`,
   at the top of `js/audio.js`.
