@@ -3,6 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+  /* Root only: a human visitor arriving at / opens in the browser's language (requested by Alexandre 31/12/2026 13:38).
+     Bots, crawlers, a saved language choice of English, ?lang=en and in-site navigation keep the English root. */
+  (function () {
+    try {
+      var path = location.pathname;
+      if (path !== "/" && path !== "/index.html") return;
+      var ua = navigator.userAgent || "";
+      if (navigator.webdriver || /bot|crawl|spider|slurp|mediapartners|lighthouse|pagespeed|preview|facebookexternalhit|embedly|headless|prerender|validator|inspectiontool/i.test(ua)) return;
+      var q = new URLSearchParams(location.search);
+      if (q.has("lang") || q.has("nolangredirect")) return;
+      if (document.referrer && new URL(document.referrer).hostname.replace(/^www\./, "") === "tecnotarot.com") return;
+      var codes = ["en","pt-br","pt-pt","es","es-es","fr","de","it","nl","ru","ja","ko","zh-hans","zh-hant","ar","tr","pl","cs","da","el","fi","he","hi","hu","id","ms","nb","ro","sv","th","uk","vi"];
+      var match = function (tag) {
+        var w = String(tag || "").trim().replace(/_/g, "-").toLowerCase();
+        if (!w) return null;
+        var b = w.split("-")[0];
+        if (/^pt-(?:.+-)?pt(?:-|$)/.test(w)) return "pt-pt";
+        if (/^es-(?:.+-)?es(?:-|$)/.test(w)) return "es-es";
+        if (b === "pt") return "pt-br";
+        if (b === "zh") return /-(hant|tw|hk|mo)(-|$)/.test(w) ? "zh-hant" : "zh-hans";
+        if (b === "no" || b === "nn") return "nb";
+        if (b === "iw") return "he";
+        if (b === "in") return "id";
+        return codes.indexOf(b) >= 0 ? b : null;
+      };
+      var saved = null;
+      try { saved = match(localStorage.getItem("tecnotarot_lang_v1")); } catch (e) {}
+      var lang = saved;
+      if (!lang) {
+        var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+        for (var i = 0; i < list.length && !lang; i++) lang = match(list[i]);
+      }
+      if (!lang || lang === "en") return;
+      location.replace("/" + lang + "/" + location.search + location.hash);
+    } catch (e) {}
+  })();
+  </script>
   <title>Tecno Tarot — Gratis 3D-tarotapp, dagens kort &amp; oändlig ambientmusik</title>
   <meta name="description" content="Gratis tarotapp med 3D-parallaxkort, dagens tarotkort och ständigt föränderlig, oändlig ambientmusik. En konstnärlig tarot — utan reklam, utan prenumeration.">
   <meta name="keywords" content="tarotapp, gratis tarotapp, offline tarot, dagens tarotkort, 3D tarot, tarotläsningsapp, Bauhaus tarot, ständigt föränderlig oändlig ambientmusik, konstnärlig tarot, Tecno Tarot, Alexandre Rangel, Techno Tarot, tarotapp nedladdning, gratis tarotapp för android, gratis tarotapp för iphone, offline tarotapp">
