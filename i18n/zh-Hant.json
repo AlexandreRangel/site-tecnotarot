@@ -236,7 +236,9 @@
     "dailyDrawn": "你抽到的 Bauhaus 3D 視差牌卡",
     "cardReading": "牌卡解讀",
     "musicVolume": "不斷變化的無盡氛圍音樂音量",
-    "cardBack": "Bauhaus 牌組牌卡背面"
+    "cardBack": "Bauhaus 牌組牌卡背面",
+    "fftFullscreenOpen": "開啟全螢幕音樂視覺化",
+    "fftFullscreen": "全螢幕音樂視覺化"
   },
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot 媒體資料",

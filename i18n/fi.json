@@ -236,7 +236,9 @@
     "dailyDrawn": "Nostamasi Bauhaus-pakan 3D-parallaksikortti",
     "cardReading": "Kortin tulkinta",
     "musicVolume": "Alati muuttuvan loputtoman ambient-musiikin äänenvoimakkuus",
-    "cardBack": "Bauhaus-pakan kortin tausta"
+    "cardBack": "Bauhaus-pakan kortin tausta",
+    "fftFullscreenOpen": "Avaa musiikin visualisointi koko näytössä",
+    "fftFullscreen": "Musiikin visualisointi koko näytössä"
   },
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot lehdistömateriaali",

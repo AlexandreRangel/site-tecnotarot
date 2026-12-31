@@ -236,7 +236,9 @@
     "dailyDrawn": "Bauhaus 덱에서 뽑은 나의 3D 패럴랙스 카드",
     "cardReading": "카드 해석",
     "musicVolume": "끊임없이 변화하는 무한 앰비언트 음악 볼륨",
-    "cardBack": "Bauhaus 덱 카드 뒷면"
+    "cardBack": "Bauhaus 덱 카드 뒷면",
+    "fftFullscreenOpen": "음악 비주얼라이저를 전체 화면으로 열기",
+    "fftFullscreen": "전체 화면 음악 비주얼라이저"
   },
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot 보도 자료",

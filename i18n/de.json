@@ -236,7 +236,9 @@
     "dailyDrawn": "Deine gezogene 3D-Parallax-Karte aus dem Bauhaus-Deck",
     "cardReading": "Kartendeutung",
     "musicVolume": "Lautstärke der sich wandelnden, endlosen Ambient-Musik",
-    "cardBack": "Rückseite der Bauhaus-Deck-Karte"
+    "cardBack": "Rückseite der Bauhaus-Deck-Karte",
+    "fftFullscreenOpen": "Musik-Visualizer im Vollbild öffnen",
+    "fftFullscreen": "Musik-Visualizer im Vollbild"
   },
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot Pressemappe",

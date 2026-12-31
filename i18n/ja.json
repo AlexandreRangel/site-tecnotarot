@@ -236,7 +236,9 @@
     "dailyDrawn": "あなたが引いたBauhausデッキの3Dパララックスカード",
     "cardReading": "カードのリーディング",
     "musicVolume": "絶えず変化し続ける終わりのないアンビエント音楽の音量",
-    "cardBack": "Bauhausデッキのカード裏面"
+    "cardBack": "Bauhausデッキのカード裏面",
+    "fftFullscreenOpen": "音楽ビジュアライザーを全画面で開く",
+    "fftFullscreen": "全画面の音楽ビジュアライザー"
   },
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot報道用資料",

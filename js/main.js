@@ -510,8 +510,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     const placeSparkle = (svg, wrap) => {
       const w = wrap.clientWidth || 100;
       const h = wrap.clientHeight || 14;
-      // MYS-115c: the visualizer overlay scatters sparkles inside the bubble (it clips overflow)
-      const inside = wrap.classList.contains("viz-sparkles");
       const others = [...wrap.children].filter((el) => el !== svg && el.dataset.sx !== undefined)
         .map((el) => ({ x: parseFloat(el.dataset.sx), y: parseFloat(el.dataset.sy) }));
       const nearest = (c) => others.reduce((m, o) => Math.min(m, Math.hypot(c.x - o.x, c.y - o.y)), Infinity);
@@ -519,16 +517,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       let best = null;
       let bestD = -1;
       for (let t = 0; t < 30; t++) {
-        const c = inside
-          ? { x: sparkleRand(7, w - 7), y: sparkleRand(7, h - 7) }
-          : sparkleCandidate(w, h);
+        const c = sparkleCandidate(w, h);
         const d = nearest(c);
         if (d >= minDist) { best = c; break; }
         if (d > bestD) { bestD = d; best = c; }
       }
       // MYS-113: spread all sparkles 15% wider and 10% taller around the text.
-      const x = inside ? best.x : w / 2 + (best.x - w / 2) * 1.15;
-      const y = inside ? best.y : h / 2 + (best.y - h / 2) * 1.10;
+      const x = w / 2 + (best.x - w / 2) * 1.15;
+      const y = h / 2 + (best.y - h / 2) * 1.10;
       svg.dataset.sx = x.toFixed(2);
       svg.dataset.sy = y.toFixed(2);
       svg.style.left = x.toFixed(2) + "px";
@@ -666,7 +662,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     }
 
-    // The 12 four-tone sparkles of the music buttons and FFTs.
+    // The 12 four-tone sparkles of the music buttons.
     const musicSparkles = (className) => {
       const ns = "http://www.w3.org/2000/svg";
       const wrap = document.createElement("span");
@@ -774,18 +770,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(decorateMusicButton);
     }
 
-    // MYS-115c: the same 12 sparkles over the FFT bars; CSS shows them only while playing.
-    const vizBtn = document.getElementById("gen-music-viz-btn");
-    if (vizBtn) {
-      addSparkleOverlay(vizBtn, "viz-sparkles");
-    }
-
-    // Deck cards: the same sparkles around each button label and over each FFT panel.
+    // Deck cards: the same sparkles around each button label (the FFTs draw their own sparks, js/audio.js).
     // The catalog is rendered again on language changes, so this runs after every render.
     const decorateDeckMusic = () => {
       document.querySelectorAll(".deck-music").forEach((box) => {
         addSparkleOverlay(box.querySelector(".gen-play-label"), "music-sparkles");
-        addSparkleOverlay(box.querySelector(".deck-fft-panel"), "viz-sparkles");
       });
     };
     decorateDeckMusic();

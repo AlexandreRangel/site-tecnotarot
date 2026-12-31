@@ -236,7 +236,9 @@
     "dailyDrawn": "Ваша витягнута 3D-карта з паралаксом із колоди Bauhaus",
     "cardReading": "Тлумачення карти",
     "musicVolume": "Гучність нескінченної ембієнт-музики, що постійно змінюється",
-    "cardBack": "Зворот карти колоди Bauhaus"
+    "cardBack": "Зворот карти колоди Bauhaus",
+    "fftFullscreenOpen": "Відкрити музичний візуалізатор на весь екран",
+    "fftFullscreen": "Музичний візуалізатор на весь екран"
   },
   "presskit": {
     "openLabel": "PressKit · прес-матеріали Tecno Tarot",

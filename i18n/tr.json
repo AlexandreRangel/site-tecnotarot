@@ -236,7 +236,9 @@
     "dailyDrawn": "Çektiğiniz Bauhaus 3D paralaks kartı",
     "cardReading": "Kart yorumu",
     "musicVolume": "Sürekli değişen sonsuz ambient müzik ses düzeyi",
-    "cardBack": "Bauhaus Destesi kart arkası"
+    "cardBack": "Bauhaus Destesi kart arkası",
+    "fftFullscreenOpen": "Müzik görselleştiriciyi tam ekranda aç",
+    "fftFullscreen": "Tam ekran müzik görselleştirici"
   },
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot basın kiti",

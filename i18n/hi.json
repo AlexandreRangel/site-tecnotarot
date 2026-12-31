@@ -236,7 +236,9 @@
     "dailyDrawn": "Bauhaus डेक से निकाला गया आपका 3D पैरालैक्स कार्ड",
     "cardReading": "कार्ड रीडिंग",
     "musicVolume": "अनंत परिवर्तनीय एम्बिएंट संगीत का वॉल्यूम",
-    "cardBack": "Bauhaus डेक के कार्ड का पिछला भाग"
+    "cardBack": "Bauhaus डेक के कार्ड का पिछला भाग",
+    "fftFullscreenOpen": "संगीत विज़ुअलाइज़र को फ़ुल स्क्रीन में खोलें",
+    "fftFullscreen": "फ़ुल स्क्रीन संगीत विज़ुअलाइज़र"
   },
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot की प्रेस किट",

@@ -236,7 +236,9 @@
     "dailyDrawn": "Dit trukne Bauhaus 3D-parallaksekort",
     "cardReading": "Kortlæsning",
     "musicVolume": "Lydstyrke for uendelig ambient musik i konstant forandring",
-    "cardBack": "Bagside af Bauhaus-kortspillet"
+    "cardBack": "Bagside af Bauhaus-kortspillet",
+    "fftFullscreenOpen": "Åbn musikvisualiseringen i fuld skærm",
+    "fftFullscreen": "Musikvisualisering i fuld skærm"
   },
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot pressemateriale",

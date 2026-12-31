@@ -348,13 +348,18 @@ for (const [name, opts] of [["desktop", {}], ["mobile", { viewport: { width: 390
     }
     await page.click(cardBtn("chinese"));
     await hidden("after the last pause");
-    // Pausing from the top FFT hides it: the keyboard focus moves to the play button
+    // The top FFT opens the fullscreen visualizer instead of pausing; Escape returns the focus to it
     await page.click("#gen-play-btn");
     await playing(page, "bauhaus");
     await page.waitForTimeout(100);
     await page.focus("#gen-music-viz-btn");
     await page.keyboard.press("Enter");
-    assert.equal(await page.evaluate(() => document.activeElement.id), "gen-play-btn");
+    assert.equal(await page.evaluate(() => document.activeElement.className), "fft-fullscreen");
+    assert.deepEqual(await page.evaluate(() => { const s = TecnoAudio.getState(); return [s.playing, s.visualizerFullscreen]; }), [true, true]);
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => !TecnoAudio.getState().visualizerFullscreen);
+    assert.equal(await page.evaluate(() => document.activeElement.id), "gen-music-viz-btn");
+    assert.equal(await page.evaluate(() => TecnoAudio.getState().playing), true);
     assert.deepEqual(errors, []);
     await ctx.close();
   });
@@ -370,7 +375,8 @@ test("sparkles: one slow cycle each (3.2 to 5.2 s), never a fast flicker", async
     document.addEventListener("animationiteration", (e) => { if (cycles.has(e.target)) cycles.set(e.target, cycles.get(e.target) + 1); }, true);
     setTimeout(() => done([...cycles].map(([s, n]) => ({ n, sec: parseFloat(getComputedStyle(s).animationDuration), set: s.parentElement.className }))), 3000);
   }));
-  for (const set of ["draw-sparkles", "music-sparkles", "viz-sparkles"]) assert.ok(r.some((s) => s.set.includes(set)), set);
+  for (const set of ["draw-sparkles", "music-sparkles"]) assert.ok(r.some((s) => s.set.includes(set)), set);
+  assert.ok(!r.some((s) => s.set.includes("viz-sparkles")), "the FFTs draw their own sparks");
   // In 3 s a cycle of 3.2 s or more can only end once
   for (const s of r) assert.ok(s.n <= 1 && s.sec >= 3.2 && s.sec <= 5.2, JSON.stringify(s));
   await ctx.close();

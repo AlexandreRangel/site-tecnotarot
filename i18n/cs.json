@@ -236,7 +236,9 @@
     "dailyDrawn": "Vaše vytažená 3D karta v paralaxe ze sady Bauhaus",
     "cardReading": "Výklad karty",
     "musicVolume": "Hlasitost nekonečné proměnlivé ambientní hudby",
-    "cardBack": "Rub karty ze sady Bauhaus"
+    "cardBack": "Rub karty ze sady Bauhaus",
+    "fftFullscreenOpen": "Otevřít vizualizér hudby na celou obrazovku",
+    "fftFullscreen": "Vizualizér hudby na celou obrazovku"
   },
   "presskit": {
     "openLabel": "PressKit · tiskové materiály Tecno Tarot",

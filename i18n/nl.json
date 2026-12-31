@@ -236,7 +236,9 @@
     "dailyDrawn": "Je getrokken 3D-parallaxkaart uit de Bauhaus-set",
     "cardReading": "Kaartuitleg",
     "musicVolume": "Volume van de steeds veranderende oneindige ambient muziek",
-    "cardBack": "Achterkant van een kaart uit de Bauhaus-set"
+    "cardBack": "Achterkant van een kaart uit de Bauhaus-set",
+    "fftFullscreenOpen": "Muziekvisualisatie op volledig scherm openen",
+    "fftFullscreen": "Muziekvisualisatie op volledig scherm"
   },
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot perskit",

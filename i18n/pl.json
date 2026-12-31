@@ -236,7 +236,9 @@
     "dailyDrawn": "Twoja wyciągnięta karta 3D w paralaksie z talii Bauhaus",
     "cardReading": "Odczyt karty",
     "musicVolume": "Głośność niekończącej się, stale zmieniającej się muzyki ambient",
-    "cardBack": "Rewers karty z talii Bauhaus"
+    "cardBack": "Rewers karty z talii Bauhaus",
+    "fftFullscreenOpen": "Otwórz wizualizator muzyki na pełnym ekranie",
+    "fftFullscreen": "Wizualizator muzyki na pełnym ekranie"
   },
   "presskit": {
     "openLabel": "PressKit · materiały prasowe Tecno Tarot",

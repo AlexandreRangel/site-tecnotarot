@@ -236,7 +236,9 @@
     "dailyDrawn": "הקלף התלת-ממדי בפרלקסה ששלפתם מחפיסת Bauhaus",
     "cardReading": "קריאת הקלף",
     "musicVolume": "עוצמת מוזיקת האמביינט האינסופית המשתנה תמיד",
-    "cardBack": "גב הקלף של חפיסת Bauhaus"
+    "cardBack": "גב הקלף של חפיסת Bauhaus",
+    "fftFullscreenOpen": "פתיחת הוויזואליזציה של המוזיקה במסך מלא",
+    "fftFullscreen": "ויזואליזציה של המוזיקה במסך מלא"
   },
   "presskit": {
     "openLabel": "PressKit · ערכת עיתונות של Tecno Tarot",

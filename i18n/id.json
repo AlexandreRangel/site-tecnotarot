@@ -236,7 +236,9 @@
     "dailyDrawn": "Kartu 3D paralaks yang Anda tarik dari Dek Bauhaus",
     "cardReading": "Pembacaan kartu",
     "musicVolume": "Volume musik ambient tanpa akhir yang selalu berubah",
-    "cardBack": "Bagian belakang kartu Dek Bauhaus"
+    "cardBack": "Bagian belakang kartu Dek Bauhaus",
+    "fftFullscreenOpen": "Buka visualisasi musik layar penuh",
+    "fftFullscreen": "Visualisasi musik layar penuh"
   },
   "presskit": {
     "openLabel": "PressKit · kit pers Tecno Tarot",

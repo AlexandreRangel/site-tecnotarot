@@ -236,7 +236,9 @@
     "dailyDrawn": "بطاقتك المسحوبة ببارالاكس ثلاثي الأبعاد من مجموعة Bauhaus",
     "cardReading": "قراءة البطاقة",
     "musicVolume": "مستوى صوت الموسيقى المحيطية المتغيرة بلا نهاية",
-    "cardBack": "ظهر بطاقة من مجموعة Bauhaus"
+    "cardBack": "ظهر بطاقة من مجموعة Bauhaus",
+    "fftFullscreenOpen": "فتح العرض المرئي للموسيقى بملء الشاشة",
+    "fftFullscreen": "العرض المرئي للموسيقى بملء الشاشة"
   },
   "presskit": {
     "openLabel": "PressKit · الملف الصحفي لـ Tecno Tarot",

@@ -236,7 +236,9 @@
     "dailyDrawn": "A kihúzott Bauhaus 3D parallax lapod",
     "cardReading": "Lap olvasata",
     "musicVolume": "Folyamatosan változó, végtelen ambient zene hangereje",
-    "cardBack": "A Bauhaus pakli lapjának hátoldala"
+    "cardBack": "A Bauhaus pakli lapjának hátoldala",
+    "fftFullscreenOpen": "A zenei vizualizáció megnyitása teljes képernyőn",
+    "fftFullscreen": "Teljes képernyős zenei vizualizáció"
   },
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot sajtócsomag",

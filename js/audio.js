@@ -17,6 +17,47 @@ window.TecnoAudio = (() => {
     classic: { base: "/assets/audio/classic-live/", trimDb: -8.5, kneeHz: 7000, labels: ["decks.playClassic", "decks.stopClassic"] },
     chinese: { base: "/assets/audio/chinese-live/", trimDb: -10, kneeHz: 7000, labels: ["decks.playChinese", "decks.stopChinese"] }
   };
+  // ---- FFT sparks: the ONE place to tweak them (Alexandre, 31/12/2026). Used by every FFT: top, deck cards, fullscreen.
+  // A spark is a small 4-point sparkle thrown from the tip of a bar by a strong note attack. No attack, no spark.
+  // Lengths and speeds are CSS px on a small FFT (scaleRefPx tall); taller canvases multiply them all by one scale.
+  const SPARKS = {
+    max: 12, // sparks alive at the same time on each FFT
+    tones: ["#FFD86B", "#7FFFD4", "#7FE8FF", "#85FFB0"], // yellow, aqua, blue, green
+    shape: "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z", // 12 x 12 box
+
+    // Birth
+    thresholdDb: 8, // how far a band must jump above its own recent level: higher = fewer sparks
+    minLevel: 0.15, // the bar must also be at least this tall (0..1), so faint noise never sparks
+    trebleBias: 1.6, // chance of a birth = (position from left 0 to right 1) ^ trebleBias: higher = more to the right
+    rareChance: 0.04, // chance left for a strong peak at the far left (bass)
+    cooldownS: 0.14, // shortest time between two births
+    recentRiseS: 0.15, // how fast the "recent level" catches up with a louder sound...
+    recentFallS: 0.6, // ...and how slowly it forgets it (slower = a trembling note does not spark again)
+    attackWidth: 0.015, // part of the width that counts as the same attack around the bar that sparked
+
+    // Look
+    sizePx: [4.5, 7], // smallest and largest sparkle
+    shrink: 0.25, // part of the size lost by the end of its life
+    alpha: 1, // opacity at birth
+
+    // Movement
+    speedPerDb: 1.7, // push away from the tip, px per second for each dB of the attack
+    maxAttackDb: 36, // stronger attacks do not push harder than this
+    drag: 1.6, // deceleration: higher = stops sooner (total path = speed / drag)
+    sideways: 0.35, // sideways part of the push, at most, to either side
+    driftPx: 5, // own slow sway, px per second
+    driftHz: 0.35, // sways per second
+
+    // End
+    fadeS: 2, // time to disappear
+    fadeCurve: 1.4, // 1 = even fade; higher = fades more at the beginning
+    ringingSlowdown: 0.35, // the fade is up to this much slower while its bar still rings (0 = never)
+
+    // Scale of sizes and speeds: (canvas height / scaleRefPx) ^ scalePower, inside scaleRange
+    scaleRefPx: 90,
+    scalePower: 0.45,
+    scaleRange: [0.9, 3.6]
+  };
   const NOTE_PC = { C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, F: 5, "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10, Bb: 10, B: 11 };
   const STOP_FADE_S = 0.45;
   const MELODIC = new Set(["eno_loops", "random_walk", "chords", "scatter"]);
@@ -1044,9 +1085,11 @@ window.TecnoAudio = (() => {
         }
         btn.dispatchEvent(new Event("tecnotarot:musiclabel"));
       } else {
-        btn.setAttribute("data-i18n-aria", key);
-        btn.setAttribute("aria-label", t(key));
-        btn.setAttribute("title", t(key));
+        // The top FFT: while it plays, a click opens the fullscreen visualizer instead of pausing
+        const label = playing ? "a11y.fftFullscreenOpen" : key;
+        btn.setAttribute("data-i18n-aria", label);
+        btn.setAttribute("aria-label", t(label));
+        btn.setAttribute("title", t(label));
       }
     });
     // FFT + volume (top player and deck cards): only visible while their deck plays
@@ -1055,7 +1098,15 @@ window.TecnoAudio = (() => {
       const on = Boolean(session && session.playing && session.deckId === panel.getAttribute("data-fft-deck"));
       panel.classList.toggle("is-visible", on);
     });
-    // The top FFT is also a pause button: when it hides itself, keyboard focus goes to the play button beside it
+    // The FFT of a card is a button too (hidden, so out of the Tab order, unless its deck plays)
+    document.querySelectorAll(".deck-fft-panel").forEach((panel) => {
+      panel.setAttribute("role", "button");
+      panel.setAttribute("tabindex", "0");
+      panel.setAttribute("data-i18n-aria", "a11y.fftFullscreenOpen");
+      panel.setAttribute("aria-label", t("a11y.fftFullscreenOpen"));
+    });
+    syncFullscreen();
+    // When the top FFT hides itself, keyboard focus goes to the play button beside it
     if (focused && focused.id === "gen-music-viz-btn" && focused.getAttribute("aria-pressed") !== "true") {
       document.getElementById("gen-play-btn").focus({ preventScroll: true });
     }
@@ -1147,6 +1198,8 @@ window.TecnoAudio = (() => {
   const COLOR_GROUPS = 12; // gradients from left to right, one fill each: about 2% of saturation per step
   const STATE_ALPHA = { playing: 0.96, loading: 0.76, idle: 0.66 };
 
+  const FULL_PITCH = 5; // fullscreen: CSS px from one bar to the next (3 px bar + 2 px gap)
+
   const views = [];
   const spectra = new Map(); // number of bars -> spectrum (typed arrays, see createSpectrum)
   let freqData = null; // [left, right]
@@ -1176,12 +1229,15 @@ window.TecnoAudio = (() => {
     ? new ResizeObserver((entries) => {
       for (const e of entries) {
         const view = viewOf(e.target);
-        if (view) measureView(view, e.devicePixelContentBoxSize && e.devicePixelContentBoxSize[0]);
+        if (!view) continue;
+        view.exact = e.devicePixelContentBoxSize && e.devicePixelContentBoxSize[0];
+        measureView(view);
       }
     })
     : null;
 
-  function measureView(view, exact) {
+  function measureView(view) {
+    const { exact } = view;
     const w = view.canvas.clientWidth;
     const h = view.canvas.clientHeight;
     if (!w || !h) return;
@@ -1191,18 +1247,35 @@ window.TecnoAudio = (() => {
     // As many bars as fit sharply: at least 2 CSS px for each bar and its gap, and 1 device px for each of the two
     // (2 px bars on the top FFT, which has room for them). It never goes below 56 (phones), the cards never below 40.
     const fits = (n) => w >= n * 2 && width >= (view.top ? n * 3 : n * 2 + 1);
-    view.bars = view.top ? [216, 180, 144, 120, 108, 96, 72, 64].find(fits) || 56 : [144, 120, 108, 96, 72, 56, 48].find(fits) || 40;
+    const bars = view.bars;
+    if (view.full) view.bars = Math.max(1, Math.floor((width - 2 * Math.round(1.25 * dpr) + 1) / Math.round(FULL_PITCH * dpr)));
+    else view.bars = view.top ? [216, 180, 144, 120, 108, 96, 72, 64].find(fits) || 56 : [144, 120, 108, 96, 72, 56, 48].find(fits) || 40;
     if (view.canvas.width !== width || view.canvas.height !== height) {
       view.canvas.width = width;
       view.canvas.height = height;
+      clearSparks(view); // their positions belong to the old size
     }
+    view.c2d.imageSmoothingQuality = "medium"; // sparks are scaled-down sprites; a resize resets it
+    view.sparkScale = dpr * clamp(Math.pow(h / SPARKS.scaleRefPx, SPARKS.scalePower), SPARKS.scaleRange[0], SPARKS.scaleRange[1]);
     const host = view.canvas.parentElement;
     const css = getComputedStyle(host);
     const radius = Math.max(0, (parseFloat(css.borderTopLeftRadius) || 0) - (parseFloat(css.borderTopWidth) || 0));
     view.geo = barGeometry(view.bars, width, height, dpr, radius * dpr);
     view.bars = view.geo.bars; // the pitch may fit a few more bars than the preset
     view.gradients = {};
+    if (view.full) {
+      if (view.bars !== bars) spectra.delete(bars); // resizing a window must not pile up spectra
+      view.line = centerLine(view, dpr);
+    }
     drawView(view);
+  }
+
+  // The same soft yellow line as .fft-center-line, painted on the fullscreen canvas behind the bars
+  function centerLine({ c2d, geo }, dpr) {
+    const half = 1.25 * dpr;
+    const fill = c2d.createLinearGradient(0, geo.mid - half, 0, geo.mid + half);
+    for (const [at, alpha] of [[0, 0], [0.3, 0.33], [0.7, 0.33], [1, 0]]) fill.addColorStop(at, `rgba(255, 241, 61, ${alpha})`);
+    return { fill, y: geo.mid - half, height: 2 * half };
   }
 
   // Positions and height limits of the bars, in device pixels. The bars span the whole width. They stay `margin` (at
@@ -1239,7 +1312,7 @@ window.TecnoAudio = (() => {
 
   function registerCanvases() {
     for (let i = views.length - 1; i >= 0; i--) {
-      if (views[i].canvas.isConnected) continue;
+      if (views[i].full || views[i].canvas.isConnected) continue;
       if (viewIO) viewIO.unobserve(views[i].canvas);
       if (viewRO) viewRO.unobserve(views[i].canvas);
       views.splice(i, 1);
@@ -1248,7 +1321,8 @@ window.TecnoAudio = (() => {
       if (viewOf(canvas)) return;
       const view = {
         canvas, c2d: canvas.getContext("2d"), deckId: canvas.getAttribute("data-fft-deck"),
-        top: !canvas.closest(".deck-fft"), onScreen: !viewIO, bars: 56, geo: null, gradients: {}
+        top: !canvas.closest(".deck-fft"), onScreen: !viewIO, bars: 56, geo: null, gradients: {},
+        sparks: createSparks(), sparkScale: 1
       };
       views.push(view);
       // Center line is a CSS overlay, not canvas pixels, so bar measurements still see the gaps.
@@ -1291,7 +1365,8 @@ window.TecnoAudio = (() => {
       tilt[i] = Math.max(0, Math.min(TILT_MAX, Math.log2(centre / TILT_FROM_HZ) * TILT));
     }
     const pair = () => [new Float32Array(bars), new Float32Array(bars)];
-    return { bars, edges, tilt, level: pair(), peak: pair(), smooth: pair(), ref: REF_MIN, stamp: 0, moving: false };
+    return { bars, edges, tilt, level: pair(), peak: pair(), smooth: pair(), ref: REF_MIN, stamp: 0, moving: false,
+      recent: pair(), cooldown: 0, attack: { bar: -1, channel: 0, db: 0 } };
   }
 
   // The single analysis pass of the frame: one read per channel. Bars move only with real audio.
@@ -1354,6 +1429,135 @@ window.TecnoAudio = (() => {
     }
   }
 
+  // ---- sparks (parameters: SPARKS, at the top of this file)
+
+  // Fixed pool: sparks are reused, never created while drawing
+  function createSparks() {
+    return Array.from({ length: SPARKS.max }, () => ({
+      alive: false, sprite: null, x: 0, y: 0, vx: 0, vy: 0, size: 0, age: 0, time: 0, phase: 0, bar: 0, channel: 0, level: 1
+    }));
+  }
+
+  function clearSparks(view) {
+    for (let i = 0; i < view.sparks.length; i++) view.sparks[i].alive = false;
+  }
+
+  // One pre-rendered sparkle per tone, made at the first birth
+  let sparkSprites = null;
+  function makeSparkSprites() {
+    const shape = new Path2D(SPARKS.shape);
+    return SPARKS.tones.map((tone) => {
+      const sprite = document.createElement("canvas");
+      sprite.width = sprite.height = 64;
+      const c2d = sprite.getContext("2d");
+      c2d.scale(64 / 12, 64 / 12);
+      c2d.fillStyle = tone;
+      c2d.fill(shape);
+      return sprite;
+    });
+  }
+
+  // Looks for the strongest attack of this frame: a local peak that jumped well above the recent level of its band.
+  // At most one per frame, and only after the cooldown. `fresh`: the first frame after a pause only learns the levels.
+  function detectAttack(sp, dt, fresh) {
+    const { bars, attack } = sp;
+    attack.bar = -1;
+    sp.cooldown = Math.max(0, sp.cooldown - dt);
+    const rise = 1 - Math.exp(-dt / SPARKS.recentRiseS);
+    const fall = 1 - Math.exp(-dt / SPARKS.recentFallS);
+    let best = 0;
+    let chance = 0;
+    for (let channel = 0; channel < 2; channel++) {
+      const level = sp.level[channel];
+      const recent = sp.recent[channel];
+      const smooth = sp.smooth[channel];
+      for (let i = 0; i < bars; i++) {
+        const jump = level[i] - recent[i];
+        recent[i] += fresh ? jump : jump * (jump > 0 ? rise : fall);
+        const db = jump / DB;
+        if (fresh || sp.cooldown > 0 || db < SPARKS.thresholdDb || smooth[i] < SPARKS.minLevel) continue;
+        if ((i > 0 && level[i - 1] > level[i]) || (i < bars - 1 && level[i + 1] > level[i])) continue;
+        const odds = SPARKS.rareChance + (1 - SPARKS.rareChance) * Math.pow(i / Math.max(1, bars - 1), SPARKS.trebleBias);
+        if (db * odds <= best) continue;
+        best = db * odds;
+        chance = odds;
+        attack.bar = i;
+        attack.channel = channel;
+        attack.db = db;
+      }
+    }
+    if (attack.bar < 0) return;
+    // Used up, whether it sparks or not: the same attack does not get a second try
+    const reach = Math.ceil(bars * SPARKS.attackWidth);
+    const level = sp.level[attack.channel];
+    const recent = sp.recent[attack.channel];
+    for (let i = Math.max(0, attack.bar - reach); i <= Math.min(bars - 1, attack.bar + reach); i++) recent[i] = Math.max(recent[i], level[i]);
+    if (Math.random() < chance) sp.cooldown = SPARKS.cooldownS;
+    else attack.bar = -1;
+  }
+
+  function bearSpark(view, sp) {
+    const { bar, channel, db } = sp.attack;
+    let spark = null;
+    for (let i = 0; i < view.sparks.length && !spark; i++) if (!view.sparks[i].alive) spark = view.sparks[i];
+    if (!spark) return;
+    if (!sparkSprites) sparkSprites = makeSparkSprites();
+    const { x, up, down, barW, mid } = view.geo;
+    const scale = view.sparkScale;
+    const out = channel === 0 ? -1 : 1; // left channel: up, right channel: down
+    const height = Math.min(1, sp.smooth[channel][bar]) * SPAN * (channel === 0 ? up[bar] : down[bar]);
+    spark.alive = true;
+    spark.sprite = oneOf(sparkSprites);
+    spark.size = (SPARKS.sizePx[0] + (SPARKS.sizePx[1] - SPARKS.sizePx[0]) * Math.random()) * scale;
+    spark.x = x[bar] + barW / 2;
+    spark.y = mid + out * height;
+    // Never pushed past the edge of the canvas: with little room above a tall bar it just travels less
+    const room = Math.max(0, (channel === 0 ? mid : view.canvas.height - mid) - height - spark.size / 2);
+    const speed = Math.min(db, SPARKS.maxAttackDb) * SPARKS.speedPerDb * scale;
+    spark.vy = out * Math.min(speed, room * SPARKS.drag);
+    spark.vx = speed * SPARKS.sideways * (Math.random() * 2 - 1);
+    spark.age = 0;
+    spark.time = 0;
+    spark.phase = Math.random() * 2 * Math.PI;
+    spark.bar = bar;
+    spark.channel = channel;
+    spark.level = sp.smooth[channel][bar];
+  }
+
+  // Moves and fades the sparks of one canvas, then adds the one of this frame's attack
+  function stepSparks(view, sp, dt) {
+    const keep = Math.exp(-SPARKS.drag * dt);
+    const path = (1 - keep) / SPARKS.drag; // exact distance under drag, at any frame rate
+    for (let i = 0; i < view.sparks.length; i++) {
+      const spark = view.sparks[i];
+      if (!spark.alive) continue;
+      const ringing = Math.min(1, sp.smooth[spark.channel][spark.bar] / spark.level);
+      spark.age += (dt / SPARKS.fadeS) * (1 - SPARKS.ringingSlowdown * ringing);
+      if (spark.age >= 1) {
+        spark.alive = false;
+        continue;
+      }
+      spark.time += dt;
+      const sway = Math.sin(spark.phase + 2 * Math.PI * SPARKS.driftHz * spark.time) * SPARKS.driftPx * view.sparkScale;
+      spark.x += spark.vx * path + sway * dt;
+      spark.y += spark.vy * path;
+      spark.vx *= keep;
+      spark.vy *= keep;
+    }
+    if (sp.attack.bar >= 0) bearSpark(view, sp);
+  }
+
+  function drawSparks({ c2d, sparks }) {
+    for (let i = 0; i < sparks.length; i++) {
+      const spark = sparks[i];
+      if (!spark.alive) continue;
+      const size = spark.size * (1 - SPARKS.shrink * spark.age);
+      c2d.globalAlpha = SPARKS.alpha * Math.pow(1 - spark.age, SPARKS.fadeCurve);
+      c2d.drawImage(spark.sprite, spark.x - size / 2, spark.y - size / 2, size, size);
+    }
+    c2d.globalAlpha = 1;
+  }
+
   // The vertical gradients of one canvas, one per group of columns. Made on first use after a resize, then reused.
   function viewGradients(view, state) {
     if (!view.gradients[state]) {
@@ -1382,6 +1586,10 @@ window.TecnoAudio = (() => {
     const fills = viewGradients(view, mine && mine.playing ? "playing" : mine ? "loading" : "idle");
 
     c2d.clearRect(0, 0, canvas.width, canvas.height);
+    if (view.line) {
+      c2d.fillStyle = view.line.fill;
+      c2d.fillRect(0, view.line.y, canvas.width, view.line.height);
+    }
     for (let group = 0, i = 0; group < COLOR_GROUPS; group++) {
       const end = Math.round((group + 1) * x.length / COLOR_GROUPS);
       c2d.fillStyle = fills[group];
@@ -1397,9 +1605,11 @@ window.TecnoAudio = (() => {
       }
       c2d.fill();
     }
+    if (live) drawSparks(view);
   }
 
-  const isDrawn = (v) => v.onScreen && v.deckId === vizDeck;
+  // While the fullscreen visualizer is open, it is the only canvas drawn
+  const isDrawn = (v) => (fullscreen ? v === fullscreen.view : v.onScreen) && v.deckId === vizDeck;
 
   function canAnimate() {
     return Boolean(analysers && vizDeck && !document.hidden && views.some(isDrawn));
@@ -1425,6 +1635,7 @@ window.TecnoAudio = (() => {
     const calm = Boolean(reduceMotion && reduceMotion.matches);
     // Reduced motion: four quiet updates per second instead of a full-rate animation
     if (ms - lastFrameMs >= (calm && playing ? 250 : MIN_FRAME_MS)) {
+      const paused = ms - lastFrameMs > 500; // the loop was stopped: old levels say nothing about new attacks
       const dt = Math.min(0.25, (ms - lastFrameMs) / 1000);
       lastFrameMs = ms;
       frameNo++;
@@ -1436,26 +1647,199 @@ window.TecnoAudio = (() => {
         let sp = spectra.get(view.bars);
         if (!sp) spectra.set(view.bars, (sp = createSpectrum(view.bars, vizDeck)));
         if (sp.stamp !== frameNo) {
+          const fresh = paused || sp.stamp !== frameNo - 1;
           sp.stamp = frameNo;
           updateSpectrum(sp, dt, !calm);
+          if (!calm) detectAttack(sp, dt, fresh);
         }
+        if (calm) clearSparks(view); // reduced motion: no sparks at all
+        else stepSparks(view, sp, dt);
         moving = moving || sp.moving;
         drawView(view);
       }
       if (!playing && !moving) { // the bars have settled after a stop: nothing left to animate
         vizDeck = null;
+        for (const view of views) {
+          clearSparks(view);
+          drawView(view);
+        }
         return;
       }
     }
     if (playing ? ctx.state === "running" : true) frameId = requestAnimationFrame(frame);
   }
 
+  // ---------------------------------------------------------------- fullscreen visualizer
+  // One overlay with one canvas, which is just another view of the FFT engine above. It opens from the FFT of the
+  // deck that plays and closes with a click or tap, Escape or the browser's Back. The music never notices.
+
+  let overlay = null; // made on first use, in the page only while open
+  let fullscreen = null; // { view, deckId, top, scrollX, scrollY, width, openedAt, native } while open
+  let leavingHistory = false; // our own history.back() is still on its way
+
+  function openFullscreen(deckId, top) {
+    if (fullscreen || leavingHistory || !(session && session.playing && session.deckId === deckId)) return;
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.className = "fft-fullscreen";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.tabIndex = -1;
+      const canvas = document.createElement("canvas");
+      canvas.setAttribute("aria-hidden", "true");
+      overlay.appendChild(canvas);
+      overlay.addEventListener("click", () => {
+        // The second click of a double click on the small FFT must not close what the first one opened
+        if (fullscreen && performance.now() - fullscreen.openedAt > 350) closeFullscreen();
+      });
+    }
+    const canvas = overlay.firstChild;
+    const view = {
+      canvas, c2d: canvas.getContext("2d"), deckId, full: true, onScreen: true, bars: 0, geo: null, gradients: {},
+      sparks: createSparks(), sparkScale: 1
+    };
+    const root = document.documentElement;
+    fullscreen = {
+      view, deckId, top, scrollX: window.scrollX, scrollY: window.scrollY, width: window.innerWidth, openedAt: performance.now(), native: false
+    };
+    // Same room for the page while its scrollbar is gone, so nothing reflows behind the overlay
+    root.style.paddingRight = `${Math.max(0, window.innerWidth - root.clientWidth)}px`;
+    root.classList.add("fft-fullscreen-open");
+    overlay.setAttribute("aria-label", t("a11y.fftFullscreen"));
+    document.body.appendChild(overlay);
+    overlay.focus({ preventScroll: true });
+
+    for (const small of views) clearSparks(small); // they stop being drawn: nothing should hang in mid-air on return
+    views.push(view);
+    if (viewRO) {
+      try { viewRO.observe(canvas, { box: "device-pixel-content-box" }); } catch { viewRO.observe(canvas); }
+    }
+    measureView(view);
+
+    window.addEventListener("keydown", onFullscreenKey, true);
+    window.addEventListener("resize", measureFullscreen);
+    window.addEventListener("orientationchange", measureFullscreen);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", measureFullscreen);
+    document.addEventListener("fullscreenchange", onNativeFullscreen);
+
+    // Back closes the visualizer instead of leaving the page
+    history.pushState({ ...history.state, fftFullscreen: true }, "");
+    enterNativeFullscreen();
+    wakeVisualizers();
+  }
+
+  // Desktop only: on phones the overlay already fills the screen, and the Back gesture must reach the history entry
+  async function enterNativeFullscreen() {
+    const desktop = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!desktop || !overlay.requestFullscreen) return;
+    try {
+      await overlay.requestFullscreen();
+      if (!fullscreen) leaveNativeFullscreen(); // closed while the browser was still entering
+    } catch {} // refused: the overlay alone is enough
+  }
+
+  function leaveNativeFullscreen() {
+    if (overlay && document.fullscreenElement === overlay) document.exitFullscreen().catch(() => {});
+  }
+
+  function onNativeFullscreen() {
+    if (!fullscreen) return;
+    if (document.fullscreenElement === overlay) fullscreen.native = true;
+    else if (fullscreen.native) closeFullscreen(); // Escape: the browser may keep the key for itself
+  }
+
+  function onFullscreenKey(event) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      closeFullscreen();
+    } else if (event.key === "Tab") event.preventDefault(); // nothing else to focus inside the dialog
+  }
+
+  function measureFullscreen() {
+    if (fullscreen) measureView(fullscreen.view);
+  }
+
+  function onPopState() {
+    if (leavingHistory) leavingHistory = false;
+    else closeFullscreen(true);
+  }
+
+  function closeFullscreen(fromHistory = false) {
+    if (!fullscreen) return;
+    const { view, deckId, top, scrollX, scrollY, width } = fullscreen;
+    fullscreen = null;
+    window.removeEventListener("keydown", onFullscreenKey, true);
+    window.removeEventListener("resize", measureFullscreen);
+    window.removeEventListener("orientationchange", measureFullscreen);
+    if (window.visualViewport) window.visualViewport.removeEventListener("resize", measureFullscreen);
+    document.removeEventListener("fullscreenchange", onNativeFullscreen);
+
+    leaveNativeFullscreen();
+    if (viewRO) viewRO.unobserve(view.canvas);
+    views.splice(views.indexOf(view), 1);
+    if (!views.some((v) => v.bars === view.bars)) spectra.delete(view.bars);
+    overlay.remove();
+    view.canvas.width = view.canvas.height = 0; // gives the big bitmap back
+
+    const root = document.documentElement;
+    root.classList.remove("fft-fullscreen-open");
+    root.style.paddingRight = "";
+    // Same place as before, unless the screen was turned or resized meanwhile
+    if (window.innerWidth === width && (window.scrollX !== scrollX || window.scrollY !== scrollY)) {
+      window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
+    }
+
+    // Back to the FFT that opened it, or to its play button if the deck has stopped. The catalog may have been
+    // rendered again, so the element is looked up now.
+    const playing = Boolean(session && session.playing && session.deckId === deckId);
+    const target = top
+      ? document.getElementById(playing ? "gen-music-viz-btn" : "gen-play-btn")
+      : document.querySelector(playing ? `.deck-fft[data-fft-deck="${deckId}"] .deck-fft-panel` : `.music-btn[data-music-deck="${deckId}"]`);
+    if (target) target.focus({ preventScroll: true });
+
+    if (!fromHistory) {
+      leavingHistory = true;
+      history.back();
+      setTimeout(() => { leavingHistory = false; }, 1000); // in case the browser never reports it
+    }
+    wakeVisualizers();
+  }
+
+  // Called on every state or language change: the visualizer only lives while its deck plays
+  function syncFullscreen() {
+    if (!fullscreen) return;
+    if (session && session.playing && session.deckId === fullscreen.deckId) overlay.setAttribute("aria-label", t("a11y.fftFullscreen"));
+    else closeFullscreen();
+  }
+
+  // The FFT panel of a deck card under an event, if there is one
+  const cardFft = (event) => event.target.closest && event.target.closest(".deck-fft-panel");
+  const openFromCard = (panel) => openFullscreen(panel.closest(".deck-fft").getAttribute("data-fft-deck"), false);
+
   // ---------------------------------------------------------------- init
 
   function init() {
     document.querySelectorAll("#sound [data-music-deck]").forEach((btn) => {
-      btn.addEventListener("click", () => toggleDeck(btn.getAttribute("data-music-deck")));
+      btn.addEventListener("click", () => {
+        const deckId = btn.getAttribute("data-music-deck");
+        const isFft = btn.id === "gen-music-viz-btn";
+        if (isFft && session && session.playing && session.deckId === deckId) openFullscreen(deckId, true);
+        else toggleDeck(deckId);
+      });
     });
+    // Delegated, like the volume below
+    document.addEventListener("click", (event) => {
+      const panel = cardFft(event);
+      if (panel) openFromCard(panel);
+    });
+    document.addEventListener("keydown", (event) => {
+      const panel = (event.key === "Enter" || event.key === " ") && cardFft(event);
+      if (!panel) return;
+      event.preventDefault(); // Space must not scroll the page
+      if (!event.repeat) openFromCard(panel);
+    });
+    window.addEventListener("popstate", onPopState);
     // Delegated: the catalog is rendered again on language changes
     document.addEventListener("input", (event) => {
       if (event.target.matches(".music-volume")) setVolume(Number(event.target.value));
@@ -1483,6 +1867,7 @@ window.TecnoAudio = (() => {
       activeVoices: session ? session.voices : 0,
       audioState: ctx ? ctx.state : "uninitialized",
       visualizerRunning: Boolean(frameId),
+      visualizerFullscreen: Boolean(fullscreen),
       previewPlaying: Boolean(activePreviewSrc) && !previewAudio.paused
     };
   }

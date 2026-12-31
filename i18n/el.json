@@ -236,7 +236,9 @@
     "dailyDrawn": "Η κάρτα 3D με παράλλαξη που τράβηξες από την τράπουλα Bauhaus",
     "cardReading": "Ανάγνωση κάρτας",
     "musicVolume": "Ένταση ατέρμονης ambient μουσικής που διαρκώς μεταβάλλεται",
-    "cardBack": "Πίσω όψη κάρτας από την τράπουλα Bauhaus"
+    "cardBack": "Πίσω όψη κάρτας από την τράπουλα Bauhaus",
+    "fftFullscreenOpen": "Άνοιγμα της οπτικοποίησης μουσικής σε πλήρη οθόνη",
+    "fftFullscreen": "Οπτικοποίηση μουσικής σε πλήρη οθόνη"
   },
   "presskit": {
     "openLabel": "PressKit · υλικό τύπου για το Tecno Tarot",

@@ -236,7 +236,9 @@
     "dailyDrawn": "Ваша вытянутая 3D-карта с параллаксом из колоды Bauhaus",
     "cardReading": "Толкование карты",
     "musicVolume": "Громкость бесконечной, постоянно меняющейся эмбиент-музыки",
-    "cardBack": "Рубашка карты колоды Bauhaus"
+    "cardBack": "Рубашка карты колоды Bauhaus",
+    "fftFullscreenOpen": "Открыть музыкальный визуализатор на весь экран",
+    "fftFullscreen": "Музыкальный визуализатор на весь экран"
   },
   "presskit": {
     "openLabel": "PressKit · материалы для прессы Tecno Tarot",
