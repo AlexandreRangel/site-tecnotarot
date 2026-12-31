@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "Kérek e-mailt a megjelenés napján",
+    "titleLaunched": "Kérem a híreket és az új kiegészítő paklikat e-mailben",
     "emailLabel": "Az e-mail-címed",
     "nameLabel": "A neved (nem kötelező)",
     "langLabel": "Az e-mailek nyelve",
     "submit": "Feliratkozom a listára",
     "sending": "Küldés...",
     "consent": "Értesítést kapsz a megjelenésről és híreket, amikor új Tecno Tarot paklik érkeznek. Nincs spam, egy kattintással leiratkozhatsz.",
+    "consentLaunched": "Híreket és értesítést kapsz minden új kiegészítő Tecno Tarot pakliról. Nincs spam, egy kattintással leiratkozhatsz.",
     "success": "Sikeres feliratkozás! A feliratkozásodat megerősítettük.",
     "invalidEmail": "Adj meg érvényes e-mail-címet."
   },

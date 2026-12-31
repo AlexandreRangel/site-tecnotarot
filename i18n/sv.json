@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "Mejla mig på lanseringsdagen",
+    "titleLaunched": "Mejla mig nyheter och nya extra kortlekar",
     "emailLabel": "Din e-post",
     "nameLabel": "Ditt namn (valfritt)",
     "langLabel": "Språk för e-post",
     "submit": "Gå med i listan",
     "sending": "Skickar...",
     "consent": "Få lanseringsbesked och uppdateringar när nya Tecno Tarot-kortlekar släpps. Ingen skräppost, avsluta med ett klick.",
+    "consentLaunched": "Få nyheter och besked om varje ny extra Tecno Tarot-kortlek. Ingen skräppost, avsluta med ett klick.",
     "success": "Du är med! Din anmälan är bekräftad.",
     "invalidEmail": "Ange en giltig e-postadress."
   },

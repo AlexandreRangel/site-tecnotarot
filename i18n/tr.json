@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "Çıkış günü bana e-posta gönderin",
+    "titleLaunched": "Haberleri ve ek deste çıkışlarını bana e-postayla gönderin",
     "emailLabel": "E-posta adresiniz",
     "nameLabel": "Adınız (isteğe bağlı)",
     "langLabel": "E-posta dili",
     "submit": "Listeye katıl",
     "sending": "Gönderiliyor...",
     "consent": "Çıkış bildirimi ve yeni Tecno Tarot desteleri geldiğinde güncellemeler alın. Spam yok, tek tıkla abonelikten çıkış.",
+    "consentLaunched": "Haberleri ve her yeni ek Tecno Tarot destesi için bildirim alın. Spam yok, tek tıkla abonelikten çıkış.",
     "success": "Kaydınız tamam! Kaydınız onaylandı.",
     "invalidEmail": "Lütfen geçerli bir e-posta adresi girin."
   },

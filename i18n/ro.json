@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "Trimite-mi e-mail în ziua lansării",
+    "titleLaunched": "Trimite-mi noutăți și lansări de seturi suplimentare",
     "emailLabel": "Adresa ta de e-mail",
     "nameLabel": "Numele tău (opțional)",
     "langLabel": "Limba e-mailului",
     "submit": "Înscrie-mă pe listă",
     "sending": "Se trimite...",
     "consent": "Primește notificarea lansării și noutăți când apar seturi noi Tecno Tarot. Fără spam, dezabonare cu un singur clic.",
+    "consentLaunched": "Primește noutăți și o notificare pentru fiecare set suplimentar nou Tecno Tarot. Fără spam, dezabonare cu un singur clic.",
     "success": "Ești pe listă! Înscrierea ta a fost confirmată.",
     "invalidEmail": "Te rugăm să introduci o adresă de e-mail validă."
   },

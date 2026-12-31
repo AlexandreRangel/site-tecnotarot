@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "上线当天邮件通知我",
+    "titleLaunched": "邮件接收最新消息和附加牌组发布",
     "emailLabel": "您的邮箱",
     "nameLabel": "您的姓名（可选）",
     "langLabel": "邮件语言",
     "submit": "加入列表",
     "sending": "发送中…",
     "consent": "接收上线提醒，以及 Tecno Tarot 新牌组发布时的通知。无垃圾邮件，一键退订。",
+    "consentLaunched": "接收最新消息，以及每套 Tecno Tarot 新附加牌组的发布通知。无垃圾邮件，一键退订。",
     "success": "已加入！您的订阅已确认。",
     "invalidEmail": "请输入有效的邮箱地址。"
   },

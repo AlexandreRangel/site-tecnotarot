@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "Avísame el día del lanzamiento",
+    "titleLaunched": "Quiero recibir novedades y lanzamientos de mazos adicionales",
     "emailLabel": "Tu correo electrónico",
     "nameLabel": "Tu nombre (opcional)",
     "langLabel": "Idioma del correo",
     "submit": "Unirme a la lista",
     "sending": "Enviando...",
     "consent": "Recibe el aviso del lanzamiento y novedades cuando lleguen nuevos mazos de Tecno Tarot. Sin spam, baja en un clic.",
+    "consentLaunched": "Recibe novedades y el aviso de cada nuevo mazo adicional de Tecno Tarot. Sin spam, baja en un clic.",
     "success": "¡Listo! Tu suscripción está confirmada.",
     "invalidEmail": "Ingresa una dirección de correo electrónico válida."
   },

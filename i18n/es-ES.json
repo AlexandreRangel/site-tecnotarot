@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "Avisadme el día del lanzamiento",
+    "titleLaunched": "Quiero recibir novedades y lanzamientos de barajas adicionales",
     "emailLabel": "Tu correo electrónico",
     "nameLabel": "Tu nombre (opcional)",
     "langLabel": "Idioma de los correos",
     "submit": "Apuntarme a la lista",
     "sending": "Enviando...",
     "consent": "Recibe el aviso del lanzamiento y las novedades cuando salgan nuevas barajas de Tecno Tarot. Sin spam, te das de baja con un clic.",
+    "consentLaunched": "Recibe novedades y el aviso de cada nueva baraja adicional de Tecno Tarot. Sin spam, te das de baja con un clic.",
     "success": "¡Hecho! Ya estás en la lista.",
     "invalidEmail": "Introduce una dirección de correo electrónico válida."
   },

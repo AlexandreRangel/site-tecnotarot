@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "Email me on launch day",
+    "titleLaunched": "Email me news and additional deck releases",
     "emailLabel": "Your email",
     "nameLabel": "Your name (optional)",
     "langLabel": "Email language",
     "submit": "Join the list",
     "sending": "Sending...",
     "consent": "Receive the launch alert and updates when new Tecno Tarot decks arrive. No spam, 1-click unsubscribe.",
+    "consentLaunched": "Receive news and an alert for each new additional Tecno Tarot deck. No spam, 1-click unsubscribe.",
     "success": "You're in! Your subscription is confirmed.",
     "invalidEmail": "Please enter a valid email address."
   },

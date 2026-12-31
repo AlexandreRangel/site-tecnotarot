@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "Lähetä minulle sähköposti julkaisupäivänä",
+    "titleLaunched": "Lähetä minulle uutiset ja uudet lisäpakat",
     "emailLabel": "Sähköpostiosoitteesi",
     "nameLabel": "Nimesi (valinnainen)",
     "langLabel": "Sähköpostin kieli",
     "submit": "Liity listalle",
     "sending": "Lähetetään...",
     "consent": "Saat ilmoituksen julkaisusta ja uutisia uusista Tecno Tarot -pakoista. Ei roskapostia, peruutus yhdellä klikkauksella.",
+    "consentLaunched": "Saat uutisia ja ilmoituksen jokaisesta uudesta Tecno Tarot -lisäpakasta. Ei roskapostia, peruutus yhdellä klikkauksella.",
     "success": "Olet mukana! Tilauksesi on vahvistettu.",
     "invalidEmail": "Anna kelvollinen sähköpostiosoite."
   },

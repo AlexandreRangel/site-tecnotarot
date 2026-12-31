@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "Chci e-mail v den spuštění",
+    "titleLaunched": "Chci novinky a nové doplňkové sady e-mailem",
     "emailLabel": "Váš e-mail",
     "nameLabel": "Vaše jméno (nepovinné)",
     "langLabel": "Jazyk e-mailu",
     "submit": "Přidat se na seznam",
     "sending": "Odesílání...",
     "consent": "Dostanete upozornění na spuštění a novinky, až dorazí nové sady Tecno Tarot. Žádný spam, odhlášení jedním kliknutím.",
+    "consentLaunched": "Dostanete novinky a upozornění na každou novou doplňkovou sadu Tecno Tarot. Žádný spam, odhlášení jedním kliknutím.",
     "success": "Hotovo! Vaše přihlášení bylo potvrzeno.",
     "invalidEmail": "Zadejte platnou e-mailovou adresu."
   },

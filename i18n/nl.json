@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "Mail mij op de lanceringsdag",
+    "titleLaunched": "Mail mij nieuws en nieuwe extra sets",
     "emailLabel": "Je e-mailadres",
     "nameLabel": "Je naam (optioneel)",
     "langLabel": "Taal van de e-mails",
     "submit": "Op de lijst zetten",
     "sending": "Verzenden...",
     "consent": "Ontvang een melding van de lancering en updates bij nieuwe Tecno Tarot-sets. Geen spam, afmelden met één klik.",
+    "consentLaunched": "Ontvang nieuws en een melding bij elke nieuwe extra Tecno Tarot-set. Geen spam, afmelden met één klik.",
     "success": "Gelukt! Je inschrijving is bevestigd.",
     "invalidEmail": "Vul een geldig e-mailadres in."
   },

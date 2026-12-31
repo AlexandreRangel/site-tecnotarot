@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "E-mel saya pada hari pelancaran",
+    "titleLaunched": "E-mel saya berita dan pelancaran dek tambahan",
     "emailLabel": "E-mel anda",
     "nameLabel": "Nama anda (pilihan)",
     "langLabel": "Bahasa e-mel",
     "submit": "Sertai senarai",
     "sending": "Menghantar...",
     "consent": "Terima makluman pelancaran dan kemas kini apabila dek Tecno Tarot baharu tiba. Tiada spam, nyahlanggan 1 klik.",
+    "consentLaunched": "Terima berita dan makluman bagi setiap dek tambahan Tecno Tarot yang baharu. Tiada spam, nyahlanggan 1 klik.",
     "success": "Anda telah disenaraikan! Pendaftaran anda telah disahkan.",
     "invalidEmail": "Sila masukkan alamat e-mel yang sah."
   },

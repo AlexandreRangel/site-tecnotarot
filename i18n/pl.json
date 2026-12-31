@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "Chcę otrzymać e-mail w dniu premiery",
+    "titleLaunched": "Chcę otrzymywać nowości i premiery dodatkowych talii",
     "emailLabel": "Twój e-mail",
     "nameLabel": "Twoje imię (opcjonalnie)",
     "langLabel": "Język e-maila",
     "submit": "Dołącz do listy",
     "sending": "Wysyłanie...",
     "consent": "Otrzymuj powiadomienie o premierze oraz informacje o nowych taliach Tecno Tarot. Bez spamu, wypisanie jednym kliknięciem.",
+    "consentLaunched": "Otrzymuj nowości i powiadomienie o każdej nowej dodatkowej talii Tecno Tarot. Bez spamu, wypisanie jednym kliknięciem.",
     "success": "Gotowe! Twój zapis został potwierdzony.",
     "invalidEmail": "Podaj prawidłowy adres e-mail."
   },

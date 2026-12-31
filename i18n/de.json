@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "Am Erscheinungstag per E-Mail benachrichtigen",
+    "titleLaunched": "Neuigkeiten und neue Zusatzdecks per E-Mail erhalten",
     "emailLabel": "Deine E-Mail-Adresse",
     "nameLabel": "Dein Name (optional)",
     "langLabel": "Sprache der E-Mails",
     "submit": "Zur Liste anmelden",
     "sending": "Wird gesendet …",
     "consent": "Erhalte die Benachrichtigung zum Start und Updates, wenn neue Tecno Tarot Decks erscheinen. Kein Spam, Abmeldung mit 1 Klick.",
+    "consentLaunched": "Erhalte Neuigkeiten und eine Benachrichtigung zu jedem neuen Tecno Tarot Zusatzdeck. Kein Spam, Abmeldung mit 1 Klick.",
     "success": "Du bist dabei! Deine Anmeldung ist bestätigt.",
     "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein."
   },

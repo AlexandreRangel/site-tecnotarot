@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "출시일에 이메일로 소식 받기",
+    "titleLaunched": "새 소식과 추가 덱 출시 소식 받기",
     "emailLabel": "이메일 주소",
     "nameLabel": "이름 (선택)",
     "langLabel": "이메일 언어",
     "submit": "목록에 등록",
     "sending": "보내는 중...",
     "consent": "출시 알림과 새 Tecno Tarot 덱 소식을 받아보세요. 스팸 없이, 클릭 한 번으로 수신 해지 가능합니다.",
+    "consentLaunched": "새 소식과 Tecno Tarot 새 추가 덱 출시 알림을 받아보세요. 스팸 없이, 클릭 한 번으로 수신 해지 가능합니다.",
     "success": "등록 완료! 등록이 확인되었습니다.",
     "invalidEmail": "올바른 이메일 주소를 입력해 주세요."
   },

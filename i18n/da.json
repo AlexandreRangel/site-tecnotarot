@@ -211,12 +211,14 @@
   },
   "waitlist": {
     "title": "Send mig en e-mail på lanceringsdagen",
+    "titleLaunched": "Send mig nyheder og nye ekstra kortspil",
     "emailLabel": "Din e-mail",
     "nameLabel": "Dit navn (valgfrit)",
     "langLabel": "Sprog for e-mails",
     "submit": "Kom på listen",
     "sending": "Sender...",
     "consent": "Få besked om lanceringen og nyt, når nye Tecno Tarot-kortspil udkommer. Ingen spam, afmeld med ét klik.",
+    "consentLaunched": "Få nyheder og besked om hvert nyt ekstra Tecno Tarot-kortspil. Ingen spam, afmeld med ét klik.",
     "success": "Du er tilmeldt! Din tilmelding er bekræftet.",
     "invalidEmail": "Indtast en gyldig e-mailadresse."
   },
