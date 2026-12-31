@@ -1139,9 +1139,9 @@ window.TecnoAudio = (() => {
   const MIN_FRAME_MS = 1000 / 60 - 4; // at most 60 draws per second, also on 120 to 165 Hz phones
   const TOP_HZ = 16000; // nothing above it lights up; the last bars cover kneeHz..TOP_HZ, wider than the rest
   const TAIL_BARS = 0.07;
-  // Colors. Every bar goes from orange at the center line to yellow at full height (31/12 02:12, Alexandre: no aquamarine), up and down, so a short bar
+  // Colors. Every bar goes from yellow at the center line to aquamarine at full height (31/12 02:13, Alexandre: no orange), up and down, so a short bar
   // stays orange. [distance from the center line (0..1 of the full height), hue, lightness]
-  const BAR_STOPS = [[0.08, 28, 56], [0.4, 39, 58], [0.75, 52, 60]]; // orange to warm yellow
+  const BAR_STOPS = [[0.08, 48, 60], [0.4, 95, 66], [0.75, 160, 75]]; // yellow to aquamarine #7FFFD4
   const SATURATION_FALL = 0.2; // full saturation on the left (bass), this much less on the right (highs)
   const COLOR_GROUPS = 12; // gradients from left to right, one fill each: about 2% of saturation per step
   const STATE_ALPHA = { playing: 0.96, loading: 0.76, idle: 0.66 };
@@ -1225,7 +1225,7 @@ window.TecnoAudio = (() => {
       up[i] = Math.max(minH, mid - edge);
       down[i] = Math.max(minH, ch - mid - edge);
     }
-    // reach: the full height of a bar, where the gradient ends in yellow
+    // reach: the full height of a bar, where the gradient ends in aquamarine
     return { x, up, down, barW, mid, minH, reach: Math.max(minH, mid - margin), round: barW >= 5 ? barW / 2 : 0 }; // rounding thin bars only softens them
   }
 
