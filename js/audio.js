@@ -10,11 +10,12 @@ window.TecnoAudio = (() => {
   // trimDb: Web Audio's compressor/limiter differ from the app's offline-measured chain, so each deck's
   // makeup gain is trimmed to give the same loudness as the Bauhaus preview (measured, see the docs).
   // cycles: the deck follows the day, 48 h, Moon and season cycles and the pack's plan of rests and breathing.
+  // kneeHz: up to here the FFT bars are spread evenly on a log scale; measured on the deck's own music (docs section 8).
   const DECKS = {
-    bauhaus: { base: "/assets/audio/bauhaus-live/", trimDb: -7.5, cycles: true, labels: ["sound.playLive", "sound.stopLive"] },
-    gaia: { base: "/assets/audio/gaia-live/", trimDb: -9, labels: ["decks.playGaia", "decks.stopGaia"] },
-    classic: { base: "/assets/audio/classic-live/", trimDb: -8.5, labels: ["decks.playClassic", "decks.stopClassic"] },
-    chinese: { base: "/assets/audio/chinese-live/", trimDb: -10, labels: ["decks.playChinese", "decks.stopChinese"] }
+    bauhaus: { base: "/assets/audio/bauhaus-live/", trimDb: -7.5, kneeHz: 4000, cycles: true, labels: ["sound.playLive", "sound.stopLive"] },
+    gaia: { base: "/assets/audio/gaia-live/", trimDb: -9, kneeHz: 7000, labels: ["decks.playGaia", "decks.stopGaia"] },
+    classic: { base: "/assets/audio/classic-live/", trimDb: -8.5, kneeHz: 7000, labels: ["decks.playClassic", "decks.stopClassic"] },
+    chinese: { base: "/assets/audio/chinese-live/", trimDb: -10, kneeHz: 7000, labels: ["decks.playChinese", "decks.stopChinese"] }
   };
   const NOTE_PC = { C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, F: 5, "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10, Bb: 10, B: 11 };
   const STOP_FADE_S = 0.45;
@@ -155,7 +156,8 @@ window.TecnoAudio = (() => {
   function ensureContext() {
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
-      ctx = new AC();
+      // Larger output buffers: music needs no low latency, and a busy phone is then less likely to stutter
+      try { ctx = new AC({ latencyHint: "playback" }); } catch { ctx = new AC(); }
       ctx.addEventListener("statechange", wakeVisualizers);
 
       userVolumeGain = forceStereo(ctx.createGain());
@@ -171,7 +173,7 @@ window.TecnoAudio = (() => {
         const analyser = ctx.createAnalyser();
         analyser.fftSize = 4096; // ~12 Hz per bin, so the bass bars show real detail
         analyser.smoothingTimeConstant = 0.45;
-        analyser.minDecibels = -85;
+        analyser.minDecibels = -100;
         analyser.maxDecibels = -15;
         splitter.connect(analyser, channel);
         return analyser;
@@ -1117,21 +1119,51 @@ window.TecnoAudio = (() => {
 
   // ---------------------------------------------------------------- FFT visualizers
   // views: every canvas[data-fft-deck]. One analysis pass per frame feeds all the visible ones; canvases with the
-  // same number of bars share the same band values, so the two Bauhaus FFTs are identical by construction.
+  // same number of bars share the same band values (the wide top Bauhaus FFT may hold more bars than its card).
   // Stereo: the left channel grows up from the horizontal center line, the right channel grows down.
+  // Nothing in the loop reads layout or allocates: geometry is computed on resize, the buffers are reused.
+
+  // Display scaling. Levels are in analyser bytes: 0..255 = -100..-15 dB, 3 bytes per dB (docs section 8).
+  const DB = 3;
+  const TILT = 4 * DB; // music loses energy towards the highs: +4 dB per octave above TILT_FROM_HZ
+  const TILT_FROM_HZ = 180;
+  const TILT_MAX = 28 * DB;
+  const WINDOW = 42 * DB; // range from a resting bar to the recent peak
+  const HEADROOM = 3 * DB; // the recent peak stops short of the frame, so a new accent can still rise
+  const REF_MIN = 48 * DB; // the gain stops rising at -52 dB: silence and faint tails are not blown up
+  const REF_FALL = 4 * DB; // per second
+  const BAND_GAIN = 0.35; // part of the gain that follows each band's own recent peak
+  const CURVE = 1.55;
+  const ATTACK_S = 0.025;
+  const RELEASE_S = 0.2;
+  const MIN_FRAME_MS = 1000 / 60 - 4; // at most 60 draws per second, also on 120 to 165 Hz phones
+  const TOP_HZ = 16000; // nothing above it lights up; the last bars cover kneeHz..TOP_HZ, wider than the rest
+  const TAIL_BARS = 0.07;
+  // Colors. Every bar goes from orange at the center line to aquamarine at full height, up and down, so a short bar
+  // stays orange. [distance from the center line (0..1 of the full height), hue, lightness]
+  const BAR_STOPS = [[0.08, 30, 57], [0.38, 49, 62], [0.75, 160, 75]]; // the last one is #7FFFD4
+  const SATURATION_FALL = 0.2; // full saturation on the left (bass), this much less on the right (highs)
+  const COLOR_GROUPS = 12; // gradients from left to right, one fill each: about 2% of saturation per step
+  const STATE_ALPHA = { playing: 0.96, loading: 0.76, idle: 0.66 };
 
   const views = [];
-  const spectra = new Map(); // number of bars -> { edges, bands, smooth: [left, right] }
+  const spectra = new Map(); // number of bars -> spectrum (typed arrays, see createSpectrum)
   let freqData = null; // [left, right]
   let timeData = null; // scratch buffer, used by one channel at a time
   let frameId = 0;
   let lastFrameMs = 0;
+  let frameNo = 0;
   let vizDeck = null; // deck whose sound (or fading tail) is being drawn
+
+  const viewOf = (canvas) => {
+    for (let i = 0; i < views.length; i++) if (views[i].canvas === canvas) return views[i];
+    return null;
+  };
 
   const viewIO = "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => {
       for (const e of entries) {
-        const view = views.find((v) => v.canvas === e.target);
+        const view = viewOf(e.target);
         if (view) view.onScreen = e.isIntersecting;
       }
       wakeVisualizers();
@@ -1142,7 +1174,7 @@ window.TecnoAudio = (() => {
   const viewRO = window.ResizeObserver
     ? new ResizeObserver((entries) => {
       for (const e of entries) {
-        const view = views.find((v) => v.canvas === e.target);
+        const view = viewOf(e.target);
         if (view) measureView(view, e.devicePixelContentBoxSize && e.devicePixelContentBoxSize[0]);
       }
     })
@@ -1152,20 +1184,49 @@ window.TecnoAudio = (() => {
     const w = view.canvas.clientWidth;
     const h = view.canvas.clientHeight;
     if (!w || !h) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const width = exact && Math.abs(exact.inlineSize - w * dpr) <= 1 ? exact.inlineSize : Math.round(w * dpr);
     const height = Math.round(h * dpr);
-    // As many bars as fit sharply: at least 2.4 CSS px for each bar and its gap, and 1 device px for each of the two.
-    // The top FFT of compact screens keeps its 48.
-    const fits = (n) => w >= n * 2.4 && width >= n * 2 + 1;
-    view.bars = [108, 72, 48].find(fits) || (view.top ? 48 : 32);
-    view.dpr = dpr;
+    // As many bars as fit sharply: at least 2 CSS px for each bar and its gap, and 1 device px for each of the two
+    // (2 px bars on the top FFT, which has room for them). It never goes below 56 (phones), the cards never below 40.
+    const fits = (n) => w >= n * 2 && width >= (view.top ? n * 3 : n * 2 + 1);
+    view.bars = view.top ? [216, 180, 144, 120, 108, 96, 72, 64].find(fits) || 56 : [144, 120, 108, 96, 72, 56, 48].find(fits) || 40;
     if (view.canvas.width !== width || view.canvas.height !== height) {
       view.canvas.width = width;
       view.canvas.height = height;
     }
+    const host = view.canvas.parentElement;
+    const css = getComputedStyle(host);
+    const radius = Math.max(0, (parseFloat(css.borderTopLeftRadius) || 0) - (parseFloat(css.borderTopWidth) || 0));
+    view.geo = barGeometry(view.bars, width, height, dpr, radius * dpr);
     view.gradients = {};
     drawView(view);
+  }
+
+  // Positions and height limits of the bars, in device pixels. The bars span the whole width. They stay `margin` (at
+  // least 1 CSS px, and at least one gap) off the border, also along the rounded corners.
+  function barGeometry(bars, cw, ch, dpr, corner) {
+    const slot = cw / (bars + 0.5);
+    const barW = Math.max(1, Math.min(Math.round(3 * dpr), Math.floor(slot) - 1, Math.round(slot * 0.6)));
+    const inset = Math.max(1, Math.round(1.25 * dpr), Math.ceil((cw - bars * barW) / (bars + 1)));
+    const step = (cw - 2 * inset - barW) / (bars - 1);
+    const mid = ch >> 1; // center line: left channel above it, right channel below it
+    const margin = Math.max(inset, Math.round(1.5 * dpr));
+    const minH = Math.max(1, Math.round(1.25 * dpr));
+    const x = new Int32Array(bars);
+    const up = new Float32Array(bars);
+    const down = new Float32Array(bars);
+    for (let i = 0; i < bars; i++) {
+      x[i] = inset + Math.round(i * step);
+      const dx = Math.max(corner - x[i], corner - (cw - x[i] - barW), 0);
+      const cut = dx ? Math.ceil(corner - Math.sqrt(Math.max(0, corner * corner - dx * dx))) : 0;
+      // `margin` from the straight border, or from the curve of a rounded corner
+      const edge = Math.max(margin, cut + margin);
+      up[i] = Math.max(minH, mid - edge);
+      down[i] = Math.max(minH, ch - mid - edge);
+    }
+    // reach: the full height of a bar, where the gradient ends in aquamarine
+    return { x, up, down, barW, mid, minH, reach: Math.max(minH, mid - margin), round: barW >= 5 ? barW / 2 : 0 }; // rounding thin bars only softens them
   }
 
   function registerCanvases() {
@@ -1176,10 +1237,10 @@ window.TecnoAudio = (() => {
       views.splice(i, 1);
     }
     document.querySelectorAll("canvas[data-fft-deck]").forEach((canvas) => {
-      if (views.some((v) => v.canvas === canvas)) return;
+      if (viewOf(canvas)) return;
       const view = {
         canvas, c2d: canvas.getContext("2d"), deckId: canvas.getAttribute("data-fft-deck"),
-        top: !canvas.closest(".deck-fft"), onScreen: !viewIO, bars: 48, dpr: 1, gradients: {}
+        top: !canvas.closest(".deck-fft"), onScreen: !viewIO, bars: 56, geo: null, gradients: {}
       };
       views.push(view);
       // Center line is a CSS overlay, not canvas pixels, so bar measurements still see the gaps.
@@ -1198,114 +1259,129 @@ window.TecnoAudio = (() => {
     });
   }
 
-  // Splits ~45 Hz..12 kHz into logarithmic bands: bar i covers the FFT bins from edges[i] up to edges[i + 1].
+  // Splits 45 Hz..TOP_HZ into logarithmic bands: bar i covers the FFT bins from edges[i] up to edges[i + 1]. The
+  // range up to the deck's kneeHz has almost all the bars; the rare highs above it share the last few.
   // Band edges only move forward, so no FFT bin is shared between two bars.
-  function logBandEdges(bars) {
+  function createSpectrum(bars, deckId) {
     const bins = analysers[0].frequencyBinCount;
     const binHz = ctx.sampleRate / (bins * 2);
     const minHz = 45;
-    const maxHz = 12000;
-    const edges = [Math.max(1, Math.round(minHz / binHz))];
+    const knee = DECKS[deckId].kneeHz;
+    const main = bars - Math.max(3, Math.round(bars * TAIL_BARS));
+    const edges = new Int32Array(bars + 1);
+    const tilt = new Float32Array(bars);
+    edges[0] = Math.max(1, Math.round(minHz / binHz));
     for (let i = 0; i < bars; i++) {
-      const edgeHz = minHz * Math.pow(maxHz / minHz, (i + 1) / bars);
-      edges.push(Math.min(bins, Math.max(edges[i] + 1, Math.round(edgeHz / binHz))));
+      const hz = i < main ? minHz * Math.pow(knee / minHz, (i + 1) / main) : knee * Math.pow(TOP_HZ / knee, (i + 1 - main) / (bars - main));
+      edges[i + 1] = Math.min(bins, Math.max(edges[i] + 1, Math.round(hz / binHz)));
+      const centre = Math.sqrt(edges[i] * edges[i + 1]) * binHz;
+      tilt[i] = Math.max(0, Math.min(TILT_MAX, Math.log2(centre / TILT_FROM_HZ) * TILT));
     }
-    return edges;
-  }
-
-  // Returns the peak (0..1) of each band
-  function readLogBands(data, edges, out) {
-    for (let i = 0; i < out.length; i++) {
-      let peak = 0;
-      for (let b = edges[i]; b < edges[i + 1]; b++) if (data[b] > peak) peak = data[b];
-      out[i] = peak / 255;
-    }
+    const pair = () => [new Float32Array(bars), new Float32Array(bars)];
+    return { bars, edges, tilt, level: pair(), peak: pair(), smooth: pair(), ref: REF_MIN, stamp: 0, moving: false };
   }
 
   // The single analysis pass of the frame: one read per channel. Bars move only with real audio.
   function readAnalysers() {
     if (!freqData) {
-      freqData = analysers.map((analyser) => new Uint8Array(analyser.frequencyBinCount));
+      freqData = [new Uint8Array(analysers[0].frequencyBinCount), new Uint8Array(analysers[1].frequencyBinCount)];
       timeData = new Float32Array(analysers[0].fftSize);
     }
     const sounding = session && session.playing && ctx.state === "running";
-    analysers.forEach((analyser, channel) => {
+    for (let channel = 0; channel < 2; channel++) {
       const data = freqData[channel];
       if (!sounding) {
         data.fill(0);
-        return;
+        continue;
       }
-      analyser.getByteFrequencyData(data);
+      analysers[channel].getByteFrequencyData(data);
       // The analyser can retain smoothed data after its channel goes silent: ignore that stale spectrum
-      analyser.getFloatTimeDomainData(timeData);
-      if (!timeData.some((v) => Math.abs(v) > 0.000001)) data.fill(0);
-    });
-  }
-
-  // Returns true while any bar is still above rest
-  function updateSpectrum(bars, eased) {
-    let sp = spectra.get(bars);
-    if (!sp) {
-      sp = { edges: logBandEdges(bars), bands: new Float32Array(bars), smooth: [new Float32Array(bars), new Float32Array(bars)] };
-      spectra.set(bars, sp);
+      analysers[channel].getFloatTimeDomainData(timeData);
+      let i = 0;
+      while (i < timeData.length && timeData[i] < 0.000001 && timeData[i] > -0.000001) i++;
+      if (i === timeData.length) data.fill(0);
     }
-    let moving = false;
-    sp.smooth.forEach((smooth, channel) => {
-      readLogBands(freqData[channel], sp.edges, sp.bands);
-      for (let i = 0; i < bars; i++) {
-        const target = Math.pow(sp.bands[i], 1.35) * 0.96;
-        const current = smooth[i];
-        const next = current + (target - current) * (eased ? (target > current ? 0.65 : 0.28) : 0.5);
-        smooth[i] = target === 0 && next < 0.01 ? 0 : next;
-        if (smooth[i] > 0) moving = true;
-      }
-    });
-    return moving;
   }
 
-  function viewGradient(view, state) {
+  // Moves the bars `dt` seconds towards the current sound. Automatic gain: the recent loudest band sits near the
+  // top, falling slowly in quieter passages; a curve keeps the middle levels moving.
+  function updateSpectrum(sp, dt, eased) {
+    const { bars, edges, tilt } = sp;
+    let max = 0;
+    for (let channel = 0; channel < 2; channel++) {
+      const data = freqData[channel];
+      const level = sp.level[channel];
+      for (let i = 0; i < bars; i++) {
+        let top = 0;
+        for (let b = edges[i]; b < edges[i + 1]; b++) if (data[b] > top) top = data[b];
+        const x = top ? top + tilt[i] * Math.min(1, top / (8 * DB)) : 0;
+        level[i] = x;
+        if (x > max) max = x;
+      }
+    }
+    const target = Math.max(REF_MIN, max);
+    sp.ref = target > sp.ref ? sp.ref + (target - sp.ref) * (1 - Math.exp(-dt / 0.05)) : Math.max(target, sp.ref - REF_FALL * dt);
+    const up = eased ? 1 - Math.exp(-dt / ATTACK_S) : 0.5;
+    const down = eased ? 1 - Math.exp(-dt / RELEASE_S) : 0.5;
+    sp.moving = false;
+    for (let channel = 0; channel < 2; channel++) {
+      const level = sp.level[channel];
+      const peak = sp.peak[channel];
+      const smooth = sp.smooth[channel];
+      for (let i = 0; i < bars; i++) {
+        const x = level[i];
+        peak[i] = Math.max(x, peak[i] - REF_FALL * dt);
+        const ref = sp.ref - BAND_GAIN * Math.max(0, sp.ref - peak[i]);
+        const floor = Math.max(3 * DB, ref - WINDOW);
+        const aim = x > floor ? Math.pow(Math.min(1, (x - floor) / (ref + HEADROOM - floor)), CURVE) : 0;
+        const next = smooth[i] + (aim - smooth[i]) * (aim > smooth[i] ? up : down);
+        smooth[i] = aim === 0 && next < 0.01 ? 0 : next;
+        if (smooth[i] > 0) sp.moving = true;
+      }
+    }
+  }
+
+  // The vertical gradients of one canvas, one per group of columns. Made on first use after a resize, then reused.
+  function viewGradients(view, state) {
     if (!view.gradients[state]) {
-      const g = view.c2d.createLinearGradient(0, 0, view.canvas.width, 0);
-      const stops = {
-        playing: [[0, "rgba(255, 211, 120, 0.94)"], [0.5, "rgba(205, 230, 164, 0.94)"], [1, "rgba(138, 240, 212, 0.94)"]],
-        loading: [[0, "rgba(255, 211, 120, 0.7)"], [1, "rgba(138, 240, 212, 0.7)"]],
-        idle: [[0, "rgba(255, 211, 120, 0.72)"], [1, "rgba(138, 240, 212, 0.48)"]]
-      };
-      stops[state].forEach(([at, color]) => g.addColorStop(at, color));
-      view.gradients[state] = g;
+      const { mid, reach } = view.geo;
+      const alpha = STATE_ALPHA[state];
+      view.gradients[state] = Array.from({ length: COLOR_GROUPS }, (_, group) => {
+        const saturation = Math.round(1000 * (1 - SATURATION_FALL * group / (COLOR_GROUPS - 1))) / 10;
+        const g = view.c2d.createLinearGradient(0, mid - reach, 0, mid + reach);
+        for (const [far, hue, light] of BAR_STOPS) {
+          const color = `hsla(${hue}, ${saturation}%, ${light}%, ${alpha})`;
+          g.addColorStop(0.5 - far / 2, color);
+          g.addColorStop(0.5 + far / 2, color);
+        }
+        return g;
+      });
     }
     return view.gradients[state];
   }
 
   function drawView(view) {
-    const { c2d, canvas, bars, dpr } = view;
-    const cw = canvas.width;
-    const ch = canvas.height;
+    const { c2d, canvas, geo } = view;
+    if (!geo) return;
     const mine = session && session.deckId === view.deckId ? session : null;
-    const live = view.deckId === vizDeck ? spectra.get(bars) : null;
+    const live = view.deckId === vizDeck ? spectra.get(view.bars) : null;
+    const { x, up, down, barW, mid, minH, round } = geo;
+    const fills = viewGradients(view, mine && mine.playing ? "playing" : mine ? "loading" : "idle");
 
-    // The canvas is the area inside the border. On whole device pixels, `inset` keeps the bars off the border on the
-    // four sides: it equals the gap between two bars (the rounding remainder makes some inner gaps 1px narrower)
-    const barW = Math.max(1, Math.min(Math.round(2 * dpr), Math.floor(cw / (bars * 2 + 1))));
-    const inset = Math.max(1, Math.ceil((cw - bars * barW) / (bars + 1)));
-    const step = (cw - 2 * inset - barW) / (bars - 1);
-    const radius = barW >= 4 ? barW / 2 : 0; // rounding very thin bars only softens them
-    const mid = ch >> 1; // center line: left channel above it, right channel below it
-    const minH = Math.round(1.25 * dpr);
-    const barH = (level) => Math.min(mid - inset, Math.max(minH, Math.round(level * ch * 0.33)));
-
-    c2d.clearRect(0, 0, cw, ch);
-    c2d.fillStyle = viewGradient(view, mine && mine.playing ? "playing" : mine ? "loading" : "idle");
-    c2d.beginPath();
-    for (let i = 0; i < bars; i++) {
-      const up = barH(live ? live.smooth[0][i] : 0);
-      const h = up + barH(live ? live.smooth[1][i] : 0);
-      const x = inset + Math.round(i * step);
-      const y = mid - up;
-      if (radius && c2d.roundRect) c2d.roundRect(x, y, barW, h, Math.min(radius, h / 2));
-      else c2d.rect(x, y, barW, h);
+    c2d.clearRect(0, 0, canvas.width, canvas.height);
+    for (let group = 0, i = 0; group < COLOR_GROUPS; group++) {
+      const end = Math.round((group + 1) * x.length / COLOR_GROUPS);
+      c2d.fillStyle = fills[group];
+      c2d.beginPath();
+      for (; i < end; i++) {
+        // Always between the resting height and the limit of that bar, so nothing can leave the frame
+        const a = live ? Math.round(minH + Math.max(0, Math.min(1, live.smooth[0][i])) * (up[i] - minH)) : minH;
+        const b = live ? Math.round(minH + Math.max(0, Math.min(1, live.smooth[1][i])) * (down[i] - minH)) : minH;
+        if (round && c2d.roundRect) c2d.roundRect(x[i], mid - a, barW, a + b, round);
+        else c2d.rect(x[i], mid - a, barW, a + b);
+      }
+      c2d.fill();
     }
-    c2d.fill();
   }
 
   const isDrawn = (v) => v.onScreen && v.deckId === vizDeck;
@@ -1319,7 +1395,10 @@ window.TecnoAudio = (() => {
       vizDeck = session.deckId;
       spectra.clear();
     }
-    if (!frameId && canAnimate()) frameId = requestAnimationFrame(frame);
+    if (!canAnimate()) {
+      if (frameId) cancelAnimationFrame(frameId);
+      frameId = 0;
+    } else if (!frameId) frameId = requestAnimationFrame(frame);
     // Static states (idle, loading) are drawn once, outside the loop
     for (const v of views) if (v.deckId !== vizDeck) drawView(v);
   }
@@ -1330,13 +1409,24 @@ window.TecnoAudio = (() => {
     const playing = Boolean(session && session.playing);
     const calm = Boolean(reduceMotion && reduceMotion.matches);
     // Reduced motion: four quiet updates per second instead of a full-rate animation
-    if (!calm || !playing || ms - lastFrameMs >= 250) {
+    if (ms - lastFrameMs >= (calm && playing ? 250 : MIN_FRAME_MS)) {
+      const dt = Math.min(0.25, (ms - lastFrameMs) / 1000);
       lastFrameMs = ms;
+      frameNo++;
       readAnalysers();
-      const drawn = views.filter(isDrawn);
       let moving = false;
-      for (const bars of new Set(drawn.map((v) => v.bars))) moving = updateSpectrum(bars, !calm) || moving;
-      drawn.forEach(drawView);
+      for (let i = 0; i < views.length; i++) {
+        const view = views[i];
+        if (!isDrawn(view)) continue;
+        let sp = spectra.get(view.bars);
+        if (!sp) spectra.set(view.bars, (sp = createSpectrum(view.bars, vizDeck)));
+        if (sp.stamp !== frameNo) {
+          sp.stamp = frameNo;
+          updateSpectrum(sp, dt, !calm);
+        }
+        moving = moving || sp.moving;
+        drawView(view);
+      }
       if (!playing && !moving) { // the bars have settled after a stop: nothing left to animate
         vizDeck = null;
         return;

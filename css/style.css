@@ -6308,7 +6308,8 @@ html[dir="rtl"] .presskit-lang-select,
 /* ==========================================================================
    MYS-111b (28/12/2026): Discrete music FFT button beside Play Music
    (1/3 width, no circle). MYS-139: 1.5x its height (stereo: left channel up,
-   right channel down); the play button keeps its size, centered beside it
+   right channel down). MYS-139b: while the FFT shows, the play button beside it
+   takes the same height
    ========================================================================== */
 .sound-player .audio-controls-row {
   --gen-play-gap: 0.6rem;
@@ -6373,8 +6374,8 @@ html[dir="rtl"] .presskit-lang-select,
   height: 100%;
   pointer-events: none;
 }
-/* MYS-139: channel letters, in the strip that the bars never reach. Physical left and no text direction:
-   L is always the top half and R the bottom half, in RTL languages too. */
+/* MYS-139: channel letters. Physical left and no text direction: L is always the top half and R the bottom half,
+   in RTL languages too. MYS-139b: the bars use the whole panel, so the letters sit above them, with a dark halo. */
 
 /* Thin faint center line separating L (above) from R (below), in every state.
    Overlay, so it crosses the bars without painting the gaps into the canvas bitmap. */
@@ -6400,8 +6401,10 @@ html[dir="rtl"] .presskit-lang-select,
   left: 8px;
   font: 600 8px/1 var(--font-ui);
   letter-spacing: 0;
-  color: rgba(138, 240, 212, 0.62);
+  color: rgba(186, 250, 228, 0.9);
+  text-shadow: 0 0 2px rgb(12, 8, 34), 0 0 3px rgb(12, 8, 34), 0 0 4px rgb(12, 8, 34);
   pointer-events: none;
+  z-index: 1;
 }
 .gen-music-viz-btn::before,
 .deck-fft-panel::before {
@@ -6451,7 +6454,11 @@ html[dir="rtl"] .presskit-lang-select,
   transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease, opacity 0.35s ease, visibility 0s;
 }
 .sound-player .audio-controls-row .gen-play-row #gen-play-btn {
-  transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, translate 0.35s ease;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, translate 0.35s ease, min-height 0.35s ease;
+}
+/* MYS-139b: top and bottom aligned with the FFT beside it */
+.sound-player.is-visible .audio-controls-row .gen-play-row #gen-play-btn {
+  min-height: var(--gen-viz-h);
 }
 .sound-player:not(.is-visible) .audio-controls-row .gen-play-row #gen-play-btn {
   translate: calc((var(--gen-viz-w) + var(--gen-play-gap)) / 2) 0;
@@ -6475,13 +6482,11 @@ html[dir="rtl"] .presskit-lang-select,
   }
 }
 
-/* MYS-111c: on desktop and wide screens (>= 768px) the FFT visualizer beside
-   Play Music doubles in width (~114px -> ~228px), same line; then 25% wider (285px).
-   Mobile portrait keeps the compact 1/3-width visualizer. */
-@media (min-width: 768px) {
+/* MYS-139b: from 600px (unfolded foldables, tablets, desktop) the FFT beside Play Music takes the
+   room the button leaves, from 262px (108 bars) up to 560px. Phones keep the compact visualizer. */
+@media (min-width: 600px) {
   .sound-player .audio-controls-row {
-    --gen-viz-w: 285px;
-    --gen-viz-h: 109.32px; /* 1.5x the play button (72.88px) */
+    --gen-viz-w: clamp(262px, calc(100vw - 340px), 560px);
   }
   .sound-player .gen-play-row {
     grid-template-columns: minmax(0, max-content) var(--gen-viz-w);
@@ -6489,10 +6494,15 @@ html[dir="rtl"] .presskit-lang-select,
     max-width: 100%;
   }
 }
+@media (min-width: 768px) {
+  .sound-player .audio-controls-row {
+    --gen-viz-h: 109.32px; /* 1.5x the two-line play button (72.88px) */
+  }
+}
 
 /* MYS-115c: 48 bars + 49 gaps need 97 device px; on narrow low-density screens keep the
    visualizer at least 99px wide (97px canvas + 1px borders). Phones (2x/3x) are unaffected. */
-@media (max-width: 767.98px) and (max-resolution: 1.49dppx) {
+@media (max-width: 599.98px) and (max-resolution: 1.49dppx) {
   .sound-player .audio-controls-row {
     --gen-viz-w: 121px;
   }
@@ -6681,7 +6691,8 @@ html[dir="rtl"] .presskit-lang-select,
   text-wrap: balance;
   line-height: 1.22;
 }
-@media (max-width: 767px) {
+/* 767.98, not 767: foldables have fractional widths such as 767.3px, which must match one side of 768 */
+@media (max-width: 767.98px) {
   .sound-player .gen-play-row {
     row-gap: 0;
   }

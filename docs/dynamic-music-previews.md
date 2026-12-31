@@ -132,17 +132,22 @@ Stopping fades out in 0.45 s, then every node is stopped and disconnected. A ses
 - Every `canvas[data-fft-deck]` is a view. **One `AnalyserNode` per channel, one analysis pass per frame (one read
   of each), one `requestAnimationFrame` loop** feed all of them.
 - Stereo: the left channel grows up from the horizontal center line and the right channel grows down. The small letters L (top) and
-  R (bottom) are CSS pseudo-elements in the strip that the bars never reach. They do not change sides in RTL languages.
-- `fftSize` is 4096 (about 12 Hz per bin at 48 kHz), so each bar has bins of its own, down to the bass. The range is -85 to -15 dB.
+  R (bottom) are CSS pseudo-elements at the left of each half. They do not change sides in RTL languages.
+- `fftSize` is 4096 (about 12 Hz per bin at 48 kHz), so each bar has bins of its own, down to the bass. The range is -100 to -15 dB.
 - The panels are 1.5x the height of a two-line button: 109.32 px (top, from 768 px up), 99.89 px (top, below), 80.19 px (cards) and
-  75.33 px (cards, up to 980 px). The play button beside the top one keeps its own size, centered.
-- Bars are logarithmic bands from 45 Hz to 12 kHz. Views with the same number of bars share the same values, so the two
-  Bauhaus FFTs match. Each view has the most bars (108, 72, 48 or 32) that give each bar and its gap 2.4 CSS px, and at least one
-  device pixel each. The top one never goes below 48: it has 108 from 768 px up and 48 on compact screens.
+  75.33 px (cards, up to 980 px). While the top one shows, the play button beside it grows to the same height; before that it
+  keeps its own size, centered.
+- Width of the top panel: below 600 px, 89 px (121 px on low-density screens); from 600 px, the room the button leaves,
+  `clamp(262px, 100vw - 340px, 560px)`. The volume below it has the same width, 200 px at least. Screen widths can be
+  fractional (767.3 px on some foldables), so a `max-width` query that pairs with `min-width: 768px` must say `767.98px`.
+- Colors: each bar goes from orange at the center line to aquamarine (#7FFFD4) at full height, both up and down, so a short
+  bar stays orange. Saturation falls linearly from 100% on the left to 80% on the right, in 12 vertical gradients per canvas,
+  made once after each resize (never per frame).
+- Bars are logarithmic bands from 45 Hz, spread mainly up to 4 kHz (Bauhaus) or 7 kHz (Gaia, Classic, Chinese). The last 7% of the bars cover the higher frequencies up to 16 kHz, preserving occasional high sounds. Bars use smooth automatic gain with fast attack and slower release, and are clamped inside the panel. The main display has 56 to 216 bars; deck displays have 40 to 144.
 - The loop only runs with a playing deck (or bars still settling after a stop), a visible tab (`document.hidden`) and at least one
   of its canvases on screen (`IntersectionObserver`). Otherwise no frame is scheduled.
 - Bars never touch the border: the space between the border and the bars, on the four sides, is at least the gap between two bars.
-- Canvases use whole device pixels (`ResizeObserver`, up to 3x). No layout is read inside the loop.
+- Canvases use whole device pixels (`ResizeObserver`, up to 2x). No layout is read inside the loop.
 - `prefers-reduced-motion`: four updates per second, no transitions, no moving sparkles.
 - Canvases in the cards are decorative (`aria-hidden="true"`). The buttons carry the state and the localized label.
 - A card's panel opens below its button, with the same width, only while that deck plays.

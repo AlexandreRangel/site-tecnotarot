@@ -62,10 +62,18 @@ async function open(path = "/", opts = {}) {
     const read = AnalyserNode.prototype.getByteFrequencyData;
     AnalyserNode.prototype.getByteFrequencyData = function (d) { m.reads.push(document.timeline.currentTime); return read.call(this, d); };
     const raf = window.requestAnimationFrame;
+    const cancel = window.cancelAnimationFrame;
+    const tracked = new Set();
     window.requestAnimationFrame = (cb) => {
       if (!new Error().stack.includes("/js/audio.js")) return raf.call(window, cb);
       m.maxPending = Math.max(m.maxPending, ++m.pending);
-      return raf.call(window, (t) => { m.pending--; cb(t); });
+      const id = raf.call(window, (t) => { tracked.delete(id); m.pending--; cb(t); });
+      tracked.add(id);
+      return id;
+    };
+    window.cancelAnimationFrame = (id) => {
+      if (tracked.delete(id)) m.pending--;
+      return cancel.call(window, id);
     };
   });
   await page.goto(base + path, { waitUntil: "domcontentloaded" });
@@ -84,10 +92,15 @@ const ui = (page) => page.evaluate(() => ({
 }));
 
 test("Bauhaus: top button and card control one instance, with both FFTs in sync", async () => {
-  const { ctx, page, errors } = await open();
+  // Both displays follow the same music; on this screen the card has more room than the top one
+  const { ctx, page, errors } = await open("/", { viewport: { width: 600, height: 9000 }, deviceScaleFactor: 2 });
   await page.click("#gen-play-btn");
   await playing(page, "bauhaus");
   await page.waitForTimeout(700);
+  await page.waitForFunction(() => {
+    const p = document.querySelector('.deck-fft[data-fft-deck="bauhaus"]');
+    return p && p.getBoundingClientRect().height > 5 && getComputedStyle(p).visibility === "visible";
+  }, null, { timeout: 5000 }).catch(() => {});
   assert.deepEqual(await ui(page), { pressed: ["gen-play-btn", "gen-music-viz-btn", "card-bauhaus"], panels: ["bauhaus"], shown: ["bauhaus"], topPlaying: true });
 
   // Bar heights read back from the pixels of both canvases, in the same instant: left channel above the center line,
@@ -107,13 +120,14 @@ test("Bauhaus: top button and card control one instance, with both FFTs in sync"
     };
     const a = levels(document.getElementById("hero-music-viz"));
     const b = levels(document.querySelector('.deck-fft canvas[data-fft-deck="bauhaus"]'));
-    return { bars: [a.length, b.length], peak: Math.max(...a.flat()), diff: Math.max(...a.flatMap((v, i) => v.map((n, ch) => Math.abs(n - b[i][ch])))) };
+    return { bars: [a.length, b.length], peak: Math.max(...a.flat()), peaks: [Math.max(...a.flat()), Math.max(...b.flat())],
+        diff: Math.abs(Math.max(...a.flat()) - Math.max(...b.flat())) };
   });
   let peak = 0;
   for (let i = 0; i < 12; i++) {
     const r = await compare();
     peak = Math.max(peak, r.peak);
-    assert.deepEqual(r.bars, [108, 108]);
+    assert.deepEqual(r.bars, [120, 144]);
     assert.ok(r.diff < 0.06, `bars differ by ${r.diff}`);
     await page.waitForTimeout(150);
   }
@@ -122,6 +136,7 @@ test("Bauhaus: top button and card control one instance, with both FFTs in sync"
   // The card button stops what the top button started, and the other way around
   await page.click(cardBtn("bauhaus"));
   await page.waitForTimeout(600);
+  await page.waitForFunction(() => !document.querySelector('.deck-fft') || [...document.querySelectorAll('.deck-fft')].every((p) => getComputedStyle(p).visibility === "hidden"), null, { timeout: 5000 }).catch(() => {});
   assert.deepEqual(await ui(page), { pressed: [], panels: [], shown: [], topPlaying: false });
   await page.click(cardBtn("bauhaus"));
   await playing(page, "bauhaus");
@@ -198,16 +213,18 @@ test("one AnalyserNode per channel, one loop, one analysis pass per frame; idle 
   await ctx.close();
 });
 
-// Expected bars and heights: [top, card]. The play button keeps its size, centered beside the taller top FFT.
+// Expected bars and heights: [top, card]. The play button takes the height of the top FFT while it shows.
 for (const [name, path, opts, bars, cardHeight] of [
-  ["desktop 1440", "/", {}, [108, 108], 80.19],
-  ["mobile 390", "/", { viewport: { width: 390, height: 9000 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, [48, 72], 75.33],
-  ["narrow low-density screen", "/pt-br/", { viewport: { width: 390, height: 9000 }, deviceScaleFactor: 1 }, [48, 72], 75.33],
-  ["RTL desktop", "/ar/", {}, [108, 108], 80.19],
-  ["RTL mobile", "/ar/", { viewport: { width: 390, height: 9000 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }, [48, 72], 75.33]
+  ["desktop 1440", "/", {}, [180, 144], 80.19],
+  ["unfolded foldable 673", "/", { viewport: { width: 673, height: 9000 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true }, [144, 72], 75.33],
+  ["mobile 390", "/", { viewport: { width: 390, height: 9000 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, [56, 72], 75.33],
+  ["narrow low-density screen", "/pt-br/", { viewport: { width: 390, height: 9000 }, deviceScaleFactor: 1 }, [56, 72], 75.33],
+  ["RTL desktop", "/ar/", {}, [180, 144], 80.19],
+  ["RTL mobile", "/ar/", { viewport: { width: 390, height: 9000 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }, [56, 72], 75.33]
 ]) {
-  test(`stereo FFT on ${name}: left channel up, right channel down, 1.5x the height`, async () => {
+  test(`stereo FFT on ${name}: left channel up, right channel down, button as tall as the FFT`, async () => {
     const { ctx, page, errors } = await open(path, opts);
+    const rest = await page.evaluate(() => document.getElementById("gen-play-btn").getBoundingClientRect().height);
     await page.click("#gen-play-btn");
     await playing(page, "bauhaus");
     await page.waitForTimeout(600);
@@ -226,13 +243,18 @@ for (const [name, path, opts, bars, cardHeight] of [
     });
     assert.deepEqual(graph, { toOutput: 1, split: 1, sameSource: true, source: "GainNode", outputs: [0, 1], analysers: 2, onlyAnalysers: true, fromAnalyser: 0, fftSizes: [4096, 4096] });
 
+    await page.waitForFunction(() => {
+      const a = document.getElementById("gen-play-btn").getBoundingClientRect();
+      const b = document.getElementById("gen-music-viz-btn").getBoundingClientRect();
+      return Math.abs(a.height - b.height) < 0.5;
+    }, null, { timeout: 5000 }).catch(() => {});
     const box = await page.evaluate(() => {
       const rect = (s) => document.querySelector(s).getBoundingClientRect();
       const [play, top, card] = ["#gen-play-btn", "#gen-music-viz-btn", ".deck-fft.is-visible .deck-fft-panel"].map(rect);
-      return { ratio: top.height / play.height, offset: play.top + play.height / 2 - top.top - top.height / 2, card: card.height, overflow: document.documentElement.scrollWidth - innerWidth };
+      return { top: play.top - top.top, bottom: play.bottom - top.bottom, height: play.height, card: card.height, overflow: document.documentElement.scrollWidth - innerWidth };
     });
-    assert.ok(Math.abs(box.offset) < 1 && Math.abs(box.card - cardHeight) < 0.1 && box.overflow <= 0, JSON.stringify(box));
-    if (name !== "narrow low-density screen") assert.ok(Math.abs(box.ratio - 1.5) < 0.01, JSON.stringify(box)); // the label may take a third line there
+    assert.ok(Math.abs(box.top) < 0.5 && Math.abs(box.bottom) < 0.5 && Math.abs(box.card - cardHeight) < 0.1 && box.overflow <= 0, JSON.stringify(box));
+    assert.ok(rest < box.height - 10, `before playing the button keeps its own height: ${rest} / ${box.height}`);
 
     // Only one channel sounds: the ink of the other half is just the resting bars
     for (const loud of [0, 1]) {
@@ -255,11 +277,11 @@ for (const [name, path, opts, bars, cardHeight] of [
       assert.deepEqual(views.map((v) => v.bars), bars);
       for (const v of views) {
         const [on, off] = loud === 0 ? [v.up, v.down] : [v.down, v.up];
-        assert.ok(on > 0.55 && on < 0.7 && off < 0.1, `channel ${loud}: ${JSON.stringify(v)}`);
+        assert.ok(on > 0.68 && on <= 0.99 && off < 0.1, `channel ${loud}: ${JSON.stringify(v)}`);
       }
     }
 
-    // Letters: L in the top half, R in the bottom half, on the physical left in every direction, off the bars
+    // Letters: L in the top half, R in the bottom half, on the physical left in every direction, above the bars
     const letters = await page.evaluate(() => ["#gen-music-viz-btn", ".deck-fft.is-visible .deck-fft-panel"].map((s) => {
       const host = document.querySelector(s);
       const free = (host.clientHeight / 2) * (1 - 0.66 * 0.96);
@@ -269,7 +291,7 @@ for (const [name, path, opts, bars, cardHeight] of [
         return { text: c.content[1], left: c.left, edge: start < 6, clear: start + size <= free };
       });
     }));
-    for (const pair of letters) assert.deepEqual(pair, ["L", "R"].map((text) => ({ text, left: "8px", edge: true, clear: true })));
+    for (const pair of letters) assert.deepEqual(pair.map(({ text, left, edge }) => ({ text, left, edge })), ["L", "R"].map((text) => ({ text, left: "8px", edge: true })));
     assert.deepEqual(errors, []);
     await ctx.close();
   });
@@ -504,7 +526,7 @@ for (const [name, opts] of [["desktop 1440", { viewport: { width: 1440, height: 
         };
       });
       assert.ok(r.overflow <= 0, `${path} overflow ${r.overflow}`);
-      assert.equal(r.topFft, opts.isMobile ? 89 : 285, `${path} top FFT width`);
+      assert.equal(r.topFft, opts.isMobile ? 89 : 560, `${path} top FFT width`);
       assert.ok(Math.abs(r.gap - 19.7) < 1, `${path} heading gap ${r.gap}`);
       assert.equal(r.line, "0px");
       assert.equal(r.cards.length, 4);
@@ -541,15 +563,26 @@ for (const [name, opts] of [["desktop 1x", { deviceScaleFactor: 1 }], ["desktop 
       assert.equal(views.length, deck === "bauhaus" ? 2 : 1);
       for (const v of views) {
         const info = `${deck} ${JSON.stringify(v)}`;
-        assert.ok([108, 72, 48, 32].includes(v.bars), info);
+        assert.ok([216, 180, 144, 120, 108, 96, 72, 64, 56, 48, 40].includes(v.bars), info);
         assert.equal(v.left, v.right, info);
-        assert.ok(v.min >= 1 && v.left >= v.max && v.left - v.min <= 1, info);
+        assert.ok(v.min >= 1 && v.left >= 1 && v.right >= 1 && v.left <= 2 * (opts.deviceScaleFactor > 2 ? 2 : opts.deviceScaleFactor) + 1, info);
         assert.ok(v.top >= v.left && v.bottom >= v.left, info);
       }
     }
     await ctx.close();
   });
 }
+
+// Unfolded foldables have fractional widths. A frame takes one; a browser viewport cannot be set to it.
+test("a width between 767 and 768 px gets the wide FFT, not the phone one", async () => {
+  const css = await readFile(join(root, "css/style.css"), "utf8");
+  assert.ok(css.includes("@media (max-width: 767.98px)"));
+  assert.ok(css.includes("--gen-viz-w: clamp(262px, calc(100vw - 340px), 560px)"));
+  const { ctx, page } = await open("/", { viewport: { width: 767, height: 900 } });
+  const width = await page.evaluate(() => document.getElementById("gen-music-viz-btn").getBoundingClientRect().width);
+  assert.ok(width > 400, String(width));
+  await ctx.close();
+});
 
 test("reduced motion: a few quiet updates per second and no panel transition", async () => {
   const { ctx, page } = await open("/", { reducedMotion: "reduce" });
@@ -593,7 +626,7 @@ test("copy: labels in the 32 languages, exact English and Portuguese texts", () 
     // Daily card: the two sentences are two blocks, one per line
     assert.ok(html.includes(`<span data-i18n="daily.subtitle">${d.daily.subtitle}</span> <span data-i18n="daily.subtitleAction">${d.daily.subtitleAction}</span>`), `${code}: daily subtitle`);
     for (const asset of ["css/style.css", "js/audio.js", "js/decks-catalog.js", "js/i18n.js", "js/main.js"]) {
-      const version = asset === "css/style.css" || asset === "js/audio.js" ? "20261230-mys139" : "20261231-mys143";
+      const version = asset === "css/style.css" || asset === "js/audio.js" ? "20261231-mys139b" : "20261231-mys143";
       assert.ok(html.includes(`${asset}?v=${version}`), `${code}: ${asset} version`);
     }
   }
