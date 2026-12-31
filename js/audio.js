@@ -1128,12 +1128,13 @@ window.TecnoAudio = (() => {
   const TILT = 4 * DB; // music loses energy towards the highs: +4 dB per octave above TILT_FROM_HZ
   const TILT_FROM_HZ = 180;
   const TILT_MAX = 28 * DB;
-  const WINDOW = 42 * DB; // range from a resting bar to the recent peak
+  const WINDOW = 36 * DB; // MYS-139 31/12 02:16: was 42 dB, fewer faint bars lit // range from a resting bar to the recent peak
   const HEADROOM = 3 * DB; // the recent peak stops short of the frame, so a new accent can still rise
   const REF_MIN = 48 * DB; // the gain stops rising at -52 dB: silence and faint tails are not blown up
   const REF_FALL = 4 * DB; // per second
   const BAND_GAIN = 0.35; // part of the gain that follows each band's own recent peak
-  const CURVE = 1.55;
+  const CURVE = 1.75; // MYS-139 31/12 02:16: was 1.55; more range between quiet bars and peaks
+  const SPAN = 0.85; // MYS-139 31/12 02:16 (Alexandre): bars reach 85% of the room they had, less crowded
   const ATTACK_S = 0.025;
   const RELEASE_S = 0.2;
   const MIN_FRAME_MS = 1000 / 60 - 4; // at most 60 draws per second, also on 120 to 165 Hz phones
@@ -1348,7 +1349,7 @@ window.TecnoAudio = (() => {
       const alpha = STATE_ALPHA[state];
       view.gradients[state] = Array.from({ length: COLOR_GROUPS }, (_, group) => {
         const saturation = Math.round(1000 * (1 - SATURATION_FALL * group / (COLOR_GROUPS - 1))) / 10;
-        const g = view.c2d.createLinearGradient(0, mid - reach, 0, mid + reach);
+        const g = view.c2d.createLinearGradient(0, mid - reach * SPAN, 0, mid + reach * SPAN);
         for (const [far, hue, light] of BAR_STOPS) {
           const color = `hsla(${hue}, ${saturation}%, ${light}%, ${alpha})`;
           g.addColorStop(0.5 - far / 2, color);
@@ -1375,8 +1376,8 @@ window.TecnoAudio = (() => {
       c2d.beginPath();
       for (; i < end; i++) {
         // Always between the resting height and the limit of that bar, so nothing can leave the frame
-        const a = live ? Math.round(minH + Math.max(0, Math.min(1, live.smooth[0][i])) * (up[i] - minH)) : minH;
-        const b = live ? Math.round(minH + Math.max(0, Math.min(1, live.smooth[1][i])) * (down[i] - minH)) : minH;
+        const a = live ? Math.round(minH + Math.max(0, Math.min(1, live.smooth[0][i])) * SPAN * (up[i] - minH)) : minH;
+        const b = live ? Math.round(minH + Math.max(0, Math.min(1, live.smooth[1][i])) * SPAN * (down[i] - minH)) : minH;
         if (round && c2d.roundRect) c2d.roundRect(x[i], mid - a, barW, a + b, round);
         else c2d.rect(x[i], mid - a, barW, a + b);
       }
