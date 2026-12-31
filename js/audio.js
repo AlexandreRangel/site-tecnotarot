@@ -1128,13 +1128,13 @@ window.TecnoAudio = (() => {
   const TILT = 4 * DB; // music loses energy towards the highs: +4 dB per octave above TILT_FROM_HZ
   const TILT_FROM_HZ = 180;
   const TILT_MAX = 28 * DB;
-  const WINDOW = 36 * DB; // MYS-139 31/12 02:16: was 42 dB, fewer faint bars lit // range from a resting bar to the recent peak
+  const WINDOW = 40 * DB; // MYS-139 31/12 02:25: 36 dB left gaps; 42 dB before 02:16 // range from a resting bar to the recent peak
   const HEADROOM = 3 * DB; // the recent peak stops short of the frame, so a new accent can still rise
   const REF_MIN = 48 * DB; // the gain stops rising at -52 dB: silence and faint tails are not blown up
   const REF_FALL = 4 * DB; // per second
   const BAND_GAIN = 0.35; // part of the gain that follows each band's own recent peak
-  const CURVE = 1.75; // MYS-139 31/12 02:16: was 1.55; more range between quiet bars and peaks
-  const SPAN = 0.85; // MYS-139 31/12 02:16 (Alexandre): bars reach 85% of the room they had, less crowded
+  const CURVE = 1.6; // MYS-139 31/12 02:25: 1.75 left too many silent gaps (was 1.55 before 02:16)
+  const SPAN = 0.97; // MYS-139 31/12 02:25 (Alexandre): 15% more present than the 0.85 of 02:16
   const ATTACK_S = 0.025;
   const RELEASE_S = 0.2;
   const MIN_FRAME_MS = 1000 / 60 - 4; // at most 60 draws per second, also on 120 to 165 Hz phones
