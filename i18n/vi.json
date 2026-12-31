@@ -236,7 +236,9 @@
     "dailyDrawn": "Lá bài 3D parallax đã rút từ Bộ bài Bauhaus",
     "cardReading": "Diễn giải lá bài",
     "musicVolume": "Âm lượng nhạc nền bất tận luôn biến đổi",
-    "cardBack": "Mặt sau lá bài Bộ bài Bauhaus"
+    "cardBack": "Mặt sau lá bài Bộ bài Bauhaus",
+    "fftFullscreenOpen": "Mở trình hiển thị âm nhạc toàn màn hình",
+    "fftFullscreen": "Trình hiển thị âm nhạc toàn màn hình"
   },
   "presskit": {
     "openLabel": "PressKit · bộ tài liệu báo chí Tecno Tarot",

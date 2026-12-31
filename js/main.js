@@ -19,6 +19,29 @@ const LANG_LAUNCH_AT = {
   pl: Date.UTC(2026, 11, 31, 23, 0, 0), sv: Date.UTC(2026, 11, 31, 23, 0, 0),
   "pt-pt": Date.UTC(2027, 0, 1, 0, 0, 0),
 };
+// MYS-157 (Alexandre via Tarot App, 31/12/2026 17:09): Turkish and Arabic pages stay "coming soon" on every
+// platform until the 1.0.1 (4508) is up, then open platform by platform (Android first, then Windows and Mac).
+// The live list is /launch-hold.json (fetched with the store states, no cache), so a release needs no cache-bust:
+// /home/box/equipe/_shared/tecnotarot-lang-hold.sh release <lang> <platform>. This default only applies
+// until that file answers (or if it fails), so nothing opens early.
+let langHold = { tr: ["android", "windows", "macos", "ios"], ar: ["android", "windows", "macos", "ios"] };
+function pageLang() {
+  return (document.documentElement.getAttribute("lang") || "").toLowerCase();
+}
+function isLangHeld(btn) {
+  const list = langHold[pageLang()];
+  return Array.isArray(list) && list.includes(btn.getAttribute("data-platform"));
+}
+async function fetchLangHold() {
+  try {
+    const res = await window.fetch("/launch-hold.json", { cache: "no-store" });
+    const data = res.ok ? await res.json() : null;
+    if (data && data.hold && typeof data.hold === "object") langHold = data.hold;
+  } catch {
+    // keep the last known list
+  }
+}
+
 function pageLaunchAt() {
   const lang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
   const at = LANG_LAUNCH_AT[lang];
@@ -248,6 +271,7 @@ function storeOf(btn) {
 
 function isReleased(btn, now) {
   if (now < buttonReleaseAt(btn)) return false;
+  if (isLangHeld(btn)) return false; // MYS-157
   const store = storeOf(btn);
   const state = storeStates[store];
   if (store === "macos") return state === "pending" || state === "released";
@@ -383,7 +407,7 @@ function watchLaunch() {
 
   const ask = async () => {
     const request = ++lastRequest;
-    const states = await fetchStoreStates();
+    const [states] = await Promise.all([fetchStoreStates(), fetchLangHold()]);
     if (!states || request < lastAnswer) return; // failed, or a newer answer already arrived
     lastAnswer = request;
     storeStates = states.states;
@@ -486,8 +510,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     const placeSparkle = (svg, wrap) => {
       const w = wrap.clientWidth || 100;
       const h = wrap.clientHeight || 14;
-      // MYS-115c: the visualizer overlay scatters sparkles inside the bubble (it clips overflow)
-      const inside = wrap.classList.contains("viz-sparkles");
       const others = [...wrap.children].filter((el) => el !== svg && el.dataset.sx !== undefined)
         .map((el) => ({ x: parseFloat(el.dataset.sx), y: parseFloat(el.dataset.sy) }));
       const nearest = (c) => others.reduce((m, o) => Math.min(m, Math.hypot(c.x - o.x, c.y - o.y)), Infinity);
@@ -495,16 +517,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       let best = null;
       let bestD = -1;
       for (let t = 0; t < 30; t++) {
-        const c = inside
-          ? { x: sparkleRand(7, w - 7), y: sparkleRand(7, h - 7) }
-          : sparkleCandidate(w, h);
+        const c = sparkleCandidate(w, h);
         const d = nearest(c);
         if (d >= minDist) { best = c; break; }
         if (d > bestD) { bestD = d; best = c; }
       }
       // MYS-113: spread all sparkles 15% wider and 10% taller around the text.
-      const x = inside ? best.x : w / 2 + (best.x - w / 2) * 1.15;
-      const y = inside ? best.y : h / 2 + (best.y - h / 2) * 1.10;
+      const x = w / 2 + (best.x - w / 2) * 1.15;
+      const y = h / 2 + (best.y - h / 2) * 1.10;
       svg.dataset.sx = x.toFixed(2);
       svg.dataset.sy = y.toFixed(2);
       svg.style.left = x.toFixed(2) + "px";
@@ -642,7 +662,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     }
 
-    // The 12 four-tone sparkles of the music buttons and FFTs.
+    // The 12 four-tone sparkles of the music buttons.
     const musicSparkles = (className) => {
       const ns = "http://www.w3.org/2000/svg";
       const wrap = document.createElement("span");
@@ -750,18 +770,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(decorateMusicButton);
     }
 
-    // MYS-115c: the same 12 sparkles over the FFT bars; CSS shows them only while playing.
-    const vizBtn = document.getElementById("gen-music-viz-btn");
-    if (vizBtn) {
-      addSparkleOverlay(vizBtn, "viz-sparkles");
-    }
-
-    // Deck cards: the same sparkles around each button label and over each FFT panel.
+    // Deck cards: the same sparkles around each button label (the FFTs draw their own sparks, js/audio.js).
     // The catalog is rendered again on language changes, so this runs after every render.
     const decorateDeckMusic = () => {
       document.querySelectorAll(".deck-music").forEach((box) => {
         addSparkleOverlay(box.querySelector(".gen-play-label"), "music-sparkles");
-        addSparkleOverlay(box.querySelector(".deck-fft-panel"), "viz-sparkles");
       });
     };
     decorateDeckMusic();

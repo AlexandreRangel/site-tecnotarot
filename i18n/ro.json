@@ -236,7 +236,9 @@
     "dailyDrawn": "Cartea ta 3D în paralaxă extrasă din setul Bauhaus",
     "cardReading": "Lectura cărții",
     "musicVolume": "Volumul muzicii ambientale infinite mereu în schimbare",
-    "cardBack": "Spatele unei cărți din setul Bauhaus"
+    "cardBack": "Spatele unei cărți din setul Bauhaus",
+    "fftFullscreenOpen": "Deschide vizualizatorul muzical pe tot ecranul",
+    "fftFullscreen": "Vizualizator muzical pe tot ecranul"
   },
   "presskit": {
     "openLabel": "PressKit · kit de presă Tecno Tarot",

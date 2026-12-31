@@ -148,9 +148,16 @@ Stopping fades out in 0.45 s, then every node is stopped and disconnected. A ses
   of its canvases on screen (`IntersectionObserver`). Otherwise no frame is scheduled.
 - Bars never touch the border: the space between the border and the bars, on the four sides, is at least the gap between two bars.
 - Canvases use whole device pixels (`ResizeObserver`, up to 2x). No layout is read inside the loop.
-- `prefers-reduced-motion`: four updates per second, no transitions, no moving sparkles.
+- `prefers-reduced-motion`: four updates per second, no transitions, no sparks.
+- **Sparks**: small 4-point sparkles thrown from the tip of a bar by a strong note attack, mostly in the treble. They are drawn on the
+  same canvas after the bars, on every FFT, from a fixed pool of 12 per canvas. All their settings are in `SPARKS`, at the top of
+  `js/audio.js`.
 - Canvases in the cards are decorative (`aria-hidden="true"`). The buttons carry the state and the localized label.
 - A card's panel opens below its button, with the same width, only while that deck plays.
+- **Fullscreen**: a click, tap, Enter or Space on an FFT that plays opens one overlay (`.fft-fullscreen`) whose canvas is one more view
+  of the same engine, with bars of 3 CSS px and gaps of 2. Only the play/pause buttons pause. A click or tap, Escape or Back closes it
+  (a history entry is pushed on open), and so does the end of its deck. The small FFTs are not drawn meanwhile. Desktop browsers also
+  get `requestFullscreen()`; where it is refused, the overlay alone covers the page.
 
 ## 9. Copy
 

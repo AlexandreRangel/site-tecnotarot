@@ -236,7 +236,9 @@
     "dailyDrawn": "A tua carta 3D em paralaxe, tirada do Baralho Bauhaus",
     "cardReading": "Leitura da carta",
     "musicVolume": "Volume da música ambiente infinita em constante transformação",
-    "cardBack": "Verso da carta do Baralho Bauhaus"
+    "cardBack": "Verso da carta do Baralho Bauhaus",
+    "fftFullscreenOpen": "Abrir o visualizador de música em ecrã inteiro",
+    "fftFullscreen": "Visualizador de música em ecrã inteiro"
   },
   "presskit": {
     "openLabel": "PressKit · dossiê de imprensa do Tecno Tarot",

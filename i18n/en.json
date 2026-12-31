@@ -236,7 +236,9 @@
     "dailyDrawn": "Your drawn Bauhaus 3D parallax card",
     "cardReading": "Card reading",
     "musicVolume": "Ever-changing infinite ambient music volume",
-    "cardBack": "Bauhaus Deck card back"
+    "cardBack": "Bauhaus Deck card back",
+    "fftFullscreenOpen": "Open the full-screen music visualizer",
+    "fftFullscreen": "Full-screen music visualizer"
   },
   "presskit": {
     "openLabel": "PressKit · Tecno Tarot press kit",

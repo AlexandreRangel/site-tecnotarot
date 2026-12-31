@@ -236,7 +236,9 @@
     "dailyDrawn": "Tu carta 3D en paralaje sacada del Mazo Bauhaus",
     "cardReading": "Lectura de la carta",
     "musicVolume": "Volumen de la música ambiental infinita en constante transformación",
-    "cardBack": "Reverso de la carta del Mazo Bauhaus"
+    "cardBack": "Reverso de la carta del Mazo Bauhaus",
+    "fftFullscreenOpen": "Abrir el visualizador de música en pantalla completa",
+    "fftFullscreen": "Visualizador de música en pantalla completa"
   },
   "presskit": {
     "openLabel": "PressKit · kit de prensa de Tecno Tarot",

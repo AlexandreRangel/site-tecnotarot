@@ -6421,19 +6421,6 @@ html[dir="rtl"] .presskit-lang-select,
   content: "R" / "";
   bottom: 4px;
 }
-/* MYS-115c: sparkles over the FFT bars, only while music is actually playing */
-.sound-player .gen-music-viz-btn .viz-sparkles,
-.deck-fft .viz-sparkles {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
-}
-.sound-player .gen-music-viz-btn.is-playing:not(.is-loading) .viz-sparkles,
-.deck-fft.is-visible .viz-sparkles {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.35s ease, visibility 0s;
-}
 /* Volume right below the FFT: same width, or a comfortable minimum where the FFT is too narrow */
 .sound-player .audio-controls-row .volume-wrap {
   width: max(var(--gen-viz-w), 200px);
@@ -7008,6 +6995,15 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
   border: 1px solid rgba(138, 240, 212, 0.65);
   box-shadow: inset 0 1px 0 rgba(138, 240, 212, 0.2);
 }
+/* The card FFT opens the fullscreen visualizer. No offset outside: the clip around it would cut the ring */
+.deck-fft-panel {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.deck-fft-panel:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -3px;
+}
 .deck-fft .volume-wrap {
   display: flex;
   box-sizing: border-box;
@@ -7285,4 +7281,47 @@ html[dir="rtl"] .history-close {
   .deck-history-link {
     transition: none;
   }
+}
+
+/* ==========================================================================
+   MYS-148 (31/12/2026): fullscreen FFT visualizer (js/audio.js). One canvas over
+   the site background with a static, sparse starfield. No text and no controls:
+   a click or tap, Escape or Back returns to the page
+   ========================================================================== */
+.fft-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  outline: none;
+  cursor: pointer;
+  touch-action: pinch-zoom;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='900'%3E%3Ccircle cx='388' cy='571' r='1' fill='%23FFC14D' opacity='0.38'/%3E%3Ccircle cx='928' cy='39' r='0.6' fill='%23FFEBA0' opacity='0.42'/%3E%3Ccircle cx='651' cy='876' r='0.7' fill='%23C79EFF' opacity='0.75'/%3E%3Ccircle cx='274' cy='99' r='1' fill='%23F4E8C8' opacity='0.52'/%3E%3Ccircle cx='478' cy='73' r='0.5' fill='%23FFC14D' opacity='0.39'/%3E%3Ccircle cx='245' cy='736' r='1.3' fill='%23FFEBA0' opacity='0.68'/%3E%3Ccircle cx='631' cy='629' r='0.6' fill='%23C79EFF' opacity='0.62'/%3E%3Ccircle cx='399' cy='369' r='0.8' fill='%23F4E8C8' opacity='0.35'/%3E%3Ccircle cx='15' cy='305' r='0.6' fill='%23FFC14D' opacity='0.49'/%3E%3Ccircle cx='660' cy='30' r='1' fill='%23FFEBA0' opacity='0.73'/%3E%3Ccircle cx='782' cy='852' r='0.8' fill='%23C79EFF' opacity='0.57'/%3E%3Ccircle cx='568' cy='507' r='0.8' fill='%23F4E8C8' opacity='0.42'/%3E%3Ccircle cx='488' cy='889' r='0.8' fill='%23FFC14D' opacity='0.69'/%3E%3Ccircle cx='945' cy='391' r='0.6' fill='%23FFEBA0' opacity='0.53'/%3E%3Ccircle cx='413' cy='829' r='0.5' fill='%23C79EFF' opacity='0.62'/%3E%3Ccircle cx='500' cy='787' r='0.6' fill='%23F4E8C8' opacity='0.61'/%3E%3Ccircle cx='520' cy='292' r='1.3' fill='%23FFC14D' opacity='0.42'/%3E%3Ccircle cx='670' cy='506' r='0.6' fill='%23FFEBA0' opacity='0.37'/%3E%3Ccircle cx='236' cy='585' r='0.6' fill='%23C79EFF' opacity='0.61'/%3E%3Ccircle cx='718' cy='252' r='0.6' fill='%23F4E8C8' opacity='0.63'/%3E%3Ccircle cx='914' cy='245' r='0.7' fill='%23FFC14D' opacity='0.32'/%3E%3Ccircle cx='440' cy='175' r='1.3' fill='%23FFEBA0' opacity='0.51'/%3E%3Ccircle cx='252' cy='14' r='1.3' fill='%23C79EFF' opacity='0.54'/%3E%3Ccircle cx='875' cy='431' r='1' fill='%23F4E8C8' opacity='0.55'/%3E%3Ccircle cx='732' cy='686' r='0.6' fill='%23FFC14D' opacity='0.66'/%3E%3Ccircle cx='431' cy='717' r='1.3' fill='%23FFEBA0' opacity='0.57'/%3E%3Ccircle cx='880' cy='796' r='0.6' fill='%23C79EFF' opacity='0.69'/%3E%3Ccircle cx='574' cy='845' r='0.5' fill='%23F4E8C8' opacity='0.56'/%3E%3Ccircle cx='294' cy='334' r='0.5' fill='%23FFC14D' opacity='0.31'/%3E%3Ccircle cx='98' cy='269' r='0.8' fill='%23FFEBA0' opacity='0.78'/%3E%3Ccircle cx='891' cy='569' r='0.6' fill='%23C79EFF' opacity='0.37'/%3E%3Ccircle cx='289' cy='510' r='0.7' fill='%23F4E8C8' opacity='0.80'/%3E%3Ccircle cx='869' cy='890' r='0.8' fill='%23FFC14D' opacity='0.57'/%3E%3Ccircle cx='590' cy='753' r='1' fill='%23FFEBA0' opacity='0.32'/%3E%3Ccircle cx='947' cy='719' r='0.5' fill='%23C79EFF' opacity='0.39'/%3E%3Ccircle cx='952' cy='177' r='1.3' fill='%23F4E8C8' opacity='0.61'/%3E%3Ccircle cx='367' cy='107' r='0.6' fill='%23FFC14D' opacity='0.60'/%3E%3Ccircle cx='765' cy='516' r='0.5' fill='%23FFEBA0' opacity='0.39'/%3E%3Ccircle cx='231' cy='294' r='1' fill='%23C79EFF' opacity='0.33'/%3E%3Ccircle cx='332' cy='34' r='0.5' fill='%23F4E8C8' opacity='0.43'/%3E%3Ccircle cx='34' cy='721' r='1' fill='%23FFC14D' opacity='0.62'/%3E%3Ccircle cx='780' cy='61' r='1' fill='%23FFEBA0' opacity='0.76'/%3E%3Ccircle cx='597' cy='440' r='0.6' fill='%23C79EFF' opacity='0.48'/%3E%3Ccircle cx='932' cy='316' r='1' fill='%23F4E8C8' opacity='0.48'/%3E%3Ccircle cx='95' cy='127' r='0.8' fill='%23FFC14D' opacity='0.48'/%3E%3Ccircle cx='14' cy='162' r='0.6' fill='%23FFEBA0' opacity='0.61'/%3E%3C/svg%3E") 0 0 / 960px 900px,
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(124, 77, 255, 0.16), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 88% 22%, rgba(255, 193, 77, 0.08), transparent 60%),
+    linear-gradient(168deg, #120e30 0%, #1a0f2e 48%, #3a1228 100%);
+}
+.fft-fullscreen canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+html.fft-fullscreen-open,
+html.fft-fullscreen-open body {
+  overflow: hidden;
 }

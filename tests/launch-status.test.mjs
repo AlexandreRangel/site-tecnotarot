@@ -134,6 +134,7 @@ async function load({ now, code = "en", dictionaryReady = true, states = { macos
     setTimeout: (f, d) => setTimeout(f, d),
     clearTimeout: (id) => clearTimeout(id),
     fetch: async (url) => {
+      if (url === "/launch-hold.json") return { ok: true, json: async () => ({ hold: {} }) }; // MYS-157
       requests.push({ url, at: new Date().toISOString() });
       return worker.states ? { ok: true, json: async () => ({ storeStates: { ...worker.states } }) } : { ok: false };
     },
@@ -286,7 +287,7 @@ test("download status sparkles are 9, with 3 yellow, 2 aquamarine, 2 blue and 2 
   for (let i = 0; i < macos.length; i++) assert.notEqual(macos[i], macos[(i + 1) % macos.length]);
 });
 
-test("download count sparkles use the same 9-colour set; music, FFT and daily-draw sparkles stay at 12", () => {
+test("download count sparkles use the same 9-colour set; music and daily-draw sparkles stay at 12", () => {
   const tones = main.match(/const downloadSparkleTones = (\[[^\]]+\])/);
   assert.ok(tones);
   const list = JSON.parse(tones[1]);
@@ -297,13 +298,14 @@ test("download count sparkles use the same 9-colour set; music, FFT and daily-dr
   );
   const countBlock = main.slice(main.indexOf('wrap.className = "dl-sparkles count-sparkles"'));
   assert.match(countBlock.slice(0, 600), /downloadSparkleTones\[i\]/);
-  // Music buttons and FFTs share one helper that draws one sparkle per entry of the 12-tone list; daily draw has its own loop
+  // Music buttons share one helper that draws one sparkle per entry of the 12-tone list; daily draw has its own loop
   const musicTones = JSON.parse(main.match(/const sparkleTones = (\[[^\]]+\])/)[1]);
   assert.equal(musicTones.length, 12);
   const musicHelper = main.slice(main.indexOf("const musicSparkles = "));
   assert.match(musicHelper.slice(0, 400), /sparkleTones\.forEach\(\(tone, i\)/);
   assert.match(main, /musicSparkles\("music-sparkles"\)/);
-  assert.match(main, /addSparkleOverlay\(vizBtn, "viz-sparkles"\)/);
+  assert.match(main, /addSparkleOverlay\(box\.querySelector\("\.gen-play-label"\), "music-sparkles"\)/);
+  assert.doesNotMatch(main, /viz-sparkles/); // the FFTs draw their own sparks (js/audio.js)
   assert.equal((main.match(/for \(let i = 0; i < 12; i\+\+\)/g) || []).length, 1);
 });
 

@@ -236,7 +236,9 @@
     "dailyDrawn": "Votre carte 3D en parallaxe tirée du jeu Bauhaus",
     "cardReading": "Lecture de la carte",
     "musicVolume": "Volume de la musique ambient infinie en évolution permanente",
-    "cardBack": "Dos de la carte du jeu Bauhaus"
+    "cardBack": "Dos de la carte du jeu Bauhaus",
+    "fftFullscreenOpen": "Ouvrir le visualiseur de musique en plein écran",
+    "fftFullscreen": "Visualiseur de musique en plein écran"
   },
   "presskit": {
     "openLabel": "PressKit · dossier de presse Tecno Tarot",

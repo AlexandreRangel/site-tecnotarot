@@ -28,7 +28,7 @@ window.TecnoI18n = (() => {
   async function loadDict(code) {
     if (dictCache.has(code)) return dictCache.get(code);
     try {
-      const data = await fetchJson(`/i18n/${code}.json?v=20261231-mys153`);
+      const data = await fetchJson(`/i18n/${code}.json?v=20261231-mys148`);
       const usable = data && data.hero ? data : enDict;
       dictCache.set(code, usable);
       return usable;
@@ -154,7 +154,10 @@ window.TecnoI18n = (() => {
     const picker = document.getElementById("lang-picker");
     if (!menu || !btn || !picker) return;
 
-    menu.innerHTML = languages.map((l) => `
+    // Alexandre 31/12/2026 16:12: alphabetical by native name; Latin-script names first, other scripts at the end.
+    const latin = (l) => /^\p{Script=Latin}/u.test(l.nativeName);
+    const ordered = [...languages].sort((a, b) => (latin(b) - latin(a)) || a.nativeName.localeCompare(b.nativeName, "en", { sensitivity: "base" }));
+    menu.innerHTML = ordered.map((l) => `
       <a class="lang-option" role="option" tabindex="-1" data-lang="${l.code}" href="${langUrl(l.code)}" hreflang="${l.code}" lang="${l.code}" aria-selected="${l.code === currentLang}"${l.code === currentLang ? ' aria-current="page"' : ""}>
         <span class="lang-option-left">
           <span class="lang-flag" aria-hidden="true">${flagImgHtml(l.flag)}</span>
@@ -366,7 +369,7 @@ window.TecnoI18n = (() => {
 
   async function init() {
     languages = await fetchJson("/i18n/languages.json?v=20261230-mys134");
-    enDict = await fetchJson("/i18n/en.json?v=20261231-mys153");
+    enDict = await fetchJson("/i18n/en.json?v=20261231-mys148");
     dictCache.set("en", enDict);
 
     const picker = document.getElementById("lang-picker");

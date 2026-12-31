@@ -236,7 +236,9 @@
     "dailyDrawn": "ไพ่ 3D พารัลแลกซ์ที่คุณเปิดจากสำรับ Bauhaus",
     "cardReading": "อ่านไพ่",
     "musicVolume": "ระดับเสียงดนตรีแอมเบียนต์ไร้ที่สิ้นสุด",
-    "cardBack": "ด้านหลังไพ่สำรับ Bauhaus"
+    "cardBack": "ด้านหลังไพ่สำรับ Bauhaus",
+    "fftFullscreenOpen": "เปิดภาพเคลื่อนไหวตามเสียงดนตรีแบบเต็มหน้าจอ",
+    "fftFullscreen": "ภาพเคลื่อนไหวตามเสียงดนตรีแบบเต็มหน้าจอ"
   },
   "presskit": {
     "openLabel": "PressKit · ชุดสื่อ Tecno Tarot",

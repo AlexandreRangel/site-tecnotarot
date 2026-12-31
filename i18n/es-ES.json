@@ -236,7 +236,9 @@
     "dailyDrawn": "Tu carta 3D en paralaje, sacada de la Baraja Bauhaus",
     "cardReading": "Lectura de la carta",
     "musicVolume": "Volumen de la música ambiental infinita en constante transformación",
-    "cardBack": "Reverso de la carta de la Baraja Bauhaus"
+    "cardBack": "Reverso de la carta de la Baraja Bauhaus",
+    "fftFullscreenOpen": "Abrir el visualizador musical a pantalla completa",
+    "fftFullscreen": "Visualizador musical a pantalla completa"
   },
   "presskit": {
     "openLabel": "PressKit · dosier de prensa de Tecno Tarot",
