@@ -70,28 +70,28 @@ window.TecnoAudio = (() => {
   };
 
   // ---- FFT resolution and fullscreen density: the ONE place to tweak them (Alexandre, 31/12/2026).
-  // Fullscreen picks the first tier this device can hold. The dense ones (barPx, gapPx) count real screen pixels, so
-  // the number of bars follows the screen: 2200 px / 3 = about 730 bars. The last tier is for every other device.
-  // Why 8192 and not 16384 in tier A (731 bars, 48 kHz, Bauhaus), at 4096 / 8192 / 16384:
-  //   bars narrower than one FFT bin: 472 / 379 / 287; window: 85 / 171 / 341 ms;
-  //   a new note is within 1 dB of its top after about 100 / 150 / 267 ms. 16384 looks late on every attack.
+  // Fullscreen picks the first tier this device can hold. The dense one (barPx, gapPx) counts real screen pixels, so
+  // the number of bars follows the screen: 2400 px / 5 = 479 bars. The last tier is for every other device.
+  // 3 + 2 is the maximum density: thinner bars run together into one solid mass.
+  // 4096 everywhere (85 ms window): lowest latency. On a plain log scale, 479 bars at 2400 px and 48 kHz have
+  //   272 (Bauhaus) / 252 (other decks) bars narrower than one FFT bin; at 8192, 212 / 195.
+  //   Giving the bass fewer bars (mainScale) separates them at 4096 too, so 8192 is not needed.
   const FFT_DENSITY = {
-    fftSize: 4096, // every FFT outside the dense tiers: ~12 Hz per bin
+    fftSize: 4096, // every FFT: ~12 Hz per bin, 85 ms window
     tiers: [
-      { name: "A", barPx: 2, gapPx: 1, fftSize: 8192 },
-      { name: "B", barPx: 3, gapPx: 2, fftSize: 8192 },
+      { name: "B", barPx: 3, gapPx: 2, fftSize: 4096 },
       { name: "C", pitchCssPx: 5 } // 3 CSS px bar + 2 CSS px gap, normal fftSize
     ],
-    // Powerful device: a sharp screen, and enough cores or memory (browsers may not report the memory)
+    // Dense tier, powerful devices: a sharp screen, and enough cores or memory (browsers may not report the memory)
     minPixelRatio: 2.5,
     minCores: 8,
     minMemoryGb: 6,
-    // Middle phones, such as iPhones (6 cores, no memory reported by Safari): intermediate density
+    // Dense tier too: middle phones, such as iPhones (6 cores, no memory reported by Safari)
     middle: { minPixelRatio: 2, minCores: 6, minMemoryGb: 4 },
     maxBars: 1100, // a tier that would need more bars than this on a huge screen is skipped
 
-    // Safeguard: after opening or turning, the frames are timed once; too many late ones step down one tier.
-    // At most one step per opening, never back up; the page remembers it until it is reloaded.
+    // Safeguard: after opening or turning, the frames are timed once; too many late ones step down from B
+    // to C. Once, never back up; the page remembers it until it is reloaded.
     settleS: 0.7, // ignored first: the screen is still changing
     probeS: 1, // time measured
     lateMs: 24, // a frame is late when it comes this long after the one before...
@@ -119,7 +119,7 @@ window.TecnoAudio = (() => {
   let userVolumeGain = null;
   let volume = 0.5;
   let analysers = null; // [left, right]
-  let splitter = null; // feeds them, and the finer pair of the dense fullscreen
+  let splitter = null; // feeds them
 
   // Current session and the samples kept in memory (one deck at a time)
   let session = null;
@@ -271,7 +271,7 @@ window.TecnoAudio = (() => {
 
       userVolumeGain.connect(ctx.destination);
 
-      // Two AnalyserNodes, one per channel: post-master, post-volume, shared by every FFT except a dense fullscreen.
+      // Two AnalyserNodes, one per channel: post-master, post-volume, shared by every FFT.
       // They are a side branch that only listens: nothing in it reaches the output.
       splitter = ctx.createChannelSplitter(2);
       userVolumeGain.connect(splitter);
@@ -1258,7 +1258,6 @@ window.TecnoAudio = (() => {
   const views = [];
   const spectra = new Map(); // view.key (number of bars, plus the FFT size when dense) -> spectrum (see createSpectrum)
   let baseSource = null; // the shared analysers with their buffers (see createSource)
-  let denseSource = null; // the finer ones, only while a dense fullscreen is open
   let freqData = null; // [left, right] of the source read in this frame
   let frameId = 0;
   let lastFrameMs = 0;
@@ -1324,11 +1323,10 @@ window.TecnoAudio = (() => {
     const radius = Math.max(0, (parseFloat(css.borderTopLeftRadius) || 0) - (parseFloat(css.borderTopWidth) || 0));
     view.geo = barGeometry(view.bars, width, height, dpr, radius * dpr, dense);
     view.bars = view.geo.bars; // the pitch may fit a few more bars than the preset
-    view.key = dense ? `${dense.fftSize}:${view.bars}` : view.bars;
+    view.key = dense ? `dense:${view.bars}` : view.bars; // dense views have their own frequency scale
     view.gradients = {};
     if (view.full) {
       view.tier = tier;
-      useDenseSource(dense);
       if (view.key !== key) {
         clearSparks(view); // they follow bars that no longer exist
         dropSpectrum(key); // resizing a window must not pile up spectra
@@ -1354,18 +1352,9 @@ window.TecnoAudio = (() => {
     const memory = navigator.deviceMemory;
     const medium = ratio >= middle.minPixelRatio && navigator.hardwareConcurrency >= middle.minCores && (!memory || memory >= middle.minMemoryGb);
     if (!powerful && !medium) return tiers[last];
-    let i = Math.max(tierFloor, powerful ? 0 : 1);
+    let i = tierFloor;
     while (i < last && (w * ratio) / (tiers[i].barPx + tiers[i].gapPx) > maxBars) i++;
     return tiers[i];
-  }
-
-  // A second pair of analysers beside the shared one, which is never touched: no glitch, nothing to restore
-  function useDenseSource(dense) {
-    if (denseSource && (!dense || denseSource.nodes[0].fftSize !== dense.fftSize)) {
-      for (const node of denseSource.nodes) splitter.disconnect(node);
-      denseSource = null;
-    }
-    if (dense && !denseSource) denseSource = createSource(createAnalysers(dense.fftSize));
   }
 
   function dropSpectrum(key) {
@@ -1464,12 +1453,32 @@ window.TecnoAudio = (() => {
     });
   }
 
+  // Where the bars of a dense view end, in Hz, for the `main` bars from minHz up to the knee. A log scale alone puts
+  // many bars on one bass bin, and they move as one block. So the bars are one bin wide, evenly spaced, up to `turn`,
+  // and only from there on a log scale: the bass gets fewer bars, each with its own bin.
+  function mainScale(main, minHz, knee, binHz) {
+    const barsFor = (turn) => (turn - minHz + turn * Math.log(knee / turn)) / binHz;
+    if (barsFor(knee) <= main) return (n) => minHz + ((knee - minHz) * n) / main; // more bars than bins: all even
+    if (barsFor(minHz) >= main) return (n) => minHz * Math.pow(knee / minHz, n / main); // log bars are wide enough
+    let low = minHz;
+    let high = knee;
+    for (let i = 0; i < 40; i++) {
+      const middle = (low + high) / 2;
+      if (barsFor(middle) < main) low = middle;
+      else high = middle;
+    }
+    const turn = high;
+    const even = (turn - minHz) / binHz; // bars below `turn`
+    return (n) => (n <= even ? minHz + n * binHz : turn * Math.pow(knee / turn, (n - even) / (main - even)));
+  }
+
   // Splits 45 Hz..TOP_HZ into logarithmic bands: bar i covers the FFT bins from edges[i] up to edges[i + 1]. The
   // range up to the deck's kneeHz has almost all the bars; the rare highs above it share the last few.
-  // Band edges only move forward, so no FFT bin is shared between two bars. A dense view keeps the exact curve instead:
-  // there, a bar that falls between two bins is a blend of both (`mix`: weight of the second one).
+  // Band edges only move forward, so no FFT bin is shared between two bars. A dense view keeps exact edges instead,
+  // on a curve that gives every bar at least one bin (see mainScale). Only a screen with more bars than bins still has
+  // bars that fall between two bins: those are a blend of both (`mix`: weight of the second one).
   function createSpectrum(bars, deckId, dense) {
-    const { nodes } = dense ? denseSource : baseSource;
+    const { nodes } = baseSource;
     const bins = nodes[0].frequencyBinCount;
     const binHz = ctx.sampleRate / (bins * 2);
     const minHz = 45;
@@ -1484,9 +1493,10 @@ window.TecnoAudio = (() => {
     const to = new Int32Array(bars);
     const mix = new Float32Array(bars);
     const tilt = new Float32Array(bars);
+    const scale = dense ? mainScale(main, minHz, knee, binHz) : (n) => minHz * Math.pow(knee / minHz, n / main);
     let edge = dense ? minHz / binHz : Math.max(1, Math.round(minHz / binHz));
     for (let i = 0; i < bars; i++) {
-      const hz = i < main ? minHz * Math.pow(knee / minHz, (i + 1) / main) : knee * Math.pow(TOP_HZ / knee, (i + 1 - main) / (bars - main));
+      const hz = i < main ? scale(i + 1) : knee * Math.pow(TOP_HZ / knee, (i + 1 - main) / (bars - main));
       const next = dense ? hz / binHz : Math.min(bins, Math.max(edge + 1, Math.round(hz / binHz)));
       const middle = Math.sqrt(edge * next);
       from[i] = Math.ceil(edge);
@@ -1513,7 +1523,7 @@ window.TecnoAudio = (() => {
 
   function readAnalysers() {
     if (!baseSource) baseSource = createSource(analysers);
-    const { nodes, freq, time } = denseSource || baseSource;
+    const { nodes, freq, time } = baseSource;
     freqData = freq;
     const sounding = session && session.playing && ctx.state === "running";
     for (let channel = 0; channel < 2; channel++) {
@@ -1898,9 +1908,11 @@ window.TecnoAudio = (() => {
   // ---------------------------------------------------------------- fullscreen visualizer
   // One overlay with one canvas, which is just another view of the FFT engine above. It opens from the FFT of the
   // deck that plays and closes with a click or tap, Escape or the browser's Back. The music never notices.
+  // The overlay fills the visible page. The browser's own fullscreen is not used on purpose: it shows a message on how
+  // to leave it, which a page cannot hide (Alexandre, 31/12/2026).
 
   let overlay = null; // made on first use, in the page only while open
-  let fullscreen = null; // { view, deckId, top, scrollX, scrollY, width, openedAt, native, turn, portrait } while open
+  let fullscreen = null; // { view, deckId, top, scrollX, scrollY, width, openedAt, turn, portrait } while open
   let leavingHistory = false; // our own history.back() is still on its way
 
   function openFullscreen(deckId, top) {
@@ -1926,7 +1938,7 @@ window.TecnoAudio = (() => {
     };
     const root = document.documentElement;
     fullscreen = {
-      view, deckId, top, scrollX: window.scrollX, scrollY: window.scrollY, width: window.innerWidth, openedAt: performance.now(), native: false,
+      view, deckId, top, scrollX: window.scrollX, scrollY: window.scrollY, width: window.innerWidth, openedAt: performance.now(),
       turn: { angle: 0, next: 0, timer: 0, motion: null }, portrait: false
     };
     // Same room for the page while its scrollbar is gone, so nothing reflows behind the overlay
@@ -1947,50 +1959,14 @@ window.TecnoAudio = (() => {
     window.addEventListener("resize", measureFullscreen);
     window.addEventListener("orientationchange", measureFullscreen);
     if (window.visualViewport) window.visualViewport.addEventListener("resize", measureFullscreen);
-    document.addEventListener("fullscreenchange", onNativeFullscreen);
 
     // Back closes the visualizer instead of leaving the page
     history.pushState({ ...history.state, fftFullscreen: true }, "");
-    startTilt(); // first: iOS only asks for the sensor straight from the tap
-    enterNativeFullscreen();
+    startTilt(); // iOS only asks for the sensor straight from the tap
     wakeVisualizers();
   }
 
   const hasMouse = () => Boolean(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
-
-  // Where the browser has it (not on iPhone: there the overlay alone fills the page). On phones the page may then turn
-  // with the sensor. Back leaves the native fullscreen first, and that closes the visualizer (onNativeFullscreen).
-  async function enterNativeFullscreen() {
-    if (!overlay.requestFullscreen) return;
-    try {
-      await overlay.requestFullscreen({ navigationUI: "hide" });
-    } catch {
-      return; // refused: the overlay alone is enough
-    }
-    if (!fullscreen) {
-      leaveNativeFullscreen(); // closed while the browser was still entering
-      return;
-    }
-    const { orientation } = window.screen;
-    if (hasMouse() || !orientation) return;
-    try {
-      await orientation.lock("any");
-    } catch {
-      try { orientation.unlock(); } catch {}
-    }
-  }
-
-  function leaveNativeFullscreen() {
-    if (!overlay || document.fullscreenElement !== overlay) return;
-    if (!hasMouse()) try { window.screen.orientation.unlock(); } catch {}
-    document.exitFullscreen().catch(() => {});
-  }
-
-  function onNativeFullscreen() {
-    if (!fullscreen) return;
-    if (document.fullscreenElement === overlay) fullscreen.native = true;
-    else if (fullscreen.native) closeFullscreen(); // Escape: the browser may keep the key for itself
-  }
 
   function onFullscreenKey(event) {
     if (event.key === "Escape") {
@@ -2126,13 +2102,10 @@ window.TecnoAudio = (() => {
     window.removeEventListener("resize", measureFullscreen);
     window.removeEventListener("orientationchange", measureFullscreen);
     if (window.visualViewport) window.visualViewport.removeEventListener("resize", measureFullscreen);
-    document.removeEventListener("fullscreenchange", onNativeFullscreen);
 
-    leaveNativeFullscreen();
     if (viewRO) viewRO.unobserve(view.canvas);
     views.splice(views.indexOf(view), 1);
     dropSpectrum(view.key);
-    useDenseSource(null);
     overlay.remove();
     view.canvas.width = view.canvas.height = 0; // gives the big bitmap back
 
