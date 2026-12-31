@@ -1200,6 +1200,7 @@ window.TecnoAudio = (() => {
     const css = getComputedStyle(host);
     const radius = Math.max(0, (parseFloat(css.borderTopLeftRadius) || 0) - (parseFloat(css.borderTopWidth) || 0));
     view.geo = barGeometry(view.bars, width, height, dpr, radius * dpr);
+    view.bars = view.geo.bars; // the pitch may fit a few more bars than the preset
     view.gradients = {};
     drawView(view);
   }
@@ -1207,10 +1208,16 @@ window.TecnoAudio = (() => {
   // Positions and height limits of the bars, in device pixels. The bars span the whole width. They stay `margin` (at
   // least 1 CSS px, and at least one gap) off the border, also along the rounded corners.
   function barGeometry(bars, cw, ch, dpr, corner) {
-    const slot = cw / (bars + 0.5);
-    const barW = Math.max(1, Math.min(Math.round(3 * dpr), Math.floor(slot) - 1, Math.round(slot * 0.6)));
-    const inset = Math.max(1, Math.round(1.25 * dpr), Math.ceil((cw - bars * barW) / (bars + 1)));
-    const step = (cw - 2 * inset - barW) / (bars - 1);
+    // 31/12 08:42 (Alexandre): every gap exactly the same. Whole device pixels only: one integer pitch (bar + gap)
+    // for all the bars; what is left over is split between the two ends instead of between the bars.
+    const minInset = Math.max(1, Math.round(1.25 * dpr));
+    const pitch = Math.max(2, Math.floor((cw - 2 * minInset + 1) / bars));
+    const barW = Math.max(1, Math.min(Math.round(3 * dpr), pitch - 1, Math.round(pitch * 0.6)));
+    // then as many bars as that pitch fits, so the ends keep less than one pitch of extra room
+    bars = Math.max(bars, Math.floor((cw - 2 * minInset + pitch - barW) / pitch));
+    const total = bars * pitch - (pitch - barW); // from the first bar's left edge to the last bar's right edge
+    const inset = Math.max(minInset, Math.floor((cw - total) / 2));
+    const step = pitch;
     const mid = ch >> 1; // center line: left channel above it, right channel below it
     const margin = Math.max(inset, Math.round(1.5 * dpr));
     const minH = Math.max(1, Math.round(1.25 * dpr));
@@ -1218,7 +1225,7 @@ window.TecnoAudio = (() => {
     const up = new Float32Array(bars);
     const down = new Float32Array(bars);
     for (let i = 0; i < bars; i++) {
-      x[i] = inset + Math.round(i * step);
+      x[i] = inset + i * step; // integer: identical gaps
       const dx = Math.max(corner - x[i], corner - (cw - x[i] - barW), 0);
       const cut = dx ? Math.ceil(corner - Math.sqrt(Math.max(0, corner * corner - dx * dx))) : 0;
       // `margin` from the straight border, or from the curve of a rounded corner
@@ -1227,7 +1234,7 @@ window.TecnoAudio = (() => {
       down[i] = Math.max(minH, ch - mid - edge);
     }
     // reach: the full height of a bar, where the gradient ends in aquamarine
-    return { x, up, down, barW, mid, minH, reach: Math.max(minH, mid - margin), round: barW >= 5 ? barW / 2 : 0 }; // rounding thin bars only softens them
+    return { bars, x, up, down, barW, mid, minH, reach: Math.max(minH, mid - margin), round: barW >= 5 ? barW / 2 : 0 }; // rounding thin bars only softens them
   }
 
   function registerCanvases() {
