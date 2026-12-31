@@ -6394,8 +6394,7 @@ html[dir="rtl"] .presskit-lang-select,
 }
 .gen-music-viz-btn canvas[data-fft-deck],
 .deck-fft-panel canvas[data-fft-deck] {
-  position: relative;
-  z-index: 1;
+  z-index: 1; /* already absolutely positioned; draws the bars above the center line */
 }
 .gen-music-viz-btn::before,
 .gen-music-viz-btn::after,
