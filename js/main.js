@@ -335,7 +335,9 @@ function watchLaunch() {
     // Short steps: a single long timer can drift while the device sleeps.
     let delay = ahead.length ? Math.min(Math.min(...ahead) - now, 30000) : Infinity;
 
-    const past = buttons.filter((btn) => now >= buttonReleaseAt(btn));
+    // MYS-146 fix (31/12 12:03): the store instants come from the Worker, so from the page language's instant on
+    // every badge counts as due and the page asks for them; before the first answer only the HTML instants are known.
+    const past = now >= pageLaunchAt() ? buttons : buttons.filter((btn) => now >= buttonReleaseAt(btn));
     const waiting = past.some((btn) => !isReleased(btn, now));
     // A hidden tab does not ask; it checks once when it is visible again.
     if (past.length && document.visibilityState !== "hidden") {
