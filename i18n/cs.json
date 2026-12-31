@@ -60,7 +60,7 @@
   "showcase": {
     "eyebrow": "ŽIVÉ JÁDRO APLIKACE",
     "title": "Každá karta má hloubku",
-    "subtitle": "Každá karta je tvořena oddělenými vrstvami. Pohybujte kurzorem nebo prstem a sledujte, jak se hloubka odhaluje. Výklady ve 32 jazycích.",
+    "subtitle": "Každá karta je tvořena oddělenými vrstvami. Pohybujte kurzorem nebo prstem a sledujte, jak se hloubka odhaluje. Výklady v 29 jazycích.",
     "gyroEnable": "Zapnout gyroskop telefonu",
     "gyroActive": "Gyroskop aktivní — nakloňte telefon",
     "gyroHint": "Přejeďte nebo táhněte kartou a vnímejte její prostorové vrstvy",
@@ -71,7 +71,7 @@
     "cardIncluded": "Sada 78 karet obsažená v aplikaci",
     "cardAlienTag": "Volitelná sada",
     "cardAlienDesc": "Exobotanické vrstvy z Mimozemské sady",
-    "langsPhrase": "32 jazycích",
+    "langsPhrase": "29 jazycích",
     "langsColLanguage": "Jazyk",
     "langsColUsers": "Po celém světě"
   },
@@ -155,7 +155,7 @@
       },
       {
         "title": "Kompletní sady a celé výklady",
-        "body": "Čtěte kompletní víceúrovňové výklady všech 78 karet ve 32 jazycích."
+        "body": "Čtěte kompletní víceúrovňové výklady všech 78 karet v 29 jazycích."
       },
       {
         "title": "100% offline a soukromé",
@@ -187,10 +187,10 @@
     "note": "Aplikace zdarma pro iOS, Android, Mac a Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot po celém světě · 32 jazyků",
+    "openLabel": "Tecno Tarot po celém světě · 29 jazyků",
     "close": "Zavřít",
     "title": "Po celém světě",
-    "launchNote": "Právě spuštěno — souhrnné návštěvy podle zemí a ve všech 32 jazycích se zde objeví, jakmile začnou přicházet čtenáři.",
+    "launchNote": "Právě spuštěno — souhrnné návštěvy podle zemí a ve všech 29 jazycích se zde objeví, jakmile začnou přicházet čtenáři.",
     "hint": "Vyberte jazyk pro zvýraznění zemí",
     "langsLabel": "Jazyky",
     "privacyNote": "Zobrazujeme pouze souhrnné počty podle zemí a jazyků, žádná osobní data, žádné IP adresy.",

@@ -60,7 +60,7 @@
   "showcase": {
     "eyebrow": "EL MOTOR REAL DE LA APLICACIÓN",
     "title": "Todas las cartas tienen profundidad",
-    "subtitle": "Cada carta está hecha de capas separadas. Pasa el ratón o el dedo por encima y verás aparecer la profundidad. Lecturas en 32 idiomas.",
+    "subtitle": "Cada carta está hecha de capas separadas. Pasa el ratón o el dedo por encima y verás aparecer la profundidad. Lecturas en 29 idiomas.",
     "gyroEnable": "Activar el giroscopio del móvil",
     "gyroActive": "Giroscopio activado: inclina el móvil",
     "gyroHint": "Pasa el ratón o arrastra cualquier carta para notar la profundidad",
@@ -71,7 +71,7 @@
     "cardIncluded": "Baraja de 78 cartas incluida en la aplicación",
     "cardAlienTag": "Baraja opcional",
     "cardAlienDesc": "Capas exobotánicas de la Baraja Alien",
-    "langsPhrase": "32 idiomas",
+    "langsPhrase": "29 idiomas",
     "langsColLanguage": "Idioma",
     "langsColUsers": "Por el mundo"
   },
@@ -155,7 +155,7 @@
       },
       {
         "title": "Barajas y lecturas completas",
-        "body": "Lee la interpretación completa, en varios niveles, de las 78 cartas en 32 idiomas."
+        "body": "Lee la interpretación completa, en varios niveles, de las 78 cartas en 29 idiomas."
       },
       {
         "title": "100 % sin conexión y privado",
@@ -187,10 +187,10 @@
     "note": "Aplicación gratuita para iOS, Android, Mac y Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot por el mundo · 32 idiomas",
+    "openLabel": "Tecno Tarot por el mundo · 29 idiomas",
     "close": "Cerrar",
     "title": "Alrededor del mundo",
-    "launchNote": "Recién lanzado: aquí irán apareciendo las visitas agregadas por país y por nuestros 32 idiomas a medida que lleguen los lectores.",
+    "launchNote": "Recién lanzado: aquí irán apareciendo las visitas agregadas por país y por nuestros 29 idiomas a medida que lleguen los lectores.",
     "hint": "Elige un idioma para resaltar países",
     "langsLabel": "Idiomas",
     "privacyNote": "Solo mostramos totales agregados por país e idioma, sin datos personales ni direcciones IP.",

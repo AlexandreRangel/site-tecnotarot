@@ -60,7 +60,7 @@
   "showcase": {
     "eyebrow": "LIVE-MOTORN FRÅN APPEN",
     "title": "Varje kort har djup",
-    "subtitle": "Varje kort är byggt av separata lager. Flytta markören eller fingret över det och se djupet framträda. Tolkningar på 32 språk.",
+    "subtitle": "Varje kort är byggt av separata lager. Flytta markören eller fingret över det och se djupet framträda. Tolkningar på 29 språk.",
     "gyroEnable": "Aktivera telefonens gyroskop",
     "gyroActive": "Gyroskopet är aktivt — luta telefonen",
     "gyroHint": "Hovra eller dra på ett kort för att känna dess djupplan",
@@ -71,7 +71,7 @@
     "cardIncluded": "Kortlek med 78 kort som ingår i appen",
     "cardAlienTag": "Tillval",
     "cardAlienDesc": "Exobotaniska lager från Alien-kortleken",
-    "langsPhrase": "32 språk",
+    "langsPhrase": "29 språk",
     "langsColLanguage": "Språk",
     "langsColUsers": "Runt om i världen"
   },
@@ -155,7 +155,7 @@
       },
       {
         "title": "Kompletta kortlekar & fulla tolkningar",
-        "body": "Läs den kompletta tolkningen på flera nivåer för alla 78 kort på 32 språk."
+        "body": "Läs den kompletta tolkningen på flera nivåer för alla 78 kort på 29 språk."
       },
       {
         "title": "100 % offline & privat",
@@ -187,10 +187,10 @@
     "note": "Gratis app för iOS, Android, Mac och Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot runt om i världen · 32 språk",
+    "openLabel": "Tecno Tarot runt om i världen · 29 språk",
     "close": "Stäng",
     "title": "Runt om i världen",
-    "launchNote": "Nyligen lanserad — sammanställda besök per land och på våra 32 språk visas här när läsare anländer.",
+    "launchNote": "Nyligen lanserad — sammanställda besök per land och på våra 29 språk visas här när läsare anländer.",
     "hint": "Välj ett språk för att markera länder",
     "langsLabel": "Språk",
     "privacyNote": "Visar endast sammanställda totalsiffror per land och språk, inga personuppgifter, inga IP-adresser.",

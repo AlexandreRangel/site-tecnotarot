@@ -60,7 +60,7 @@
   "showcase": {
     "eyebrow": "LIVE-ENGINE UIT DE APP",
     "title": "Elke kaart heeft diepte",
-    "subtitle": "Elke kaart bestaat uit afzonderlijke lagen. Beweeg je cursor of vinger erover en zie de diepte verschijnen. Uitleg in 32 talen.",
+    "subtitle": "Elke kaart bestaat uit afzonderlijke lagen. Beweeg je cursor of vinger erover en zie de diepte verschijnen. Uitleg in 29 talen.",
     "gyroEnable": "Telefoongyroscoop inschakelen",
     "gyroActive": "Gyroscoop actief — kantel je telefoon",
     "gyroHint": "Beweeg of sleep over een kaart om de dieptelagen te ervaren",
@@ -71,7 +71,7 @@
     "cardIncluded": "Set met 78 kaarten, inbegrepen in de app",
     "cardAlienTag": "Optionele set",
     "cardAlienDesc": "Exobotanische lagen uit de Alien-set",
-    "langsPhrase": "32 talen",
+    "langsPhrase": "29 talen",
     "langsColLanguage": "Taal",
     "langsColUsers": "Wereldwijd"
   },
@@ -155,7 +155,7 @@
       },
       {
         "title": "Volledige sets & uitgebreide uitleg",
-        "body": "Lees de volledige meerlagige uitleg voor alle 78 kaarten, in 32 talen."
+        "body": "Lees de volledige meerlagige uitleg voor alle 78 kaarten, in 29 talen."
       },
       {
         "title": "100% offline & privé",
@@ -187,10 +187,10 @@
     "note": "Gratis app voor iOS, Android, Mac en Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot wereldwijd · 32 talen",
+    "openLabel": "Tecno Tarot wereldwijd · 29 talen",
     "close": "Sluiten",
     "title": "Wereldwijd",
-    "launchNote": "Net gelanceerd — geaggregeerde bezoeken per land en in onze 32 talen verschijnen hier zodra lezers binnenkomen.",
+    "launchNote": "Net gelanceerd — geaggregeerde bezoeken per land en in onze 29 talen verschijnen hier zodra lezers binnenkomen.",
     "hint": "Kies een taal om landen te markeren",
     "langsLabel": "Talen",
     "privacyNote": "Toont alleen geaggregeerde totalen per land en taal, geen persoonsgegevens, geen IP-adressen.",

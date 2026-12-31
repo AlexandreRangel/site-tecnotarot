@@ -60,7 +60,7 @@
   "showcase": {
     "eyebrow": "SILNIK APLIKACJI NA ŻYWO",
     "title": "Każda karta ma głębię",
-    "subtitle": "Każda karta zbudowana jest z oddzielnych warstw. Przesuń po niej kursorem lub palcem i zobacz, jak pojawia się głębia. Odczyty w 32 językach.",
+    "subtitle": "Każda karta zbudowana jest z oddzielnych warstw. Przesuń po niej kursorem lub palcem i zobacz, jak pojawia się głębia. Odczyty w 29 językach.",
     "gyroEnable": "Włącz żyroskop telefonu",
     "gyroActive": "Żyroskop aktywny — przechyl telefon",
     "gyroHint": "Najedź lub przeciągnij dowolną kartę, by poczuć jej plany głębi",
@@ -71,7 +71,7 @@
     "cardIncluded": "Talia 78 kart w zestawie z aplikacją",
     "cardAlienTag": "Talia opcjonalna",
     "cardAlienDesc": "Egzobotaniczne warstwy z talii Alien",
-    "langsPhrase": "32 językach",
+    "langsPhrase": "29 językach",
     "langsColLanguage": "Język",
     "langsColUsers": "Na świecie"
   },
@@ -155,7 +155,7 @@
       },
       {
         "title": "Kompletne talie i pełne interpretacje",
-        "body": "Czytaj pełną, wielopoziomową interpretację wszystkich 78 kart w 32 językach."
+        "body": "Czytaj pełną, wielopoziomową interpretację wszystkich 78 kart w 29 językach."
       },
       {
         "title": "W 100% offline i prywatnie",
@@ -187,10 +187,10 @@
     "note": "Darmowa aplikacja na iOS, Androida, Maca i Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot na świecie · 32 języki",
+    "openLabel": "Tecno Tarot na świecie · 29 języków",
     "close": "Zamknij",
     "title": "Dookoła świata",
-    "launchNote": "Dopiero wystartowaliśmy — zbiorcze wizyty według krajów i w naszych 32 językach pojawią się tutaj, gdy czytelnicy zaczną przychodzić.",
+    "launchNote": "Dopiero wystartowaliśmy — zbiorcze wizyty według krajów i w naszych 29 językach pojawią się tutaj, gdy czytelnicy zaczną przychodzić.",
     "hint": "Wybierz język, aby podświetlić kraje",
     "langsLabel": "Języki",
     "privacyNote": "Pokazujemy wyłącznie zbiorcze sumy według krajów i języków, bez danych osobowych i adresów IP.",

@@ -60,7 +60,7 @@
   "showcase": {
     "eyebrow": "MOTOR REAL DO APLICATIVO",
     "title": "Toda carta tem profundidade",
-    "subtitle": "Cada carta é feita de camadas separadas. Mova o cursor ou o dedo sobre ela e veja a profundidade aparecer. Leituras em 32 idiomas.",
+    "subtitle": "Cada carta é feita de camadas separadas. Mova o cursor ou o dedo sobre ela e veja a profundidade aparecer. Leituras em 29 idiomas.",
     "gyroEnable": "Ativar giroscópio do celular",
     "gyroActive": "Giroscópio ativo: incline o celular",
     "gyroHint": "Passe o cursor ou arraste qualquer carta para sentir a profundidade",
@@ -71,7 +71,7 @@
     "cardIncluded": "Baralho de 78 cartas incluído no app",
     "cardAlienTag": "Baralho opcional",
     "cardAlienDesc": "Camadas exobotânicas do Baralho Alien",
-    "langsPhrase": "32 idiomas",
+    "langsPhrase": "29 idiomas",
     "langsColLanguage": "Idioma",
     "langsColUsers": "Pelo mundo"
   },
@@ -155,7 +155,7 @@
       },
       {
         "title": "Baralhos e leituras completas",
-        "body": "Acesse a interpretação completa em múltiplos níveis para todas as 78 cartas em 32 idiomas."
+        "body": "Acesse a interpretação completa em múltiplos níveis para todas as 78 cartas em 29 idiomas."
       },
       {
         "title": "100% offline e privado",
@@ -187,10 +187,10 @@
     "note": "Aplicativo gratuito para iOS, Android, Mac e Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot pelo mundo · 32 idiomas",
+    "openLabel": "Tecno Tarot pelo mundo · 29 idiomas",
     "close": "Fechar",
     "title": "Ao Redor do Mundo",
-    "launchNote": "Recém-lançado: as visitas agregadas por país e pelos nossos 32 idiomas vão aparecer aqui conforme os leitores chegarem.",
+    "launchNote": "Recém-lançado: as visitas agregadas por país e pelos nossos 29 idiomas vão aparecer aqui conforme os leitores chegarem.",
     "hint": "Escolha um idioma para destacar países",
     "langsLabel": "Idiomas",
     "privacyNote": "Mostrando apenas totais agregados por país e idioma, nenhum dado pessoal, nenhum endereço IP.",

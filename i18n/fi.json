@@ -60,7 +60,7 @@
   "showcase": {
     "eyebrow": "SOVELLUKSEN LIVE-MOOTTORI",
     "title": "Jokaisella kortilla on syvyys",
-    "subtitle": "Jokainen kortti rakentuu erillisistä kerroksista. Liikuta osoitinta tai sormea kortin päällä ja syvyys avautuu. Tulkinnat 32 kielellä.",
+    "subtitle": "Jokainen kortti rakentuu erillisistä kerroksista. Liikuta osoitinta tai sormea kortin päällä ja syvyys avautuu. Tulkinnat 29 kielellä.",
     "gyroEnable": "Ota puhelimen gyroskooppi käyttöön",
     "gyroActive": "Gyroskooppi käytössä — kallista puhelinta",
     "gyroHint": "Vie osoitin tai vedä korttia, niin tunnet sen syvyystasot",
@@ -71,7 +71,7 @@
     "cardIncluded": "Sovellukseen sisältyvä 78 kortin pakka",
     "cardAlienTag": "Lisäpakka",
     "cardAlienDesc": "Eksobotaanisia kerroksia Alien-pakasta",
-    "langsPhrase": "32 kielellä",
+    "langsPhrase": "29 kielellä",
     "langsColLanguage": "Kieli",
     "langsColUsers": "Maailmalla"
   },
@@ -155,7 +155,7 @@
       },
       {
         "title": "Täydet pakat & koko tulkinta",
-        "body": "Lue monitasoinen tulkinta kaikille 78 kortille 32 kielellä."
+        "body": "Lue monitasoinen tulkinta kaikille 78 kortille 29 kielellä."
       },
       {
         "title": "100 % offline & yksityinen",
@@ -187,7 +187,7 @@
     "note": "Ilmainen sovellus iOS:lle, Androidille, Macille ja Windowsille."
   },
   "world": {
-    "openLabel": "Tecno Tarot maailmalla · 32 kieltä",
+    "openLabel": "Tecno Tarot maailmalla · 29 kieltä",
     "close": "Sulje",
     "title": "Ympäri maailmaa",
     "launchNote": "Juuri julkaistu — maakohtaiset ja kielikohtaiset yhteenlasketut käynnit näkyvät täällä, kun lukijoita saapuu.",

@@ -60,7 +60,7 @@
   "showcase": {
     "eyebrow": "应用实时引擎",
     "title": "每张卡牌都有深度",
-    "subtitle": "每张卡牌由独立图层构成。移动光标或手指，深度随之浮现。支持32种语言的解读。",
+    "subtitle": "每张卡牌由独立图层构成。移动光标或手指，深度随之浮现。支持29种语言的解读。",
     "gyroEnable": "启用手机陀螺仪",
     "gyroActive": "陀螺仪已启用——请倾斜手机",
     "gyroHint": "悬停或拖动任意卡牌，感受其深度层次",
@@ -71,7 +71,7 @@
     "cardIncluded": "应用内置的78张牌组",
     "cardAlienTag": "可选牌组",
     "cardAlienDesc": "异星牌组的异域植物图层",
-    "langsPhrase": "32种语言",
+    "langsPhrase": "29种语言",
     "langsColLanguage": "语言",
     "langsColUsers": "世界各地"
   },
@@ -155,7 +155,7 @@
       },
       {
         "title": "完整牌组与全解读",
-        "body": "支持32种语言，阅读全部78张牌的多层次完整解读。"
+        "body": "支持29种语言，阅读全部78张牌的多层次完整解读。"
       },
       {
         "title": "100%离线与隐私",
@@ -187,10 +187,10 @@
     "note": "适用于 iOS、Android、Mac 与 Windows 的免费应用。"
   },
   "world": {
-    "openLabel": "Tecno Tarot 在世界各地 · 32种语言",
+    "openLabel": "Tecno Tarot 在世界各地 · 29种语言",
     "close": "关闭",
     "title": "世界各地",
-    "launchNote": "刚刚上线——随着读者到来，按国家和32种语言汇总的访问量将在此显示。",
+    "launchNote": "刚刚上线——随着读者到来，按国家和29种语言汇总的访问量将在此显示。",
     "hint": "选择一种语言以高亮其国家",
     "langsLabel": "语言",
     "privacyNote": "仅显示按国家和语言汇总的总数，无个人数据，无IP地址。",

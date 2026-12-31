@@ -60,7 +60,7 @@
   "showcase": {
     "eyebrow": "MOTOR EN VIVO DE LA APP",
     "title": "Cada carta tiene profundidad",
-    "subtitle": "Cada carta está compuesta por capas independientes. Mueve el cursor o el dedo sobre ella y observa cómo surge la profundidad. Lecturas en 32 idiomas.",
+    "subtitle": "Cada carta está compuesta por capas independientes. Mueve el cursor o el dedo sobre ella y observa cómo surge la profundidad. Lecturas en 29 idiomas.",
     "gyroEnable": "Activar el giroscopio del teléfono",
     "gyroActive": "Giroscopio activo — inclina el teléfono",
     "gyroHint": "Pasa el cursor o arrastra cualquier carta para percibir sus planos de profundidad",
@@ -71,7 +71,7 @@
     "cardIncluded": "Mazo de 78 cartas incluido en la app",
     "cardAlienTag": "Mazo opcional",
     "cardAlienDesc": "Capas exobotánicas del Mazo Alien",
-    "langsPhrase": "32 idiomas",
+    "langsPhrase": "29 idiomas",
     "langsColLanguage": "Idioma",
     "langsColUsers": "Por el mundo"
   },
@@ -155,7 +155,7 @@
       },
       {
         "title": "Mazos completos y lecturas integrales",
-        "body": "Lee la interpretación completa y en varios niveles de las 78 cartas en 32 idiomas."
+        "body": "Lee la interpretación completa y en varios niveles de las 78 cartas en 29 idiomas."
       },
       {
         "title": "100 % sin conexión y privado",
@@ -187,10 +187,10 @@
     "note": "App gratuita para iOS, Android, Mac y Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot en el mundo · 32 idiomas",
+    "openLabel": "Tecno Tarot en el mundo · 29 idiomas",
     "close": "Cerrar",
     "title": "Alrededor del mundo",
-    "launchNote": "Recién lanzado — aquí aparecerán las visitas agregadas por país y en nuestros 32 idiomas a medida que lleguen lectores.",
+    "launchNote": "Recién lanzado — aquí aparecerán las visitas agregadas por país y en nuestros 29 idiomas a medida que lleguen lectores.",
     "hint": "Elige un idioma para resaltar países",
     "langsLabel": "Idiomas",
     "privacyNote": "Solo se muestran totales agregados por país e idioma, sin datos personales ni direcciones IP.",

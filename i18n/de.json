@@ -60,7 +60,7 @@
   "showcase": {
     "eyebrow": "LIVE-ENGINE AUS DER APP",
     "title": "Jede Karte hat Tiefe",
-    "subtitle": "Jede Karte besteht aus separaten Ebenen. Bewege den Cursor oder Finger darüber und erlebe die Tiefe. Deutungen in 32 Sprachen.",
+    "subtitle": "Jede Karte besteht aus separaten Ebenen. Bewege den Cursor oder Finger darüber und erlebe die Tiefe. Deutungen in 29 Sprachen.",
     "gyroEnable": "Gyroskop des Smartphones aktivieren",
     "gyroActive": "Gyroskop aktiv – Smartphone neigen",
     "gyroHint": "Fahre über eine Karte oder ziehe sie, um die Tiefenebenen zu spüren",
@@ -71,7 +71,7 @@
     "cardIncluded": "Deck mit 78 Karten, in der App enthalten",
     "cardAlienTag": "Optionales Deck",
     "cardAlienDesc": "Exobotanische Ebenen aus dem Alien-Deck",
-    "langsPhrase": "32 Sprachen",
+    "langsPhrase": "29 Sprachen",
     "langsColLanguage": "Sprache",
     "langsColUsers": "Weltweit"
   },
@@ -155,7 +155,7 @@
       },
       {
         "title": "Komplette Decks & vollständige Deutungen",
-        "body": "Lies die vollständige, mehrstufige Deutung aller 78 Karten in 32 Sprachen."
+        "body": "Lies die vollständige, mehrstufige Deutung aller 78 Karten in 29 Sprachen."
       },
       {
         "title": "100 % offline & privat",
@@ -187,10 +187,10 @@
     "note": "Kostenlose App für iOS, Android, Mac und Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot weltweit · 32 Sprachen",
+    "openLabel": "Tecno Tarot weltweit · 29 Sprachen",
     "close": "Schließen",
     "title": "Rund um die Welt",
-    "launchNote": "Gerade gestartet – aggregierte Besuche nach Land und in unseren 32 Sprachen erscheinen hier, sobald Leserinnen und Leser eintreffen.",
+    "launchNote": "Gerade gestartet – aggregierte Besuche nach Land und in unseren 29 Sprachen erscheinen hier, sobald Leserinnen und Leser eintreffen.",
     "hint": "Wähle eine Sprache, um Länder hervorzuheben",
     "langsLabel": "Sprachen",
     "privacyNote": "Es werden nur aggregierte Summen nach Land und Sprache angezeigt, keine personenbezogenen Daten, keine IP-Adressen.",

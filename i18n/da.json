@@ -60,7 +60,7 @@
   "showcase": {
     "eyebrow": "LIVE-MOTOR FRA APPEN",
     "title": "Hvert kort har dybde",
-    "subtitle": "Hvert kort er bygget af adskilte lag. Bevæg markøren eller fingeren hen over det og se dybden træde frem. Læsninger på 32 sprog.",
+    "subtitle": "Hvert kort er bygget af adskilte lag. Bevæg markøren eller fingeren hen over det og se dybden træde frem. Læsninger på 29 sprog.",
     "gyroEnable": "Aktivér telefonens gyroskop",
     "gyroActive": "Gyroskop aktivt — vip din telefon",
     "gyroHint": "Hold markøren over eller træk i et kort for at opleve dets dybde",
@@ -71,7 +71,7 @@
     "cardIncluded": "Kortspil med 78 kort inkluderet i appen",
     "cardAlienTag": "Valgfrit kortspil",
     "cardAlienDesc": "Exobotaniske lag fra Alien-kortspillet",
-    "langsPhrase": "32 sprog",
+    "langsPhrase": "29 sprog",
     "langsColLanguage": "Sprog",
     "langsColUsers": "Verden over"
   },
@@ -155,7 +155,7 @@
       },
       {
         "title": "Komplette kortspil & fulde læsninger",
-        "body": "Læs den komplette fortolkning på flere niveauer for alle 78 kort på 32 sprog."
+        "body": "Læs den komplette fortolkning på flere niveauer for alle 78 kort på 29 sprog."
       },
       {
         "title": "100 % offline & privat",
@@ -187,10 +187,10 @@
     "note": "Gratis app til iOS, Android, Mac og Windows."
   },
   "world": {
-    "openLabel": "Tecno Tarot verden over · 32 sprog",
+    "openLabel": "Tecno Tarot verden over · 29 sprog",
     "close": "Luk",
     "title": "Verden rundt",
-    "launchNote": "Netop lanceret — samlede besøg pr. land og på tværs af vores 32 sprog vises her, efterhånden som læserne ankommer.",
+    "launchNote": "Netop lanceret — samlede besøg pr. land og på tværs af vores 29 sprog vises her, efterhånden som læserne ankommer.",
     "hint": "Vælg et sprog for at fremhæve lande",
     "langsLabel": "Sprog",
     "privacyNote": "Viser kun samlede tal for lande og sprog, ingen persondata, ingen IP-adresser.",
