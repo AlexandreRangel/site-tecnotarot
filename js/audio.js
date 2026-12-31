@@ -1268,7 +1268,12 @@ window.TecnoAudio = (() => {
     const binHz = ctx.sampleRate / (bins * 2);
     const minHz = 45;
     const knee = DECKS[deckId].kneeHz;
-    const main = bars - Math.max(3, Math.round(bars * TAIL_BARS));
+    // MYS-139 31/12 02:32 (Alexandre): give back half of the room the highs lost. Before 8f55ace8 the bars spread
+    // evenly on a log scale over 45 Hz..12 kHz, so knee..12 kHz had ln(12000/knee)/ln(12000/45) of the bars
+    // (Bauhaus 19.7%, others 9.7%); since then it had TAIL_BARS (7%). Now: the middle of the two.
+    const before = Math.log(12000 / knee) / Math.log(12000 / minHz);
+    const tail = (before + TAIL_BARS) / 2; // Bauhaus ~13.3%, Gaia, Classic and Chinese ~8.3%
+    const main = bars - Math.max(3, Math.round(bars * tail));
     const edges = new Int32Array(bars + 1);
     const tilt = new Float32Array(bars);
     edges[0] = Math.max(1, Math.round(minHz / binHz));
