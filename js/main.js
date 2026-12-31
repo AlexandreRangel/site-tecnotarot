@@ -2,6 +2,28 @@
 // The single launch instant of the site: 01/01/2027 00:00:00 BRT (2027-01-01T03:00:00Z),
 // the same as RELEASE_AT in the tecnotarot-downloads Worker.
 const LAUNCH_AT = Date.UTC(2027, 0, 1, 3, 0, 0);
+// MYS-146 (Alexandre, 31/12/2026 10:29-10:35): cascade launch by page language, at midnight in each
+// language's reference country. PT-BR, EN and Latin American ES stay at LAUNCH_AT (00:00 BRT).
+// A badge opens at max(language instant, store instant) and only if its store is released (macOS: not held).
+const LANG_LAUNCH_AT = {
+  ja: Date.UTC(2026, 11, 31, 15, 0, 0), ko: Date.UTC(2026, 11, 31, 15, 0, 0),
+  "zh-hans": Date.UTC(2026, 11, 31, 16, 0, 0), "zh-hant": Date.UTC(2026, 11, 31, 16, 0, 0), ms: Date.UTC(2026, 11, 31, 16, 0, 0),
+  id: Date.UTC(2026, 11, 31, 17, 0, 0), th: Date.UTC(2026, 11, 31, 17, 0, 0), vi: Date.UTC(2026, 11, 31, 17, 0, 0),
+  hi: Date.UTC(2026, 11, 31, 18, 30, 0),
+  ru: Date.UTC(2026, 11, 31, 21, 0, 0), tr: Date.UTC(2026, 11, 31, 21, 0, 0), ar: Date.UTC(2026, 11, 31, 21, 0, 0),
+  el: Date.UTC(2026, 11, 31, 22, 0, 0), fi: Date.UTC(2026, 11, 31, 22, 0, 0), he: Date.UTC(2026, 11, 31, 22, 0, 0),
+  ro: Date.UTC(2026, 11, 31, 22, 0, 0), uk: Date.UTC(2026, 11, 31, 22, 0, 0),
+  cs: Date.UTC(2026, 11, 31, 23, 0, 0), da: Date.UTC(2026, 11, 31, 23, 0, 0), de: Date.UTC(2026, 11, 31, 23, 0, 0),
+  "es-es": Date.UTC(2026, 11, 31, 23, 0, 0), fr: Date.UTC(2026, 11, 31, 23, 0, 0), hu: Date.UTC(2026, 11, 31, 23, 0, 0),
+  it: Date.UTC(2026, 11, 31, 23, 0, 0), nb: Date.UTC(2026, 11, 31, 23, 0, 0), nl: Date.UTC(2026, 11, 31, 23, 0, 0),
+  pl: Date.UTC(2026, 11, 31, 23, 0, 0), sv: Date.UTC(2026, 11, 31, 23, 0, 0),
+  "pt-pt": Date.UTC(2027, 0, 1, 0, 0, 0),
+};
+function pageLaunchAt() {
+  const lang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+  const at = LANG_LAUNCH_AT[lang];
+  return Number.isFinite(at) ? Math.min(at, LAUNCH_AT) : LAUNCH_AT;
+}
 
 // Discreet per-platform download counts (downloads only, never sales). Fetched once on load, then
 // just after each turn of the hour (the dashboard syncs at HH:58/HH:59). No short polling.
@@ -101,7 +123,7 @@ function createDownloadCounts({ win, doc, buttons, translate, getLang, addSparkl
   const nextCheck = (now) => {
     const nextHour = Math.floor((now - MARGIN) / HOUR) * HOUR + HOUR + MARGIN;
     // Before launch there is nothing to show: wait for the launch moment.
-    return now < LAUNCH_AT && !(counts && counts.released) ? Math.max(nextHour, LAUNCH_AT + MARGIN) : nextHour;
+    return now < pageLaunchAt() && !(counts && counts.released) ? Math.max(nextHour, pageLaunchAt() + MARGIN) : nextHour;
   };
 
   const schedule = () => {
@@ -173,9 +195,9 @@ function setReleaseStatus(btn, available) {
 function buttonReleaseAt(btn) {
   // MYS-143: the Worker may set another instant for a store (storeReleaseAt in public-totals).
   const fromWorker = Date.parse(storeReleaseAt[storeOf(btn)] || "");
-  if (Number.isFinite(fromWorker)) return fromWorker;
   const own = Date.parse(btn.getAttribute("data-release-at") || "");
-  return Number.isFinite(own) ? own : LAUNCH_AT;
+  const store = Number.isFinite(fromWorker) ? fromWorker : Number.isFinite(own) ? own : LAUNCH_AT;
+  return Math.max(store, pageLaunchAt()); // MYS-146: never before the page language's instant
 }
 
 // Store pages on another site open in a new tab; downloads.tecnotarot.com keeps the same tab.
@@ -217,7 +239,7 @@ function isReleased(btn, now) {
 
 // MYS-143: the site is launched from LAUNCH_AT on, once at least one badge of the page is open.
 function isLaunched(now) {
-  return now >= LAUNCH_AT && Array.from(document.querySelectorAll(".dl-platform[data-platform]"))
+  return now >= pageLaunchAt() && Array.from(document.querySelectorAll(".dl-platform[data-platform]"))
     .some((btn) => !iosDisabled(btn) && isReleased(btn, now));
 }
 
@@ -306,7 +328,7 @@ function watchLaunch() {
     const now = Date.now();
     const buttons = Array.from(document.querySelectorAll(".dl-platform[data-platform]")).filter((btn) => !iosDisabled(btn));
     // Next unlock by the clock: the global launch or an earlier per-badge release still ahead.
-    const ahead = [LAUNCH_AT, ...buttons.map(buttonReleaseAt)].filter((at) => at > now);
+    const ahead = [pageLaunchAt(), ...buttons.map(buttonReleaseAt)].filter((at) => at > now);
     // Short steps: a single long timer can drift while the device sleeps.
     let delay = ahead.length ? Math.min(Math.min(...ahead) - now, 30000) : Infinity;
 
