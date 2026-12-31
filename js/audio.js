@@ -1134,7 +1134,7 @@ window.TecnoAudio = (() => {
   const REF_FALL = 4 * DB; // per second
   const BAND_GAIN = 0.35; // part of the gain that follows each band's own recent peak
   const CURVE = 1.6; // MYS-139 31/12 02:25: 1.75 left too many silent gaps (was 1.55 before 02:16)
-  const SPAN = 0.97; // MYS-139 31/12 02:25 (Alexandre): 15% more present than the 0.85 of 02:16
+  const SPAN = 0.89; // MYS-139 31/12 02:30 (Alexandre): only 5% more than the 0.85 of 02:16 (0.97 at 02:25 was too full)
   const ATTACK_S = 0.025;
   const RELEASE_S = 0.2;
   const MIN_FRAME_MS = 1000 / 60 - 4; // at most 60 draws per second, also on 120 to 165 Hz phones
