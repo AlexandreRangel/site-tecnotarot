@@ -26,9 +26,9 @@ For `/macos`, an unreadable D1 counts as closed; a missing table or row means `p
 | D1 binding `DB` | `tecnotarot-downloads`, `f4cd9138-4e64-49bb-b20c-eb9c2f279743` |
 | Secrets | `ADMIN_TOKEN`, `PREVIEW_TOKEN`, `DAILY_HASH_SALT` (long random values) |
 | Cron | `15 3 * * *` (UTC, daily backup) and `*/5 * * * *` (store release checks) |
-| Installer object | `macos/1.0.0-4506/TecnoTarot-1.0.0-4506.dmg`, 334305444 bytes |
+| Installer object | `macos/1.0.0-4507/TecnoTarot-1.0.0-4507.dmg`, 333177108 bytes |
 
-SHA-256 of the installer: `1afac78d0bd344c53c018654fe208fb048368bbae339169e417fa9e5968c1073`
+SHA-256 of the installer: `531d20d059486498bc43f9086489cf2cdab3c9e57f4d3c1eee05229f354cd466`
 
 1. Apply `migrations/*.sql` to D1, in order. `0004_store_release_state.sql` is also created by the Worker on the first write if it is missing.
 2. Upload the DMG to the key above. Verify its SHA-256 before uploading. If Wrangler refuses the file size, use the S3-compatible multipart API.
@@ -50,7 +50,7 @@ Before the macos `releaseAt`, or while the `macos` store is `held`, without a va
 {"available":false,"releaseAt":"2027-01-01T03:00:00Z","message":"Coming soon"}
 ```
 
-From the macos `releaseAt` on while the `macos` store is not `held` (or at any time with `X-Preview-Token: <PREVIEW_TOKEN or ADMIN_TOKEN>`): the DMG, streamed, with `200`, `206` or `416`; `Content-Type: application/x-apple-diskimage`, `Content-Disposition: attachment; filename="TecnoTarot-1.0.0-4506.dmg"`, `ETag`, `Accept-Ranges: bytes`, `X-Content-SHA256`. Single ranges, suffix ranges and `If-Range` are supported; multiple or malformed ranges are ignored (full file). `503 {"error":"file_unavailable"}` if the object is missing or has the wrong size.
+From the macos `releaseAt` on while the `macos` store is not `held` (or at any time with `X-Preview-Token: <PREVIEW_TOKEN or ADMIN_TOKEN>`): the DMG, streamed, with `200`, `206` or `416`; `Content-Type: application/x-apple-diskimage`, `Content-Disposition: attachment; filename="TecnoTarot-1.0.0-4507.dmg"`, `ETag`, `Accept-Ranges: bytes`, `X-Content-SHA256`. Single ranges, suffix ranges and `If-Range` are supported; multiple or malformed ranges are ignored (full file). `503 {"error":"file_unavailable"}` if the object is missing or has the wrong size.
 
 Optional query parameters, recorded with the event: `lang` or `locale`, `utm_source`, `utm_medium`, `utm_campaign`.
 
@@ -144,7 +144,7 @@ Top-level `downloads` and `total` are both the **all-time macOS Direct download 
   "downloads": 2,
   "total": 2,
   "platform": "macos",
-  "version": "1.0.0-4506",
+  "version": "1.0.0-4507",
   "allTime": {"downloads": 2, "uniqueDownloads": 1},
   "range": {"from": "2027-01-02", "to": "2027-01-02", "downloads": 2, "uniqueDownloads": 1},
   "daily": [{"day": "2027-01-02", "downloads": 2, "uniques": 1}],

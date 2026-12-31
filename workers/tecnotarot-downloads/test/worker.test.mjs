@@ -255,7 +255,7 @@ test("file headers and streaming; missing or wrong-sized object is 503", async (
   const res = await call(env, "/download/macos");
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("Content-Type"), "application/x-apple-diskimage");
-  assert.equal(res.headers.get("Content-Disposition"), 'attachment; filename="TecnoTarot-1.0.0-4506.dmg"');
+  assert.equal(res.headers.get("Content-Disposition"), 'attachment; filename="TecnoTarot-1.0.0-4507.dmg"');
   assert.equal(res.headers.get("Accept-Ranges"), "bytes");
   assert.equal(res.headers.get("ETag"), '"abc123"');
   assert.equal(res.headers.get("X-Content-SHA256"), FILE_SHA256);
@@ -357,7 +357,7 @@ test("metadata is stored sanitized and no raw IP reaches the database", async ()
   const [a, b] = events(env);
   assert.deepEqual(
     [a.locale, a.utm_source, a.utm_medium, a.utm_campaign, a.referer_host, a.country, a.region, a.city, a.version, a.file_key],
-    ["pt-BR", "instagram", null, null, "news.example.com", "BR", "São Paulo", "Osasco", "1.0.0-4506", FILE_KEY]);
+    ["pt-BR", "instagram", null, null, "news.example.com", "BR", "São Paulo", "Osasco", "1.0.0-4507", FILE_KEY]);
   assert.deepEqual([b.locale, b.utm_source, b.referer_host], ["fr-FR", null, null]);
   assert.match(a.visitor_hash, /^[0-9a-f]{64}$/);
   const dump = JSON.stringify(events(env));

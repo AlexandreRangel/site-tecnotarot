@@ -9,11 +9,11 @@ const RUSTORE_RELEASE_MS = Date.parse(RUSTORE_RELEASE_AT);
 const RELEASE_MS = Date.parse(RELEASE_AT);
 const RELEASE_MESSAGE = "Coming soon"; // MYS-143: no date is announced
 
-export const VERSION = "1.0.0-4506";
-export const FILE_NAME = "TecnoTarot-1.0.0-4506.dmg";
-export const FILE_KEY = "macos/1.0.0-4506/TecnoTarot-1.0.0-4506.dmg";
-export const FILE_SIZE = 334305444;
-export const FILE_SHA256 = "1afac78d0bd344c53c018654fe208fb048368bbae339169e417fa9e5968c1073";
+export const VERSION = "1.0.0-4507";
+export const FILE_NAME = "TecnoTarot-1.0.0-4507.dmg";
+export const FILE_KEY = "macos/1.0.0-4507/TecnoTarot-1.0.0-4507.dmg";
+export const FILE_SIZE = 333177108;
+export const FILE_SHA256 = "531d20d059486498bc43f9086489cf2cdab3c9e57f4d3c1eee05229f354cd466";
 
 const PLATFORMS = ["ios", "android", "macos", "windows"];
 const ALLOWED_ORIGINS = new Set(["https://tecnotarot.com", "https://www.tecnotarot.com"]);
