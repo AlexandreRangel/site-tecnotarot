@@ -6500,13 +6500,34 @@ html[dir="rtl"] .presskit-lang-select,
   }
 }
 
-/* MYS-115c: 48 bars + 49 gaps need 97 device px; on narrow low-density screens keep the
-   visualizer at least 99px wide (97px canvas + 1px borders). Phones (2x/3x) are unaffected. */
-@media (max-width: 599.98px) and (max-resolution: 1.49dppx) {
+/* MYS-139d (31/12/2026 02:14, Alexandre): on narrow phones (folded Razr) the FFT goes BELOW Play Music, as wide
+   as the row, instead of a tiny panel on the right. It only sits beside the button from 600px. The button keeps
+   its normal height (no stretch) and stays centered; the FFT space is kept while hidden, so nothing jumps. */
+@media (max-width: 599.98px) {
   .sound-player .audio-controls-row {
-    --gen-viz-w: 121px;
+    --gen-viz-w: 100%;
+    --gen-viz-h: 92px;
+  }
+  .sound-player .gen-play-row {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+  .sound-player.is-visible .audio-controls-row .gen-play-row #gen-play-btn {
+    min-height: 59.4px;
+  }
+  .sound-player:not(.is-visible) .audio-controls-row .gen-play-row #gen-play-btn,
+  [dir="rtl"] .sound-player:not(.is-visible) .audio-controls-row .gen-play-row #gen-play-btn {
+    translate: none;
+  }
+  .sound-player .audio-controls-row .volume-wrap {
+    width: min(100%, 280px);
+    justify-self: center;
   }
 }
+
+/* MYS-115c: 48 bars + 49 gaps need 97 device px; on narrow low-density screens keep the
+   visualizer at least 99px wide (97px canvas + 1px borders). Phones (2x/3x) are unaffected. */
+/* (MYS-139d: superseded, the FFT is full width below the button on narrow screens) */
 
 /* MYS-111b: refined Play / Pause Music button, matching Draw one card now */
 .sound-player .audio-controls-row .gen-play-row #gen-play-btn {
