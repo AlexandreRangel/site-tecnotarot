@@ -21,7 +21,7 @@ window.TecnoAudio = (() => {
   // A spark is a small 4-point sparkle thrown from the tip of a bar by a strong note attack. No attack, no spark.
   // Lengths and speeds are CSS px on a small FFT (scaleRefPx tall); taller canvases multiply them all by one scale.
   const SPARKS = {
-    max: 15, // sparks alive at the same time on each FFT
+    max: 18, // sparks alive at the same time on each FFT
     burst: 3, // extra ones, for big peaks only, while many of them come close together (see "Big peaks")
     tones: ["#FFD86B", "#7FFFD4", "#7FE8FF", "#85FFB0"], // yellow, aqua, blue, green
     shape: "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z", // 12 x 12 box
@@ -31,13 +31,21 @@ window.TecnoAudio = (() => {
     minLevel: 0.15, // the bar must also be at least this tall (0..1), so faint noise never sparks
     trebleBias: 1.6, // chance of a birth = (position from left 0 to right 1) ^ trebleBias: higher = more to the right
     rareChance: 0.04, // chance left for a strong peak at the far left (bass)
-    cooldownS: 0.14, // shortest time between two births
+    cooldownS: 0.14, // shortest time between two births (or groups of simultaneous births, see `together`)
     recentRiseS: 0.15, // how fast the "recent level" catches up with a louder sound...
     recentFallS: 0.6, // ...and how slowly it forgets it (slower = a trembling note does not spark again)
     attackWidth: 0.015, // part of the width that counts as the same attack around the bar that sparked
 
-    // Big peaks: a very strong attack always gets its spark. No chance, no cooldown; with no room left, it takes the
-    // place of the most faded spark. [far left (bass), far right (treble)]: lower on the right = more treble sparks
+    // Spread over the frequencies. A region is the neighbourhood of a peak (one "mountain" of the spectrum): it may hold
+    // several sparks, but never most of them, and some room is always kept for peaks in regions that have none.
+    regionWidth: 0.12, // reach of a region to each side of the peak, as a part of the width
+    regionShare: 0.4, // most sparks in one region, as a part of the room: 7 of 18 (8 of 21 while the burst is open)
+    reserve: 5, // the last free places: only for regions without any spark
+    together: 3, // common sparks that one moment (a chord) may throw, each from a different peak
+
+    // Big peaks: a very strong attack always gets its spark. No chance, no cooldown; when its region may not
+    // have one more, it takes the place of the most faded spark of that region (or of all, if its region has none).
+    // [far left (bass), far right (treble)]: lower on the right = more treble sparks
     bigDb: [24, 18], // jump above the band's recent level
     bigLevel: [0.75, 0.55], // height the bar is heading to (0..1)
     bigWidth: 0.03, // part of the width that counts as the same big peak, on both channels
@@ -67,6 +75,23 @@ window.TecnoAudio = (() => {
     scaleRefPx: 90,
     scalePower: 0.45,
     scaleRange: [0.9, 3.6]
+  };
+
+  // ---- Stars behind the bars, fullscreen only: the ONE place to tweak them (Alexandre, 31/12/2026).
+  // They drift from left to right, the near ones faster, and come back on the left. Reduced motion: they stand still.
+  const STARS = {
+    perMegaPx: 63.9, // stars per million CSS px: 20% more than the static dots before them (46 per 960 x 900 px)
+    max: 900, // size of the fixed pool: enough for a 5120 x 2700 screen
+    tones: ["#FFC14D", "#FFEBA0", "#C79EFF", "#F4E8C8"], // gold, light gold, violet, cream (the same as before)
+    // From far to near. share: part of the stars; radiusPx and speedPx (per second): CSS px; alpha: brightest moment
+    layers: [
+      { share: 0.36, radiusPx: [0.45, 0.6], alpha: [0.35, 0.5], speedPx: 2 },
+      { share: 0.3, radiusPx: [0.6, 0.8], alpha: [0.45, 0.62], speedPx: 4 },
+      { share: 0.21, radiusPx: [0.85, 1.05], alpha: [0.55, 0.72], speedPx: 7.5 },
+      { share: 0.13, radiusPx: [1.15, 1.35], alpha: [0.65, 0.82], speedPx: 13 }
+    ],
+    twinkle: 0.5, // part of the brightness lost at the dimmest moment
+    twinkleS: [3.5, 9] // shortest and longest time of one twinkle
   };
 
   // ---- FFT resolution and fullscreen density: the ONE place to tweak them (Alexandre, 31/12/2026).
@@ -1334,6 +1359,7 @@ window.TecnoAudio = (() => {
       if (view.key !== key || view.shape !== shape) startProbe(view);
       view.shape = shape;
       view.line = centerLine(view, dpr);
+      view.dpr = dpr;
     }
     drawView(view);
   }
@@ -1510,10 +1536,12 @@ window.TecnoAudio = (() => {
       tilt[i] = Math.max(0, Math.min(TILT_MAX, Math.log2(centre / TILT_FROM_HZ) * TILT));
     }
     const pair = () => [new Float32Array(bars), new Float32Array(bars)];
+    const attack = () => ({ bar: -1, channel: 0, db: 0, height: 0 });
     return { bars, from, to, mix, tilt, level: pair(), peak: pair(), aim: pair(), smooth: pair(), ref: REF_MIN, stamp: 0, moving: false,
-      recent: pair(), cooldown: 0, attack: { bar: -1, channel: 0, db: 0, height: 0 },
+      recent: pair(), cooldown: 0, score: pair(), taken: new Uint8Array(bars), crowd: new Uint8Array(bars),
+      attackCount: 0, attacks: Array.from({ length: SPARKS.together }, attack),
       before: pair(), held: new Float32Array(bars), density: 0, bigCount: 0,
-      big: Array.from({ length: SPARKS.max + SPARKS.burst }, () => ({ bar: 0, channel: 0, db: 0, height: 0 })) };
+      big: Array.from({ length: SPARKS.max + SPARKS.burst }, attack) };
   }
 
   // The single analysis pass of the frame: one read per channel. Bars move only with real audio.
@@ -1610,19 +1638,46 @@ window.TecnoAudio = (() => {
     });
   }
 
+  // Sparks that may be alive now: big peaks have extra room in dense passages
+  const sparkRoom = (sp, big) => SPARKS.max + (big && sp.density >= SPARKS.densePeaks ? SPARKS.burst : 0);
+
+  // No new spark for a region that has `crowd` of the `alive` ones: it has its share, or only the reserve is left
+  const isRegionFull = (crowd, alive, room) =>
+    alive >= room || crowd >= Math.floor(room * SPARKS.regionShare) || (crowd > 0 && alive >= room - SPARKS.reserve);
+
+  // Marks the bars that cannot throw a common spark now, on any of the canvases being drawn from this spectrum
+  function takeSparkRegions(sp, key) {
+    const { bars, taken, crowd } = sp;
+    const width = bars * SPARKS.regionWidth;
+    const room = sparkRoom(sp, false);
+    taken.fill(0);
+    for (let v = 0; v < views.length; v++) {
+      const view = views[v];
+      if (view.key !== key || !isDrawn(view)) continue;
+      let alive = 0;
+      crowd.fill(0);
+      for (let n = 0; n < view.sparks.length; n++) {
+        const spark = view.sparks[n];
+        if (!spark.alive) continue;
+        alive++;
+        for (let i = Math.max(0, Math.floor(spark.bar - width) + 1); i < Math.min(bars, spark.bar + width); i++) crowd[i]++;
+      }
+      for (let i = 0; i < bars; i++) if (isRegionFull(crowd[i], alive, room)) taken[i] = 1;
+    }
+  }
+
   // Looks for the attacks of this frame: local peaks that jumped well above the recent level of their band.
-  // Big peaks: all of them. Others: the strongest one, only after the cooldown and with some luck.
+  // Big peaks: all of them. Others: the strongest ones, only in regions with room, after the cooldown and with some luck.
   // `fresh`: the first frame after a pause only learns the levels.
   function detectAttacks(sp, dt, fresh) {
-    const { bars, attack, held } = sp;
-    attack.bar = -1;
+    const { bars, held, taken } = sp;
+    sp.attackCount = 0;
     sp.bigCount = 0;
     sp.cooldown = Math.max(0, sp.cooldown - dt);
     sp.density *= Math.exp(-dt / SPARKS.denseS);
     const rise = 1 - Math.exp(-dt / SPARKS.recentRiseS);
     const fall = 1 - Math.exp(-dt / SPARKS.recentFallS);
-    let best = 0;
-    let chance = 0;
+    let found = false;
     for (let i = 0; i < bars; i++) held[i] = Math.max(0, held[i] - dt);
     for (let channel = 0; channel < 2; channel++) {
       const level = sp.level[channel];
@@ -1630,7 +1685,9 @@ window.TecnoAudio = (() => {
       const before = sp.before[channel];
       const smooth = sp.smooth[channel];
       const aim = sp.aim[channel];
+      const score = sp.score[channel];
       for (let i = 0; i < bars; i++) {
+        score[i] = 0;
         const jump = level[i] - recent[i];
         const bigJump = level[i] - before[i];
         recent[i] += fresh ? jump : jump * (jump > 0 ? rise : fall);
@@ -1648,20 +1705,13 @@ window.TecnoAudio = (() => {
           continue;
         }
         const db = jump / DB;
-        if (sp.cooldown > 0 || db < SPARKS.thresholdDb || smooth[i] < SPARKS.minLevel) continue;
-        const odds = SPARKS.rareChance + (1 - SPARKS.rareChance) * Math.pow(across, SPARKS.trebleBias);
-        if (db * odds <= best) continue;
-        best = db * odds;
-        chance = odds;
-        attack.bar = i;
-        attack.channel = channel;
-        attack.db = db;
-        attack.height = smooth[i];
+        if (taken[i] || sp.cooldown > 0 || db < SPARKS.thresholdDb || smooth[i] < SPARKS.minLevel) continue;
+        score[i] = db * birthOdds(across);
+        found = true;
       }
     }
     if (sp.bigCount) {
-      attack.bar = -1; // the big ones speak for this frame
-      sp.cooldown = SPARKS.cooldownS;
+      sp.cooldown = SPARKS.cooldownS; // the big ones speak for this frame
       sp.density += sp.bigCount;
       const reach = Math.ceil(bars * SPARKS.bigWidth);
       for (let n = 0; n < sp.bigCount; n++) {
@@ -1670,15 +1720,44 @@ window.TecnoAudio = (() => {
       }
       return;
     }
-    if (attack.bar < 0) return;
-    // Used up, whether it sparks or not: the same attack does not get a second try. `before` is left alone, because
-    // the attack may still be growing into a big peak.
+    for (let n = 0; found && n < SPARKS.together; n++) found = tryAttack(sp);
+  }
+
+  // Chance of a birth, from the far left (0) to the far right (1)
+  const birthOdds = (across) => SPARKS.rareChance + (1 - SPARKS.rareChance) * Math.pow(across, SPARKS.trebleBias);
+
+  // The strongest common attack left in a region with room tries its luck. False when there is none.
+  function tryAttack(sp) {
+    const { bars, taken } = sp;
+    let best = 0;
+    let bar = -1;
+    let channel = 0;
+    for (let c = 0; c < 2; c++) {
+      const score = sp.score[c];
+      for (let i = 0; i < bars; i++) {
+        if (score[i] <= best || taken[i]) continue;
+        best = score[i];
+        bar = i;
+        channel = c;
+      }
+    }
+    if (bar < 0) return false;
+    // Used up on both channels, whether it sparks or not: the same attack does not get a second try. `before` is left
+    // alone, because the attack may still be growing into a big peak.
     const reach = Math.ceil(bars * SPARKS.attackWidth);
-    const level = sp.level[attack.channel];
-    const recent = sp.recent[attack.channel];
-    for (let i = Math.max(0, attack.bar - reach); i <= Math.min(bars - 1, attack.bar + reach); i++) recent[i] = Math.max(recent[i], level[i]);
-    if (Math.random() < chance) sp.cooldown = SPARKS.cooldownS;
-    else attack.bar = -1;
+    for (let i = Math.max(0, bar - reach); i <= Math.min(bars - 1, bar + reach); i++) {
+      taken[i] = 1; // the next try of this frame goes to another peak
+      for (let c = 0; c < 2; c++) sp.recent[c][i] = Math.max(sp.recent[c][i], sp.level[c][i]);
+    }
+    const odds = birthOdds(bar / Math.max(1, bars - 1));
+    if (Math.random() >= odds) return true;
+    sp.cooldown = SPARKS.cooldownS;
+    const attack = sp.attacks[sp.attackCount++];
+    attack.bar = bar;
+    attack.channel = channel;
+    attack.db = best / odds;
+    attack.height = sp.smooth[channel][bar];
+    return true;
   }
 
   // Neighbouring bars, and the same bars of the other channel, are one big peak: the strongest of them stands for it
@@ -1696,11 +1775,15 @@ window.TecnoAudio = (() => {
     peak.height = height;
   }
 
-  // A free place in the pool. Big peaks have extra room in dense passages, and otherwise take over the most faded spark.
-  function sparkPlace(view, sp, big) {
+  // A place in the pool, or null. In a full region a common attack gets none, and a big peak takes over the most faded
+  // spark of that region. A big peak in an empty region with the whole pool in use takes over the most faded of all.
+  function sparkPlace(view, sp, bar, big) {
+    const width = sp.bars * SPARKS.regionWidth;
     let alive = 0;
+    let crowd = 0;
     let free = null;
     let faded = null;
+    let fadedNear = null;
     for (let i = 0; i < view.sparks.length; i++) {
       const spark = view.sparks[i];
       if (!spark.alive) {
@@ -1709,10 +1792,12 @@ window.TecnoAudio = (() => {
       }
       alive++;
       if (!faded || spark.age > faded.age) faded = spark;
+      if (Math.abs(spark.bar - bar) >= width) continue;
+      crowd++;
+      if (!fadedNear || spark.age > fadedNear.age) fadedNear = spark;
     }
-    const room = SPARKS.max + (big && sp.density >= SPARKS.densePeaks ? SPARKS.burst : 0);
-    if (alive < room) return free;
-    return big ? faded : null;
+    if (!isRegionFull(crowd, alive, sparkRoom(sp, big))) return free;
+    return big ? fadedNear || faded : null;
   }
 
   // The start of a big peak may have sparked as a common attack a few frames ago: that is already its spark
@@ -1727,7 +1812,7 @@ window.TecnoAudio = (() => {
 
   function bearSpark(view, sp, attack, big) {
     const { bar, channel, db } = attack;
-    const spark = sparkPlace(view, sp, big);
+    const spark = sparkPlace(view, sp, bar, big);
     if (!spark) return;
     if (!sparkSprites) sparkSprites = makeSparkSprites();
     const { x, up, down, barW, mid } = view.geo;
@@ -1773,7 +1858,7 @@ window.TecnoAudio = (() => {
       spark.vy *= keep;
     }
     for (let n = 0; n < sp.bigCount; n++) if (!hasSparked(view, sp, sp.big[n].bar)) bearSpark(view, sp, sp.big[n], true);
-    if (sp.attack.bar >= 0) bearSpark(view, sp, sp.attack, false);
+    for (let n = 0; n < sp.attackCount; n++) bearSpark(view, sp, sp.attacks[n], false);
   }
 
   function drawSparks({ c2d, sparks }) {
@@ -1783,6 +1868,63 @@ window.TecnoAudio = (() => {
       const size = spark.size * (1 - SPARKS.shrink * spark.age);
       c2d.globalAlpha = SPARKS.alpha * Math.pow(1 - spark.age, SPARKS.fadeCurve);
       c2d.drawImage(spark.sprite, spark.x - size / 2, spark.y - size / 2, size, size);
+    }
+    c2d.globalAlpha = 1;
+  }
+
+  // ---- stars behind the bars of the fullscreen view (parameters: STARS, at the top of this file)
+
+  // Fixed pool, made the first time the visualizer opens and kept: every opening goes on where the last one stopped.
+  // x and y are parts of the width and height, so a resize or a turn keeps the sky.
+  let stars = null;
+  function createStars() {
+    const { max, layers, twinkleS } = STARS;
+    const list = () => new Float32Array(max);
+    const sky = { x: list(), y: list(), radius: list(), alpha: list(), speed: list(), phase: list(), rate: list(), time: 0 };
+    for (let i = 0; i < max; i++) {
+      // Golden ratio steps: whatever the number of stars in use, each layer gets its share
+      let at = (i * 0.618034) % 1;
+      let n = 0;
+      while (n < layers.length - 1 && at >= layers[n].share) at -= layers[n++].share;
+      const layer = layers[n];
+      sky.x[i] = Math.random();
+      sky.y[i] = Math.random();
+      sky.radius[i] = between(layer.radiusPx);
+      sky.alpha[i] = between(layer.alpha);
+      sky.speed[i] = layer.speedPx;
+      sky.phase[i] = Math.random() * 2 * Math.PI;
+      sky.rate[i] = (2 * Math.PI) / between(twinkleS);
+    }
+    return sky;
+  }
+
+  const starCount = ({ canvas, dpr }) => Math.min(STARS.max, Math.round((canvas.width * canvas.height * STARS.perMegaPx) / (dpr * dpr * 1e6)));
+
+  function stepStars(view, dt) {
+    const { x, speed } = stars;
+    const step = (dt * view.dpr) / view.canvas.width;
+    stars.time += dt;
+    for (let i = starCount(view) - 1; i >= 0; i--) {
+      x[i] += speed[i] * step;
+      if (x[i] >= 1) x[i] -= 1;
+    }
+  }
+
+  function drawStars(view) {
+    const { c2d, canvas, dpr } = view;
+    const { x, y, radius, alpha, phase, rate, time } = stars;
+    const { tones, twinkle } = STARS;
+    const count = starCount(view);
+    for (let tone = 0; tone < tones.length; tone++) {
+      c2d.fillStyle = tones[tone];
+      for (let i = tone; i < count; i += tones.length) {
+        const r = radius[i] * dpr;
+        c2d.globalAlpha = alpha[i] * (1 - twinkle * (0.5 + 0.5 * Math.sin(phase[i] + rate[i] * time)));
+        c2d.beginPath();
+        // One radius of room at both ends, so a star slides out and in instead of blinking
+        c2d.arc(x[i] * (canvas.width + 2 * r) - r, y[i] * canvas.height, r, 0, 2 * Math.PI);
+        c2d.fill();
+      }
     }
     c2d.globalAlpha = 1;
   }
@@ -1815,6 +1957,7 @@ window.TecnoAudio = (() => {
     const fills = viewGradients(view, mine && mine.playing ? "playing" : mine ? "loading" : "idle");
 
     c2d.clearRect(0, 0, canvas.width, canvas.height);
+    if (view.full) drawStars(view);
     if (view.line) {
       c2d.fillStyle = view.line.fill;
       c2d.fillRect(0, view.line.y, canvas.width, view.line.height);
@@ -1885,10 +2028,16 @@ window.TecnoAudio = (() => {
           const fresh = paused || sp.stamp !== frameNo - 1;
           sp.stamp = frameNo;
           updateSpectrum(sp, dt, !calm);
-          if (!calm) detectAttacks(sp, dt, fresh);
+          if (!calm) {
+            takeSparkRegions(sp, view.key);
+            detectAttacks(sp, dt, fresh);
+          }
         }
         if (calm) clearSparks(view); // reduced motion: no sparks at all
-        else stepSparks(view, sp, dt);
+        else {
+          stepSparks(view, sp, dt);
+          if (view.full) stepStars(view, dt);
+        }
         moving = moving || sp.moving;
         drawView(view);
       }
@@ -1931,10 +2080,11 @@ window.TecnoAudio = (() => {
         if (fullscreen && performance.now() - fullscreen.openedAt > 350) closeFullscreen();
       });
     }
+    if (!stars) stars = createStars();
     const canvas = overlay.firstChild;
     const view = {
       canvas, c2d: canvas.getContext("2d"), deckId, full: true, onScreen: true, bars: 0, geo: null, gradients: {},
-      sparks: createSparks(), sparkScale: 1, tier: null, probe: null, steppedDown: false
+      sparks: createSparks(), sparkScale: 1, tier: null, probe: null, steppedDown: false, dpr: 1
     };
     const root = document.documentElement;
     fullscreen = {
