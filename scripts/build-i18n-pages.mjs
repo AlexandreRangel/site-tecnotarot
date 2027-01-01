@@ -242,7 +242,7 @@ function renderForLang(lang) {
           operatingSystem: "iOS, Android, macOS, Windows",
           url: pageUrl,
           inLanguage: lang.code,
-          image: `${SITE_ORIGIN}/assets/og-image.jpg`,
+          image: `${SITE_ORIGIN}/assets/og-image.jpg?v=20270101`,
           description: seoDesc,
           author: {
             "@type": "Person",

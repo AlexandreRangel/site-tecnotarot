@@ -142,12 +142,12 @@ function renderPage(kind, lang) {
   <meta property="og:locale" content="${ogLocale}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
-  <meta property="og:image" content="${SITE}/assets/og-image.jpg">
+  <meta property="og:image" content="${SITE}/assets/og-image.jpg?v=20270101">
   <meta property="og:image:alt" content="${esc(ogAlt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
-  <meta name="twitter:image" content="${SITE}/assets/og-image.jpg">
+  <meta name="twitter:image" content="${SITE}/assets/og-image.jpg?v=20270101">
 </head>`);
 
   const otherLabel = dict.footer[other];
