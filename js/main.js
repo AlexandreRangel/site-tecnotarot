@@ -538,6 +538,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         svg.style.setProperty("--sparkle-duration", sparkleRand(3.2, 5.2).toFixed(2) + "s");
       }
     };
+    // MYS-149: every .dl-sparkles set of this file (downloads, daily draw, music buttons, counts) pauses while off
+    // screen and goes on from the same point just before it shows again (the margin covers the sparkles drawn
+    // outside the text). Without the observer they always run. A removed set is released, never left paused.
+    const sparkleView = window.IntersectionObserver ? new window.IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        const state = isIntersecting || !target.isConnected ? "running" : "paused";
+        [...target.children].forEach((svg) => { svg.style.animationPlayState = state; });
+        if (!target.isConnected) sparkleView.unobserve(target);
+      });
+    }, { rootMargin: "80px" }) : null;
     const decorateDownloadStatus = (status) => {
       const available = status.classList.contains("is-available-now");
       const existing = status.querySelector(":scope > .dl-sparkles");
@@ -571,6 +581,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (event.animationName && event.animationName !== "dl-available-sparkle") return;
         placeSparkle(svg, wrap);
       });
+      if (sparkleView) sparkleView.observe(wrap);
     };
     const applyDownloadStatus = () => {
       dlButtons.forEach((btn) => {
@@ -645,6 +656,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (event.animationName && event.animationName !== "dl-available-sparkle") return;
         placeSparkle(svg, wrap);
       });
+      if (sparkleView) sparkleView.observe(wrap);
     };
     decorateDrawButton();
     window.addEventListener("tecnotarot:langchange", () => {
@@ -687,6 +699,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (event.animationName && event.animationName !== "dl-available-sparkle") return;
         placeSparkle(svg, wrap);
       });
+      if (sparkleView) sparkleView.observe(wrap);
       return wrap;
     };
     const addSparkleOverlay = (host, className) => {
@@ -807,6 +820,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (event.animationName && event.animationName !== "dl-available-sparkle") return;
         placeSparkle(svg, wrap);
       });
+      if (sparkleView) sparkleView.observe(wrap);
       return wrap;
     };
     createDownloadCounts({

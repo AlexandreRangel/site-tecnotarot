@@ -6331,6 +6331,17 @@ html[dir="rtl"] .presskit-lang-select,
   align-self: center;
   box-sizing: border-box;
 }
+/* Background of the FFT boxes (top and deck cards), 31/12/2026: the two colors of each gradient, 15% more saturated and
+   20% darker (HSL: S x 1.15 up to 100%, L x 0.8), so the boxes stand out from the page. Same opacities as before. */
+.gen-music-viz-btn,
+.deck-fft-panel {
+  --fft-box-top: rgba(59, 243, 193, 0.14); /* was rgba(138, 240, 212, 0.14) */
+  --fft-box-bottom: rgba(19, 15, 57, 0.86); /* was rgba(26, 22, 68, 0.86) */
+  --fft-idle-top: rgba(255, 170, 11, 0.09); /* was rgba(255, 193, 77, 0.09) */
+  --fft-idle-bottom: rgba(17, 13, 49, 0.74); /* was rgba(24, 19, 58, 0.74) */
+  --fft-hover-top: rgba(255, 170, 11, 0.16); /* was rgba(255, 193, 77, 0.16) */
+  --fft-hover-bottom: rgba(26, 19, 71, 0.88); /* was rgba(36, 28, 84, 0.88) */
+}
 .sound-player .gen-play-row .gen-music-viz-btn {
   position: relative;
   width: 100%;
@@ -6345,7 +6356,7 @@ html[dir="rtl"] .presskit-lang-select,
   align-items: center;
   justify-content: center;
   border-radius: 16px;
-  background: linear-gradient(180deg, rgba(255, 193, 77, 0.09), rgba(24, 19, 58, 0.74));
+  background: linear-gradient(180deg, var(--fft-idle-top), var(--fft-idle-bottom));
   border: 1px solid rgba(255, 193, 77, 0.36);
   box-shadow: 0 8px 22px rgba(6, 4, 18, 0.34), inset 0 1px 0 rgba(255, 224, 160, 0.12);
   cursor: pointer;
@@ -6353,12 +6364,12 @@ html[dir="rtl"] .presskit-lang-select,
   transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease;
 }
 .sound-player .gen-play-row .gen-music-viz-btn:hover {
-  background: linear-gradient(180deg, rgba(255, 193, 77, 0.16), rgba(36, 28, 84, 0.88));
+  background: linear-gradient(180deg, var(--fft-hover-top), var(--fft-hover-bottom));
   border-color: rgba(255, 193, 77, 0.7);
   box-shadow: 0 12px 26px rgba(255, 193, 77, 0.16);
 }
 .sound-player .gen-play-row .gen-music-viz-btn.is-playing {
-  background: linear-gradient(180deg, rgba(138, 240, 212, 0.14), rgba(26, 22, 68, 0.86));
+  background: linear-gradient(180deg, var(--fft-box-top), var(--fft-box-bottom));
   border-color: rgba(138, 240, 212, 0.65);
   box-shadow: 0 10px 26px rgba(138, 240, 212, 0.16), inset 0 1px 0 rgba(138, 240, 212, 0.2);
 }
@@ -6991,7 +7002,7 @@ body.world-pwa .world-map-wrap.is-map-expanded > svg.world-map {
   height: 80.19px; /* 1.5x the button above (53.46px) */
   overflow: hidden;
   border-radius: 12.8px;
-  background: linear-gradient(180deg, rgba(138, 240, 212, 0.14), rgba(26, 22, 68, 0.86));
+  background: linear-gradient(180deg, var(--fft-box-top), var(--fft-box-bottom));
   border: 1px solid rgba(138, 240, 212, 0.65);
   box-shadow: inset 0 1px 0 rgba(138, 240, 212, 0.2);
 }
@@ -7285,10 +7296,14 @@ html[dir="rtl"] .history-close {
 
 /* ==========================================================================
    MYS-148 (31/12/2026): fullscreen FFT visualizer (js/audio.js). One canvas over
-   the site background with a static, sparse starfield. No text and no controls:
+   a darker site background; the canvas draws its own drifting stars. No text and no controls:
    a click or tap, Escape or Back returns to the page
    ========================================================================== */
 .fft-fullscreen {
+  /* The three colors of the site background, 15% more saturated and 20% darker (HSL: S x 1.15, L x 0.8) */
+  --fft-full-1: #0d0928; /* was #120e30 */
+  --fft-full-2: #140a27; /* was #1a0f2e */
+  --fft-full-3: #310c20; /* was #3a1228 */
   position: fixed;
   inset: 0;
   z-index: 2147483000;
@@ -7308,10 +7323,9 @@ html[dir="rtl"] .history-close {
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='900'%3E%3Ccircle cx='388' cy='571' r='1' fill='%23FFC14D' opacity='0.38'/%3E%3Ccircle cx='928' cy='39' r='0.6' fill='%23FFEBA0' opacity='0.42'/%3E%3Ccircle cx='651' cy='876' r='0.7' fill='%23C79EFF' opacity='0.75'/%3E%3Ccircle cx='274' cy='99' r='1' fill='%23F4E8C8' opacity='0.52'/%3E%3Ccircle cx='478' cy='73' r='0.5' fill='%23FFC14D' opacity='0.39'/%3E%3Ccircle cx='245' cy='736' r='1.3' fill='%23FFEBA0' opacity='0.68'/%3E%3Ccircle cx='631' cy='629' r='0.6' fill='%23C79EFF' opacity='0.62'/%3E%3Ccircle cx='399' cy='369' r='0.8' fill='%23F4E8C8' opacity='0.35'/%3E%3Ccircle cx='15' cy='305' r='0.6' fill='%23FFC14D' opacity='0.49'/%3E%3Ccircle cx='660' cy='30' r='1' fill='%23FFEBA0' opacity='0.73'/%3E%3Ccircle cx='782' cy='852' r='0.8' fill='%23C79EFF' opacity='0.57'/%3E%3Ccircle cx='568' cy='507' r='0.8' fill='%23F4E8C8' opacity='0.42'/%3E%3Ccircle cx='488' cy='889' r='0.8' fill='%23FFC14D' opacity='0.69'/%3E%3Ccircle cx='945' cy='391' r='0.6' fill='%23FFEBA0' opacity='0.53'/%3E%3Ccircle cx='413' cy='829' r='0.5' fill='%23C79EFF' opacity='0.62'/%3E%3Ccircle cx='500' cy='787' r='0.6' fill='%23F4E8C8' opacity='0.61'/%3E%3Ccircle cx='520' cy='292' r='1.3' fill='%23FFC14D' opacity='0.42'/%3E%3Ccircle cx='670' cy='506' r='0.6' fill='%23FFEBA0' opacity='0.37'/%3E%3Ccircle cx='236' cy='585' r='0.6' fill='%23C79EFF' opacity='0.61'/%3E%3Ccircle cx='718' cy='252' r='0.6' fill='%23F4E8C8' opacity='0.63'/%3E%3Ccircle cx='914' cy='245' r='0.7' fill='%23FFC14D' opacity='0.32'/%3E%3Ccircle cx='440' cy='175' r='1.3' fill='%23FFEBA0' opacity='0.51'/%3E%3Ccircle cx='252' cy='14' r='1.3' fill='%23C79EFF' opacity='0.54'/%3E%3Ccircle cx='875' cy='431' r='1' fill='%23F4E8C8' opacity='0.55'/%3E%3Ccircle cx='732' cy='686' r='0.6' fill='%23FFC14D' opacity='0.66'/%3E%3Ccircle cx='431' cy='717' r='1.3' fill='%23FFEBA0' opacity='0.57'/%3E%3Ccircle cx='880' cy='796' r='0.6' fill='%23C79EFF' opacity='0.69'/%3E%3Ccircle cx='574' cy='845' r='0.5' fill='%23F4E8C8' opacity='0.56'/%3E%3Ccircle cx='294' cy='334' r='0.5' fill='%23FFC14D' opacity='0.31'/%3E%3Ccircle cx='98' cy='269' r='0.8' fill='%23FFEBA0' opacity='0.78'/%3E%3Ccircle cx='891' cy='569' r='0.6' fill='%23C79EFF' opacity='0.37'/%3E%3Ccircle cx='289' cy='510' r='0.7' fill='%23F4E8C8' opacity='0.80'/%3E%3Ccircle cx='869' cy='890' r='0.8' fill='%23FFC14D' opacity='0.57'/%3E%3Ccircle cx='590' cy='753' r='1' fill='%23FFEBA0' opacity='0.32'/%3E%3Ccircle cx='947' cy='719' r='0.5' fill='%23C79EFF' opacity='0.39'/%3E%3Ccircle cx='952' cy='177' r='1.3' fill='%23F4E8C8' opacity='0.61'/%3E%3Ccircle cx='367' cy='107' r='0.6' fill='%23FFC14D' opacity='0.60'/%3E%3Ccircle cx='765' cy='516' r='0.5' fill='%23FFEBA0' opacity='0.39'/%3E%3Ccircle cx='231' cy='294' r='1' fill='%23C79EFF' opacity='0.33'/%3E%3Ccircle cx='332' cy='34' r='0.5' fill='%23F4E8C8' opacity='0.43'/%3E%3Ccircle cx='34' cy='721' r='1' fill='%23FFC14D' opacity='0.62'/%3E%3Ccircle cx='780' cy='61' r='1' fill='%23FFEBA0' opacity='0.76'/%3E%3Ccircle cx='597' cy='440' r='0.6' fill='%23C79EFF' opacity='0.48'/%3E%3Ccircle cx='932' cy='316' r='1' fill='%23F4E8C8' opacity='0.48'/%3E%3Ccircle cx='95' cy='127' r='0.8' fill='%23FFC14D' opacity='0.48'/%3E%3Ccircle cx='14' cy='162' r='0.6' fill='%23FFEBA0' opacity='0.61'/%3E%3C/svg%3E") 0 0 / 960px 900px,
     radial-gradient(ellipse 80% 55% at 50% -10%, rgba(124, 77, 255, 0.16), transparent 65%),
     radial-gradient(ellipse 65% 45% at 88% 22%, rgba(255, 193, 77, 0.08), transparent 60%),
-    linear-gradient(168deg, #120e30 0%, #1a0f2e 48%, #3a1228 100%);
+    linear-gradient(168deg, var(--fft-full-1) 0%, var(--fft-full-2) 48%, var(--fft-full-3) 100%);
 }
 .fft-fullscreen canvas {
   position: absolute;

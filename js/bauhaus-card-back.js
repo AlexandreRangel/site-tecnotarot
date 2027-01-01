@@ -556,72 +556,90 @@
   // sem chegar às bordas da 1ª, onde deixaria um fio da sua cor.
   const UNDERLAP = 8;
 
-  function fillShape(ctx, color, build) {
-    if (!color) return;
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    build();
-    ctx.fill();
-  }
-
-  /** Uma peça em volta do centro. As formas são definidas no giro 0 e giradas no sentido horário. */
-  function drawPiece(ctx, at, bleed, tiles = TILES) {
-    const code = tiles[at.piece];
-    const own = Number(code[code.length - 1]) || 0;
+  /** Preenchimentos de uma peça, na ordem de pintura. As formas são definidas no giro 0 e giradas no sentido horário. */
+  function buildLook(code) {
     const a = INKS[code[1]];
     const b = INKS[code[2]];
+    const fills = [];
+    const add = (color, build) => {
+      if (!color) return;
+      const path = new Path2D();
+      build(path);
+      fills.push({ color, path });
+    };
+    const left = (path) => path.rect(0, 0, SIDE / 2, SIDE);
+    const disc = (path) => path.arc(SIDE / 2, SIDE / 2, SIDE / 2, 0, 2 * Math.PI);
+    switch (code[0]) {
+      case 'S': // quadrado
+        add(a, (path) => path.rect(0, 0, SIDE, SIDE));
+        break;
+      case 'C': // círculo
+        add(a, disc);
+        break;
+      case 'Q': // quarto de círculo no canto de cima, à esquerda
+        add(a, (path) => {
+          path.moveTo(0, 0);
+          path.arc(0, 0, SIDE, 0, Math.PI / 2);
+          path.closePath();
+        });
+        break;
+      case 'T': // diagonal "\": 1ª cor embaixo à esquerda, 2ª em cima à direita
+        add(b, (path) => {
+          if (a) {
+            path.moveTo(SIDE - UNDERLAP, SIDE);
+            path.lineTo(0, UNDERLAP);
+          }
+          path.lineTo(0, 0);
+          path.lineTo(SIDE, 0);
+          path.lineTo(SIDE, SIDE);
+          path.closePath();
+        });
+        add(a, (path) => {
+          path.moveTo(0, 0);
+          path.lineTo(SIDE, SIDE);
+          path.lineTo(0, SIDE);
+          path.closePath();
+        });
+        break;
+      case 'H': // 1ª cor na metade esquerda, 2ª na direita
+        add(b, (path) => path.rect(SIDE / 2 - (a ? UNDERLAP : 0), 0, SIDE / 2 + (a ? UNDERLAP : 0), SIDE));
+        add(a, left);
+        break;
+      case 'D': // reta à esquerda, meio disco à direita
+        add(a, left);
+        add(a, disc);
+        break;
+    }
+    return { own: Number(code[code.length - 1]) || 0, fills };
+  }
+
+  const looks = new Map(); // código da peça -> forma, montada uma vez só
+
+  function lookOf(code) {
+    let look = looks.get(code);
+    if (!look) looks.set(code, look = buildLook(code));
+    return look;
+  }
+
+  /** Uma peça em volta do centro. */
+  function drawPiece(ctx, at, bleed, tiles = TILES) {
+    const { own, fills } = lookOf(tiles[at.piece]);
     const mask = seams(at.cell, at.quarter + own);
     // O lado numa junção passa da célula, por cima da vizinha; os outros mantêm o recuo.
-    const grow = [0, 1, 2, 3].map((side) => ((mask >> side) & 1 ? (INSET + bleed) * at.joined : 0));
-    const full = () => ctx.rect(0, 0, SIDE, SIDE);
-    const left = () => ctx.rect(0, 0, SIDE / 2, SIDE);
-    const disc = () => ctx.arc(SIDE / 2, SIDE / 2, SIDE / 2, 0, 2 * Math.PI);
+    const grown = (INSET + bleed) * at.joined;
+    const up = mask & 1 ? grown : 0;
+    const right = mask & 2 ? grown : 0;
+    const down = mask & 4 ? grown : 0;
+    const left = mask & 8 ? grown : 0;
     ctx.save();
     ctx.translate(at.x, at.y);
     ctx.rotate(((at.degrees + own * 90) * Math.PI) / 180);
     ctx.scale(at.scale, at.scale);
-    ctx.translate(-SIDE / 2 - grow[3], -SIDE / 2 - grow[0]);
-    ctx.scale((SIDE + grow[3] + grow[1]) / SIDE, (SIDE + grow[0] + grow[2]) / SIDE);
-    switch (code[0]) {
-      case 'S': // quadrado
-        fillShape(ctx, a, full);
-        break;
-      case 'C': // círculo
-        fillShape(ctx, a, disc);
-        break;
-      case 'Q': // quarto de círculo no canto de cima, à esquerda
-        fillShape(ctx, a, () => {
-          ctx.moveTo(0, 0);
-          ctx.arc(0, 0, SIDE, 0, Math.PI / 2);
-          ctx.closePath();
-        });
-        break;
-      case 'T': // diagonal "\": 1ª cor embaixo à esquerda, 2ª em cima à direita
-        fillShape(ctx, b, () => {
-          if (a) {
-            ctx.moveTo(SIDE - UNDERLAP, SIDE);
-            ctx.lineTo(0, UNDERLAP);
-          }
-          ctx.lineTo(0, 0);
-          ctx.lineTo(SIDE, 0);
-          ctx.lineTo(SIDE, SIDE);
-          ctx.closePath();
-        });
-        fillShape(ctx, a, () => {
-          ctx.moveTo(0, 0);
-          ctx.lineTo(SIDE, SIDE);
-          ctx.lineTo(0, SIDE);
-          ctx.closePath();
-        });
-        break;
-      case 'H': // 1ª cor na metade esquerda, 2ª na direita
-        fillShape(ctx, b, () => ctx.rect(SIDE / 2 - (a ? UNDERLAP : 0), 0, SIDE / 2 + (a ? UNDERLAP : 0), SIDE));
-        fillShape(ctx, a, left);
-        break;
-      case 'D': // reta à esquerda, meio disco à direita
-        fillShape(ctx, a, left);
-        fillShape(ctx, a, disc);
-        break;
+    ctx.translate(-SIDE / 2 - left, -SIDE / 2 - up);
+    ctx.scale((SIDE + left + right) / SIDE, (SIDE + up + down) / SIDE);
+    for (const { color, path } of fills) {
+      ctx.fillStyle = color;
+      ctx.fill(path);
     }
     ctx.restore();
   }

@@ -18,25 +18,55 @@ window.TecnoAudio = (() => {
     chinese: { base: "/assets/audio/chinese-live/", trimDb: -10, kneeHz: 7000, labels: ["decks.playChinese", "decks.stopChinese"] }
   };
   // ---- FFT sparks: the ONE place to tweak them (Alexandre, 31/12/2026). Used by every FFT: top, deck cards, fullscreen.
-  // A spark is a small 4-point sparkle thrown from the tip of a bar by a strong note attack. No attack, no spark.
+  // A spark is a small round glow (now and then a 4-point star) thrown from the tip of a bar by a note attack.
+  // No attack, no spark: the rate below only decides how strong an attack has to be.
   // Lengths and speeds are CSS px on a small FFT (scaleRefPx tall); taller canvases multiply them all by one scale.
   const SPARKS = {
-    max: 12, // sparks alive at the same time on each FFT
+    max: 18, // sparks alive at the same time on each FFT
+    burst: 3, // extra ones, for big peaks only, while many of them come close together (see "Big peaks")
     tones: ["#FFD86B", "#7FFFD4", "#7FE8FF", "#85FFB0"], // yellow, aqua, blue, green
+    starChance: 0.07, // each new spark: chance to be the star below instead of the round dot
     shape: "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z", // 12 x 12 box
 
+    // Rate: a steady flow while the music sounds, for common and big peaks together. The threshold moves by itself:
+    // it goes up with each birth and slowly down between them, so it settles where the music gives `perSecond`.
+    perSecond: 3, // births per second it aims for (18 sparks that live 4 to 6 s: more than about 3.5 only fills the pool)
+    maxPerSecond: 4, // hard limit: each birth costs one token, and this many come back per second...
+    tokens: 2, // ...up to this many saved: the largest burst after a quiet stretch
+    warmupS: 0.8, // sound heard before the first birth, to learn the level of each band (at the start everything jumps)
+
     // Birth
-    thresholdDb: 8, // how far a band must jump above its own recent level: higher = fewer sparks
+    thresholdDb: [3, 16], // limits of that threshold: how far a band must jump above its own recent level
+    thresholdStartDb: 8, // where it starts
+    thresholdFall: 2.5, // dB per second it goes down without births: higher = reacts sooner, less even
     minLevel: 0.15, // the bar must also be at least this tall (0..1), so faint noise never sparks
-    trebleBias: 1.6, // chance of a birth = (position from left 0 to right 1) ^ trebleBias: higher = more to the right
-    rareChance: 0.04, // chance left for a strong peak at the far left (bass)
-    cooldownS: 0.14, // shortest time between two births
+    trebleBias: 1, // chance of a birth = rareChance at the left (bass), up to 1 at the right: higher = more to the right
+    rareChance: 0.45, // chance of a strong peak at the far left (bass)
+    cooldownS: 0.14, // shortest time between two births (or groups of simultaneous births, see `together`)
     recentRiseS: 0.15, // how fast the "recent level" catches up with a louder sound...
     recentFallS: 0.6, // ...and how slowly it forgets it (slower = a trembling note does not spark again)
     attackWidth: 0.015, // part of the width that counts as the same attack around the bar that sparked
 
+    // Spread over the frequencies. A region is the neighbourhood of a peak (one "mountain" of the spectrum): it may hold
+    // several sparks, but never most of them, and some room is always kept for peaks in regions that have none.
+    regionWidth: 0.12, // reach of a region to each side of the peak, as a part of the width
+    regionShare: 0.4, // most sparks in one region, as a part of the room: 7 of 18 (8 of 21 while the burst is open)
+    reserve: 5, // the last free places: only for regions without any spark
+    together: 2, // sparks that one moment (a chord) may throw, each from a different peak
+
+    // Big peaks: a very strong attack goes first. No chance, no cooldown, only the tokens of the rate; when its region
+    // may not have one more, it takes the place of the most faded spark of that region (or of all, if it has none).
+    // [far left (bass), far right (treble)]
+    bigDb: [18, 18], // jump above the band's recent level
+    bigLevel: [0.6, 0.55], // height the bar is heading to (0..1)
+    bigWidth: 0.03, // part of the width that counts as the same big peak, on both channels
+    bigHoldS: 0.25, // for this long after its spark, a big peak that keeps growing or ringing is still the same one
+    denseS: 2, // memory of the dense passage detector...
+    densePeaks: 5, // ...and how many big peaks inside it open the `burst` room
+
     // Look
-    sizePx: [4.5, 7], // smallest and largest sparkle
+    sizePx: [4.5, 7], // smallest and largest spark...
+    sizeScale: 0.5, // ...times this, for both shapes
     shrink: 0.25, // part of the size lost by the end of its life
     alpha: 1, // opacity at birth
 
@@ -49,7 +79,7 @@ window.TecnoAudio = (() => {
     driftHz: 0.35, // sways per second
 
     // End
-    fadeS: 2, // time to disappear
+    fadeS: 4, // time to disappear
     fadeCurve: 1.4, // 1 = even fade; higher = fades more at the beginning
     ringingSlowdown: 0.35, // the fade is up to this much slower while its bar still rings (0 = never)
 
@@ -57,6 +87,65 @@ window.TecnoAudio = (() => {
     scaleRefPx: 90,
     scalePower: 0.45,
     scaleRange: [0.9, 3.6]
+  };
+
+  // ---- Stars behind the bars, fullscreen only: the ONE place to tweak them (Alexandre, 31/12/2026).
+  // They drift from left to right, the near ones faster, and come back on the left. Reduced motion: they stand still.
+  const STARS = {
+    perMegaPx: 63.9, // stars per million CSS px: 20% more than the static dots before them (46 per 960 x 900 px)
+    max: 900, // size of the fixed pool: enough for a 5120 x 2700 screen
+    tones: ["#FFC14D", "#FFEBA0", "#C79EFF", "#F4E8C8"], // gold, light gold, violet, cream (the same as before)
+    // From far to near. share: part of the stars; radiusPx and speedPx (per second): CSS px; alpha: brightest moment
+    layers: [
+      { share: 0.36, radiusPx: [0.45, 0.6], alpha: [0.35, 0.5], speedPx: 2 },
+      { share: 0.3, radiusPx: [0.6, 0.8], alpha: [0.45, 0.62], speedPx: 4 },
+      { share: 0.21, radiusPx: [0.85, 1.05], alpha: [0.55, 0.72], speedPx: 7.5 },
+      { share: 0.13, radiusPx: [1.15, 1.35], alpha: [0.65, 0.82], speedPx: 13 }
+    ],
+    twinkle: 0.5, // part of the brightness lost at the dimmest moment
+    twinkleS: [3.5, 9] // shortest and longest time of one twinkle
+  };
+
+  // ---- FFT resolution and fullscreen density: the ONE place to tweak them (Alexandre, 31/12/2026).
+  // Fullscreen picks the first tier this device can hold. The dense one (barPx, gapPx) counts real screen pixels, so
+  // the number of bars follows the screen: 2400 px / 5 = 479 bars. The last tier is for every other device.
+  // 3 + 2 is the maximum density: thinner bars run together into one solid mass.
+  // 4096 everywhere (85 ms window): lowest latency. On a plain log scale, 479 bars at 2400 px and 48 kHz have
+  //   272 (Bauhaus) / 252 (other decks) bars narrower than one FFT bin; at 8192, 212 / 195.
+  //   Giving the bass fewer bars (mainScale) separates them at 4096 too, so 8192 is not needed.
+  const FFT_DENSITY = {
+    fftSize: 4096, // every FFT: ~12 Hz per bin, 85 ms window
+    tiers: [
+      { name: "B", barPx: 3, gapPx: 2, fftSize: 4096 },
+      { name: "C", pitchCssPx: 5 } // 3 CSS px bar + 2 CSS px gap, normal fftSize
+    ],
+    // Dense tier, powerful devices: a sharp screen, and enough cores or memory (browsers may not report the memory)
+    minPixelRatio: 2.5,
+    minCores: 8,
+    minMemoryGb: 6,
+    // Dense tier too: middle phones, such as iPhones (6 cores, no memory reported by Safari)
+    middle: { minPixelRatio: 2, minCores: 6, minMemoryGb: 4 },
+    maxBars: 1100, // a tier that would need more bars than this on a huge screen is skipped
+
+    // Safeguard: after opening or turning, the frames are timed once; too many late ones step down from B
+    // to C. Once, never back up; the page remembers it until it is reloaded.
+    settleS: 0.7, // ignored first: the screen is still changing
+    probeS: 1, // time measured
+    lateMs: 24, // a frame is late when it comes this long after the one before...
+    latePace: 1.5, // ...and also this many times slower than the page's own pace before opening (battery savers run at 30 fps)
+    workMs: 10, // or when our own work in it takes this long
+    lateShare: 0.3 // part of late frames that steps down
+  };
+
+  // ---- Fullscreen on phones that are held sideways while the system keeps the page upright (rotation lock):
+  // the tilt sensor turns the canvas instead. Nothing here runs when the browser turns the page by itself.
+  const FFT_TURN = {
+    holdMs: 400, // the new position must last this long
+    sidewaysDeg: 30, // turns when the phone is this close to exactly sideways...
+    uprightDeg: 30, // ...and back when this close to upright; in between, nothing changes
+    minTilt: 0.5, // 0 = lying flat, 1 = standing: below this there is no clear "up", so nothing changes
+    turnMs: 280, // length of the turn (instant with reduced motion)
+    easing: "cubic-bezier(0.3, 0, 0.2, 1)"
   };
   const NOTE_PC = { C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, F: 5, "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10, Bb: 10, B: 11 };
   const STOP_FADE_S = 0.45;
@@ -67,6 +156,7 @@ window.TecnoAudio = (() => {
   let userVolumeGain = null;
   let volume = 0.5;
   let analysers = null; // [left, right]
+  let splitter = null; // feeds them
 
   // Current session and the samples kept in memory (one deck at a time)
   let session = null;
@@ -194,6 +284,18 @@ window.TecnoAudio = (() => {
 
   // ---------------------------------------------------------------- shared output
 
+  function createAnalysers(fftSize) {
+    return [0, 1].map((channel) => {
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = fftSize;
+      analyser.smoothingTimeConstant = 0.45;
+      analyser.minDecibels = -100;
+      analyser.maxDecibels = -15;
+      splitter.connect(analyser, channel);
+      return analyser;
+    });
+  }
+
   function ensureContext() {
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -206,19 +308,11 @@ window.TecnoAudio = (() => {
 
       userVolumeGain.connect(ctx.destination);
 
-      // The only two AnalyserNodes of the page, one per channel: post-master, post-volume, shared by every FFT.
+      // Two AnalyserNodes, one per channel: post-master, post-volume, shared by every FFT.
       // They are a side branch that only listens: nothing in it reaches the output.
-      const splitter = ctx.createChannelSplitter(2);
+      splitter = ctx.createChannelSplitter(2);
       userVolumeGain.connect(splitter);
-      analysers = [0, 1].map((channel) => {
-        const analyser = ctx.createAnalyser();
-        analyser.fftSize = 4096; // ~12 Hz per bin, so the bass bars show real detail
-        analyser.smoothingTimeConstant = 0.45;
-        analyser.minDecibels = -100;
-        analyser.maxDecibels = -15;
-        splitter.connect(analyser, channel);
-        return analyser;
-      });
+      analysers = createAnalysers(FFT_DENSITY.fftSize);
     }
     return ctx.state === "suspended" ? ctx.resume() : Promise.resolve();
   }
@@ -1198,12 +1292,10 @@ window.TecnoAudio = (() => {
   const COLOR_GROUPS = 12; // gradients from left to right, one fill each: about 2% of saturation per step
   const STATE_ALPHA = { playing: 0.96, loading: 0.76, idle: 0.66 };
 
-  const FULL_PITCH = 5; // fullscreen: CSS px from one bar to the next (3 px bar + 2 px gap)
-
   const views = [];
-  const spectra = new Map(); // number of bars -> spectrum (typed arrays, see createSpectrum)
-  let freqData = null; // [left, right]
-  let timeData = null; // scratch buffer, used by one channel at a time
+  const spectra = new Map(); // view.key (number of bars, plus the FFT size when dense) -> spectrum (see createSpectrum)
+  let baseSource = null; // the shared analysers with their buffers (see createSource)
+  let freqData = null; // [left, right] of the source read in this frame
   let frameId = 0;
   let lastFrameMs = 0;
   let frameNo = 0;
@@ -1241,14 +1333,20 @@ window.TecnoAudio = (() => {
     const w = view.canvas.clientWidth;
     const h = view.canvas.clientHeight;
     if (!w || !h) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const width = exact && Math.abs(exact.inlineSize - w * dpr) <= 1 ? exact.inlineSize : Math.round(w * dpr);
+    const tier = view.full ? pickTier(w) : null;
+    const dense = tier && tier.barPx ? tier : null; // real screen pixels, without the cap of 2
+    const dpr = dense ? window.devicePixelRatio : Math.min(window.devicePixelRatio || 1, 2);
+    const width = exact && Math.abs(exact.inlineSize - w * dpr) <= (dense ? dpr : 1) ? exact.inlineSize : Math.round(w * dpr);
     const height = Math.round(h * dpr);
     // As many bars as fit sharply: at least 2 CSS px for each bar and its gap, and 1 device px for each of the two
     // (2 px bars on the top FFT, which has room for them). It never goes below 56 (phones), the cards never below 40.
     const fits = (n) => w >= n * 2 && width >= (view.top ? n * 3 : n * 2 + 1);
-    const bars = view.bars;
-    if (view.full) view.bars = Math.max(1, Math.floor((width - 2 * Math.round(1.25 * dpr) + 1) / Math.round(FULL_PITCH * dpr)));
+    const key = view.key;
+    const shape = `${width}x${height}`;
+    if (view.full) {
+      const pitch = dense ? dense.barPx + dense.gapPx : Math.round(tier.pitchCssPx * dpr);
+      view.bars = Math.max(1, Math.floor((width - 2 * Math.round(1.25 * dpr) + 1) / pitch));
+    }
     else view.bars = view.top ? [216, 180, 144, 120, 108, 96, 72, 64].find(fits) || 56 : [144, 120, 108, 96, 72, 56, 48].find(fits) || 40;
     if (view.canvas.width !== width || view.canvas.height !== height) {
       view.canvas.width = width;
@@ -1260,14 +1358,66 @@ window.TecnoAudio = (() => {
     const host = view.canvas.parentElement;
     const css = getComputedStyle(host);
     const radius = Math.max(0, (parseFloat(css.borderTopLeftRadius) || 0) - (parseFloat(css.borderTopWidth) || 0));
-    view.geo = barGeometry(view.bars, width, height, dpr, radius * dpr);
+    view.geo = barGeometry(view.bars, width, height, dpr, radius * dpr, dense);
     view.bars = view.geo.bars; // the pitch may fit a few more bars than the preset
+    view.key = dense ? `dense:${view.bars}` : view.bars; // dense views have their own frequency scale
     view.gradients = {};
     if (view.full) {
-      if (view.bars !== bars) spectra.delete(bars); // resizing a window must not pile up spectra
+      view.tier = tier;
+      if (view.key !== key) {
+        clearSparks(view); // they follow bars that no longer exist
+        dropSpectrum(key); // resizing a window must not pile up spectra
+      }
+      if (view.key !== key || view.shape !== shape) startProbe(view);
+      view.shape = shape;
       view.line = centerLine(view, dpr);
+      view.dpr = dpr;
     }
     drawView(view);
+  }
+
+  // ---- fullscreen density (parameters: FFT_DENSITY, at the top of this file)
+
+  let tierFloor = 0; // first tier still allowed: raised by the safeguard
+  let pace = 1000 / 60; // usual ms between two animation frames, outside fullscreen
+
+  // The first tier that fits a canvas `w` CSS px wide on this device
+  function pickTier(w) {
+    const { tiers, minPixelRatio, minCores, minMemoryGb, middle, maxBars } = FFT_DENSITY;
+    const last = tiers.length - 1;
+    const ratio = window.devicePixelRatio || 1;
+    const powerful = ratio >= minPixelRatio && (navigator.hardwareConcurrency >= minCores || navigator.deviceMemory >= minMemoryGb);
+    const memory = navigator.deviceMemory;
+    const medium = ratio >= middle.minPixelRatio && navigator.hardwareConcurrency >= middle.minCores && (!memory || memory >= middle.minMemoryGb);
+    if (!powerful && !medium) return tiers[last];
+    let i = tierFloor;
+    while (i < last && (w * ratio) / (tiers[i].barPx + tiers[i].gapPx) > maxBars) i++;
+    return tiers[i];
+  }
+
+  function dropSpectrum(key) {
+    if (!views.some((v) => v.key === key)) spectra.delete(key);
+  }
+
+  function startProbe(view) {
+    if (view.tier.barPx && !view.steppedDown) view.probe = { ms: 0, frames: 0, late: 0 };
+    else view.probe = null;
+  }
+
+  // Safeguard: `gap` ms since the previous animation frame, `work` ms spent in this one
+  function probeFrame(view, gap, work) {
+    const { probe } = view;
+    if (gap > 250) return; // the page was hidden or blocked by something else
+    probe.ms += gap;
+    if (probe.ms < FFT_DENSITY.settleS * 1000) return;
+    probe.frames++;
+    if (gap > Math.max(FFT_DENSITY.lateMs, pace * FFT_DENSITY.latePace) || work > FFT_DENSITY.workMs) probe.late++;
+    if (probe.ms < (FFT_DENSITY.settleS + FFT_DENSITY.probeS) * 1000) return;
+    view.probe = null;
+    if (probe.late < probe.frames * FFT_DENSITY.lateShare) return;
+    view.steppedDown = true;
+    tierFloor = FFT_DENSITY.tiers.indexOf(view.tier) + 1;
+    measureView(view);
   }
 
   // The same soft yellow line as .fft-center-line, painted on the fullscreen canvas behind the bars
@@ -1280,12 +1430,12 @@ window.TecnoAudio = (() => {
 
   // Positions and height limits of the bars, in device pixels. The bars span the whole width. They stay `margin` (at
   // least 1 CSS px, and at least one gap) off the border, also along the rounded corners.
-  function barGeometry(bars, cw, ch, dpr, corner) {
+  function barGeometry(bars, cw, ch, dpr, corner, dense) {
     // 31/12 08:42 (Alexandre): every gap exactly the same. Whole device pixels only: one integer pitch (bar + gap)
     // for all the bars; what is left over is split between the two ends instead of between the bars.
     const minInset = Math.max(1, Math.round(1.25 * dpr));
-    const pitch = Math.max(2, Math.floor((cw - 2 * minInset + 1) / bars));
-    const barW = Math.max(1, Math.min(Math.round(3 * dpr), pitch - 1, Math.round(pitch * 0.6)));
+    const pitch = dense ? dense.barPx + dense.gapPx : Math.max(2, Math.floor((cw - 2 * minInset + 1) / bars));
+    const barW = dense ? dense.barPx : Math.max(1, Math.min(Math.round(3 * dpr), pitch - 1, Math.round(pitch * 0.6)));
     // then as many bars as that pitch fits, so the ends keep less than one pitch of extra room
     bars = Math.max(bars, Math.floor((cw - 2 * minInset + pitch - barW) / pitch));
     const total = bars * pitch - (pitch - barW); // from the first bar's left edge to the last bar's right edge
@@ -1341,11 +1491,33 @@ window.TecnoAudio = (() => {
     });
   }
 
+  // Where the bars of a dense view end, in Hz, for the `main` bars from minHz up to the knee. A log scale alone puts
+  // many bars on one bass bin, and they move as one block. So the bars are one bin wide, evenly spaced, up to `turn`,
+  // and only from there on a log scale: the bass gets fewer bars, each with its own bin.
+  function mainScale(main, minHz, knee, binHz) {
+    const barsFor = (turn) => (turn - minHz + turn * Math.log(knee / turn)) / binHz;
+    if (barsFor(knee) <= main) return (n) => minHz + ((knee - minHz) * n) / main; // more bars than bins: all even
+    if (barsFor(minHz) >= main) return (n) => minHz * Math.pow(knee / minHz, n / main); // log bars are wide enough
+    let low = minHz;
+    let high = knee;
+    for (let i = 0; i < 40; i++) {
+      const middle = (low + high) / 2;
+      if (barsFor(middle) < main) low = middle;
+      else high = middle;
+    }
+    const turn = high;
+    const even = (turn - minHz) / binHz; // bars below `turn`
+    return (n) => (n <= even ? minHz + n * binHz : turn * Math.pow(knee / turn, (n - even) / (main - even)));
+  }
+
   // Splits 45 Hz..TOP_HZ into logarithmic bands: bar i covers the FFT bins from edges[i] up to edges[i + 1]. The
   // range up to the deck's kneeHz has almost all the bars; the rare highs above it share the last few.
-  // Band edges only move forward, so no FFT bin is shared between two bars.
-  function createSpectrum(bars, deckId) {
-    const bins = analysers[0].frequencyBinCount;
+  // Band edges only move forward, so no FFT bin is shared between two bars. A dense view keeps exact edges instead,
+  // on a curve that gives every bar at least one bin (see mainScale). Only a screen with more bars than bins still has
+  // bars that fall between two bins: those are a blend of both (`mix`: weight of the second one).
+  function createSpectrum(bars, deckId, dense) {
+    const { nodes } = baseSource;
+    const bins = nodes[0].frequencyBinCount;
     const binHz = ctx.sampleRate / (bins * 2);
     const minHz = 45;
     const knee = DECKS[deckId].kneeHz;
@@ -1355,26 +1527,45 @@ window.TecnoAudio = (() => {
     const before = Math.log(12000 / knee) / Math.log(12000 / minHz);
     const tail = (before + TAIL_BARS) / 2 + 0.05; // 31/12 08:32 (Alexandre): +5% of the width for the highs: Bauhaus ~18.3%, Gaia, Classic and Chinese ~13.3%
     const main = bars - Math.max(3, Math.round(bars * tail));
-    const edges = new Int32Array(bars + 1);
+    const from = new Int32Array(bars); // bar i: the loudest of the bins from[i] up to to[i], or a blend when there is none
+    const to = new Int32Array(bars);
+    const mix = new Float32Array(bars);
     const tilt = new Float32Array(bars);
-    edges[0] = Math.max(1, Math.round(minHz / binHz));
+    const scale = dense ? mainScale(main, minHz, knee, binHz) : (n) => minHz * Math.pow(knee / minHz, n / main);
+    let edge = dense ? minHz / binHz : Math.max(1, Math.round(minHz / binHz));
     for (let i = 0; i < bars; i++) {
-      const hz = i < main ? minHz * Math.pow(knee / minHz, (i + 1) / main) : knee * Math.pow(TOP_HZ / knee, (i + 1 - main) / (bars - main));
-      edges[i + 1] = Math.min(bins, Math.max(edges[i] + 1, Math.round(hz / binHz)));
-      const centre = Math.sqrt(edges[i] * edges[i + 1]) * binHz;
+      const hz = i < main ? scale(i + 1) : knee * Math.pow(TOP_HZ / knee, (i + 1 - main) / (bars - main));
+      const next = dense ? hz / binHz : Math.min(bins, Math.max(edge + 1, Math.round(hz / binHz)));
+      const middle = Math.sqrt(edge * next);
+      from[i] = Math.ceil(edge);
+      to[i] = Math.min(bins, Math.ceil(next));
+      if (to[i] <= from[i]) {
+        from[i] = to[i] = Math.min(bins - 2, Math.floor(middle));
+        mix[i] = middle - from[i];
+      }
+      edge = next;
+      const centre = middle * binHz;
       tilt[i] = Math.max(0, Math.min(TILT_MAX, Math.log2(centre / TILT_FROM_HZ) * TILT));
     }
     const pair = () => [new Float32Array(bars), new Float32Array(bars)];
-    return { bars, edges, tilt, level: pair(), peak: pair(), smooth: pair(), ref: REF_MIN, stamp: 0, moving: false,
-      recent: pair(), cooldown: 0, attack: { bar: -1, channel: 0, db: 0 } };
+    const attack = () => ({ bar: -1, channel: 0, db: 0, height: 0 });
+    return { bars, from, to, mix, tilt, level: pair(), peak: pair(), aim: pair(), smooth: pair(), ref: REF_MIN, stamp: 0, moving: false,
+      recent: pair(), cooldown: 0, score: pair(), taken: new Uint8Array(bars), crowd: new Uint8Array(bars),
+      attackCount: 0, attacks: Array.from({ length: SPARKS.together }, attack),
+      tokens: 0, threshold: SPARKS.thresholdStartDb, warmup: SPARKS.warmupS, sounding: false,
+      before: pair(), held: new Float32Array(bars), density: 0, bigCount: 0,
+      big: Array.from({ length: SPARKS.max + SPARKS.burst }, attack) };
   }
 
   // The single analysis pass of the frame: one read per channel. Bars move only with real audio.
+  function createSource(nodes) {
+    return { nodes, freq: nodes.map((node) => new Uint8Array(node.frequencyBinCount)), time: new Float32Array(nodes[0].fftSize) };
+  }
+
   function readAnalysers() {
-    if (!freqData) {
-      freqData = [new Uint8Array(analysers[0].frequencyBinCount), new Uint8Array(analysers[1].frequencyBinCount)];
-      timeData = new Float32Array(analysers[0].fftSize);
-    }
+    if (!baseSource) baseSource = createSource(analysers);
+    const { nodes, freq, time } = baseSource;
+    freqData = freq;
     const sounding = session && session.playing && ctx.state === "running";
     for (let channel = 0; channel < 2; channel++) {
       const data = freqData[channel];
@@ -1382,26 +1573,27 @@ window.TecnoAudio = (() => {
         data.fill(0);
         continue;
       }
-      analysers[channel].getByteFrequencyData(data);
+      nodes[channel].getByteFrequencyData(data);
       // The analyser can retain smoothed data after its channel goes silent: ignore that stale spectrum
-      analysers[channel].getFloatTimeDomainData(timeData);
+      nodes[channel].getFloatTimeDomainData(time);
       let i = 0;
-      while (i < timeData.length && timeData[i] < 0.000001 && timeData[i] > -0.000001) i++;
-      if (i === timeData.length) data.fill(0);
+      while (i < time.length && time[i] < 0.000001 && time[i] > -0.000001) i++;
+      if (i === time.length) data.fill(0);
     }
   }
 
   // Moves the bars `dt` seconds towards the current sound. Automatic gain: the recent loudest band sits near the
   // top, falling slowly in quieter passages; a curve keeps the middle levels moving.
   function updateSpectrum(sp, dt, eased) {
-    const { bars, edges, tilt } = sp;
+    const { bars, from, to, mix, tilt } = sp;
     let max = 0;
     for (let channel = 0; channel < 2; channel++) {
       const data = freqData[channel];
       const level = sp.level[channel];
       for (let i = 0; i < bars; i++) {
         let top = 0;
-        for (let b = edges[i]; b < edges[i + 1]; b++) if (data[b] > top) top = data[b];
+        for (let b = from[i]; b < to[i]; b++) if (data[b] > top) top = data[b];
+        if (from[i] === to[i]) top = data[from[i]] + (data[from[i] + 1] - data[from[i]]) * mix[i];
         const x = top ? top + tilt[i] * Math.min(1, top / (8 * DB)) : 0;
         level[i] = x;
         if (x > max) max = x;
@@ -1415,6 +1607,7 @@ window.TecnoAudio = (() => {
     for (let channel = 0; channel < 2; channel++) {
       const level = sp.level[channel];
       const peak = sp.peak[channel];
+      const aims = sp.aim[channel];
       const smooth = sp.smooth[channel];
       for (let i = 0; i < bars; i++) {
         const x = level[i];
@@ -1422,6 +1615,7 @@ window.TecnoAudio = (() => {
         const ref = sp.ref - BAND_GAIN * Math.max(0, sp.ref - peak[i]);
         const floor = Math.max(3 * DB, ref - WINDOW);
         const aim = x > floor ? Math.pow(Math.min(1, (x - floor) / (ref + HEADROOM - floor)), CURVE) : 0;
+        aims[i] = aim;
         const next = smooth[i] + (aim - smooth[i]) * (aim > smooth[i] ? up : down);
         smooth[i] = aim === 0 && next < 0.01 ? 0 : next;
         if (smooth[i] > 0) sp.moving = true;
@@ -1433,7 +1627,7 @@ window.TecnoAudio = (() => {
 
   // Fixed pool: sparks are reused, never created while drawing
   function createSparks() {
-    return Array.from({ length: SPARKS.max }, () => ({
+    return Array.from({ length: SPARKS.max + SPARKS.burst }, () => ({
       alive: false, sprite: null, x: 0, y: 0, vx: 0, vy: 0, size: 0, age: 0, time: 0, phase: 0, bar: 0, channel: 0, level: 1
     }));
   }
@@ -1442,73 +1636,240 @@ window.TecnoAudio = (() => {
     for (let i = 0; i < view.sparks.length; i++) view.sparks[i].alive = false;
   }
 
-  // One pre-rendered sparkle per tone, made at the first birth
+  // Pre-rendered dots and stars, one of each per tone, made at the first birth
   let sparkSprites = null;
   function makeSparkSprites() {
-    const shape = new Path2D(SPARKS.shape);
-    return SPARKS.tones.map((tone) => {
+    const star = new Path2D(SPARKS.shape);
+    const sprites = (paint) => SPARKS.tones.map((tone) => {
       const sprite = document.createElement("canvas");
       sprite.width = sprite.height = 64;
       const c2d = sprite.getContext("2d");
       c2d.scale(64 / 12, 64 / 12);
-      c2d.fillStyle = tone;
-      c2d.fill(shape);
+      paint(c2d, tone);
       return sprite;
     });
+    return {
+      dots: sprites((c2d, tone) => { // a solid middle that melts into a soft edge
+        const glow = c2d.createRadialGradient(6, 6, 0, 6, 6, 6);
+        glow.addColorStop(0, tone);
+        glow.addColorStop(0.45, tone);
+        glow.addColorStop(0.7, `${tone}66`);
+        glow.addColorStop(1, `${tone}00`);
+        c2d.fillStyle = glow;
+        c2d.fillRect(0, 0, 12, 12);
+      }),
+      stars: sprites((c2d, tone) => {
+        c2d.fillStyle = tone;
+        c2d.fill(star);
+      })
+    };
   }
 
-  // Looks for the strongest attack of this frame: a local peak that jumped well above the recent level of its band.
-  // At most one per frame, and only after the cooldown. `fresh`: the first frame after a pause only learns the levels.
-  function detectAttack(sp, dt, fresh) {
-    const { bars, attack } = sp;
-    attack.bar = -1;
+  // Sparks that may be alive now: big peaks have extra room in dense passages
+  const sparkRoom = (sp, big) => SPARKS.max + (big && sp.density >= SPARKS.densePeaks ? SPARKS.burst : 0);
+
+  // No new spark for a region that has `crowd` of the `alive` ones: it has its share, or only the reserve is left
+  const isRegionFull = (crowd, alive, room) =>
+    alive >= room || crowd >= Math.floor(room * SPARKS.regionShare) || (crowd > 0 && alive >= room - SPARKS.reserve);
+
+  // Marks the bars that cannot throw a common spark now, on any of the canvases being drawn from this spectrum
+  function takeSparkRegions(sp, key) {
+    const { bars, taken, crowd } = sp;
+    const width = bars * SPARKS.regionWidth;
+    const room = sparkRoom(sp, false);
+    taken.fill(0);
+    for (let v = 0; v < views.length; v++) {
+      const view = views[v];
+      if (view.key !== key || !isDrawn(view)) continue;
+      let alive = 0;
+      crowd.fill(0);
+      for (let n = 0; n < view.sparks.length; n++) {
+        const spark = view.sparks[n];
+        if (!spark.alive) continue;
+        alive++;
+        for (let i = Math.max(0, Math.floor(spark.bar - width) + 1); i < Math.min(bars, spark.bar + width); i++) crowd[i]++;
+      }
+      for (let i = 0; i < bars; i++) if (isRegionFull(crowd[i], alive, room)) taken[i] = 1;
+    }
+  }
+
+  // Looks for the attacks of this frame: local peaks that jumped well above the recent level of their band.
+  // Big peaks first. Others: the strongest ones, only in regions with room, after the cooldown and with some luck.
+  // Both only while there are tokens. `fresh`: the first frame after a pause only learns the levels.
+  function detectAttacks(sp, dt, fresh) {
+    const { bars, held, taken } = sp;
+    sp.attackCount = 0;
+    sp.bigCount = 0;
     sp.cooldown = Math.max(0, sp.cooldown - dt);
+    sp.density *= Math.exp(-dt / SPARKS.denseS);
+    // Silence and the warm-up earn no tokens and do not lower the threshold
+    if (fresh) sp.warmup = SPARKS.warmupS;
+    else if (sp.sounding && sp.warmup > 0) sp.warmup -= dt;
+    else if (sp.sounding) {
+      sp.tokens = Math.min(SPARKS.tokens, sp.tokens + SPARKS.maxPerSecond * dt);
+      sp.threshold = Math.max(SPARKS.thresholdDb[0], sp.threshold - SPARKS.thresholdFall * dt);
+    }
+    const ready = !fresh && sp.warmup <= 0 && sp.tokens >= 1;
+    const { threshold } = sp;
+    let sounding = false;
     const rise = 1 - Math.exp(-dt / SPARKS.recentRiseS);
     const fall = 1 - Math.exp(-dt / SPARKS.recentFallS);
-    let best = 0;
-    let chance = 0;
+    let found = false;
+    for (let i = 0; i < bars; i++) held[i] = Math.max(0, held[i] - dt);
     for (let channel = 0; channel < 2; channel++) {
       const level = sp.level[channel];
       const recent = sp.recent[channel];
+      const before = sp.before[channel];
       const smooth = sp.smooth[channel];
+      const aim = sp.aim[channel];
+      const score = sp.score[channel];
       for (let i = 0; i < bars; i++) {
+        score[i] = 0;
+        if (smooth[i] >= SPARKS.minLevel) sounding = true;
         const jump = level[i] - recent[i];
+        const bigJump = level[i] - before[i];
         recent[i] += fresh ? jump : jump * (jump > 0 ? rise : fall);
-        const db = jump / DB;
-        if (fresh || sp.cooldown > 0 || db < SPARKS.thresholdDb || smooth[i] < SPARKS.minLevel) continue;
+        before[i] += fresh ? bigJump : bigJump * (bigJump > 0 ? rise : fall);
+        if (held[i] > 0) { // still the big peak that already has its spark
+          recent[i] = Math.max(recent[i], level[i]);
+          before[i] = Math.max(before[i], level[i]);
+          continue;
+        }
+        if (!ready || bigJump < threshold * DB) continue; // never less than `jump`
         if ((i > 0 && level[i - 1] > level[i]) || (i < bars - 1 && level[i + 1] > level[i])) continue;
-        const odds = SPARKS.rareChance + (1 - SPARKS.rareChance) * Math.pow(i / Math.max(1, bars - 1), SPARKS.trebleBias);
-        if (db * odds <= best) continue;
-        best = db * odds;
-        chance = odds;
-        attack.bar = i;
-        attack.channel = channel;
-        attack.db = db;
+        const across = i / Math.max(1, bars - 1);
+        if (bigJump / DB >= between(SPARKS.bigDb, across) && aim[i] >= between(SPARKS.bigLevel, across)) {
+          addBigPeak(sp, i, channel, bigJump / DB, aim[i]);
+          continue;
+        }
+        const db = jump / DB;
+        if (taken[i] || sp.cooldown > 0 || db < threshold || smooth[i] < SPARKS.minLevel) continue;
+        score[i] = db * birthOdds(across);
+        found = true;
       }
     }
-    if (attack.bar < 0) return;
-    // Used up, whether it sparks or not: the same attack does not get a second try
-    const reach = Math.ceil(bars * SPARKS.attackWidth);
-    const level = sp.level[attack.channel];
-    const recent = sp.recent[attack.channel];
-    for (let i = Math.max(0, attack.bar - reach); i <= Math.min(bars - 1, attack.bar + reach); i++) recent[i] = Math.max(recent[i], level[i]);
-    if (Math.random() < chance) sp.cooldown = SPARKS.cooldownS;
-    else attack.bar = -1;
+    sp.sounding = sounding;
+    if (sp.bigCount) { // the big ones speak for this frame
+      keepStrongest(sp, Math.min(SPARKS.together, Math.floor(sp.tokens)));
+      sp.density += sp.bigCount;
+      for (let n = 0; n < sp.bigCount; n++) countBirth(sp, sp.big[n].bar);
+      return;
+    }
+    for (let n = 0; found && n < SPARKS.together && sp.tokens >= 1; n++) found = tryAttack(sp);
   }
 
-  function bearSpark(view, sp) {
-    const { bar, channel, db } = sp.attack;
-    let spark = null;
-    for (let i = 0; i < view.sparks.length && !spark; i++) if (!view.sparks[i].alive) spark = view.sparks[i];
+  // Only the `most` strongest big peaks of this frame stay, in the first places of the list
+  function keepStrongest(sp, most) {
+    const { big } = sp;
+    const count = Math.min(most, sp.bigCount);
+    for (let n = 0; n < count; n++) {
+      let best = n;
+      for (let i = n + 1; i < sp.bigCount; i++) if (big[i].db > big[best].db) best = i;
+      const strongest = big[best];
+      big[best] = big[n];
+      big[n] = strongest;
+    }
+    sp.bigCount = count;
+  }
+
+  // Pays for a birth. While its bars are held, the same attack may keep growing without a second spark.
+  function countBirth(sp, bar) {
+    sp.tokens -= 1;
+    sp.threshold = Math.min(SPARKS.thresholdDb[1], sp.threshold + SPARKS.thresholdFall / SPARKS.perSecond);
+    sp.cooldown = SPARKS.cooldownS;
+    const reach = Math.ceil(sp.bars * SPARKS.bigWidth);
+    for (let i = Math.max(0, bar - reach); i <= Math.min(sp.bars - 1, bar + reach); i++) sp.held[i] = SPARKS.bigHoldS;
+  }
+
+  // Chance of a birth, from the far left (0) to the far right (1)
+  const birthOdds = (across) => SPARKS.rareChance + (1 - SPARKS.rareChance) * Math.pow(across, SPARKS.trebleBias);
+
+  // The strongest common attack left in a region with room tries its luck. False when there is none.
+  function tryAttack(sp) {
+    const { bars, taken } = sp;
+    let best = 0;
+    let bar = -1;
+    let channel = 0;
+    for (let c = 0; c < 2; c++) {
+      const score = sp.score[c];
+      for (let i = 0; i < bars; i++) {
+        if (score[i] <= best || taken[i]) continue;
+        best = score[i];
+        bar = i;
+        channel = c;
+      }
+    }
+    if (bar < 0) return false;
+    // Used up on both channels, whether it sparks or not: the same attack does not get a second try. `before` is left
+    // alone, because the attack may still be growing into a big peak.
+    const reach = Math.ceil(bars * SPARKS.attackWidth);
+    for (let i = Math.max(0, bar - reach); i <= Math.min(bars - 1, bar + reach); i++) {
+      taken[i] = 1; // the next try of this frame goes to another peak
+      for (let c = 0; c < 2; c++) sp.recent[c][i] = Math.max(sp.recent[c][i], sp.level[c][i]);
+    }
+    const odds = birthOdds(bar / Math.max(1, bars - 1));
+    if (Math.random() >= odds) return true;
+    countBirth(sp, bar);
+    const attack = sp.attacks[sp.attackCount++];
+    attack.bar = bar;
+    attack.channel = channel;
+    attack.db = best / odds;
+    attack.height = sp.smooth[channel][bar];
+    return true;
+  }
+
+  // Neighbouring bars, and the same bars of the other channel, are one big peak: the strongest of them stands for it
+  function addBigPeak(sp, bar, channel, db, height) {
+    const reach = Math.ceil(sp.bars * SPARKS.bigWidth);
+    let n = 0;
+    while (n < sp.bigCount && Math.abs(sp.big[n].bar - bar) > reach) n++;
+    if (n === sp.big.length) return;
+    const peak = sp.big[n];
+    if (n < sp.bigCount && peak.db >= db) return;
+    if (n === sp.bigCount) sp.bigCount++;
+    peak.bar = bar;
+    peak.channel = channel;
+    peak.db = db;
+    peak.height = height;
+  }
+
+  // A place in the pool, or null. In a full region a common attack gets none, and a big peak takes over the most faded
+  // spark of that region. A big peak in an empty region with the whole pool in use takes over the most faded of all.
+  function sparkPlace(view, sp, bar, big) {
+    const width = sp.bars * SPARKS.regionWidth;
+    let alive = 0;
+    let crowd = 0;
+    let free = null;
+    let faded = null;
+    let fadedNear = null;
+    for (let i = 0; i < view.sparks.length; i++) {
+      const spark = view.sparks[i];
+      if (!spark.alive) {
+        free = spark;
+        continue;
+      }
+      alive++;
+      if (!faded || spark.age > faded.age) faded = spark;
+      if (Math.abs(spark.bar - bar) >= width) continue;
+      crowd++;
+      if (!fadedNear || spark.age > fadedNear.age) fadedNear = spark;
+    }
+    if (!isRegionFull(crowd, alive, sparkRoom(sp, big))) return free;
+    return big ? fadedNear || faded : null;
+  }
+
+  function bearSpark(view, sp, attack, big) {
+    const { bar, channel, db } = attack;
+    const spark = sparkPlace(view, sp, bar, big);
     if (!spark) return;
     if (!sparkSprites) sparkSprites = makeSparkSprites();
     const { x, up, down, barW, mid } = view.geo;
     const scale = view.sparkScale;
     const out = channel === 0 ? -1 : 1; // left channel: up, right channel: down
-    const height = Math.min(1, sp.smooth[channel][bar]) * SPAN * (channel === 0 ? up[bar] : down[bar]);
+    const height = Math.min(1, attack.height) * SPAN * (channel === 0 ? up[bar] : down[bar]);
     spark.alive = true;
-    spark.sprite = oneOf(sparkSprites);
-    spark.size = (SPARKS.sizePx[0] + (SPARKS.sizePx[1] - SPARKS.sizePx[0]) * Math.random()) * scale;
+    spark.sprite = oneOf(Math.random() < SPARKS.starChance ? sparkSprites.stars : sparkSprites.dots);
+    spark.size = between(SPARKS.sizePx) * SPARKS.sizeScale * scale;
     spark.x = x[bar] + barW / 2;
     spark.y = mid + out * height;
     // Never pushed past the edge of the canvas: with little room above a tall bar it just travels less
@@ -1521,10 +1882,10 @@ window.TecnoAudio = (() => {
     spark.phase = Math.random() * 2 * Math.PI;
     spark.bar = bar;
     spark.channel = channel;
-    spark.level = sp.smooth[channel][bar];
+    spark.level = attack.height;
   }
 
-  // Moves and fades the sparks of one canvas, then adds the one of this frame's attack
+  // Moves and fades the sparks of one canvas, then adds the ones of this frame's attacks
   function stepSparks(view, sp, dt) {
     const keep = Math.exp(-SPARKS.drag * dt);
     const path = (1 - keep) / SPARKS.drag; // exact distance under drag, at any frame rate
@@ -1544,7 +1905,8 @@ window.TecnoAudio = (() => {
       spark.vx *= keep;
       spark.vy *= keep;
     }
-    if (sp.attack.bar >= 0) bearSpark(view, sp);
+    for (let n = 0; n < sp.bigCount; n++) bearSpark(view, sp, sp.big[n], true);
+    for (let n = 0; n < sp.attackCount; n++) bearSpark(view, sp, sp.attacks[n], false);
   }
 
   function drawSparks({ c2d, sparks }) {
@@ -1554,6 +1916,63 @@ window.TecnoAudio = (() => {
       const size = spark.size * (1 - SPARKS.shrink * spark.age);
       c2d.globalAlpha = SPARKS.alpha * Math.pow(1 - spark.age, SPARKS.fadeCurve);
       c2d.drawImage(spark.sprite, spark.x - size / 2, spark.y - size / 2, size, size);
+    }
+    c2d.globalAlpha = 1;
+  }
+
+  // ---- stars behind the bars of the fullscreen view (parameters: STARS, at the top of this file)
+
+  // Fixed pool, made the first time the visualizer opens and kept: every opening goes on where the last one stopped.
+  // x and y are parts of the width and height, so a resize or a turn keeps the sky.
+  let stars = null;
+  function createStars() {
+    const { max, layers, twinkleS } = STARS;
+    const list = () => new Float32Array(max);
+    const sky = { x: list(), y: list(), radius: list(), alpha: list(), speed: list(), phase: list(), rate: list(), time: 0 };
+    for (let i = 0; i < max; i++) {
+      // Golden ratio steps: whatever the number of stars in use, each layer gets its share
+      let at = (i * 0.618034) % 1;
+      let n = 0;
+      while (n < layers.length - 1 && at >= layers[n].share) at -= layers[n++].share;
+      const layer = layers[n];
+      sky.x[i] = Math.random();
+      sky.y[i] = Math.random();
+      sky.radius[i] = between(layer.radiusPx);
+      sky.alpha[i] = between(layer.alpha);
+      sky.speed[i] = layer.speedPx;
+      sky.phase[i] = Math.random() * 2 * Math.PI;
+      sky.rate[i] = (2 * Math.PI) / between(twinkleS);
+    }
+    return sky;
+  }
+
+  const starCount = ({ canvas, dpr }) => Math.min(STARS.max, Math.round((canvas.width * canvas.height * STARS.perMegaPx) / (dpr * dpr * 1e6)));
+
+  function stepStars(view, dt) {
+    const { x, speed } = stars;
+    const step = (dt * view.dpr) / view.canvas.width;
+    stars.time += dt;
+    for (let i = starCount(view) - 1; i >= 0; i--) {
+      x[i] += speed[i] * step;
+      if (x[i] >= 1) x[i] -= 1;
+    }
+  }
+
+  function drawStars(view) {
+    const { c2d, canvas, dpr } = view;
+    const { x, y, radius, alpha, phase, rate, time } = stars;
+    const { tones, twinkle } = STARS;
+    const count = starCount(view);
+    for (let tone = 0; tone < tones.length; tone++) {
+      c2d.fillStyle = tones[tone];
+      for (let i = tone; i < count; i += tones.length) {
+        const r = radius[i] * dpr;
+        c2d.globalAlpha = alpha[i] * (1 - twinkle * (0.5 + 0.5 * Math.sin(phase[i] + rate[i] * time)));
+        c2d.beginPath();
+        // One radius of room at both ends, so a star slides out and in instead of blinking
+        c2d.arc(x[i] * (canvas.width + 2 * r) - r, y[i] * canvas.height, r, 0, 2 * Math.PI);
+        c2d.fill();
+      }
     }
     c2d.globalAlpha = 1;
   }
@@ -1581,11 +2000,12 @@ window.TecnoAudio = (() => {
     const { c2d, canvas, geo } = view;
     if (!geo) return;
     const mine = session && session.deckId === view.deckId ? session : null;
-    const live = view.deckId === vizDeck ? spectra.get(view.bars) : null;
+    const live = view.deckId === vizDeck ? spectra.get(view.key) : null;
     const { x, up, down, barW, mid, minH, round } = geo;
     const fills = viewGradients(view, mine && mine.playing ? "playing" : mine ? "loading" : "idle");
 
     c2d.clearRect(0, 0, canvas.width, canvas.height);
+    if (view.full) drawStars(view);
     if (view.line) {
       c2d.fillStyle = view.line.fill;
       c2d.fillRect(0, view.line.y, canvas.width, view.line.height);
@@ -1628,9 +2048,15 @@ window.TecnoAudio = (() => {
     for (const v of views) if (v.deckId !== vizDeck) drawView(v);
   }
 
+  let lastTickMs = 0; // previous animation frame, drawn or not
+
   function frame(ms) {
     frameId = 0;
     if (!canAnimate()) return;
+    const gap = ms - lastTickMs;
+    const startedAt = performance.now();
+    lastTickMs = ms;
+    if (!fullscreen && gap > 0 && gap < 100) pace += (gap - pace) * 0.05;
     const playing = Boolean(session && session.playing);
     const calm = Boolean(reduceMotion && reduceMotion.matches);
     // Reduced motion: four quiet updates per second instead of a full-rate animation
@@ -1644,16 +2070,22 @@ window.TecnoAudio = (() => {
       for (let i = 0; i < views.length; i++) {
         const view = views[i];
         if (!isDrawn(view)) continue;
-        let sp = spectra.get(view.bars);
-        if (!sp) spectra.set(view.bars, (sp = createSpectrum(view.bars, vizDeck)));
+        let sp = spectra.get(view.key);
+        if (!sp) spectra.set(view.key, (sp = createSpectrum(view.bars, vizDeck, Boolean(view.full && view.tier.barPx))));
         if (sp.stamp !== frameNo) {
           const fresh = paused || sp.stamp !== frameNo - 1;
           sp.stamp = frameNo;
           updateSpectrum(sp, dt, !calm);
-          if (!calm) detectAttack(sp, dt, fresh);
+          if (!calm) {
+            takeSparkRegions(sp, view.key);
+            detectAttacks(sp, dt, fresh);
+          }
         }
         if (calm) clearSparks(view); // reduced motion: no sparks at all
-        else stepSparks(view, sp, dt);
+        else {
+          stepSparks(view, sp, dt);
+          if (view.full) stepStars(view, dt);
+        }
         moving = moving || sp.moving;
         drawView(view);
       }
@@ -1666,15 +2098,18 @@ window.TecnoAudio = (() => {
         return;
       }
     }
+    if (fullscreen && fullscreen.view.probe && playing && !calm) probeFrame(fullscreen.view, gap, performance.now() - startedAt);
     if (playing ? ctx.state === "running" : true) frameId = requestAnimationFrame(frame);
   }
 
   // ---------------------------------------------------------------- fullscreen visualizer
   // One overlay with one canvas, which is just another view of the FFT engine above. It opens from the FFT of the
   // deck that plays and closes with a click or tap, Escape or the browser's Back. The music never notices.
+  // The overlay fills the visible page. The browser's own fullscreen is not used on purpose: it shows a message on how
+  // to leave it, which a page cannot hide (Alexandre, 31/12/2026).
 
   let overlay = null; // made on first use, in the page only while open
-  let fullscreen = null; // { view, deckId, top, scrollX, scrollY, width, openedAt, native } while open
+  let fullscreen = null; // { view, deckId, top, scrollX, scrollY, width, openedAt, turn, portrait } while open
   let leavingHistory = false; // our own history.back() is still on its way
 
   function openFullscreen(deckId, top) {
@@ -1693,14 +2128,16 @@ window.TecnoAudio = (() => {
         if (fullscreen && performance.now() - fullscreen.openedAt > 350) closeFullscreen();
       });
     }
+    if (!stars) stars = createStars();
     const canvas = overlay.firstChild;
     const view = {
       canvas, c2d: canvas.getContext("2d"), deckId, full: true, onScreen: true, bars: 0, geo: null, gradients: {},
-      sparks: createSparks(), sparkScale: 1
+      sparks: createSparks(), sparkScale: 1, tier: null, probe: null, steppedDown: false, dpr: 1
     };
     const root = document.documentElement;
     fullscreen = {
-      view, deckId, top, scrollX: window.scrollX, scrollY: window.scrollY, width: window.innerWidth, openedAt: performance.now(), native: false
+      view, deckId, top, scrollX: window.scrollX, scrollY: window.scrollY, width: window.innerWidth, openedAt: performance.now(),
+      turn: { angle: 0, next: 0, timer: 0, motion: null }, portrait: false
     };
     // Same room for the page while its scrollbar is gone, so nothing reflows behind the overlay
     root.style.paddingRight = `${Math.max(0, window.innerWidth - root.clientWidth)}px`;
@@ -1714,39 +2151,20 @@ window.TecnoAudio = (() => {
     if (viewRO) {
       try { viewRO.observe(canvas, { box: "device-pixel-content-box" }); } catch { viewRO.observe(canvas); }
     }
-    measureView(view);
+    measureFullscreen();
 
     window.addEventListener("keydown", onFullscreenKey, true);
     window.addEventListener("resize", measureFullscreen);
     window.addEventListener("orientationchange", measureFullscreen);
     if (window.visualViewport) window.visualViewport.addEventListener("resize", measureFullscreen);
-    document.addEventListener("fullscreenchange", onNativeFullscreen);
 
     // Back closes the visualizer instead of leaving the page
     history.pushState({ ...history.state, fftFullscreen: true }, "");
-    enterNativeFullscreen();
+    startTilt(); // iOS only asks for the sensor straight from the tap
     wakeVisualizers();
   }
 
-  // Desktop only: on phones the overlay already fills the screen, and the Back gesture must reach the history entry
-  async function enterNativeFullscreen() {
-    const desktop = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (!desktop || !overlay.requestFullscreen) return;
-    try {
-      await overlay.requestFullscreen();
-      if (!fullscreen) leaveNativeFullscreen(); // closed while the browser was still entering
-    } catch {} // refused: the overlay alone is enough
-  }
-
-  function leaveNativeFullscreen() {
-    if (overlay && document.fullscreenElement === overlay) document.exitFullscreen().catch(() => {});
-  }
-
-  function onNativeFullscreen() {
-    if (!fullscreen) return;
-    if (document.fullscreenElement === overlay) fullscreen.native = true;
-    else if (fullscreen.native) closeFullscreen(); // Escape: the browser may keep the key for itself
-  }
+  const hasMouse = () => Boolean(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
 
   function onFullscreenKey(event) {
     if (event.key === "Escape") {
@@ -1757,7 +2175,115 @@ window.TecnoAudio = (() => {
   }
 
   function measureFullscreen() {
-    if (fullscreen) measureView(fullscreen.view);
+    if (!fullscreen) return;
+    placeCanvas();
+    measureView(fullscreen.view);
+  }
+
+  // ---- turning the canvas (parameters: FFT_TURN, at the top of this file)
+
+  // Centered on the screen, turned by `angle`. The same steps in every call, so the browser can animate between two.
+  const turned = (box, w, h, angle, scale) =>
+    `translate(${box.width / 2}px, ${box.height / 2}px) rotate(${angle}deg) scale(${scale}) translate(${-w / 2}px, ${-h / 2}px)`;
+
+  // Lays the canvas out for the current screen and turn. Only the transform turns it: its own width stays the long
+  // side, which is what measureView reads (clientWidth and ResizeObserver ignore transforms).
+  function placeCanvas(before = null) {
+    const { view, turn } = fullscreen;
+    const box = overlay.getBoundingClientRect();
+    fullscreen.portrait = box.height > box.width;
+    if (!fullscreen.portrait) { // the browser has turned the page: never turn twice
+      clearTimeout(turn.timer);
+      turn.angle = turn.next = 0;
+    }
+    if (turn.motion) turn.motion.cancel();
+    turn.motion = null;
+    const { style } = view.canvas;
+    const w = turn.angle ? box.height : box.width;
+    const h = turn.angle ? box.width : box.height;
+    const end = turned(box, w, h, turn.angle, 1);
+    style.width = turn.angle ? `${w}px` : "";
+    style.height = turn.angle ? `${h}px` : "";
+    style.transformOrigin = turn.angle ? "0 0" : "";
+    style.transform = turn.angle ? end : "";
+    if (before === null || before === turn.angle || !view.canvas.animate || (reduceMotion && reduceMotion.matches)) return;
+    const start = turned(box, w, h, before, Math.min(w, h) / Math.max(w, h)); // small enough to fit while across
+    turn.motion = view.canvas.animate(
+      [{ transform: start, transformOrigin: "0 0" }, { transform: end, transformOrigin: "0 0" }],
+      { duration: FFT_TURN.turnMs, easing: FFT_TURN.easing }
+    );
+  }
+
+  // Which way is up, from the tilt sensor. Its angles mean the same on Android and iOS, unlike the acceleration,
+  // whose sign is reversed on iOS.
+  function onTilt({ beta, gamma }) {
+    if (!fullscreen || beta === null || gamma === null || beta === undefined || gamma === undefined) return;
+    const b = (beta * Math.PI) / 180;
+    const g = (gamma * Math.PI) / 180;
+    const right = -Math.cos(b) * Math.sin(g); // how much the right side of the device points up...
+    const top = Math.sin(b); // ...and its top side
+    fullscreen.turn.oriented = true;
+    applyTilt(right, top);
+  }
+
+  // Gravity, only while the tilt sensor gives nothing
+  function onMotion({ accelerationIncludingGravity: a }) {
+    if (!fullscreen || fullscreen.turn.oriented || !a || a.x == null || a.y == null) return;
+    const size = Math.hypot(a.x, a.y, a.z || 0);
+    if (size < 3) return; // free fall, or no reading yet
+    const apple = /iP(hone|ad|od)/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const sign = apple ? -1 : 1; // iOS reports the opposite direction
+    applyTilt(sign * a.x / size, sign * a.y / size);
+  }
+
+  function applyTilt(right, top) {
+    const { turn } = fullscreen;
+    let next = turn.angle;
+    if (!fullscreen.portrait) next = 0;
+    else if (Math.hypot(right, top) >= FFT_TURN.minTilt) {
+      const { orientation } = window.screen;
+      const page = orientation ? orientation.angle : window.orientation || 0; // what the browser has already turned
+      const angle = mod((Math.atan2(right, top) * 180) / Math.PI - page + 180, 360) - 180;
+      if (Math.abs(angle) <= FFT_TURN.uprightDeg) next = 0;
+      else if (Math.abs(Math.abs(angle) - 90) <= FFT_TURN.sidewaysDeg) next = angle > 0 ? 90 : -90;
+    }
+    if (next === turn.next) return;
+    turn.next = next;
+    clearTimeout(turn.timer);
+    if (next !== turn.angle) turn.timer = setTimeout(turnCanvas, FFT_TURN.holdMs);
+  }
+
+  function turnCanvas() {
+    if (!fullscreen) return;
+    const { turn, view } = fullscreen;
+    const before = turn.angle;
+    turn.angle = turn.next;
+    placeCanvas(before);
+    measureView(view);
+  }
+
+  // Listens to the tilt sensor while the visualizer is open. Refused or missing: there is just no turning.
+  function startTilt() {
+    const Tilt = window.DeviceOrientationEvent;
+    if (!Tilt || hasMouse()) return;
+    const opened = fullscreen;
+    const listen = () => {
+      if (fullscreen !== opened) return;
+      window.addEventListener("deviceorientation", onTilt);
+      window.addEventListener("devicemotion", onMotion);
+    };
+    if (typeof Tilt.requestPermission !== "function") return listen();
+    try {
+      Tilt.requestPermission().then((answer) => { if (answer === "granted") listen(); }).catch(() => {});
+    } catch {}
+  }
+
+  function stopTilt({ view, turn }) {
+    window.removeEventListener("deviceorientation", onTilt);
+    window.removeEventListener("devicemotion", onMotion);
+    clearTimeout(turn.timer);
+    if (turn.motion) turn.motion.cancel();
+    view.canvas.removeAttribute("style"); // the same canvas opens again next time
   }
 
   function onPopState() {
@@ -1768,17 +2294,16 @@ window.TecnoAudio = (() => {
   function closeFullscreen(fromHistory = false) {
     if (!fullscreen) return;
     const { view, deckId, top, scrollX, scrollY, width } = fullscreen;
+    stopTilt(fullscreen);
     fullscreen = null;
     window.removeEventListener("keydown", onFullscreenKey, true);
     window.removeEventListener("resize", measureFullscreen);
     window.removeEventListener("orientationchange", measureFullscreen);
     if (window.visualViewport) window.visualViewport.removeEventListener("resize", measureFullscreen);
-    document.removeEventListener("fullscreenchange", onNativeFullscreen);
 
-    leaveNativeFullscreen();
     if (viewRO) viewRO.unobserve(view.canvas);
     views.splice(views.indexOf(view), 1);
-    if (!views.some((v) => v.bars === view.bars)) spectra.delete(view.bars);
+    dropSpectrum(view.key);
     overlay.remove();
     view.canvas.width = view.canvas.height = 0; // gives the big bitmap back
 
