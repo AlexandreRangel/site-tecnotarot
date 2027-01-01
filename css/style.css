@@ -7379,3 +7379,46 @@ html.fft-fullscreen-open body {
   background: rgba(42, 33, 96, 0.9);
   border-color: var(--gold);
 }
+
+
+/* Only the download info circles shrink by 10%; the "i" glyph and tap area stay unchanged. */
+.dl-info-btn svg > circle:first-child {
+  r: 8.37px;
+}
+.dl-info-btn {
+  isolation: isolate;
+}
+.dl-info-btn,
+.dl-card:hover .dl-info-btn,
+.dl-card--tip-open .dl-info-btn,
+.dl-info-btn.is-open,
+.dl-info-btn:hover,
+.dl-info-btn:focus,
+.dl-info-btn:focus-visible,
+.dl-info-btn:active,
+.dl-info-btn[aria-expanded="true"] {
+  background: transparent;
+}
+.dl-info-btn::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(42, 33, 96, 0.92), rgba(18, 14, 48, 0.88));
+  transition: background-color 0.18s ease;
+}
+.dl-card:hover .dl-info-btn::before,
+.dl-card--tip-open .dl-info-btn::before,
+.dl-info-btn.is-open::before,
+.dl-info-btn:hover::before,
+.dl-info-btn:focus::before,
+.dl-info-btn:focus-visible::before,
+.dl-info-btn:active::before,
+.dl-info-btn[aria-expanded="true"]::before {
+  background: #30265f;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dl-info-btn::before { transition: none; }
+}
