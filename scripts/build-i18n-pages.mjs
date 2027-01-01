@@ -331,7 +331,7 @@ function renderForLang(lang) {
       if (!/\bdata-platform="android"/.test(open)) return block;
       // MYS-122: the Russian Android / RuStore badge has its own instant. MYS-143: it also needs the store "released".
       let nextOpen = open.replace(/\s+data-release-(at|href)="[^"]*"/g, "").replace(/\s+data-status="[^"]*"/, "");
-      nextOpen = nextOpen.replace(/>$/, ' data-store="rustore" data-release-at="2026-12-31T21:00:00Z" data-release-href="https://www.rustore.ru/catalog/app/org.quasecinema.tarot" data-status="coming-soon">');
+      nextOpen = nextOpen.replace(/>$/, ' data-store="rustore" data-release-at="2026-12-31T21:00:00Z" data-release-href="https://www.rustore.ru/catalog/app/org.quasecinema.tarot" data-status="' + (isOpen("android") ? "available-now" : "coming-soon") + '">');
       return (nextOpen + block.slice(open.length)).replace(
         /<span class="dl-store">[^<]*<\/span>/, '<span class="dl-store">RuStore</span>'
       );

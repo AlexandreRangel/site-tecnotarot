@@ -175,7 +175,7 @@ function assertOthersComingSoon(site, code) {
     // MYS-140: the Worker reports only macOS as released here, so nothing else opens.
     const ios = platform === "ios";
     assert.deepEqual(site.state(platform),
-      { href: "#waitlist", status: ios ? null : "coming-soon", label: ios ? hero.comingJanuary2027 : hero.releaseJanuary1, styled: false, sparkles: [] }, `${code} ${platform}`);
+      { href: "#waitlist", status: "coming-soon", label: ios ? hero.comingJanuary2027 : hero.releaseJanuary1, styled: false, sparkles: [] }, `${code} ${platform}`);
   }
 }
 
@@ -450,7 +450,7 @@ test("MYS-153: the static badges of all 32 pages already show their post-launch 
     for (const b of badges(code)) {
       const platform = b.dataset.platform;
       const open = shipped(code, platform);
-      assert.equal(b.getAttribute("data-status"), platform === "ios" ? null : open ? "available-now" : "coming-soon", `${code} ${platform}`);
+      assert.equal(b.getAttribute("data-status"), open ? "available-now" : "coming-soon", `${code} ${platform}`);
       assert.equal(b.status.textContent, open ? "" : hero.comingJanuary2027, `${code} ${platform}`);
       assert.equal(b.status.getAttribute("data-i18n"), open ? null : "hero.comingJanuary2027", `${code} ${platform}`);
       assert.equal(b.status.classList.contains("is-available-now"), open, `${code} ${platform}`);
@@ -492,4 +492,14 @@ test("MYS-153: the /ru/ RuStore badge stays closed while the Worker holds it", a
     await site.start();
     assert.deepEqual(site.state("android"), locked("Скоро!"));
   }
+});
+
+test("MYS-157: the bubbles are Android, iOS, macOS, Windows in DOM order, styled by data-status only", () => {
+  for (const { code } of languages) {
+    assert.deepEqual(badges(code).map((b) => b.dataset.platform), ["android", "ios", "macos", "windows"], code);
+  }
+  const css = read("css/style.css");
+  assert.match(css, /\.dl-platform\[data-status="available-now"\] \{\s*border-color: var\(--gold\);\s*box-shadow: inset 0 0 0 1px var\(--gold\);/);
+  assert.match(css, /\.dl-platform\[data-status="coming-soon"\] \{/);
+  assert.doesNotMatch(css, /\.(dl-card|dl-platform)[^{}]*\{[^}]*[\s;{](order|grid-area|grid-row|grid-column|direction)\s*:/);
 });

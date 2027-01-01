@@ -110,7 +110,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20270101-mys152">
+  <link rel="stylesheet" href="/css/style.css?v=20270101-mys157">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -484,8 +484,16 @@
             <div class="dl-panel" id="downloads">
               <p class="dl-panel-head" id="dl-panel-title"><span data-i18n="hero.dlPanelTitleLaunched">アプリのダウンロード</span></p>
               <div class="dl-grid" role="group" aria-labelledby="dl-panel-title">
+                <div class="dl-card" data-platform="android">
+                  <a class="dl-platform" href="#waitlist" data-open-waitlist data-platform="android" data-release-href="https://play.google.com/store/apps/details?id=org.quasecinema.tarot" data-status="available-now" aria-describedby="app-coming-note">
+                    <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7.6 6.2 6.1 3.7M16.4 6.2l1.5-2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M5.2 12.2a6.8 6.8 0 0 1 13.6 0v1H5.2z" fill="currentColor"/><rect x="5.2" y="13.8" width="13.6" height="6.2" rx="1.2" fill="currentColor"/><path d="M2.9 12.6v5.2M21.1 12.6v5.2M9 20v2.2M15 20v2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9.4" cy="9.6" r=".8" fill="#120e30"/><circle cx="14.6" cy="9.6" r=".8" fill="#120e30"/></svg></span>
+                    <span class="dl-tx"><span class="dl-name">Android</span><span class="dl-store">Google Play</span><span class="dl-status is-available-now"></span></span>
+                  </a>
+                  <button type="button" class="dl-info-btn" data-i18n-aria="hero.dlTip_androidInfo" aria-label="Android版のダウンロードについて詳しく見る" aria-expanded="false" aria-controls="dl-tip-android" aria-describedby="dl-tip-android"><svg class="dl-info-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9.3" fill="rgba(255,193,77,0.09)" stroke="currentColor" stroke-width="1.15"/><circle cx="10" cy="6" r="1.1" fill="currentColor"/><path d="M10 9.2v5.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+                  <span class="dl-tooltip" id="dl-tip-android" role="tooltip" data-i18n="hero.dlTip_android" hidden>Google PlayからAndroidに公式インストールできます。</span>
+                </div>
                 <div class="dl-card" data-platform="ios">
-                  <a class="dl-platform" href="#waitlist" data-open-waitlist data-platform="ios" aria-describedby="app-coming-note">
+                  <a class="dl-platform" href="#waitlist" data-open-waitlist data-platform="ios" data-status="coming-soon" aria-describedby="app-coming-note">
                     <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="1.8" width="11" height="20.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 4.4h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="19.6" r=".75" fill="currentColor"/></svg></span>
                     <span class="dl-tx"><span class="dl-name">iOS</span><span class="dl-store">App Store</span><span class="dl-status" data-i18n="hero.comingJanuary2027">近日公開！</span></span>
                   </a>
@@ -496,14 +504,6 @@
                        <span class="dl-store">Aptoide Store</span>
                        <span class="dl-tooltip" id="dl-tip-ios" role="tooltip" data-i18n="_disabled_ios_aptoide.dlTip_ios" hidden>Apple App Storeでは提供されていないため、iOSアプリはAptoide Storeでご利用いただけます（欧州連合、日本、ブラジル）。</span>
                   -->
-                </div>
-                <div class="dl-card" data-platform="android">
-                  <a class="dl-platform" href="#waitlist" data-open-waitlist data-platform="android" data-release-href="https://play.google.com/store/apps/details?id=org.quasecinema.tarot" data-status="available-now" aria-describedby="app-coming-note">
-                    <span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7.6 6.2 6.1 3.7M16.4 6.2l1.5-2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M5.2 12.2a6.8 6.8 0 0 1 13.6 0v1H5.2z" fill="currentColor"/><rect x="5.2" y="13.8" width="13.6" height="6.2" rx="1.2" fill="currentColor"/><path d="M2.9 12.6v5.2M21.1 12.6v5.2M9 20v2.2M15 20v2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9.4" cy="9.6" r=".8" fill="#120e30"/><circle cx="14.6" cy="9.6" r=".8" fill="#120e30"/></svg></span>
-                    <span class="dl-tx"><span class="dl-name">Android</span><span class="dl-store">Google Play</span><span class="dl-status is-available-now"></span></span>
-                  </a>
-                  <button type="button" class="dl-info-btn" data-i18n-aria="hero.dlTip_androidInfo" aria-label="Android版のダウンロードについて詳しく見る" aria-expanded="false" aria-controls="dl-tip-android" aria-describedby="dl-tip-android"><svg class="dl-info-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9.3" fill="rgba(255,193,77,0.09)" stroke="currentColor" stroke-width="1.15"/><circle cx="10" cy="6" r="1.1" fill="currentColor"/><path d="M10 9.2v5.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-                  <span class="dl-tooltip" id="dl-tip-android" role="tooltip" data-i18n="hero.dlTip_android" hidden>Google PlayからAndroidに公式インストールできます。</span>
                 </div>
                 <div class="dl-card" data-platform="macos">
                   <a class="dl-platform" href="#waitlist" data-open-waitlist data-platform="macos" data-release-href="https://downloads.tecnotarot.com/macos" data-status="available-now" aria-describedby="app-coming-note">

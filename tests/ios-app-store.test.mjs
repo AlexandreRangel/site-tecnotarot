@@ -265,7 +265,7 @@ test("iOS stays coming soon with the waitlist at and after 2027-01-01T03:00:00Z 
       site.emit(site.doc, "click", { target: null });
       await flush();
       assert.deepEqual(site.state("ios"), {
-        href: "#waitlist", status: null, label: comingSoon(code), styled: false, sparkles: [],
+        href: "#waitlist", status: "coming-soon", label: comingSoon(code), styled: false, sparkles: [],
       }, code + " " + now);
       const ios = site.badge("ios");
       assert.ok(ios.hasAttribute("data-open-waitlist"), code);

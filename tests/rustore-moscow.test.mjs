@@ -160,7 +160,7 @@ const macOpen = (code) => ({ href: MACOS, waitlist: false, target: null, rel: nu
 
 function assertLockedSite(site, code) {
   for (const platform of ["ios", "android", "windows"]) {
-    assert.deepEqual(site.state(platform), platform === "ios" ? lockedBadge(dict(code).hero.comingJanuary2027, null) : lockedBadge(dict(code).hero.releaseJanuary1, "coming-soon"), `${code} ${platform}`);
+    assert.deepEqual(site.state(platform), platform === "ios" ? lockedBadge(dict(code).hero.comingJanuary2027, "coming-soon") : lockedBadge(dict(code).hero.releaseJanuary1, "coming-soon"), `${code} ${platform}`);
   }
   assert.deepEqual(site.state("macos"), macLocked(code), `${code} macos`);
   assert.equal(site.cta.getAttribute("href"), "#waitlist", code);
@@ -196,7 +196,7 @@ test("/ru/ at 2026-12-31T21:00:00Z: Android / RuStore opens with the RuStore lin
   assert.deepEqual(site.state("android"), ruStoreOpen());
   assert.equal(dict("ru").hero.availableNow, "Уже доступно!");
   assert.equal(site.click(site.badge("android")), RUSTORE);
-  assert.deepEqual(site.state("ios"), lockedBadge(dict("ru").hero.comingJanuary2027, null));
+  assert.deepEqual(site.state("ios"), lockedBadge(dict("ru").hero.comingJanuary2027, "coming-soon"));
   assert.deepEqual(site.state("windows"), lockedBadge(dict("ru").hero.releaseJanuary1, "coming-soon"));
   assert.deepEqual(site.state("macos"), macLocked("ru"));
   assert.equal(site.click(site.badge("macos")), "#waitlist");

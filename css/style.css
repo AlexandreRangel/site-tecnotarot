@@ -7354,3 +7354,28 @@ html.fft-fullscreen-open,
 html.fft-fullscreen-open body {
   overflow: hidden;
 }
+
+/* MYS-157: released download bubbles get a solid 2px yellow line (1px border + 1px inset shadow, so the size
+   never changes); bubbles not released yet are half ghosted. Both follow data-status, never the link. */
+.dl-platform[data-status="available-now"] {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+.dl-platform[data-status="coming-soon"] {
+  color: #aeacba;
+  background: rgba(18, 14, 48, 0.4);
+  border-color: rgba(174, 172, 186, 0.34);
+}
+.dl-platform[data-status="coming-soon"] .dl-store,
+.dl-platform[data-status="coming-soon"] .dl-status {
+  color: #9f9dac;
+}
+.dl-platform[data-status="coming-soon"] .dl-ico {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.dl-platform[data-status="coming-soon"]:hover {
+  color: var(--gold);
+  background: rgba(42, 33, 96, 0.9);
+  border-color: var(--gold);
+}
