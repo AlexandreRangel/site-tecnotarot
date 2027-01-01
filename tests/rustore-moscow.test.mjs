@@ -154,9 +154,9 @@ async function load({ now, code = "en", states = { rustore: "released", macos: "
 }
 
 const lockedBadge = (label, status) => ({ href: "#waitlist", waitlist: true, target: null, rel: null, status, label, styled: false, sparkles: [] });
-const ruStoreOpen = () => ({ href: RUSTORE, waitlist: false, target: "_blank", rel: "noopener", status: "available-now", label: dict("ru").hero.availableNow, styled: true, sparkles: [9] });
+const ruStoreOpen = () => ({ href: RUSTORE, waitlist: false, target: "_blank", rel: "noopener", status: "available-now", label: "", styled: true, sparkles: [9] });
 const macLocked = (code) => lockedBadge(dict(code).hero.releaseJanuary1, "coming-soon");
-const macOpen = (code) => ({ href: MACOS, waitlist: false, target: null, rel: null, status: "available-now", label: dict(code).hero.availableNow, styled: true, sparkles: [9] });
+const macOpen = (code) => ({ href: MACOS, waitlist: false, target: null, rel: null, status: "available-now", label: "", styled: true, sparkles: [9] });
 
 function assertLockedSite(site, code) {
   for (const platform of ["ios", "android", "windows"]) {

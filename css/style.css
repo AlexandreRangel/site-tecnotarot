@@ -5796,6 +5796,21 @@ html[dir="rtl"] .presskit-lang-select,
     animation-direction: normal, reverse;
   }
 }
+/* MYS-152: open download badges have no status line; the existing sparkles surround the platform and store names. */
+.dl-platform[data-status="available-now"] .dl-tx {
+  position: relative;
+}
+.dl-platform .dl-tx > .dl-status.is-available-now {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  animation: none;
+  background: none;
+}
 .dl-sparkles {
   position: absolute;
   inset: 0;

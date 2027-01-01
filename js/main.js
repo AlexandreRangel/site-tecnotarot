@@ -216,12 +216,20 @@ function pendingDownloadKey(btn) {
   return "hero.comingSoon";
 }
 
+// MYS-152 (Alexandre 01/01/2027): an open badge shows no status text; its empty label only anchors the sparkles.
+function clearAvailableLabel(label) {
+  label.classList.toggle("is-available-now", true);
+  label.removeAttribute("data-i18n");
+  if (label.textContent !== "") label.textContent = "";
+}
+
 // A badge with a release link turns "available-now" when it is released (isReleased): status, label and style together.
 function setReleaseStatus(btn, available) {
   const status = available ? "available-now" : "coming-soon";
   if (btn.getAttribute("data-status") !== status) btn.setAttribute("data-status", status);
   const label = btn.querySelector(".dl-status");
-  const key = available ? "hero.availableNow" : pendingDownloadKey(btn);
+  if (label && available) { clearAvailableLabel(label); return; }
+  const key = pendingDownloadKey(btn);
   // Until the dictionary loads, keep the pre-rendered label; "tecnotarot:langchange" runs this again.
   if (!label || !window.TecnoI18n || launchTranslation(key) === null || launchTranslation(key) === key) return;
   label.classList.toggle("is-available-now", available);
@@ -588,12 +596,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         const status = btn.querySelector(".dl-status");
         if (!status) return;
         const available = btn.dataset.status === "available-now";
-        const key = available ? "hero.availableNow" : pendingDownloadKey(btn);
-        const fallback = available ? "Available Now!" : key === "hero.comingSoon" ? "Coming soon" : "Coming soon!";
-        const value = tr(key, fallback);
-        status.classList.toggle("is-available-now", available);
-        status.setAttribute("data-i18n", key);
-        if (status.textContent !== value) status.textContent = value;
+        if (available) {
+          clearAvailableLabel(status);
+        } else {
+          const key = pendingDownloadKey(btn);
+          const fallback = key === "hero.comingSoon" ? "Coming soon" : "Coming soon!";
+          const value = tr(key, fallback);
+          status.classList.toggle("is-available-now", false);
+          status.setAttribute("data-i18n", key);
+          if (status.textContent !== value) status.textContent = value;
+        }
         decorateDownloadStatus(status);
       });
     };

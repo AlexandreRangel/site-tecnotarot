@@ -277,10 +277,10 @@ function renderForLang(lang) {
     const platform = (open.match(/\bdata-platform="([^"]+)"/) || [])[1];
     const january1 = ["android", "macos", "windows"].includes(platform);
     const pending = january1 ? "hero.releaseJanuary1" : platform === "ios" ? "hero.comingJanuary2027" : "hero.comingSoon";
-    const key = available ? "hero.availableNow" : pending;
-    const cls = available ? "dl-status is-available-now" : "dl-status";
     return block.replace(/<span class="dl-status[^"]*"[^>]*>[^<]*<\/span>/,
-      () => '<span class="' + cls + '" data-i18n="' + key + '">' + escapeHtml(t(key)) + '</span>');
+      () => available
+        ? '<span class="dl-status is-available-now"></span>'
+        : '<span class="dl-status" data-i18n="' + pending + '">' + escapeHtml(t(pending)) + '</span>');
   });
 
   // 6c. Russian pages show RuStore in the static HTML as well.

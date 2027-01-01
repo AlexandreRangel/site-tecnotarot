@@ -114,7 +114,7 @@ async function load({ now, code = "en", dictionaryReady = true, states = { macos
   const setLanguage = async (next) => {
     lang = next;
     ready = true;
-    for (const { status } of buttons) status.textContent = t(status.getAttribute("data-i18n"));
+    for (const { status } of buttons) { const key = status.getAttribute("data-i18n"); if (key) status.textContent = t(key); }
     emit(win, "tecnotarot:langchange");
     await flush();
   };
@@ -204,7 +204,8 @@ test("MYS-143: no launch date is announced in any language, in llms.txt or on th
     assert.equal(chinese[code], dict.decks.chineseRelease, code);
     assert.equal(/RuStore/.test(dict.advantages.comingSoonBanner), code === "ru", code);
     const html = read(code === "en" ? "index.html" : `${code.toLowerCase()}/index.html`).replaceAll("hero.comingJanuary2027", "").replaceAll("hero.releaseJanuary1", "");
-    assert.doesNotMatch(html, /2027/, code);
+    // Asset cache-busting versions are not public launch dates.
+    assert.doesNotMatch(html.replace(/\?v=\d{8}-mys[\w-]+/g, "?v="), /2027/, code);
   }
   assert.doesNotMatch(read("llms.txt"), /2027|January|Thursday/i);
 });
@@ -226,7 +227,7 @@ test("an open page switches macOS link, label, style and sparkles exactly at 03:
     assert.deepEqual(site.state("macos"), locked(JSON.parse(read(`i18n/${code}.json`)).hero.releaseJanuary1), code);
     mock.timers.tick(1);
     await flush();
-    assert.deepEqual(site.state("macos"), launched(AVAILABLE[code]), code);
+    assert.deepEqual(site.state("macos"), launched(""), code);
     assertOthersComingSoon(site, code);
   }
 });
@@ -235,7 +236,7 @@ test("a page loaded at launch shows available now in all 32 languages", async ()
   for (const { code } of languages) {
     const site = await load({ now: LAUNCH, code });
     await site.start();
-    assert.deepEqual(site.state("macos"), launched(AVAILABLE[code]), code);
+    assert.deepEqual(site.state("macos"), launched(""), code);
     assertOthersComingSoon(site, code);
   }
 });
@@ -245,7 +246,7 @@ test("a dictionary that loads after the launch gate still ends with the right la
   // No aqua style on a label that still reads "Em breve".
   assert.equal(site.state("macos").styled, false);
   await site.start();
-  assert.deepEqual(site.state("macos"), launched("Disponível agora!"));
+  assert.deepEqual(site.state("macos"), launched(""));
 });
 
 test("language changes and focus or click checks never duplicate the sparkles", async () => {
@@ -256,7 +257,7 @@ test("language changes and focus or click checks never duplicate the sparkles", 
     site.emit(site.win, "focus");
     site.emit(site.doc, "click", { target: null });
     await flush();
-    assert.deepEqual(site.state("macos"), launched(AVAILABLE[code]), code);
+    assert.deepEqual(site.state("macos"), launched(""), code);
   }
 });
 
@@ -312,7 +313,7 @@ test("download count sparkles use the same 9-colour set; music and daily-draw sp
 /* ---- MYS-140: a store badge opens only after its instant AND when the Worker reports it released ---- */
 
 const PENDING = { android: "pending", windows: "pending", rustore: "pending", ios: "pending", macos: "pending" };
-const open = (href, code = "en") => ({ href, status: "available-now", label: AVAILABLE[code], styled: true, sparkles: [9] });
+const open = (href, code = "en") => ({ href, status: "available-now", label: "", styled: true, sparkles: [9] });
 const waiting = locked("Coming soon!");
 const tick = async (ms) => { mock.timers.tick(ms); await flush(); };
 
@@ -331,7 +332,7 @@ test("released in the Worker before the instant: nothing opens and nothing is as
   assert.deepEqual(site.state("android"), open(PLAY));
   assert.deepEqual(site.state("windows"), open(MICROSOFT));
   assert.equal(site.badge("android").getAttribute("target"), "_blank");
-  assert.deepEqual(site.state("macos"), launched("Available Now!"));
+  assert.deepEqual(site.state("macos"), launched(""));
   assert.equal(site.state("ios").href, "#waitlist");
 });
 
@@ -405,12 +406,12 @@ test("a manual hold closes macOS or an open store badge, and only a release open
   site.worker.states.macos = "pending";
   site.worker.states.windows = "held";
   await tick(60000);
-  assert.deepEqual(site.state("macos"), launched("Available Now!")); // correction 31/12 00:59: macOS opens by the clock unless held
+  assert.deepEqual(site.state("macos"), launched("")); // correction 31/12 00:59: macOS opens by the clock unless held
   assert.deepEqual(site.state("windows"), waiting);
   site.worker.states.macos = "released";
   site.worker.states.windows = "released";
   await tick(60000);
-  assert.deepEqual(site.state("macos"), launched("Available Now!"));
+  assert.deepEqual(site.state("macos"), launched(""));
   assert.deepEqual(site.state("windows"), open(MICROSOFT));
 });
 

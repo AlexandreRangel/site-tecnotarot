@@ -108,7 +108,7 @@ async function load({ now, code = "en", dictionaryReady = true, source = main, s
   const setLanguage = async (next) => {
     lang = next;
     ready = true;
-    for (const { status } of buttons) status.textContent = t(status.getAttribute("data-i18n"));
+    for (const { status } of buttons) { const key = status.getAttribute("data-i18n"); if (key) status.textContent = t(key); }
     emit(win, "tecnotarot:langchange");
     await flush();
   };
