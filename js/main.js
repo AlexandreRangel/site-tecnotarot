@@ -25,6 +25,10 @@ const LANG_LAUNCH_AT = {
 // /home/box/equipe/_shared/tecnotarot-lang-hold.sh release <lang> <platform>. This default only applies
 // until that file answers (or if it fails), so nothing opens early.
 let langHold = { tr: ["android", "windows", "macos", "ios"], ar: ["android", "windows", "macos", "ios"] };
+// MYS-158 (Alexandre, 01/01/2027 17:24): the public download numbers stay hidden until every store counter is
+// receiving data. To show them again, set "showDownloadCounts": true in /launch-hold.json (no rebuild, no
+// cache-bust). Anything else, or no answer, keeps them hidden, so no number ever flashes.
+let showDownloadCounts = false;
 function pageLang() {
   return (document.documentElement.getAttribute("lang") || "").toLowerCase();
 }
@@ -37,6 +41,11 @@ async function fetchLangHold() {
     const res = await window.fetch("/launch-hold.json", { cache: "no-store" });
     const data = res.ok ? await res.json() : null;
     if (data && data.hold && typeof data.hold === "object") langHold = data.hold;
+    const show = data ? data.showDownloadCounts === true : showDownloadCounts;
+    if (show !== showDownloadCounts) {
+      showDownloadCounts = show;
+      window.dispatchEvent(new Event("tecnotarot:downloadcounts"));
+    }
   } catch {
     // keep the last known list
   }
@@ -50,7 +59,7 @@ function pageLaunchAt() {
 
 // Discreet per-platform download counts (downloads only, never sales). Fetched once on load, then
 // just after each turn of the hour (the dashboard syncs at HH:58/HH:59). No short polling.
-function createDownloadCounts({ win, doc, buttons, translate, getLang, addSparkles }) {
+function createDownloadCounts({ win, doc, buttons, translate, getLang, addSparkles, isShown = () => true }) {
   const URL_TOTALS = "https://downloads.tecnotarot.com/api/public-totals";
   const HOUR = 3600000;
   const MARGIN = 5000; // HH:00:05
@@ -100,7 +109,7 @@ function createDownloadCounts({ win, doc, buttons, translate, getLang, addSparkl
     buttons.forEach((btn) => {
       const platform = btn.dataset.platform;
       // Alexandre 31/12 15:40: a badge that is not open (e.g. macOS held until 4508) shows no counter.
-      const open = btn.getAttribute("data-status") === "available-now";
+      const open = isShown() && btn.getAttribute("data-status") === "available-now";
       const n = open && counts && counts.released ? counts.platforms[platform] : 0;
       const label = n > 0 ? format(n) : null;
       let item = items.get(platform);
@@ -181,6 +190,7 @@ function createDownloadCounts({ win, doc, buttons, translate, getLang, addSparkl
     if (doc.visibilityState !== "hidden" && dueAt && Date.now() >= dueAt) refresh();
   });
   win.addEventListener("tecnotarot:langchange", render);
+  win.addEventListener("tecnotarot:downloadcounts", render); // MYS-158: the switch changed on an open page
   if (win.MutationObserver) {
     const statusWatch = new win.MutationObserver(render);
     buttons.forEach((btn) => statusWatch.observe(btn, { attributes: true, attributeFilter: ["data-status"] }));
@@ -851,14 +861,23 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (sparkleView) sparkleView.observe(wrap);
       return wrap;
     };
-    createDownloadCounts({
-      win: window,
-      doc: document,
-      buttons: dlButtons,
-      translate: (key) => tr(key, null),
-      getLang: () => (window.TecnoI18n ? window.TecnoI18n.getLang() : document.documentElement.lang),
-      addSparkles: addCountSparkles,
-    });
+    // MYS-158: they only start once /launch-hold.json says "showDownloadCounts": true.
+    let countsStarted = false;
+    const startDownloadCounts = () => {
+      if (countsStarted || !showDownloadCounts) return;
+      countsStarted = true;
+      createDownloadCounts({
+        win: window,
+        doc: document,
+        buttons: dlButtons,
+        translate: (key) => tr(key, null),
+        getLang: () => (window.TecnoI18n ? window.TecnoI18n.getLang() : document.documentElement.lang),
+        addSparkles: addCountSparkles,
+        isShown: () => showDownloadCounts,
+      });
+    };
+    startDownloadCounts();
+    window.addEventListener("tecnotarot:downloadcounts", startDownloadCounts);
 
     const storeMap = {
       ios: "app_store",
