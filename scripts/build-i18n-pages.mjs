@@ -101,6 +101,12 @@ function normalizeTemplatePaths(html) {
   return out;
 }
 
+// MYS-157 / MYS-153: platforms held per page language. Rebuild after editing launch-hold.json so the static
+// pages agree; js/main.js applies the live file either way.
+const launchHold = JSON.parse(readFileSync(resolve(ROOT, "launch-hold.json"), "utf8")).hold || {};
+// The Worker holds RuStore; set to true (and rebuild) once it is released.
+const RUSTORE_RELEASED = false;
+
 // Build identical reciprocal hreflang block (32 languages + x-default)
 const hreflangLines = [
   ...languages.map((l) => `  <link rel="alternate" hreflang="${l.code}" href="${langPageUrl(l.code)}">`),
@@ -270,18 +276,47 @@ function renderForLang(lang) {
     }
   );
 
-  // 6b. Download status, controlled by data-status on the anchor. MYS-143: both pending keys read "Coming soon!".
+  // 6b. Download badges ship in their post-launch state (MYS-153), so nothing flashes before js/main.js runs:
+  // Android, Windows and macOS open (empty status), except a platform held for the language in launch-hold.json
+  // and the /ru/ RuStore badge, closed while the Worker holds that store. iOS is not published yet.
+  // Links stay on the waitlist: js/main.js opens them after it hears from the Worker.
+  const held = launchHold[lang.code.toLowerCase()] || [];
+  const isOpen = (platform) => ["android", "macos", "windows"].includes(platform) && !held.includes(platform)
+    && !(platform === "android" && lang.code === "ru" && !RUSTORE_RELEASED);
   html = html.replace(/<a\b[^>]*\bclass="dl-platform"[^>]*>[\s\S]*?<\/a>/g, (block) => {
-    const open = block.slice(0, block.indexOf(">") + 1);
-    const available = /\bdata-status="available-now"/.test(open);
+    let open = block.slice(0, block.indexOf(">") + 1);
+    const rest = block.slice(open.length);
     const platform = (open.match(/\bdata-platform="([^"]+)"/) || [])[1];
-    const january1 = ["android", "macos", "windows"].includes(platform);
-    const pending = january1 ? "hero.releaseJanuary1" : platform === "ios" ? "hero.comingJanuary2027" : "hero.comingSoon";
-    return block.replace(/<span class="dl-status[^"]*"[^>]*>[^<]*<\/span>/,
+    const available = isOpen(platform);
+    open = open.replace(/\bdata-status="[^"]*"/, 'data-status="' + (available ? "available-now" : "coming-soon") + '"');
+    const pending = ["android", "macos", "windows", "ios"].includes(platform) ? "hero.comingJanuary2027" : "hero.comingSoon";
+    return open + rest.replace(/<span class="dl-status[^"]*"[^>]*>[^<]*<\/span>/,
       () => available
         ? '<span class="dl-status is-available-now"></span>'
         : '<span class="dl-status" data-i18n="' + pending + '">' + escapeHtml(t(pending)) + '</span>');
   });
+
+  // 6b2. Platform banner, as updatePlatformBanner in js/main.js writes it.
+  const bannerOpen = [];
+  const bannerSoon = [];
+  for (const [platform, name] of [["macos", "Mac"], ["windows", "Windows"], ["android", "Android"], ["ios", "iOS"]]) {
+    const label = platform === "android" && lang.code === "ru" ? "Android (RuStore)" : name;
+    (isOpen(platform) ? bannerOpen : bannerSoon).push(label);
+  }
+  const bannerList = (names) => new Intl.ListFormat(lang.code, { style: "long", type: "conjunction" })
+    .format(lang.code === "ja" ? names.map((n) => n + "版") : names);
+  const bannerParts = bannerOpen.length ? [t("advantages.bannerAvailable").replace("{list}", bannerList(bannerOpen))] : [];
+  if (bannerOpen.length && bannerSoon.length) bannerParts.push(t("advantages.bannerComing").replace("{list}", bannerList(bannerSoon)));
+  html = html.replace(/<a class="coming-banner" id="app-coming-note"[^>]*>[^<]*<\/a>/, () => bannerOpen.length
+    ? '<a class="coming-banner" id="app-coming-note" href="#downloads">' + escapeHtml(bannerParts.join(" ")) + '</a>'
+    : '<a class="coming-banner" id="app-coming-note" href="#waitlist" data-open-waitlist data-i18n="advantages.comingSoonBanner">' + escapeHtml(t("advantages.comingSoonBanner")) + '</a>');
+
+  // 6b3. Panel title, signup title and consent: launched wording once any badge is open.
+  for (const key of ["hero.dlPanelTitle", "waitlist.title", "waitlist.consent"]) {
+    const wanted = bannerOpen.length ? key + "Launched" : key;
+    const re = new RegExp('(<[a-z0-9]+\\b[^>]*\\bdata-i18n=")' + key.replace(".", "\\.") + '(?:Launched)?("[^>]*>)[^<]*', "g");
+    html = html.replace(re, (_m, a, z) => a + wanted + z + escapeHtml(t(wanted)));
+  }
 
   // 6c. Russian pages show RuStore in the static HTML as well.
   if (lang.code === "ru") {

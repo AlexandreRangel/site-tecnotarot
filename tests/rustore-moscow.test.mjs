@@ -80,8 +80,8 @@ function pageParts(code) {
   const html = read(code === "en" ? "index.html" : `${code.toLowerCase()}/index.html`);
   const buttons = (html.match(/<a\b[^>]*\bclass="dl-platform"[^>]*>[\s\S]*?<\/a>/g) || []).map((block) => {
     const button = parseTag(block.slice(0, block.indexOf(">") + 1));
-    const [, cls, key, text] = block.match(/<span class="(dl-status[^"]*)" data-i18n="([^"]+)">([^<]*)<\/span>/);
-    button.status = new Element({ class: cls, "data-i18n": key }, text);
+    const [, cls, key, text] = block.match(/<span class="(dl-status[^"]*)"(?: data-i18n="([^"]+)")?>([^<]*)<\/span>/);
+    button.status = new Element(key ? { class: cls, "data-i18n": key } : { class: cls }, text);
     return button;
   });
   const cta = parseTag(html.match(/<a\b[^>]*\bid="daily-download-cta"[^>]*>/)[0]);

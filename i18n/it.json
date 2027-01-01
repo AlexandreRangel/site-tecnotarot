@@ -50,10 +50,10 @@
     "availableNow": "Disponibile ora!",
     "downloadCount": {
       "one": "{n} download",
-      "two": "{n} download",
-      "few": "{n} download",
-      "many": "{n} download",
-      "other": "{n} download"
+      "two": "{n} downloads",
+      "few": "{n} downloads",
+      "many": "{n} downloads",
+      "other": "{n} downloads"
     },
     "logoPlay": "Riproduci il logo animato di particelle",
     "logoPause": "Metti in pausa il logo animato di particelle"

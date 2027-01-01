@@ -82,8 +82,8 @@ function badges(code) {
     const tag = block.slice(0, block.indexOf(">") + 1);
     const button = new Element(Object.fromEntries(
       [...tag.slice(2, -1).matchAll(/([\w-]+)(?:="([^"]*)")?/g)].map((m) => [m[1], m[2] ?? ""])));
-    const [, cls, key, text] = block.match(/<span class="(dl-status[^"]*)" data-i18n="([^"]+)">([^<]*)<\/span>/);
-    button.status = new Element({ class: cls, "data-i18n": key }, text);
+    const [, cls, key, text] = block.match(/<span class="(dl-status[^"]*)"(?: data-i18n="([^"]+)")?>([^<]*)<\/span>/);
+    button.status = new Element(key ? { class: cls, "data-i18n": key } : { class: cls }, text);
     return button;
   });
 }

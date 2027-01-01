@@ -85,8 +85,8 @@ function badges(code) {
     const tag = block.slice(0, block.indexOf(">") + 1);
     const button = new Element(Object.fromEntries(
       [...tag.slice(2, -1).matchAll(/([\w-]+)(?:="([^"]*)")?/g)].map((m) => [m[1], m[2] ?? ""])));
-    const [, cls, key, text] = block.match(/<span class="(dl-status[^"]*)" data-i18n="([^"]+)">([^<]*)<\/span>/);
-    button.status = new Element({ class: cls, "data-i18n": key }, text);
+    const [, cls, key, text] = block.match(/<span class="(dl-status[^"]*)"(?: data-i18n="([^"]+)")?>([^<]*)<\/span>/);
+    button.status = new Element(key ? { class: cls, "data-i18n": key } : { class: cls }, text);
     return button;
   });
 }
@@ -95,7 +95,7 @@ const flush = () => new Promise((r) => setImmediate(r));
 
 // worker.states: what the Worker answers in public-totals "storeStates"; null when it does not answer.
 // MYS-143: macOS needs its store released too, so it is released here unless a test says otherwise.
-async function load({ now, code = "en", dictionaryReady = true, states = { macos: "released" } }) {
+async function load({ now, code = "en", dictionaryReady = true, states = { macos: "released" }, hold = {}, pageLang = false }) {
   const worker = { states };
   const requests = [];
   mock.timers.reset();
@@ -118,9 +118,11 @@ async function load({ now, code = "en", dictionaryReady = true, states = { macos
     emit(win, "tecnotarot:langchange");
     await flush();
   };
+  // Without the attribute the script treats the page as having no language: no hold, LAUNCH_AT.
+  const root = new Element(pageLang ? { lang: code } : {});
   Object.assign(doc, {
     visibilityState: "visible",
-    documentElement: new Element(),
+    documentElement: root,
     getElementById: () => null,
     querySelectorAll: (s) => (s === ".dl-platform[data-platform]" ? buttons : []),
     createElement: () => new Element(),
@@ -134,7 +136,7 @@ async function load({ now, code = "en", dictionaryReady = true, states = { macos
     setTimeout: (f, d) => setTimeout(f, d),
     clearTimeout: (id) => clearTimeout(id),
     fetch: async (url) => {
-      if (url === "/launch-hold.json") return { ok: true, json: async () => ({ hold: {} }) }; // MYS-157
+      if (url === "/launch-hold.json") return { ok: true, json: async () => ({ hold }) }; // MYS-157
       requests.push({ url, at: new Date().toISOString() });
       return worker.states ? { ok: true, json: async () => ({ storeStates: { ...worker.states } }) } : { ok: false };
     },
@@ -243,8 +245,8 @@ test("a page loaded at launch shows available now in all 32 languages", async ()
 
 test("a dictionary that loads after the launch gate still ends with the right label", async () => {
   const site = await load({ now: LAUNCH, code: "pt-BR", dictionaryReady: false });
-  // No aqua style on a label that still reads "Em breve".
-  assert.equal(site.state("macos").styled, false);
+  // MYS-153: the page ships open, and stays so while nothing is known.
+  assert.equal(site.state("macos").label, "");
   await site.start();
   assert.deepEqual(site.state("macos"), launched(""));
 });
@@ -371,7 +373,8 @@ test("after the instant a pending badge asks every 60 s, opens when released, an
 test("failures and answers without storeStates keep the badges pending, and never undo a release", async () => {
   const site = await load({ now: LAUNCH, states: null });
   await site.start();
-  assert.deepEqual(site.state("windows"), waiting);
+  // MYS-153: with no answer at all the text stays as shipped, and the link stays locked.
+  assert.deepEqual(site.state("windows"), unanswered);
   site.worker.states = {};
   await tick(60000);
   assert.deepEqual(site.state("windows"), waiting);
@@ -431,5 +434,62 @@ test("RuStore is named only on /ru/, by the link of the badge and not by the bro
       document: { querySelector: () => android, getElementById: () => tip }, t: (k) => k, navigator: { languages: ["ru-RU"] },
     });
     assert.deepEqual([store.textContent, tip.getAttribute("data-i18n"), android.getAttribute("data-store")], [name, key, name === "RuStore" ? "rustore" : null]);
+  }
+});
+
+/* ---- MYS-153: the pages ship in their post-launch state, so nothing flashes ---- */
+
+const unanswered = { href: "#waitlist", status: "available-now", label: "", styled: true, sparkles: [9] };
+const hold = JSON.parse(read("launch-hold.json")).hold;
+const shipped = (code, platform) => platform !== "ios" && !(hold[code.toLowerCase()] || []).includes(platform)
+  && !(code === "ru" && platform === "android");
+
+test("MYS-153: the static badges of all 32 pages already show their post-launch state", () => {
+  for (const { code } of languages) {
+    const { hero } = JSON.parse(read(`i18n/${code}.json`));
+    for (const b of badges(code)) {
+      const platform = b.dataset.platform;
+      const open = shipped(code, platform);
+      assert.equal(b.getAttribute("data-status"), platform === "ios" ? null : open ? "available-now" : "coming-soon", `${code} ${platform}`);
+      assert.equal(b.status.textContent, open ? "" : hero.comingJanuary2027, `${code} ${platform}`);
+      assert.equal(b.status.getAttribute("data-i18n"), open ? null : "hero.comingJanuary2027", `${code} ${platform}`);
+      assert.equal(b.status.classList.contains("is-available-now"), open, `${code} ${platform}`);
+      assert.equal(b.getAttribute("href"), "#waitlist", `${code} ${platform}`);
+    }
+    const html = read(code === "en" ? "index.html" : `${code.toLowerCase()}/index.html`);
+    for (const key of ["hero.dlPanelTitle", "waitlist.title", "waitlist.consent"]) {
+      assert.ok(html.includes(`data-i18n="${key}Launched"`), `${code} ${key}`);
+      assert.ok(!html.includes(`data-i18n="${key}"`), `${code} ${key}`);
+    }
+    assert.match(html, /<a class="coming-banner" id="app-coming-note" href="#downloads">/, code);
+    assert.doesNotMatch(html, /1\/JAN/, code);
+  }
+});
+
+test("MYS-153: no badge text changes while the Worker does not answer, in all 32 languages", async () => {
+  for (const { code } of languages) {
+    const site = await load({ now: LAUNCH, code, states: null, hold, pageLang: true });
+    const before = ["ios", "android", "macos", "windows"].map((p) => site.state(p).label);
+    await site.start();
+    assert.deepEqual(["ios", "android", "macos", "windows"].map((p) => site.state(p).label), before, code);
+  }
+});
+
+test("MYS-153: a hold added to launch-hold.json closes the badge, with or without the Worker", async () => {
+  const added = { "pt-br": ["android", "windows"] };
+  for (const states of [{ android: "released", windows: "released", macos: "released" }, null]) {
+    const site = await load({ now: LAUNCH, code: "pt-BR", states, hold: added, pageLang: true });
+    await site.start();
+    for (const platform of added["pt-br"]) assert.deepEqual(site.state(platform), locked("Em breve!"), platform);
+    assert.equal(site.state("macos").label, "");
+  }
+});
+
+test("MYS-153: the /ru/ RuStore badge stays closed while the Worker holds it", async () => {
+  for (const rustore of ["held", "pending"]) {
+    const site = await load({ now: LAUNCH, code: "ru", states: { rustore, android: "released", macos: "released" }, pageLang: true });
+    assert.deepEqual(site.state("android"), locked("Скоро!"));
+    await site.start();
+    assert.deepEqual(site.state("android"), locked("Скоро!"));
   }
 });

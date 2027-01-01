@@ -205,15 +205,10 @@ function setLaunchText(el, key) {
   if (typeof v === "string" && v !== key && el.textContent !== v) el.textContent = v;
 }
 
-// MYS-143: no launch date is announced. Both keys keep their old names, but read "Coming soon!" in every language.
+// MYS-143 / MYS-153: no launch date is shown. A closed badge reads "Coming soon!" in every language.
 function pendingDownloadKey(btn) {
   const platform = btn.getAttribute("data-platform");
-  // Alexandre 31/12 15:32: pt-BR shows "Lançamento 1/JAN" until the launch; a store still closed after it reads "Em breve!".
-  // Alexandre 31/12 15:41: macOS keeps "Lançamento 1/JAN" (pt-BR) while held, until the 4508 is up, even after midnight.
-  if (platform === "macos") return "hero.releaseJanuary1";
-  if (platform === "android" || platform === "macos" || platform === "windows") return Date.now() < LAUNCH_AT ? "hero.releaseJanuary1" : "hero.comingJanuary2027";
-  if (platform === "ios") return "hero.comingJanuary2027";
-  return "hero.comingSoon";
+  return ["android", "macos", "windows", "ios"].includes(platform) ? "hero.comingJanuary2027" : "hero.comingSoon";
 }
 
 // MYS-152 (Alexandre 01/01/2027): an open badge shows no status text; its empty label only anchors the sparkles.
@@ -286,6 +281,19 @@ function isReleased(btn, now) {
   return state === "released";
 }
 
+// MYS-153: the pages ship in their post-launch state (scripts/build-i18n-pages.mjs), so until a badge's state
+// is known the script keeps what the HTML shows instead of writing "Coming soon!" over it. Only the visible text
+// follows the HTML: links still open only when isReleased says so.
+let statesAnswered = false; // the Worker has sent storeStates at least once
+let holdAnswered = false; // the first /launch-hold.json request has finished
+
+function showsOpen(btn, now) {
+  if (iosDisabled(btn)) return false;
+  const closedForSure = now < buttonReleaseAt(btn) || (holdAnswered && isLangHeld(btn));
+  if (closedForSure || statesAnswered) return isReleased(btn, now);
+  return btn.getAttribute("data-status") === "available-now";
+}
+
 // MYS-143: the site is launched from LAUNCH_AT on, once at least one badge of the page is open.
 function isLaunched(now) {
   return now >= pageLaunchAt() && Array.from(document.querySelectorAll(".dl-platform[data-platform]"))
@@ -327,7 +335,7 @@ function updatePlatformBanner(now) {
     if (!btn) return;
     let name = BANNER_NAMES[platform];
     if (platform === "android" && storeOf(btn) === "rustore") name = "Android (RuStore)";
-    (!iosDisabled(btn) && isReleased(btn, now) ? open : soon).push(name);
+    (showsOpen(btn, now) ? open : soon).push(name);
   });
   if (!open.length) {
     banner.setAttribute("href", "#waitlist");
@@ -354,6 +362,9 @@ function updatePlatformBanner(now) {
 function applyLaunchMode() {
   const now = Date.now();
   const before = !isLaunched(now);
+  // MYS-153: texts follow what the badges show; links and the classes below follow what is really open.
+  const beforeText = now < pageLaunchAt() || !Array.from(document.querySelectorAll(".dl-platform[data-platform]"))
+    .some((btn) => showsOpen(btn, now));
   document.documentElement.classList.toggle("is-before-launch", before);
   document.documentElement.classList.toggle("is-launched", !before);
   document.querySelectorAll(".dl-platform[data-platform]").forEach((btn) => {
@@ -367,7 +378,7 @@ function applyLaunchMode() {
     }
     const release = ios ? IOS_APP_STORE_URL : btn.getAttribute("data-release-href");
     const locked = !isReleased(btn, now);
-    if (release) setReleaseStatus(btn, !locked);
+    if (release) setReleaseStatus(btn, showsOpen(btn, now));
     if (locked) {
       btn.setAttribute("href", "#waitlist");
       btn.setAttribute("data-open-waitlist", "");
@@ -386,21 +397,20 @@ function applyLaunchMode() {
     }
   });
   // MYS-147 (Alexandre, 31/12/2026 10:56): after the page's launch, the signup is for news and additional decks.
-  document.querySelectorAll('#dl-panel-title [data-i18n^="hero.dlPanelTitle"]').forEach((el) => setLaunchText(el, before ? "hero.dlPanelTitle" : "hero.dlPanelTitleLaunched"));
-  document.querySelectorAll(".waitlist-title").forEach((el) => setLaunchText(el, before ? "waitlist.title" : "waitlist.titleLaunched"));
-  document.querySelectorAll('.waitlist-note [data-i18n^="waitlist.consent"]').forEach((el) => setLaunchText(el, before ? "waitlist.consent" : "waitlist.consentLaunched"));
+  document.querySelectorAll('#dl-panel-title [data-i18n^="hero.dlPanelTitle"]').forEach((el) => setLaunchText(el, beforeText ? "hero.dlPanelTitle" : "hero.dlPanelTitleLaunched"));
+  document.querySelectorAll(".waitlist-title").forEach((el) => setLaunchText(el, beforeText ? "waitlist.title" : "waitlist.titleLaunched"));
+  document.querySelectorAll('.waitlist-note [data-i18n^="waitlist.consent"]').forEach((el) => setLaunchText(el, beforeText ? "waitlist.consent" : "waitlist.consentLaunched"));
   updatePlatformBanner(now);
   const cta = document.getElementById("daily-download-cta");
   if (cta) {
     if (before) {
       cta.setAttribute("href", "#waitlist");
       cta.setAttribute("data-open-waitlist", "");
-      setLaunchText(cta, "daily.signupCtaButton");
     } else {
       cta.removeAttribute("data-open-waitlist");
       cta.setAttribute("href", "#downloads");
-      setLaunchText(cta, "daily.teaserCtaButton");
     }
+    setLaunchText(cta, beforeText ? "daily.signupCtaButton" : "daily.teaserCtaButton");
   }
 }
 
@@ -415,9 +425,14 @@ function watchLaunch() {
 
   const ask = async () => {
     const request = ++lastRequest;
-    const [states] = await Promise.all([fetchStoreStates(), fetchLangHold()]);
+    const hold = fetchLangHold().then(() => {
+      holdAnswered = true;
+      applyLaunchMode(); // a held badge says so even when the Worker does not answer
+    });
+    const [states] = await Promise.all([fetchStoreStates(), hold]);
     if (!states || request < lastAnswer) return; // failed, or a newer answer already arrived
     lastAnswer = request;
+    statesAnswered = true;
     storeStates = states.states;
     storeReleaseAt = states.releaseAt;
     check();
@@ -498,8 +513,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (panel) panel.dataset.detectedPlatform = detected;
     }
 
-    // The pages ship with data-status="coming-soon"; the launch gate (setReleaseStatus) switches
-    // badges that have a release link to "available-now" when their store is released.
+    // MYS-153: the pages ship with the data-status expected after launch; the launch gate (setReleaseStatus)
+    // corrects a badge when its store or the language hold says otherwise.
     // MYS-105c: 12 sparkles (3 aquamarine, 3 blue, 3 green, 3 gold) that move to a new spot on the
     // tight perimeter of the status text whenever their cycle ends while invisible.
     const sparkleTones = ["aqua", "blue", "green", "yellow", "aqua", "green", "blue", "aqua", "yellow", "green", "yellow", "blue"];
