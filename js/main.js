@@ -403,7 +403,8 @@ function applyLaunchMode() {
   updatePlatformBanner(now);
   const cta = document.getElementById("daily-download-cta");
   if (cta) {
-    if (before) {
+    // MYS-154: label and link together, following what the badges show (the link only scrolls to them).
+    if (beforeText) {
       cta.setAttribute("href", "#waitlist");
       cta.setAttribute("data-open-waitlist", "");
     } else {

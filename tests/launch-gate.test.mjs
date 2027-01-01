@@ -99,8 +99,9 @@ async function load({ now, code = "en", visibility = "visible", states = { macos
   return { buttons, cta, macos, doc, win, emit, click };
 }
 
-function assertLocked({ buttons, cta, doc }) {
-  for (const link of [...buttons, cta]) {
+// withCta false: with no Worker answer the post-draw button follows the open badges (MYS-154).
+function assertLocked({ buttons, cta, doc }, withCta = true) {
+  for (const link of withCta ? [...buttons, cta] : buttons) {
     assert.equal(link.getAttribute("href"), "#waitlist", link.dataset.platform || link.id);
     assert.ok(link.hasAttribute("data-open-waitlist"));
   }
@@ -126,15 +127,16 @@ test("the site and the Worker share the launch instant", () => {
   assert.equal(main.match(/Date\.UTC\(2027/g).length, 1);
 });
 
-test("all 32 pages ship locked, with the release links and the new main.js", () => {
+test("all 32 pages ship with locked badges, the download call and the new main.js", () => {
   assert.equal(languages.length, 32);
   for (const { code } of languages) {
     const { buttons, cta, macos } = links(page(code));
     assert.equal(buttons.length, 4, code);
-    for (const link of [...buttons, cta]) assert.equal(link.getAttribute("href"), "#waitlist", code);
+    for (const link of buttons) assert.equal(link.getAttribute("href"), "#waitlist", code);
+    assert.equal(cta.getAttribute("href"), "#downloads", code);
     assert.equal(macos.getAttribute("data-release-href"), MACOS, code);
     for (const b of buttons) assert.equal(b.getAttribute("data-release-href"), releaseLink(code, b.dataset.platform), `${code} ${b.dataset.platform}`);
-    assert.ok(page(code).includes("/js/main.js?v=20270101-mys153"), code);
+    assert.ok(page(code).includes("/js/main.js?v=20270101-mys154"), code);
   }
 });
 
@@ -171,9 +173,10 @@ test("MYS-143: the clock alone never opens a badge or the post-draw call while h
     for (const states of [all("held"), {}, null]) {
       for (const now of ["2026-12-31T21:00:00Z", LAUNCH, "2027-06-01T00:00:00Z"]) {
         const site = await load({ now, code, states });
-        assertLocked(site);
-        for (const link of [...site.buttons, site.cta]) assert.equal(site.click(link), "#waitlist", `${code} ${now}`);
-        assertLocked(site);
+        const withCta = states !== null;
+        assertLocked(site, withCta);
+        for (const link of withCta ? [...site.buttons, site.cta] : site.buttons) assert.equal(site.click(link), "#waitlist", `${code} ${now}`);
+        assertLocked(site, withCta);
       }
     }
   }
@@ -207,4 +210,20 @@ test("a clock moved back before launch locks the link again on click", async () 
   const site = await load({ now: LAUNCH });
   mock.timers.setTime(Date.parse(BEFORE));
   assert.equal(site.click(site.macos), "#waitlist");
+});
+
+test("MYS-154: the post-draw button label and link always agree", async () => {
+  const all = (state) => Object.fromEntries(["android", "windows", "rustore", "ios", "macos"].map((s) => [s, state]));
+  const pair = (cta) => [cta.getAttribute("href"), cta.hasAttribute("data-open-waitlist"), cta.getAttribute("data-i18n")];
+  const download = ["#downloads", false, "daily.teaserCtaButton"];
+  const signup = ["#waitlist", true, "daily.signupCtaButton"];
+  for (const { code } of languages) {
+    const dict = JSON.parse(read(`i18n/${code}.json`));
+    assert.ok(page(code).includes(`id="daily-download-cta" href="#downloads" data-i18n="daily.teaserCtaButton">${dict.daily.teaserCtaButton}</a>`), code);
+    assert.deepEqual(pair((await load({ now: LAUNCH, code })).cta), download, code);
+    assert.deepEqual(pair((await load({ now: BEFORE, code })).cta), signup, code);
+    assert.deepEqual(pair((await load({ now: LAUNCH, code, states: all("held") })).cta), signup, code);
+    // No answer from the Worker: the badges keep their prerendered open state, and so does the button.
+    assert.deepEqual(pair((await load({ now: LAUNCH, code, states: null })).cta), download, code);
+  }
 });

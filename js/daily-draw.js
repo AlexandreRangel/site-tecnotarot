@@ -57,7 +57,7 @@ window.TecnoDailyDraw = (() => {
   async function loadFichaUi() {
     if (fichaUiCache) return fichaUiCache;
     if (!fichaUiPromise) {
-      fichaUiPromise = fetch("/data/ficha-ui.json?v=20261230-mys134")
+      fichaUiPromise = fetch("/data/ficha-ui.json?v=20270101-mys154")
         .then((r) => (r.ok ? r.json() : {}))
         .then((data) => {
           fichaUiCache = data || {};
@@ -201,7 +201,7 @@ window.TecnoDailyDraw = (() => {
       ? [{ kind: "about", paragraphs: [card.teaser] }]
       : [];
 
-    const noticeText = ui.fullInAppNotice || "Unlimited card draws and complete readings are available in the Tecno Tarot app.";
+    const noticeText = ui.fullInAppNotice || "Download the Tecno Tarot app for unlimited card draws and complete readings.";
     const noticeHtml = `
       <aside class="ficha-app-note">
         <span class="ficha-app-note-mark" aria-hidden="true">✦</span>
@@ -712,26 +712,11 @@ window.TecnoDailyDraw = (() => {
     }
   }
 
-  function bindDownloadCta() {
-    const cta = document.getElementById("daily-download-cta");
-    if (!cta) return;
-    // B2: until launch the post-draw button links to #waitlist and is handled by
-    // the shared signup opener in js/main.js.
-    if (cta.hasAttribute("data-open-waitlist")) return;
-    cta.addEventListener("click", (e) => {
-      const target = document.getElementById("downloads");
-      if (!target) return;
-      e.preventDefault();
-      scrollToDownload(target);
-    });
-  }
-
   function init() {
     const backBtn = document.getElementById("daily-deck-btn");
     const drawBtn = document.getElementById("daily-draw-btn");
     if (backBtn) backBtn.addEventListener("click", triggerDraw);
     if (drawBtn) drawBtn.addEventListener("click", triggerDraw);
-    bindDownloadCta();
     placePostDrawCta();
     if (ctaMobileQuery.addEventListener) ctaMobileQuery.addEventListener("change", placePostDrawCta);
     else if (ctaMobileQuery.addListener) ctaMobileQuery.addListener(placePostDrawCta);

@@ -318,6 +318,12 @@ function renderForLang(lang) {
     html = html.replace(re, (_m, a, z) => a + wanted + z + escapeHtml(t(wanted)));
   }
 
+  // 6b4. Post-draw button (MYS-154): download panel once any badge is open, email signup otherwise.
+  const ctaKey = bannerOpen.length ? "daily.teaserCtaButton" : "daily.signupCtaButton";
+  html = html.replace(/<a\b[^>]*\bid="daily-download-cta"[^>]*>[^<]*<\/a>/, () =>
+    '<a class="btn btn-primary" id="daily-download-cta" href="' + (bannerOpen.length ? '#downloads"' : '#waitlist" data-open-waitlist')
+    + ' data-i18n="' + ctaKey + '">' + escapeHtml(t(ctaKey)) + '</a>');
+
   // 6c. Russian pages show RuStore in the static HTML as well.
   if (lang.code === "ru") {
     html = html.replace(/<a\b[^>]*\bclass="dl-platform"[^>]*>[\s\S]*?<\/a>/g, (block) => {
