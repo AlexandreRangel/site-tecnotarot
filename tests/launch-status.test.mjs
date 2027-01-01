@@ -494,9 +494,9 @@ test("MYS-153: the /ru/ RuStore badge stays closed while the Worker holds it", a
   }
 });
 
-test("MYS-157: the bubbles are Android, iOS, macOS, Windows in DOM order, styled by data-status only", () => {
+test("MYS-157: the bubbles are Android, Windows, macOS, iOS in DOM order, styled by data-status only", () => {
   for (const { code } of languages) {
-    assert.deepEqual(badges(code).map((b) => b.dataset.platform), ["android", "ios", "macos", "windows"], code);
+    assert.deepEqual(badges(code).map((b) => b.dataset.platform), ["android", "windows", "macos", "ios"], code);
   }
   const css = read("css/style.css");
   assert.match(css, /\.dl-platform\[data-status="available-now"\] \{\s*border-color: var\(--gold\);\s*box-shadow: inset 0 0 0 1px var\(--gold\);/);
