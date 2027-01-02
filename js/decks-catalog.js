@@ -439,7 +439,7 @@ window.TecnoDecks = (() => {
 
   async function init() {
     try {
-      const res = await fetch("/data/decks.json?v=20270102-mys173");
+      const res = await fetch("/data/decks.json?v=20270102-mys173r");
       if (res.ok) catalog = await res.json();
     } catch {
       return;
