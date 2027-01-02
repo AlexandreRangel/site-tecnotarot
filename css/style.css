@@ -6313,6 +6313,7 @@ html[dir="rtl"] .presskit-lang-select,
     aspect-ratio: 600 / 1028;
   }
   #decks .deck-card.tier-upcoming .deck-thumb-wrap {
+    align-self: flex-start;
     flex: 0 0 min(43%, 180px, var(--deck-fit-w));
     max-width: min(180px, var(--deck-fit-w));
     aspect-ratio: 600 / 1028;
