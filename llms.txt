@@ -42,7 +42,7 @@
 ## Additional Decks
 
 - Additional decks are optional one-time purchases of US$ 7 each (US$ 7.09 on the Microsoft Store).
-- The Chinese Deck is available as an optional deck, a one-time purchase in the app.
+- The Chinese Deck is available as an optional deck, a one-time purchase in the app, separate for each platform.
 - One new deck is released every week after launch.
 
 ## Languages
