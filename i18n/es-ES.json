@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Avisadme el día del lanzamiento",
-    "titleLaunched": "Quiero recibir novedades y lanzamientos de barajas adicionales",
-    "emailLabel": "Tu correo electrónico",
+    "titleLaunched": "Quiero enterarme del lanzamiento de nuevas barajas",
+    "emailLabel": "correo electrónico",
     "nameLabel": "Tu nombre (opcional)",
     "langLabel": "Idioma de los correos",
     "submit": "Apuntarme a la lista",

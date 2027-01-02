@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Avísame el día del lanzamiento",
-    "titleLaunched": "Quiero recibir novedades y lanzamientos de mazos adicionales",
-    "emailLabel": "Tu correo electrónico",
+    "titleLaunched": "Quiero enterarme del lanzamiento de nuevos mazos",
+    "emailLabel": "correo electrónico",
     "nameLabel": "Tu nombre (opcional)",
     "langLabel": "Idioma del correo",
     "submit": "Unirme a la lista",

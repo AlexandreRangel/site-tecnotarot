@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Send meg e-post på lanseringsdagen",
-    "titleLaunched": "Send meg nyheter og nye ekstra kortstokker",
-    "emailLabel": "E-postadressen din",
+    "titleLaunched": "Gi meg beskjed når nye kortstokker kommer ut",
+    "emailLabel": "e-post",
     "nameLabel": "Navnet ditt (valgfritt)",
     "langLabel": "Språk for e-post",
     "submit": "Bli med på listen",

@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Mejla mig på lanseringsdagen",
-    "titleLaunched": "Mejla mig nyheter och nya extra kortlekar",
-    "emailLabel": "Din e-post",
+    "titleLaunched": "Meddela mig när nya kortlekar släpps",
+    "emailLabel": "e-post",
     "nameLabel": "Ditt namn (valfritt)",
     "langLabel": "Språk för e-post",
     "submit": "Gå med i listan",

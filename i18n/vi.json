@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Gửi email cho tôi vào ngày ra mắt",
-    "titleLaunched": "Gửi cho tôi tin mới và các bộ bài bổ sung",
-    "emailLabel": "Email của bạn",
+    "titleLaunched": "Báo cho tôi khi có bộ bài mới ra mắt",
+    "emailLabel": "email",
     "nameLabel": "Tên của bạn (không bắt buộc)",
     "langLabel": "Ngôn ngữ email",
     "submit": "Tham gia danh sách",

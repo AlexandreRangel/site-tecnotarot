@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Chci e-mail v den spuštění",
-    "titleLaunched": "Chci novinky a nové doplňkové sady e-mailem",
-    "emailLabel": "Váš e-mail",
+    "titleLaunched": "Chci vědět o vydání nových sad",
+    "emailLabel": "e-mail",
     "nameLabel": "Vaše jméno (nepovinné)",
     "langLabel": "Jazyk e-mailu",
     "submit": "Přidat se na seznam",

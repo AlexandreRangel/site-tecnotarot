@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Send mig en e-mail på lanceringsdagen",
-    "titleLaunched": "Send mig nyheder og nye ekstra kortspil",
-    "emailLabel": "Din e-mail",
+    "titleLaunched": "Giv mig besked, når der udkommer nye kortspil",
+    "emailLabel": "e-mail",
     "nameLabel": "Dit navn (valgfrit)",
     "langLabel": "Sprog for e-mails",
     "submit": "Kom på listen",

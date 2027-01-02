@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Email me on launch day",
-    "titleLaunched": "Email me news and additional deck releases",
-    "emailLabel": "Your email",
+    "titleLaunched": "Tell me about new deck releases",
+    "emailLabel": "email",
     "nameLabel": "Your name (optional)",
     "langLabel": "Email language",
     "submit": "Join the list",

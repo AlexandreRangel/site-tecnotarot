@@ -4981,6 +4981,7 @@ html[dir="rtl"] .waitlist-select {
 }
 .waitlist-toggle .waitlist-title {
   font-size: 1.23rem; /* 1.08rem x 1.14 */
+  overflow-wrap: break-word; /* MYS-161: a long word never leaves the button on 320px screens */
 }
 /* "Draw my daily card" + post-reading download CTA: tighter horizontal padding */
 #daily-draw-btn,
@@ -5752,7 +5753,7 @@ html[dir="rtl"] .presskit-lang-select,
   max-width: 100%;
   margin-top: 0.12rem;
   font-family: var(--font-ui);
-  font-size: 0.8125rem; /* MYS-121: +1pt (was 0.75rem) */
+  font-size: 0.625rem; /* MYS-161: same size and line height as .dl-count */
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: 0.01em;

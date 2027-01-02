@@ -214,7 +214,7 @@
   },
   "waitlist": {
     "title": "公開日にメールで知らせてほしい",
-    "titleLaunched": "最新情報と追加デッキのお知らせをメールで受け取る",
+    "titleLaunched": "新しいデッキの公開情報を受け取る",
     "emailLabel": "メールアドレス",
     "nameLabel": "お名前（任意）",
     "langLabel": "メールの言語",

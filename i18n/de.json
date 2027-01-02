@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Am Erscheinungstag per E-Mail benachrichtigen",
-    "titleLaunched": "Neuigkeiten und neue Zusatzdecks per E-Mail erhalten",
-    "emailLabel": "Deine E-Mail-Adresse",
+    "titleLaunched": "Informiere mich, wenn neue Decks erscheinen",
+    "emailLabel": "E-Mail",
     "nameLabel": "Dein Name (optional)",
     "langLabel": "Sprache der E-Mails",
     "submit": "Zur Liste anmelden",

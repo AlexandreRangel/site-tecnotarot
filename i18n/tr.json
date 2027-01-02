@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Çıkış günü bana e-posta gönderin",
-    "titleLaunched": "Haberleri ve ek deste çıkışlarını bana e-postayla gönderin",
-    "emailLabel": "E-posta adresiniz",
+    "titleLaunched": "Yeni desteler çıktığında bana haber verin",
+    "emailLabel": "e-posta",
     "nameLabel": "Adınız (isteğe bağlı)",
     "langLabel": "E-posta dili",
     "submit": "Listeye katıl",

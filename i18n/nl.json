@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Mail mij op de lanceringsdag",
-    "titleLaunched": "Mail mij nieuws en nieuwe extra sets",
-    "emailLabel": "Je e-mailadres",
+    "titleLaunched": "Laat het me weten als er nieuwe sets uitkomen",
+    "emailLabel": "e-mail",
     "nameLabel": "Je naam (optioneel)",
     "langLabel": "Taal van de e-mails",
     "submit": "Op de lijst zetten",

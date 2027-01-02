@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Trimite-mi e-mail în ziua lansării",
-    "titleLaunched": "Trimite-mi noutăți și lansări de seturi suplimentare",
-    "emailLabel": "Adresa ta de e-mail",
+    "titleLaunched": "Vreau să aflu despre lansarea de seturi noi",
+    "emailLabel": "e-mail",
     "nameLabel": "Numele tău (opțional)",
     "langLabel": "Limba e-mailului",
     "submit": "Înscrie-mă pe listă",

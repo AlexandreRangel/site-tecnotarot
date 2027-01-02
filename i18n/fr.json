@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Prévenez-moi le jour du lancement",
-    "titleLaunched": "Recevoir les nouveautés et les sorties de jeux supplémentaires",
-    "emailLabel": "Votre e-mail",
+    "titleLaunched": "Prévenez-moi de la sortie de nouveaux jeux de tarot",
+    "emailLabel": "e-mail",
     "nameLabel": "Votre nom (facultatif)",
     "langLabel": "Langue de l’e-mail",
     "submit": "Rejoindre la liste",

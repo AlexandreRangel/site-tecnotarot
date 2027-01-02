@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Kérek e-mailt a megjelenés napján",
-    "titleLaunched": "Kérem a híreket és az új kiegészítő paklikat e-mailben",
-    "emailLabel": "Az e-mail-címed",
+    "titleLaunched": "Értesítést kérek az új paklik megjelenéséről",
+    "emailLabel": "e-mail",
     "nameLabel": "A neved (nem kötelező)",
     "langLabel": "Az e-mailek nyelve",
     "submit": "Feliratkozom a listára",

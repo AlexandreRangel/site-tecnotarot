@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Kirimkan email pada hari peluncuran",
-    "titleLaunched": "Kirimkan kabar terbaru dan rilis dek tambahan",
-    "emailLabel": "Email Anda",
+    "titleLaunched": "Beri tahu saya tentang perilisan dek baru",
+    "emailLabel": "email",
     "nameLabel": "Nama Anda (opsional)",
     "langLabel": "Bahasa email",
     "submit": "Gabung daftar",

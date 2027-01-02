@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Chcę otrzymać e-mail w dniu premiery",
-    "titleLaunched": "Chcę otrzymywać nowości i premiery dodatkowych talii",
-    "emailLabel": "Twój e-mail",
+    "titleLaunched": "Chcę wiedzieć o premierach nowych talii",
+    "emailLabel": "e-mail",
     "nameLabel": "Twoje imię (opcjonalnie)",
     "langLabel": "Język e-maila",
     "submit": "Dołącz do listy",

@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Θέλω email την ημέρα κυκλοφορίας",
-    "titleLaunched": "Θέλω νέα και κυκλοφορίες πρόσθετων τραπουλών",
-    "emailLabel": "Το email σου",
+    "titleLaunched": "Θέλω να μαθαίνω για νέες κυκλοφορίες τραπουλών",
+    "emailLabel": "email",
     "nameLabel": "Το όνομά σου (προαιρετικό)",
     "langLabel": "Γλώσσα email",
     "submit": "Εγγραφή στη λίστα",

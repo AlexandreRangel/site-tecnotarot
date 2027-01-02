@@ -214,8 +214,8 @@
   },
   "waitlist": {
     "title": "Avisem-me no dia do lançamento",
-    "titleLaunched": "Quero receber novidades e lançamentos de baralhos adicionais",
-    "emailLabel": "O teu e-mail",
+    "titleLaunched": "Quero saber do lançamento de novos baralhos",
+    "emailLabel": "e-mail",
     "nameLabel": "O teu nome (opcional)",
     "langLabel": "Idioma dos e-mails",
     "submit": "Entrar na lista",

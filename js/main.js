@@ -541,7 +541,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       const left = Math.random() < 0.5;
       return { x: left ? sparkleRand(-4, -1) : w + sparkleRand(1, 4), y: sparkleRand(0.15, 0.85) * h };
     };
-    const placeSparkle = (svg, wrap) => {
+    // MYS-161: sparkles inside the download bubbles are 15% smaller, so the text stays readable.
+    const DOWNLOAD_SPARKLE_SCALE = 0.85;
+    const placeSparkle = (svg, wrap, scale = 1) => {
       const w = wrap.clientWidth || 100;
       const h = wrap.clientHeight || 14;
       const others = [...wrap.children].filter((el) => el !== svg && el.dataset.sx !== undefined)
@@ -563,7 +565,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       svg.dataset.sy = y.toFixed(2);
       svg.style.left = x.toFixed(2) + "px";
       svg.style.top = y.toFixed(2) + "px";
-      const size = sparkleRand(4, 6.5).toFixed(2) + "px";
+      const size = (sparkleRand(4, 6.5) * scale).toFixed(2) + "px";
       svg.style.width = size;
       svg.style.height = size;
       // Set once: a new duration on a running animation makes it skip to another cycle, which fires
@@ -607,13 +609,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         wrap.appendChild(svg);
       }
       status.appendChild(wrap);
-      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap));
+      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, DOWNLOAD_SPARKLE_SCALE));
       wrap.addEventListener("animationiteration", (event) => {
         if (sparkleReduceMotion && sparkleReduceMotion.matches) return;
         const svg = event.target;
         if (!svg || !svg.classList || !svg.classList.contains("dl-sparkle")) return;
         if (event.animationName && event.animationName !== "dl-available-sparkle") return;
-        placeSparkle(svg, wrap);
+        placeSparkle(svg, wrap, DOWNLOAD_SPARKLE_SCALE);
       });
       if (sparkleView) sparkleView.observe(wrap);
     };
@@ -850,13 +852,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         wrap.appendChild(svg);
       }
       host.appendChild(wrap);
-      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap));
+      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, DOWNLOAD_SPARKLE_SCALE));
       wrap.addEventListener("animationiteration", (event) => {
         if (sparkleReduceMotion && sparkleReduceMotion.matches) return;
         const svg = event.target;
         if (!svg || !svg.classList || !svg.classList.contains("dl-sparkle")) return;
         if (event.animationName && event.animationName !== "dl-available-sparkle") return;
-        placeSparkle(svg, wrap);
+        placeSparkle(svg, wrap, DOWNLOAD_SPARKLE_SCALE);
       });
       if (sparkleView) sparkleView.observe(wrap);
       return wrap;
