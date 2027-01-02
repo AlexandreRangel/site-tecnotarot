@@ -183,3 +183,14 @@ At 00:15 BRT the cron writes `backups/downloads-YYYY-MM-DD.json` (the BRT day th
 ## Privacy
 
 The raw IP is never stored or logged. `visitor_hash = SHA-256(ip|user-agent|day_brt|DAILY_HASH_SALT)`; without the salt the file is served but nothing is tracked. Only the referer host is kept, and metadata that looks like an IP address is dropped.
+
+### MYS-164: public download floors (02/01/2027)
+
+The public number of a platform is `max(posted/automatic value, floor)`, never a sum. `macos` has no floor.
+Floors live in the D1 table `public_download_floors` (migration `0006_public_download_floors.sql`), so they change without a deploy:
+
+```sql
+UPDATE public_download_floors SET floor = 3, updated_at_utc = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE platform = 'windows';
+```
+
+`floor = 0` switches a floor off. Initial values: android 41, windows 1. If the table is missing, the Worker uses the built-in defaults `{ android: 41, windows: 1 }`. `publicTotals.posted` in `/api/stats` stays the raw posted value, so the hourly sync never writes a floor back.

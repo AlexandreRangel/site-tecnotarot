@@ -5883,7 +5883,7 @@ html[dir="rtl"] .presskit-lang-select,
   font-family: var(--font-ui);
   font-size: 0.625rem; /* MYS-121: -1pt (was 0.6875rem) */
   line-height: 1.25;
-  color: rgba(255, 255, 255, 0.75); /* MYS-159: white at 75%; no extra opacity here, the sparkles keep their own */
+  color: rgba(255, 255, 255, 0.60); /* MYS-164: white at 60% (Alexandre 02/01/2027); was 75% in MYS-159; no extra opacity here, the sparkles keep their own */
   text-align: center;
   font-variant-numeric: tabular-nums;
   overflow-wrap: break-word;

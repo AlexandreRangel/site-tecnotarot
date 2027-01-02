@@ -224,9 +224,9 @@ test("MYS-143: totals stay unpublished while no store is released, in public-tot
   const held = await read();
   assert.deepEqual([held.released, held.platforms, held.total], [false, { ios: 0, android: 0, macos: 0, windows: 0 }, 0]);
   assert.deepEqual([held.storeStates, held.releaseAt, held.updatedAt], [HELD, RELEASE_AT, "2027-01-02T12:58:00.000Z"]);
-  assert.deepEqual([(await stats()).released, (await stats()).total], [false, 10]);
+  assert.deepEqual([(await stats()).released, (await stats()).total], [false, 49]); // MYS-164: android floor 41 (stats is not gated)
   setStates(env, { android: "released" }); // any store is enough
-  assert.deepEqual([(await read()).released, (await read()).total, (await stats()).released], [true, 10, true]);
+  assert.deepEqual([(await read()).released, (await read()).total, (await stats()).released], [true, 49, true]); // MYS-164: android floor 41
   assert.equal((await read(RELEASE - 1)).released, false); // and the instant still counts
 });
 
@@ -397,7 +397,7 @@ test("public totals: max for macOS, stale rejection, atomic write, CORS and pre-
   const { stores, storeStates, storeReleaseAt, ...first } = await read(); // MYS-140 and MYS-143 fields: see store-release.test.mjs
   assert.deepEqual([Object.keys(stores), Object.keys(storeStates)], Array(2).fill(["android", "windows", "rustore", "ios", "macos"]));
   let data = first;
-  assert.deepEqual(data, { platforms: { ios: 1, android: 2, macos: 5, windows: 4 }, total: 12, releaseAt: RELEASE_AT, released: true, updatedAt: "2027-01-02T12:58:00.000Z" });
+  assert.deepEqual(data, { platforms: { ios: 1, android: 41, macos: 5, windows: 4 }, total: 51, releaseAt: RELEASE_AT, released: true, updatedAt: "2027-01-02T12:58:00.000Z" });
   assert.equal((await post(env, totalsBody({ macos: 40 }, "2027-01-02T13:58:00Z"))).status, 200);
   assert.equal((await read()).platforms.macos, 40);
 
@@ -484,7 +484,7 @@ test("rustore: never added to the public totals or to the macOS count", async ()
   await post(env, totalsBody());
   await firstOpen(env);
   const pub = await (await call(env, "/api/public-totals")).json();
-  assert.deepEqual([pub.platforms, pub.total], [{ ios: 1, android: 2, macos: 3, windows: 4 }, 10]);
+  assert.deepEqual([pub.platforms, pub.total], [{ ios: 1, android: 41, macos: 3, windows: 4 }, 49]); // MYS-164 floor
   assert.equal((await (await call(env, "/api/stats", { headers: admin })).json()).downloads, 0);
 });
 

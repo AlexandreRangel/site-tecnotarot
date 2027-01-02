@@ -9,12 +9,13 @@ const RUSTORE_RELEASE_MS = Date.parse(RUSTORE_RELEASE_AT);
 const RELEASE_MS = Date.parse(RELEASE_AT);
 const RELEASE_MESSAGE = "Coming soon"; // MYS-143: no date is announced
 
-export const VERSION = "1.0.0-4507";
-export const FILE_NAME = "TecnoTarot-1.0.0-4507.dmg";
-export const FILE_KEY = "macos/1.0.0-4507/TecnoTarot-1.0.0-4507.dmg";
-export const FILE_SIZE = 333177108;
-export const FILE_SHA256 = "531d20d059486498bc43f9086489cf2cdab3c9e57f4d3c1eee05229f354cd466";
+export const VERSION = "1.0.1-4508";
+export const FILE_NAME = "TecnoTarot-1.0.1-4508.dmg";
+export const FILE_KEY = "macos/1.0.1-4508/TecnoTarot-1.0.1-4508.dmg";
+export const FILE_SIZE = 333997648;
+export const FILE_SHA256 = "d839b67487406b4c21869fdd5c7da44d47f4115b6c8999fabad407634b17384d";
 
+const APPCAST_KEY = "macos/appcast.xml"; // update feed of macOS Direct, in DOWNLOADS_BUCKET
 const PLATFORMS = ["ios", "android", "macos", "windows"];
 const ALLOWED_ORIGINS = new Set(["https://tecnotarot.com", "https://www.tecnotarot.com"]);
 const DOWNLOAD_PATHS = new Set(["/macos", "/download/macos"]);
@@ -225,6 +226,24 @@ async function download(request, url, env, ctx) {
   return new Response(object.body, { status, headers }); // streamed, never buffered
 }
 
+// TA-347: installed apps read the update feed even while macos is held, so there is no gate here. Never counted.
+async function appcast(request, env) {
+  const headOnly = request.method === "HEAD";
+  const object = headOnly ? await env.DOWNLOADS_BUCKET.head(APPCAST_KEY) : await env.DOWNLOADS_BUCKET.get(APPCAST_KEY);
+  if (!object) {
+    const res = json({ error: "not_found" }, 404);
+    return headOnly ? new Response(null, res) : res;
+  }
+  const headers = new Headers({
+    "Content-Type": "application/xml; charset=utf-8",
+    "Cache-Control": "public, max-age=300",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Length": String(object.size),
+  });
+  if (object.httpEtag) headers.set("ETag", object.httpEtag);
+  return new Response(headOnly ? null : object.body, { headers });
+}
+
 /* ---------- totals ---------- */
 
 async function macosCounts(env) {
@@ -232,6 +251,24 @@ async function macosCounts(env) {
     "SELECT COUNT(*) AS downloads, COALESCE(SUM(is_unique_day), 0) AS uniques FROM download_events WHERE platform = 'macos'"
   ).first();
   return { downloads: Number(row.downloads), uniqueDownloads: Number(row.uniques) };
+}
+
+// MYS-164: floors live in D1 table public_download_floors (migration 0006), so they change without a deploy.
+// Without the table, the defaults below apply. With the table, a platform without a row has no floor.
+const DEFAULT_FLOORS = { android: 41, windows: 1 };
+
+async function readFloors(env) {
+  try {
+    const { results } = await env.DB.prepare("SELECT platform, floor FROM public_download_floors").all();
+    const floors = {};
+    for (const row of results) {
+      const n = Number(row.floor);
+      if (PLATFORMS.includes(row.platform) && row.platform !== "macos" && Number.isSafeInteger(n) && n >= 0) floors[row.platform] = n;
+    }
+    return floors;
+  } catch {
+    return { ...DEFAULT_FLOORS };
+  }
 }
 
 async function readTotals(env) {
@@ -246,6 +283,12 @@ async function readTotals(env) {
   const actual = await macosCounts(env);
   // Never a sum: the posted macOS number already includes macOS Direct.
   const platforms = { ...posted, macos: Math.max(posted.macos, actual.downloads) };
+  // MYS-164: initial floors (Android/Windows) so the bubbles do not show zero while the store reports catch up.
+  // Displayed = max(value, floor). Never a sum. macos has no floor.
+  const floors = await readFloors(env);
+  for (const p of PLATFORMS) {
+    if (p !== "macos" && floors[p] > platforms[p]) platforms[p] = floors[p];
+  }
   const total = PLATFORMS.reduce((sum, p) => sum + platforms[p], 0);
   return { platforms, total, updatedAt, posted, actual };
 }
@@ -827,6 +870,7 @@ export default {
       const notAllowed = (allow) => json({ error: "method_not_allowed" }, 405, { Allow: allow });
 
       if (DOWNLOAD_PATHS.has(pathname)) return read ? await download(request, url, env, ctx) : notAllowed("GET, HEAD");
+      if (pathname === "/macos/appcast.xml") return read ? await appcast(request, env) : notAllowed("GET, HEAD");
       if (pathname === "/api/stats") return method === "GET" ? await getStats(request, url, env) : notAllowed("GET");
       if (pathname === "/api/rustore/first-open") return method === "POST" ? await postFirstOpen(request, env) : notAllowed("POST");
       if (pathname === "/api/rustore/installs") return method === "GET" ? await getRustoreInstalls(request, env) : notAllowed("GET");
