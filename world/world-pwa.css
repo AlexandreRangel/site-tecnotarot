@@ -68,15 +68,6 @@ body.world-pwa .world-map-wrap svg {
   margin-inline: auto;
 }
 
-/* "New" line, only during the seconds after a click on the visits (MYS-165, 02/01/2027): this page has a fixed
-   height and the 24-hour list can name dozens of countries, so the list scrolls inside itself after 4 and a half
-   lines instead of squeezing the map. The normal hint is not affected. */
-body.world-pwa .world-hint-row .world-detail.world-detail-whats-new {
-  max-height: calc(4.5 * 1.62em);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
 /* Language chips: scroll internally only if a very short screen cannot fit them */
 body.world-pwa .world-langs {
   max-height: 60dvh;

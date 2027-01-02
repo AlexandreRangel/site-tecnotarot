@@ -207,9 +207,9 @@
     "countriesReachedOne": "paese partecipante",
     "countriesLabelOne": "paese",
     "visitsLabelOne": "visita",
-    "whatsNewPrefix": "Novità:",
-    "whatsNewNone": "nessuna nuova visita",
-    "whatsNewUnavailable": "dati al momento non disponibili",
+    "whatsNewHeading": "Novità. Ultime 24 ore",
+    "whatsNewNone": "Nessuna nuova visita",
+    "whatsNewUnavailable": "Dati al momento non disponibili",
     "whatsNewMore": "+{n} altri",
     "playLabel": "Riproduci la cronologia",
     "pauseLabel": "Metti in pausa la cronologia"

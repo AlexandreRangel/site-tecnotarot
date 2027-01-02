@@ -207,9 +207,9 @@
     "countriesReachedOne": "країна-учасниця",
     "countriesLabelOne": "країна",
     "visitsLabelOne": "відвідування",
-    "whatsNewPrefix": "Нове:",
-    "whatsNewNone": "нових відвідувань немає",
-    "whatsNewUnavailable": "дані зараз недоступні",
+    "whatsNewHeading": "Нове. За останні 24 години",
+    "whatsNewNone": "Нових відвідувань немає",
+    "whatsNewUnavailable": "Дані зараз недоступні",
     "whatsNewMore": "+{n} ще",
     "playLabel": "Відтворити хронологію",
     "pauseLabel": "Призупинити хронологію"

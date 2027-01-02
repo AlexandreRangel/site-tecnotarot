@@ -207,7 +207,7 @@
     "countriesReachedOne": "참여 국가",
     "countriesLabelOne": "국가",
     "visitsLabelOne": "방문",
-    "whatsNewPrefix": "신규:",
+    "whatsNewHeading": "신규. 최근 24시간",
     "whatsNewNone": "새 방문 없음",
     "whatsNewUnavailable": "현재 데이터를 불러올 수 없습니다",
     "whatsNewMore": "+{n}개 더",

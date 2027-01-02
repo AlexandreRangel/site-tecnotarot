@@ -207,9 +207,9 @@
     "countriesReachedOne": "negara berpartisipasi",
     "countriesLabelOne": "negara",
     "visitsLabelOne": "kunjungan",
-    "whatsNewPrefix": "Baru:",
-    "whatsNewNone": "tidak ada kunjungan baru",
-    "whatsNewUnavailable": "data sedang tidak tersedia",
+    "whatsNewHeading": "Baru. 24 jam terakhir",
+    "whatsNewNone": "Tidak ada kunjungan baru",
+    "whatsNewUnavailable": "Data sedang tidak tersedia",
     "whatsNewMore": "+{n} lagi",
     "playLabel": "Putar linimasa",
     "pauseLabel": "Jeda linimasa"

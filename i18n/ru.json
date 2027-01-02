@@ -207,9 +207,9 @@
     "countriesReachedOne": "страна-участница",
     "countriesLabelOne": "страна",
     "visitsLabelOne": "посещение",
-    "whatsNewPrefix": "Новое:",
-    "whatsNewNone": "новых посещений нет",
-    "whatsNewUnavailable": "данные сейчас недоступны",
+    "whatsNewHeading": "Новое. За последние 24 часа",
+    "whatsNewNone": "Новых посещений нет",
+    "whatsNewUnavailable": "Данные сейчас недоступны",
     "whatsNewMore": "+{n} ещё",
     "playLabel": "Воспроизвести хронологию",
     "pauseLabel": "Пауза хронологии"

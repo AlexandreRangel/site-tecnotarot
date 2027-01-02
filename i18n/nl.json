@@ -207,9 +207,9 @@
     "countriesReachedOne": "deelnemend land",
     "countriesLabelOne": "land",
     "visitsLabelOne": "bezoek",
-    "whatsNewPrefix": "Nieuw:",
-    "whatsNewNone": "geen nieuwe bezoeken",
-    "whatsNewUnavailable": "gegevens nu niet beschikbaar",
+    "whatsNewHeading": "Nieuw. Afgelopen 24 uur",
+    "whatsNewNone": "Geen nieuwe bezoeken",
+    "whatsNewUnavailable": "Gegevens nu niet beschikbaar",
     "whatsNewMore": "+{n} meer",
     "playLabel": "Tijdlijn afspelen",
     "pauseLabel": "Tijdlijn pauzeren"

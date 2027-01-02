@@ -207,9 +207,9 @@
     "countriesReachedOne": "zapojená země",
     "countriesLabelOne": "země",
     "visitsLabelOne": "návštěva",
-    "whatsNewPrefix": "Nové:",
-    "whatsNewNone": "žádné nové návštěvy",
-    "whatsNewUnavailable": "data nejsou momentálně k dispozici",
+    "whatsNewHeading": "Nové. Posledních 24 hodin",
+    "whatsNewNone": "Žádné nové návštěvy",
+    "whatsNewUnavailable": "Data nejsou momentálně k dispozici",
     "whatsNewMore": "+{n} další",
     "playLabel": "Přehrát časovou osu",
     "pauseLabel": "Pozastavit časovou osu"

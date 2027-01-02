@@ -207,9 +207,9 @@
     "countriesReachedOne": "deltagande land",
     "countriesLabelOne": "land",
     "visitsLabelOne": "besök",
-    "whatsNewPrefix": "Nytt:",
-    "whatsNewNone": "inga nya besök",
-    "whatsNewUnavailable": "data är inte tillgängliga just nu",
+    "whatsNewHeading": "Nytt. Senaste 24 timmarna",
+    "whatsNewNone": "Inga nya besök",
+    "whatsNewUnavailable": "Data är inte tillgängliga just nu",
     "whatsNewMore": "+{n} till",
     "playLabel": "Spela upp tidslinjen",
     "pauseLabel": "Pausa tidslinjen"

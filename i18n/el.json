@@ -207,9 +207,9 @@
     "countriesReachedOne": "χώρα συμμετέχει",
     "countriesLabelOne": "χώρα",
     "visitsLabelOne": "επίσκεψη",
-    "whatsNewPrefix": "Νέο:",
-    "whatsNewNone": "καμία νέα επίσκεψη",
-    "whatsNewUnavailable": "τα δεδομένα δεν είναι διαθέσιμα αυτή τη στιγμή",
+    "whatsNewHeading": "Νέο. Τελευταίες 24 ώρες",
+    "whatsNewNone": "Καμία νέα επίσκεψη",
+    "whatsNewUnavailable": "Τα δεδομένα δεν είναι διαθέσιμα αυτή τη στιγμή",
     "whatsNewMore": "+{n} ακόμη",
     "playLabel": "Αναπαραγωγή της χρονογραμμής",
     "pauseLabel": "Παύση της χρονογραμμής"

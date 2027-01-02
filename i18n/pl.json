@@ -207,9 +207,9 @@
     "countriesReachedOne": "uczestniczący kraj",
     "countriesLabelOne": "kraj",
     "visitsLabelOne": "wizyta",
-    "whatsNewPrefix": "Nowe:",
-    "whatsNewNone": "brak nowych wizyt",
-    "whatsNewUnavailable": "dane są chwilowo niedostępne",
+    "whatsNewHeading": "Nowe. Ostatnie 24 godziny",
+    "whatsNewNone": "Brak nowych wizyt",
+    "whatsNewUnavailable": "Dane są chwilowo niedostępne",
     "whatsNewMore": "+{n} więcej",
     "playLabel": "Odtwórz oś czasu",
     "pauseLabel": "Wstrzymaj oś czasu"

@@ -207,9 +207,9 @@
     "countriesReachedOne": "katılan ülke",
     "countriesLabelOne": "ülke",
     "visitsLabelOne": "ziyaret",
-    "whatsNewPrefix": "Yeni:",
-    "whatsNewNone": "yeni ziyaret yok",
-    "whatsNewUnavailable": "veriler şu anda kullanılamıyor",
+    "whatsNewHeading": "Yeni. Son 24 saat",
+    "whatsNewNone": "Yeni ziyaret yok",
+    "whatsNewUnavailable": "Veriler şu anda kullanılamıyor",
     "whatsNewMore": "+{n} daha",
     "playLabel": "Zaman çizelgesini oynat",
     "pauseLabel": "Zaman çizelgesini duraklat"

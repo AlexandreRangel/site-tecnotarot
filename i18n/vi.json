@@ -207,9 +207,9 @@
     "countriesReachedOne": "quốc gia tham gia",
     "countriesLabelOne": "quốc gia",
     "visitsLabelOne": "lượt truy cập",
-    "whatsNewPrefix": "Mới:",
-    "whatsNewNone": "không có lượt truy cập mới",
-    "whatsNewUnavailable": "dữ liệu hiện không khả dụng",
+    "whatsNewHeading": "Mới. 24 giờ qua",
+    "whatsNewNone": "Không có lượt truy cập mới",
+    "whatsNewUnavailable": "Dữ liệu hiện không khả dụng",
     "whatsNewMore": "+{n} nữa",
     "playLabel": "Phát dòng thời gian",
     "pauseLabel": "Tạm dừng dòng thời gian"

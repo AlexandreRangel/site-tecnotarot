@@ -207,9 +207,9 @@
     "countriesReachedOne": "részt vevő ország",
     "countriesLabelOne": "ország",
     "visitsLabelOne": "látogatás",
-    "whatsNewPrefix": "Új:",
-    "whatsNewNone": "nincs új látogatás",
-    "whatsNewUnavailable": "az adatok jelenleg nem érhetők el",
+    "whatsNewHeading": "Új. Az elmúlt 24 óra",
+    "whatsNewNone": "Nincs új látogatás",
+    "whatsNewUnavailable": "Az adatok jelenleg nem érhetők el",
     "whatsNewMore": "+{n} további",
     "playLabel": "Idővonal lejátszása",
     "pauseLabel": "Idővonal szüneteltetése"

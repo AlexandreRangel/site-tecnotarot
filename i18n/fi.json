@@ -207,9 +207,9 @@
     "countriesReachedOne": "maa mukana",
     "countriesLabelOne": "maa",
     "visitsLabelOne": "käynti",
-    "whatsNewPrefix": "Uutta:",
-    "whatsNewNone": "ei uusia käyntejä",
-    "whatsNewUnavailable": "tiedot eivät ole juuri nyt saatavilla",
+    "whatsNewHeading": "Uutta. Viimeiset 24 tuntia",
+    "whatsNewNone": "Ei uusia käyntejä",
+    "whatsNewUnavailable": "Tiedot eivät ole juuri nyt saatavilla",
     "whatsNewMore": "+{n} lisää",
     "playLabel": "Toista aikajana",
     "pauseLabel": "Keskeytä aikajana"

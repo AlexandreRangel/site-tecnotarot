@@ -207,9 +207,9 @@
     "countriesReachedOne": "negara menyertai",
     "countriesLabelOne": "negara",
     "visitsLabelOne": "lawatan",
-    "whatsNewPrefix": "Baharu:",
-    "whatsNewNone": "tiada lawatan baharu",
-    "whatsNewUnavailable": "data tidak tersedia buat masa ini",
+    "whatsNewHeading": "Baharu. 24 jam terakhir",
+    "whatsNewNone": "Tiada lawatan baharu",
+    "whatsNewUnavailable": "Data tidak tersedia buat masa ini",
     "whatsNewMore": "+{n} lagi",
     "playLabel": "Mainkan garis masa",
     "pauseLabel": "Jeda garis masa"

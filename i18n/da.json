@@ -207,9 +207,9 @@
     "countriesReachedOne": "land deltagende",
     "countriesLabelOne": "land",
     "visitsLabelOne": "besøg",
-    "whatsNewPrefix": "Nyt:",
-    "whatsNewNone": "ingen nye besøg",
-    "whatsNewUnavailable": "data er ikke tilgængelige lige nu",
+    "whatsNewHeading": "Nyt. Seneste 24 timer",
+    "whatsNewNone": "Ingen nye besøg",
+    "whatsNewUnavailable": "Data er ikke tilgængelige lige nu",
     "whatsNewMore": "+{n} mere",
     "playLabel": "Afspil tidslinjen",
     "pauseLabel": "Sæt tidslinjen på pause"

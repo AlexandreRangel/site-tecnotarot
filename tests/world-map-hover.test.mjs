@@ -84,6 +84,7 @@ function setup(lang = "en") {
     LANG_GEO: { "pt-BR": { iso: ["BR", "PT"] } },
     langName: (c) => c, unit: () => "visits", restoreDetail() {}, setActive() {}, scheduleLabels() {},
     tl: null, ensureMapOverlays() {},
+    cancelWhatsNew() {}, whatsNewIdle: () => false,
     suppressClick: false, dragState: null, pinchState: null, view: { k: 1, tx: 0, ty: 0 },
     pathAnchor: (p) => ({ x: 100 + countries.indexOf(p) * 150, y: 150 }),
   });
@@ -200,7 +201,7 @@ test("click and touch show only the clicked country's popup; language selection 
 });
 
 test("all 32 homepages and the world PWA load the updated map and service worker cache", () => {
-  const version = "/js/world-map.js?v=20270102-mys165c";
+  const version = "/js/world-map.js?v=20270102-mys165d";
   for (const { code } of languages) {
     const path = code === "en" ? "index.html" : code.toLowerCase() + "/index.html";
     assert.ok(read(path).includes('src="' + version + '"'), path);
@@ -209,5 +210,5 @@ test("all 32 homepages and the world PWA load the updated map and service worker
   const sw = read("world/sw.js");
   assert.ok(sw.includes('"' + version + '"'));
   assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v6-mys120b"') === false);
-  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v15-mys165c"'));
+  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v16-mys165d"'));
 });

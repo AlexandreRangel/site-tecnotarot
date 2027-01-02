@@ -3918,7 +3918,7 @@ html[dir="rtl"] .waitlist-select {
   inset-inline-end: auto;
   inset-inline-start: 0;
   width: min(300px, 100%);
-  max-height: 220px;
+  max-height: 220px;   /* js/world-map.js replaces it with the space really available when the list opens */
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0.35rem 0.3rem;
@@ -5501,13 +5501,23 @@ html[dir="rtl"] .world-head-actions .world-modal-close { left: auto; right: auto
   font-size: calc(1.2rem + 0.5pt);
 }
 
-/* --- World map modal, per Alexandre (23/12/2026): "what's new" line lists every country that gained
-   visits ("Brasil: 1, Hong Kong: 3"), never grouped, wrapping onto as many lines as needed, full width,
-   aligned to the modal's left axis (right axis in RTL). --- */
+/* --- World map, per Alexandre (02/01/2027): after a click on the visits, "New. Last 24 hours" and every country that
+   gained visits ("Brasil 177, Argentina 38") take the place of the hint AND of the language buttons for 10 s.
+   js/world-map.js gives the row the exact height of both, so nothing else moves; the list scrolls inside that
+   space only if it is longer. --- */
+.world-modal.world-new-open .world-langs { display: none; }
+.world-modal.world-new-open .world-hint-row {
+  align-items: stretch;
+  box-sizing: border-box;
+  margin-bottom: 0;
+}
 .world-hint-row .world-detail.world-detail-whats-new {
   flex: 1 1 100%;
   width: 100%;
   max-width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   white-space: normal;
   overflow-wrap: break-word;
   text-align: start;
@@ -5536,12 +5546,16 @@ html[dir="rtl"] .world-head-actions .world-modal-close { left: auto; right: auto
   min-height: 21.35px;
 }
 
-/* --- World map modal, per Alexandre (23/12/2026): the visits counter above the map is a hotspot (no underline,
-   same look and fixed slot) that replays the latest-additions blink 7 times and lists the countries. --- */
-.world-stats-row .world-stat-total {
+/* --- World map modal, per Alexandre (23/12/2026): the visits counter above the map is a hotspot (fixed slot).
+   02/01/2027: same box and dotted underline as .world-countries-btn, so it reads as clickable. --- */
+.world-stats-row .world-stat-total,
+.world-stats-row.world-stats-locked .world-stat-total {
+  display: inline-flex;
+  align-items: baseline;
+  text-decoration: underline dotted rgba(255, 193, 77, 0.6);
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
   cursor: pointer;
-  text-decoration: none;
-  text-decoration-line: none;
   -webkit-tap-highlight-color: transparent;
 }
 .world-stats-row .world-stat-total:focus { outline: none; }

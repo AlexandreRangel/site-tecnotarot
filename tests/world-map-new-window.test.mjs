@@ -1,4 +1,5 @@
-// MYS-165 (02/01/2027): "New" appears only after a click on the visits and lists the last 24 hours. No browser: the block of
+// MYS-165 (02/01/2027): "New. Last 24 hours" appears only after a click on the visits, for 10 s, in place of the language
+// buttons. No browser: the block of
 // js/world-map.js between the NEW-WINDOW markers runs in a small sandbox with a fake log and fake elements.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -29,12 +30,19 @@ const live = (end = END, countries = snapshot(0)) => ({ updatedAtIso: iso(end), 
 
 class El {
   constructor(tag) {
-    this.tagName = tag; this.childNodes = []; this.dataset = {}; this.parentNode = null; this.own = "";
+    this.tagName = tag; this.childNodes = []; this.dataset = {}; this.parentNode = null; this.own = ""; this.style = {};
     const set = new Set();
     this.classList = { add: (...c) => c.forEach((x) => set.add(x)), remove: (...c) => c.forEach((x) => set.delete(x)), contains: (c) => set.has(c), toggle: (c, on) => (on ? set.add(c) : set.delete(c)) };
   }
-  get textContent() { return this.own + this.childNodes.map((c) => (typeof c === "string" ? c : c.textContent)).join(""); }
+  get textContent() { return this.tagName === "br" ? "\n" : this.own + this.childNodes.map((c) => (typeof c === "string" ? c : c.textContent)).join(""); }
   set textContent(v) { this.replaceChildren(); this.own = v; }
+  set innerHTML(v) { assert.equal(v, ""); this.replaceChildren(); }
+  get parentElement() { return this.parentNode; }
+  appendChild(k) { this.childNodes.push(k); if (k instanceof El) k.parentNode = this; return k; }
+  contains(x) { return !!x && (x === this || this.childNodes.some((c) => c instanceof El && c.contains(x))); }
+  getBoundingClientRect() { return this.rect || { top: 0, bottom: 0, height: 0 }; }
+  setAttribute() {}
+  querySelectorAll() { return []; }
   get lastChild() { return this.childNodes.at(-1); }
   replaceChildren(...kids) {
     this.childNodes.forEach((c) => { if (c.parentNode) c.parentNode = null; });
@@ -50,7 +58,7 @@ function setup({ lang = "en", stats = live(), now = END + 10 * 60000, entries = 
   class FakeDate extends Date { static now() { return clock.now; } }
   const ctx = vm.createContext({
     Intl, Date: FakeDate, console,
-    document: { createElement: (t) => new El(t) },
+    document: { createElement: (t) => new El(t), createTextNode: (x) => x, activeElement: null },
     setTimeout: (f, ms) => { timers.push({ f, ms }); return timers.length; },
     clearTimeout: (id) => { if (timers[id - 1]) timers[id - 1].dead = true; },
     fetch: () => new Promise((resolve, reject) => requests.push({
@@ -61,28 +69,35 @@ function setup({ lang = "en", stats = live(), now = END + 10 * 60000, entries = 
   vm.runInContext(`
     const LOG_URL = "x"; let tl = null, openSeq = 0, stats = null, statsAreLive = true, refreshInFlight = false, statsFetchedAt = 0;
     const STATS_LIVE_URL = "live"; let nextLive = null; const fetchStatsJson = async () => nextLive;
-    const modal = { hidden: false };
-    const languages = [], statsRow = { querySelector: () => null }, pulses = [];
+    const languages = [], pulses = [];
     let clickPulseSeq = 0;
-    const applyHeatmap = () => {}, renderStats = () => {}, renderLangPills = () => {}, clearAllPulses = () => {}, closeTips = () => {};
-    const setActive = () => restoreDetail();
+    const applyHeatmap = () => {}, renderStats = () => {}, renderLangPills = () => {}, clearAllPulses = () => pulses.push(['clear']), closeTips = () => {};
+    let pinnedCountry = null, activeLang = null;
+    const svgEl = () => null, scheduleLabels = () => {}, unit = (n, k) => k, langMeta = () => null, makeFlagEl = () => null;
+    const langName = (c) => c, langVisits = () => 5, countryVisits = () => 7, langsForCountry = () => [], clearPinnedCountry = () => {};
     const pulseGrown = (g) => pulses.push(["hourly", g.isos]), pulseGrown7 = (g) => pulses.push(["click", g.isos]);
     const stopTimeline = () => { tl = null; };`, ctx);
-  ctx.detail = new El("p"); ctx.detail.textContent = "hint";
+  ctx.detail = new El("p"); ctx.detail.textContent = d.world.hint;
+  ctx.row = new El("div"); ctx.row.appendChild(ctx.detail); ctx.row.rect = { top: 600, bottom: 624, height: 24 };
+  ctx.modal = new El("div"); ctx.modal.hidden = false;
+  ctx.langsBox = new El("div"); ctx.langsBox.rect = { top: 630, bottom: 730.5, height: 100.5 };
+  ctx.pill = new El("button"); ctx.langsBox.appendChild(ctx.pill);
+  ctx.visits = new El("span"); ctx.visits.focus = () => { ctx.document.activeElement = ctx.visits; };
+  ctx.statsRow = { querySelector: (q) => (q === ".world-stat-total" ? ctx.visits : null) };
   ctx.t = (k) => d.world[k.replace("world.", "")] ?? k;
   ctx.uiLang = () => lang;
-  ctx.restoreDetail = () => { if (!vm.runInContext("renderWhatsNew()", ctx)) ctx.detail.textContent = "hint"; };
-  const helpers = ["fmt", "num", "visitsOf", "regionNameShort", "listSeparator", "statsKey", "totalOf", "visitedCountOf", "langVisitsOf", "refreshStats", "applyStatsUpdate", "onVisitsHotspot"].map(fnSource).join("\n");
-  vm.runInContext("const LANG_GEO = {}, CLICK_PULSE_MS = 7000;\n" + helpers + "\n" + block, ctx);
+  const helpers = ["fmt", "num", "visitsOf", "regionNameShort", "listSeparator", "statsKey", "totalOf", "visitedCountOf", "langVisitsOf", "refreshStats", "applyStatsUpdate", "onVisitsHotspot", "setActive", "restoreDetail", "showCountryDetail"].map(fnSource).join("\n");
+  vm.runInContext("const LANG_GEO = {}, WHATS_NEW_MS = " + source.match(/const WHATS_NEW_MS = (\d+);/)[1] + ";\n" + helpers + "\n" + block, ctx);
   ctx.incoming = stats; vm.runInContext("stats = incoming", ctx);
   return {
     ctx, clock, requests, timers, d, run: (code) => vm.runInContext(code, ctx),
-    text: () => ctx.detail.textContent, pulses: () => JSON.parse(vm.runInContext("JSON.stringify(pulses)", ctx)),
+    text: () => (ctx.detail.textContent === d.world.hint ? "hint" : ctx.detail.textContent.replaceAll("\u00a0", " ")),
+    langsHidden: () => ctx.modal.classList.contains("world-new-open"), pulses: () => JSON.parse(vm.runInContext("JSON.stringify(pulses)", ctx)),
     setLive(s) { ctx.incoming = s; vm.runInContext("nextLive = incoming", ctx); },
   };
 }
 const settle = async () => { for (let i = 0; i < 12; i++) await null; await new Promise((r) => setImmediate(r)); };
-const DAY = "New Jan 1 01:00 – Jan 2 01:00 (GMT-3): Brazil: 33, Argentina: 20";
+const DAY = "New. Last 24 hours\nBrazil 33, Argentina 20";
 // Page open, the visits counter clicked, log answered.
 async function clicked(options) {
   const m = setup(options);
@@ -109,18 +124,22 @@ test("idle: the hint stays, also through automatic updates, which only blink the
   assert.equal(m.timers.length, 0);
 });
 
-test("a click on the visits shows 24 hours with interval and every country for 7 s, then the hint returns", async () => {
+test("a click on the visits shows 24 hours and every country for 10 s instead of the language buttons, then the hint returns", async () => {
   const m = await clicked();
   assert.equal(m.text(), DAY);
-  assert.ok(m.ctx.detail.childNodes.every((c) => typeof c === "string" || c.tagName === "bdi"), "plain text, nothing to click");
-  assert.deepEqual(m.pulses(), [["click", ["BR", "AR"]]]);
-  assert.equal(m.timers.at(-1).ms, 7000);
+  assert.ok(m.ctx.detail.childNodes.every((c) => typeof c === "string" || c.tagName === "br"), "plain text, nothing to click");
+  assert.deepEqual(m.pulses(), [["clear"], ["click", ["BR", "AR"]]]);
+  assert.equal(m.timers.at(-1).ms, 10000);
+  assert.ok(m.langsHidden());
+  assert.equal(m.ctx.row.style.height, "130.5px", "hint row + language buttons: nothing around the block moves");
   expire(m);
   assert.equal(m.text(), "hint");
+  assert.ok(!m.langsHidden());
+  assert.equal(m.ctx.row.style.height, "");
   assert.ok(!m.ctx.detail.classList.contains("world-detail-whats-new"));
 });
 
-test("every click shows 24 hours and restarts the 7 s", async () => {
+test("every click shows 24 hours and restarts the 10 s", async () => {
   const m = await clicked();
   m.run("onVisitsHotspot()"); await settle();
   assert.equal(m.text(), DAY);
@@ -155,8 +174,9 @@ test("automatic refresh while the line is open: still 24 hours, new reading, sam
   m.clock.now += H;
   m.setLive(live(END + H, { ...snapshot(0), BR: 1012 }));
   m.run("refreshStats()"); await settle();
-  assert.equal(m.text(), "New Jan 1 02:00 – Jan 2 02:00 (GMT-3): Brazil: 35, Argentina: 20");
-  assert.equal(m.timers.length, 1, "the 7 s are not extended");
+  assert.equal(m.text(), "New. Last 24 hours\nBrazil 35, Argentina 20");
+  assert.equal(m.timers.length, 1, "the 10 s are not extended");
+  assert.ok(m.langsHidden());
   expire(m);
   assert.equal(m.text(), "hint");
 });
@@ -183,7 +203,7 @@ test("an hour absent from the log means no change: the record in force at the st
 });
 
 test("errors say so, never show cumulative numbers, and the next click recovers", async () => {
-  const unavailable = "New: data unavailable right now";
+  const unavailable = "New. Last 24 hours\nData unavailable right now";
   for (const how of ["http", "fail"]) {
     const m = setup();
     m.run("onVisitsHotspot()");
@@ -206,33 +226,140 @@ test("errors say so, never show cumulative numbers, and the next click recovers"
 
 test("no visits in 24 hours is said in words; negative corrections are ignored", async () => {
   const m = await clicked({ stats: live(END, { ...snapshot(24), CL: 5 }) });
-  assert.equal(m.text(), "New Jan 1 01:00 – Jan 2 01:00 (GMT-3): no new visits");
+  assert.equal(m.text(), "New. Last 24 hours\nNo new visits");
 });
 
-test("a country pinned while the line is open replaces it and survives the timer", async () => {
+test("choosing a country or a language ends the block for good and brings the language buttons back", async () => {
+  for (const choose of [`detail.dataset.pinned = "country:BR"; showCountryDetail({ getAttribute: (k) => (k === "data-iso" ? "BR" : "Brazil") })`, `setActive("pt-BR", true)`]) {
+    const m = await clicked();
+    m.run(choose);
+    assert.ok(!m.langsHidden());
+    assert.equal(m.ctx.row.style.height, "");
+    assert.ok(m.timers.at(-1).dead, "timer cancelled");
+    assert.match(m.text(), /^(Brazil|pt-BR) · /);
+    m.run("delete detail.dataset.pinned; setActive(null)");
+    assert.equal(m.text(), "hint", "it does not come back when the choice is cleared");
+    m.run("onVisitsHotspot()"); await settle();
+    assert.equal(m.text(), DAY);
+    assert.ok(m.langsHidden());
+  }
+});
+
+test("closing the map ends the block; reopening starts with the hint and the language buttons", async () => {
   const m = await clicked();
-  m.ctx.detail.classList.remove("world-lang-prompt-new", "world-detail-whats-new");   // as showCountryDetail does
-  m.ctx.detail.textContent = "Brazil"; m.ctx.detail.dataset.pinned = "country:BR";
-  assert.equal(m.run("renderWhatsNew()"), false);
-  expire(m);
-  assert.equal(m.text(), "Brazil");
-  m.run("onVisitsHotspot()"); await settle();   // a click on the visits takes the line, as before
-  assert.equal(m.text(), DAY);
-  m.run("tl = {}"); assert.equal(m.run("renderWhatsNew()"), false);
+  m.run("endWhatsNew(); modal.hidden = true");   // as close() does
+  assert.ok(!m.langsHidden());
+  m.run("modal.hidden = false; setActive(null)");
+  assert.equal(m.text(), "hint");
+  const close = fnSource("close");
+  assert.ok(close.includes("endWhatsNew();") && close.indexOf("endWhatsNew();") < close.indexOf("modal.hidden = true"));
 });
 
-test("32 languages: own texts, interval, time zone and no raw keys", async () => {
+const PLAY = `let lastPlayClickAt = -1e9, lastPlayStartAt = 0, wantSlow = false; const performance = { now: () => 1e6 }, DBL_CLICK_MS = 380;
+    const playBtn = {}, setPlayState = () => {}; let answer; const fetchLog = () => new Promise((r) => { answer = r; });
+    ${fnSource("onPlayClick")}; onPlayClick()`;
+test("Play ends the block and its blinking at once, also when the log fails to load", async () => {
+  const m = await clicked();
+  m.run(PLAY);
+  assert.deepEqual(m.pulses().at(-1), ["clear"], "blinking stopped");
+  assert.ok(m.timers.at(-1).dead);
+  assert.equal(m.text(), "hint");
+  assert.ok(!m.langsHidden(), "before the log arrives");
+  m.run("answer(null)"); await settle();
+  assert.equal(m.text(), "hint");
+});
+
+test("Play while a click on the visits waits for its data: the list and the blinking never appear", async () => {
+  for (const arrives of ["during playback", "after playback ended"]) {
+    const m = setup();
+    m.run("onVisitsHotspot()");
+    m.run(PLAY);
+    if (arrives === "after playback ended") { m.run("answer(null)"); await settle(); assert.equal(m.run("tl"), null); }
+    m.requests[0].ok(); await settle();
+    assert.equal(m.text(), "hint", arrives);
+    assert.ok(!m.langsHidden(), arrives);
+    assert.equal(m.timers.length, 0, arrives);
+    assert.ok(!m.pulses().some(([kind]) => kind === "click"), arrives);
+    m.run("tl = null; onVisitsHotspot()"); await settle();
+    assert.equal(m.text(), DAY, "a new click works normally");
+  }
+});
+
+test("mouse moves do not redraw the list, hovering a country does not replace it", async () => {
+  const m = await clicked();
+  const br = m.ctx.detail.childNodes[1];
+  m.ctx.detail.scrollTop = 40;
+  m.run("restoreDetail(); restoreDetail()");
+  assert.equal(m.ctx.detail.childNodes[1], br);
+  m.run("renderWhatsNew(true)");   // resize: measured again, scroll kept
+  assert.equal(m.ctx.detail.scrollTop, 40);
+  assert.equal(m.text(), DAY);
+  assert.match(source, /if \(p\) \{ if \(!whatsNewIdle\(\)\) showCountryDetail\(p\); moveHoverTip\(e, p\); \}/);
+});
+
+test("changing language with the block open rewrites it and keeps the buttons hidden", async () => {
+  const m = await clicked();
+  m.ctx.detail.textContent = "translated hint";   // js/i18n.js rewrites every [data-i18n] element first
+  m.ctx.uiLang = () => "pt-BR"; m.ctx.t = (k) => dict("pt-BR").world[k.replace("world.", "")];
+  m.run("setActive(null)");   // the langchange handler
+  assert.equal(m.text(), "Novos. Últimas 24 horas\nBrasil 33, Argentina 20");
+  assert.ok(m.langsHidden());
+  expire(m);
+  assert.ok(!m.langsHidden());
+});
+
+test("keyboard focus on a language button moves to the visits counter; other focus is left alone", async () => {
+  const m = setup();
+  m.ctx.document.activeElement = m.ctx.pill;
+  m.run("onVisitsHotspot()"); m.requests[0].ok(); await settle();
+  assert.equal(m.ctx.document.activeElement, m.ctx.visits);
+  const other = setup(), play = new El("button");
+  other.ctx.document.activeElement = play;
+  other.run("onVisitsHotspot()"); other.requests[0].ok(); await settle();
+  assert.equal(other.ctx.document.activeElement, play);
+});
+
+test("countries popup: to the bottom of the map on desktop, above the language buttons on phones", () => {
+  const size = (phone, { langs = 630, map = 600, view = 900 } = {}) => {
+    const box = (r) => ({ getBoundingClientRect: () => r });
+    const ctx = vm.createContext({ tip: { style: {} }, statsRow: box({ bottom: 94 }), mapWrap: box({ bottom: map }), langsBox: box({ top: langs, height: langs ? 100 : 0 }), window: { innerHeight: view, matchMedia: () => ({ matches: phone }) } });
+    vm.runInContext(fnSource("sizeCountriesTip") + "; sizeCountriesTip(tip)", ctx);
+    return ctx.tip.style.maxHeight;
+  };
+  assert.equal(size(false), "500px");
+  assert.equal(size(false, { view: 400 }), "292px", "never below the screen");
+  assert.equal(size(true), "524px");
+  assert.equal(size(true, { langs: 0 }), "500px", "language buttons hidden by the 24-hour block");
+  assert.equal(size(true, { langs: 280 }), "220px", "never shorter than before");
+});
+
+test("the visits counter has the underline of the countries counter", () => {
+  const css = read("css/style.css");
+  const rule = (sel) => css.slice(css.indexOf("\n" + sel + " {")).split("}")[0];
+  const deco = (r) => ["text-decoration", "text-underline-offset", "text-decoration-thickness", "cursor", "align-items", "display"].map((k) => r.match(new RegExp("\\n  " + k + ": ([^;]+);"))?.[1]);
+  const countries = deco(rule(".world-countries-btn"));
+  assert.ok(countries.every(Boolean));
+  assert.deepEqual(deco(rule(".world-stats-row.world-stats-locked .world-stat-total")), countries);
+  assert.ok(!/world-stat-total[^}]*text-decoration(-line)?: none/.test(css));
+});
+
+test("32 languages: own heading and texts, no colon and no time range", async () => {
   assert.equal(languages.length, 32);
   const en = dict("en").world;
   for (const code of languages) {
     const m = await clicked({ lang: code });
-    for (const k of ["whatsNewNone", "whatsNewUnavailable"]) {
+    for (const k of ["whatsNewHeading", "whatsNewNone", "whatsNewUnavailable"]) {
       assert.ok(m.d.world[k], code + " " + k);
+      assert.doesNotMatch(m.d.world[k], /[:：﹕︰]/, code + " " + k);
       if (code !== "en") assert.notEqual(m.d.world[k], en[k], code + " " + k);
     }
-    for (const k of ["whatsNewShow24h", "whatsNewShow1h"]) assert.ok(!(k in m.d.world), code + " " + k + " is gone");
-    assert.match(m.text(), /01:00 – .*01:00 \(.*3\u200e?\)\s?[:：]/, code + ": " + m.text());
-    assert.ok(!m.text().includes("undefined"), code);
+    assert.ok(!("whatsNewPrefix" in m.d.world), code);
+    const [heading, data, ...rest] = m.text().split("\n");
+    assert.equal(rest.length, 0, code);
+    assert.equal(heading, m.d.world.whatsNewHeading, code);
+    assert.match(heading, /24/, code);
+    assert.match(data, /^\D+ 33(, |، )\D+ 20$/, code + ": " + data);
+    assert.doesNotMatch(m.text(), /[:：﹕︰]|undefined|GMT/, code);
   }
-  assert.match((await clicked({ lang: "pt-BR" })).text(), /^Novos 1 de jan\. 01:00 – 2 de jan\. 01:00 \(GMT-3\): Brasil: 33, Argentina: 20$/);
+  assert.equal((await clicked({ lang: "pt-BR" })).text(), "Novos. Últimas 24 horas\nBrasil 33, Argentina 20");
 });

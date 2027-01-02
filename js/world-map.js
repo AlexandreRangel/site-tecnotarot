@@ -305,12 +305,11 @@ window.TecnoWorldMap = (() => {
 
   // --- "What's new" in the hint line under the map (22/12/2026, Alexandre) ---
   // 23/12/2026, Alexandre: never group or cut the list (no "+N more"), no "+" signs; every country that gained
-  // visits is listed as "Country: N, Country: N" with short country names, wrapping onto extra lines if needed.
-  // e.g. PT-BR "Novos: Brasil: 1, Hong Kong: 3" (23/12/2026, Alexandre: short prefix "Novos:" / "New:" and the shortest natural word per language).
+  // visits is listed as "Country N, Country N" with short country names, wrapping onto extra lines if needed.
   // --- NEW-WINDOW START (MYS-165, 02/01/2027, Alexandre) ---
   // "New" appears only after a click on the visits counter, for a few seconds, and lists the visits of the last
   // 24 hours. Hourly updates never open it. The rest of the time the normal hint is on screen.
-  // The window ends at the latest hourly reading (updatedAtIso) and its interval is always shown in local time.
+  // The window ends at the latest hourly reading (updatedAtIso); the block does not show the interval.
   // Count = latest cumulative reading - the log record in force at the start of the window. The log skips hours
   // without changes, so the newest record at or before the start is the right baseline.
   const HOUR_MS = 3600000;
@@ -388,27 +387,6 @@ window.TecnoWorldMap = (() => {
     return { total: !!(win.countries && win.countries.length), countries: false, langs: [], isos: (win.countries || []).map((c) => c.iso) };
   }
 
-  function zoneName(d) {
-    for (const timeZoneName of ["shortOffset", "short"]) {
-      try {
-        const part = new Intl.DateTimeFormat(uiLang(), { timeZoneName }).formatToParts(d).find((p) => p.type === "timeZoneName");
-        if (part) return part.value;
-      } catch { /* older engines without shortOffset */ }
-    }
-    return "";
-  }
-
-  // "1 Jan 01:00 – 2 Jan 01:00 (GMT-3)". 24-hour clock like the other stamps.
-  function windowRange(win) {
-    const s = new Date(win.start), e = new Date(win.end);
-    const p2 = (n) => String(n).padStart(2, "0");
-    const point = (d) => new Intl.DateTimeFormat(uiLang(), { day: "numeric", month: "short" }).format(d) + " " +
-      p2(d.getHours()) + ":" + p2(d.getMinutes());
-    const zs = zoneName(s), ze = zoneName(e);
-    const zone = (z) => (z ? " (" + z + ")" : "");
-    return point(s) + (zs !== ze ? zone(zs) : "") + " – " + point(e) + zone(ze);   // both zones if the clock changed
-  }
-
   // Short country name in the page language (e.g. "EUA"/"US", "Hong Kong"), falling back to the normal name.
   function regionNameShort(iso) {
     try {
@@ -419,7 +397,7 @@ window.TecnoWorldMap = (() => {
     return regionName(iso);
   }
 
-  // List separator (23/12/2026, Alexandre: "Brasil: 1, Hong Kong: 3"): comma + space, Arabic comma in Arabic.
+  // List separator (23/12/2026, Alexandre): comma + space, Arabic comma in Arabic.
   function listSeparator() {
     return /^ar\b/i.test(uiLang()) ? "، " : ", ";
   }
@@ -429,22 +407,52 @@ window.TecnoWorldMap = (() => {
     return whatsNew && !detail.dataset.pinned && !tl;
   }
 
-  function renderWhatsNew() {
-    if (!whatsNewIdle()) { detail.classList.remove("world-detail-whats-new"); return false; }
+  // While the block is on screen the language buttons are hidden and the block gets exactly their space plus the
+  // hint row's, measured with the normal hint in place, so the map and the modal never move.
+  function setWhatsNewLayout(on) {
+    const row = detail.parentElement;
+    modal.classList.remove("world-new-open");
+    if (row) row.style.height = "";
+    if (!on) return;
+    detail.classList.remove("world-lang-prompt-new", "world-detail-whats-new");
+    detail.textContent = t("world.hint");
+    const height = row ? langsBox.getBoundingClientRect().bottom - row.getBoundingClientRect().top : 0;
+    if (langsBox.contains(document.activeElement)) {   // a hidden button cannot keep the keyboard focus
+      const visits = statsRow.querySelector(".world-stat-total");
+      if (visits) visits.focus({ preventScroll: true });
+    }
+    modal.classList.add("world-new-open");
+    if (height > 0) row.style.height = height + "px";
+  }
+
+  // "New. Last 24 hours", line break, "Brazil 177, Argentina 38, …": no colons and no time range (02/01/2027, Alexandre).
+  let whatsNewDrawn = null;   // { text, br } on screen: redrawing the same text would lose the list's scroll position
+  function renderWhatsNew(remeasure = false) {
+    if (!whatsNewIdle()) { clearWhatsNewBlock(); return false; }
     const win = newWindow();
-    const prefix = t("world.whatsNewPrefix");
-    const colon = (prefix.match(/\s*[:：]\s*$/) || [":"])[0];
-    const word = prefix.slice(0, prefix.length - (prefix.endsWith(colon) ? colon.length : 0));
+    const heading = t("world.whatsNewHeading");
     let body;
     if (win.error) body = t("world.whatsNewUnavailable");
     else if (!win.countries.length) body = t("world.whatsNewNone");
-    else body = win.countries.map((c) => regionNameShort(c.iso) + ": " + fmt(c.delta)).join(listSeparator());   // all items, never grouped (23/12/2026, Alexandre)
-    const range = document.createElement("bdi");   // keeps the interval in order inside right-to-left text
-    range.textContent = win.start ? windowRange(win) : "";
-    detail.replaceChildren(word + (win.start ? " " : ""), range, colon + " " + body);
-    detail.classList.add("world-lang-prompt-new");
-    detail.classList.add("world-detail-whats-new");
+    // all items, never grouped (23/12/2026, Alexandre); the no-break space keeps each number with its country
+    else body = win.countries.map((c) => regionNameShort(c.iso) + "\u00a0" + fmt(c.delta)).join(listSeparator());
+    const text = heading + "\n" + body;
+    if (!remeasure && whatsNewDrawn && whatsNewDrawn.text === text && whatsNewDrawn.br.parentNode === detail) return true;
+    const scroll = detail.scrollTop;
+    setWhatsNewLayout(true);
+    const br = document.createElement("br");
+    detail.replaceChildren(heading, br, body);
+    detail.classList.add("world-lang-prompt-new", "world-detail-whats-new");
+    detail.scrollTop = scroll;
+    whatsNewDrawn = { text, br };
     return true;
+  }
+
+  function clearWhatsNewBlock() {
+    detail.classList.remove("world-lang-prompt-new", "world-detail-whats-new");
+    if (!whatsNewDrawn) return;
+    whatsNewDrawn = null;
+    setWhatsNewLayout(false);
   }
 
   function showWhatsNew(ms) {
@@ -454,12 +462,16 @@ window.TecnoWorldMap = (() => {
     whatsNewTimer = setTimeout(endWhatsNew, ms);
   }
 
-  function endWhatsNew() {
+  // Something else takes the line for good (a country, a language): the block ends and the language buttons return.
+  function cancelWhatsNew() {
     if (whatsNewTimer) { clearTimeout(whatsNewTimer); whatsNewTimer = null; }
-    if (!whatsNew) return;
-    const wasShown = detail.classList.contains("world-lang-prompt-new");
     whatsNew = false;
-    detail.classList.remove("world-lang-prompt-new");
+    clearWhatsNewBlock();
+  }
+
+  function endWhatsNew() {
+    const wasShown = !!whatsNewDrawn;
+    cancelWhatsNew();
     if (wasShown && modal && !modal.hidden) restoreDetail();
   }
 
@@ -621,13 +633,12 @@ window.TecnoWorldMap = (() => {
     });
     if (!code) {
       if (!renderWhatsNew()) {
-        detail.classList.remove("world-lang-prompt-new", "world-detail-whats-new");
         detail.textContent = t("world.hint");
       }
       scheduleLabels();
       return;
     }
-    detail.classList.remove("world-lang-prompt-new", "world-detail-whats-new");
+    cancelWhatsNew();
     const visits = langVisits(code);
     const countries = geo ? geo.iso.length : 0;
     detail.innerHTML = "";
@@ -647,7 +658,7 @@ window.TecnoWorldMap = (() => {
   // Info line under the map (fixed reserved height -> no layout shift).
   function showCountryDetail(p) {
     const iso = p.getAttribute("data-iso");
-    detail.classList.remove("world-lang-prompt-new", "world-detail-whats-new");
+    cancelWhatsNew();
     const name = p.getAttribute("data-name") || iso;
     const langs = langsForCountry(iso).map((c) => langName(c));
     const visits = countryVisits(iso);
@@ -1725,7 +1736,8 @@ window.TecnoWorldMap = (() => {
       if (e.pointerType === "touch") return;
       if (dragState && dragState.active || pinchState) return;
       const p = e.target.closest(".world-countries path");
-      if (p) { showCountryDetail(p); moveHoverTip(e, p); }
+      // Hovering never interrupts the 24-hour block; the tooltip still shows the country.
+      if (p) { if (!whatsNewIdle()) showCountryDetail(p); moveHoverTip(e, p); }
       else { restoreDetail(); hideHoverTip(); }
     });
     svg.addEventListener("pointerleave", () => {
@@ -2116,6 +2128,19 @@ window.TecnoWorldMap = (() => {
     if (btn) btn.setAttribute("aria-expanded", String(open));
     const tip = btn && document.getElementById(btn.getAttribute("aria-controls"));
     if (tip) tip.classList.toggle("is-open", open);
+    if (open && tip && tip.classList.contains("world-countries-tip")) sizeCountriesTip(tip);
+  }
+
+  // Countries popup (02/01/2027, Alexandre): on desktop it may grow down to the bottom edge of the map; on phones, where
+  // the map is short, down to the language buttons. Never shorter than the 220px it always had (if they fit on the
+  // screen). It scrolls inside only when the list is still longer than that.
+  function sizeCountriesTip(tip) {
+    const top = statsRow.getBoundingClientRect().bottom + 6;   // the popup's own "top" in the style sheet
+    const phone = window.matchMedia && window.matchMedia("(max-width: 640px)").matches;
+    const langs = langsBox.getBoundingClientRect();
+    const limit = phone && langs.height ? langs.top - 6 : mapWrap.getBoundingClientRect().bottom;
+    const screen = window.innerHeight - 8 - top;
+    tip.style.maxHeight = Math.floor(Math.min(screen, Math.max(220, limit - top))) + "px";
   }
 
   function closeTips(except) {
@@ -2224,6 +2249,12 @@ window.TecnoWorldMap = (() => {
         if (e.repeat) return;
         onVisitsHotspot();
       }
+    });
+    window.addEventListener("resize", () => {
+      if (modal.hidden) return;
+      if (whatsNewDrawn) renderWhatsNew(true);
+      const tip = statsRow.querySelector(".world-countries-tip.is-open");
+      if (tip) sizeCountriesTip(tip);
     });
     const infoHost = document.getElementById("world-info");
     const infoBtn = document.getElementById("world-info-btn");
@@ -2896,6 +2927,10 @@ window.TecnoWorldMap = (() => {
     const seq = openSeq;
     lastPlayStartAt = clickAt;
     wantSlow = false;
+    // Playback takes over at once: no 24-hour block, no blinking, and a click on the visits still waiting for its data is dropped.
+    clickPulseSeq++;
+    endWhatsNew();
+    clearAllPulses();
     tl = { loading: true, liveStats: stats };
     setPlayState("loading");
     const entries = await fetchLog();
@@ -2907,7 +2942,6 @@ window.TecnoWorldMap = (() => {
       setPlayState("idle");
       return;
     }
-    endWhatsNew();
     closeTips(null);
     delete detail.dataset.pinned;
     setActive(null);   // the hint line below the map keeps its normal text during playback
@@ -2931,10 +2965,11 @@ window.TecnoWorldMap = (() => {
   // --- Visits counter hotspot (23/12/2026, Alexandre) ---
   // Clicking / tapping "N visitas" above the map (or Enter / Space on it): the countries with visits in the last
   // 24 hours blink 7 times (the automatic hourly blink keeps its 9 blinks set by Alexandre on 22/12/2026) and
-  // #world-detail shows the interval and the full list "Novos …: País: N, País: N" (no "+", never grouped)
-  // for 7 s, then returns to the normal hint (02/01/2027, Alexandre: the only way to open this line).
+  // #world-detail shows "Novos. Últimas 24 horas" and the full list "País N, País N" (no "+", never grouped)
+  // for 10 s in place of the language buttons, then both return (02/01/2027, Alexandre: the only way to open it).
   const CLICK_PULSE_BLINKS = 7;
   const CLICK_PULSE_MS = CLICK_PULSE_BLINKS * 1000;
+  const WHATS_NEW_MS = 10000;
   let clickPulseSeq = 0;
 
   // Clear every running blink (hourly 9x or a previous click 7x) so the sequence restarts from zero.
@@ -2986,9 +3021,10 @@ window.TecnoWorldMap = (() => {
     if (tl) return;   // playback started meanwhile: leave it alone
     clearAllPulses();
     closeTips(null);
-    if (detail.dataset.pinned) { delete detail.dataset.pinned; setActive(null); }
+    delete detail.dataset.pinned;
+    setActive(null);   // also drops a language that was only being previewed
     pulseGrown7(grewInWindow(newWindow()));   // blinks the countries listed in the line
-    showWhatsNew(CLICK_PULSE_MS);
+    showWhatsNew(WHATS_NEW_MS);
   }
 
   // Safe test hook (console / headless checks only, never called by the page): simulates an hourly update
