@@ -165,15 +165,19 @@ from the opening swell and from the user volume, so the slider works as usual du
 - Bars never touch the border: the space between the border and the bars, on the four sides, is at least the gap between two bars.
 - Canvases use whole device pixels (`ResizeObserver`, up to 2x). No layout is read inside the loop.
 - `prefers-reduced-motion`: four updates per second, no transitions, no sparks, and the fullscreen stars stand still.
-- **Sparks**: small round glows (7% are 4-point stars) thrown from the tip of a bar by a note attack, bass included. They flow at a
-  steady rate: the threshold adapts to aim for 3 births per second, never more than 4 per second plus 2 saved, big peaks
-  included, and there are none in the first 0.8 s of sound or in silence. They are drawn on the same canvas after the bars, on every FFT, from a fixed pool of 21 per canvas: up to 18 alive, and 3 more
-  for big peaks in dense passages. One frequency region (12% of the width to each side of a peak) gets at most
-  40% of them (7 of 18), and the last 5 free places are only for regions without sparks. All their settings are in `SPARKS`,
-  at the top of `js/audio.js`.
-  In fullscreen only (`SPARKS.fullscreen`), there is room for 3 more: up to 21 alive, and 24 with the 3 extra ones for big peaks.
-  There each spark also draws its own fade time at birth, 100% to 130% of `fadeS`; the curve and the slower fade while the bar
-  rings are the same. The birth rate does not change.
+- **Sparks**: small round glows (7% are 4-point stars) thrown from the tip of a bar by a note attack, bass included. None in the
+  first 0.8 s of sound or in silence. They are drawn on the same canvas after the bars, on every FFT, from a fixed pool per canvas.
+  All their settings are in `SPARKS`, at the top of `js/audio.js`.
+  - *Room*: up to 24 alive, and 3 more for big peaks and moments in dense passages (27). Fullscreen (`SPARKS.fullscreen`): 27, and 30.
+    One frequency region (12% of the width to each side of a peak) gets at most 40% of them, and the steady flow leaves the last 3
+    places to regions without sparks, big peaks and moments. A spark past 70% of its life (50% for a big peak or a moment) no longer
+    holds its place: when the room is over, the most faded one goes. So a full pool never stops the births.
+  - *Richness*: the mean level of all the bands, without the user volume. From calm to rich music, the steady flow aims for 1.7 to 4
+    births per second (never more than 2.5 to 6, plus 2 to 4 saved). Its threshold adapts to that.
+  - *Moments*: when the whole spectrum jumps above its own last 0.15 s, 2 to 6 sparks are born together on the bars that rose most
+    (fewer in calm music). They have a budget of their own (6, and 0.5 to 2.5 more per second), so the flow cannot use it up.
+  - In fullscreen each spark draws its own fade time at birth, 100% to 130% of `fadeS`; the curve and the slower fade while the bar
+    rings are the same everywhere.
 - Canvases in the cards are decorative (`aria-hidden="true"`). The buttons carry the state and the localized label.
 - A card's panel opens below its button, with the same width, only while that deck plays.
 - **Fullscreen**: a click, tap, Enter or Space on an FFT that plays opens one overlay (`.fft-fullscreen`) whose canvas is one more view

@@ -21,19 +21,26 @@ window.TecnoAudio = (() => {
   // ---- FFT sparks: the ONE place to tweak them (Alexandre, 31/12/2026). Used by every FFT: top, deck cards, fullscreen.
   // A spark is a small round glow (now and then a 4-point star) thrown from the tip of a bar by a note attack.
   // No attack, no spark: the rate below only decides how strong an attack has to be.
+  // Three ways to be born: the steady flow (Rate), one very strong peak (Big peaks) and the whole music jumping (Moments).
   // Lengths and speeds are CSS px on a small FFT (scaleRefPx tall); taller canvases multiply them all by one scale.
   const SPARKS = {
-    max: 18, // sparks alive at the same time on each FFT
-    burst: 3, // extra ones, for big peaks only, while many of them come close together (see "Big peaks")
+    max: 24, // sparks alive at the same time on each FFT
+    burst: 3, // extra ones, for big peaks and moments only, while many of them come close together (see "Big peaks")
     tones: ["#FFD86B", "#7FFFD4", "#7FE8FF", "#85FFB0"], // yellow, aqua, blue, green
     starChance: 0.07, // each new spark: chance to be the star below instead of the round dot
     shape: "M6 0C6.6 4.1 7.9 5.4 12 6C7.9 6.6 6.6 7.9 6 12C5.4 7.9 4.1 6.6 0 6C4.1 5.4 5.4 4.1 6 0Z", // 12 x 12 box
 
+    // Richness: how full the spectrum is, whatever the user volume. It decides how lively the sparks are: every pair
+    // [calm, rich] below goes from the first value to the second with it.
+    richDb: [14, 32], // mean level of all the bands, in dB above the floor of the analyser: calm up to the first, rich from the second
+    richRiseS: 0.2, // how fast it follows music that gets fuller...
+    richFallS: 1.5, // ...and emptier
+
     // Rate: a steady flow while the music sounds, for common and big peaks together. The threshold moves by itself:
     // it goes up with each birth and slowly down between them, so it settles where the music gives `perSecond`.
-    perSecond: 3, // births per second it aims for (18 sparks that live 4 to 6 s: more than about 3.5 only fills the pool)
-    maxPerSecond: 4, // hard limit: each birth costs one token, and this many come back per second...
-    tokens: 2, // ...up to this many saved: the largest burst after a quiet stretch
+    perSecond: [1.7, 4], // births per second it aims for (24 sparks that live 4 to 6 s: more than about 5 only fills the pool)
+    maxPerSecond: [2.5, 6], // hard limit: each birth costs one token, and this many come back per second...
+    tokens: [2, 4], // ...up to this many saved: the largest burst after a quiet stretch
     warmupS: 0.8, // sound heard before the first birth, to learn the level of each band (at the start everything jumps)
 
     // Birth
@@ -51,19 +58,38 @@ window.TecnoAudio = (() => {
     // Spread over the frequencies. A region is the neighbourhood of a peak (one "mountain" of the spectrum): it may hold
     // several sparks, but never most of them, and some room is always kept for peaks in regions that have none.
     regionWidth: 0.12, // reach of a region to each side of the peak, as a part of the width
-    regionShare: 0.4, // most sparks in one region, as a part of the room: 7 of 18 (8 of 21 while the burst is open; fullscreen: 8 of 21, 9 of 24)
-    reserve: 5, // the last free places: only for regions without any spark
-    together: 2, // sparks that one moment (a chord) may throw, each from a different peak
+    regionShare: 0.4, // most sparks in one region, as a part of the room: 9 of 24 (10 of 27 while the burst is open; fullscreen: 10 of 27, 12 of 30)
+    reserve: 3, // the last free places: only for regions without any spark, big peaks and moments
+    // A spark that has lived this part of its life does not hold its place any more: when the room is over, the most faded
+    // one goes. [for a common spark, for a big peak or a moment]: 0.7 has 19% of its light left, 0.5 has 38%.
+    holdAge: [0.7, 0.5],
+    together: 2, // sparks that one frame (a chord) may throw in the steady flow, each from a different peak
 
-    // Big peaks: a very strong attack goes first. No chance, no cooldown, only the tokens of the rate; when its region
-    // may not have one more, it takes the place of the most faded spark of that region (or of all, if it has none).
+    // Big peaks: a very strong attack goes first. No chance, no cooldown, no reserve, only the tokens of the rate.
     // [far left (bass), far right (treble)]
     bigDb: [18, 18], // jump above the band's recent level
     bigLevel: [0.6, 0.55], // height the bar is heading to (0..1)
     bigWidth: 0.03, // part of the width that counts as the same big peak, on both channels
     bigHoldS: 0.25, // for this long after its spark, a big peak that keeps growing or ringing is still the same one
     denseS: 2, // memory of the dense passage detector...
-    densePeaks: 5, // ...and how many big peaks inside it open the `burst` room
+    densePeaks: 5, // ...and how many big peaks and sparks of moments inside it open the `burst` room
+
+    // Moments: the whole music jumps at once (a chord, a hit, an entry). Several sparks together, on the bars that rose
+    // most. No threshold, no cooldown, no chance, no reserve, and a budget of its own, which the steady flow cannot use up.
+    // What a moment spends does count for the flow, which rests after it.
+    // The jump is the mean rise of all the bands above their own level of the last `momentBaseS`.
+    momentBaseS: 0.15, // short, so in a dense passage each new jump counts, not only the first
+    momentDb: 0.9, // smallest jump that is a moment...
+    momentRatio: 1.7, // ...and it must also be this many times the usual movement of the music
+    usualS: 1.5, // memory of that usual movement
+    momentSparks: [2, 6], // sparks of the smallest moment, and of one `momentFull` times as strong
+    momentFull: 2.5,
+    momentCalm: 0.3, // part of them in calm music (always 1 at least); all of them in rich music
+    momentEnd: 0.6, // a moment ends when the jump falls to this part of its top: the next one may come...
+    momentMaxS: 0.25, // ...or after this long
+    momentTokens: 6, // budget: sparks saved for moments, at most...
+    momentPerSecond: [0.5, 2.5], // ...and how many come back per second. It keeps one long entry from filling the whole pool
+    momentWidth: 0.05, // part of the width between two sparks of one moment, at least
 
     // Look
     sizePx: [4.5, 7], // smallest and largest spark...
@@ -91,8 +117,8 @@ window.TecnoAudio = (() => {
 
     // Fullscreen only (MYS-162, 02/01/2027): these replace the values above; everything else is shared with the small FFTs
     fullscreen: {
-      max: 21, // instead of 18
-      burst: 3, // EXTRA ones for big peaks, as above: 24 in all
+      max: 27, // instead of 24
+      burst: 3, // EXTRA ones, as above: 30 in all
       fadeExtra: 0.3 // each spark draws its own fade time at birth: fadeS x (1 + random 0..fadeExtra). 0 = all the same
     }
   };
@@ -1671,7 +1697,9 @@ window.TecnoAudio = (() => {
       attackCount: 0, attacks: Array.from({ length: SPARKS.together }, attack),
       tokens: 0, threshold: SPARKS.thresholdStartDb, warmup: SPARKS.warmupS, sounding: false,
       before: pair(), held: new Float32Array(bars), density: 0, bigCount: 0,
-      big: Array.from({ length: limits.max + limits.burst }, attack) };
+      big: Array.from({ length: limits.max + limits.burst }, attack),
+      rich: 0, quick: pair(), rise: pair(), usual: 0, momentTop: 0, momentAge: 0, momentGiven: 0, momentCount: 0, momentTokens: SPARKS.momentTokens,
+      moment: Array.from({ length: SPARKS.momentSparks[1] }, attack) };
   }
 
   // The single analysis pass of the frame: one read per channel. Bars move only with real audio.
@@ -1786,15 +1814,18 @@ window.TecnoAudio = (() => {
     };
   }
 
-  // Sparks that may be alive now: big peaks have extra room in dense passages
+  // Value of a [calm, rich] pair for the music of this moment
+  const lively = ([calm, rich], sp) => calm + (rich - calm) * sp.rich;
+
+  // Sparks that may be alive now: big peaks and moments have extra room in dense passages
   function sparkRoom(view, sp, big) {
     const { max, burst } = sparkLimits(view.full);
     return max + (big && sp.density >= SPARKS.densePeaks ? burst : 0);
   }
 
   // No new spark for a region that has `crowd` of the `alive` ones: it has its share, or only the reserve is left
-  const isRegionFull = (crowd, alive, room) =>
-    alive >= room || crowd >= Math.floor(room * SPARKS.regionShare) || (crowd > 0 && alive >= room - SPARKS.reserve);
+  const isRegionFull = (crowd, alive, room, reserve) =>
+    alive >= room || crowd >= Math.floor(room * SPARKS.regionShare) || (crowd > 0 && alive >= room - reserve);
 
   // Marks the bars that cannot throw a common spark now, on any of the canvases being drawn from this spectrum
   function takeSparkRegions(sp, key) {
@@ -1809,12 +1840,91 @@ window.TecnoAudio = (() => {
       crowd.fill(0);
       for (let n = 0; n < view.sparks.length; n++) {
         const spark = view.sparks[n];
-        if (!spark.alive) continue;
+        if (!spark.alive || spark.age >= SPARKS.holdAge[0]) continue;
         alive++;
         for (let i = Math.max(0, Math.floor(spark.bar - width) + 1); i < Math.min(bars, spark.bar + width); i++) crowd[i]++;
       }
-      for (let i = 0; i < bars; i++) if (isRegionFull(crowd[i], alive, room)) taken[i] = 1;
+      for (let i = 0; i < bars; i++) if (isRegionFull(crowd[i], alive, room, SPARKS.reserve)) taken[i] = 1;
     }
+  }
+
+  // How rich the music is now, and how much all of it jumps above the last moments. Starts, follows and ends the
+  // "moments" (see SPARKS). One that is still growing gives the rest of its sparks in the next frames.
+  function followMusic(sp, dt, fresh) {
+    const { bars } = sp;
+    const gain = 20 * DB * Math.log10(Math.max(0.01, volume) / 0.5); // the analysers listen after the user volume (0.5 at the start)
+    const follow = 1 - Math.exp(-dt / SPARKS.momentBaseS);
+    let sum = 0;
+    let jumps = 0;
+    for (let channel = 0; channel < 2; channel++) {
+      const level = sp.level[channel];
+      const quick = sp.quick[channel];
+      const rise = sp.rise[channel];
+      const aim = sp.aim[channel];
+      for (let i = 0; i < bars; i++) {
+        if (level[i] > 0) sum += Math.max(0, level[i] - gain);
+        const jump = level[i] - quick[i];
+        quick[i] += fresh ? jump : jump * follow;
+        rise[i] = !fresh && jump > 0 && aim[i] >= SPARKS.minLevel ? jump : 0;
+        jumps += rise[i];
+      }
+    }
+    const [calm, full] = SPARKS.richDb;
+    const rich = clamp((sum / (2 * bars * DB) - calm) / (full - calm), 0, 1);
+    sp.rich += (rich - sp.rich) * (1 - Math.exp(-dt / (rich > sp.rich ? SPARKS.richRiseS : SPARKS.richFallS)));
+
+    sp.momentCount = 0;
+    sp.momentTokens = Math.min(SPARKS.momentTokens, sp.momentTokens + lively(SPARKS.momentPerSecond, sp) * dt);
+    const jump = jumps / (2 * bars * DB);
+    const enough = Math.max(SPARKS.momentDb, SPARKS.momentRatio * sp.usual);
+    sp.usual += (Math.min(jump, enough) - sp.usual) * (1 - Math.exp(-dt / SPARKS.usualS)); // a big moment barely raises it
+    if (fresh) sp.momentTop = 0;
+    if (sp.momentTop) {
+      sp.momentAge += dt;
+      if (jump < sp.momentTop * SPARKS.momentEnd || sp.momentAge > SPARKS.momentMaxS) sp.momentTop = 0;
+    } else if (jump >= enough) {
+      sp.momentAge = 0;
+      sp.momentGiven = 0;
+      sp.momentTop = jump;
+    }
+    if (!sp.momentTop || fresh || sp.warmup > 0) return;
+    sp.momentTop = Math.max(sp.momentTop, jump);
+    const strength = clamp((jump / enough - 1) / (SPARKS.momentFull - 1), 0, 1);
+    const [few, many] = SPARKS.momentSparks;
+    const wanted = Math.max(1, Math.round((few + (many - few) * strength) * lively([SPARKS.momentCalm, 1], sp)));
+    while (sp.momentGiven < wanted && sp.momentTokens >= 1 && addMomentSpark(sp)) sp.momentGiven++;
+  }
+
+  // The bar that rose most, away from the sparks this moment already has. False when there is none left.
+  function addMomentSpark(sp) {
+    const { bars, held } = sp;
+    let best = 0;
+    let bar = -1;
+    let channel = 0;
+    for (let c = 0; c < 2; c++) {
+      const level = sp.level[c];
+      const rise = sp.rise[c];
+      for (let i = 0; i < bars; i++) {
+        if (rise[i] < SPARKS.thresholdDb[0] * DB || held[i] > 0) continue;
+        if ((i > 0 && level[i - 1] > level[i]) || (i < bars - 1 && level[i + 1] > level[i])) continue;
+        const score = rise[i] * birthOdds(i / Math.max(1, bars - 1));
+        if (score <= best) continue;
+        best = score;
+        bar = i;
+        channel = c;
+      }
+    }
+    if (bar < 0) return false;
+    holdBars(sp, bar, SPARKS.momentWidth);
+    sp.density += 1;
+    sp.momentTokens -= 1;
+    sp.tokens = Math.max(0, sp.tokens - 1);
+    const spark = sp.moment[sp.momentCount++];
+    spark.bar = bar;
+    spark.channel = channel;
+    spark.db = sp.rise[channel][bar] / DB;
+    spark.height = sp.aim[channel][bar];
+    return true;
   }
 
   // Looks for the attacks of this frame: local peaks that jumped well above the recent level of their band.
@@ -1830,7 +1940,7 @@ window.TecnoAudio = (() => {
     if (fresh) sp.warmup = SPARKS.warmupS;
     else if (sp.sounding && sp.warmup > 0) sp.warmup -= dt;
     else if (sp.sounding) {
-      sp.tokens = Math.min(SPARKS.tokens, sp.tokens + SPARKS.maxPerSecond * dt);
+      sp.tokens = Math.min(Math.max(sp.tokens, lively(SPARKS.tokens, sp)), sp.tokens + lively(SPARKS.maxPerSecond, sp) * dt);
       sp.threshold = Math.max(SPARKS.thresholdDb[0], sp.threshold - SPARKS.thresholdFall * dt);
     }
     const ready = !fresh && sp.warmup <= 0 && sp.tokens >= 1;
@@ -1899,9 +2009,13 @@ window.TecnoAudio = (() => {
   // Pays for a birth. While its bars are held, the same attack may keep growing without a second spark.
   function countBirth(sp, bar) {
     sp.tokens -= 1;
-    sp.threshold = Math.min(SPARKS.thresholdDb[1], sp.threshold + SPARKS.thresholdFall / SPARKS.perSecond);
+    sp.threshold = Math.min(SPARKS.thresholdDb[1], sp.threshold + SPARKS.thresholdFall / lively(SPARKS.perSecond, sp));
     sp.cooldown = SPARKS.cooldownS;
-    const reach = Math.ceil(sp.bars * SPARKS.bigWidth);
+    holdBars(sp, bar, SPARKS.bigWidth);
+  }
+
+  function holdBars(sp, bar, width) {
+    const reach = Math.ceil(sp.bars * width);
     for (let i = Math.max(0, bar - reach); i <= Math.min(sp.bars - 1, bar + reach); i++) sp.held[i] = SPARKS.bigHoldS;
   }
 
@@ -1957,15 +2071,17 @@ window.TecnoAudio = (() => {
     peak.height = height;
   }
 
-  // A place in the pool, or null. In a full region a common attack gets none, and a big peak takes over the most faded
-  // spark of that region. A big peak in an empty region with the whole pool in use takes over the most faded of all.
+  // A place in the pool, or null when its region is full. Sparks that have faded enough (holdAge) do not count as full;
+  // when the room is over, the most faded of all gives its place.
   function sparkPlace(view, sp, bar, big) {
     const width = sp.bars * SPARKS.regionWidth;
+    const holdAge = SPARKS.holdAge[big ? 1 : 0];
+    const room = sparkRoom(view, sp, big);
     let alive = 0;
+    let holding = 0;
     let crowd = 0;
     let free = null;
     let faded = null;
-    let fadedNear = null;
     for (let i = 0; i < view.sparks.length; i++) {
       const spark = view.sparks[i];
       if (!spark.alive) {
@@ -1974,12 +2090,12 @@ window.TecnoAudio = (() => {
       }
       alive++;
       if (!faded || spark.age > faded.age) faded = spark;
-      if (Math.abs(spark.bar - bar) >= width) continue;
-      crowd++;
-      if (!fadedNear || spark.age > fadedNear.age) fadedNear = spark;
+      if (spark.age >= holdAge) continue;
+      holding++;
+      if (Math.abs(spark.bar - bar) < width) crowd++;
     }
-    if (!isRegionFull(crowd, alive, sparkRoom(view, sp, big))) return free;
-    return big ? fadedNear || faded : null;
+    if (isRegionFull(crowd, holding, room, big ? 0 : SPARKS.reserve)) return null;
+    return alive < room ? free : faded;
   }
 
   function bearSpark(view, sp, attack, big) {
@@ -2030,6 +2146,7 @@ window.TecnoAudio = (() => {
       spark.vx *= keep;
       spark.vy *= keep;
     }
+    for (let n = 0; n < sp.momentCount; n++) bearSpark(view, sp, sp.moment[n], true);
     for (let n = 0; n < sp.bigCount; n++) bearSpark(view, sp, sp.big[n], true);
     for (let n = 0; n < sp.attackCount; n++) bearSpark(view, sp, sp.attacks[n], false);
   }
@@ -2203,6 +2320,7 @@ window.TecnoAudio = (() => {
           updateSpectrum(sp, dt, !calm);
           if (!calm) {
             takeSparkRegions(sp, view.key);
+            followMusic(sp, dt, fresh);
             detectAttacks(sp, dt, fresh);
           }
         }
