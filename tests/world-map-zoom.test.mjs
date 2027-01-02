@@ -621,11 +621,11 @@ test("cache busting: pages and /world/ service worker reference the zoom build",
     const path = code === "en" ? "index.html" : code.toLowerCase() + "/index.html";
     const html = readFileSync(join(root, path), "utf8");
     assert.ok(html.includes('src="/js/world-map.js?v=20270102-mys165b"'), path);
-    assert.ok(html.includes('href="/css/style.css?v=20270102-mys165b"'), path);
+    assert.ok(html.includes('href="/css/style.css?v=20270102-mys169"'), path);
   }
   const world = readFileSync(join(root, "world/index.html"), "utf8");
   assert.ok(world.includes('src="/js/world-map.js?v=20270102-mys165b"'));
   const sw = readFileSync(join(root, "world/sw.js"), "utf8");
   assert.ok(sw.includes('"/js/world-map.js?v=20270102-mys165b"'));
-  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v13-mys165b"'));
+  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v14-mys169"'));
 });
