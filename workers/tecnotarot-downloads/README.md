@@ -200,6 +200,10 @@ UPDATE public_download_floors SET floor = 3, updated_at_utc = strftime('%Y-%m-%d
 `android = max(Google Play, Google Ads floor) + RuStore`. Google Ads is never summed with Google Play. `total` includes the result.
 
 - The parts live in D1 `public_android_parts` (migration `0007_android_download_parts.sql`): `google_play` is written by the Worker `tecnotarot-store-stats`, `rustore` by this Worker.
+
+### Chinese deck collectors (TA-362)
+
+`public-totals` returns `decks.chinese.collectors`: deck sales in all stores, from D1 `public_deck_sales` (migration `0008_public_deck_sales.sql`). The Worker `tecnotarot-store-stats` writes it, one row per store, and it only goes up. It is never part of `platforms` or `total`.
 - `rustore` is the all-time sum of `rustore_first_opens`, copied once per BRT day on the existing `*/5 * * * *` cron. After an error the previous value stays and the next run tries again. It never goes down.
 - The posted `android` (dashboard and store-stats) already mixes Google Play and RuStore. It is never a term of the sum, only a permanent lower bound: `max(max(Play, Ads) + RuStore, posted)`.
 - Initial rows: `deploy/seed.sql`. Without the table, the rule before MYS-172 applies: `max(posted, floor)`.

@@ -349,6 +349,19 @@ function corsHeaders(request) {
   return headers;
 }
 
+// TA-362 (02/01/2027): decks.chinese.collectors = sales of the Chinese deck in all stores, never part of the download totals.
+// Written by the Worker tecnotarot-store-stats in D1 table public_deck_sales (migration 0008), one row per store; it only goes up.
+// Without the table the answer is 0. Any other read error leaves the field out: downloads must not fail because of it.
+async function readDecks(env) {
+  try {
+    const row = await env.DB.prepare("SELECT COALESCE(SUM(sales), 0) AS n FROM public_deck_sales WHERE deck = 'chinese'").first();
+    const n = Number(row?.n ?? 0);
+    return Number.isSafeInteger(n) && n >= 0 ? { decks: { chinese: { collectors: n } } } : {};
+  } catch (error) {
+    return missingTable(error) ? { decks: { chinese: { collectors: 0 } } } : {};
+  }
+}
+
 async function getPublicTotals(request, env, ctx) {
   const now = Date.now();
   const totals = await readTotals(env);
@@ -364,7 +377,7 @@ async function getPublicTotals(request, env, ctx) {
   const platforms = released ? totals.platforms : Object.fromEntries(PLATFORMS.map((p) => [p, 0]));
   const res = json(
     { platforms, total: released ? totals.total : 0, releaseAt: RELEASE_AT, released, updatedAt: totals.updatedAt, stores, storeStates,
-      storeReleaseAt: Object.fromEntries(STORES.map((s) => [s, isoOf(storeReleaseMsOf(storeRows, s))])) },
+      storeReleaseAt: Object.fromEntries(STORES.map((s) => [s, isoOf(storeReleaseMsOf(storeRows, s))])), ...(await readDecks(env)) },
     200,
     { ...corsHeaders(request), "Cache-Control": "public, max-age=60" }
   );

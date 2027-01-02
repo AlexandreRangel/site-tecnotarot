@@ -273,6 +273,7 @@ test("public-totals keeps every old field and its cache rule, for GET and HEAD",
     platforms: { ios: 0, android: 0, macos: 0, windows: 0 }, total: 0, releaseAt: RELEASE_AT, released: false, updatedAt: null,
     stores: only(), storeStates: Object.fromEntries(STORES.map((s) => [s, "pending"])),
     storeReleaseAt: { android: RELEASE_AT, windows: RELEASE_AT, rustore: RUSTORE_RELEASE_AT, ios: RELEASE_AT, macos: RELEASE_AT },
+    decks: { chinese: { collectors: 0 } }, // TA-362: 0 without the table
   });
   assert.equal(await (await call(makeEnv(), "/api/public-totals", { method: "HEAD" })).text(), "");
 });
