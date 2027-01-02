@@ -300,27 +300,29 @@ window.TecnoWorldMap = (() => {
       if (host) setTipOpen(host, host.querySelector("button"), true);
     }
     if (prev) pulseGrown(grew);
-    if (whatsNew) updateNewWindow();   // the "New" line is open after a click on the visits: same 24-hour window, new reading
+    if (whatsNew) updateNewWindow();   // the "New" line is open after a click on the visits: same stage (last hour or 24 hours), new reading
   }
 
   // --- "What's new" in the hint line under the map (22/12/2026, Alexandre) ---
   // 23/12/2026, Alexandre: never group or cut the list (no "+N more"), no "+" signs; every country that gained
   // visits is listed as "Country N, Country N" with short country names, wrapping onto extra lines if needed.
   // --- NEW-WINDOW START (MYS-165, 02/01/2027, Alexandre) ---
-  // "New" appears only after a click on the visits counter, for a few seconds, and lists the visits of the last
-  // 24 hours. Hourly updates never open it. The rest of the time the normal hint is on screen.
+  // "New" appears only after a click on the visits counter, for a few seconds. Clicks alternate between two stages:
+  // the visits of the last hour, then those of the last 24 hours, then the last hour again, also after the block has
+  // timed out. Hourly updates never open it or change the stage. The rest of the time the normal hint is on screen.
   // The window ends at the latest hourly reading (updatedAtIso); the block does not show the interval.
   // Count = latest cumulative reading - the log record in force at the start of the window. The log skips hours
   // without changes, so the newest record at or before the start is the right baseline.
   const HOUR_MS = 3600000;
-  const NEW_HOURS = 24;
-  const NEW_MAX_AGE_MS = 2.5 * HOUR_MS;     // tolerates one missed hourly reading; older data is not "the last 24 hours"
+  const NEW_MAX_AGE_MS = 2.5 * HOUR_MS;     // tolerates one missed hourly reading; older data is not "the last hour" / "24 hours"
+  const READING_JITTER_MS = 10 * 60000;     // readings are hourly but not to the second (12:00:23, 13:00:05)
   const LOG_TIMEOUT_MS = 20000;
   let whatsNew = false;       // the line is on screen
   let whatsNewTimer = null;
+  let newHours = 24;          // stage shown last, 1 or 24: a click shows the other one, so the first click shows the last hour
   let newLog = null;          // hourly records of the log, oldest first
   let newLogPromise = null;
-  let lastWindow = null;      // last good window, kept on screen while a newer log loads
+  let lastWindow = null;      // last good window of the stage on screen, kept there while a newer log loads
 
   function readingMs(d) {
     return Date.parse((d && typeof d.updatedAtIso === "string" && d.updatedAtIso) || "");
@@ -353,13 +355,16 @@ window.TecnoWorldMap = (() => {
     const end = readingMs(live);
     if (Number.isNaN(end) || now - end > NEW_MAX_AGE_MS) return { error: "stale" };
     const start = end - hours * HOUR_MS;
+    // Last hour: a few seconds of difference between two readings must not pick the record of one hour earlier,
+    // which would list two hours as one.
+    const jitter = hours === 1 ? READING_JITTER_MS : 0;
     let base = null;
-    for (const e of log || []) { if (e.t > start) break; base = e; }
+    for (const e of log || []) { if (e.t > start + jitter) break; base = e; }
     if (!base) return { error: "log" };
     // The log ends before the window starts although the visits changed: it is behind (or stopped), so the change
     // may be older than the window. Say so instead of adding up days.
     const last = log[log.length - 1];
-    if (last.t < start && Object.keys(live.countries || {}).some((iso) => visitsOf(live, iso) !== visitsOf(last.stats, iso))) return { error: "log" };
+    if (last.t < start - jitter && Object.keys(live.countries || {}).some((iso) => visitsOf(live, iso) !== visitsOf(last.stats, iso))) return { error: "log" };
     const countries = Object.keys(live.countries || {})
       .map((iso) => ({ iso, delta: visitsOf(live, iso) - visitsOf(base.stats, iso) }))
       .filter((c) => c.delta > 0)
@@ -368,14 +373,15 @@ window.TecnoWorldMap = (() => {
   }
 
   function newWindow() {
-    const win = computeWindow(NEW_HOURS, statsAreLive ? stats : null, newLog, Date.now());
+    const win = computeWindow(newHours, statsAreLive ? stats : null, newLog, Date.now());
     if (!win.error) { lastWindow = win; return win; }
     return win.error === "log" && newLogPromise && lastWindow ? lastWindow : win;
   }
 
-  // Loads the log if the window needs it, then redraws the line if it is on screen.
-  async function updateNewWindow() {
-    if (computeWindow(NEW_HOURS, statsAreLive ? stats : null, newLog, Date.now()).error === "log") {
+  // Loads the log if the window of that stage needs it, then redraws the line if it is on screen. What is on screen
+  // keeps its own stage meanwhile: only onVisitsHotspot changes newHours, once the next stage is ready to show.
+  async function updateNewWindow(hours = newHours) {
+    if (computeWindow(hours, statsAreLive ? stats : null, newLog, Date.now()).error === "log") {
       const request = requestHourlyLog();
       renderWhatsNew();
       await request;
@@ -425,12 +431,12 @@ window.TecnoWorldMap = (() => {
     if (height > 0) row.style.height = height + "px";
   }
 
-  // "New from the last 24 hours", line break, "Brazil 177, Argentina 38, …": no colons and no time range (02/01/2027, Alexandre).
+  // "New from the last hour" / "New from the last 24 hours", line break, "Brazil 177, Argentina 38, …": no colons and no time range (02/01/2027, Alexandre).
   let whatsNewDrawn = null;   // { text, br } on screen: redrawing the same text would lose the list's scroll position
   function renderWhatsNew(remeasure = false) {
     if (!whatsNewIdle()) { clearWhatsNewBlock(); return false; }
     const win = newWindow();
-    const heading = t("world.whatsNewHeading");
+    const heading = t(newHours === 1 ? "world.whatsNewHeadingHour" : "world.whatsNewHeading");
     let body;
     if (win.error) body = t("world.whatsNewUnavailable");
     else if (!win.countries.length) body = t("world.whatsNewNone");
@@ -2963,10 +2969,11 @@ window.TecnoWorldMap = (() => {
 
 
   // --- Visits counter hotspot (23/12/2026, Alexandre) ---
-  // Clicking / tapping "N visitas" above the map (or Enter / Space on it): the countries with visits in the last
-  // 24 hours blink 7 times (the automatic hourly blink keeps its 9 blinks set by Alexandre on 22/12/2026) and
-  // #world-detail shows "Novos. Últimas 24 horas" and the full list "País N, País N" (no "+", never grouped)
-  // for 10 s in place of the language buttons, then both return (02/01/2027, Alexandre: the only way to open it).
+  // Clicking / tapping "N visitas" above the map (or Enter / Space on it) shows the last hour, the next click the last
+  // 24 hours, and so on. The countries listed blink 7 times (the automatic hourly blink keeps its 9 blinks set by
+  // Alexandre on 22/12/2026) and #world-detail shows "Novos da última hora" / "Novos das últimas 24 horas" and the full
+  // list "País N, País N" (no "+", never grouped) for 10 s in place of the language buttons, then both return
+  // (02/01/2027, Alexandre: the only way to open it). A click dropped before showing anything does not use up a stage.
   const CLICK_PULSE_BLINKS = 7;
   const CLICK_PULSE_MS = CLICK_PULSE_BLINKS * 1000;
   const WHATS_NEW_MS = 10000;
@@ -3016,9 +3023,12 @@ window.TecnoWorldMap = (() => {
       if (tl.loading) { tl = null; setPlayState("idle"); }
       else stopTimeline(true);
     }
-    await updateNewWindow();
+    const hours = newHours === 1 ? 24 : 1;
+    await updateNewWindow(hours);
     if (seq !== clickPulseSeq || open !== openSeq || !modal || modal.hidden) return;
     if (tl) return;   // playback started meanwhile: leave it alone
+    newHours = hours;
+    lastWindow = null;   // it belongs to the other stage
     clearAllPulses();
     closeTips(null);
     delete detail.dataset.pinned;

@@ -1,5 +1,5 @@
-// MYS-165 (02/01/2027): "New from the last 24 hours" appears only after a click on the visits, for 10 s, in place of the language
-// buttons. No browser: the block of
+// MYS-165 (02/01/2027): "New" appears only after a click on the visits, for 10 s, in place of the language buttons. Clicks
+// alternate: "New from the last hour", "New from the last 24 hours", the last hour again… No browser: the block of
 // js/world-map.js between the NEW-WINDOW markers runs in a small sandbox with a fake log and fake elements.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -97,13 +97,20 @@ function setup({ lang = "en", stats = live(), now = END + 10 * 60000, entries = 
   };
 }
 const settle = async () => { for (let i = 0; i < 12; i++) await null; await new Promise((r) => setImmediate(r)); };
+const HOUR = "New from the last hour\nBrazil 10";
 const DAY = "New from the last 24 hours\nBrazil 33, Argentina 20";
-// Page open, the visits counter clicked, log answered.
-async function clicked(options) {
-  const m = setup(options);
+// One click on the visits counter; a log request it makes is answered.
+async function click(m) {
+  const asked = m.requests.length;
   m.run("onVisitsHotspot()");
-  m.requests[0]?.ok();
+  m.requests.slice(asked).forEach((r) => r.ok());
   await settle();
+}
+// Page open and clicked until that stage is on screen: 1 click = last hour, 2 clicks = last 24 hours.
+async function clicked({ hours = 1, ...options } = {}) {
+  const m = setup(options);
+  await click(m);
+  if (hours === 24) await click(m);
   return m;
 }
 const expire = (m) => { const t = m.timers.at(-1); assert.ok(!t.dead); t.f(); };
@@ -124,41 +131,71 @@ test("idle: the hint stays, also through automatic updates, which only blink the
   assert.equal(m.timers.length, 0);
 });
 
-test("a click on the visits shows 24 hours and every country for 10 s instead of the language buttons, then the hint returns", async () => {
-  const m = await clicked();
-  assert.equal(m.text(), DAY);
-  assert.ok(m.ctx.detail.childNodes.every((c) => typeof c === "string" || c.tagName === "br"), "plain text, nothing to click");
-  assert.deepEqual(m.pulses(), [["clear"], ["click", ["BR", "AR"]]]);
-  assert.equal(m.timers.at(-1).ms, 10000);
-  assert.ok(m.langsHidden());
-  assert.equal(m.ctx.row.style.height, "130.5px", "hint row + language buttons: nothing around the block moves");
-  expire(m);
-  assert.equal(m.text(), "hint");
-  assert.ok(!m.langsHidden());
-  assert.equal(m.ctx.row.style.height, "");
-  assert.ok(!m.ctx.detail.classList.contains("world-detail-whats-new"));
+test("a click on the visits shows its stage and every country for 10 s instead of the language buttons, then the hint returns", async () => {
+  for (const [hours, text, isos] of [[1, HOUR, ["BR"]], [24, DAY, ["BR", "AR"]]]) {
+    const m = await clicked({ hours });
+    assert.equal(m.text(), text);
+    assert.ok(m.ctx.detail.childNodes.every((c) => typeof c === "string" || c.tagName === "br"), "plain text, nothing to click");
+    assert.deepEqual(m.pulses().slice(-2), [["clear"], ["click", isos]], "only the countries listed blink");
+    assert.equal(m.timers.at(-1).ms, 10000);
+    assert.ok(m.langsHidden());
+    assert.equal(m.ctx.row.style.height, "130.5px", "hint row + language buttons: nothing around the block moves");
+    expire(m);
+    assert.equal(m.text(), "hint");
+    assert.ok(!m.langsHidden());
+    assert.equal(m.ctx.row.style.height, "");
+    assert.ok(!m.ctx.detail.classList.contains("world-detail-whats-new"));
+  }
 });
 
-test("every click shows 24 hours and restarts the 10 s", async () => {
-  const m = await clicked();
-  m.run("onVisitsHotspot()"); await settle();
-  assert.equal(m.text(), DAY);
-  assert.equal(m.timers.length, 2);
-  assert.ok(m.timers[0].dead, "first timer cancelled");
-  expire(m);
-  m.run("onVisitsHotspot()"); await settle();
-  assert.equal(m.text(), DAY);
+test("clicks alternate between the last hour and 24 hours, and each one restarts the 10 s", async () => {
+  const m = setup();
+  for (const [i, text] of [HOUR, DAY, HOUR, DAY, HOUR].entries()) {
+    await click(m);
+    assert.equal(m.text(), text, "click " + (i + 1));
+    assert.equal(m.timers.length, i + 1);
+    assert.equal(m.timers[i].ms, 10000);
+    assert.ok(!m.timers[i].dead);
+    if (i) assert.ok(m.timers[i - 1].dead, "previous timer cancelled");
+    assert.ok(m.langsHidden());
+  }
   assert.equal(m.requests.length, 1, "log reused");
 });
 
-test("quick clicks while the log loads: hint until it arrives, one request, one line", async () => {
+test("the alternation goes on after the block has timed out", async () => {
   const m = setup();
-  m.run("onVisitsHotspot(); onVisitsHotspot(); onVisitsHotspot()");
-  assert.equal(m.text(), "hint");
-  assert.equal(m.requests.length, 1);
-  m.requests[0].ok(); await settle();
+  for (const text of [HOUR, DAY, HOUR, DAY]) {
+    await click(m);
+    assert.equal(m.text(), text);
+    expire(m);
+    assert.equal(m.text(), "hint");
+    assert.ok(!m.langsHidden());
+  }
+});
+
+test("quick clicks while the log loads: hint until it arrives, one request, one line, starting with the last hour", async () => {
+  for (const clicks of [2, 3]) {
+    const m = setup();
+    m.run("onVisitsHotspot();".repeat(clicks));
+    assert.equal(m.text(), "hint");
+    assert.equal(m.requests.length, 1);
+    m.requests[0].ok(); await settle();
+    assert.equal(m.text(), HOUR);
+    assert.equal(m.timers.length, 1);
+    await click(m);
+    assert.equal(m.text(), DAY);
+  }
+});
+
+test("while the next stage loads, the one on screen keeps its own heading and numbers", async () => {
+  const m = await clicked({ entries: logUpTo(END, 2) });   // enough for the last hour, not for 24 hours
+  assert.equal(m.text(), HOUR);
+  m.run("onVisitsHotspot()");
+  assert.equal(m.requests.length, 2);
+  m.run("setActive(null); renderWhatsNew(true)");   // anything that redraws meanwhile
+  assert.equal(m.text(), HOUR);
+  m.requests[1].ok(logUpTo(END)); await settle();
   assert.equal(m.text(), DAY);
-  assert.equal(m.timers.length, 1);
 });
 
 test("closing the map while the log loads leaves no line behind", async () => {
@@ -169,28 +206,62 @@ test("closing the map while the log loads leaves no line behind", async () => {
   assert.equal(m.timers.length, 0);
 });
 
-test("automatic refresh while the line is open: still 24 hours, new reading, same end time", async () => {
-  const m = await clicked();
-  m.clock.now += H;
-  m.setLive(live(END + H, { ...snapshot(0), BR: 1012 }));
-  m.run("refreshStats()"); await settle();
-  assert.equal(m.text(), "New from the last 24 hours\nBrazil 35, Argentina 20");
-  assert.equal(m.timers.length, 1, "the 10 s are not extended");
-  assert.ok(m.langsHidden());
-  expire(m);
-  assert.equal(m.text(), "hint");
+test("automatic refresh while the line is open: same stage, new reading, same end time, and the next click still alternates", async () => {
+  const later = { 1: "New from the last hour\nBrazil 3", 24: "New from the last 24 hours\nBrazil 35, Argentina 20" };
+  for (const hours of [1, 24]) {
+    const m = await clicked({ hours });
+    const timers = m.timers.length;
+    m.clock.now += H;
+    m.setLive(live(END + H, { ...snapshot(0), BR: 1012 }));
+    m.run("refreshStats()"); await settle();
+    assert.equal(m.text(), later[hours]);
+    assert.equal(m.timers.length, timers, "the 10 s are not extended");
+    assert.ok(m.langsHidden());
+    expire(m);
+    assert.equal(m.text(), "hint");
+    await click(m);
+    assert.equal(m.text(), later[hours === 1 ? 24 : 1]);
+  }
 });
 
-test("a tab open for two days shows 24 hours, not two days", async () => {
-  const m = await clicked({ stats: live(END - 48 * H, snapshot(48)), now: END - 48 * H, entries: logUpTo(END - 48 * H, 100) });
-  expire(m);
-  m.clock.now = END + 60000;
-  m.setLive(live());
-  m.run("refreshStats()"); await settle();
-  assert.equal(m.text(), "hint");
-  m.run("onVisitsHotspot()");
-  m.requests[1].ok(logUpTo(END)); await settle();
-  assert.equal(m.text(), DAY);
+test("a refresh that needs a newer log keeps the last hour on screen until it arrives; a click meanwhile shows 24 hours and stays there", async () => {
+  const newer = [...logUpTo(END), { ts: iso(END + H), total: 1, countries: { ...snapshot(0), BR: 1010 }, langs: {} }];
+  for (const clickMeanwhile of [false, true]) {
+    const m = await clicked();
+    m.clock.now += 2 * H;
+    m.setLive(live(END + 2 * H, { ...snapshot(0), BR: 1012 }));
+    m.run("refreshStats()"); await settle();
+    assert.equal(m.requests.length, 2);
+    assert.equal(m.text(), HOUR, "previous reading of the same stage");
+    const day = "New from the last 24 hours\nBrazil 34, Argentina 20";
+    if (clickMeanwhile) { m.run("onVisitsHotspot()"); await settle(); assert.equal(m.text(), day); }
+    m.requests[1].ok(newer); await settle();
+    assert.equal(m.text(), clickMeanwhile ? day : "New from the last hour\nBrazil 2");
+  }
+});
+
+test("a tab open for two days shows the last hour or 24 hours, not two days", async () => {
+  for (const [hours, next] of [[1, DAY], [24, HOUR]]) {
+    const m = await clicked({ hours, stats: live(END - 48 * H, snapshot(48)), now: END - 48 * H, entries: logUpTo(END - 48 * H, 100) });
+    assert.doesNotMatch(m.text(), /unavailable/);
+    expire(m);
+    m.clock.now = END + 60000;
+    m.setLive(live());
+    m.run("refreshStats()"); await settle();
+    assert.equal(m.text(), "hint");
+    m.run("onVisitsHotspot()");
+    m.requests[1].ok(logUpTo(END)); await settle();
+    assert.equal(m.text(), next);
+  }
+});
+
+test("last hour: readings a few seconds apart from the exact hour still count one hour, not two", async () => {
+  for (const [logSeconds, liveSeconds] of [[31, 5], [5, 31]]) {
+    const entries = logUpTo(END).map((e) => ({ ...e, ts: iso(Date.parse(e.ts) + logSeconds * 1000) }));
+    const m = await clicked({ entries, stats: live(END + liveSeconds * 1000) });
+    assert.equal(m.text(), HOUR);
+    assert.equal(m.requests.length, 1);
+  }
 });
 
 test("an hour absent from the log means no change: the record in force at the start is the baseline", () => {
@@ -203,30 +274,42 @@ test("an hour absent from the log means no change: the record in force at the st
 });
 
 test("errors say so, never show cumulative numbers, and the next click recovers", async () => {
-  const unavailable = "New from the last 24 hours\nData unavailable right now";
+  const unavailable = { 1: "New from the last hour\nData unavailable right now", 24: "New from the last 24 hours\nData unavailable right now" };
   for (const how of ["http", "fail"]) {
     const m = setup();
     m.run("onVisitsHotspot()");
     m.requests[0][how](); await settle();
-    assert.equal(m.text(), unavailable);
+    assert.equal(m.text(), unavailable[1]);
     expire(m);
     assert.equal(m.text(), "hint");
     m.run("onVisitsHotspot()");
     m.requests[1].ok(); await settle();
     assert.equal(m.text(), DAY);
+    await click(m);
+    assert.equal(m.text(), HOUR);
   }
-  const stale = await clicked({ now: END + 3 * H });
-  assert.equal(stale.text(), unavailable);
-  assert.equal(stale.requests.length, 0);
-  assert.equal((await clicked({ entries: logUpTo(END, 2) })).text(), unavailable, "log younger than 24 h");
-  assert.equal((await clicked({ entries: logUpTo(END - 48 * H, 100) })).text(), unavailable, "log stopped growing");
-  const fallback = setup(); fallback.run("statsAreLive = false; onVisitsHotspot()"); await settle();
-  assert.equal(fallback.text(), unavailable, "static fallback file");
+  for (const hours of [1, 24]) {
+    const stale = await clicked({ hours, now: END + 3 * H });
+    assert.equal(stale.text(), unavailable[hours]);
+    assert.equal(stale.requests.length, 0);
+    assert.equal((await clicked({ hours, entries: logUpTo(END, hours === 1 ? 0 : 2) })).text(), unavailable[hours], "log younger than the window");
+    assert.equal((await clicked({ hours, entries: logUpTo(END - 48 * H, 100) })).text(), unavailable[hours], "log stopped growing");
+    const fallback = setup(); fallback.run("statsAreLive = false"); await click(fallback);
+    if (hours === 24) await click(fallback);
+    assert.equal(fallback.text(), unavailable[hours], "static fallback file");
+  }
 });
 
-test("no visits in 24 hours is said in words; negative corrections are ignored", async () => {
-  const m = await clicked({ stats: live(END, { ...snapshot(24), CL: 5 }) });
-  assert.equal(m.text(), "New from the last 24 hours\nNo new visits");
+test("no visits in the window is said in words; negative corrections are ignored", async () => {
+  const day = await clicked({ hours: 24, stats: live(END, { ...snapshot(24), CL: 5 }) });
+  assert.equal(day.text(), "New from the last 24 hours\nNo new visits");
+  const m = await clicked({ stats: live(END, { ...snapshot(1), CL: 5 }) });
+  assert.equal(m.text(), "New from the last hour\nNo new visits");
+  assert.deepEqual(m.pulses().at(-1), ["click", []], "nothing blinks");
+  assert.equal(m.timers.at(-1).ms, 10000);
+  assert.ok(m.langsHidden());
+  await click(m);
+  assert.equal(m.text(), "New from the last 24 hours\nBrazil 23, Argentina 20", "24 hours still has its own list");
 });
 
 test("choosing a country or a language ends the block for good and brings the language buttons back", async () => {
@@ -240,7 +323,7 @@ test("choosing a country or a language ends the block for good and brings the la
     m.run("delete detail.dataset.pinned; setActive(null)");
     assert.equal(m.text(), "hint", "it does not come back when the choice is cleared");
     m.run("onVisitsHotspot()"); await settle();
-    assert.equal(m.text(), DAY);
+    assert.equal(m.text(), DAY, "the alternation goes on");
     assert.ok(m.langsHidden());
   }
 });
@@ -281,12 +364,12 @@ test("Play while a click on the visits waits for its data: the list and the blin
     assert.equal(m.timers.length, 0, arrives);
     assert.ok(!m.pulses().some(([kind]) => kind === "click"), arrives);
     m.run("tl = null; onVisitsHotspot()"); await settle();
-    assert.equal(m.text(), DAY, "a new click works normally");
+    assert.equal(m.text(), HOUR, "a new click works normally, and the dropped one did not use up the last hour");
   }
 });
 
 test("mouse moves do not redraw the list, hovering a country does not replace it", async () => {
-  const m = await clicked();
+  const m = await clicked({ hours: 24 });
   const br = m.ctx.detail.childNodes[1];
   m.ctx.detail.scrollTop = 40;
   m.run("restoreDetail(); restoreDetail()");
@@ -298,14 +381,16 @@ test("mouse moves do not redraw the list, hovering a country does not replace it
 });
 
 test("changing language with the block open rewrites it and keeps the buttons hidden", async () => {
-  const m = await clicked();
-  m.ctx.detail.textContent = "translated hint";   // js/i18n.js rewrites every [data-i18n] element first
-  m.ctx.uiLang = () => "pt-BR"; m.ctx.t = (k) => dict("pt-BR").world[k.replace("world.", "")];
-  m.run("setActive(null)");   // the langchange handler
-  assert.equal(m.text(), "Novos das últimas 24 horas\nBrasil 33, Argentina 20");
-  assert.ok(m.langsHidden());
-  expire(m);
-  assert.ok(!m.langsHidden());
+  for (const [hours, text] of [[1, "Novos da última hora\nBrasil 10"], [24, "Novos das últimas 24 horas\nBrasil 33, Argentina 20"]]) {
+    const m = await clicked({ hours });
+    m.ctx.detail.textContent = "translated hint";   // js/i18n.js rewrites every [data-i18n] element first
+    m.ctx.uiLang = () => "pt-BR"; m.ctx.t = (k) => dict("pt-BR").world[k.replace("world.", "")];
+    m.run("setActive(null)");   // the langchange handler
+    assert.equal(m.text(), text);
+    assert.ok(m.langsHidden());
+    expire(m);
+    assert.ok(!m.langsHidden());
+  }
 });
 
 test("keyboard focus on a language button moves to the visits counter; other focus is left alone", async () => {
@@ -343,17 +428,25 @@ test("the visits counter has the underline of the countries counter", () => {
   assert.ok(!/world-stat-total[^}]*text-decoration(-line)?: none/.test(css));
 });
 
-test("32 languages: own heading and texts, no colon and no time range", async () => {
+test("32 languages: own headings and texts, no colon and no time range", async () => {
   assert.equal(languages.length, 32);
   const en = dict("en").world;
   for (const code of languages) {
     const m = await clicked({ lang: code });
-    for (const k of ["whatsNewHeading", "whatsNewNone", "whatsNewUnavailable"]) {
+    for (const k of ["whatsNewHeadingHour", "whatsNewHeading", "whatsNewNone", "whatsNewUnavailable"]) {
       assert.ok(m.d.world[k], code + " " + k);
-      assert.doesNotMatch(m.d.world[k], /[:：﹕︰]/, code + " " + k);
+      assert.doesNotMatch(m.d.world[k], /[:：﹕︰—]/, code + " " + k);
       if (code !== "en") assert.notEqual(m.d.world[k], en[k], code + " " + k);
     }
     assert.ok(!("whatsNewPrefix" in m.d.world), code);
+    const [hourHeading, hourData, ...hourRest] = m.text().split("\n");
+    assert.equal(hourRest.length, 0, code);
+    assert.equal(hourHeading, m.d.world.whatsNewHeadingHour, code);
+    assert.doesNotMatch(hourHeading, /24/, code);
+    assert.match(hourData, /^\D+ 10$/, code + ": " + hourData);
+    const empty = await clicked({ lang: code, stats: live(END, snapshot(1)) });
+    assert.equal(empty.text(), m.d.world.whatsNewHeadingHour + "\n" + m.d.world.whatsNewNone, code);
+    await click(m);
     const [heading, data, ...rest] = m.text().split("\n");
     assert.equal(rest.length, 0, code);
     assert.equal(heading, m.d.world.whatsNewHeading, code);
@@ -361,5 +454,6 @@ test("32 languages: own heading and texts, no colon and no time range", async ()
     assert.match(data, /^\D+ 33(, |، )\D+ 20$/, code + ": " + data);
     assert.doesNotMatch(m.text(), /[:：﹕︰]|undefined|GMT/, code);
   }
-  assert.equal((await clicked({ lang: "pt-BR" })).text(), "Novos das últimas 24 horas\nBrasil 33, Argentina 20");
+  assert.equal((await clicked({ lang: "pt-BR" })).text(), "Novos da última hora\nBrasil 10");
+  assert.equal((await clicked({ lang: "pt-BR", hours: 24 })).text(), "Novos das últimas 24 horas\nBrasil 33, Argentina 20");
 });

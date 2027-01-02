@@ -211,7 +211,7 @@ test("country popup uses 15px text and 3.15px 8.55px padding, and is never wider
 });
 
 test("all 32 homepages and the world PWA load the updated map and service worker cache", () => {
-  const version = "/js/world-map.js?v=20270102-mys165e";
+  const version = "/js/world-map.js?v=20270102-mys165h";
   for (const { code } of languages) {
     const path = code === "en" ? "index.html" : code.toLowerCase() + "/index.html";
     assert.ok(read(path).includes('src="' + version + '"'), path);
@@ -220,5 +220,5 @@ test("all 32 homepages and the world PWA load the updated map and service worker
   const sw = read("world/sw.js");
   assert.ok(sw.includes('"' + version + '"'));
   assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v6-mys120b"') === false);
-  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v24-mys168d"'));
+  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v25-mys165h"'));
 });
