@@ -7427,3 +7427,21 @@ html.fft-fullscreen-open body {
 @media (prefers-reduced-motion: reduce) {
   .dl-info-btn::before { transition: none; }
 }
+
+/* Email signup moved below the Alexandre Rangel / author block (02/01/2027, Alexandre). */
+.signup-section {
+  padding: 0 0 clamp(2.2rem, 5vw, 4rem);
+}
+.signup-container {
+  display: flex;
+  justify-content: center;
+}
+.signup-section .waitlist {
+  margin: 0 auto;
+}
+
+/* Chinese deck now available (02/01/2027, Alexandre): solid border like the other available decks. */
+.deck-card.tier-upcoming {
+  border-style: solid;
+  border-color: var(--stroke-gold);
+}

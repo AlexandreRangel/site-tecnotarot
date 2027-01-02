@@ -110,7 +110,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20270102-mys165c">
+  <link rel="stylesheet" href="/css/style.css?v=20270102-mys167">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -207,7 +207,6 @@
 
         <nav aria-label="Primary" class="nav-desktop" data-i18n-aria="a11y.primaryNav">
           <ul class="nav-links">
-            <li><a href="#showcase" data-i18n="nav.showcase">3D Parallax</a></li>
             <li><a href="#sound" data-i18n="nav.sound">Music</a></li>
             <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Daily Card</a></li>
             <li><a href="#decks" data-i18n="nav.decks">Decks</a></li>
@@ -224,7 +223,6 @@
           </button>
           <nav class="mobile-nav-menu" id="mobile-nav-menu" aria-labelledby="mobile-nav-btn" hidden>
             <ul>
-              <li><a href="#showcase" data-i18n="nav.showcase">3D Parallax</a></li>
               <li><a href="#sound" data-i18n="nav.sound">Music</a></li>
               <li><a href="#daily-draw" data-i18n="nav.dailyDraw">Daily Card</a></li>
               <li><a href="#decks" data-i18n="nav.decks">Decks</a></li>
@@ -528,75 +526,6 @@
               <li data-i18n="hero.badgeNoAds">No ads</li>
               <li data-i18n="hero.badgeNoSub">No subscription</li>
             </ul>
-            <!-- Waitlist / newsletter (Brevo, Lista #3): native form, submitted via js/waitlist.js. -->
-            <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
-              <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron waitlist-mail" aria-hidden="true"><svg viewBox="0 0 20 16" width="17" height="14" focusable="false"><rect x="1.2" y="1.6" width="17.6" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 3.1 10 9.1l7.8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.titleLaunched">News on releases and new decks</span></button></h2>
-              <div class="waitlist-body" id="waitlist-body">
-              <div class="waitlist-body-inner">
-              <form class="waitlist-form" id="waitlist-form" action="https://65cb22f2.sibforms.com/serve/MUIFAH8GGxCokwI3TRAaB6E0MezBOXkl7VlU48_cj8u7FXrI8ATPy5O_6Yh2sej19r3iJaMkoPkd2Fp6nSvUua__tWpDE_ECwri4ALABk6RDBgpDVNegW7tSvHMfGpIRtWOgImctgqWbhNOJwuKuAocXpnuc7HBJJuZ64zhNvdHwlph1jEDDBN482osKOrRHhBjhr6ObFi0qHGNs6Q==" method="POST" novalidate>
-                <div class="waitlist-grid">
-                  <div class="waitlist-field waitlist-field-email">
-                    <label class="waitlist-label" for="waitlist-email" data-i18n="waitlist.emailLabel">email</label>
-                    <input class="waitlist-input" id="waitlist-email" type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="email" data-i18n-placeholder="waitlist.emailLabel" aria-describedby="waitlist-error">
-                  </div>
-                  <div class="waitlist-field waitlist-field-name">
-                    <label class="waitlist-label" for="waitlist-name" data-i18n="waitlist.nameLabel">Your name (optional)</label>
-                    <input class="waitlist-input" id="waitlist-name" type="text" name="FIRSTNAME" autocomplete="given-name" placeholder="Your name (optional)" data-i18n-placeholder="waitlist.nameLabel">
-                  </div>
-                  <div class="waitlist-field waitlist-field-lang">
-                    <label class="waitlist-label" for="waitlist-lang" data-i18n="waitlist.langLabel">Email language</label>
-                    <select class="waitlist-input waitlist-select" id="waitlist-lang" name="LANGUAGE">
-                <option value="en" selected>English</option>
-                <option value="pt-BR">Português (Brasil)</option>
-                <option value="pt-PT">Português (Portugal)</option>
-                <option value="es">Español</option>
-                <option value="es-ES">Español (España)</option>
-                <option value="fr">Français</option>
-                <option value="de">Deutsch</option>
-                <option value="it">Italiano</option>
-                <option value="nl">Nederlands</option>
-                <option value="ru">Русский</option>
-                <option value="ja">日本語</option>
-                <option value="ko">한국어</option>
-                <option value="zh-Hans">简体中文</option>
-                <option value="zh-Hant">繁體中文</option>
-                <option value="ar">العربية</option>
-                <option value="tr">Türkçe</option>
-                <option value="pl">Polski</option>
-                <option value="cs">Čeština</option>
-                <option value="da">Dansk</option>
-                <option value="el">Ελληνικά</option>
-                <option value="fi">Suomi</option>
-                <option value="he">עברית</option>
-                <option value="hi">हिन्दी</option>
-                <option value="hu">Magyar</option>
-                <option value="id">Bahasa Indonesia</option>
-                <option value="ms">Bahasa Melayu</option>
-                <option value="nb">Norsk bokmål</option>
-                <option value="ro">Română</option>
-                <option value="sv">Svenska</option>
-                <option value="th">ไทย</option>
-                <option value="uk">Українська</option>
-                <option value="vi">Tiếng Việt</option>
-                    </select>
-                  </div>
-                  <button class="btn btn-primary waitlist-submit" type="submit"><span data-i18n="waitlist.submit">Join the list</span></button>
-                </div>
-                <!-- Brevo required hidden fields -->
-                <div class="waitlist-hp" aria-hidden="true">
-                  <label for="waitlist-email-check">Do not fill this field</label>
-                  <input type="text" id="waitlist-email-check" class="waitlist-hp" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
-                </div>
-                <input type="hidden" name="locale" value="en">
-                <input type="hidden" name="html_type" value="simple">
-              </form>
-              <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Please enter a valid email address.</p>
-              <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite" hidden></p>
-              <p class="waitlist-note"><span data-i18n="waitlist.consentLaunched">Receive news and an alert for each new additional Tecno Tarot deck. No spam, 1-click unsubscribe.</span> <a href="/privacy/" data-i18n="footer.privacy">Privacy Policy</a></p>
-              </div>
-              </div>
-              <noscript><style>.waitlist-body{max-height:none !important;-webkit-mask-image:none !important;mask-image:none !important;cursor:auto !important}.waitlist-body-inner{visibility:visible !important}.waitlist-chevron{display:none !important}</style></noscript>
-            </section>
             <div class="hero-actions">
               <a class="btn btn-secondary btn-hero btn-hero-decks" href="#decks" data-i18n="hero.ctaShowcase" hidden>Explore 3D decks</a>
             </div>
@@ -627,90 +556,9 @@
         </div>
       </section>
 
-      <!-- SHOWCASE: 3 Real Multi-Layer 3D Parallax Cards (Bauhaus, Gaia Goddesses, Alien) -->
-      <section class="section" id="showcase">
-        <div class="container">
-          <div class="section-header centered">
-            <h2 data-i18n="showcase.title">Every card has depth</h2>
-            <p class="section-subtitle" data-i18n="showcase.subtitle">Each card is built from separate layers. Move your cursor or finger across it and watch the depth appear. Readings in 29 languages.</p>
-          </div>
-
-          <div class="showcase-toolbar">
-            <!-- "Enable phone gyroscope" button hidden by request (21/12/2026); kept here to restore later:
-            <button type="button" class="btn btn-secondary" id="gyro-btn" data-i18n="showcase.gyroEnable">Enable phone gyroscope</button>
-            -->
-          </div>
-
-          <div class="showcase-grid">
-            <!-- 1. Bauhaus Showcase Card (00 The Fool) -->
-            <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="Bauhaus Deck 3D parallax card">
-                <div class="parallax-tilt">
-                  <img class="parallax-layer" data-depth="-0.068" data-overscan="1.18" src="/assets/showcase/bauhaus/l0.webp" alt="" decoding="async">
-                  <img class="parallax-layer" data-depth="0.015" data-overscan="1.18" src="/assets/showcase/bauhaus/l1.webp" alt="" decoding="async">
-                  <img class="parallax-layer" data-depth="0.048" data-overscan="1.18" src="/assets/showcase/bauhaus/l2.webp" alt="" decoding="async">
-                  <img class="parallax-layer" data-depth="0.072" data-overscan="1.18" src="/assets/showcase/bauhaus/l3.webp" alt="" decoding="async">
-                  <img class="parallax-frame" src="/assets/showcase/bauhaus/frame.webp" alt="" decoding="async">
-                  <div class="parallax-sheen" aria-hidden="true"></div>
-                  <svg class="card-chrome chrome-bauhaus" viewBox="0 0 1856 3181" aria-hidden="true" focusable="false">
-                    <text class="card-num" data-card-num-id="0" x="1753.9" y="262.4"></text>
-                    <text class="card-title" data-card-title-id="0" x="100.2" y="3085.6">The Fool</text>
-                  </svg>
-                </div>
-              </div>
-              <div class="showcase-meta">
-                <p class="showcase-desc showcase-desc-two-lines"><span data-i18n="showcase.cardBauhausDesc">Bauhaus Deck</span><span data-i18n="showcase.cardIncluded">78-card deck included in the app</span></p>
-              </div>
-            </div>
-
-            <!-- 2. Gaia Goddesses Showcase Card (03 The Empress) -->
-            <div class="showcase-item">
-              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="Gaia Goddesses 3D parallax card">
-                <div class="parallax-tilt">
-                  <img class="parallax-layer" data-depth="-0.045" data-overscan="1.14" src="/assets/showcase/gaia/bg.webp" alt="" decoding="async">
-                  <img class="parallax-layer" data-depth="-0.018" data-overscan="1.14" src="/assets/showcase/gaia/mid.webp" alt="" decoding="async">
-                  <img class="parallax-layer" data-depth="0.016" data-overscan="1.14" src="/assets/showcase/gaia/figure.webp" alt="" decoding="async">
-                  <img class="parallax-layer blend-screen" data-depth="0.032" data-overscan="1.14" src="/assets/showcase/gaia/energy.webp" alt="" decoding="async">
-                  <img class="parallax-layer" data-depth="0.052" data-overscan="1.14" src="/assets/showcase/gaia/fg.webp" alt="" decoding="async">
-                  <img class="parallax-frame" src="/assets/showcase/gaia/frame.webp" alt="" decoding="async">
-                  <div class="parallax-sheen" aria-hidden="true"></div>
-                  <svg class="card-chrome chrome-gaia" viewBox="0 0 1856 3181" aria-hidden="true" focusable="false">
-                    <text class="card-num" data-card-num-id="3" x="928" y="155.8" filter="url(#ct-shadow-gaia)"></text>
-                    <text class="card-title" data-card-title-id="3" x="928" y="3107" filter="url(#ct-shadow-gaia)">The Empress</text>
-                  </svg>
-                </div>
-              </div>
-              <div class="showcase-meta">
-                <p class="showcase-desc showcase-desc-two-lines"><span data-i18n="showcase.cardGaiaDesc">Gaia Goddesses Deck</span><span data-i18n="showcase.cardIncluded">78-card deck included in the app</span></p>
-              </div>
-            </div>
-
-            <!-- 3. Alien Showcase Card (17 The Star) hidden by request (21/12/2026): top showcase shows only Bauhaus and Gaia Goddesses; kept here to restore later:
-            <div class="showcase-item">
-              <div class="parallax-card" role="img" aria-label="Alien Deck 3D parallax card">
-                <div class="parallax-tilt">
-                  <img class="parallax-layer" data-depth="-0.042" data-overscan="1.14" src="/assets/showcase/alien/bg.webp" alt="" decoding="async">
-                  <img class="parallax-layer" data-depth="0.0" data-overscan="1.14" src="/assets/showcase/alien/mid.webp" alt="" decoding="async">
-                  <img class="parallax-layer" data-depth="0.022" data-overscan="1.14" src="/assets/showcase/alien/figure.webp" alt="" decoding="async">
-                  <img class="parallax-layer" data-depth="0.045" data-overscan="1.14" src="/assets/showcase/alien/fg.webp" alt="" decoding="async">
-                  <img class="parallax-frame" src="/assets/showcase/alien/frame.webp" alt="" decoding="async">
-                  <div class="parallax-sheen" aria-hidden="true"></div>
-                  <svg class="card-chrome chrome-alien" viewBox="0 0 1856 3181" aria-hidden="true" focusable="false">
-                    <line class="card-rule" x1="761" x2="1095" y1="2848.6" y2="2848.6"></line>
-                    <text class="card-num" data-card-num-id="17" x="928" y="2875.6"></text>
-                    <text class="card-title" data-card-title-id="17" x="928" y="3037.9" filter="url(#ct-halo-alien)">The Star</text>
-                  </svg>
-                </div>
-              </div>
-              <div class="showcase-meta">
-                <span class="badge badge-paid" data-i18n="showcase.cardAlienTag">Optional Deck</span>
-                <p class="showcase-desc" data-i18n="showcase.cardAlienDesc">Exo-botanical layers from the Alien Deck</p>
-              </div>
-            </div>
-            -->
-          </div>
-        </div>
-      </section>
+      <!-- SHOWCASE_SECTION (hidden, Alexandre): the "Every card has depth" showcase is kept in
+           templates/showcase-section.html with its media in assets/showcase/. Build with SHOW_SHOWCASE=1
+           (node scripts/build-i18n-pages.mjs) and restore the nav links href="#showcase" to show it again. -->
 
       <!-- EVER-CHANGING INFINITE AMBIENT MUSIC: live Bauhaus preview (same instance as its deck card) -->
       <section class="section" id="sound">
@@ -826,7 +674,7 @@
           <div class="adv-grid" id="adv-grid">
             <article class="adv-card"><h3>Unlimited daily draws</h3><p>Draw as many cards as you want each day, across every deck you own, with no daily cap.</p></article>
             <article class="adv-card"><h3>Multiple tarot spreads</h3><p>Single card, three-card spreads, thematic layouts, and a history of every card you draw.</p></article>
-            <article class="adv-card"><h3>Real phone gyroscope 3D</h3><p>Native hardware motion sensors shift every layer effortlessly as you tilt your phone.</p></article>
+            <article class="adv-card"><h3>Real phone gyroscope 3D</h3><p>Each card is built from separate layers, and its depth appears as you move it. Native hardware motion sensors shift every layer effortlessly as you tilt your phone.</p></article>
             <article class="adv-card"><h3>Complete decks &amp; full readings</h3><p>Read the complete multi-level interpretation for all 78 cards across 29 languages.</p></article>
             <article class="adv-card"><h3>100% offline &amp; private</h3><p>Works on airplanes and off-grid. Zero ads, zero tracking, zero subscriptions.</p></article>
             <article class="adv-card"><h3>Decks to collect</h3><p>Add new decks with a one-time purchase, right in the app.</p></article>
@@ -885,6 +733,81 @@
           </div>
         </div>
       </section>
+
+      <!-- Email signup: moved below the Alexandre Rangel / author block (Alexandre). Links to #waitlist still open it here. -->
+      <div class="signup-section" id="signup">
+        <div class="container signup-container">
+          <!-- Waitlist / newsletter (Brevo, Lista #3): native form, submitted via js/waitlist.js. -->
+          <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
+            <h2 class="waitlist-heading" id="waitlist-title"><button type="button" class="waitlist-toggle" id="waitlist-toggle" aria-expanded="false" aria-controls="waitlist-body"><span class="waitlist-chevron waitlist-mail" aria-hidden="true"><svg viewBox="0 0 20 16" width="17" height="14" focusable="false"><rect x="1.2" y="1.6" width="17.6" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 3.1 10 9.1l7.8-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="waitlist-title" data-i18n="waitlist.titleLaunched">News on releases and new decks</span></button></h2>
+            <div class="waitlist-body" id="waitlist-body">
+            <div class="waitlist-body-inner">
+            <form class="waitlist-form" id="waitlist-form" action="https://65cb22f2.sibforms.com/serve/MUIFAH8GGxCokwI3TRAaB6E0MezBOXkl7VlU48_cj8u7FXrI8ATPy5O_6Yh2sej19r3iJaMkoPkd2Fp6nSvUua__tWpDE_ECwri4ALABk6RDBgpDVNegW7tSvHMfGpIRtWOgImctgqWbhNOJwuKuAocXpnuc7HBJJuZ64zhNvdHwlph1jEDDBN482osKOrRHhBjhr6ObFi0qHGNs6Q==" method="POST" novalidate>
+              <div class="waitlist-grid">
+                <div class="waitlist-field waitlist-field-email">
+                  <label class="waitlist-label" for="waitlist-email" data-i18n="waitlist.emailLabel">email</label>
+                  <input class="waitlist-input" id="waitlist-email" type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="email" data-i18n-placeholder="waitlist.emailLabel" aria-describedby="waitlist-error">
+                </div>
+                <div class="waitlist-field waitlist-field-name">
+                  <label class="waitlist-label" for="waitlist-name" data-i18n="waitlist.nameLabel">Your name (optional)</label>
+                  <input class="waitlist-input" id="waitlist-name" type="text" name="FIRSTNAME" autocomplete="given-name" placeholder="Your name (optional)" data-i18n-placeholder="waitlist.nameLabel">
+                </div>
+                <div class="waitlist-field waitlist-field-lang">
+                  <label class="waitlist-label" for="waitlist-lang" data-i18n="waitlist.langLabel">Email language</label>
+                  <select class="waitlist-input waitlist-select" id="waitlist-lang" name="LANGUAGE">
+              <option value="en" selected>English</option>
+              <option value="pt-BR">Português (Brasil)</option>
+              <option value="pt-PT">Português (Portugal)</option>
+              <option value="es">Español</option>
+              <option value="es-ES">Español (España)</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="it">Italiano</option>
+              <option value="nl">Nederlands</option>
+              <option value="ru">Русский</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+              <option value="zh-Hans">简体中文</option>
+              <option value="zh-Hant">繁體中文</option>
+              <option value="ar">العربية</option>
+              <option value="tr">Türkçe</option>
+              <option value="pl">Polski</option>
+              <option value="cs">Čeština</option>
+              <option value="da">Dansk</option>
+              <option value="el">Ελληνικά</option>
+              <option value="fi">Suomi</option>
+              <option value="he">עברית</option>
+              <option value="hi">हिन्दी</option>
+              <option value="hu">Magyar</option>
+              <option value="id">Bahasa Indonesia</option>
+              <option value="ms">Bahasa Melayu</option>
+              <option value="nb">Norsk bokmål</option>
+              <option value="ro">Română</option>
+              <option value="sv">Svenska</option>
+              <option value="th">ไทย</option>
+              <option value="uk">Українська</option>
+              <option value="vi">Tiếng Việt</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary waitlist-submit" type="submit"><span data-i18n="waitlist.submit">Join the list</span></button>
+              </div>
+              <!-- Brevo required hidden fields -->
+              <div class="waitlist-hp" aria-hidden="true">
+                <label for="waitlist-email-check">Do not fill this field</label>
+                <input type="text" id="waitlist-email-check" class="waitlist-hp" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+              </div>
+              <input type="hidden" name="locale" value="en">
+              <input type="hidden" name="html_type" value="simple">
+            </form>
+            <p class="waitlist-error" id="waitlist-error" role="alert" hidden data-i18n="waitlist.invalidEmail">Please enter a valid email address.</p>
+            <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite" hidden></p>
+            <p class="waitlist-note"><span data-i18n="waitlist.consentLaunched">Receive news and an alert for each new additional Tecno Tarot deck. No spam, 1-click unsubscribe.</span> <a href="/privacy/" data-i18n="footer.privacy">Privacy Policy</a></p>
+            </div>
+            </div>
+            <noscript><style>.waitlist-body{max-height:none !important;-webkit-mask-image:none !important;mask-image:none !important;cursor:auto !important}.waitlist-body-inner{visibility:visible !important}.waitlist-chevron{display:none !important}</style></noscript>
+          </section>
+        </div>
+      </div>
     </main>
 
     <!-- FOOTER -->
@@ -1025,19 +948,19 @@
 
   <script src="/js/starfield.js?v=20261230-mys141" defer></script>
   <script src="/js/daily-starfield.js" defer></script>
-  <script src="/js/i18n.js?v=20270102-mys165c" defer></script>
+  <script src="/js/i18n.js?v=20270102-mys167" defer></script>
   <script src="/js/card-titles.js" defer></script>
   <script src="/js/parallax.js?v=20261227-mys109b" defer></script>
   <script src="/js/bauhaus-card-back.js?v=20261231-mys149" defer></script>
   <script src="/js/daily-draw.js?v=20270101-mys154" defer></script>
   <script src="/js/reading-typography.js?v=20261227-mys109b" defer></script>
   <script src="/js/audio.js?v=20270102-mys162" defer></script>
-  <script src="/js/decks-catalog.js?v=20270102-mys160" defer></script>
+  <script src="/js/decks-catalog.js?v=20270102-mys167" defer></script>
   <script src="/js/world-map.js?v=20270102-mys165c" defer></script>
   <script src="/js/presskit.js?v=20270101-34" defer></script>
   <script src="/js/history-popup.js?v=20261230-mys131c" defer></script>
   <script src="/js/langs-popup.js?v=20261230-mys134" defer></script>
-  <script src="/js/waitlist.js?v=20270102-mys165c" defer></script>
+  <script src="/js/waitlist.js?v=20270102-mys167" defer></script>
   <script src="/js/main.js?v=20270102-mys166" defer></script>
 </body>
 </html>

@@ -112,7 +112,7 @@
     "tierReleasedSub": "Original 78-card worlds with dedicated 3D parallax and endless ambient soundtracks.",
     "tierUpcoming": "First Additional Deck",
     "tierUpcomingSub": "Complete 78-card decks, each with its own art and music, available to purchase inside the app for iOS, Android, macOS and Windows.",
-    "chineseRelease": "Coming soon",
+    "chineseRelease": "Available now",
     "cardsCount": "78 cards",
     "previewPlay": "Preview music",
     "previewPause": "Pause preview",
@@ -152,7 +152,7 @@
       },
       {
         "title": "Real phone gyroscope 3D",
-        "body": "Native hardware motion sensors shift every layer effortlessly as you tilt your phone."
+        "body": "Each card is built from separate layers, and its depth appears as you move it. Native hardware motion sensors shift every layer effortlessly as you tilt your phone."
       },
       {
         "title": "Complete decks & full readings",

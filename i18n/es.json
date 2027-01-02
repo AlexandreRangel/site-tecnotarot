@@ -112,7 +112,7 @@
     "tierReleasedSub": "Mundos originales de 78 cartas con paralaje 3D y bandas sonoras infinitas propias.",
     "tierUpcoming": "Primer mazo adicional",
     "tierUpcomingSub": "Mazos completos de 78 cartas, cada uno con arte y música propios, que puedes adquirir dentro de la app para iOS, Android, macOS y Windows.",
-    "chineseRelease": "Próximamente",
+    "chineseRelease": "Disponible ahora",
     "cardsCount": "78 cartas",
     "previewPlay": "Escuchar música",
     "previewPause": "Pausar adelanto",
@@ -152,7 +152,7 @@
       },
       {
         "title": "3D real con el giroscopio del teléfono",
-        "body": "Los sensores de movimiento desplazan cada capa suavemente al inclinar el dispositivo."
+        "body": "Cada carta está compuesta por capas independientes, y su profundidad surge al recorrerla. Los sensores de movimiento desplazan cada capa suavemente al inclinar el dispositivo."
       },
       {
         "title": "Mazos completos y lecturas integrales",

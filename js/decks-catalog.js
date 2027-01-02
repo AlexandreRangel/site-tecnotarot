@@ -134,7 +134,7 @@ window.TecnoDecks = (() => {
   function cardMarkup(deck, tier, lang, t) {
     const name = pickLoc(deck.name, lang);
     const tagline = pickLoc(deck.tagline, lang);
-    // Chinese deck: release text ("Coming soon", MYS-143) localized in all 32 languages via i18n (decks.chineseRelease); decks.json keeps the same texts as fallback.
+    // Chinese deck: status label ("Available now" since 02/01/2027; was "Coming soon", MYS-143) localized in all 32 languages via i18n (decks.chineseRelease); decks.json keeps the same texts as fallback.
     const i18nRelease = tier === "upcoming" && deck.id === "chinese" ? t("decks.chineseRelease") : "";
     const releaseText = i18nRelease && i18nRelease !== "decks.chineseRelease" ? i18nRelease : pickLoc(deck.releaseDateText, lang);
     const badgeClass = tier === "included" ? "badge-gold" : tier === "released" ? "badge-paid" : "badge-upcoming";
@@ -416,7 +416,7 @@ window.TecnoDecks = (() => {
 
   async function init() {
     try {
-      const res = await fetch("/data/decks.json?v=20270102-mys160");
+      const res = await fetch("/data/decks.json?v=20270102-mys167");
       if (res.ok) catalog = await res.json();
     } catch {
       return;

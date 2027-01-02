@@ -113,7 +113,32 @@ const hreflangLines = [
   `  <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}/">`
 ].join("\n");
 
-const templateHtml = normalizeTemplatePaths(baseHtmlRaw);
+// Showcase "Every card has depth" (hidden 02/01/2027, Alexandre): its markup lives in templates/showcase-section.html
+// and its media in assets/showcase/. It is left out of every page unless the build runs with SHOW_SHOWCASE=1.
+const SHOW_SHOWCASE = process.env.SHOW_SHOWCASE === "1" || process.env.SHOW_SHOWCASE === "true";
+const SHOWCASE_MARKER_TEXT = `      <!-- SHOWCASE_SECTION (hidden, Alexandre): the "Every card has depth" showcase is kept in
+           templates/showcase-section.html with its media in assets/showcase/. Build with SHOW_SHOWCASE=1
+           (node scripts/build-i18n-pages.mjs) and restore the nav links href="#showcase" to show it again. -->
+`;
+const SHOWCASE_MARKER = /[ \t]*<!-- SHOWCASE_SECTION \(hidden[\s\S]*?-->\n/;
+const SHOWCASE_BLOCK = /[ \t]*<!-- SHOWCASE: 3 Real Multi-Layer[\s\S]*?<section class="section" id="showcase">[\s\S]*?<\/section>\n/;
+function applyShowcaseFlag(html) {
+  const hasMarker = SHOWCASE_MARKER.test(html);
+  const hasSection = html.includes('<section class="section" id="showcase">');
+  if (!hasMarker && !hasSection) throw new Error("index.html: neither the SHOWCASE_SECTION marker nor the showcase section was found");
+  if (SHOW_SHOWCASE) {
+    if (!hasMarker) return html;
+    const partial = readFileSync(resolve(ROOT, "templates/showcase-section.html"), "utf8");
+    return html.replace(SHOWCASE_MARKER, () => partial);
+  }
+  // Hidden (default): keep the marker, and drop the section if an earlier SHOW_SHOWCASE=1 build left it in index.html.
+  if (hasSection) {
+    if (!SHOWCASE_BLOCK.test(html)) throw new Error("index.html: showcase section found but its block could not be delimited");
+    html = html.replace(SHOWCASE_BLOCK, () => SHOWCASE_MARKER_TEXT);
+  }
+  return html;
+}
+const templateHtml = normalizeTemplatePaths(applyShowcaseFlag(baseHtmlRaw));
 
 function loadDict(code) {
   const fp = resolve(ROOT, `i18n/${code}.json`);

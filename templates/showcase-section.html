@@ -1,0 +1,84 @@
+      <!-- SHOWCASE: 3 Real Multi-Layer 3D Parallax Cards (Bauhaus, Gaia Goddesses, Alien) -->
+      <section class="section" id="showcase">
+        <div class="container">
+          <div class="section-header centered">
+            <h2 data-i18n="showcase.title">Every card has depth</h2>
+            <p class="section-subtitle" data-i18n="showcase.subtitle">Each card is built from separate layers. Move your cursor or finger across it and watch the depth appear. Readings in 29 languages.</p>
+          </div>
+
+          <div class="showcase-toolbar">
+            <!-- "Enable phone gyroscope" button hidden by request (21/12/2026); kept here to restore later:
+            <button type="button" class="btn btn-secondary" id="gyro-btn" data-i18n="showcase.gyroEnable">Enable phone gyroscope</button>
+            -->
+          </div>
+
+          <div class="showcase-grid">
+            <!-- 1. Bauhaus Showcase Card (00 The Fool) -->
+            <div class="showcase-item">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseBauhaus" aria-label="Bauhaus Deck 3D parallax card">
+                <div class="parallax-tilt">
+                  <img class="parallax-layer" data-depth="-0.068" data-overscan="1.18" src="/assets/showcase/bauhaus/l0.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.015" data-overscan="1.18" src="/assets/showcase/bauhaus/l1.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.048" data-overscan="1.18" src="/assets/showcase/bauhaus/l2.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.072" data-overscan="1.18" src="/assets/showcase/bauhaus/l3.webp" alt="" decoding="async">
+                  <img class="parallax-frame" src="/assets/showcase/bauhaus/frame.webp" alt="" decoding="async">
+                  <div class="parallax-sheen" aria-hidden="true"></div>
+                  <svg class="card-chrome chrome-bauhaus" viewBox="0 0 1856 3181" aria-hidden="true" focusable="false">
+                    <text class="card-num" data-card-num-id="0" x="1753.9" y="262.4"></text>
+                    <text class="card-title" data-card-title-id="0" x="100.2" y="3085.6">The Fool</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="showcase-meta">
+                <p class="showcase-desc showcase-desc-two-lines"><span data-i18n="showcase.cardBauhausDesc">Bauhaus Deck</span><span data-i18n="showcase.cardIncluded">78-card deck included in the app</span></p>
+              </div>
+            </div>
+
+            <!-- 2. Gaia Goddesses Showcase Card (03 The Empress) -->
+            <div class="showcase-item">
+              <div class="parallax-card" role="img" data-i18n-aria="a11y.showcaseGoddesses" aria-label="Gaia Goddesses 3D parallax card">
+                <div class="parallax-tilt">
+                  <img class="parallax-layer" data-depth="-0.045" data-overscan="1.14" src="/assets/showcase/gaia/bg.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="-0.018" data-overscan="1.14" src="/assets/showcase/gaia/mid.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.016" data-overscan="1.14" src="/assets/showcase/gaia/figure.webp" alt="" decoding="async">
+                  <img class="parallax-layer blend-screen" data-depth="0.032" data-overscan="1.14" src="/assets/showcase/gaia/energy.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.052" data-overscan="1.14" src="/assets/showcase/gaia/fg.webp" alt="" decoding="async">
+                  <img class="parallax-frame" src="/assets/showcase/gaia/frame.webp" alt="" decoding="async">
+                  <div class="parallax-sheen" aria-hidden="true"></div>
+                  <svg class="card-chrome chrome-gaia" viewBox="0 0 1856 3181" aria-hidden="true" focusable="false">
+                    <text class="card-num" data-card-num-id="3" x="928" y="155.8" filter="url(#ct-shadow-gaia)"></text>
+                    <text class="card-title" data-card-title-id="3" x="928" y="3107" filter="url(#ct-shadow-gaia)">The Empress</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="showcase-meta">
+                <p class="showcase-desc showcase-desc-two-lines"><span data-i18n="showcase.cardGaiaDesc">Gaia Goddesses Deck</span><span data-i18n="showcase.cardIncluded">78-card deck included in the app</span></p>
+              </div>
+            </div>
+
+            <!-- 3. Alien Showcase Card (17 The Star) hidden by request (21/12/2026): top showcase shows only Bauhaus and Gaia Goddesses; kept here to restore later:
+            <div class="showcase-item">
+              <div class="parallax-card" role="img" aria-label="Alien Deck 3D parallax card">
+                <div class="parallax-tilt">
+                  <img class="parallax-layer" data-depth="-0.042" data-overscan="1.14" src="/assets/showcase/alien/bg.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.0" data-overscan="1.14" src="/assets/showcase/alien/mid.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.022" data-overscan="1.14" src="/assets/showcase/alien/figure.webp" alt="" decoding="async">
+                  <img class="parallax-layer" data-depth="0.045" data-overscan="1.14" src="/assets/showcase/alien/fg.webp" alt="" decoding="async">
+                  <img class="parallax-frame" src="/assets/showcase/alien/frame.webp" alt="" decoding="async">
+                  <div class="parallax-sheen" aria-hidden="true"></div>
+                  <svg class="card-chrome chrome-alien" viewBox="0 0 1856 3181" aria-hidden="true" focusable="false">
+                    <line class="card-rule" x1="761" x2="1095" y1="2848.6" y2="2848.6"></line>
+                    <text class="card-num" data-card-num-id="17" x="928" y="2875.6"></text>
+                    <text class="card-title" data-card-title-id="17" x="928" y="3037.9" filter="url(#ct-halo-alien)">The Star</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="showcase-meta">
+                <span class="badge badge-paid" data-i18n="showcase.cardAlienTag">Optional Deck</span>
+                <p class="showcase-desc" data-i18n="showcase.cardAlienDesc">Exo-botanical layers from the Alien Deck</p>
+              </div>
+            </div>
+            -->
+          </div>
+        </div>
+      </section>
