@@ -7515,6 +7515,7 @@ html.fft-fullscreen-open body {
 
 /* MYS-173: on narrow screens, reduce only the titles that would wrap onto 3 or more lines. */
 @media (max-width: 359px) {
+  :root:lang(ko) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { word-break: keep-all; } /* Keep Korean names unbroken */
   :root:lang(da) #decks .decks-grid > .deck-card:nth-child(2) .deck-title-row h4 { --deck-title-bump: 0.5px; } /* Gaias gudinder-kortspil */
   :root:lang(da) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1.5px; } /* Pamela Colman Smith-kortspil */
   :root:lang(de) #decks .decks-grid > .deck-card:nth-child(2) .deck-title-row h4 { --deck-title-bump: 0.5px; } /* Deck Göttinnen der Gaia */
