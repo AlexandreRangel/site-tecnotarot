@@ -194,3 +194,13 @@ UPDATE public_download_floors SET floor = 3, updated_at_utc = strftime('%Y-%m-%d
 ```
 
 `floor = 0` switches a floor off. Initial values: android 41, windows 1. If the table is missing, the Worker uses the built-in defaults `{ android: 41, windows: 1 }`. `publicTotals.posted` in `/api/stats` stays the raw posted value, so the hourly sync never writes a floor back.
+
+### MYS-172: RuStore added to the public Android number (02/01/2027)
+
+`android = max(Google Play, Google Ads floor) + RuStore`. Google Ads is never summed with Google Play. `total` includes the result.
+
+- The parts live in D1 `public_android_parts` (migration `0007_android_download_parts.sql`): `google_play` is written by the Worker `tecnotarot-store-stats`, `rustore` by this Worker.
+- `rustore` is the all-time sum of `rustore_first_opens`, copied once per BRT day on the existing `*/5 * * * *` cron. After an error the previous value stays and the next run tries again. It never goes down.
+- The posted `android` (dashboard and store-stats) already mixes Google Play and RuStore. It is never a term of the sum, only a permanent lower bound: `max(max(Play, Ads) + RuStore, posted)`.
+- Initial rows: `deploy/seed.sql`. Without the table, the rule before MYS-172 applies: `max(posted, floor)`.
+- `GET /api/stats` shows the parts in `publicTotals.androidParts`. `GET /api/public-totals` keeps its format.

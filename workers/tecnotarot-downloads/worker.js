@@ -271,6 +271,47 @@ async function readFloors(env) {
   }
 }
 
+// MYS-172 (Alexandre, 02/01/2027): Android shown = max(Google Play, Google Ads floor) + RuStore.
+// Google Ads is NEVER summed with Google Play. RuStore is another store, so it is added once, after the max.
+// The parts are in D1 public_android_parts: google_play (Worker tecnotarot-store-stats) and rustore (daily snapshot).
+// The posted android row (dashboard and store-stats) is already Google Play + RuStore, and may hold numbers the parts
+// do not have (a RuStore console value typed in the dashboard). It is only a lower bound, never a term of the sum.
+async function readAndroidParts(env) {
+  try {
+    const { results } = await env.DB.prepare("SELECT source, downloads, checked_day_brt FROM public_android_parts").all();
+    const parts = {};
+    for (const row of results) {
+      const n = Number(row.downloads);
+      if (Number.isSafeInteger(n) && n >= 0) parts[row.source] = { downloads: n, day: row.checked_day_brt };
+    }
+    return parts;
+  } catch (error) {
+    if (!missingTable(error)) throw error;
+    return {}; // no table: max(posted, floor), the rule before MYS-172
+  }
+}
+
+const androidShown = (parts, floor, combined) =>
+  Math.max(Math.max(parts.google_play?.downloads ?? 0, floor) + (parts.rustore?.downloads ?? 0), combined);
+
+// RuStore has no statistics API: the source is the anonymous first-open counter. Runs on the five-minute cron but
+// writes once per BRT day; after an error the previous value stays. All-time total, never accumulated, never lower.
+export async function refreshRustoreDaily(env, now = Date.now()) {
+  const day = dayBrt(now);
+  const last = await env.DB.prepare("SELECT checked_day_brt FROM public_android_parts WHERE source = 'rustore'").first();
+  if (last && last.checked_day_brt >= day) return false;
+  const row = await env.DB.prepare("SELECT COALESCE(SUM(opens), 0) AS n FROM rustore_first_opens").first();
+  const n = Number(row?.n ?? NaN);
+  if (!Number.isSafeInteger(n) || n < 0) throw new Error("invalid RuStore count");
+  const result = await env.DB.prepare(
+    `INSERT INTO public_android_parts (source, downloads, checked_day_brt, updated_at_utc) VALUES ('rustore', ?, ?, ?)
+     ON CONFLICT(source) DO UPDATE SET downloads = MAX(public_android_parts.downloads, excluded.downloads),
+       checked_day_brt = excluded.checked_day_brt, updated_at_utc = excluded.updated_at_utc
+     WHERE public_android_parts.checked_day_brt < excluded.checked_day_brt`
+  ).bind(n, day, new Date(now).toISOString()).run();
+  return result.meta.changes > 0;
+}
+
 async function readTotals(env) {
   const { results } = await env.DB.prepare("SELECT platform, downloads, updated_at_utc FROM public_download_totals").all();
   const posted = Object.fromEntries(PLATFORMS.map((p) => [p, 0]));
@@ -284,13 +325,21 @@ async function readTotals(env) {
   // Never a sum: the posted macOS number already includes macOS Direct.
   const platforms = { ...posted, macos: Math.max(posted.macos, actual.downloads) };
   // MYS-164: initial floors (Android/Windows) so the bubbles do not show zero while the store reports catch up.
-  // Displayed = max(value, floor). Never a sum. macos has no floor.
+  // Displayed = max(value, floor). Never a sum. macos has no floor. Android also adds RuStore after the max (MYS-172).
   const floors = await readFloors(env);
   for (const p of PLATFORMS) {
-    if (p !== "macos" && floors[p] > platforms[p]) platforms[p] = floors[p];
+    if (p !== "macos" && p !== "android" && floors[p] > platforms[p]) platforms[p] = floors[p];
   }
+  const androidParts = await readAndroidParts(env);
+  platforms.android = androidShown(androidParts, floors.android ?? 0, posted.android);
   const total = PLATFORMS.reduce((sum, p) => sum + platforms[p], 0);
-  return { platforms, total, updatedAt, posted, actual };
+  const android = {
+    googlePlay: androidParts.google_play?.downloads ?? null,
+    adsFloor: floors.android ?? 0,
+    rustore: androidParts.rustore?.downloads ?? null,
+    rustoreDay: androidParts.rustore?.day ?? null,
+  };
+  return { platforms, total, updatedAt, posted, actual, android };
 }
 
 function corsHeaders(request) {
@@ -455,6 +504,7 @@ async function getStats(request, url, env) {
       platforms: totals.platforms,
       total: totals.total,
       posted: totals.posted,
+      androidParts: totals.android, // MYS-172, admin only
       updatedAt: totals.updatedAt,
       released: launched(storeRows, Date.now()),
     },
@@ -905,6 +955,10 @@ export default {
   async scheduled(event, env, ctx) {
     const cron = event.cron ?? BACKUP_CRON; // Cloudflare always sends it
     if (cron === BACKUP_CRON) ctx.waitUntil(backup(env, event.scheduledTime));
-    if (cron === STORE_CHECK_CRON) ctx.waitUntil(checkStores(env));
+    if (cron === STORE_CHECK_CRON) {
+      ctx.waitUntil(checkStores(env));
+      // MYS-172: once per BRT day, no new cron.
+      ctx.waitUntil(refreshRustoreDaily(env).catch(() => console.error("rustore daily snapshot failed")));
+    }
   },
 };
