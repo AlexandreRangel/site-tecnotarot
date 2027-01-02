@@ -4413,11 +4413,6 @@ html[dir="rtl"] .waitlist-select {
 .showcase-toolbar {
   margin-bottom: 0.55rem;
 }
-/* 4. Daily eyebrow on two lines: "Web teaser" / "Full Bauhaus deck" */
-.eyebrow.eyebrow-twoline {
-  white-space: pre-line;
-  line-height: 1.5;
-}
 /* 5. Daily shuffle: much gentler rotation (was up to 29deg in bd2aee8), softer sideways slide */
 .deck-stack.is-shuffling .deck-stack-card--0 { animation-name: deckRiffleSoftA; }
 .deck-stack.is-shuffling .deck-stack-card--2 { animation-name: deckRiffleSoftA; }
@@ -7460,4 +7455,57 @@ html.fft-fullscreen-open body {
 .deck-card.tier-upcoming {
   border-style: solid;
   border-color: var(--stroke-gold);
+}
+
+/* MYS-174 (02/01/2027, Alexandre): music preview button closer to its paragraph (half the visible gap) and to
+   "Draw your card of the day" (two thirds of the visible gap). Calculated from the live pt-BR measurements.
+   The player row's 1.25rem top margin is dropped, so the header margin is the only spacing above the player.
+   From 600px the idle button is centered beside the taller FFT, which adds (FFT height - button height) / 2
+   to the visible gap: 1.04rem at 600-767px, 1.14rem from 768px. The hidden FFT and volume keep their space,
+   so playing the music still moves nothing below. */
+#sound .sound-player .audio-controls-row {
+  margin-top: 0;
+}
+#sound .section-header {
+  margin-bottom: calc((clamp(2rem, 4vw, 3.2rem) + 1.25rem) / 2);
+}
+@media (min-width: 600px) {
+  #sound .section-header {
+    margin-bottom: calc((clamp(2rem, 4vw, 3.2rem) + 1.25rem - 1.04rem) / 2);
+  }
+}
+@media (min-width: 768px) {
+  #sound .section-header {
+    margin-bottom: calc((clamp(2rem, 4vw, 3.2rem) + 1.25rem - 1.14rem) / 2);
+  }
+  #sound {
+    padding-bottom: calc(clamp(2.73rem, 5.46vw, 4.84rem) * 2 / 9 + 0.29rem);
+  }
+}
+@media (min-width: 600px) and (max-width: 767.98px) {
+  #sound {
+    padding-bottom: 0.6rem;
+  }
+}
+/* Phones: the player reserves a bit less height (FFT 92px -> 84px, no margin around the 44px volume slider),
+   which leaves room between the slider and the next heading while the music plays. */
+@media (max-width: 599.98px) {
+  #sound {
+    padding-bottom: 0;
+  }
+  #sound .sound-player .audio-controls-row {
+    --gen-viz-h: 84px;
+  }
+  #sound .sound-player .volume-wrap input[type="range"] {
+    margin-block: 0;
+  }
+  #daily-draw {
+    padding-top: 1.725rem;
+  }
+}
+/* MYS-174: "Draw my daily card" sits lower, with about the same space above it (to the deck) and below it (to the
+   bubble's edge). A relative offset: the bubble and the card keep their sizes. Hidden once a card is drawn. */
+#daily-draw .daily-card-slot > .daily-draw-actions {
+  position: relative;
+  top: calc(clamp(1.35rem, 3.6vw, 2.8rem) * 0.54 - 0.3rem);
 }
