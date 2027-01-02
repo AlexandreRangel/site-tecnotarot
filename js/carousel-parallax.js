@@ -26,8 +26,11 @@ window.TecnoCarouselParallax = (() => {
   const AMPLITUDE_LOW = 0.5;
 
   // Gesture, counted from the moment the card stops: still, corner A, hold, opposite corner B, hold, centre.
+  // MOVES holds the keyframe times at speed 1; PARALLAX_SPEED is the one number that makes the movement faster or slower
+  // (0.5 = half speed, by request, 02/01/2027). A slower gesture also needs a longer CAROUSEL_PAUSE_MS in js/decks-catalog.js.
+  const PARALLAX_SPEED = 0.5;
   const STILL_MS = 800;
-  const MOVES = [0, 900, 1150, 2550, 2800, 3800];
+  const MOVES = [0, 900, 1150, 2550, 2800, 3800].map((ms) => ms / PARALLAX_SPEED); // 0, 1800, 2300, 5100, 5600, 7600
   const GESTURE_MS = MOVES[MOVES.length - 1];
   const EASE = "cubic-bezier(0.45, 0, 0.3, 1)";
   const LATE_MS = 2000;       // layers that arrive later than this after the card stops are not shown
