@@ -503,3 +503,24 @@ test("MYS-157: the bubbles are Android, Windows, macOS, iOS in DOM order, styled
   assert.match(css, /\.dl-platform\[data-status="coming-soon"\] \{/);
   assert.doesNotMatch(css, /\.(dl-card|dl-platform)[^{}]*\{[^}]*[\s;{](order|grid-area|grid-row|grid-column|direction)\s*:/);
 });
+
+test("MYS-171: no lift; a coming-soon bubble stays a signup link without info button or tooltip", () => {
+  const css = read("css/style.css");
+  const rules = [...css.matchAll(/([^{}]*\.dl-platform[^{}]*):hover[^{}]*\{([^}]*)\}/g)];
+  assert.ok(rules.length);
+  for (const [, , body] of rules) assert.doesNotMatch(body, /transform|translate/);
+  assert.doesNotMatch(css, /\.dl-platform\[data-status="coming-soon"\]:hover/);
+  assert.match(css, /\.dl-platform\[data-status="coming-soon"\] ~ \.dl-info-btn,\s*\.dl-platform\[data-status="coming-soon"\] ~ \.dl-tooltip \{\s*display: none;/);
+  assert.match(css, /\.dl-count \{[^}]*font-size: calc\(0\.625rem \+ 1px\);[^}]*color: #808080;/);
+  assert.match(css, /\.dl-status \{[^}]*font-size: calc\(0\.625rem \+ 1px\);/);
+  for (const { code } of languages) {
+    const html = read(code === "en" ? "index.html" : `${code.toLowerCase()}/index.html`);
+    for (const [tag] of html.matchAll(/<a\b[^>]*\bclass="dl-platform"[^>]*>/g)) {
+      assert.ok(tag.includes('href="#waitlist"') && tag.includes("data-open-waitlist"), code);
+      assert.doesNotMatch(tag, /tabindex|aria-disabled/, code);
+    }
+    // Author card, then the email signup, then the PressKit and world map buttons.
+    const at = ['class="author-card"', 'id="waitlist"', 'id="presskit-btn"', 'id="world-globe-btn"', "</main>"].map((m) => html.indexOf(m));
+    assert.ok(at.every((i, n) => i > 0 && (!n || i > at[n - 1])), `${code}: ${at}`);
+  }
+});

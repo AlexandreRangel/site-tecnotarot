@@ -1193,8 +1193,19 @@ document.addEventListener("DOMContentLoaded", () => {
     pinned = false;
   }
 
+  // MYS-171: no info tooltip while the bubble is coming soon, and an open one closes if its bubble closes.
+  const closedBubble = (item) => !!item.card.querySelector('.dl-platform[data-status="coming-soon"]');
+  if (window.MutationObserver) {
+    const watch = new MutationObserver(() => { if (active && closedBubble(active)) close(); });
+    cards.forEach((card) => {
+      const link = card.querySelector(".dl-platform");
+      if (link) watch.observe(link, { attributes: true, attributeFilter: ["data-status"] });
+    });
+  }
+
   function open(item, pin) {
     cancelClose();
+    if (closedBubble(item)) return;
     if (active !== item) {
       close();
       active = item;

@@ -110,7 +110,7 @@
   <link rel="preload" href="/assets/fonts/exo2-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sc-medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/css/style.css?v=20270102-mys173s">
+  <link rel="stylesheet" href="/css/style.css?v=20270102-mys171">
 
   <!-- Valid Google Search Console Structured Data -->
   <script type="application/ld+json">
@@ -706,30 +706,6 @@
               </div>
             </div>
           </div>
-          <!-- Users (world map) button: centered directly below the author card (21/12/2026) -->
-          <div class="author-world-row">
-            <button type="button" class="world-globe-btn presskit-btn" id="presskit-btn" aria-haspopup="dialog" aria-controls="presskit-modal"
-                  data-i18n-aria="presskit.openLabel" aria-label="PressKit · dosier de prensa de Tecno Tarot"
-                  data-i18n-title="presskit.openLabel" title="PressKit · dosier de prensa de Tecno Tarot">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H15l5 5v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/>
-              <path d="M14.5 4v5.5H20"/>
-              <path d="M8 13h8M8 16.5h5"/>
-            </svg>
-            <span class="world-globe-label" lang="en" dir="ltr">PressKit</span>
-          </button>
-          <button type="button" class="world-globe-btn" id="world-globe-btn" aria-haspopup="dialog" aria-controls="world-modal"
-                  data-i18n-aria="world.openLabel" aria-label="Tecno Tarot por el mundo · 29 idiomas"
-                  data-i18n-title="world.openLabel" title="Tecno Tarot por el mundo · 29 idiomas">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <circle cx="7.3" cy="7.9" r="3"/>
-              <circle cx="16.7" cy="7.9" r="3"/>
-              <path d="M2.3 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
-              <path d="M11.7 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
-            </svg>
-            <span class="world-globe-label" data-i18n="footer.whosUsing">Por el mundo</span>
-          </button>
-          </div>
         </div>
       </section>
 
@@ -805,6 +781,30 @@
             </div>
             <noscript><style>.waitlist-body{max-height:none !important;-webkit-mask-image:none !important;mask-image:none !important;cursor:auto !important}.waitlist-body-inner{visibility:visible !important}.waitlist-chevron{display:none !important}</style></noscript>
           </section>
+        </div>
+        <!-- PressKit and world map buttons: centered below the email signup (MYS-171, Alexandre 02/01/2027) -->
+        <div class="container author-world-row">
+          <button type="button" class="world-globe-btn presskit-btn" id="presskit-btn" aria-haspopup="dialog" aria-controls="presskit-modal"
+                data-i18n-aria="presskit.openLabel" aria-label="PressKit · dosier de prensa de Tecno Tarot"
+                data-i18n-title="presskit.openLabel" title="PressKit · dosier de prensa de Tecno Tarot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H15l5 5v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/>
+            <path d="M14.5 4v5.5H20"/>
+            <path d="M8 13h8M8 16.5h5"/>
+          </svg>
+          <span class="world-globe-label" lang="en" dir="ltr">PressKit</span>
+        </button>
+        <button type="button" class="world-globe-btn" id="world-globe-btn" aria-haspopup="dialog" aria-controls="world-modal"
+                data-i18n-aria="world.openLabel" aria-label="Tecno Tarot por el mundo · 29 idiomas"
+                data-i18n-title="world.openLabel" title="Tecno Tarot por el mundo · 29 idiomas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="7.3" cy="7.9" r="3"/>
+            <circle cx="16.7" cy="7.9" r="3"/>
+            <path d="M2.3 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
+            <path d="M11.7 20.3v-.8a4.2 4.2 0 0 1 4.2-4.2h1.6a4.2 4.2 0 0 1 4.2 4.2v.8"/>
+          </svg>
+          <span class="world-globe-label" data-i18n="footer.whosUsing">Por el mundo</span>
+        </button>
         </div>
       </div>
     </main>
@@ -960,6 +960,6 @@
   <script src="/js/history-popup.js?v=20261230-mys131c" defer></script>
   <script src="/js/langs-popup.js?v=20261230-mys134" defer></script>
   <script src="/js/waitlist.js?v=20270102-mys173r" defer></script>
-  <script src="/js/main.js?v=20270102-mys173r" defer></script>
+  <script src="/js/main.js?v=20270102-mys171" defer></script>
 </body>
 </html>
