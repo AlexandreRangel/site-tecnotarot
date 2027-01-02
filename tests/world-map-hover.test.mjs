@@ -200,6 +200,19 @@ test("click and touch show only the clicked country's popup; language selection 
   }
 });
 
+test("country popup text is 2pt larger than the former 12px, compact, and never wider than the map", () => {
+  const css = read("css/style.css");
+  const rules = css.match(/\.world-hover-tip\s*\{[^}]*\}/g);
+  assert.equal(rules.length, 1, "a single rule sets the popup, for /world/ and the home modal, all screen sizes");
+  const px = (prop) => parseFloat(rules[0].match(new RegExp("\\s" + prop + ":\\s*([\\d.]+)px"))[1]);
+  assert.ok(Math.abs(px("font-size") - (12 + 2 * 96 / 72)) < 0.001);
+  const scale = px("font-size") / 12;
+  const [, v, h] = rules[0].match(/padding: ([\d.]+)px ([\d.]+)px/).map(Number);
+  assert.ok(v > 3 && v <= 3 * scale && h > 8 && h <= 8 * scale, "padding grows, no more than the text");
+  assert.match(rules[0], /max-width: calc\(100% - 4px\)/);
+  assert.match(rules[0], /white-space: normal/);
+});
+
 test("all 32 homepages and the world PWA load the updated map and service worker cache", () => {
   const version = "/js/world-map.js?v=20270102-mys165e";
   for (const { code } of languages) {
@@ -210,5 +223,5 @@ test("all 32 homepages and the world PWA load the updated map and service worker
   const sw = read("world/sw.js");
   assert.ok(sw.includes('"' + version + '"'));
   assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v6-mys120b"') === false);
-  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v16-mys165e"'));
+  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v16-mys165f"'));
 });
