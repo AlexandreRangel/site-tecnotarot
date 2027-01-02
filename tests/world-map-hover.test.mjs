@@ -220,5 +220,5 @@ test("all 32 homepages and the world PWA load the updated map and service worker
   const sw = read("world/sw.js");
   assert.ok(sw.includes('"' + version + '"'));
   assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v6-mys120b"') === false);
-  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v20-mys171"'));
+  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v21-mys175"'));
 });

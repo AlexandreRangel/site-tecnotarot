@@ -7554,3 +7554,13 @@ html.fft-fullscreen-open body {
 .deck-collectors {
   align-self: flex-start;
 }
+
+/* Alexandre, 02/01/2027: in the Chinese deck bubble the status label sits below the title, then the counter,
+   then one blank line (the text's own line height, 1.5em) before the description. */
+.deck-card.tier-upcoming .deck-title-row {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.deck-collectors + .deck-tagline {
+  margin-top: 1.5em;
+}

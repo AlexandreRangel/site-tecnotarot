@@ -168,6 +168,9 @@ window.TecnoDecks = (() => {
     const isCarousel = Boolean(CAROUSEL_DECKS[deck.id]);
     const carousel = isCarousel ? ` deck-carousel" data-carousel-deck="${esc(deck.id)}" data-carousel-lang="${esc(carouselLang(lang))}` : "";
     const initialSrc = isCarousel ? carouselSrc(deck.id, 0, lang) : assetUrl(deck.thumb);
+    // Alexandre, 02/01/2027: Chinese deck order is title, status label, collectors counter, blank line, text.
+    const collectors = deck.id === "chinese" ? `
+            <span class="dl-count deck-collectors" data-collectors="chinese">${esc(collectorsLabel(lang, t))}</span>` : "";
     return `
       <article class="deck-card tier-${tier}">
         <div class="deck-thumb-wrap${carousel}">
@@ -178,9 +181,8 @@ window.TecnoDecks = (() => {
             <div class="deck-title-row">
               <h4>${esc(name)}</h4>
               ${tier === "included" ? "" : `<span class="badge ${badgeClass}">${esc(badgeLabel)}</span>`}
-            </div>
-            <p class="deck-tagline">${esc(tagline).replace(/\n/g, "<br>")}</p>${deck.id === HISTORY_DECK ? historyLinkMarkup(t) : ""}${deck.id === "chinese" ? `
-            <span class="dl-count deck-collectors" data-collectors="chinese">${esc(collectorsLabel(lang, t))}</span>` : ""}
+            </div>${collectors}
+            <p class="deck-tagline">${esc(tagline).replace(/\n/g, "<br>")}</p>${deck.id === HISTORY_DECK ? historyLinkMarkup(t) : ""}
           </div>
           ${deck.liveMusic ? liveMusicMarkup(deck, t) : deck.audioPreview ? filePreviewMarkup(deck, name, t) : ""}
         </div>
@@ -439,7 +441,7 @@ window.TecnoDecks = (() => {
 
   async function init() {
     try {
-      const res = await fetch("/data/decks.json?v=20270102-mys173r");
+      const res = await fetch("/data/decks.json?v=20270102-mys175");
       if (res.ok) catalog = await res.json();
     } catch {
       return;
