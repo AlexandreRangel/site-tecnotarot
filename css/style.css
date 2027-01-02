@@ -7541,7 +7541,7 @@ html.fft-fullscreen-open body {
   :root:lang(uk) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1.5px; } /* Колода Памели Колман Сміт */
   :root:lang(zh-Hant) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1.5px; } /* Pamela Colman Smith 牌組 */
 }
-@media (min-width: 360px and max-width: 420px) {
+@media (min-width: 360px) and (max-width: 420px) {
   :root:lang(fi) #decks .decks-grid > .deck-card:nth-child(2) .deck-title-row h4 { --deck-title-bump: 1.5px; } /* Gaian jumalattaret -pakka */
 }
 
