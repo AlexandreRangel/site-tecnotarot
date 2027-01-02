@@ -210,8 +210,6 @@
     "whatsNewPrefix": "Nytt:",
     "whatsNewNone": "inga nya besök",
     "whatsNewUnavailable": "data är inte tillgängliga just nu",
-    "whatsNewShow24h": "Visa de senaste 24 timmarna",
-    "whatsNewShow1h": "Visa den senaste timmen",
     "whatsNewMore": "+{n} till",
     "playLabel": "Spela upp tidslinjen",
     "pauseLabel": "Pausa tidslinjen"

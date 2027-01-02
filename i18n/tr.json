@@ -210,8 +210,6 @@
     "whatsNewPrefix": "Yeni:",
     "whatsNewNone": "yeni ziyaret yok",
     "whatsNewUnavailable": "veriler şu anda kullanılamıyor",
-    "whatsNewShow24h": "Son 24 saati göster",
-    "whatsNewShow1h": "Son bir saati göster",
     "whatsNewMore": "+{n} daha",
     "playLabel": "Zaman çizelgesini oynat",
     "pauseLabel": "Zaman çizelgesini duraklat"

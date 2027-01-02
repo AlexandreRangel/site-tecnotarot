@@ -210,8 +210,6 @@
     "whatsNewPrefix": "新着：",
     "whatsNewNone": "新しい訪問はありません",
     "whatsNewUnavailable": "現在データを取得できません",
-    "whatsNewShow24h": "過去24時間を表示",
-    "whatsNewShow1h": "過去1時間を表示",
     "whatsNewMore": "+{n}件",
     "playLabel": "タイムラインを再生",
     "pauseLabel": "タイムラインを一時停止"

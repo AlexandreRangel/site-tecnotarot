@@ -210,8 +210,6 @@
     "whatsNewPrefix": "New:",
     "whatsNewNone": "no new visits",
     "whatsNewUnavailable": "data unavailable right now",
-    "whatsNewShow24h": "Show the last 24 hours",
-    "whatsNewShow1h": "Show the last hour",
     "whatsNewMore": "+{n} more",
     "playLabel": "Play the timeline",
     "pauseLabel": "Pause the timeline"

@@ -210,8 +210,6 @@
     "whatsNewPrefix": "신규:",
     "whatsNewNone": "새 방문 없음",
     "whatsNewUnavailable": "현재 데이터를 불러올 수 없습니다",
-    "whatsNewShow24h": "지난 24시간 보기",
-    "whatsNewShow1h": "지난 1시간 보기",
     "whatsNewMore": "+{n}개 더",
     "playLabel": "타임라인 재생",
     "pauseLabel": "타임라인 일시정지"

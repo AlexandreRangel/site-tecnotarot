@@ -4344,7 +4344,7 @@ html[dir="rtl"] .waitlist-select {
   .world-countries path.world-pulse-country { animation: none; }
 }
 
-/* Hint line while it announces what grew in the hourly update (9 s), then back to "Choose a language" */
+/* Hint line while it lists the last 24 hours after a click on the visits, then back to "Choose a language" */
 .world-detail.world-lang-prompt-new {
   color: #ffd56a;
   animation: world-whats-new-glow 3s ease-in-out 3;
@@ -5501,7 +5501,7 @@ html[dir="rtl"] .world-head-actions .world-modal-close { left: auto; right: auto
   font-size: calc(1.2rem + 0.5pt);
 }
 
-/* --- World map modal, per Alexandre (23/12/2026): hourly "what's new" line lists every country that gained
+/* --- World map modal, per Alexandre (23/12/2026): "what's new" line lists every country that gained
    visits ("Brasil: 1, Hong Kong: 3"), never grouped, wrapping onto as many lines as needed, full width,
    aligned to the modal's left axis (right axis in RTL). --- */
 .world-hint-row .world-detail.world-detail-whats-new {
@@ -5511,29 +5511,6 @@ html[dir="rtl"] .world-head-actions .world-modal-close { left: auto; right: auto
   white-space: normal;
   overflow-wrap: break-word;
   text-align: start;
-}
-
-/* "New" + interval is the switch between the last hour and the last 24 hours (MYS-165, 02/01/2027, Alexandre);
-   it looks like the rest of the line. The padding only enlarges the tap area. */
-.world-new-toggle {
-  display: inline;
-  margin: 0;
-  padding: 0.35rem 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  text-align: start;
-  text-shadow: inherit;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.world-new-toggle:focus { outline: none; }
-.world-new-toggle:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-  border-radius: 4px;
 }
 
 /* --- World map modal, per Alexandre (23/12/2026): map ~10% taller on desktop/tablet, gaining the space from the

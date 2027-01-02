@@ -259,10 +259,9 @@ window.TecnoWorldMap = (() => {
     try {
       const d = await fetchStatsJson(STATS_LIVE_URL);
       statsFetchedAt = Date.now();
-      if (!modal || modal.hidden || tl) return false;   // closed, or playback started while loading
-      if (!d) { updateNewWindow(); return false; }
+      if (!d || !modal || modal.hidden || tl) return false;   // failed, closed, or playback started while loading
       statsAreLive = true;
-      if (stats && statsKey(d) === statsKey(stats)) { updateNewWindow(); return false; }   // identical payload: no re-render, no flicker
+      if (stats && statsKey(d) === statsKey(stats)) return false;   // identical payload: no re-render, no flicker
       const prev = stats;
       applyStatsUpdate(prev, d);
       return true;
@@ -300,43 +299,29 @@ window.TecnoWorldMap = (() => {
       const host = statsRow.querySelector(".world-stat-countries");
       if (host) setTipOpen(host, host.querySelector("button"), true);
     }
-    const anyGrew = grew.total || grew.langs.length > 0 || grew.isos.length > 0;
-    if (anyGrew) showWhatsNew(WHATS_NEW_MS);
-    // A tab that slept through several readings blinks only what the "New" line lists, not everything missed.
-    const skipped = prev && readingMs(next) - readingMs(prev) > HOUR_MS;
-    if (prev && !skipped) pulseGrown(grew);
-    const seq = openSeq;
-    updateNewWindow().then(() => {
-      if (skipped && anyGrew && seq === openSeq && !modal.hidden && !tl) pulseGrown(grewInWindow(newWindow(newMode)));
-    });
+    if (prev) pulseGrown(grew);
+    if (whatsNew) updateNewWindow();   // the "New" line is open after a click on the visits: same 24-hour window, new reading
   }
 
-  // --- "What's new" in the hint line under the map during the 9 s update blink (22/12/2026, Alexandre) ---
+  // --- "What's new" in the hint line under the map (22/12/2026, Alexandre) ---
   // 23/12/2026, Alexandre: never group or cut the list (no "+N more"), no "+" signs; every country that gained
   // visits is listed as "Country: N, Country: N" with short country names, wrapping onto extra lines if needed.
   // e.g. PT-BR "Novos: Brasil: 1, Hong Kong: 3" (23/12/2026, Alexandre: short prefix "Novos:" / "New:" and the shortest natural word per language).
   // --- NEW-WINDOW START (MYS-165, 02/01/2027, Alexandre) ---
-  // "New" lists the visits added in a fixed window, never the difference since the page was opened:
-  // the last hour by default; clicking "New" switches to the last 24 hours and back.
+  // "New" appears only after a click on the visits counter, for a few seconds, and lists the visits of the last
+  // 24 hours. Hourly updates never open it. The rest of the time the normal hint is on screen.
   // The window ends at the latest hourly reading (updatedAtIso) and its interval is always shown in local time.
   // Count = latest cumulative reading - the log record in force at the start of the window. The log skips hours
   // without changes, so the newest record at or before the start is the right baseline.
-  // /world/ keeps the line on screen; the home modal shows it at the same moments as before.
-  const WHATS_NEW_MS = 9000;
-  const NEW_TOGGLED_MS = 20000;             // home modal: time to read the list after switching the window
   const HOUR_MS = 3600000;
-  const NEW_HOURS = { "1h": 1, "24h": 24 };
-  const NEW_MAX_AGE_MS = 2.5 * HOUR_MS;     // tolerates one missed hourly reading; older data is not "the last hour"
+  const NEW_HOURS = 24;
+  const NEW_MAX_AGE_MS = 2.5 * HOUR_MS;     // tolerates one missed hourly reading; older data is not "the last 24 hours"
   const LOG_TIMEOUT_MS = 20000;
-  let newMode = "1h";
-  let whatsNew = false;       // the line is being announced (glow; temporary in the home modal)
+  let whatsNew = false;       // the line is on screen
   let whatsNewTimer = null;
   let newLog = null;          // hourly records of the log, oldest first
   let newLogPromise = null;
-  const lastWindow = {};      // last good window per mode, kept on screen while a newer log loads
-  let newToggleBtn = null;
-
-  const newAlwaysShown = () => document.body.classList.contains("world-pwa");
+  let lastWindow = null;      // last good window, kept on screen while a newer log loads
 
   function readingMs(d) {
     return Date.parse((d && typeof d.updatedAtIso === "string" && d.updatedAtIso) || "");
@@ -383,17 +368,15 @@ window.TecnoWorldMap = (() => {
     return { start, end, countries };
   }
 
-  function newWindow(mode) {
-    const win = computeWindow(NEW_HOURS[mode], statsAreLive ? stats : null, newLog, Date.now());
-    if (!win.error) { lastWindow[mode] = win; return win; }
-    if (win.error === "log" && newLogPromise) return lastWindow[mode] || { loading: true };
-    return win;
+  function newWindow() {
+    const win = computeWindow(NEW_HOURS, statsAreLive ? stats : null, newLog, Date.now());
+    if (!win.error) { lastWindow = win; return win; }
+    return win.error === "log" && newLogPromise && lastWindow ? lastWindow : win;
   }
 
-  // The result is read from the current mode when the answer arrives, so quick toggles cannot show the wrong window.
+  // Loads the log if the window needs it, then redraws the line if it is on screen.
   async function updateNewWindow() {
-    const live = statsAreLive ? stats : null;
-    if (Object.values(NEW_HOURS).some((h) => computeWindow(h, live, newLog, Date.now()).error === "log")) {
+    if (computeWindow(NEW_HOURS, statsAreLive ? stats : null, newLog, Date.now()).error === "log") {
       const request = requestHourlyLog();
       renderWhatsNew();
       await request;
@@ -415,15 +398,15 @@ window.TecnoWorldMap = (() => {
     return "";
   }
 
-  // "00:00–01:00 (GMT-3)", or with dates "1 Jan 01:00 – 2 Jan 01:00 (GMT-3)". 24-hour clock like the other stamps.
-  function windowRange(win, withDates) {
+  // "1 Jan 01:00 – 2 Jan 01:00 (GMT-3)". 24-hour clock like the other stamps.
+  function windowRange(win) {
     const s = new Date(win.start), e = new Date(win.end);
     const p2 = (n) => String(n).padStart(2, "0");
-    const point = (d) => (withDates ? new Intl.DateTimeFormat(uiLang(), { day: "numeric", month: "short" }).format(d) + " " : "") +
+    const point = (d) => new Intl.DateTimeFormat(uiLang(), { day: "numeric", month: "short" }).format(d) + " " +
       p2(d.getHours()) + ":" + p2(d.getMinutes());
     const zs = zoneName(s), ze = zoneName(e);
     const zone = (z) => (z ? " (" + z + ")" : "");
-    return point(s) + (zs !== ze ? zone(zs) : "") + (withDates || zs !== ze ? " – " : "–") + point(e) + zone(ze);   // both zones if the clock changed
+    return point(s) + (zs !== ze ? zone(zs) : "") + " – " + point(e) + zone(ze);   // both zones if the clock changed
   }
 
   // Short country name in the page language (e.g. "EUA"/"US", "Hong Kong"), falling back to the normal name.
@@ -443,42 +426,23 @@ window.TecnoWorldMap = (() => {
 
   // Only take over the hint line while nothing is pinned and the timeline is not playing.
   function whatsNewIdle() {
-    return (whatsNew || newAlwaysShown()) && !detail.dataset.pinned && !tl;
+    return whatsNew && !detail.dataset.pinned && !tl;
   }
 
   function renderWhatsNew() {
     if (!whatsNewIdle()) { detail.classList.remove("world-detail-whats-new"); return false; }
-    const win = newWindow(newMode);
+    const win = newWindow();
     const prefix = t("world.whatsNewPrefix");
     const colon = (prefix.match(/\s*[:：]\s*$/) || [":"])[0];
     const word = prefix.slice(0, prefix.length - (prefix.endsWith(colon) ? colon.length : 0));
     let body;
-    if (win.loading) body = "…";
-    else if (win.error) body = t("world.whatsNewUnavailable");
+    if (win.error) body = t("world.whatsNewUnavailable");
     else if (!win.countries.length) body = t("world.whatsNewNone");
     else body = win.countries.map((c) => regionNameShort(c.iso) + ": " + fmt(c.delta)).join(listSeparator());   // all items, never grouped (23/12/2026, Alexandre)
-    // The same button is kept between renders so refreshes never steal keyboard focus.
-    if (!newToggleBtn || newToggleBtn.parentNode !== detail) {
-      newToggleBtn = document.createElement("button");
-      newToggleBtn.type = "button";
-      newToggleBtn.className = "world-new-toggle";
-      const list = document.createElement("span");
-      list.className = "world-new-list";
-      detail.replaceChildren(newToggleBtn, list);
-    }
-    const range = win.start ? windowRange(win, newMode === "24h") : "";
-    const key = [word, range, colon].join("|");
-    if (newToggleBtn.dataset.key !== key) {
-      newToggleBtn.dataset.key = key;
-      const bdi = document.createElement("bdi");   // keeps the interval in order inside right-to-left text
-      bdi.textContent = range;
-      newToggleBtn.replaceChildren(word + (range ? " " : ""), bdi, colon);
-    }
-    newToggleBtn.dataset.window = newMode;
-    newToggleBtn.title = t(newMode === "1h" ? "world.whatsNewShow24h" : "world.whatsNewShow1h");
-    const text = " " + body;
-    if (detail.lastChild.textContent !== text) detail.lastChild.textContent = text;
-    detail.classList.toggle("world-lang-prompt-new", whatsNew);
+    const range = document.createElement("bdi");   // keeps the interval in order inside right-to-left text
+    range.textContent = win.start ? windowRange(win) : "";
+    detail.replaceChildren(word + (win.start ? " " : ""), range, colon + " " + body);
+    detail.classList.add("world-lang-prompt-new");
     detail.classList.add("world-detail-whats-new");
     return true;
   }
@@ -487,16 +451,7 @@ window.TecnoWorldMap = (() => {
     whatsNew = true;
     if (whatsNewTimer) clearTimeout(whatsNewTimer);
     renderWhatsNew();
-    whatsNewTimer = setTimeout(expireWhatsNew, ms);
-  }
-
-  // Home modal: do not take the line away while it is being used (keyboard focus or mouse over it).
-  function expireWhatsNew() {
-    const canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
-    const inUse = !newAlwaysShown() && whatsNewIdle() &&
-      ((newToggleBtn && newToggleBtn.matches(":focus-visible")) || (canHover && detail.matches(":hover")));
-    if (inUse) { whatsNewTimer = setTimeout(expireWhatsNew, 2000); return; }
-    endWhatsNew();
+    whatsNewTimer = setTimeout(endWhatsNew, ms);
   }
 
   function endWhatsNew() {
@@ -508,12 +463,6 @@ window.TecnoWorldMap = (() => {
     if (wasShown && modal && !modal.hidden) restoreDetail();
   }
 
-  function toggleNewWindow() {
-    newMode = newMode === "1h" ? "24h" : "1h";
-    if (newAlwaysShown()) renderWhatsNew();
-    else showWhatsNew(NEW_TOGGLED_MS);
-    updateNewWindow();   // retries the log if it is missing
-  }
   // --- NEW-WINDOW END ---
 
   const reduceMotion = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -2217,9 +2166,7 @@ window.TecnoWorldMap = (() => {
     renderStats();
     renderLangPills();
     delete detail.dataset.pinned;
-    newMode = "1h";
     setActive(null);
-    updateNewWindow();
     fetchLog().then(() => { if (seq !== openSeq || modal.hidden || tl) return; lockIdleSlots(); fitIdleStamp(); });
     const closeBtn = panel.querySelector(".world-modal-close");
     (closeBtn || panel).focus();
@@ -2277,9 +2224,6 @@ window.TecnoWorldMap = (() => {
         if (e.repeat) return;
         onVisitsHotspot();
       }
-    });
-    detail.addEventListener("click", (e) => {
-      if (e.target.closest(".world-new-toggle")) toggleNewWindow();
     });
     const infoHost = document.getElementById("world-info");
     const infoBtn = document.getElementById("world-info-btn");
@@ -2985,10 +2929,10 @@ window.TecnoWorldMap = (() => {
 
 
   // --- Visits counter hotspot (23/12/2026, Alexandre) ---
-  // Clicking / tapping "N visitas" above the map (or Enter / Space on it) replays the hourly "what's new"
-  // system on demand: the countries listed in the current "New" window blink 7 times (the automatic
-  // hourly blink keeps its 9 blinks set by Alexandre on 22/12/2026) and #world-detail shows the full list
-  // "Novos: País: N, País: N" (no "+", never grouped) for 7 s, then returns to the normal hint.
+  // Clicking / tapping "N visitas" above the map (or Enter / Space on it): the countries with visits in the last
+  // 24 hours blink 7 times (the automatic hourly blink keeps its 9 blinks set by Alexandre on 22/12/2026) and
+  // #world-detail shows the interval and the full list "Novos …: País: N, País: N" (no "+", never grouped)
+  // for 7 s, then returns to the normal hint (02/01/2027, Alexandre: the only way to open this line).
   const CLICK_PULSE_BLINKS = 7;
   const CLICK_PULSE_MS = CLICK_PULSE_BLINKS * 1000;
   let clickPulseSeq = 0;
@@ -3043,7 +2987,7 @@ window.TecnoWorldMap = (() => {
     clearAllPulses();
     closeTips(null);
     if (detail.dataset.pinned) { delete detail.dataset.pinned; setActive(null); }
-    pulseGrown7(grewInWindow(newWindow(newMode)));   // blinks the countries listed in the line
+    pulseGrown7(grewInWindow(newWindow()));   // blinks the countries listed in the line
     showWhatsNew(CLICK_PULSE_MS);
   }
 

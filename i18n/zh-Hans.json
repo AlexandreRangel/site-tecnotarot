@@ -210,8 +210,6 @@
     "whatsNewPrefix": "新增：",
     "whatsNewNone": "暂无新访问",
     "whatsNewUnavailable": "数据暂时不可用",
-    "whatsNewShow24h": "显示过去 24 小时",
-    "whatsNewShow1h": "显示过去 1 小时",
     "whatsNewMore": "+{n} 更多",
     "playLabel": "播放时间线",
     "pauseLabel": "暂停时间线"

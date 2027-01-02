@@ -210,8 +210,6 @@
     "whatsNewPrefix": "Новое:",
     "whatsNewNone": "новых посещений нет",
     "whatsNewUnavailable": "данные сейчас недоступны",
-    "whatsNewShow24h": "Показать последние 24 часа",
-    "whatsNewShow1h": "Показать последний час",
     "whatsNewMore": "+{n} ещё",
     "playLabel": "Воспроизвести хронологию",
     "pauseLabel": "Пауза хронологии"

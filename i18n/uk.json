@@ -210,8 +210,6 @@
     "whatsNewPrefix": "Нове:",
     "whatsNewNone": "нових відвідувань немає",
     "whatsNewUnavailable": "дані зараз недоступні",
-    "whatsNewShow24h": "Показати останні 24 години",
-    "whatsNewShow1h": "Показати останню годину",
     "whatsNewMore": "+{n} ще",
     "playLabel": "Відтворити хронологію",
     "pauseLabel": "Призупинити хронологію"

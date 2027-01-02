@@ -210,8 +210,6 @@
     "whatsNewPrefix": "Νέο:",
     "whatsNewNone": "καμία νέα επίσκεψη",
     "whatsNewUnavailable": "τα δεδομένα δεν είναι διαθέσιμα αυτή τη στιγμή",
-    "whatsNewShow24h": "Εμφάνιση των τελευταίων 24 ωρών",
-    "whatsNewShow1h": "Εμφάνιση της τελευταίας ώρας",
     "whatsNewMore": "+{n} ακόμη",
     "playLabel": "Αναπαραγωγή της χρονογραμμής",
     "pauseLabel": "Παύση της χρονογραμμής"

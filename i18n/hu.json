@@ -210,8 +210,6 @@
     "whatsNewPrefix": "Új:",
     "whatsNewNone": "nincs új látogatás",
     "whatsNewUnavailable": "az adatok jelenleg nem érhetők el",
-    "whatsNewShow24h": "Az elmúlt 24 óra megjelenítése",
-    "whatsNewShow1h": "Az elmúlt egy óra megjelenítése",
     "whatsNewMore": "+{n} további",
     "playLabel": "Idővonal lejátszása",
     "pauseLabel": "Idővonal szüneteltetése"

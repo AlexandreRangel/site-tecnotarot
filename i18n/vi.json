@@ -210,8 +210,6 @@
     "whatsNewPrefix": "Mới:",
     "whatsNewNone": "không có lượt truy cập mới",
     "whatsNewUnavailable": "dữ liệu hiện không khả dụng",
-    "whatsNewShow24h": "Hiển thị 24 giờ qua",
-    "whatsNewShow1h": "Hiển thị 1 giờ qua",
     "whatsNewMore": "+{n} nữa",
     "playLabel": "Phát dòng thời gian",
     "pauseLabel": "Tạm dừng dòng thời gian"
