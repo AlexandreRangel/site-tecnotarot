@@ -214,7 +214,7 @@
   },
   "waitlist": {
     "title": "上线当天邮件通知我",
-    "titleLaunched": "新牌组发布时通知我",
+    "titleLaunched": "发布动态与新牌组资讯",
     "emailLabel": "邮箱",
     "nameLabel": "您的姓名（可选）",
     "langLabel": "邮件语言",

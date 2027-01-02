@@ -214,7 +214,7 @@
   },
   "waitlist": {
     "title": "Quero o aviso no dia do lançamento",
-    "titleLaunched": "Quero saber sobre o lançamento de novos decks",
+    "titleLaunched": "Informações de lançamentos e novos decks",
     "emailLabel": "e-mail",
     "nameLabel": "Nome (opcional)",
     "langLabel": "Idioma dos avisos",

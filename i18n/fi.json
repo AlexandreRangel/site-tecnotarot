@@ -214,7 +214,7 @@
   },
   "waitlist": {
     "title": "Lähetä minulle sähköposti julkaisupäivänä",
-    "titleLaunched": "Kerro minulle uusien pakkojen julkaisuista",
+    "titleLaunched": "Uutisia julkaisuista ja uusista pakoista",
     "emailLabel": "sähköposti",
     "nameLabel": "Nimesi (valinnainen)",
     "langLabel": "Sähköpostin kieli",

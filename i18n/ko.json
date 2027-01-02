@@ -214,7 +214,7 @@
   },
   "waitlist": {
     "title": "출시일에 이메일로 소식 받기",
-    "titleLaunched": "새 덱 출시 소식 받기",
+    "titleLaunched": "출시 및 새 덱 소식",
     "emailLabel": "이메일",
     "nameLabel": "이름 (선택)",
     "langLabel": "이메일 언어",

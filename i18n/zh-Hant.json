@@ -214,7 +214,7 @@
   },
   "waitlist": {
     "title": "推出當天以電子郵件通知我",
-    "titleLaunched": "新牌組推出時通知我",
+    "titleLaunched": "推出消息與新牌組資訊",
     "emailLabel": "電子郵件",
     "nameLabel": "您的名字（選填）",
     "langLabel": "電子郵件語言",
