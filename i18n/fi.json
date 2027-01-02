@@ -208,6 +208,10 @@
     "countriesLabelOne": "maa",
     "visitsLabelOne": "käynti",
     "whatsNewPrefix": "Uutta:",
+    "whatsNewNone": "ei uusia käyntejä",
+    "whatsNewUnavailable": "tiedot eivät ole juuri nyt saatavilla",
+    "whatsNewShow24h": "Näytä viimeiset 24 tuntia",
+    "whatsNewShow1h": "Näytä viimeisin tunti",
     "whatsNewMore": "+{n} lisää",
     "playLabel": "Toista aikajana",
     "pauseLabel": "Keskeytä aikajana"

@@ -200,7 +200,7 @@ test("click and touch show only the clicked country's popup; language selection 
 });
 
 test("all 32 homepages and the world PWA load the updated map and service worker cache", () => {
-  const version = "/js/world-map.js?v=20261230-mys134";
+  const version = "/js/world-map.js?v=20270102-mys165b";
   for (const { code } of languages) {
     const path = code === "en" ? "index.html" : code.toLowerCase() + "/index.html";
     assert.ok(read(path).includes('src="' + version + '"'), path);
@@ -209,5 +209,5 @@ test("all 32 homepages and the world PWA load the updated map and service worker
   const sw = read("world/sw.js");
   assert.ok(sw.includes('"' + version + '"'));
   assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v6-mys120b"') === false);
-  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v12-mys134"'));
+  assert.ok(sw.includes('const CACHE = "tecno-world-pwa-v13-mys165b"'));
 });

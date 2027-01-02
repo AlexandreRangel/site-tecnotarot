@@ -208,6 +208,10 @@
     "countriesLabelOne": "ประเทศ",
     "visitsLabelOne": "การเข้าชม",
     "whatsNewPrefix": "ใหม่:",
+    "whatsNewNone": "ไม่มีการเข้าชมใหม่",
+    "whatsNewUnavailable": "ยังไม่มีข้อมูลในขณะนี้",
+    "whatsNewShow24h": "แสดง 24 ชั่วโมงที่ผ่านมา",
+    "whatsNewShow1h": "แสดง 1 ชั่วโมงที่ผ่านมา",
     "whatsNewMore": "+{n} เพิ่มเติม",
     "playLabel": "เล่นไทม์ไลน์",
     "pauseLabel": "หยุดไทม์ไลน์"

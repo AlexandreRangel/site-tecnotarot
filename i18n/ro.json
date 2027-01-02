@@ -208,6 +208,10 @@
     "countriesLabelOne": "țară",
     "visitsLabelOne": "vizită",
     "whatsNewPrefix": "Nou:",
+    "whatsNewNone": "nicio vizită nouă",
+    "whatsNewUnavailable": "datele nu sunt disponibile momentan",
+    "whatsNewShow24h": "Afișează ultimele 24 de ore",
+    "whatsNewShow1h": "Afișează ultima oră",
     "whatsNewMore": "+{n} în plus",
     "playLabel": "Redă cronologia",
     "pauseLabel": "Pune pe pauză cronologia"

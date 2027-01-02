@@ -259,9 +259,10 @@ window.TecnoWorldMap = (() => {
     try {
       const d = await fetchStatsJson(STATS_LIVE_URL);
       statsFetchedAt = Date.now();
-      if (!d || !modal || modal.hidden) return false;
+      if (!modal || modal.hidden || tl) return false;   // closed, or playback started while loading
+      if (!d) { updateNewWindow(); return false; }
       statsAreLive = true;
-      if (stats && statsKey(d) === statsKey(stats)) return false;   // identical payload: no re-render, no flicker
+      if (stats && statsKey(d) === statsKey(stats)) { updateNewWindow(); return false; }   // identical payload: no re-render, no flicker
       const prev = stats;
       applyStatsUpdate(prev, d);
       return true;
@@ -284,8 +285,6 @@ window.TecnoWorldMap = (() => {
       const isos = new Set([...Object.keys(prev.countries || {}), ...Object.keys(next.countries || {})]);
       isos.forEach((iso) => { if (visitsOf(next, iso) > visitsOf(prev, iso)) grew.isos.push(iso); });
     }
-    // Exact deltas for the "what's new" line (22/12/2026).
-    const diff = prev ? computeDiff(prev, next, grew) : null;
     stats = next;
     applyHeatmap();
     renderStats();
@@ -301,31 +300,130 @@ window.TecnoWorldMap = (() => {
       const host = statsRow.querySelector(".world-stat-countries");
       if (host) setTipOpen(host, host.querySelector("button"), true);
     }
-    if (prev) pulseGrown(grew);
-    if (diff && diff.any) { lastUpdate = { at: Date.now(), updatedAtIso: next.updatedAtIso || "", diff, grew }; showWhatsNew(diff); }
+    const anyGrew = grew.total || grew.langs.length > 0 || grew.isos.length > 0;
+    if (anyGrew) showWhatsNew(WHATS_NEW_MS);
+    // A tab that slept through several readings blinks only what the "New" line lists, not everything missed.
+    const skipped = prev && readingMs(next) - readingMs(prev) > HOUR_MS;
+    if (prev && !skipped) pulseGrown(grew);
+    const seq = openSeq;
+    updateNewWindow().then(() => {
+      if (skipped && anyGrew && seq === openSeq && !modal.hidden && !tl) pulseGrown(grewInWindow(newWindow(newMode)));
+    });
   }
 
   // --- "What's new" in the hint line under the map during the 9 s update blink (22/12/2026, Alexandre) ---
-  // e.g. EN "New now: +4 · Brazil +3, France +1" / PT-BR "Novidade agora: +4 · Brasil +3, França +1".
   // 23/12/2026, Alexandre: never group or cut the list (no "+N more"), no "+" signs; every country that gained
   // visits is listed as "Country: N, Country: N" with short country names, wrapping onto extra lines if needed.
   // e.g. PT-BR "Novos: Brasil: 1, Hong Kong: 3" (23/12/2026, Alexandre: short prefix "Novos:" / "New:" and the shortest natural word per language).
+  // --- NEW-WINDOW START (MYS-165, 02/01/2027, Alexandre) ---
+  // "New" lists the visits added in a fixed window, never the difference since the page was opened:
+  // the last hour by default; clicking "New" switches to the last 24 hours and back.
+  // The window ends at the latest hourly reading (updatedAtIso) and its interval is always shown in local time.
+  // Count = latest cumulative reading - the log record in force at the start of the window. The log skips hours
+  // without changes, so the newest record at or before the start is the right baseline.
+  // /world/ keeps the line on screen; the home modal shows it at the same moments as before.
   const WHATS_NEW_MS = 9000;
-  let whatsNew = null;        // the diff currently announced (kept so a language switch can re-render it localized)
+  const NEW_TOGGLED_MS = 20000;             // home modal: time to read the list after switching the window
+  const HOUR_MS = 3600000;
+  const NEW_HOURS = { "1h": 1, "24h": 24 };
+  const NEW_MAX_AGE_MS = 2.5 * HOUR_MS;     // tolerates one missed hourly reading; older data is not "the last hour"
+  const LOG_TIMEOUT_MS = 20000;
+  let newMode = "1h";
+  let whatsNew = false;       // the line is being announced (glow; temporary in the home modal)
   let whatsNewTimer = null;
+  let newLog = null;          // hourly records of the log, oldest first
+  let newLogPromise = null;
+  const lastWindow = {};      // last good window per mode, kept on screen while a newer log loads
+  let newToggleBtn = null;
 
-  function computeDiff(prev, next, grew) {
-    const byDelta = (a, b) => b.delta - a.delta;
-    const countries = grew.isos
-      .map((iso) => ({ iso, delta: visitsOf(next, iso) - visitsOf(prev, iso), isNew: visitsOf(prev, iso) === 0 }))
+  const newAlwaysShown = () => document.body.classList.contains("world-pwa");
+
+  function readingMs(d) {
+    return Date.parse((d && typeof d.updatedAtIso === "string" && d.updatedAtIso) || "");
+  }
+
+  // One request at a time, shared with the timeline. Resolves to the hourly records, or null on failure.
+  function requestHourlyLog() {
+    if (newLogPromise) return newLogPromise;
+    const opts = { cache: "no-store" };
+    if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) opts.signal = AbortSignal.timeout(LOG_TIMEOUT_MS);
+    newLogPromise = fetch(LOG_URL, opts)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d || !Array.isArray(d.entries)) return null;
+        const entries = d.entries
+          .filter((e) => e && typeof e.ts === "string" && !Number.isNaN(Date.parse(e.ts)) && e.countries && typeof e.countries === "object")
+          .map((e) => ({ t: Date.parse(e.ts), ts: e.ts, deltaCountries: e.deltaCountries && typeof e.deltaCountries === "object" ? e.deltaCountries : null, stats: { totalVisits: num(e.total), countries: e.countries, languages: e.langs && typeof e.langs === "object" ? e.langs : {} } }))
+          .sort((a, b) => a.t - b.t);
+        if (!entries.length) return null;
+        newLog = entries;
+        return entries;
+      })
+      .catch(() => null)
+      .finally(() => { newLogPromise = null; });
+    return newLogPromise;
+  }
+
+  // { start, end, countries: [{ iso, delta }] }, or { error: "stale" | "log" }. Never falls back to cumulative totals.
+  function computeWindow(hours, live, log, now) {
+    const end = readingMs(live);
+    if (Number.isNaN(end) || now - end > NEW_MAX_AGE_MS) return { error: "stale" };
+    const start = end - hours * HOUR_MS;
+    let base = null;
+    for (const e of log || []) { if (e.t > start) break; base = e; }
+    if (!base) return { error: "log" };
+    // The log ends before the window starts although the visits changed: it is behind (or stopped), so the change
+    // may be older than the window. Say so instead of adding up days.
+    const last = log[log.length - 1];
+    if (last.t < start && Object.keys(live.countries || {}).some((iso) => visitsOf(live, iso) !== visitsOf(last.stats, iso))) return { error: "log" };
+    const countries = Object.keys(live.countries || {})
+      .map((iso) => ({ iso, delta: visitsOf(live, iso) - visitsOf(base.stats, iso) }))
       .filter((c) => c.delta > 0)
-      .sort(byDelta);
-    const langs = grew.langs
-      .map((code) => ({ code, delta: langVisitsOf(next, code) - langVisitsOf(prev, code) }))
-      .filter((l) => l.delta > 0)
-      .sort(byDelta);
-    const total = Math.max(0, totalOf(next) - totalOf(prev));
-    return { total, countries, langs, any: total > 0 || countries.length > 0 || langs.length > 0 };
+      .sort((a, b) => b.delta - a.delta);
+    return { start, end, countries };
+  }
+
+  function newWindow(mode) {
+    const win = computeWindow(NEW_HOURS[mode], statsAreLive ? stats : null, newLog, Date.now());
+    if (!win.error) { lastWindow[mode] = win; return win; }
+    if (win.error === "log" && newLogPromise) return lastWindow[mode] || { loading: true };
+    return win;
+  }
+
+  // The result is read from the current mode when the answer arrives, so quick toggles cannot show the wrong window.
+  async function updateNewWindow() {
+    const live = statsAreLive ? stats : null;
+    if (Object.values(NEW_HOURS).some((h) => computeWindow(h, live, newLog, Date.now()).error === "log")) {
+      const request = requestHourlyLog();
+      renderWhatsNew();
+      await request;
+    }
+    if (modal && !modal.hidden) renderWhatsNew();
+  }
+
+  function grewInWindow(win) {
+    return { total: !!(win.countries && win.countries.length), countries: false, langs: [], isos: (win.countries || []).map((c) => c.iso) };
+  }
+
+  function zoneName(d) {
+    for (const timeZoneName of ["shortOffset", "short"]) {
+      try {
+        const part = new Intl.DateTimeFormat(uiLang(), { timeZoneName }).formatToParts(d).find((p) => p.type === "timeZoneName");
+        if (part) return part.value;
+      } catch { /* older engines without shortOffset */ }
+    }
+    return "";
+  }
+
+  // "00:00–01:00 (GMT-3)", or with dates "1 Jan 01:00 – 2 Jan 01:00 (GMT-3)". 24-hour clock like the other stamps.
+  function windowRange(win, withDates) {
+    const s = new Date(win.start), e = new Date(win.end);
+    const p2 = (n) => String(n).padStart(2, "0");
+    const point = (d) => (withDates ? new Intl.DateTimeFormat(uiLang(), { day: "numeric", month: "short" }).format(d) + " " : "") +
+      p2(d.getHours()) + ":" + p2(d.getMinutes());
+    const zs = zoneName(s), ze = zoneName(e);
+    const zone = (z) => (z ? " (" + z + ")" : "");
+    return point(s) + (zs !== ze ? zone(zs) : "") + (withDates || zs !== ze ? " – " : "–") + point(e) + zone(ze);   // both zones if the clock changed
   }
 
   // Short country name in the page language (e.g. "EUA"/"US", "Hong Kong"), falling back to the normal name.
@@ -343,45 +441,80 @@ window.TecnoWorldMap = (() => {
     return /^ar\b/i.test(uiLang()) ? "، " : ", ";
   }
 
-  function whatsNewText(diff) {
-    const prefix = t("world.whatsNewPrefix");
-    const items = diff.countries.length
-      ? diff.countries.map((c) => regionNameShort(c.iso) + ": " + fmt(c.delta))
-      : diff.langs.map((l) => langName(l.code) + ": " + fmt(l.delta));
-    // All items, never grouped (23/12/2026, Alexandre).
-    const body = items.join(listSeparator());
-    return body ? prefix + " " + body : prefix;
-  }
-
-  // Only take over the hint line while it shows the idle "Choose a language" prompt (no pinned language/country).
+  // Only take over the hint line while nothing is pinned and the timeline is not playing.
   function whatsNewIdle() {
-    return !!whatsNew && !detail.dataset.pinned;
+    return (whatsNew || newAlwaysShown()) && !detail.dataset.pinned && !tl;
   }
 
   function renderWhatsNew() {
     if (!whatsNewIdle()) { detail.classList.remove("world-detail-whats-new"); return false; }
-    detail.textContent = whatsNewText(whatsNew);
-    detail.classList.add("world-lang-prompt-new");
+    const win = newWindow(newMode);
+    const prefix = t("world.whatsNewPrefix");
+    const colon = (prefix.match(/\s*[:：]\s*$/) || [":"])[0];
+    const word = prefix.slice(0, prefix.length - (prefix.endsWith(colon) ? colon.length : 0));
+    let body;
+    if (win.loading) body = "…";
+    else if (win.error) body = t("world.whatsNewUnavailable");
+    else if (!win.countries.length) body = t("world.whatsNewNone");
+    else body = win.countries.map((c) => regionNameShort(c.iso) + ": " + fmt(c.delta)).join(listSeparator());   // all items, never grouped (23/12/2026, Alexandre)
+    // The same button is kept between renders so refreshes never steal keyboard focus.
+    if (!newToggleBtn || newToggleBtn.parentNode !== detail) {
+      newToggleBtn = document.createElement("button");
+      newToggleBtn.type = "button";
+      newToggleBtn.className = "world-new-toggle";
+      const list = document.createElement("span");
+      list.className = "world-new-list";
+      detail.replaceChildren(newToggleBtn, list);
+    }
+    const range = win.start ? windowRange(win, newMode === "24h") : "";
+    const key = [word, range, colon].join("|");
+    if (newToggleBtn.dataset.key !== key) {
+      newToggleBtn.dataset.key = key;
+      const bdi = document.createElement("bdi");   // keeps the interval in order inside right-to-left text
+      bdi.textContent = range;
+      newToggleBtn.replaceChildren(word + (range ? " " : ""), bdi, colon);
+    }
+    newToggleBtn.dataset.window = newMode;
+    newToggleBtn.title = t(newMode === "1h" ? "world.whatsNewShow24h" : "world.whatsNewShow1h");
+    const text = " " + body;
+    if (detail.lastChild.textContent !== text) detail.lastChild.textContent = text;
+    detail.classList.toggle("world-lang-prompt-new", whatsNew);
     detail.classList.add("world-detail-whats-new");
     return true;
   }
 
-  function showWhatsNew(diff) {
-    whatsNew = diff;
+  function showWhatsNew(ms) {
+    whatsNew = true;
     if (whatsNewTimer) clearTimeout(whatsNewTimer);
     renderWhatsNew();
-    whatsNewTimer = setTimeout(endWhatsNew, WHATS_NEW_MS);
+    whatsNewTimer = setTimeout(expireWhatsNew, ms);
+  }
+
+  // Home modal: do not take the line away while it is being used (keyboard focus or mouse over it).
+  function expireWhatsNew() {
+    const canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+    const inUse = !newAlwaysShown() && whatsNewIdle() &&
+      ((newToggleBtn && newToggleBtn.matches(":focus-visible")) || (canHover && detail.matches(":hover")));
+    if (inUse) { whatsNewTimer = setTimeout(expireWhatsNew, 2000); return; }
+    endWhatsNew();
   }
 
   function endWhatsNew() {
     if (whatsNewTimer) { clearTimeout(whatsNewTimer); whatsNewTimer = null; }
     if (!whatsNew) return;
     const wasShown = detail.classList.contains("world-lang-prompt-new");
-    whatsNew = null;
+    whatsNew = false;
     detail.classList.remove("world-lang-prompt-new");
-    detail.classList.remove("world-detail-whats-new");
     if (wasShown && modal && !modal.hidden) restoreDetail();
   }
+
+  function toggleNewWindow() {
+    newMode = newMode === "1h" ? "24h" : "1h";
+    if (newAlwaysShown()) renderWhatsNew();
+    else showWhatsNew(NEW_TOGGLED_MS);
+    updateNewWindow();   // retries the log if it is missing
+  }
+  // --- NEW-WINDOW END ---
 
   const reduceMotion = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -2084,7 +2217,9 @@ window.TecnoWorldMap = (() => {
     renderStats();
     renderLangPills();
     delete detail.dataset.pinned;
+    newMode = "1h";
     setActive(null);
+    updateNewWindow();
     fetchLog().then(() => { if (seq !== openSeq || modal.hidden || tl) return; lockIdleSlots(); fitIdleStamp(); });
     const closeBtn = panel.querySelector(".world-modal-close");
     (closeBtn || panel).focus();
@@ -2142,6 +2277,9 @@ window.TecnoWorldMap = (() => {
         if (e.repeat) return;
         onVisitsHotspot();
       }
+    });
+    detail.addEventListener("click", (e) => {
+      if (e.target.closest(".world-new-toggle")) toggleNewWindow();
     });
     const infoHost = document.getElementById("world-info");
     const infoBtn = document.getElementById("world-info-btn");
@@ -2224,16 +2362,10 @@ window.TecnoWorldMap = (() => {
   function fetchLog() {
     if (logCache) return Promise.resolve(logCache);
     if (logPromise) return logPromise;
-    logPromise = fetch(LOG_URL, { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
+    logPromise = requestHourlyLog()
+      .then((entries) => {
         logPromise = null;
-        if (!d || !Array.isArray(d.entries)) return null;
-        const entries = d.entries
-          .filter((e) => e && typeof e.ts === "string" && !Number.isNaN(Date.parse(e.ts)) && e.countries && typeof e.countries === "object")
-          .map((e) => ({ t: Date.parse(e.ts), ts: e.ts, deltaCountries: e.deltaCountries && typeof e.deltaCountries === "object" ? e.deltaCountries : null, stats: { totalVisits: num(e.total), countries: e.countries, languages: e.langs && typeof e.langs === "object" ? e.langs : {} } }))
-          .sort((a, b) => a.t - b.t);
-        if (entries.length < 2) return null;
+        if (!entries || entries.length < 2) return null;
         logHourly = entries;   // every hourly record, used by the 24 fps fast mode (25/12/2026)
         // One frame per day (23/12/2026, Alexandre): keep only the last record of each UTC day,
         // so playback jumps from day to day with no intermediate hourly values.
@@ -2854,72 +2986,12 @@ window.TecnoWorldMap = (() => {
 
   // --- Visits counter hotspot (23/12/2026, Alexandre) ---
   // Clicking / tapping "N visitas" above the map (or Enter / Space on it) replays the hourly "what's new"
-  // system on demand: the countries that gained visits in the latest update blink 7 times (the automatic
+  // system on demand: the countries listed in the current "New" window blink 7 times (the automatic
   // hourly blink keeps its 9 blinks set by Alexandre on 22/12/2026) and #world-detail shows the full list
   // "Novos: País: N, País: N" (no "+", never grouped) for 7 s, then returns to the normal hint.
   const CLICK_PULSE_BLINKS = 7;
   const CLICK_PULSE_MS = CLICK_PULSE_BLINKS * 1000;
-  let lastUpdate = null;          // { at, updatedAtIso, diff, grew } of the latest hourly update seen in this session
-  let rawLog = null;              // hourly entries of world-stats-log.json (fetchLog keeps only one frame per day)
-  let rawLogPromise = null;
-  let rawLogFetchedAt = 0;
   let clickPulseSeq = 0;
-
-  function fetchRawLog(force) {
-    if (rawLog && !force && Date.now() - rawLogFetchedAt < 60000) return Promise.resolve(rawLog);
-    if (rawLogPromise) return rawLogPromise;
-    rawLogPromise = fetch(LOG_URL, { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        rawLogPromise = null;
-        if (!d || !Array.isArray(d.entries)) return rawLog;
-        const entries = d.entries
-          .filter((e) => e && typeof e.ts === "string" && !Number.isNaN(Date.parse(e.ts)) && e.countries && typeof e.countries === "object")
-          .map((e) => ({ t: Date.parse(e.ts), ts: e.ts, deltaCountries: e.deltaCountries, deltaLangs: e.deltaLangs, deltaTotal: e.deltaTotal,
-            stats: { totalVisits: num(e.total), countries: e.countries, languages: e.langs && typeof e.langs === "object" ? e.langs : {} } }))
-          .sort((a, b) => a.t - b.t);
-        if (entries.length) { rawLog = entries; rawLogFetchedAt = Date.now(); }
-        return rawLog;
-      })
-      .catch(() => { rawLogPromise = null; return rawLog; });
-    return rawLogPromise;
-  }
-
-  function grewFromDiff(prevStats, nextStats, diff) {
-    const grew = { total: diff.total > 0, countries: false, langs: diff.langs.map((l) => l.code), isos: diff.countries.map((c) => c.iso) };
-    if (prevStats && nextStats) grew.countries = visitedCountOf(nextStats) > visitedCountOf(prevStats);
-    else grew.countries = diff.countries.some((c) => c.isNew);
-    return grew;
-  }
-
-  // Latest update with additions, from the hourly log: the newest entry whose countries grew.
-  function latestFromLog(entries) {
-    if (!entries || !entries.length) return null;
-    for (let i = entries.length - 1; i >= 0; i--) {
-      const e = entries[i];
-      const prev = i > 0 ? entries[i - 1].stats : null;
-      let diff;
-      if (prev) {
-        const grew = { langs: [], isos: [] };
-        const codes = new Set([...Object.keys(prev.languages || {}), ...Object.keys(e.stats.languages || {})]);
-        codes.forEach((code) => { if (langVisitsOf(e.stats, code) > langVisitsOf(prev, code)) grew.langs.push(code); });
-        const isos = new Set([...Object.keys(prev.countries || {}), ...Object.keys(e.stats.countries || {})]);
-        isos.forEach((iso) => { if (visitsOf(e.stats, iso) > visitsOf(prev, iso)) grew.isos.push(iso); });
-        diff = computeDiff(prev, e.stats, grew);
-      } else {
-        const dc = e.deltaCountries && typeof e.deltaCountries === "object" ? e.deltaCountries : {};
-        const dl = e.deltaLangs && typeof e.deltaLangs === "object" ? e.deltaLangs : {};
-        diff = {
-          total: num(e.deltaTotal),
-          countries: Object.keys(dc).map((iso) => ({ iso, delta: num(dc[iso]), isNew: true })).filter((c) => c.delta > 0).sort((a, b) => b.delta - a.delta),
-          langs: Object.keys(dl).map((code) => ({ code, delta: num(dl[code]) })).filter((l) => l.delta > 0).sort((a, b) => b.delta - a.delta),
-          any: true,
-        };
-      }
-      if (diff.countries.length || diff.langs.length) return { at: e.t, diff, grew: grewFromDiff(prev, e.stats, diff) };
-    }
-    return null;
-  }
 
   // Clear every running blink (hourly 9x or a previous click 7x) so the sequence restarts from zero.
   function clearAllPulses() {
@@ -2956,13 +3028,6 @@ window.TecnoWorldMap = (() => {
     if (svg) grew.isos.forEach((iso) => pulse7(svg.querySelector(`.world-countries path[data-iso="${iso}"]`), "world-pulse-country-7"));
   }
 
-  function showWhatsNewFor(diff, ms) {
-    whatsNew = diff;
-    if (whatsNewTimer) clearTimeout(whatsNewTimer);
-    renderWhatsNew();
-    whatsNewTimer = setTimeout(endWhatsNew, ms);
-  }
-
   async function onVisitsHotspot() {
     if (!modal || modal.hidden) return;
     const seq = ++clickPulseSeq;
@@ -2972,21 +3037,14 @@ window.TecnoWorldMap = (() => {
       if (tl.loading) { tl = null; setPlayState("idle"); }
       else stopTimeline(true);
     }
-    const entries = await fetchRawLog(false);
+    await updateNewWindow();
     if (seq !== clickPulseSeq || open !== openSeq || !modal || modal.hidden) return;
     if (tl) return;   // playback started meanwhile: leave it alone
-    let latest = latestFromLog(entries);
-    // An hourly update seen live in this session is newer than the log snapshot: use it.
-    // Session update wins when it describes the snapshot currently shown (same updatedAtIso), or when the log is unavailable.
-    if (lastUpdate && (!latest || (lastUpdate.updatedAtIso && stats && lastUpdate.updatedAtIso === stats.updatedAtIso))) {
-      latest = lastUpdate;
-    }
-    if (!latest) return;
     clearAllPulses();
     closeTips(null);
     if (detail.dataset.pinned) { delete detail.dataset.pinned; setActive(null); }
-    pulseGrown7(latest.grew);
-    showWhatsNewFor(latest.diff, CLICK_PULSE_MS);
+    pulseGrown7(grewInWindow(newWindow(newMode)));   // blinks the countries listed in the line
+    showWhatsNew(CLICK_PULSE_MS);
   }
 
   // Safe test hook (console / headless checks only, never called by the page): simulates an hourly update

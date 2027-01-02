@@ -5512,6 +5512,29 @@ html[dir="rtl"] .world-head-actions .world-modal-close { left: auto; right: auto
   text-align: start;
 }
 
+/* "New" + interval is the switch between the last hour and the last 24 hours (MYS-165, 02/01/2027, Alexandre);
+   it looks like the rest of the line. The padding only enlarges the tap area. */
+.world-new-toggle {
+  display: inline;
+  margin: 0;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-shadow: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.world-new-toggle:focus { outline: none; }
+.world-new-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 /* --- World map modal, per Alexandre (23/12/2026): map ~10% taller on desktop/tablet, gaining the space from the
    top of the modal (panel top padding, title -> counters gap, counters -> map gap); the modal keeps its outer
    height and does not scroll at 1280x800. Phones: the map already fills the full width, so it keeps its

@@ -208,6 +208,10 @@
     "countriesLabelOne": "negara",
     "visitsLabelOne": "lawatan",
     "whatsNewPrefix": "Baharu:",
+    "whatsNewNone": "tiada lawatan baharu",
+    "whatsNewUnavailable": "data tidak tersedia buat masa ini",
+    "whatsNewShow24h": "Tunjukkan 24 jam terakhir",
+    "whatsNewShow1h": "Tunjukkan sejam terakhir",
     "whatsNewMore": "+{n} lagi",
     "playLabel": "Mainkan garis masa",
     "pauseLabel": "Jeda garis masa"

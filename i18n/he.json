@@ -208,6 +208,10 @@
     "countriesLabelOne": "מדינה",
     "visitsLabelOne": "ביקור",
     "whatsNewPrefix": "חדש:",
+    "whatsNewNone": "אין ביקורים חדשים",
+    "whatsNewUnavailable": "הנתונים אינם זמינים כרגע",
+    "whatsNewShow24h": "הצגת 24 השעות האחרונות",
+    "whatsNewShow1h": "הצגת השעה האחרונה",
     "whatsNewMore": "+{n} נוספים",
     "playLabel": "הפעלת ציר הזמן",
     "pauseLabel": "השהיית ציר הזמן"

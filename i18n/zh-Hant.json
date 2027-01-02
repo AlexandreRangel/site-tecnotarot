@@ -208,6 +208,10 @@
     "countriesLabelOne": "個國家",
     "visitsLabelOne": "次造訪",
     "whatsNewPrefix": "新增：",
+    "whatsNewNone": "暫無新造訪",
+    "whatsNewUnavailable": "資料暫時無法取得",
+    "whatsNewShow24h": "顯示過去 24 小時",
+    "whatsNewShow1h": "顯示過去 1 小時",
     "whatsNewMore": "+{n} 更多",
     "playLabel": "播放時間軸",
     "pauseLabel": "暫停時間軸"

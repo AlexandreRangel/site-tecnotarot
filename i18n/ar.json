@@ -208,6 +208,10 @@
     "countriesLabelOne": "دولة",
     "visitsLabelOne": "زيارة",
     "whatsNewPrefix": "جديد:",
+    "whatsNewNone": "لا توجد زيارات جديدة",
+    "whatsNewUnavailable": "البيانات غير متاحة حاليًا",
+    "whatsNewShow24h": "عرض آخر 24 ساعة",
+    "whatsNewShow1h": "عرض الساعة الأخيرة",
     "whatsNewMore": "+{n} أخرى",
     "playLabel": "تشغيل التسلسل الزمني",
     "pauseLabel": "إيقاف التسلسل الزمني مؤقتًا"

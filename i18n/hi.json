@@ -208,6 +208,10 @@
     "countriesLabelOne": "देश",
     "visitsLabelOne": "विज़िट",
     "whatsNewPrefix": "नया:",
+    "whatsNewNone": "कोई नई विज़िट नहीं",
+    "whatsNewUnavailable": "डेटा अभी उपलब्ध नहीं है",
+    "whatsNewShow24h": "पिछले 24 घंटे दिखाएँ",
+    "whatsNewShow1h": "पिछला एक घंटा दिखाएँ",
     "whatsNewMore": "+{n} और",
     "playLabel": "समयरेखा चलाएँ",
     "pauseLabel": "समयरेखा रोकें"

@@ -208,6 +208,10 @@
     "countriesLabelOne": "kraj",
     "visitsLabelOne": "wizyta",
     "whatsNewPrefix": "Nowe:",
+    "whatsNewNone": "brak nowych wizyt",
+    "whatsNewUnavailable": "dane są chwilowo niedostępne",
+    "whatsNewShow24h": "Pokaż ostatnie 24 godziny",
+    "whatsNewShow1h": "Pokaż ostatnią godzinę",
     "whatsNewMore": "+{n} więcej",
     "playLabel": "Odtwórz oś czasu",
     "pauseLabel": "Wstrzymaj oś czasu"

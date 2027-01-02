@@ -208,6 +208,10 @@
     "countriesLabelOne": "země",
     "visitsLabelOne": "návštěva",
     "whatsNewPrefix": "Nové:",
+    "whatsNewNone": "žádné nové návštěvy",
+    "whatsNewUnavailable": "data nejsou momentálně k dispozici",
+    "whatsNewShow24h": "Zobrazit posledních 24 hodin",
+    "whatsNewShow1h": "Zobrazit poslední hodinu",
     "whatsNewMore": "+{n} další",
     "playLabel": "Přehrát časovou osu",
     "pauseLabel": "Pozastavit časovou osu"
