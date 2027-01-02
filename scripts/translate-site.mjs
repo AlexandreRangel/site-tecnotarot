@@ -134,7 +134,7 @@ function validateParity(template, candidate, prefix = "") {
 
 const RULES = `
 MANDATORY BRAND, SEO & COPY RULES:
-1. BRAND NAMES (keep exact, untranslated): "Tecno Tarot", "Alexandre Rangel", "Quase-Cinema Lab", "Bauhaus".
+1. BRAND NAMES (keep exact, untranslated): "Tecno Tarot", "Alexandre Rangel", "Quase-Cinema Lab", "Bauhaus". Always write the full name "Pamela Colman Smith", never shortened (or its full transliteration where the language already uses one).
 2. URLS (keep exact): alexandrerangel.art.br, quasecinema.org.
 3. STRICT FORBIDDEN WORDS — NEVER use these words OR their equivalents/translations in the target language:
    - "authorial" / "autoral" (say "artist's tarot" / "original" instead)
@@ -142,7 +142,7 @@ MANDATORY BRAND, SEO & COPY RULES:
    - "first" / "primeiro"
    - "prediction" / "previsão" (tarot here is reflective/contemplative, never fortune-telling/prediction)
    - "destiny" / "destino"
-   - "Rider Waite" / "Rider-Waite"
+   - "Rider Waite" / "Rider-Waite" (only exception: the exact name "Rider–Waite–Smith", with en dashes, where the English source has it)
    - "pack" (use "deck" / local equivalent for tarot deck)
    - "Dolby" / "Dolby Atmos"
    - "VJ Xorume"
@@ -286,7 +286,7 @@ ${JSON.stringify(payloadToTranslate, null, 2)}`;
   console.log(`    [${lang.code}] Pass 2 QA review (${REVIEW_MODEL})...`);
   const p2 = `Review and refine this ${lang.nativeName} (${lang.code}) translation against the English source and ALL mandatory rules.
 Check carefully:
-- Zero forbidden words (or their equivalents in ${lang.nativeName}): authorial, unique, first, prediction, destiny, Rider Waite, pack, Dolby, VJ Xorume.
+- Zero forbidden words (or their equivalents in ${lang.nativeName}): authorial, unique, first, prediction, destiny, Rider Waite (except the exact name "Rider–Waite–Smith" where the source has it), pack, Dolby, VJ Xorume.
 - Brand names intact: Tecno Tarot, Alexandre Rangel, Quase-Cinema Lab, Bauhaus.
 - For "seo" fields (if present): ensure authentic, natural local Google search phrasing for tarot apps in ${lang.nativeName}, good title/description lengths, and no awkward literalism.
 - Exact JSON key parity and valid JSON output only (no markdown fences).

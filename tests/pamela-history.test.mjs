@@ -26,8 +26,8 @@ const SHY = /\u00AD/g;
 // Languages without hyphenation (Vietnamese words have a single syllable)
 const NO_HYPHENS = ["ja", "zh-Hans", "zh-Hant", "ko", "th", "ar", "he", "hi", "vi"];
 const HYPHENATION = json("scripts/history-hyphenation.json");
-// Length of the condensed five paragraphs, about 15% shorter than the earlier text
-const CHARS = { en: 1921, "pt-BR": 1912, "pt-PT": 1957, es: 2002, "es-ES": 1989, fr: 2050, de: 2091, it: 1957, nl: 2132, ru: 1920, ja: 896, ko: 996, "zh-Hans": 659, "zh-Hant": 782, ar: 1642, tr: 1840, pl: 1931, cs: 1814, da: 1939, el: 2077, fi: 2002, he: 1490, hi: 1909, hu: 1866, id: 2066, ms: 2084, nb: 1908, ro: 2043, sv: 1952, th: 1777, uk: 1881, vi: 1937 };
+// Length of the five paragraphs (condensed text, plus the other name of the deck and her full name, MYS-160)
+const CHARS = { en: 2079, "pt-BR": 2078, "pt-PT": 2099, es: 2171, "es-ES": 2178, fr: 2216, de: 2251, it: 2127, nl: 2291, ru: 2068, ja: 991, ko: 1082, "zh-Hans": 735, "zh-Hant": 878, ar: 1779, tr: 2004, pl: 2078, cs: 1958, da: 2087, el: 2263, fi: 2146, he: 1621, hi: 2027, hu: 2007, id: 2227, ms: 2243, nb: 2057, ro: 2206, sv: 2100, th: 1934, uk: 2020, vi: 2084 };
 const LINK_LABELS = {
   "en": "Pamela Colman Smith history",
   "pt-BR": "História de Pamela Colman Smith",
@@ -121,6 +121,8 @@ test("copy: complete and translated in the 32 languages, without forbidden terms
     const text = KEYS.map((k) => h[k]).join("\n");
     assert.ok(KEYS.every((k) => h[k].trim() === h[k] && h[k]), code);
     assert.doesNotMatch(text, EVERYWHERE, code);
+    // The other name of the deck, always in this exact form (MYS-160)
+    assert.ok(h.p1.includes("Rider–Waite–Smith"), code);
     assert.ok(EQUIVALENTS[code], code);
     assert.doesNotMatch(text, EQUIVALENTS[code], code);
     // Same facts in every language

@@ -37,7 +37,11 @@ Test: `node --test tests/aptoide-privacy.test.mjs`.
 
 ## History popup of the Pamela Colman Smith deck
 
-Each `<locale>.json` has a `pamelaHistory` block: `link` (link below the deck text), `title`, `p1` to `p5`, `sourcesTitle` and `source1` to `source3`. The Portuguese text is the approved original. Run `node scripts/build-i18n-pages.mjs` after editing, because the popup is pre-rendered in the home page of each language. In `ar.json` and `he.json`, `source2` uses invisible direction marks (U+2068/U+2069) around names in Latin letters: keep them.
+Each `<locale>.json` has a `pamelaHistory` block: `link` (link below the deck text), `title`, `p1` to `p5`, `sourcesTitle` and `source1` to `source3`. The Portuguese text is the approved original. Run `node scripts/build-i18n-pages.mjs` after editing, because the popup is pre-rendered in the home page of each language.
+
+The deck is also known as `Rider–Waite–Smith` (MYS-160): this exact form, with en dashes (U+2013), appears in the classic deck tagline (`data/decks.json`) and in `p1`; every other form stays forbidden. Always write her full name, Pamela Colman Smith (or the full transliteration used in that language), including in the music button labels. `scripts/audit-i18n-seo.mjs` checks both.
+
+In `ar.json` and `he.json`, `source2` uses invisible direction marks (U+2068/U+2069) around names in Latin letters: keep them.
 
 Hyphenation: the JSON texts have no soft hyphens. The build inserts them (U+00AD) in the five paragraphs from `scripts/history-hyphenation.json` (TeX patterns, reviewed; names are left whole), because browsers do not have a hyphenation dictionary for every language. `js/i18n.js` keeps the pre-rendered text when it is the same as the JSON. After changing a paragraph, add the new words of 6 or more letters to that file: the test lists the missing ones. Japanese, Chinese, Korean, Thai, Arabic, Hebrew, Hindi and Vietnamese have no hyphenation; their settings are in `css/style.css`, `.history-body p:lang()`.
 

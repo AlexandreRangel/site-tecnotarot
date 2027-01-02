@@ -129,7 +129,25 @@ for (const lang of languages) {
   }
 }
 
-// History popup of the Pamela Colman Smith deck. "William Rider & Son" and "Waite" are historical names and never appear together as a deck name.
+// Pamela Colman Smith deck (MYS-160): its card text and the history popup cite the other name of the deck, always written
+// "Rider–Waite–Smith" (en dashes). No other form of that name is allowed, and every mention of her is the full name.
+const RWS = "Rider–Waite–Smith";
+const OTHER_RWS = /rider[\s\p{P}]*waite/iu;
+const PAMELA = { ru: [/Памел\p{L}*/gu, " Колман Смит"], uk: [/Памел\p{L}*/gu, " Колман Сміт"], ja: [/パメラ/g, "・コールマン・スミス"], ko: [/파멜라/g, " 콜먼 스미스"], "zh-Hans": [/帕梅拉/g, "·科尔曼·史密斯"], ar: [/باميلا/g, " كولمان سميث"], hi: [/पामेला/g, " कोलमैन स्मिथ"] };
+const PAMELA_LATIN = [/Pamel\p{L}*/gu, " Colman Smith"];
+const shortName = (text, code) => [PAMELA_LATIN, PAMELA[code]].filter(Boolean).some(([re, rest]) => [...text.matchAll(re)].some((m) => !text.slice(m.index + m[0].length).replaceAll("-", " ").startsWith(rest)));
+const classicDeck = decksJson.tiers.included.find((d) => d.id === "classic");
+for (const lang of languages) {
+  const { pamelaHistory, decks } = JSON.parse(readFileSync(resolve(ROOT, `i18n/${lang.code}.json`), "utf8"));
+  const texts = { name: classicDeck.name[lang.code], tagline: classicDeck.tagline[lang.code], badge: classicDeck.badge[lang.code], playClassic: decks.playClassic, stopClassic: decks.stopClassic, ...pamelaHistory };
+  for (const key of ["tagline", "p1"]) if (!texts[key].includes(RWS)) errors.push(`[${lang.code}] ${key} of the classic deck does not cite ${RWS}`);
+  for (const [key, text] of Object.entries(texts)) {
+    if (OTHER_RWS.test(text.replaceAll(RWS, ""))) errors.push(`[${lang.code}] ${key}: write the deck name only as ${RWS}`);
+    if (shortName(text, lang.code)) errors.push(`[${lang.code}] ${key}: Pamela Colman Smith without her full name`);
+  }
+}
+
+// History popup of the Pamela Colman Smith deck. "William Rider & Son" and "Waite" are historical names.
 for (const lang of languages) {
   const { pamelaHistory } = JSON.parse(readFileSync(resolve(ROOT, `i18n/${lang.code}.json`), "utf8"));
   for (const [key, text] of Object.entries(pamelaHistory || {})) {

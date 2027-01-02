@@ -632,20 +632,20 @@ test("copy: labels in the 32 languages, exact English and Portuguese texts", () 
     // Daily card: the two sentences are two blocks, one per line
     assert.ok(html.includes(`<span data-i18n="daily.subtitle">${d.daily.subtitle}</span> <span data-i18n="daily.subtitleAction">${d.daily.subtitleAction}</span>`), `${code}: daily subtitle`);
     for (const asset of ["css/style.css", "js/audio.js", "js/decks-catalog.js", "js/i18n.js", "js/main.js"]) {
-      const version = asset === "js/audio.js" ? "20261231-mys148e" : asset === "css/style.css" ? "20270102-mys159" : "20261231-mys143";
+      const version = asset === "js/audio.js" ? "20261231-mys148e" : asset === "css/style.css" ? "20270102-mys159" : asset === "js/main.js" ? "20270101-mys158" : "20270102-mys160";
       assert.ok(html.includes(`${asset}?v=${version}`), `${code}: ${asset} version`);
     }
   }
-  assert.deepEqual([en.sound.playLive, en.decks.playGaia, en.decks.playClassic, en.decks.playChinese], ["Bauhaus", "Gaia", "Pamela Colman", "Chinese"].map((n) => `Preview the ${n} Deck Music`));
-  assert.deepEqual([pt.sound.playLive, pt.decks.playGaia, pt.decks.playClassic, pt.decks.playChinese], ["Bauhaus", "Gaia", "Pamela Colman", "Chinês"].map((n) => `Ouvir prévia da música do baralho ${n}`));
+  assert.deepEqual([en.sound.playLive, en.decks.playGaia, en.decks.playClassic, en.decks.playChinese], ["Bauhaus", "Gaia", "Pamela Colman Smith", "Chinese"].map((n) => `Preview the ${n} Deck Music`));
+  assert.deepEqual([pt.sound.playLive, pt.decks.playGaia, pt.decks.playClassic, pt.decks.playChinese], ["Bauhaus", "Gaia", "Pamela Colman Smith", "Chinês"].map((n) => `Ouvir prévia da música do baralho ${n}`));
   assert.equal(en.decks.tierIncludedSub, "Ready offline at the moment you install Tecno Tarot.");
   assert.equal(en.decks.tierUpcoming, "First Additional Deck");
   assert.equal(pt.decks.tierUpcoming, "Primeiro Baralho Adicional");
   assert.equal(en.decks.tierUpcomingSub, "Complete 78-card decks, each with its own art and music, available to purchase inside the app for iOS, Android, macOS and Windows.");
   assert.equal(pt.decks.tierUpcomingSub, "Baralhos completos de 78 cartas, com arte e música próprias, que podem ser adquiridos dentro do app para iOS, Android, macOS e Windows.");
   assert.equal(pt.decks.subtitleAdditional, "Baralhos adicionais podem ser adquiridos dentro do app.");
-  assert.equal(pamela.tagline.en, "Restored historical 1909 public domain plates. Enjoy with original ever-changing music.");
-  assert.equal(pamela.tagline["pt-BR"], "Lâminas históricas de 1909 restauradas, em domínio público. Aproveite com música original em constante transformação.");
+  assert.equal(pamela.tagline.en, "Restored historical public domain plates. Enjoy with original ever-changing music. This deck is also known as Rider–Waite–Smith: the publisher Rider released it in 1909, Arthur Edward Waite conceived its symbolism, and Pamela Colman Smith drew the cards.");
+  assert.equal(pamela.tagline["pt-BR"], "Lâminas históricas restauradas, em domínio público. Aproveite com música original em constante transformação. Este baralho também é conhecido como Rider–Waite–Smith: a editora Rider o publicou em 1909, Arthur Edward Waite concebeu seu simbolismo e Pamela Colman Smith desenhou as cartas.");
 });
 
 test("audio packs: every listed sample exists and every chapter can play", () => {
