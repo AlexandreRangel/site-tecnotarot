@@ -1,11 +1,12 @@
 // Live deck music: one Web Audio engine for the four decks + FFT visualizers.
 // Rules and architecture: docs/dynamic-music-previews.md
 //
-//   deck session (samples -> group buses -> deck master chain -> fade) -> user volume -> output
+//   deck session (samples -> group buses -> deck master chain -> opening swell -> play/pause fade) -> user volume -> output
 //   user volume -> channel splitter -> TWO AnalyserNodes, left and right (they only listen)
 //
-// Only one session sounds at a time. All FFT canvases are drawn from a single analysis pass per frame (one read per
-// channel), in a single requestAnimationFrame loop that only runs while there is something to see.
+// Only one session plays at a time; one that was paused or replaced stays alive while it fades out (PLAY_FADE).
+// All FFT canvases are drawn from a single analysis pass per frame (one read per channel), in a single
+// requestAnimationFrame loop that only runs while there is something to see.
 window.TecnoAudio = (() => {
   // trimDb: Web Audio's compressor/limiter differ from the app's offline-measured chain, so each deck's
   // makeup gain is trimmed to give the same loudness as the Bauhaus preview (measured, see the docs).
@@ -50,7 +51,7 @@ window.TecnoAudio = (() => {
     // Spread over the frequencies. A region is the neighbourhood of a peak (one "mountain" of the spectrum): it may hold
     // several sparks, but never most of them, and some room is always kept for peaks in regions that have none.
     regionWidth: 0.12, // reach of a region to each side of the peak, as a part of the width
-    regionShare: 0.4, // most sparks in one region, as a part of the room: 7 of 18 (8 of 21 while the burst is open)
+    regionShare: 0.4, // most sparks in one region, as a part of the room: 7 of 18 (8 of 21 while the burst is open; fullscreen: 8 of 21, 9 of 24)
     reserve: 5, // the last free places: only for regions without any spark
     together: 2, // sparks that one moment (a chord) may throw, each from a different peak
 
@@ -86,7 +87,14 @@ window.TecnoAudio = (() => {
     // Scale of sizes and speeds: (canvas height / scaleRefPx) ^ scalePower, inside scaleRange
     scaleRefPx: 90,
     scalePower: 0.45,
-    scaleRange: [0.9, 3.6]
+    scaleRange: [0.9, 3.6],
+
+    // Fullscreen only (MYS-162, 02/01/2027): these replace the values above; everything else is shared with the small FFTs
+    fullscreen: {
+      max: 21, // instead of 18
+      burst: 3, // EXTRA ones for big peaks, as above: 24 in all
+      fadeExtra: 0.3 // each spark draws its own fade time at birth: fadeS x (1 + random 0..fadeExtra). 0 = all the same
+    }
   };
 
   // ---- Stars behind the bars, fullscreen only: the ONE place to tweak them (Alexandre, 31/12/2026).
@@ -148,7 +156,14 @@ window.TecnoAudio = (() => {
     easing: "cubic-bezier(0.3, 0, 0.2, 1)"
   };
   const NOTE_PC = { C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, F: 5, "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10, Bb: 10, B: 11 };
-  const STOP_FADE_S = 0.45;
+
+  // ---- Play and pause fades of everything that sounds: the ONE place to tweak them (MYS-162, 02/01/2027).
+  // Play during a fade-out goes back up at once, from the level of that moment: from half way it takes half of `inS`.
+  const PLAY_FADE = {
+    outS: 2, // pause, or another player starts: down to silence, and only then the music really stops
+    inS: 2, // play: from silence to full
+    leadS: 0.05 // a ramp that is interrupted goes on for this long, so the turn has no step even if the audio thread is ahead
+  };
   const MELODIC = new Set(["eno_loops", "random_walk", "chords", "scatter"]);
 
   // Shared output
@@ -158,18 +173,17 @@ window.TecnoAudio = (() => {
   let analysers = null; // [left, right]
   let splitter = null; // feeds them
 
-  // Current session and the samples kept in memory (one deck at a time)
+  // Current session and the samples kept in memory (one deck at a time; a deck that fades out keeps its own until the end)
   let session = null;
+  const fading = new Map(); // deckId -> session paused or replaced less than PLAY_FADE.outS ago, still sounding
+  let tail = null; // the last of them: its FFT stays until it is silent or another deck plays
   let sampleCache = { deckId: null, buffers: new Map(), pending: new Map() };
   const manifests = new Map();
   const reverbIRs = new Map();
 
-  // Static preview files (decks without live music; single instance so only 1 audio plays at a time)
-  const previewAudio = new Audio();
-  previewAudio.preload = "none";
-  let activePreviewBtn = null;
-  let activePreviewSrc = null;
-  let previewSessionId = 0;
+  // Static preview files (decks without live music): the one that plays, and the ones still fading out (src -> preview)
+  let preview = null;
+  const fadingPreviews = new Map();
 
   const reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
@@ -320,7 +334,6 @@ window.TecnoAudio = (() => {
   // One volume for every deck: all the sliders show and change this same value
   function setVolume(value) {
     volume = value;
-    previewAudio.volume = volume;
     if (userVolumeGain) userVolumeGain.gain.setTargetAtTime(volume, ctx.currentTime, 0.05);
     syncVolumeSliders();
   }
@@ -329,6 +342,58 @@ window.TecnoAudio = (() => {
     document.querySelectorAll(".music-volume").forEach((slider) => {
       if (Number(slider.value) !== volume) slider.value = String(volume);
     });
+  }
+
+  // ---------------------------------------------------------------- play and pause fades (parameters: PLAY_FADE)
+  // A fader is a gain of its own, after everything else of its player and before the user volume, so it never meets
+  // the opening swell nor the slider. Its level is computed here: some browsers do not report gain.value during a ramp.
+
+  function createFader() {
+    const node = forceStereo(ctx.createGain());
+    node.gain.value = 0;
+    return { node, points: [[0, 0]], timer: 0 }; // points: [time, level] of the ramp in course
+  }
+
+  function faderLevel({ points }, at) {
+    let [t0, level] = points[0];
+    for (const [t, v] of points.slice(1)) {
+      if (at < t) return level + ((v - level) * Math.max(0, at - t0)) / (t - t0);
+      t0 = t;
+      level = v;
+    }
+    return level;
+  }
+
+  // Straight line from the level of this moment to `to`. `perStep`: `seconds` are for a whole 0..1, less for a part of it.
+  function rampFader(fader, to, seconds, perStep) {
+    const { gain } = fader.node;
+    const now = ctx.currentTime;
+    const turn = now + PLAY_FADE.leadS;
+    const from = faderLevel(fader, turn);
+    const end = perStep ? turn + Math.max(0.01, seconds * Math.abs(to - from)) : now + seconds;
+    const points = [[now, faderLevel(fader, now)], [turn, from], [end, to]];
+    gain.cancelScheduledValues(now);
+    gain.setValueAtTime(points[0][1], now);
+    for (const [t, v] of points.slice(1)) gain.linearRampToValueAtTime(v, t);
+    fader.points = points;
+  }
+
+  function fadeIn(fader) {
+    clearTimeout(fader.timer); // a pause still on its way is called off
+    rampFader(fader, 1, PLAY_FADE.inS, true);
+  }
+
+  // `done` runs once, in silence. Play again before that (fadeIn) and it never does.
+  function fadeOut(fader, done) {
+    clearTimeout(fader.timer);
+    rampFader(fader, 0, PLAY_FADE.outS, false);
+    const [end] = fader.points[fader.points.length - 1];
+    fader.timer = setTimeout(() => {
+      // The audio clock may run late (output just resumed): wait for it, once
+      const left = ctx.state === "running" ? end - ctx.currentTime : 0;
+      if (left > 0) fader.timer = setTimeout(done, left * 1000 + 40);
+      else done();
+    }, PLAY_FADE.outS * 1000 + 40);
   }
 
   // ---------------------------------------------------------------- deck master chain, reverb and delay
@@ -427,10 +492,10 @@ window.TecnoAudio = (() => {
     clip.curve = softClipCurve(dbToGain(ceiling));
     clip.oversample = "2x";
 
-    const fade = forceStereo(ctx.createGain());
-    fade.gain.value = 0.0001;
+    const swell = forceStereo(ctx.createGain());
+    const fader = createFader();
 
-    chain(input, filter("highpass", mst.highpass_hz || 70, 0.707), comp, makeup, ...eq, limiter, clip, fade, userVolumeGain);
+    chain(input, filter("highpass", mst.highpass_hz || 70, 0.707), comp, makeup, ...eq, limiter, clip, swell, fader.node, userVolumeGain);
 
     // Reverb: 4th-order high-pass send -> stereo hall IR -> low-pass return
     const reverbSend = forceStereo(ctx.createGain());
@@ -472,9 +537,9 @@ window.TecnoAudio = (() => {
     chain(merger, delayReturn, input);
 
     return {
-      input, reverbSend, delaySend, fade,
+      input, reverbSend, delaySend, swell, fader,
       dispose() {
-        fade.disconnect();
+        fader.node.disconnect();
         right.fb.disconnect(); // opens the feedback loop so the graph can be collected
         left.fb.disconnect();
       }
@@ -1042,8 +1107,10 @@ window.TecnoAudio = (() => {
 
   async function startDeck(deckId) {
     if (!DECKS[deckId]) return;
+    const back = fading.get(deckId);
     stopAll();
     muteHeroVideo();
+    if (back) return resumeDeck(back);
 
     const s = createSession(deckId);
     session = s;
@@ -1089,12 +1156,12 @@ window.TecnoAudio = (() => {
         for (const inst of h.instruments) s.holds.set(inst, Math.max(s.holds.get(inst) || 0, until));
       }
 
-      // Soft opening: 6 s from -12 dB, after a click-free 60 ms ramp
+      // Soft opening: the fade-in from silence, over a swell of 6 s from -12 dB
       const now = ctx.currentTime;
-      const { gain } = s.graph.fade;
-      gain.setValueAtTime(0.0001, now);
-      gain.linearRampToValueAtTime(dbToGain(-12), now + 0.06);
+      const { gain } = s.graph.swell;
+      gain.setValueAtTime(dbToGain(-12), now);
       gain.exponentialRampToValueAtTime(1, now + 6);
+      fadeIn(s.graph.fader);
 
       nextSection(s, null);
       if (s.gates.size) startRests(s);
@@ -1110,29 +1177,46 @@ window.TecnoAudio = (() => {
     }
   }
 
+  // Play again while the deck was fading out: the same session goes on, from the level of this moment
+  function resumeDeck(s) {
+    fading.delete(s.deckId);
+    if (tail === s) tail = null;
+    session = s;
+    sampleCache = s.cache;
+    ensureContext();
+    fadeIn(s.graph.fader);
+    syncUi();
+  }
+
+  // The buttons change at once. The session keeps composing while it fades, and ends in silence.
   function stopDeck() {
     const s = session;
     if (!s) return;
     session = null;
+    if (s.playing) {
+      fading.set(s.deckId, s);
+      tail = s;
+      fadeOut(s.graph.fader, () => endSession(s));
+    } else endSession(s); // still loading: nothing sounds yet
+    syncUi();
+  }
+
+  function endSession(s) {
     s.stopped = true;
     s.playing = false;
     s.loading = false;
     s.timers.forEach(clearTimeout);
     s.timers.clear();
-    if (s.graph) {
-      const now = ctx.currentTime;
-      const { gain } = s.graph.fade;
-      const from = Math.max(0.0001, gain.value);
-      gain.cancelScheduledValues(now);
-      gain.setValueAtTime(from, now);
-      gain.exponentialRampToValueAtTime(0.0001, now + STOP_FADE_S);
-      setTimeout(() => {
-        for (const node of s.nodes) try { node.stop(); } catch {}
-        s.graph.dispose();
-      }, STOP_FADE_S * 1000 + 40);
-    }
+    for (const node of s.nodes) try { node.stop(); } catch {}
+    if (s.graph) s.graph.dispose();
+    fading.delete(s.deckId);
+    if (tail !== s) return;
+    tail = null;
     syncUi();
   }
+
+  // The deck that is heard: the one that plays or, until another one does, the last one still fading out
+  const heard = () => (session && session.playing ? session : tail);
 
   function toggleDeck(deckId) {
     if (session && session.deckId === deckId) stopDeck();
@@ -1186,10 +1270,11 @@ window.TecnoAudio = (() => {
         btn.setAttribute("title", t(label));
       }
     });
-    // FFT + volume (top player and deck cards): only visible while their deck plays
+    // FFT + volume (top player and deck cards): only visible while their deck plays, or is heard fading out
     const focused = document.activeElement;
+    const sounding = heard();
     document.querySelectorAll(".sound-player, .deck-fft").forEach((panel) => {
-      const on = Boolean(session && session.playing && session.deckId === panel.getAttribute("data-fft-deck"));
+      const on = Boolean(sounding && sounding.deckId === panel.getAttribute("data-fft-deck"));
       panel.classList.toggle("is-visible", on);
     });
     // The FFT of a card is a button too (hidden, so out of the Tab order, unless its deck plays)
@@ -1200,7 +1285,7 @@ window.TecnoAudio = (() => {
       panel.setAttribute("aria-label", t("a11y.fftFullscreenOpen"));
     });
     syncFullscreen();
-    // When the top FFT hides itself, keyboard focus goes to the play button beside it
+    // When the top FFT is about to hide itself, keyboard focus goes to the play button beside it
     if (focused && focused.id === "gen-music-viz-btn" && focused.getAttribute("aria-pressed") !== "true") {
       document.getElementById("gen-play-btn").focus({ preventScroll: true });
     }
@@ -1223,34 +1308,66 @@ window.TecnoAudio = (() => {
 
   // Rebinds the active preview to its button after the deck catalog is re-rendered (language change)
   function syncPreviewUi() {
-    if (!activePreviewSrc) return;
-    activePreviewBtn = [...document.querySelectorAll(".deck-audio-btn")].find((b) => b.getAttribute("data-audio") === activePreviewSrc) || activePreviewBtn;
-    setPreviewBtnState(activePreviewBtn, true);
+    if (!preview) return;
+    preview.btn = [...document.querySelectorAll(".deck-audio-btn")].find((b) => b.getAttribute("data-audio") === preview.src) || preview.btn;
+    setPreviewBtnState(preview.btn, true);
+  }
+
+  // One file through its own fader into the user volume. Each has its own <audio>, so two can cross.
+  function createPreview(src) {
+    const audio = new Audio();
+    const p = { src, btn: null, audio, source: ctx.createMediaElementSource(audio), fader: createFader(), started: false, ended: false };
+    chain(p.source, p.fader.node, userVolumeGain);
+    audio.addEventListener("playing", () => {
+      if (p.started) return; // it only waited for more data
+      p.started = true;
+      if (preview === p) fadeIn(p.fader); // from the first sound, however long the file took to arrive
+    });
+    audio.addEventListener("ended", () => endPreview(p));
+    audio.src = src;
+    return p;
+  }
+
+  function endPreview(p) {
+    if (p.ended) return;
+    p.ended = true;
+    clearTimeout(p.fader.timer);
+    fadingPreviews.delete(p.src);
+    p.audio.pause();
+    p.audio.removeAttribute("src");
+    p.audio.load(); // drops the download too
+    p.source.disconnect();
+    p.fader.node.disconnect();
+    if (preview !== p) return;
+    preview = null;
+    setPreviewBtnState(p.btn, false);
   }
 
   function stopPreview() {
-    previewSessionId++; // invalidates any play() still pending
-    if (!activePreviewSrc) return;
-    previewAudio.pause();
-    previewAudio.currentTime = 0;
-    activePreviewSrc = null;
-    setPreviewBtnState(activePreviewBtn, false);
-    activePreviewBtn = null;
+    const p = preview;
+    if (!p) return;
+    preview = null;
+    setPreviewBtnState(p.btn, false);
+    if (!p.started) return endPreview(p); // still loading: nothing sounds yet
+    fadingPreviews.set(p.src, p);
+    fadeOut(p.fader, () => endPreview(p));
   }
 
   function togglePreview(src, btn) {
-    const same = activePreviewSrc === src;
+    const same = preview && preview.src === src;
     stopAll();
     if (!src || same) return;
     muteHeroVideo();
-    const id = ++previewSessionId;
-    activePreviewBtn = btn;
-    activePreviewSrc = src;
-    previewAudio.volume = volume;
-    previewAudio.src = src;
-    previewAudio.play().catch(() => { if (id === previewSessionId) stopPreview(); });
-    if (typeof gtag === "function") gtag("event", "audio_play", { deck: btn.getAttribute("data-deck-id"), engine: "preview" });
+    ensureContext(); // inside the click, as for the decks
+    const back = fadingPreviews.get(src);
+    const p = back || createPreview(src);
+    fadingPreviews.delete(src);
+    preview = p;
+    p.btn = btn;
     setPreviewBtnState(btn, true);
+    if (back) return fadeIn(p.fader);
+    p.audio.play().catch(() => endPreview(p));
+    if (typeof gtag === "function") gtag("event", "audio_play", { deck: btn.getAttribute("data-deck-id"), engine: "preview" });
   }
 
   function muteHeroVideo() {
@@ -1472,7 +1589,7 @@ window.TecnoAudio = (() => {
       const view = {
         canvas, c2d: canvas.getContext("2d"), deckId: canvas.getAttribute("data-fft-deck"),
         top: !canvas.closest(".deck-fft"), onScreen: !viewIO, bars: 56, geo: null, gradients: {},
-        sparks: createSparks(), sparkScale: 1
+        sparks: createSparks(false), sparkScale: 1
       };
       views.push(view);
       // Center line is a CSS overlay, not canvas pixels, so bar measurements still see the gaps.
@@ -1515,7 +1632,7 @@ window.TecnoAudio = (() => {
   // Band edges only move forward, so no FFT bin is shared between two bars. A dense view keeps exact edges instead,
   // on a curve that gives every bar at least one bin (see mainScale). Only a screen with more bars than bins still has
   // bars that fall between two bins: those are a blend of both (`mix`: weight of the second one).
-  function createSpectrum(bars, deckId, dense) {
+  function createSpectrum(bars, deckId, dense, limits) {
     const { nodes } = baseSource;
     const bins = nodes[0].frequencyBinCount;
     const binHz = ctx.sampleRate / (bins * 2);
@@ -1554,7 +1671,7 @@ window.TecnoAudio = (() => {
       attackCount: 0, attacks: Array.from({ length: SPARKS.together }, attack),
       tokens: 0, threshold: SPARKS.thresholdStartDb, warmup: SPARKS.warmupS, sounding: false,
       before: pair(), held: new Float32Array(bars), density: 0, bigCount: 0,
-      big: Array.from({ length: SPARKS.max + SPARKS.burst }, attack) };
+      big: Array.from({ length: limits.max + limits.burst }, attack) };
   }
 
   // The single analysis pass of the frame: one read per channel. Bars move only with real audio.
@@ -1566,7 +1683,7 @@ window.TecnoAudio = (() => {
     if (!baseSource) baseSource = createSource(analysers);
     const { nodes, freq, time } = baseSource;
     freqData = freq;
-    const sounding = session && session.playing && ctx.state === "running";
+    const sounding = heard() && ctx.state === "running"; // during a fade-out the bars follow the sound down
     for (let channel = 0; channel < 2; channel++) {
       const data = freqData[channel];
       if (!sounding) {
@@ -1625,10 +1742,14 @@ window.TecnoAudio = (() => {
 
   // ---- sparks (parameters: SPARKS, at the top of this file)
 
+  // max and burst of one kind of view
+  const sparkLimits = (full) => (full ? SPARKS.fullscreen : SPARKS);
+
   // Fixed pool: sparks are reused, never created while drawing
-  function createSparks() {
-    return Array.from({ length: SPARKS.max + SPARKS.burst }, () => ({
-      alive: false, sprite: null, x: 0, y: 0, vx: 0, vy: 0, size: 0, age: 0, time: 0, phase: 0, bar: 0, channel: 0, level: 1
+  function createSparks(full) {
+    const { max, burst } = sparkLimits(full);
+    return Array.from({ length: max + burst }, () => ({
+      alive: false, sprite: null, x: 0, y: 0, vx: 0, vy: 0, size: 0, age: 0, fadeS: 0, time: 0, phase: 0, bar: 0, channel: 0, level: 1
     }));
   }
 
@@ -1666,7 +1787,10 @@ window.TecnoAudio = (() => {
   }
 
   // Sparks that may be alive now: big peaks have extra room in dense passages
-  const sparkRoom = (sp, big) => SPARKS.max + (big && sp.density >= SPARKS.densePeaks ? SPARKS.burst : 0);
+  function sparkRoom(view, sp, big) {
+    const { max, burst } = sparkLimits(view.full);
+    return max + (big && sp.density >= SPARKS.densePeaks ? burst : 0);
+  }
 
   // No new spark for a region that has `crowd` of the `alive` ones: it has its share, or only the reserve is left
   const isRegionFull = (crowd, alive, room) =>
@@ -1676,11 +1800,11 @@ window.TecnoAudio = (() => {
   function takeSparkRegions(sp, key) {
     const { bars, taken, crowd } = sp;
     const width = bars * SPARKS.regionWidth;
-    const room = sparkRoom(sp, false);
     taken.fill(0);
     for (let v = 0; v < views.length; v++) {
       const view = views[v];
       if (view.key !== key || !isDrawn(view)) continue;
+      const room = sparkRoom(view, sp, false);
       let alive = 0;
       crowd.fill(0);
       for (let n = 0; n < view.sparks.length; n++) {
@@ -1854,7 +1978,7 @@ window.TecnoAudio = (() => {
       crowd++;
       if (!fadedNear || spark.age > fadedNear.age) fadedNear = spark;
     }
-    if (!isRegionFull(crowd, alive, sparkRoom(sp, big))) return free;
+    if (!isRegionFull(crowd, alive, sparkRoom(view, sp, big))) return free;
     return big ? fadedNear || faded : null;
   }
 
@@ -1878,6 +2002,7 @@ window.TecnoAudio = (() => {
     spark.vy = out * Math.min(speed, room * SPARKS.drag);
     spark.vx = speed * SPARKS.sideways * (Math.random() * 2 - 1);
     spark.age = 0;
+    spark.fadeS = SPARKS.fadeS * (view.full ? 1 + Math.random() * SPARKS.fullscreen.fadeExtra : 1);
     spark.time = 0;
     spark.phase = Math.random() * 2 * Math.PI;
     spark.bar = bar;
@@ -1893,7 +2018,7 @@ window.TecnoAudio = (() => {
       const spark = view.sparks[i];
       if (!spark.alive) continue;
       const ringing = Math.min(1, sp.smooth[spark.channel][spark.bar] / spark.level);
-      spark.age += (dt / SPARKS.fadeS) * (1 - SPARKS.ringingSlowdown * ringing);
+      spark.age += (dt / spark.fadeS) * (1 - SPARKS.ringingSlowdown * ringing);
       if (spark.age >= 1) {
         spark.alive = false;
         continue;
@@ -1999,7 +2124,7 @@ window.TecnoAudio = (() => {
   function drawView(view) {
     const { c2d, canvas, geo } = view;
     if (!geo) return;
-    const mine = session && session.deckId === view.deckId ? session : null;
+    const mine = session && session.deckId === view.deckId ? session : tail && tail.deckId === view.deckId ? tail : null;
     const live = view.deckId === vizDeck ? spectra.get(view.key) : null;
     const { x, up, down, barW, mid, minH, round } = geo;
     const fills = viewGradients(view, mine && mine.playing ? "playing" : mine ? "loading" : "idle");
@@ -2057,7 +2182,7 @@ window.TecnoAudio = (() => {
     const startedAt = performance.now();
     lastTickMs = ms;
     if (!fullscreen && gap > 0 && gap < 100) pace += (gap - pace) * 0.05;
-    const playing = Boolean(session && session.playing);
+    const playing = Boolean(heard());
     const calm = Boolean(reduceMotion && reduceMotion.matches);
     // Reduced motion: four quiet updates per second instead of a full-rate animation
     if (ms - lastFrameMs >= (calm && playing ? 250 : MIN_FRAME_MS)) {
@@ -2071,7 +2196,7 @@ window.TecnoAudio = (() => {
         const view = views[i];
         if (!isDrawn(view)) continue;
         let sp = spectra.get(view.key);
-        if (!sp) spectra.set(view.key, (sp = createSpectrum(view.bars, vizDeck, Boolean(view.full && view.tier.barPx))));
+        if (!sp) spectra.set(view.key, (sp = createSpectrum(view.bars, vizDeck, Boolean(view.full && view.tier.barPx), sparkLimits(view.full))));
         if (sp.stamp !== frameNo) {
           const fresh = paused || sp.stamp !== frameNo - 1;
           sp.stamp = frameNo;
@@ -2132,7 +2257,7 @@ window.TecnoAudio = (() => {
     const canvas = overlay.firstChild;
     const view = {
       canvas, c2d: canvas.getContext("2d"), deckId, full: true, onScreen: true, bars: 0, geo: null, gradients: {},
-      sparks: createSparks(), sparkScale: 1, tier: null, probe: null, steppedDown: false, dpr: 1
+      sparks: createSparks(true), sparkScale: 1, tier: null, probe: null, steppedDown: false, dpr: 1
     };
     const root = document.documentElement;
     fullscreen = {
@@ -2369,7 +2494,6 @@ window.TecnoAudio = (() => {
     document.addEventListener("input", (event) => {
       if (event.target.matches(".music-volume")) setVolume(Number(event.target.value));
     });
-    previewAudio.addEventListener("ended", stopPreview);
     // If the hero video is ever unmuted, it becomes the only audio source
     const heroVideo = document.getElementById("hero-logo-video");
     if (heroVideo) heroVideo.addEventListener("volumechange", () => { if (!heroVideo.muted) stopAll(); });
@@ -2393,7 +2517,7 @@ window.TecnoAudio = (() => {
       audioState: ctx ? ctx.state : "uninitialized",
       visualizerRunning: Boolean(frameId),
       visualizerFullscreen: Boolean(fullscreen),
-      previewPlaying: Boolean(activePreviewSrc) && !previewAudio.paused
+      previewPlaying: Boolean(preview) && !preview.audio.paused
     };
   }
 

@@ -12,7 +12,8 @@ composition live with Web Audio, following the same rules as the app. That is wh
 | `js/decks-catalog.js` | Deck cards: button, FFT panel and volume for decks with `"liveMusic": true` in `data/decks.json` |
 | `assets/audio/<deck>/` | `engine.json` + AAC samples of each deck |
 | `scripts/build-deck-previews.mjs` | Exports a deck's web slice from the app's music pack |
-| `tests/deck-music.test.mjs` | Automated tests |
+| `tests/deck-music.test.mjs` | Automated tests, in a real browser |
+| `tests/audio-fades.test.mjs`, `tests/fft-sparks.test.mjs` | Fades and sparks, without a browser (`tests/audio-harness.mjs`) |
 
 ## 1. Source and chapter selection
 
@@ -98,8 +99,9 @@ modulation cycles only run in decks with `cycles: true` (section 4).
 ```
 voice (envelope, low-pass, pan) -> group bus -> deck input
   sends: reverb (stereo impulse response from a fixed seed) and ping-pong delay -> deck input
-deck input -> high-pass -> compressor -> makeup + trim -> EQ -> limiter -> soft clip -> session fade
-  -> user volume -> speakers
+deck input -> high-pass -> compressor -> makeup + trim -> EQ -> limiter -> soft clip -> opening swell
+  -> play/pause fade -> user volume -> speakers
+static preview file (reserve decks) -> play/pause fade of its own -> user volume
 user volume -> channel splitter -> TWO AnalyserNodes, left and right (side branch: it only listens)
 ```
 
@@ -110,20 +112,34 @@ Reference: the previous Bauhaus preview measured -11.7 to -13.8 LUFS integrated 
 around that range (-10.5 to -14.5 LUFS depending on the chapter) with true peak below -3 dBTP. To calibrate, capture the
 output at full volume for at least 45 s, on two or more dates per deck, and measure with `ffmpeg -af ebur128=peak=true`.
 
-Stopping fades out in 0.45 s, then every node is stopped and disconnected. A session limits simultaneous notes with
-`max_voices`.
+A session limits simultaneous notes with `max_voices`.
+
+**Play and pause fades** (`PLAY_FADE`, at the top of `js/audio.js`). Every player has a gain of its own just for them, apart
+from the opening swell and from the user volume, so the slider works as usual during a fade.
+
+- Pause, or another player starting: a straight 2 s ramp from the current level to zero. Only then every node is stopped and
+  disconnected. Until that moment the session goes on composing.
+- Play: a 2 s ramp from silence, under the 6 s swell of section 5 (before, the swell alone reached -12 dB in 60 ms).
+- Play during a fade-out: the pending stop is called off and the same session goes back up at once from its current level, at
+  the same slope (from half way, 1 s). After the fade-out has ended, play starts a new session.
+- The level is computed in JavaScript, because some browsers do not report `gain.value` during a ramp. An interrupted ramp
+  follows its old line for 50 ms more before it turns, so there is no step.
 
 ## 7. Playback state
 
-- One session at a time. Starting a deck stops the previous one, including one that is still loading.
+- One session plays at a time. Starting a deck fades the previous one out (section 6); one that is still loading is dropped at
+  once. Sessions that fade out wait in `fading`, one per deck at most, with their own decoded samples: going back to one of
+  them resumes it instead of starting a second copy.
+- Buttons, labels and `aria-*` change on the click, not at the end of the fade.
 - Every element with `data-music-deck="<id>"` controls and reflects the same session. The top Bauhaus button, the top FFT and
   the Bauhaus card are three views of one instance.
 - `TecnoAudio.syncUi()` is the only place that writes labels, icons, `aria-pressed`, `aria-busy` and panel visibility. It runs on
   every state change, language change and catalog render.
-- Only the deck that plays shows its FFT and, right below, its volume slider. `syncUi()` toggles `is-visible` on `.sound-player` and
+- Only the deck that plays shows its FFT and, right below, its volume slider. After a pause they stay for the 2 s of the
+  fade-out, with the bars following the sound down, unless another deck plays first. `syncUi()` toggles `is-visible` on `.sound-player` and
   `.deck-fft`; hidden sliders cannot take keyboard focus. The top player keeps its space, so the page does not move.
 - There is one volume for every deck. All `.music-volume` sliders show and change it, so the two Bauhaus sliders match.
-- Decks without `liveMusic` (hidden reserve tiers) may still use a static `audioPreview` file.
+- Decks without `liveMusic` (hidden reserve tiers) may still use a static `audioPreview` file, with the same fades.
   `assets/audio/previews/bauhaus.m4a` is a spare: no page uses it. It is the `preview.m4a` of the current Bauhaus pack, lowered to
   about -17 LUFS like the other static files. Refresh it together with the pack.
 
@@ -144,7 +160,7 @@ Stopping fades out in 0.45 s, then every node is stopped and disconnected. A ses
   bar stays orange. Saturation falls linearly from 100% on the left to 80% on the right, in 12 vertical gradients per canvas,
   made once after each resize (never per frame).
 - Bars are logarithmic bands from 45 Hz, spread mainly up to 4 kHz (Bauhaus) or 7 kHz (Gaia, Classic, Chinese). The last 7% of the bars cover the higher frequencies up to 16 kHz, preserving occasional high sounds. Bars use smooth automatic gain with fast attack and slower release, and are clamped inside the panel. The main display has 56 to 216 bars; deck displays have 40 to 144.
-- The loop only runs with a playing deck (or bars still settling after a stop), a visible tab (`document.hidden`) and at least one
+- The loop only runs with a playing deck (or one fading out, or bars still settling after it), a visible tab (`document.hidden`) and at least one
   of its canvases on screen (`IntersectionObserver`). Otherwise no frame is scheduled.
 - Bars never touch the border: the space between the border and the bars, on the four sides, is at least the gap between two bars.
 - Canvases use whole device pixels (`ResizeObserver`, up to 2x). No layout is read inside the loop.
@@ -155,11 +171,14 @@ Stopping fades out in 0.45 s, then every node is stopped and disconnected. A ses
   for big peaks in dense passages. One frequency region (12% of the width to each side of a peak) gets at most
   40% of them (7 of 18), and the last 5 free places are only for regions without sparks. All their settings are in `SPARKS`,
   at the top of `js/audio.js`.
+  In fullscreen only (`SPARKS.fullscreen`), there is room for 3 more: up to 21 alive, and 24 with the 3 extra ones for big peaks.
+  There each spark also draws its own fade time at birth, 100% to 130% of `fadeS`; the curve and the slower fade while the bar
+  rings are the same. The birth rate does not change.
 - Canvases in the cards are decorative (`aria-hidden="true"`). The buttons carry the state and the localized label.
 - A card's panel opens below its button, with the same width, only while that deck plays.
 - **Fullscreen**: a click, tap, Enter or Space on an FFT that plays opens one overlay (`.fft-fullscreen`) whose canvas is one more view
   of the same engine, with bars of 3 CSS px and gaps of 2. Only the play/pause buttons pause. A click or tap, Escape or Back closes it
-  (a history entry is pushed on open), and so does the end of its deck. The small FFTs are not drawn meanwhile. Desktop browsers also
+  (a history entry is pushed on open), and so does a pause or the end of its deck. The small FFTs are not drawn meanwhile. Desktop browsers also
   get `requestFullscreen()`; where it is refused, the overlay alone covers the page.
   Behind the bars, the same canvas draws stars that drift from left to right in four depth layers and twinkle (`STARS`, at the top
   of `js/audio.js`).
