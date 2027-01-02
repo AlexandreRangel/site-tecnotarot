@@ -565,6 +565,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       svg.dataset.sy = y.toFixed(2);
       svg.style.left = x.toFixed(2) + "px";
       svg.style.top = y.toFixed(2) + "px";
+      styleSparkle(svg, scale);
+    };
+    const styleSparkle = (svg, scale) => {
       const size = (sparkleRand(4, 6.5) * scale).toFixed(2) + "px";
       svg.style.width = size;
       svg.style.height = size;
@@ -573,6 +576,40 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (!svg.style.getPropertyValue("--sparkle-duration")) {
         svg.style.setProperty("--sparkle-duration", sparkleRand(3.2, 5.2).toFixed(2) + "s");
       }
+    };
+    // MYS-166: the sparkles of an open download bubble use its whole area, icon included (css/style.css draws them
+    // behind the icon and the text). Uniform spots inside the rounded border, kept apart from each other. They are
+    // stored as fractions of the area, so a resize keeps the same distribution.
+    const BUBBLE_INSET = 6; // px from the border to the centre of a sparkle
+    const BUBBLE_CORNER = 6; // px, corner radius of the area left by that inset (the border radius is 12.8px)
+    const placeBubbleSparkle = (svg, wrap) => {
+      const w = Math.max(1, (wrap.clientWidth || 130) - 2 * BUBBLE_INSET);
+      const h = Math.max(1, (wrap.clientHeight || 92) - 2 * BUBBLE_INSET);
+      const others = [...wrap.children].filter((el) => el !== svg && el.dataset.sx !== undefined)
+        .map((el) => ({ x: parseFloat(el.dataset.sx) * w, y: parseFloat(el.dataset.sy) * h }));
+      const inCorner = (x, y) => Math.hypot(
+        Math.max(0, BUBBLE_CORNER - Math.min(x, w - x)),
+        Math.max(0, BUBBLE_CORNER - Math.min(y, h - y))
+      ) > BUBBLE_CORNER;
+      // Distances wrap around the area; plain ones would push the sparkles to the edges, away from the icon.
+      const gap = (a, b, size) => Math.min(Math.abs(a - b), size - Math.abs(a - b));
+      const minDist = 0.6 * Math.sqrt((w * h) / downloadSparkleTones.length);
+      let best = { x: w / 2, y: h / 2 };
+      let bestD = -1;
+      for (let t = 0; t < 40 && bestD < minDist; t++) {
+        const x = Math.random() * w;
+        const y = Math.random() * h;
+        if (inCorner(x, y)) continue;
+        const d = others.reduce((m, o) => Math.min(m, Math.hypot(gap(x, o.x, w), gap(y, o.y, h))), Infinity);
+        if (d > bestD) { bestD = d; best = { x, y }; }
+      }
+      const place = (side, key, f) => {
+        svg.dataset[key] = f.toFixed(4);
+        svg.style[side] = "calc(" + BUBBLE_INSET + "px + (100% - " + 2 * BUBBLE_INSET + "px) * " + f.toFixed(4) + ")";
+      };
+      place("left", "sx", best.x / w);
+      place("top", "sy", best.y / h);
+      styleSparkle(svg, DOWNLOAD_SPARKLE_SCALE);
     };
     // MYS-149: every .dl-sparkles set of this file (downloads, daily draw, music buttons, counts) pauses while off
     // screen and goes on from the same point just before it shows again (the margin covers the sparkles drawn
@@ -609,13 +646,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         wrap.appendChild(svg);
       }
       status.appendChild(wrap);
-      [...wrap.children].forEach((svg) => placeSparkle(svg, wrap, DOWNLOAD_SPARKLE_SCALE));
+      [...wrap.children].forEach((svg) => placeBubbleSparkle(svg, wrap));
       wrap.addEventListener("animationiteration", (event) => {
         if (sparkleReduceMotion && sparkleReduceMotion.matches) return;
         const svg = event.target;
         if (!svg || !svg.classList || !svg.classList.contains("dl-sparkle")) return;
         if (event.animationName && event.animationName !== "dl-available-sparkle") return;
-        placeSparkle(svg, wrap, DOWNLOAD_SPARKLE_SCALE);
+        placeBubbleSparkle(svg, wrap);
       });
       if (sparkleView) sparkleView.observe(wrap);
     };

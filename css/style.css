@@ -5797,13 +5797,16 @@ html[dir="rtl"] .presskit-lang-select,
     animation-direction: normal, reverse;
   }
 }
-/* MYS-152: open download badges have no status line; the existing sparkles surround the platform and store names. */
-.dl-platform[data-status="available-now"] .dl-tx {
+/* MYS-152: open download badges have no status line; its empty label only holds the sparkles.
+   MYS-166: that label covers the whole bubble, above its background and behind the icon and the text. */
+.dl-platform[data-status="available-now"] {
   position: relative;
+  isolation: isolate;
 }
 .dl-platform .dl-tx > .dl-status.is-available-now {
   position: absolute;
   inset: 0;
+  z-index: -1;
   width: auto;
   max-width: none;
   margin: 0;

@@ -135,7 +135,7 @@ function renderPage(kind, lang) {
     .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">\n${hreflangBlock(kind)}`)
     .replace(/\n  <meta (?:property="og:|name="twitter:)[^>]*>/g, "")
     .replace(/href="\.\.\/(assets|css)\//g, 'href="/$1/')
-    .replace(/href="\/css\/style\.css(?:\?v=[^"]*)?"/, 'href="/css/style.css?v=20270102-mys164"')
+    .replace(/href="\/css\/style\.css(?:\?v=[^"]*)?"/, 'href="/css/style.css?v=20270102-mys166"')
     .replace(/<\/head>/, `  <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tecno Tarot">
   <meta property="og:url" content="${url}">
