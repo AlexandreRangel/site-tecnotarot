@@ -136,7 +136,7 @@ test("all 32 pages ship with locked badges, the download call and the new main.j
     assert.equal(cta.getAttribute("href"), "#downloads", code);
     assert.equal(macos.getAttribute("data-release-href"), MACOS, code);
     for (const b of buttons) assert.equal(b.getAttribute("data-release-href"), releaseLink(code, b.dataset.platform), `${code} ${b.dataset.platform}`);
-    assert.ok(page(code).includes("/js/main.js?v=20270102-mys166"), code);
+    assert.ok(page(code).includes("/js/main.js?v=20270102-mys173"), code);
   }
 });
 

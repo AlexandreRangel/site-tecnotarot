@@ -57,6 +57,17 @@ function pageLaunchAt() {
   return Number.isFinite(at) ? Math.min(at, LAUNCH_AT) : LAUNCH_AT;
 }
 
+// MYS-173: Chinese deck collectors (sales across all stores), read from the public-totals answers the page already
+// gets (store states and download counts): no extra request. Missing or invalid means 0. Shown even at 0 and
+// independently of showDownloadCounts; js/decks-catalog.js writes the text.
+function publishCollectors(data) {
+  const n = data?.decks?.chinese?.collectors;
+  const value = Number.isSafeInteger(n) && n > 0 ? n : 0;
+  if (value === (window.TecnoChineseCollectors || 0)) return;
+  window.TecnoChineseCollectors = value;
+  window.dispatchEvent(new Event("tecnotarot:collectors"));
+}
+
 // Discreet per-platform download counts (downloads only, never sales). Fetched once on load, then
 // just after each turn of the hour (the dashboard syncs at HH:58/HH:59). No short polling.
 function createDownloadCounts({ win, doc, buttons, translate, getLang, addSparkles, isShown = () => true }) {
@@ -171,7 +182,11 @@ function createDownloadCounts({ win, doc, buttons, translate, getLang, addSparkl
     inFlight = true;
     try {
       const res = await win.fetch(URL_TOTALS, { cache: "no-store" });
-      if (res.ok) apply(await res.json());
+      if (res.ok) {
+        const data = await res.json();
+        publishCollectors(data);
+        apply(data);
+      }
     } catch {
       // Silent: keep whatever is on screen (nothing, if no request ever succeeded).
     } finally {
@@ -314,6 +329,7 @@ async function fetchStoreStates() {
   try {
     const res = await window.fetch(STORE_STATES_URL, { cache: "no-store" });
     const data = res.ok ? await res.json() : null;
+    if (data) publishCollectors(data);
     if (!data || !data.storeStates || typeof data.storeStates !== "object") return null;
     const at = data.storeReleaseAt && typeof data.storeReleaseAt === "object" ? data.storeReleaseAt : {};
     return { states: data.storeStates, releaseAt: at };

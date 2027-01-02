@@ -1329,7 +1329,7 @@ h3 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.02rem;
+  font-size: calc(1.02rem + var(--deck-title-bump, 2pt)); /* MYS-173 */
   color: var(--cream);
   letter-spacing: 0.02em;
 }
@@ -2883,7 +2883,7 @@ html[dir="rtl"] .parallax-card {
     gap: 0.2rem 0.45rem;
   }
   .decks-grid .deck-title-row h4 {
-    font-size: 0.95rem;
+    font-size: calc(0.95rem + var(--deck-title-bump, 2pt)); /* MYS-173 */
     line-height: 1.25;
   }
   .decks-grid .badge {
@@ -7508,4 +7508,12 @@ html.fft-fullscreen-open body {
 #daily-draw .daily-card-slot > .daily-draw-actions {
   position: relative;
   top: calc(clamp(1.35rem, 3.6vw, 2.8rem) * 0.54 - 0.3rem);
+}
+
+/* MYS-173 (Alexandre, 02/01/2027): deck titles 2pt larger (both h4 rules above). To reduce one locale only, set
+   the variable here, e.g. :root:lang(de) { --deck-title-bump: 1pt; } */
+
+/* MYS-173: Chinese deck collectors counter. Typography comes from .dl-count; this only places it. */
+.deck-collectors {
+  align-self: flex-start;
 }

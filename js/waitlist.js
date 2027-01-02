@@ -82,7 +82,7 @@
 
   function loadDict(code) {
     if (dictCache[code]) return Promise.resolve(dictCache[code]);
-    return fetchJson("/i18n/" + encodeURIComponent(code) + ".json?v=20270102-mys174s")
+    return fetchJson("/i18n/" + encodeURIComponent(code) + ".json?v=20270102-mys173r")
       .then(function (d) { dictCache[code] = d || {}; return dictCache[code]; })
       .catch(function () { dictCache[code] = {}; return dictCache[code]; });
   }

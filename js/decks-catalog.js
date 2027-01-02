@@ -131,6 +131,28 @@ window.TecnoDecks = (() => {
           </button>`;
   }
 
+  // MYS-173 (Alexandre, 02/01/2027): "N collectors" in the Chinese deck bubble, with the download-count style (.dl-count).
+  // js/main.js reads decks.chinese.collectors from public-totals into window.TecnoChineseCollectors; 0 until then.
+  function collectorsLabel(lang, t) {
+    const n = window.TecnoChineseCollectors || 0;
+    const forms = t("decks.collectors");
+    let category = "other";
+    let number = String(n);
+    try {
+      category = new Intl.PluralRules(lang).select(n);
+      number = new Intl.NumberFormat(lang).format(n);
+    } catch {}
+    // "zero" is set only where the plural rule for 0 does not read well (pt-BR) or has its own form (ar).
+    const template = (n === 0 && forms.zero) || forms[category] || forms.other;
+    return template ? template.replace("{n}", number) : "";
+  }
+
+  function updateCollectors() {
+    if (!window.TecnoI18n) return;
+    const text = collectorsLabel(window.TecnoI18n.getLang(), window.TecnoI18n.t);
+    document.querySelectorAll('[data-collectors="chinese"]').forEach((el) => { el.textContent = text; });
+  }
+
   function cardMarkup(deck, tier, lang, t) {
     const name = pickLoc(deck.name, lang);
     const tagline = pickLoc(deck.tagline, lang);
@@ -157,7 +179,8 @@ window.TecnoDecks = (() => {
               <h4>${esc(name)}</h4>
               ${tier === "included" ? "" : `<span class="badge ${badgeClass}">${esc(badgeLabel)}</span>`}
             </div>
-            <p class="deck-tagline">${esc(tagline)}</p>${deck.id === HISTORY_DECK ? historyLinkMarkup(t) : ""}
+            <p class="deck-tagline">${esc(tagline).replace(/\n/g, "<br>")}</p>${deck.id === HISTORY_DECK ? historyLinkMarkup(t) : ""}${deck.id === "chinese" ? `
+            <span class="dl-count deck-collectors" data-collectors="chinese">${esc(collectorsLabel(lang, t))}</span>` : ""}
           </div>
           ${deck.liveMusic ? liveMusicMarkup(deck, t) : deck.audioPreview ? filePreviewMarkup(deck, name, t) : ""}
         </div>
@@ -416,13 +439,14 @@ window.TecnoDecks = (() => {
 
   async function init() {
     try {
-      const res = await fetch("/data/decks.json?v=20270102-mys167");
+      const res = await fetch("/data/decks.json?v=20270102-mys173");
       if (res.ok) catalog = await res.json();
     } catch {
       return;
     }
     render();
     window.addEventListener("tecnotarot:langchange", render);
+    window.addEventListener("tecnotarot:collectors", updateCollectors);
   }
 
   return { init, render };
