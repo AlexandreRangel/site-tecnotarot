@@ -394,8 +394,9 @@ test("public totals: max for macOS, stale rejection, atomic write, CORS and pre-
   assert.equal((await post(env, totalsBody())).status, 200);
 
   const read = async (opts) => (await call(env, "/api/public-totals", opts)).json();
-  const { stores, storeStates, storeReleaseAt, ...first } = await read(); // MYS-140 and MYS-143 fields: see store-release.test.mjs
+  const { stores, storeStates, storeReleaseAt, decks, ...first } = await read(); // MYS-140 and MYS-143 fields: see store-release.test.mjs
   assert.deepEqual([Object.keys(stores), Object.keys(storeStates)], Array(2).fill(["android", "windows", "rustore", "ios", "macos"]));
+  assert.deepEqual(decks, { chinese: { collectors: 0 } }); // TA-362
   let data = first;
   assert.deepEqual(data, { platforms: { ios: 1, android: 41, macos: 5, windows: 4 }, total: 51, releaseAt: RELEASE_AT, released: true, updatedAt: "2027-01-02T12:58:00.000Z" });
   assert.equal((await post(env, totalsBody({ macos: 40 }, "2027-01-02T13:58:00Z"))).status, 200);
