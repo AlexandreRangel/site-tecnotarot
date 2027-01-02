@@ -7519,14 +7519,14 @@ html.fft-fullscreen-open body {
   :root:lang(da) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1.5px; } /* Pamela Colman Smith-kortspil */
   :root:lang(de) #decks .decks-grid > .deck-card:nth-child(2) .deck-title-row h4 { --deck-title-bump: 0.5px; } /* Deck Göttinnen der Gaia */
   :root:lang(de) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 0.5px; } /* Pamela-Colman-Smith-Deck */
-  :root:lang(el) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 0; } /* Τράπουλα Pamela Colman Smith */
+  :root:lang(el) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 0px; } /* Τράπουλα Pamela Colman Smith */
   :root:lang(en) #decks .decks-grid > .deck-card:nth-child(2) .deck-title-row h4 { --deck-title-bump: 1.5px; } /* Gaia Goddesses Deck */
   :root:lang(en) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1.5px; } /* Pamela Colman Smith Deck */
   :root:lang(fi) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1.5px; } /* Pamela Colman Smith -pakka */
   :root:lang(hu) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1.5px; } /* Pamela Colman Smith-pakli */
   :root:lang(ja) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 2px; } /* パメラ・コールマン・スミス デッキ */
   :root:lang(nb) #decks .decks-grid > .deck-card:nth-child(2) .deck-title-row h4 { --deck-title-bump: 0.5px; } /* Gaias gudinner-kortstokk */
-  :root:lang(nb) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 0; } /* Pamela Colman Smith-kortstokk */
+  :root:lang(nb) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 0px; } /* Pamela Colman Smith-kortstokk */
   :root:lang(nl) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1.5px; } /* Pamela Colman Smith-deck */
   :root:lang(pt-BR) #decks .decks-grid > .deck-card:nth-child(2) .deck-title-row h4 { --deck-title-bump: 2px; } /* Baralho Deusas de Gaia */
   :root:lang(pt-BR) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1px; } /* Baralho Pamela Colman Smith */
@@ -7534,9 +7534,9 @@ html.fft-fullscreen-open body {
   :root:lang(pt-PT) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1px; } /* Baralho Pamela Colman Smith */
   :root:lang(ro) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1.5px; } /* Deck-ul Pamela Colman Smith */
   :root:lang(ru) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1px; } /* Колода Памелы Колман Смит */
-  :root:lang(sv) #decks .decks-grid > .deck-card:nth-child(2) .deck-title-row h4 { --deck-title-bump: 0; } /* Gaias gudinnor-kortlek */
+  :root:lang(sv) #decks .decks-grid > .deck-card:nth-child(2) .deck-title-row h4 { --deck-title-bump: 0px; } /* Gaias gudinnor-kortlek */
   :root:lang(sv) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1.5px; } /* Pamela Colman Smith-kortlek */
-  :root:lang(tr) #decks .decks-grid > .deck-card:nth-child(2) .deck-title-row h4 { --deck-title-bump: 0; } /* Gaia Tanrıçaları Destesi */
+  :root:lang(tr) #decks .decks-grid > .deck-card:nth-child(2) .deck-title-row h4 { --deck-title-bump: 0px; } /* Gaia Tanrıçaları Destesi */
   :root:lang(tr) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1.5px; } /* Pamela Colman Smith Destesi */
   :root:lang(uk) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1.5px; } /* Колода Памели Колман Сміт */
   :root:lang(zh-Hant) #decks .decks-grid > .deck-card:nth-child(3) .deck-title-row h4 { --deck-title-bump: 1.5px; } /* Pamela Colman Smith 牌組 */
