@@ -425,7 +425,7 @@ window.TecnoWorldMap = (() => {
     if (height > 0) row.style.height = height + "px";
   }
 
-  // "New. Last 24 hours", line break, "Brazil 177, Argentina 38, …": no colons and no time range (02/01/2027, Alexandre).
+  // "New from the last 24 hours", line break, "Brazil 177, Argentina 38, …": no colons and no time range (02/01/2027, Alexandre).
   let whatsNewDrawn = null;   // { text, br } on screen: redrawing the same text would lose the list's scroll position
   function renderWhatsNew(remeasure = false) {
     if (!whatsNewIdle()) { clearWhatsNewBlock(); return false; }

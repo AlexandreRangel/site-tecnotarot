@@ -1,4 +1,4 @@
-// MYS-165 (02/01/2027): "New. Last 24 hours" appears only after a click on the visits, for 10 s, in place of the language
+// MYS-165 (02/01/2027): "New from the last 24 hours" appears only after a click on the visits, for 10 s, in place of the language
 // buttons. No browser: the block of
 // js/world-map.js between the NEW-WINDOW markers runs in a small sandbox with a fake log and fake elements.
 import test from "node:test";
@@ -97,7 +97,7 @@ function setup({ lang = "en", stats = live(), now = END + 10 * 60000, entries = 
   };
 }
 const settle = async () => { for (let i = 0; i < 12; i++) await null; await new Promise((r) => setImmediate(r)); };
-const DAY = "New. Last 24 hours\nBrazil 33, Argentina 20";
+const DAY = "New from the last 24 hours\nBrazil 33, Argentina 20";
 // Page open, the visits counter clicked, log answered.
 async function clicked(options) {
   const m = setup(options);
@@ -174,7 +174,7 @@ test("automatic refresh while the line is open: still 24 hours, new reading, sam
   m.clock.now += H;
   m.setLive(live(END + H, { ...snapshot(0), BR: 1012 }));
   m.run("refreshStats()"); await settle();
-  assert.equal(m.text(), "New. Last 24 hours\nBrazil 35, Argentina 20");
+  assert.equal(m.text(), "New from the last 24 hours\nBrazil 35, Argentina 20");
   assert.equal(m.timers.length, 1, "the 10 s are not extended");
   assert.ok(m.langsHidden());
   expire(m);
@@ -203,7 +203,7 @@ test("an hour absent from the log means no change: the record in force at the st
 });
 
 test("errors say so, never show cumulative numbers, and the next click recovers", async () => {
-  const unavailable = "New. Last 24 hours\nData unavailable right now";
+  const unavailable = "New from the last 24 hours\nData unavailable right now";
   for (const how of ["http", "fail"]) {
     const m = setup();
     m.run("onVisitsHotspot()");
@@ -226,7 +226,7 @@ test("errors say so, never show cumulative numbers, and the next click recovers"
 
 test("no visits in 24 hours is said in words; negative corrections are ignored", async () => {
   const m = await clicked({ stats: live(END, { ...snapshot(24), CL: 5 }) });
-  assert.equal(m.text(), "New. Last 24 hours\nNo new visits");
+  assert.equal(m.text(), "New from the last 24 hours\nNo new visits");
 });
 
 test("choosing a country or a language ends the block for good and brings the language buttons back", async () => {
@@ -302,7 +302,7 @@ test("changing language with the block open rewrites it and keeps the buttons hi
   m.ctx.detail.textContent = "translated hint";   // js/i18n.js rewrites every [data-i18n] element first
   m.ctx.uiLang = () => "pt-BR"; m.ctx.t = (k) => dict("pt-BR").world[k.replace("world.", "")];
   m.run("setActive(null)");   // the langchange handler
-  assert.equal(m.text(), "Novos. Últimas 24 horas\nBrasil 33, Argentina 20");
+  assert.equal(m.text(), "Novos das últimas 24 horas\nBrasil 33, Argentina 20");
   assert.ok(m.langsHidden());
   expire(m);
   assert.ok(!m.langsHidden());
@@ -361,5 +361,5 @@ test("32 languages: own heading and texts, no colon and no time range", async ()
     assert.match(data, /^\D+ 33(, |، )\D+ 20$/, code + ": " + data);
     assert.doesNotMatch(m.text(), /[:：﹕︰]|undefined|GMT/, code);
   }
-  assert.equal((await clicked({ lang: "pt-BR" })).text(), "Novos. Últimas 24 horas\nBrasil 33, Argentina 20");
+  assert.equal((await clicked({ lang: "pt-BR" })).text(), "Novos das últimas 24 horas\nBrasil 33, Argentina 20");
 });

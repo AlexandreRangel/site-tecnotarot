@@ -5501,7 +5501,7 @@ html[dir="rtl"] .world-head-actions .world-modal-close { left: auto; right: auto
   font-size: calc(1.2rem + 0.5pt);
 }
 
-/* --- World map, per Alexandre (02/01/2027): after a click on the visits, "New. Last 24 hours" and every country that
+/* --- World map, per Alexandre (02/01/2027): after a click on the visits, "New from the last 24 hours" and every country that
    gained visits ("Brasil 177, Argentina 38") take the place of the hint AND of the language buttons for 10 s.
    js/world-map.js gives the row the exact height of both, so nothing else moves; the list scrolls inside that
    space only if it is longer. --- */
