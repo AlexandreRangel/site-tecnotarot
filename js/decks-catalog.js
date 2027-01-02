@@ -2,8 +2,10 @@
 window.TecnoDecks = (() => {
   let catalog = null;
 
-  // Non-interactive infinite carousel of the 22 Major Arcana (00–21) in the image slot
-  // of the free deck cards and the Chinese deck card (26 Dec 2026: baked per-language WebPs on R2).
+  // Non-interactive infinite carousel of Major Arcana 00–10 (The Fool to Wheel of Fortune; 00–21 until 02/01/2027) in the
+  // image slot of the free deck cards and the Chinese deck card (26 Dec 2026: baked per-language WebPs on R2).
+  // MYS-168: Bauhaus, Gaia and Chinese cards also tilt in parallax while on screen (js/carousel-parallax.js);
+  // the Pamela Colman Smith deck has no layers and stays still, in step with the others.
   const CAROUSEL_DECKS = { bauhaus: "bauhaus", gaia: "gaia", classic: "classic", chinese: "chinese" };
   const CAROUSEL_BASE = "https://media.tecnotarot.com/carousel/v20261226";
   const CAROUSEL_LANGS = new Set([
@@ -11,9 +13,9 @@ window.TecnoDecks = (() => {
     "hi", "hu", "id", "it", "ja", "ko", "ms", "nb", "nl", "pl",
     "pt-br", "ro", "ru", "sv", "th", "tr", "uk", "vi", "zh-hans", "zh-hant"
   ]);
-  const CAROUSEL_COUNT = 22;
+  const CAROUSEL_COUNT = 11;
   const CAROUSEL_FIRST_PAUSE_MS = 1000;
-  const CAROUSEL_PAUSE_MS = 5000;
+  const CAROUSEL_PAUSE_MS = 7000;
   const CAROUSEL_SLIDE_MS = 1600;
   const reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
@@ -92,8 +94,12 @@ window.TecnoDecks = (() => {
   const CAROUSEL_PT_GAIA_FIX_BASE = "https://media.tecnotarot.com/carousel/v20261230";
   const CAROUSEL_PT_GAIA_FIX_CARDS = new Set([1, 3, 4, 5, 6, 7, 9]);
 
+  // MYS-168: the Chinese deck uses the art of its final package (31 Dec 2026), the same as its parallax layers.
+  const CAROUSEL_CHINESE_BASE = "https://media.tecnotarot.com/carousel/parallax-v20270102/static";
+
   function carouselSrc(deckId, i, lang) {
     const l = carouselLang(lang);
+    if (deckId === "chinese") return `${CAROUSEL_CHINESE_BASE}/${l}/chinese/${String(i).padStart(2, "0")}.webp`;
     const fixed = l === "pt-br" && CAROUSEL_DECKS[deckId] === "gaia" && CAROUSEL_PT_GAIA_FIX_CARDS.has(Number(i));
     const base = fixed ? CAROUSEL_PT_GAIA_FIX_BASE : CAROUSEL_BASE;
     return `${base}/${l}/${CAROUSEL_DECKS[deckId]}/${String(i).padStart(2, "0")}.webp`;
@@ -201,7 +207,8 @@ window.TecnoDecks = (() => {
   }
 
   // Rhythm (26 Dec 2026, per Alexandre): the first slide starts 1 s after the carousel is seen;
-  // afterwards every card stays still for 5 s, and the lateral wipe lasts 1.6 s with ease-in-out (28 Dec 2026, per Alexandre).
+  // afterwards every card stays for 7 s (5 s until 02/01/2027), and the lateral wipe lasts 1.6 s with ease-in-out (28 Dec 2026, per Alexandre).
+  // The parallax gesture starts on the second card and fits inside the 7 s.
   const CAROUSEL_RETRY_MS = 1500;
 
   // Active carousel controllers of the current render; torn down before every re-render (language change).
@@ -220,8 +227,12 @@ window.TecnoDecks = (() => {
     const members = wraps.map((wrap) => ({
       wrap,
       deckId: wrap.getAttribute("data-carousel-deck"),
-      current: wrap.querySelector("img")
+      current: wrap.querySelector("img"),
+      onScreen: false,
+      layers: null,   // parallax layers of the next card, while they load
+      stage: null     // parallax stage of the card on display
     }));
+    const parallax = window.TecnoCarouselParallax || null;
     let index = 0;
     let hasStarted = false;
     let visible = false;
@@ -255,12 +266,52 @@ window.TecnoDecks = (() => {
       return entry;
     }
 
+    function dropLayers(m) {
+      if (m.layers) m.layers.abort();
+      m.layers = null;
+    }
+
+    function dropStage(m) {
+      if (m.stage) m.stage.remove();
+      m.stage = null;
+    }
+
+    // Layers of the next card, only for decks that are on screen themselves, and only after every static image is in.
+    async function warmLayers() {
+      if (!parallax || !pending) return;
+      const entry = pending;
+      await entry.promise;
+      if (pending !== entry || !entry.ok || busy || !canRun()) return;
+      const lang = carouselLang(entry.lang);
+      members.forEach((m) => {
+        if (!m.onScreen || (m.layers && m.layers.card === entry.next && m.layers.lang === lang)) return;
+        dropLayers(m);
+        m.layers = parallax.prepare(m.deckId, entry.next, lang, m.wrap);
+      });
+    }
+
+    // The card has just stopped: start its gesture now, or as soon as its layers arrive if they are only a little late.
+    function startGesture(m, set) {
+      if (!m.onScreen || !canRun()) { dropStage(m); if (set) set.abort(); return; }
+      if (m.stage) { m.stage.play(); return; }
+      if (!set) return;
+      const stoppedAt = performance.now();
+      const slide = m.current;
+      set.promise.then((ok) => {
+        const inTime = performance.now() - stoppedAt <= parallax.LATE_MS;
+        if (!ok || !inTime || m.current !== slide || busy || !m.onScreen || !canRun()) { set.abort(); return; }
+        m.stage = parallax.mountLate(m.wrap, set, "deck-slide is-current");
+        m.stage.play();
+      });
+    }
+
     const schedule = (delay) => {
       clearTimeout(timer);
       timer = null;
       if (!connected()) { destroy(); return; }
       if (!visible || document.hidden || !motionOk() || busy) return;
       warmNext(); // load the next card(s) while the current one pauses
+      warmLayers();
       timer = setTimeout(step, delay);
     };
 
@@ -289,7 +340,12 @@ window.TecnoDecks = (() => {
         incoming.setAttribute("aria-hidden", "true");
         incoming.decoding = "async";
         m.wrap.appendChild(incoming);
-        return { member: m, incoming, outgoing: m.current };
+        // enabled() again: the parallax may have been turned off (slow frames, data saver) after these layers were loaded.
+        if (m.layers && (m.layers.card !== next || !parallax.enabled())) dropLayers(m);
+        const set = m.layers;
+        m.layers = null;
+        const stage = set && set.ready && m.onScreen ? parallax.mount(m.wrap, set, "deck-slide is-incoming") : null;
+        return { member: m, incoming, outgoing: m.current, set, stage, outgoingStage: m.stage };
       });
       // …force layout so every transition starts from the edge…
       slides.forEach((s) => { void s.incoming.offsetWidth; });
@@ -300,8 +356,14 @@ window.TecnoDecks = (() => {
         if (s.done) return;
         s.done = true;
         if (s.outgoing && s.outgoing.parentNode) s.outgoing.remove();
+        if (s.outgoingStage) s.outgoingStage.remove();
         s.incoming.classList.remove("is-incoming");
         s.incoming.classList.add("is-current");
+        if (s.stage) {
+          s.stage.el.classList.remove("is-incoming");
+          s.stage.el.classList.add("is-current");
+        }
+        s.member.stage = s.stage;
         s.member.wrap.classList.remove("is-sliding");
         s.member.current = s.incoming;
         remaining -= 1;
@@ -311,6 +373,7 @@ window.TecnoDecks = (() => {
         hasStarted = true;
         busy = false;
         schedule(CAROUSEL_PAUSE_MS);
+        slides.forEach((x) => startGesture(x.member, x.set));
       };
       slides.forEach((s) => {
         s.incoming.addEventListener("transitionend", (ev) => {
@@ -325,17 +388,20 @@ window.TecnoDecks = (() => {
         slides.forEach((s) => {
           s.incoming.classList.add("is-in");
           if (s.outgoing) s.outgoing.classList.add("is-out");
+          if (s.stage) s.stage.el.classList.add("is-in");
+          if (s.outgoingStage) s.outgoingStage.el.classList.add("is-out");
         });
       });
     }
 
     const onVisibility = () => {
       if (!connected()) { destroy(); return; }
-      if (document.hidden) { clearTimeout(timer); timer = null; return; }
+      if (document.hidden) { clearTimeout(timer); timer = null; if (!busy) members.forEach(dropStage); return; }
       schedule(pauseFor());
     };
     const onMotionChange = () => {
       if (!connected()) { destroy(); return; }
+      if (!motionOk()) members.forEach((m) => { dropLayers(m); if (!busy) dropStage(m); });
       schedule(pauseFor());
     };
 
@@ -344,6 +410,7 @@ window.TecnoDecks = (() => {
       destroyed = true;
       clearTimeout(timer);
       timer = null;
+      members.forEach((m) => { dropLayers(m); dropStage(m); });
       if (io) { io.disconnect(); io = null; }
       document.removeEventListener("visibilitychange", onVisibility);
       if (reduceMotion && reduceMotion.removeEventListener) reduceMotion.removeEventListener("change", onMotionChange);
@@ -354,8 +421,14 @@ window.TecnoDecks = (() => {
       io = new IntersectionObserver((entries) => {
         if (!connected()) { destroy(); return; }
         entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+        // The group keeps its rhythm while any deck is on screen, but each deck loads and animates layers only for itself.
+        members.forEach((m) => {
+          const was = m.onScreen;
+          m.onScreen = seen.get(m.wrap) === true;
+          if (was && !m.onScreen) { dropLayers(m); if (!busy) dropStage(m); }
+        });
         const nowVisible = Array.from(seen.values()).some(Boolean);
-        if (nowVisible === visible) return;
+        if (nowVisible === visible) { warmLayers(); return; }
         visible = nowVisible;
         if (visible) schedule(pauseFor());
         else { clearTimeout(timer); timer = null; }
@@ -363,6 +436,7 @@ window.TecnoDecks = (() => {
       observeTargets.forEach((t) => io.observe(t));
     } else {
       visible = true;
+      members.forEach((m) => { m.onScreen = true; });
       schedule(pauseFor());
     }
     document.addEventListener("visibilitychange", onVisibility);
